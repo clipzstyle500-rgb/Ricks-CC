@@ -31,9 +31,12 @@ def face(d, X, hy, D, expr='deadpan'):
     ol = max(3, int(D * 0.05)); r = D / 2
     ey = hy + D * 0.0                                       # eyes on the head's middle line
     ew, eh, sp = D * 0.17, D * 0.14, D * 0.145
+    blink = expr.endswith('+blink'); expr = expr.replace('+blink', '')   # 'deadpan+blink' = same face, eyes shut
     for s in (-1, 1):
         ex = X + s * sp
-        if expr in ('deadpan', 'smug', 'angry'):            # half-lid oval: lower half dark + flat lid
+        if blink:                                           # closed lid: one slightly curved line
+            d.arc([ex - ew * 0.6, ey - eh * 0.5, ex + ew * 0.6, ey + eh * 0.5], 20, 160, fill=K, width=max(3, int(ol * 0.9)))
+        elif expr in ('deadpan', 'smug', 'angry'):            # half-lid oval: lower half dark + flat lid
             d.chord([ex - ew / 2, ey - eh / 2, ex + ew / 2, ey + eh / 2], 0, 180, fill=(30, 26, 30))
             d.line([(ex - ew * 0.6, ey), (ex + ew * 0.6, ey)], fill=K, width=max(3, int(ol * 0.8)))
         elif expr == 'shocked':                             # round white eye, small pupil
