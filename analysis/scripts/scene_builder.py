@@ -255,8 +255,13 @@ def finish(img, bloom=0.55, vig=0.32, warm=0.05, cool=0.05, grain=0.9):
     return x.astype(np.uint8)
 
 
+CAPTIONS = '--captions' in sys.argv          # off by default: add captions only when asked
+
+
 def caption(rgb, text, size=96):
-    im = Image.fromarray(rgb); d = ImageDraw.Draw(im); f = ImageFont.truetype(FONT, size)
+    im = Image.fromarray(rgb)
+    if not CAPTIONS: return im
+    d = ImageDraw.Draw(im); f = ImageFont.truetype(FONT, size)
     w = d.textlength(text, font=f)
     d.text(((W - w) / 2, H * 0.705 - size / 2), text, font=f, fill=(255, 255, 255), stroke_width=9, stroke_fill=(0, 0, 0))
     return im
@@ -399,5 +404,5 @@ def scene_well_milo():
 if __name__ == '__main__':
     out = sys.argv[1] if len(sys.argv) > 1 else '.'
     os.makedirs(out, exist_ok=True)
-    for fn in ([globals()[a] for a in sys.argv[2:]] or (scene_clock, scene_lantern, scene_well, scene_clock_roundhead)):
+    for fn in ([globals()[a] for a in sys.argv[2:] if not a.startswith('--')] or (scene_clock, scene_lantern, scene_well, scene_clock_roundhead)):
         im, name = fn(); p = os.path.join(out, f'scene_{name}.png'); im.save(p); print(p)

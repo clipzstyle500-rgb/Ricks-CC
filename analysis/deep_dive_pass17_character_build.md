@@ -35,7 +35,7 @@ Body type is the only shape that changes between characters: torso width goes fr
   - 3 poses: point, arms up, shrug;
   - 5 expressions: deadpan, smug, shocked, happy, angry;
   - the palette and the build rules.
-- **Scene:** `my_character/scene_well_milo.png` ("Nobody believed him") scores **11/12** on `frame_check`. Real hit frames score 7–11.
+- **Scene:** `my_character/scene_well_milo.png` (no caption: captions are off unless asked; add `--captions` to scene_builder.py) scores **11/12** on `frame_check`. Real hit frames score 7–11.
 - **Code:**
   - `scripts/character_kit.py`: `character()` takes any expression, arm and leg pose, and front or back view.
   - `scripts/scene_builder.py`: `milo()` places him in a lit set.
