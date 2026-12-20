@@ -178,3 +178,7 @@ This file merges all 15 analysis passes, the outside research report and every c
 - An insert is followed by a close-up reaction 2.8x more than chance. Wide/medium rarely jump straight to a close-up (x0.7).
 - When two shots in a row are the same size, the angle changes (only 14% of cuts keep both). The subject changes on 63% of cuts.
 - Open wide (6 of 11). End on medium or wide, never on an insert.
+
+## Scene look fixes (pass 24; scene_compare.py)
+- No projected shadow under characters, only a faint soft smudge at the feet. Head width ~0.40 of frame width in medium shots.
+- Use a 3D camera (perspective floor, low/high angle, 2-4 deg roll), thin ink outlines on set objects, about 470 distinct colours, a light vignette (about 13 L), a soft background blur in medium shots, and bent arms holding props.
