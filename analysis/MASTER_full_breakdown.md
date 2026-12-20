@@ -2,7 +2,7 @@
 
 Everything measured across all 11 videos: technical specs, script, pacing, edit, camera, angles, focus, colour, lighting, scenes, characters, captions and audio. Every number comes from frame-by-frame or word-by-word analysis of the files you uploaded. Items marked *(observed)* were checked by eye on contact sheets of every shot; items marked *(inferred)* are explanations, not measurements.
 
-Other reports in this folder go deeper on single topics: `shorts_editing_metrics.md`, `camera_tracking_angles.md`, `camera_moves_sync_sound.md`, `camera_focus_where.md`. Images: `color_script.png`, `focus_heatmap.png`, `audio_spectrograms.png`, `first_last_frames.png`.
+Other reports in this folder go deeper on single topics: `deep_dive_pass2.md` (pacing curves, hook frames, voice, readability), `full_shot_list.md` (all 295 shots), `shorts_editing_metrics.md`, `camera_tracking_angles.md`, `camera_moves_sync_sound.md`, `camera_focus_where.md`. Images: `color_script.png`, `focus_heatmap.png`, `audio_spectrograms.png`, `first_last_frames.png`.
 
 ---
 ## PART A – The formula (what all 11 have in common)
@@ -68,7 +68,7 @@ Other reports in this folder go deeper on single topics: `shorts_editing_metrics
 | On screen | 98–100% of the runtime (whenever someone is speaking) |
 
 ### A8. Audio (see `camera_moves_sync_sound.md`)
-- One **male narrator**, fast and conversational, upbeat with a dry, deadpan delivery *(observed from the transcripts and the spectrum; not listened to)*. He voices the characters' short lines himself in the same voice.
+- **The same narrator voice in all 11** (median pitch 173–210 Hz in every video; gender cannot be confirmed from pitch alone, see `deep_dive_pass2.md`). Fast and conversational, very expressive (15–18 semitones of range), with a dry, deadpan wording style *(inferred from the transcripts and the spectrum; not listened to)*. He voices the characters' short lines himself in the same voice.
 - **A music bed is always present**, about 8–15 dB under the voice; the audio is never silent.
 - **No transition whooshes or hits** above chance. Sound effects are occasional and story-driven (storm and waves).
 - Mastered to −14 LUFS with a very narrow dynamic range, so it plays equally loud on every phone.

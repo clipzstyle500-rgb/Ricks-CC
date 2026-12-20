@@ -1,0 +1,296 @@
+video,shot,start,end,dur,transition_in,size,angle,subject,position,background,camera_move,narration
+The Instinct That Makes You Crash,1,0,0.97,0.97,start,wide,high,character,TC,sharp,zoom in,If you plant a tree
+The Instinct That Makes You Crash,2,0.97,3.57,2.6,travel: pull-out,wide,low,prop/vehicle,MC,sharp,zoom out+pan v,"beside an empty road, cars will steer right into"
+The Instinct That Makes You Crash,3,3.57,5.47,1.9,travel: push-in,wide,low,character,ML,sharp,zoom in,"it. You see, the road runs dead"
+The Instinct That Makes You Crash,4,5.47,8.27,2.8,travel: pull-out,establishing,top,place,MC,sharp,zoom in+pan h,straight for miles. And the only thing beside it is this
+The Instinct That Makes You Crash,5,8.27,9.47,1.2,travel: push-in,wide,ground,prop/vehicle,MC,sharp,zoom in,"one tree. But somehow,"
+The Instinct That Makes You Crash,6,9.47,11.23,1.76,travel: whip up,wide,ground,prop/vehicle,BC,sharp,zoom out+pan v,somebody hits it every
+The Instinct That Makes You Crash,7,11.23,12.13,0.9,travel: whip down,insert,eye,sign/text,TC,sharp,hold/drift,week. So the
+The Instinct That Makes You Crash,8,12.13,12.8,0.67,hard cut,medium,low,character,TR,sharp,hold/drift,town nails
+The Instinct That Makes You Crash,9,12.8,14.07,1.27,travel: whip left,wide,eye,sign/text,MC,sharp,drift,a giant flashing arrow
+The Instinct That Makes You Crash,10,14.07,14.8,0.73,dissolve,medium,low,sign/text,MC,sharp,hold/drift,to it so nobody
+The Instinct That Makes You Crash,11,14.8,15.6,0.8,hard cut,medium,eye,sign/text,MC,sharp,hold/drift,can miss it.
+The Instinct That Makes You Crash,12,15.6,17.3,1.7,travel: pull-out,wide,high,prop/vehicle,MC,sharp,zoom out+pan h,Yet the crashes double. The tow
+The Instinct That Makes You Crash,13,17.3,21.97,4.67,travel: whip up,wide,ground,character,MC,sharp,zoom in+pan h,"truck guy starts parking out there with a lawn chair. And he's never made more money in his life. Eventually,"
+The Instinct That Makes You Crash,14,21.97,22.8,0.83,dissolve,medium,low,character,MC,sharp,hold/drift,the sheriff
+The Instinct That Makes You Crash,15,22.8,24.47,1.67,hard cut,wide,ground,prop/vehicle,MC,sharp,zoom in,drives out to see what's going on. He
+The Instinct That Makes You Crash,16,24.47,25.73,1.26,hard cut,wide,eye,sign/text,TC,sharp,zoom out,goes 15 miles an hour
+The Instinct That Makes You Crash,17,25.73,26.97,1.24,travel: push-in,close-up,low,character,MC,sharp,drift,with both hands on the wheel
+The Instinct That Makes You Crash,18,26.97,29.87,2.9,hard cut,wide,ground,prop/vehicle,BC,sharp,zoom in+pan v,"and slams right into it. He climbs out furious,"
+The Instinct That Makes You Crash,19,29.87,31.2,1.33,travel: pull-out,medium,eye,character,MC,sharp,pan h,grabs an ax off the tow
+The Instinct That Makes You Crash,20,31.2,32.37,1.17,hard cut,medium,low,character,MC,sharp,drift,"truck, and chops the thing"
+The Instinct That Makes You Crash,21,32.37,34.13,1.76,travel: whip left,establishing,low,place,TC,sharp,zoom in,down. While the tow truck guy watches his
+The Instinct That Makes You Crash,22,34.13,35.43,1.3,travel: push-in,medium,eye,character,MC,blurred,zoom in+pan v,whole business fall over.
+The Instinct That Makes You Crash,23,35.43,37.2,1.77,hard cut,medium,high,prop/vehicle,MC,sharp,zoom in,"The second his cruiser's fixed,"
+The Instinct That Makes You Crash,24,37.2,38.17,0.97,hard cut,medium,eye,character,MC,sharp,zoom out,the sheriff drives back out
+The Instinct That Makes You Crash,25,38.17,43.47,5.3,travel: pull-out,wide,ground,sign/text,ML,sharp,drift,to enjoy his nice empty road and plows straight into the stump. So how does this keep happening?
+The Instinct That Makes You Crash,26,43.47,45.47,2.0,travel: push-in,medium,pov,sign/text,TC,sharp,zoom in,"Well, it's called target fixation."
+The Instinct That Makes You Crash,27,45.47,49.27,3.8,hard cut,establishing,top,place,MC,sharp,pan v,"After miles of nothing, that tree sticks out like a lighthouse. Especially"
+The Instinct That Makes You Crash,28,49.27,51.9,2.63,hard cut,medium,pov,sign/text,MR,sharp,zoom in,with a giant flashing arrow pointing at it. So every
+The Instinct That Makes You Crash,29,51.9,52.83,0.93,hard cut,medium,eye,character,MC,sharp,zoom in,driver's eyes lock
+The Instinct That Makes You Crash,30,52.83,54.77,1.94,travel: push-in,close-up,eye,character,MC,blurred,hold/drift,onto it and won't let go. And
+The Instinct That Makes You Crash,31,54.77,58.63,3.86,hard cut,medium,pov,sign/text,MR,sharp,zoom in,"while they stare, their hands slowly turn the wheel toward it. Even when it's just a"
+The Instinct That Makes You Crash,32,58.63,59.43,0.8,hard cut,wide,ground,prop/vehicle,BC,sharp,hold/drift,stump.
+Why Sailors Carried Storm Oil,1,0,1.0,1.0,start,medium,low,character,MC,sharp,zoom out+pan h,He poured cooking oil
+Why Sailors Carried Storm Oil,2,1.0,2.23,1.23,travel: whip down,wide,high,prop/vehicle,MC,sharp,pan h,into the sea. With a pirate
+Why Sailors Carried Storm Oil,3,2.23,3.37,1.14,travel: whip left,establishing,high,prop/vehicle,TC,sharp,zoom in+pan h,ship so close behind
+Why Sailors Carried Storm Oil,4,3.37,6.0,2.63,travel: push-in,medium,low,group,TC,sharp,zoom in,"them, he could hear the pirates laughing. His captain"
+Why Sailors Carried Storm Oil,5,6.0,10.27,4.27,travel: whip right,medium,high,group,TC,sharp,zoom in+pan h,"grabs him by the collar and goes, We're about to get boarded, and you're making soup? But he doesn't"
+Why Sailors Carried Storm Oil,6,10.27,11.5,1.23,dissolve,medium,eye,group,TC,sharp,zoom in+pan v,even look up. He just points
+Why Sailors Carried Storm Oil,7,11.5,12.73,1.23,travel: pull-out,wide,top,character,MC,sharp,zoom out+pan v,at the black clouds.
+Why Sailors Carried Storm Oil,8,12.73,16.5,3.77,travel: pull-out,medium,low,group,TC,sharp,zoom in,Steer into the storm. The captain yells that they'll never survive it. And
+Why Sailors Carried Storm Oil,9,16.5,18.37,1.87,dissolve,medium,high,character,MC,sharp,zoom in,"all he gets back is, trust the oil."
+Why Sailors Carried Storm Oil,10,18.37,18.83,0.46,travel: whip down,medium,low,character,TC,sharp,hold/drift,"But then,"
+Why Sailors Carried Storm Oil,11,18.83,19.8,0.97,travel: whip down,wide,high,prop/vehicle,MC,sharp,hold/drift,a grappling hook
+Why Sailors Carried Storm Oil,12,19.8,20.57,0.77,travel: push-in,wide,high,character,MC,sharp,zoom in+pan h,clangs off the
+Why Sailors Carried Storm Oil,13,20.57,22.73,2.16,travel: whip left,wide,high,character,BL,sharp,zoom in,"railing. So the captain turns the wheel, and the pirates"
+Why Sailors Carried Storm Oil,14,22.73,23.4,0.67,dissolve,medium,low,group,MC,sharp,hold/drift,couldn't
+Why Sailors Carried Storm Oil,15,23.4,26.53,3.13,travel: push-in,medium,low,character,MC,sharp,zoom in,be happier. Why waste a cannonball when the storm will do it for free?
+Why Sailors Carried Storm Oil,16,26.53,29.1,2.57,travel: whip up,establishing,eye,prop/vehicle,MC,sharp,zoom in,"Deeper in, the waves get taller than the mast."
+Why Sailors Carried Storm Oil,17,29.1,29.9,0.8,hard cut,establishing,eye,prop/vehicle,MC,sharp,hold/drift,And the crew is
+Why Sailors Carried Storm Oil,18,29.9,30.8,0.9,hard cut,medium,high,group,MC,sharp,zoom in,tying themselves to
+Why Sailors Carried Storm Oil,19,30.8,31.37,0.57,dissolve,medium,high,character,MC,sharp,hold/drift,anything bolted
+Why Sailors Carried Storm Oil,20,31.37,32.3,0.93,hard cut,medium,high,group,MC,sharp,pan h,down. But he's
+Why Sailors Carried Storm Oil,21,32.3,34.5,2.2,travel: pull-out,medium,high,character,MC,sharp,hold/drift,still pouring. A little at a time.
+Why Sailors Carried Storm Oil,22,34.5,36.7,2.2,travel: pull-out,wide,high,prop/vehicle,MC,sharp,zoom out+pan v,Always on the side the wind is coming from. Then
+Why Sailors Carried Storm Oil,23,36.7,39.17,2.47,hard cut,wide,low,prop/vehicle,MC,sharp,zoom in+pan h,"the pirates swing into board. And up ahead,"
+Why Sailors Carried Storm Oil,24,39.17,40.83,1.66,dissolve,establishing,eye,prop/vehicle,MC,sharp,zoom in+pan v,a wave big enough to swallow both
+Why Sailors Carried Storm Oil,25,40.83,42.8,1.97,hard cut,establishing,eye,prop/vehicle,ML,sharp,zoom in,ships rises out of the dark.
+Why Sailors Carried Storm Oil,26,42.8,45.63,2.83,travel: whip right,medium,eye,character,MC,sharp,zoom out,"You see, sailors really carried oil just for this."
+Why Sailors Carried Storm Oil,27,45.63,49.83,4.2,dissolve,medium,eye,character,TC,sharp,zoom in,They called it storm oil. Ever blown on a bowl of soup? The broth ripples. But
+Why Sailors Carried Storm Oil,28,49.83,51.7,1.87,dissolve,insert,top,prop/vehicle,MC,sharp,zoom in+pan v,the oily spots stay perfectly smooth.
+Why Sailors Carried Storm Oil,29,51.7,52.47,0.77,travel: push-in,insert,top,prop/vehicle,MC,sharp,hold/drift,Because your
+Why Sailors Carried Storm Oil,30,52.47,60.67,8.2,travel: whip right,establishing,eye,prop/vehicle,MC,sharp,zoom in+pan v,"breath can't grab them. And a wave can't crash if the wind can't grab it. So when the wave reaches their oily patch of sea, it just lifts the ship and sets it down. And 50"
+Why Sailors Carried Storm Oil,31,60.67,64.57,3.9,travel: pull-out,establishing,eye,prop/vehicle,MC,sharp,zoom in+pan v,"yards behind, it curls over and drops straight onto the pirate's deck."
+The Window That Breaks Japans Gambling Law,1,0,1.93,1.93,start,wide,high,group,MC,sharp,zoom in,"Gambling is illegal in Japan, yet"
+The Window That Breaks Japans Gambling Law,2,1.93,4.67,2.74,dissolve,establishing,high,place,MC,sharp,zoom out,there's a gambling hall on almost every street.
+The Window That Breaks Japans Gambling Law,3,4.67,8.13,3.46,travel: push-in,wide,eye,place,MC,sharp,zoom in,"Inside, thousands of machines are flashing and screaming while people carry"
+The Window That Breaks Japans Gambling Law,4,8.13,10.5,2.37,dissolve,medium,low,prop/vehicle,MC,sharp,zoom in+pan v,out buckets full of steel balls. Police
+The Window That Breaks Japans Gambling Law,5,10.5,13.83,3.33,dissolve,wide,low,sign/text,TC,sharp,pan h,"stroll right past the door, but nobody ever gets arrested. So,"
+The Window That Breaks Japans Gambling Law,6,13.83,16.43,2.6,dissolve,medium,low,character,MC,blurred,zoom out+pan h,"you win a bucket yourself and try to cash it in, but"
+The Window That Breaks Japans Gambling Law,7,16.43,24.0,7.57,dissolve,medium,eye,character,ML,sharp,zoom in,"the counter won't give you a single yen. Instead, you can pick cookies, chocolate, a bottle of shampoo, or a few tiny plastic tokens. The"
+The Window That Breaks Japans Gambling Law,8,24.0,25.63,1.63,dissolve,wide,eye,character,ML,sharp,zoom in,guy in front of you takes the tokens and heads
+The Window That Breaks Japans Gambling Law,9,25.63,26.93,1.3,dissolve,wide,eye,group,MC,sharp,zoom in,straight outside. You follow
+The Window That Breaks Japans Gambling Law,10,26.93,37.03,10.1,dissolve,wide,high,character,MC,sharp,zoom in,"him around the corner to a little window in a wall with no sign. You see, that window isn't part of the gambling hall. It's technically a separate shop that just happens to buy those exact tokens. So,"
+The Window That Breaks Japans Gambling Law,11,37.03,40.73,3.7,dissolve,wide,high,group,MC,sharp,zoom in,the hall only ever gives out prizes and the shop is just buying one.
+The Window That Breaks Japans Gambling Law,12,40.73,43.53,2.8,dissolve,medium,low,character,ML,sharp,zoom in,"He slides the tokens through, a hand slides over cash, and"
+The Window That Breaks Japans Gambling Law,13,43.53,45.03,1.5,dissolve,medium,high,group,MC,sharp,zoom out,"on paper, nobody gambles."
+The Pink Prison Cell Experiment,1,0,2.17,2.17,start,wide,high,character,MC,sharp,zoom in,"They painted the jail cell pink, and not"
+The Pink Prison Cell Experiment,2,2.17,3.67,1.5,travel: push-in,insert,eye,sign/text,TC,sharp,zoom in+pan h,just any pink. A scientist
+The Pink Prison Cell Experiment,3,3.67,5.93,2.26,dissolve,wide,high,character,MC,sharp,zoom in,mixes exactly one pint of red into
+The Pink Prison Cell Experiment,4,5.93,8.17,2.24,travel: push-in,insert,top,prop/vehicle,MC,sharp,zoom in,"a gallon of white, and makes the guards repaint"
+The Pink Prison Cell Experiment,5,8.17,9.87,1.7,dissolve,wide,eye,group,TC,sharp,zoom in+pan v,the whole thing because the first coat
+The Pink Prison Cell Experiment,6,9.87,11.33,1.46,travel: push-in,medium,low,character,TC,sharp,hold/drift,was the wrong shade. The guards
+The Pink Prison Cell Experiment,7,11.33,14.0,2.67,dissolve,medium,high,group,TC,sharp,zoom in,are thrilled. Barbie's gonna love it in here.
+The Pink Prison Cell Experiment,8,14.0,15.1,1.1,travel: push-in,wide,high,prop/vehicle,TC,sharp,zoom in,"Then, he gives them"
+The Pink Prison Cell Experiment,9,15.1,19.13,4.03,dissolve,medium,eye,group,MC,sharp,zoom out,one strange rule. Every prisoner who goes in comes out after exactly
+The Pink Prison Cell Experiment,10,19.13,20.4,1.27,travel: push-in,insert,eye,prop/vehicle,MC,sharp,zoom in+pan h,"15 minutes, and he"
+The Pink Prison Cell Experiment,11,20.4,22.0,1.6,dissolve,medium,low,character,MC,sharp,zoom in,waits at the door with a stopwatch.
+The Pink Prison Cell Experiment,12,22.0,23.4,1.4,travel: whip right,wide,low,group,MC,sharp,zoom in+pan h,So the first guy they throw in
+The Pink Prison Cell Experiment,13,23.4,24.27,0.87,travel: push-in,wide,eye,prop/vehicle,MC,sharp,hold/drift,is the biggest inmate
+The Pink Prison Cell Experiment,14,24.27,28.67,4.4,travel: push-in,medium,high,character,MC,sharp,zoom in,"in the building, 300 pounds of tattoos, laughing at the walls. But when"
+The Pink Prison Cell Experiment,15,28.67,30.47,1.8,dissolve,medium,eye,group,MC,sharp,zoom out,"they pull him out 15 minutes later,"
+The Pink Prison Cell Experiment,16,30.47,39.07,8.6,dissolve,medium,low,group,MC,sharp,zoom in,"the scientist asks the skinniest guard there to arm wrestle him, and the guard slams his hand down in two seconds. Wait, what? Well, nobody can explain it. But within a year,"
+The Pink Prison Cell Experiment,17,39.07,41.33,2.26,travel: whip up,establishing,top,place,MC,sharp,zoom in+pan h,jails all over the country are painting their
+The Pink Prison Cell Experiment,18,41.33,42.97,1.64,travel: whip right,wide,high,prop/vehicle,MC,sharp,zoom in,cells by the truckload. Until
+The Pink Prison Cell Experiment,19,42.97,45.03,2.06,dissolve,wide,high,prop/vehicle,MC,sharp,zoom in+pan h,"one night, a guard forgets about the guy in"
+The Pink Prison Cell Experiment,20,45.03,46.27,1.24,travel: push-in,medium,eye,character,TC,sharp,zoom in+pan h,the pink cell. At 15
+The Pink Prison Cell Experiment,21,46.27,50.4,4.13,travel: whip left,medium,high,character,MC,sharp,zoom in,"minutes, he's sitting quietly. At 20, he's pacing. And by the time they open the door,"
+The Pink Prison Cell Experiment,22,50.4,51.47,1.07,hard cut,medium,low,character,MC,sharp,zoom in+pan v,he's trying to rip the bench
+The Pink Prison Cell Experiment,23,51.47,55.13,3.66,travel: whip left,medium,eye,group,MC,sharp,zoom out+pan h,"out of the floor. You see, the scientist swore this pink drained the"
+The Pink Prison Cell Experiment,24,55.13,57.27,2.14,travel: push-in,medium,low,character,MC,sharp,zoom in,fight out of anyone in 15 minutes. So
+The Pink Prison Cell Experiment,25,57.27,64.53,7.26,dissolve,medium,eye,character,MC,sharp,zoom in+pan v,"jails used it to calm their most violent prisoners. But it only works for 15 minutes. Leave someone in any longer, and it does the exact"
+The Pink Prison Cell Experiment,26,64.53,65.23,0.7,travel: whip down,medium,low,character,TC,sharp,zoom out,opposite.
+Why Perfect Railroads Dont Work,1,0,2.27,2.27,start,medium,low,character,TL,sharp,zoom in,He sawed gaps into a railroad every 39
+Why Perfect Railroads Dont Work,2,2.27,3.5,1.23,travel: whip left,wide,high,character,MC,sharp,zoom in+pan v,"feet. You see,"
+Why Perfect Railroads Dont Work,3,3.5,7.63,4.13,hard cut,wide,high,prop/vehicle,MC,sharp,zoom in+pan h,two companies are racing to build a railroad along a canyon so deep you can't
+Why Perfect Railroads Dont Work,4,7.63,8.57,0.94,travel: whip left,establishing,top,character,TC,sharp,hold/drift,see the bottom.
+Why Perfect Railroads Dont Work,5,8.57,10.4,1.83,travel: whip up,establishing,top,place,TC,sharp,zoom in,And whoever finishes first gets the whole
+Why Perfect Railroads Dont Work,6,10.4,11.67,1.27,travel: push-in,wide,high,character,MC,blurred,zoom in+pan v,country's business.
+Why Perfect Railroads Dont Work,7,11.67,13.6,1.93,dissolve,medium,low,group,TC,sharp,hold/drift,"He's the youngest engineer on the job, and when"
+Why Perfect Railroads Dont Work,8,13.6,14.47,0.87,dissolve,medium,low,character,TC,sharp,hold/drift,his boss sees a finger
+Why Perfect Railroads Dont Work,9,14.47,15.6,1.13,travel: whip down,close-up,ground,character,MC,sharp,zoom in+pan v,-wide gap between
+Why Perfect Railroads Dont Work,10,15.6,16.93,1.33,travel: pull-out,medium,low,character,MC,sharp,zoom in+pan v,"every single rail, his"
+Why Perfect Railroads Dont Work,11,16.93,18.8,1.87,travel: push-in,medium,low,character,MC,sharp,zoom out+pan h,face goes purple. You're wrecking my
+Why Perfect Railroads Dont Work,12,18.8,21.3,2.5,travel: whip left,medium,low,group,MC,sharp,pan h,railroad! But he won't close a single one.
+Why Perfect Railroads Dont Work,13,21.3,24.17,2.87,travel: whip left,wide,high,character,TC,sharp,zoom in+pan h,"The other company lays their rails end -to -end, perfectly"
+Why Perfect Railroads Dont Work,14,24.17,26.57,2.4,travel: whip right,wide,high,character,MC,sharp,zoom out,"smooth, and finishes first. Their trains glide"
+Why Perfect Railroads Dont Work,15,26.57,28.47,1.9,travel: push-in,medium,eye,character,MC,sharp,zoom in,"across the canyon without a sound,"
+Why Perfect Railroads Dont Work,16,28.47,29.0,0.53,travel: whip up,wide,eye,prop/vehicle,MC,sharp,hold/drift,while his
+Why Perfect Railroads Dont Work,17,29.0,31.27,2.27,travel: whip left,medium,eye,character,MC,sharp,zoom in+pan h,go clickety -clack over every gap.
+Why Perfect Railroads Dont Work,18,31.27,36.1,4.83,hard cut,medium,low,character,MC,sharp,zoom out+pan h,"The newspapers start calling it the clickety -clack line, and everyone switches to the quiet trains. Then"
+Why Perfect Railroads Dont Work,19,36.1,36.6,0.5,travel: whip up,insert,eye,prop/vehicle,MR,sharp,hold/drift,summer
+Why Perfect Railroads Dont Work,20,36.6,38.23,1.63,travel: whip left,medium,high,character,MC,sharp,zoom in,"comes, and something weird happens."
+Why Perfect Railroads Dont Work,21,38.23,44.2,5.97,travel: push-in,insert,ground,prop/vehicle,MC,sharp,zoom in,"His gaps start shrinking. In May, you can fit a coin in them. By July, barely a sheet of paper, and his"
+Why Perfect Railroads Dont Work,22,44.2,47.97,3.77,travel: pull-out,medium,low,group,MC,sharp,zoom in,"boss is thrilled. See? Even your gaps know you were wrong. Meanwhile,"
+Why Perfect Railroads Dont Work,23,47.97,50.73,2.76,dissolve,wide,ground,place,MC,sharp,zoom in,"on the perfect railroad, the rails have started groaning"
+Why Perfect Railroads Dont Work,24,50.73,51.23,0.5,travel: whip right,insert,ground,prop/vehicle,MC,sharp,hold/drift,in the
+Why Perfect Railroads Dont Work,25,51.23,54.47,3.24,travel: whip right,wide,ground,character,MC,sharp,zoom in+pan h,"afternoon sun, pushing against each other like they want to get out. On"
+Why Perfect Railroads Dont Work,26,54.47,56.63,2.16,dissolve,medium,high,character,TC,sharp,zoom out,"the hottest day anyone can remember, his gaps"
+Why Perfect Railroads Dont Work,27,56.63,57.7,1.07,travel: push-in,insert,ground,prop/vehicle,MC,sharp,hold/drift,finally close.
+Why Perfect Railroads Dont Work,28,57.7,59.4,1.7,dissolve,wide,low,character,BC,sharp,zoom in,Rail touching rail.
+Why Perfect Railroads Dont Work,29,59.4,63.0,3.6,travel: push-in,wide,high,prop/vehicle,TC,sharp,zoom in+pan h,"And halfway across the canyon, the perfect railroad kicks sideways like a snake,"
+Why Perfect Railroads Dont Work,30,63.0,64.53,1.53,dissolve,establishing,eye,prop/vehicle,TC,sharp,pan v,right as a train rolls onto
+Why Perfect Railroads Dont Work,31,64.53,65.17,0.64,travel: pull-out,medium,eye,group,BL,sharp,hold/drift,it.
+What the Grave Bell Really Meant,1,0,0.6,0.6,start,wide,eye,group,MC,sharp,zoom in+pan h,They buried
+What the Grave Bell Really Meant,2,0.6,2.3,1.7,travel: push-in,medium,top,character,TC,sharp,zoom in+pan v,a man alive with a bell tied
+What the Grave Bell Really Meant,3,2.3,4.47,2.17,travel: whip up,medium,low,prop/vehicle,MC,sharp,zoom in,"to his finger. You see, people were so scared"
+What the Grave Bell Really Meant,4,4.47,8.8,4.33,travel: pull-out,wide,eye,character,BL,sharp,zoom in+pan v,"of waking up in a coffin that graves came with a little bell on top, tied by a string"
+What the Grave Bell Really Meant,5,8.8,10.73,1.93,travel: push-in,medium,eye,character,MC,sharp,zoom in,to the body's finger. Except when his
+What the Grave Bell Really Meant,6,10.73,13.27,2.54,travel: pull-out,medium,low,prop/vehicle,TC,sharp,zoom out+pan h,"bell starts ringing at 2 in the morning, the guy next"
+What the Grave Bell Really Meant,7,13.27,15.4,2.13,travel: push-in,medium,eye,character,TC,blurred,zoom in,door decides it's probably the wind.
+What the Grave Bell Really Meant,8,15.4,16.73,1.33,dissolve,medium,high,character,MC,blurred,zoom in+pan v,"Then it rings faster,"
+What the Grave Bell Really Meant,9,16.73,17.33,0.6,travel: push-in,medium,ots,prop/vehicle,MC,blurred,hold/drift,and now the whole
+What the Grave Bell Really Meant,10,17.33,18.97,1.64,travel: push-in,establishing,high,place,MC,sharp,zoom out,"street is out on their porches,"
+What the Grave Bell Really Meant,11,18.97,21.97,3.0,dissolve,medium,low,group,MC,sharp,pan h,"going, you go check. No, you go check! Somebody"
+What the Grave Bell Really Meant,12,21.97,23.8,1.83,dissolve,wide,high,character,MC,sharp,zoom in+pan h,"drags the doctor out of bed, and he goes,"
+What the Grave Bell Really Meant,13,23.8,27.27,3.47,dissolve,medium,low,character,MC,sharp,zoom in+pan h,body's twitch. He's dead. I signed the paper myself. But his
+What the Grave Bell Really Meant,14,27.27,28.73,1.46,travel: whip left,wide,eye,place,MC,sharp,zoom in+pan h,wife isn't on her porch. She's
+What the Grave Bell Really Meant,15,28.73,31.93,3.2,travel: push-in,wide,high,character,ML,blurred,zoom in+pan h,"sitting in the dark with a shovel by the door, because she knows"
+What the Grave Bell Really Meant,16,31.93,36.47,4.54,travel: whip left,close-up,eye,character,MC,blurred,zoom in+pan v,"that ring. Three short, one long. The exact signal they practiced. Wait,"
+What the Grave Bell Really Meant,17,36.47,37.33,0.86,travel: push-in,insert,eye,prop/vehicle,TL,sharp,zoom in,"practiced? Well,"
+What the Grave Bell Really Meant,18,37.33,38.87,1.54,travel: whip left,wide,high,character,MC,sharp,drift,he was never dead. He owed money
+What the Grave Bell Really Meant,19,38.87,40.73,1.86,travel: push-in,establishing,high,group,MC,sharp,zoom in,"to half the town, so he faked his"
+What the Grave Bell Really Meant,20,40.73,41.2,0.47,travel: pull-out,close-up,top,character,TC,sharp,hold/drift,death.
+What the Grave Bell Really Meant,21,41.2,45.4,4.2,travel: pull-out,medium,low,character,ML,sharp,zoom out+pan v,"And the second that bell rang, she was supposed to grab the shovel, dig him up, and skip town"
+What the Grave Bell Really Meant,22,45.4,46.3,0.9,dissolve,wide,low,prop/vehicle,MC,sharp,zoom in+pan h,"with him. Instead,"
+What the Grave Bell Really Meant,23,46.3,47.0,0.7,travel: whip left,wide,eye,prop/vehicle,MC,blurred,hold/drift,she just sits
+What the Grave Bell Really Meant,24,47.0,47.9,0.9,travel: pull-out,wide,high,character,MC,blurred,hold/drift,"there all night,"
+What the Grave Bell Really Meant,25,47.9,49.0,1.1,dissolve,close-up,low,character,MC,blurred,zoom in,"listening to it ring fast,"
+What the Grave Bell Really Meant,26,49.0,52.67,3.67,dissolve,medium,eye,character,MC,blurred,zoom in,"then slow, then once every few minutes, until sunrise, when"
+What the Grave Bell Really Meant,27,52.67,53.87,1.2,dissolve,medium,low,prop/vehicle,MC,sharp,zoom out,it finally stops.
+What the Grave Bell Really Meant,28,53.87,55.3,1.43,travel: pull-out,wide,eye,character,MC,sharp,zoom out+pan h,"You see, with him in the ground,"
+What the Grave Bell Really Meant,29,55.3,58.53,3.23,dissolve,medium,low,character,TC,sharp,zoom in+pan v,"every debt got buried right along with him, and the house was"
+What the Grave Bell Really Meant,30,58.53,59.5,0.97,travel: whip up,wide,eye,character,MC,sharp,zoom in+pan v,all hers.
+This Shape Saved Roller Coasters,1,0,3.73,3.73,start,establishing,eye,prop/vehicle,MC,sharp,zoom out,"He bent the rollercoaster's loop out of shape. You see, it's the first ride ever"
+This Shape Saved Roller Coasters,2,3.73,5.2,1.47,travel: push-in,wide,low,character,MC,sharp,zoom in,"to go upside down,"
+This Shape Saved Roller Coasters,3,5.2,7.0,1.8,travel: push-in,close-up,low,character,TC,sharp,zoom in+pan v,and it cost him everything. So
+This Shape Saved Roller Coasters,4,7.0,10.0,3.0,dissolve,wide,eye,character,MC,sharp,hold/drift,of course his rival copies it bolt for bolt. But the
+This Shape Saved Roller Coasters,5,10.0,13.6,3.6,dissolve,wide,high,prop/vehicle,TC,sharp,zoom in,"night before opening, his test dummy comes back crushed like a soda can."
+This Shape Saved Roller Coasters,6,13.6,16.1,2.5,travel: push-in,medium,low,character,TC,sharp,zoom in+pan v,"But he can't miss the opening, so he grabs a hammer and"
+This Shape Saved Roller Coasters,7,16.1,19.6,3.5,dissolve,establishing,low,prop/vehicle,MC,sharp,zoom out,"beats the bottom into a long, lazy curve. Does he know what"
+This Shape Saved Roller Coasters,8,19.6,21.17,1.57,travel: push-in,medium,low,character,TC,sharp,zoom in,he's doing? Not really. His rival
+This Shape Saved Roller Coasters,9,21.17,22.2,1.03,hard cut,medium,low,character,MC,sharp,zoom in+pan h,"laughs, then"
+This Shape Saved Roller Coasters,10,22.2,26.83,4.63,dissolve,establishing,low,prop/vehicle,MC,sharp,zoom out+pan v,"sneaks in and cranks the sides together until the loop is tall and skinny, so the first cart"
+This Shape Saved Roller Coasters,11,26.83,28.6,1.77,dissolve,medium,low,character,MC,sharp,zoom in+pan v,will snap like a twig. The next
+This Shape Saved Roller Coasters,12,28.6,30.07,1.47,travel: whip down,wide,eye,group,MC,sharp,zoom in,"morning, the town lines up at"
+This Shape Saved Roller Coasters,13,30.07,31.6,1.53,dissolve,wide,eye,prop/vehicle,MC,sharp,zoom in+pan v,"the rival's perfect circle,"
+This Shape Saved Roller Coasters,14,31.6,33.07,1.47,hard cut,medium,high,group,MC,sharp,zoom in+pan v,and the rival climbs in front to
+This Shape Saved Roller Coasters,15,33.07,34.07,1.0,travel: push-in,medium,high,group,MC,sharp,zoom in,show off. The owner
+This Shape Saved Roller Coasters,16,34.07,35.27,1.2,hard cut,medium,eye,character,TC,sharp,hold/drift,"climbs into his, and"
+This Shape Saved Roller Coasters,17,35.27,36.47,1.2,travel: whip right,medium,high,character,MC,sharp,hold/drift,as his cart tips over the
+This Shape Saved Roller Coasters,18,36.47,37.57,1.1,travel: whip right,establishing,high,prop/vehicle,MC,sharp,zoom in+pan v,"first hill, he finally"
+This Shape Saved Roller Coasters,19,37.57,40.23,2.66,travel: push-in,establishing,top,prop/vehicle,MC,sharp,zoom in,"sees the tall, skinny loop ahead. But it's"
+This Shape Saved Roller Coasters,20,40.23,41.37,1.14,travel: pull-out,establishing,high,prop/vehicle,MC,sharp,pan v,"too late. You see,"
+This Shape Saved Roller Coasters,21,41.37,43.27,1.9,travel: whip up,wide,ground,prop/vehicle,MC,sharp,zoom in,a car can creep around a hairpin turn at
+This Shape Saved Roller Coasters,22,43.27,44.33,1.06,travel: push-in,medium,low,prop/vehicle,MC,sharp,pan h,"5, but take it"
+This Shape Saved Roller Coasters,23,44.33,46.13,1.8,dissolve,wide,high,prop/vehicle,MC,sharp,zoom in,at 60 and it flips. A cart
+This Shape Saved Roller Coasters,24,46.13,52.37,6.24,travel: push-in,establishing,low,prop/vehicle,MC,sharp,zoom in+pan h,"is fastest at the bottom of a loop, and a perfect circle puts a hairpin right there, which is what crushed the dummy. But his hammer"
+This Shape Saved Roller Coasters,25,52.37,56.73,4.36,dissolve,establishing,low,prop/vehicle,MC,sharp,zoom in+pan v,"made the bottom gentle, and the rival's squeeze moved the hairpin up top, where the cart"
+This Shape Saved Roller Coasters,26,56.73,58.93,2.2,travel: push-in,medium,low,character,MC,sharp,zoom out+pan h,is crawling. So he floats over without
+This Shape Saved Roller Coasters,27,58.93,61.7,2.77,travel: whip down,establishing,eye,prop/vehicle,MC,sharp,zoom in+pan h,"a scratch, just as the rival's cart hits the bottom"
+This Shape Saved Roller Coasters,28,61.7,63.17,1.47,travel: pull-out,medium,ots,prop/vehicle,TC,sharp,drift,of that perfect circle.
+Why Cashiers Keep Winning The Lottery,1,0,1.63,1.63,start,medium,high,character,MC,sharp,zoom in,"He scanned a customer's lottery ticket,"
+Why Cashiers Keep Winning The Lottery,2,1.63,2.37,0.74,travel: whip down,insert,top,prop/vehicle,TC,sharp,hold/drift,saw it had
+Why Cashiers Keep Winning The Lottery,3,2.37,4.07,1.7,travel: pull-out,close-up,high,character,TC,sharp,zoom in,"won a million dollars, and said,"
+Why Cashiers Keep Winning The Lottery,4,4.07,6.0,1.93,travel: whip up,close-up,eye,character,TC,sharp,zoom in,"sorry man, not a winner. The guy"
+Why Cashiers Keep Winning The Lottery,5,6.0,10.6,4.6,dissolve,close-up,low,character,MC,blurred,zoom in,"just shrugs, says, story of my life, and walks out. The second the door closes,"
+Why Cashiers Keep Winning The Lottery,6,10.6,12.4,1.8,dissolve,insert,high,prop/vehicle,MC,sharp,zoom in,the cashier is elbow deep in the
+Why Cashiers Keep Winning The Lottery,7,12.4,14.37,1.97,travel: whip down,close-up,eye,character,TC,sharp,hold/drift,"trash can, fishing the ticket back out and"
+Why Cashiers Keep Winning The Lottery,8,14.37,16.43,2.06,travel: push-in,insert,top,prop/vehicle,MC,sharp,zoom in,tucking it into his wallet like it's been his all
+Why Cashiers Keep Winning The Lottery,9,16.43,17.1,0.67,travel: whip up,close-up,eye,character,MC,sharp,hold/drift,along.
+Why Cashiers Keep Winning The Lottery,10,17.1,22.03,4.93,dissolve,wide,low,prop/vehicle,MC,sharp,zoom in,"By midnight, he's already bought a boat, a mansion, and a whole new set of friends, at least in"
+Why Cashiers Keep Winning The Lottery,11,22.03,23.07,1.04,travel: pull-out,wide,top,character,MC,sharp,hold/drift,"his head. So, the"
+Why Cashiers Keep Winning The Lottery,12,23.07,23.73,0.66,travel: push-in,medium,top,character,BL,sharp,hold/drift,"next morning, he"
+Why Cashiers Keep Winning The Lottery,13,23.73,24.27,0.54,travel: push-in,wide,eye,prop/vehicle,MC,sharp,hold/drift,drives two
+Why Cashiers Keep Winning The Lottery,14,24.27,25.63,1.36,travel: push-in,medium,low,character,MC,sharp,zoom in,"hours to the lottery office,"
+Why Cashiers Keep Winning The Lottery,15,25.63,28.0,2.37,travel: whip right,medium,eye,character,MC,sharp,zoom in,"slides the ticket under the glass, and the lady at"
+Why Cashiers Keep Winning The Lottery,16,28.0,32.6,4.6,travel: push-in,close-up,low,character,MC,sharp,zoom in,"the counter smiles and says, wow, congratulations, just wait right here. So,"
+Why Cashiers Keep Winning The Lottery,17,32.6,43.73,11.13,dissolve,wide,eye,character,MC,sharp,zoom in+pan h,"he waits. Five minutes go by, then ten, until finally, a door opens behind him. In walks the guy from the store, except now he's wearing a suit with a badge on his belt, followed by two police officers."
+Why Cashiers Keep Winning The Lottery,18,43.73,45.43,1.7,travel: pull-out,insert,eye,sign/text,MC,blurred,zoom out+pan h,"You see, in real life, lotteries noticed"
+Why Cashiers Keep Winning The Lottery,19,45.43,47.3,1.87,travel: pull-out,wide,top,prop/vehicle,MC,sharp,zoom out+pan v,that store clerks were winning way
+Why Cashiers Keep Winning The Lottery,20,47.3,48.73,1.43,travel: whip down,insert,top,sign/text,MC,sharp,zoom in+pan v,"more often than everyone else,"
+Why Cashiers Keep Winning The Lottery,21,48.73,49.6,0.87,travel: push-in,insert,high,sign/text,BC,sharp,zoom in+pan v,which is statistically
+Why Cashiers Keep Winning The Lottery,22,49.6,51.3,1.7,travel: whip up,insert,high,prop/vehicle,MC,sharp,zoom in+pan v,"a little suspicious. So,"
+Why Cashiers Keep Winning The Lottery,23,51.3,54.9,3.6,dissolve,wide,high,prop/vehicle,MC,sharp,pan v,they started printing winning tickets as bait and sending undercover agents
+Why Cashiers Keep Winning The Lottery,24,54.9,55.8,0.9,travel: pull-out,wide,eye,character,MC,sharp,hold/drift,into stores
+Why Cashiers Keep Winning The Lottery,25,55.8,57.07,1.27,hard cut,medium,ots,character,TC,blurred,zoom out+pan v,pretending to be regular customers.
+Why Cashiers Keep Winning The Lottery,26,57.07,57.73,0.66,dissolve,medium,ots,character,TC,blurred,hold/drift,
+The Burglar Who Only Moved Furniture,1,0,1.8,1.8,start,wide,high,character,MC,sharp,zoom out+pan h,A man snuck into a family's house every
+The Burglar Who Only Moved Furniture,2,1.8,2.7,0.9,dissolve,medium,low,character,TC,sharp,zoom in+pan v,night and moved
+The Burglar Who Only Moved Furniture,3,2.7,4.63,1.93,dissolve,medium,high,character,TC,sharp,zoom in,every single thing one inch
+The Burglar Who Only Moved Furniture,4,4.63,5.67,1.04,travel: whip left,insert,ground,prop/vehicle,TC,sharp,drift,to the left. The first
+The Burglar Who Only Moved Furniture,5,5.67,9.0,3.33,dissolve,medium,eye,character,TC,sharp,zoom in+pan h,"night, nobody notices, because who measures their couch? But by the"
+The Burglar Who Only Moved Furniture,6,9.0,15.43,6.43,dissolve,wide,high,character,TC,sharp,zoom in,"end of the week, the fridge is blocking the back door, and the dad is pretty sure he's losing his mind. So they call the police. The officer"
+The Burglar Who Only Moved Furniture,7,15.43,17.67,2.24,dissolve,close-up,ground,character,TC,sharp,zoom in+pan v,"looks at the couch, then at the dad, and goes,"
+The Burglar Who Only Moved Furniture,8,17.67,21.9,4.23,travel: whip left,medium,low,character,TC,sharp,zoom in+pan v,so someone broke in to move your furniture an inch? He laughs all
+The Burglar Who Only Moved Furniture,9,21.9,23.37,1.47,dissolve,medium,pov,prop/vehicle,MC,sharp,zoom in,the way back to his car. They start
+The Burglar Who Only Moved Furniture,10,23.37,25.67,2.3,dissolve,wide,eye,group,TC,sharp,hold/drift,"locking every door and window at night, but every"
+The Burglar Who Only Moved Furniture,11,25.67,29.73,4.06,dissolve,medium,top,group,TC,sharp,pan h,"morning, everything has still crept a little further, until the bed is pressed up against"
+The Burglar Who Only Moved Furniture,12,29.73,30.73,1.0,dissolve,close-up,top,group,TC,sharp,zoom in+pan h,the wall. At this
+The Burglar Who Only Moved Furniture,13,30.73,33.9,3.17,dissolve,medium,high,character,MC,sharp,pan v,"point, their daughter swears she hears something sliding across the floor"
+The Burglar Who Only Moved Furniture,14,33.9,34.7,0.8,travel: push-in,wide,ground,place,MC,sharp,hold/drift,at 3am.
+The Burglar Who Only Moved Furniture,15,34.7,39.17,4.47,travel: push-in,medium,eye,character,TC,sharp,pan h,"So the dad camps out on the couch with a baseball bat, ready to catch whoever's doing this. He wakes"
+The Burglar Who Only Moved Furniture,16,39.17,40.1,0.93,dissolve,medium,low,character,TC,sharp,zoom in+pan h,"up the next morning,"
+The Burglar Who Only Moved Furniture,17,40.1,42.0,1.9,travel: push-in,insert,ground,prop/vehicle,BC,sharp,zoom in+pan v,"and the couch is one inch to the left,"
+The Burglar Who Only Moved Furniture,18,42.0,43.8,1.8,travel: whip left,insert,ground,prop/vehicle,BC,sharp,zoom out+pan h,"with him still on it. By the end of the month,"
+The Burglar Who Only Moved Furniture,19,43.8,45.93,2.13,travel: pull-out,wide,high,character,MC,sharp,drift,"the couch is halfway across the living room,"
+The Burglar Who Only Moved Furniture,20,45.93,48.2,2.27,dissolve,wide,high,character,MC,sharp,zoom in+pan h,and the family can't take it anymore. They sell
+The Burglar Who Only Moved Furniture,21,48.2,52.03,3.83,hard cut,medium,low,character,MC,sharp,zoom in+pan h,"the house for half what they paid, and the buyer is him. You see, he'd sold them"
+The Burglar Who Only Moved Furniture,22,52.03,52.97,0.94,travel: whip left,wide,eye,group,MC,sharp,zoom in,that house a year earlier
+The Burglar Who Only Moved Furniture,23,52.97,54.1,1.13,travel: push-in,medium,low,character,MC,sharp,zoom in+pan h,and kept one key.
+The Burglar Who Only Moved Furniture,24,54.1,54.67,0.57,travel: push-in,close-up,low,prop/vehicle,MC,blurred,hold/drift,So all
+The Burglar Who Only Moved Furniture,25,54.67,55.13,0.46,hard cut,close-up,low,prop/vehicle,MC,blurred,hold/drift,it took
+The Burglar Who Only Moved Furniture,26,55.13,56.77,1.64,travel: pull-out,medium,high,character,TC,sharp,zoom out+pan h,was a month of sliding furniture to
+The Burglar Who Only Moved Furniture,27,56.77,58.37,1.6,travel: whip right,medium,eye,character,TC,sharp,zoom in+pan h,buy it back at half the price.
+Your Brains Secret Idea Zone,1,0,0.53,0.53,start,close-up,eye,character,MC,sharp,hold/drift,If you fall
+Your Brains Secret Idea Zone,2,0.53,3.87,3.34,travel: pull-out,wide,high,character,TC,sharp,zoom in+pan v,"asleep holding two steel balls, you might wake up a genius."
+Your Brains Secret Idea Zone,3,3.87,10.67,6.8,dissolve,wide,low,character,TC,sharp,zoom in,"You see, first, you put two metal plates on the floor, sit down right above them, and hold a steel ball in each hand. Then, you just let"
+Your Brains Secret Idea Zone,4,10.67,11.73,1.06,dissolve,insert,eye,prop/vehicle,MC,blurred,hold/drift,yourself drift off.
+Your Brains Secret Idea Zone,5,11.73,12.43,0.7,dissolve,insert,eye,prop/vehicle,MC,blurred,hold/drift,"Now, here's the"
+Your Brains Secret Idea Zone,6,12.43,17.7,5.27,dissolve,medium,eye,character,TC,sharp,pan v,"weird part. The second you fall asleep, your hands go limp, the balls smash into the plates, and the noise"
+Your Brains Secret Idea Zone,7,17.7,18.6,0.9,hard cut,medium,eye,character,TC,sharp,zoom in+pan v,jolts you awake.
+Your Brains Secret Idea Zone,8,18.6,21.17,2.57,dissolve,close-up,low,character,TC,sharp,zoom in,Sounds like the worst nap ever. But Thomas
+Your Brains Secret Idea Zone,9,21.17,23.97,2.8,travel: pull-out,medium,low,character,MC,blurred,zoom in,Edison was rumored to do it on purpose. That's because right before
+Your Brains Secret Idea Zone,10,23.97,26.97,3.0,travel: pull-out,insert,graphic,sign/text,MC,sharp,zoom in+pan v,"deep sleep, your brain hits a strange halfway state called"
+Your Brains Secret Idea Zone,11,26.97,28.33,1.36,travel: whip up,close-up,eye,character,MC,sharp,zoom in,"hypnagogia, where it"
+Your Brains Secret Idea Zone,12,28.33,31.47,3.14,dissolve,insert,top,sign/text,MC,sharp,zoom in+pan v,"starts connecting ideas it never would while you're awake. Normally,"
+Your Brains Secret Idea Zone,13,31.47,36.3,4.83,dissolve,wide,high,character,MC,blurred,zoom in,"you sink right past it and forget everything, but the crash yanks you out right in the middle of it, so"
+Your Brains Secret Idea Zone,14,36.3,39.07,2.77,dissolve,medium,low,character,MC,sharp,pan v,you wake up holding the idea instead of the balls.
+The Job Nobody Wants in Japan,1,0,0.23,0.23,start,medium,high,prop/vehicle,MC,blurred,hold/drift,It's
+The Job Nobody Wants in Japan,2,0.23,1.0,0.77,travel: push-in,close-up,high,prop/vehicle,MC,blurred,zoom in,impossible to
+The Job Nobody Wants in Japan,3,1.0,2.43,1.43,travel: whip up,wide,top,character,MC,sharp,zoom in+pan v,"get fired in Japan, but companies"
+The Job Nobody Wants in Japan,4,2.43,3.03,0.6,travel: whip down,close-up,high,prop/vehicle,MC,blurred,hold/drift,found
+The Job Nobody Wants in Japan,5,3.03,4.63,1.6,travel: whip up,medium,high,character,TC,sharp,zoom in,something way worse. Imagine
+The Job Nobody Wants in Japan,6,4.63,6.23,1.6,dissolve,wide,high,group,TC,sharp,zoom in+pan v,your boss walks you past your desk
+The Job Nobody Wants in Japan,7,6.23,7.17,0.94,travel: push-in,medium,low,character,TC,sharp,hold/drift,to a tiny room
+The Job Nobody Wants in Japan,8,7.17,7.97,0.8,travel: push-in,wide,high,sign/text,TC,sharp,hold/drift,with no computer
+The Job Nobody Wants in Japan,9,7.97,9.47,1.5,travel: push-in,wide,high,prop/vehicle,MC,sharp,zoom in+pan h,and no work. Just a
+The Job Nobody Wants in Japan,10,9.47,10.03,0.56,hard cut,insert,eye,prop/vehicle,MC,sharp,hold/drift,ticking clock
+The Job Nobody Wants in Japan,11,10.03,13.8,3.77,travel: pull-out,wide,high,character,MC,sharp,zoom out+pan h,"and a guy with his feet up, scrolling on his phone like he's on vacation. Your new"
+The Job Nobody Wants in Japan,12,13.8,16.2,2.4,dissolve,medium,low,character,MC,sharp,zoom in+pan v,"job, your boss says, is nothing. Just"
+The Job Nobody Wants in Japan,13,16.2,17.53,1.33,dissolve,wide,high,character,MC,blurred,zoom in,"sit here until 6, and you're"
+The Job Nobody Wants in Japan,14,17.53,19.27,1.74,dissolve,insert,top,prop/vehicle,MC,sharp,zoom in,"thinking, wait, I'm getting paid for"
+The Job Nobody Wants in Japan,15,19.27,20.13,0.86,travel: push-in,close-up,low,character,MC,sharp,zoom in,"this? At first,"
+The Job Nobody Wants in Japan,16,20.13,21.43,1.3,dissolve,wide,high,group,MC,sharp,zoom in,it's paradise.
+The Job Nobody Wants in Japan,17,21.43,24.47,3.04,dissolve,wide,high,group,MC,sharp,zoom in+pan h,"Then, your co -workers start staring when you walk past."
+The Job Nobody Wants in Japan,18,24.47,25.57,1.1,travel: push-in,medium,pov,prop/vehicle,MC,sharp,hold/drift,"The emails stop, and"
+The Job Nobody Wants in Japan,19,25.57,28.67,3.1,travel: whip up,wide,high,group,MC,sharp,zoom out+pan h,your old desk already has someone else's family photos on it. Every
+The Job Nobody Wants in Japan,20,28.67,29.7,1.03,dissolve,insert,eye,sign/text,MC,sharp,zoom out+pan h,"Friday, your boss pops"
+The Job Nobody Wants in Japan,21,29.7,33.37,3.67,travel: whip right,close-up,low,character,MC,sharp,zoom in,"his head in with a big smile to ask how you're enjoying your new role. Still,"
+The Job Nobody Wants in Japan,22,33.37,36.5,3.13,dissolve,medium,high,character,MC,sharp,zoom in,the guy in the corner has been doing this for three years and looks happier
+The Job Nobody Wants in Japan,23,36.5,39.57,3.07,travel: pull-out,establishing,high,prop/vehicle,MC,sharp,zoom in+pan h,"than anyone in the building. So, if they want to pay you to do"
+The Job Nobody Wants in Japan,24,39.57,41.37,1.8,dissolve,medium,high,group,MC,sharp,zoom in,"nothing, fine, you kick your feet up"
+The Job Nobody Wants in Japan,25,41.37,42.6,1.23,travel: push-in,medium,low,group,MC,sharp,zoom in,"right next to him. Then,"
+The Job Nobody Wants in Japan,26,42.6,44.43,1.83,dissolve,wide,high,character,MC,sharp,zoom in+pan h,"one Monday, you walk in, and"
+The Job Nobody Wants in Japan,27,44.43,45.23,0.8,travel: whip right,wide,high,prop/vehicle,MC,sharp,hold/drift,he's gone. His
+The Job Nobody Wants in Japan,28,45.23,47.6,2.37,hard cut,wide,high,prop/vehicle,MC,sharp,zoom in,"chair is pushed in, his desk is cleared, and"
+The Job Nobody Wants in Japan,29,47.6,48.53,0.93,travel: push-in,medium,ots,character,MC,sharp,zoom in,nobody will tell you
+The Job Nobody Wants in Japan,30,48.53,49.57,1.04,travel: push-in,insert,low,sign/text,MC,sharp,hold/drift,"where he went. You see,"
+The Job Nobody Wants in Japan,31,49.57,50.37,0.8,travel: pull-out,wide,eye,prop/vehicle,MC,sharp,zoom in+pan h,Japanese law
+The Job Nobody Wants in Japan,32,50.37,51.53,1.16,travel: push-in,insert,eye,prop/vehicle,MC,sharp,zoom in+pan h,makes it almost impossible
+The Job Nobody Wants in Japan,33,51.53,52.1,0.57,travel: whip up,close-up,low,prop/vehicle,MC,blurred,hold/drift,to fire
+The Job Nobody Wants in Japan,34,52.1,53.9,1.8,travel: pull-out,medium,low,character,MC,sharp,zoom in+pan h,"someone, but there's no law against making"
+The Job Nobody Wants in Japan,35,53.9,55.3,1.4,dissolve,medium,low,character,TC,sharp,zoom in,"them miserable. So,"
+The Job Nobody Wants in Japan,36,55.3,59.2,3.9,travel: pull-out,medium,eye,character,MC,sharp,zoom in+pan h,"they take away your work, and your friends, and just wait, because nobody can"
+The Job Nobody Wants in Japan,37,59.2,60.5,1.3,travel: push-in,wide,eye,character,MC,sharp,zoom in+pan h,do nothing forever.
