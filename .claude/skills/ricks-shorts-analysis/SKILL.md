@@ -1,46 +1,62 @@
 ---
 name: ricks-shorts-analysis
-description: Analyse or score animated story YouTube Shorts (Ricks Clips style) - edit, camera, captions, voice, characters, script - against the 14-video 10M+ baseline. Use when the user uploads Shorts and asks for analysis, "more analysis", a comparison with Ricks Clips, or a check of their own video before posting.
+description: Analyse or score animated story YouTube Shorts (Ricks Clips style) - edit, camera, captions, voice, characters, script, titles, thumbnails, variety risk - against the 14-video 10M+ baseline. Use when the user uploads Shorts and asks for analysis, "more analysis", a comparison with Ricks Clips, or a check of their own video before posting.
 ---
 
 # Ricks Clips Shorts analysis
 
-## Fast path: score a video
-```
-python analysis/tool/ricks_scorecard.py VIDEO.mp4 --title "Video title" --out analysis/scorecards
-```
-- This runs in about 2 minutes per video on CPU.
-- It writes a markdown table: each metric, the hits' range (p10–p90), and OK/CHECK with a fix hint.
-- To rebuild the baseline: `--build-baseline` followed by the 14 hit videos. This writes `analysis/tool/baseline.json`.
+## Start every request here
+1. **Read `analysis/PLAYBOOK.md` first.** It is the single source of truth: all rules, evidence levels (★★★/★★/★) and the corrections log.
+2. **Before calling a finding "new", grep the earlier reports.** In pass 13, "cuts follow the words" turned out to be already measured in `camera_moves_sync_sound.md`.
+   - Command: `grep -ril "<keyword>" analysis/*.md`
+3. When you add a pass, also:
+   - Update PLAYBOOK.md (rule, number, level).
+   - Add any correction to its log.
+   - Add measurable rules to `tool/ricks_scorecard.py`.
+4. The user writes short, simple English. Reply with a short summary, send the files, and commit and push every pass.
 
-## Deep analysis method (what worked)
-1. **Find shots with windowed change**, not frame-to-frame:
-   - Compare frame i−6 with frame i+6.
-   - Mask the caption band (y 60–80%), otherwise every caption swap looks like a cut.
-   - Classify each transition: travel (camera moving across it), cut (one-frame spike), dissolve (gradual), fade (near black/white).
-2. **Measure camera motion** with LK optical flow + `estimateAffinePartial2D` (RANSAC). Only trust frames with inliers above 0.45.
-3. **Speech**: faster-whisper `small.en` with word timestamps. Load the audio with librosa at 16 kHz and pass the array (no file path).
-4. **Loudness**: ffmpeg `ebur128`.
-5. **Captions**: in the band y 860–945 at 720p, take white text (>225) next to a dark outline (<50). A caption change is when more than 50% of mask pixels flip.
-6. **Characters and shot sizes**: label by eye from contact sheets (mid-frame of every shot). Numbers that need judgement get labelled by eye, and the labels are saved to a txt/csv.
+## Fast path: score or check a video
+```
+python analysis/tool/ricks_scorecard.py VIDEO.mp4 --title "Title" --out analysis/scorecards   # ~40 s, 36 metrics vs hits
+python analysis/tool/variety_check.py script.txt --family A --recent B,C,A                     # sameness / outcome-family check
+```
+- The 14 hits score 25–35/36 (median 31). Aim for 30+.
+- Rebuild the baseline with `--build-baseline` and the 14 hit mp4s.
+
+## Data already built (reuse it; don't recompute)
+| File | What |
+|---|---|
+| `analysis/frame_timeline/<video>.csv` | Every frame of the 14 hits: camera pan/zoom/roll, colour, light, detail, the word spoken |
+| `analysis/per_shot_from_frames.csv` | 380 shots: camera path, zoom, main colours, words |
+| `analysis/full_shot_list.csv` | Hand-labelled shot size, angle, subject (11 originals) |
+| `analysis/narrator_words_prosody.csv` | 2,961 words: pitch, loudness and length z-scores |
+| `analysis/first_3_seconds.csv` | Hook timing per video |
+| `analysis/thumbs_titles_35.csv`, `channel_compare/story_shorts.csv` | 35 story Shorts: views, titles, thumbnail features |
+| `analysis/script_language.csv`, `tool/hit_scripts.json` | Script text and language metrics |
+| Scratch (may be gone) | `/tmp/claude-0/s/*/work*/` sig_*.json, words_*.json, au_*.wav |
+
+## Methods that work
+- **Shots:** windowed change (frame i−6 vs i+6) plus a histogram, with the caption band (y 60–80%) masked. About 97–100% precise and ~95% recall, checked by eye. **Don't use PySceneDetect alone**: it misses dissolves and slow travels.
+- **Camera:** LK optical flow plus `estimateAffinePartial2D` (RANSAC). Trust frames with inliers over 0.3–0.45.
+- **Roll:** sum it over 1 s, then check the frames by eye. The 52 events found were real.
+- **Speech:** faster-whisper `small.en` with word timestamps, fed a librosa 16 kHz array.
+- **Pitch:** pYIN works, but it runs on the full mix (voice plus music). Report averages, never single words.
+- **Loudness:** ffmpeg `ebur128`.
+- **Captions:** in the band y 860–945 at 720p, take white text (>225) next to a dark outline (<50); a caption change is when more than 50% of pixels flip.
+- **Thumbnails:** `https://i.ytimg.com/vi/<id>/oar2.jpg` (vertical 1080×1920; `oardefault` sometimes returns 120×90).
+- **Characters, sets, angles, expressions:** label by eye from contact sheets and save the labels to txt/csv.
 
 ## Accuracy rules (learned the hard way)
-- **Check every automatic method against your own eyes.**
-  - Pass 9: the shot detector was checked against PySceneDetect, and every disagreement was looked at frame by frame.
-  - Result: our detector is about 97–100% precise and finds about 94–96% of shots.
-  - PySceneDetect misses most dissolves and slow travels. It also falsely fires on push-ins, paint swirls, explosions and in-shot action. **Don't use it alone on this style.**
-- **Match files by ID prefix, never by sorted position.** The uploads folder grows, and sorted indexes shift.
-- Don't claim a cause from 14 hits. Shared patterns ≠ proof. Say "hits do X", not "X makes hits".
-- **Correct yourself publicly** when a later measurement disagrees. Examples so far:
-  - "Lead wears the complementary colour" was wrong (median hue gap 39°).
-  - "Travels land on motion words" was rejected.
-  - "Whoosh on every travel" was rejected.
-- Before saving JSON, cast numpy floats to `float`, or `json.dump` fails.
-- vidIQ tools cost credits: quote the total and wait for a yes.
+- **Check every automatic result by eye** before reporting it: shots, rolls, repeats. Pass 14 thumbnails disproved two "repeat" claims from pass 12.
+- **Match files by ID prefix**, never by sorted index. Match titles after normalising the text, so apostrophes don't break the match.
+- n = 14 hits gives patterns, not causes. Hit-vs-flop tests need p values, and n = 35 rarely reaches p < 0.05. Say "hint".
+- The saliency centroid is **not** a subject tracker. Use the hand-checked head data instead.
+- Cast numpy types to `float` before `json.dump`.
+- Never name a script `dis.py`, `json.py` or any other stdlib name (that caused a circular-import crash).
+- vidIQ tools cost credits: check `vidiq_balance` (free), quote the total, and wait for a yes. The balance was 0 until 2027-01-16.
+- **Correct yourself openly** and add each correction to the PLAYBOOK log.
 
-## Where things are
-- Reports: `analysis/deep_dive_pass*.md`, `analysis/10M_FORMULA.md`, `analysis/character_*.md`.
-- Shot list: `analysis/full_shot_list.csv`.
-- Channel data: `analysis/channel_compare/`.
-- Scripts: `analysis/scripts/`.
-- Scorecard tool: `analysis/tool/`.
+## Backlog (not done yet; needs data)
+- Frame-level comparison with flops. Needs uploads: Samurai, Astronauts, Painkillers, Prisoner, Every Memory, and The Ancient Jar (the biggest hit).
+- Retention curves and swipe rate. Needs YouTube Studio exports or vidIQ credits.
+- Comment themes. Needs vidIQ credits.

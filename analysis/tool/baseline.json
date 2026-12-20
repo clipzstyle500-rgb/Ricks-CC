@@ -30,7 +30,13 @@
    "words_per_caption": 1.21,
    "caption_lag_ms": -20.0,
    "caption_within3f_pct": 80.45,
-   "dark_shot_pct": 25.0
+   "dark_shot_pct": 25.0,
+   "first_transition_s": 0.97,
+   "first_camera_move_s": 0.03,
+   "hard_cut_in_first_1s": 0,
+   "frame0_brightness_offset": 11.32,
+   "hook_sentence_end_s": 4.12,
+   "cuts_on_clause_pct": 45.16
   },
   "12f3ec2f-Why_Sailors_Carried_Storm_Oil_-_Ricks_Clips_720p__h264.mp4": {
    "duration_s": 64.57,
@@ -62,7 +68,13 @@
    "words_per_caption": 1.24,
    "caption_lag_ms": -20.0,
    "caption_within3f_pct": 77.78,
-   "dark_shot_pct": 16.13
+   "dark_shot_pct": 16.13,
+   "first_transition_s": 1.0,
+   "first_camera_move_s": 0.07,
+   "hard_cut_in_first_1s": 0,
+   "frame0_brightness_offset": 11.66,
+   "hook_sentence_end_s": 1.74,
+   "cuts_on_clause_pct": 43.33
   },
   "215bc651-The_Window_That_Breaks_Japans_Gambling_Law_-_Ricks_Clips_720p__h264.mp4": {
    "duration_s": 45.03,
@@ -94,7 +106,13 @@
    "words_per_caption": 1.34,
    "caption_lag_ms": -26.67,
    "caption_within3f_pct": 79.17,
-   "dark_shot_pct": 61.54
+   "dark_shot_pct": 61.54,
+   "first_transition_s": 1.93,
+   "first_camera_move_s": 0.03,
+   "hard_cut_in_first_1s": 0,
+   "frame0_brightness_offset": 12.64,
+   "hook_sentence_end_s": 4.24,
+   "cuts_on_clause_pct": 83.33
   },
   "2787ed52-The_Pink_Prison_Cell_Experiment_-_Ricks_Clips_720p__h264.mp4": {
    "duration_s": 65.23,
@@ -126,7 +144,13 @@
    "words_per_caption": 1.33,
    "caption_lag_ms": -26.67,
    "caption_within3f_pct": 76.97,
-   "dark_shot_pct": 3.85
+   "dark_shot_pct": 3.85,
+   "first_transition_s": 2.17,
+   "first_camera_move_s": 2.03,
+   "hard_cut_in_first_1s": 0,
+   "frame0_brightness_offset": 19.93,
+   "hook_sentence_end_s": 3.2,
+   "cuts_on_clause_pct": 32.0
   },
   "396e126c-Why_Perfect_Railroads_Dont_Work_-_Ricks_Clips_720p__h264.mp4": {
    "duration_s": 65.17,
@@ -158,7 +182,13 @@
    "words_per_caption": 1.31,
    "caption_lag_ms": -13.33,
    "caption_within3f_pct": 74.85,
-   "dark_shot_pct": 9.68
+   "dark_shot_pct": 9.68,
+   "first_transition_s": 2.27,
+   "first_camera_move_s": 0.03,
+   "hard_cut_in_first_1s": 0,
+   "frame0_brightness_offset": 14.56,
+   "hook_sentence_end_s": 3.16,
+   "cuts_on_clause_pct": 50.0
   },
   "3d7c5dfc-What_the_Grave_Bell_Really_Meant_-_Ricks_Clips_720p__h264.mp4": {
    "duration_s": 59.5,
@@ -190,7 +220,13 @@
    "words_per_caption": 1.38,
    "caption_lag_ms": -26.67,
    "caption_within3f_pct": 73.12,
-   "dark_shot_pct": 23.33
+   "dark_shot_pct": 23.33,
+   "first_transition_s": 0.6,
+   "first_camera_move_s": 0.03,
+   "hard_cut_in_first_1s": 0,
+   "frame0_brightness_offset": 5.99,
+   "hook_sentence_end_s": 2.98,
+   "cuts_on_clause_pct": 44.83
   },
   "87b20a34-This_Shape_Saved_Roller_Coasters_-_Ricks_Clips_720p__h264.mp4": {
    "duration_s": 63.17,
@@ -222,7 +258,13 @@
    "words_per_caption": 1.17,
    "caption_lag_ms": -16.67,
    "caption_within3f_pct": 73.76,
-   "dark_shot_pct": 23.08
+   "dark_shot_pct": 23.08,
+   "first_transition_s": 3.73,
+   "first_camera_move_s": 0.03,
+   "hard_cut_in_first_1s": 0,
+   "frame0_brightness_offset": 0.39,
+   "hook_sentence_end_s": 2.24,
+   "cuts_on_clause_pct": 36.0
   },
   "8c047806-Why_Cashiers_Keep_Winning_The_Lottery_-_Ricks_Clips_720p__h264.mp4": {
    "duration_s": 57.73,
@@ -254,7 +296,13 @@
    "words_per_caption": 1.27,
    "caption_lag_ms": -20.0,
    "caption_within3f_pct": 77.22,
-   "dark_shot_pct": 4.0
+   "dark_shot_pct": 4.0,
+   "first_transition_s": 1.63,
+   "first_camera_move_s": 1.03,
+   "hard_cut_in_first_1s": 0,
+   "frame0_brightness_offset": 3.86,
+   "hook_sentence_end_s": 5.58,
+   "cuts_on_clause_pct": 41.67
   },
   "95f47065-How_One_Cart_Stopped_an_Entire_Army.mp4": {
    "duration_s": 66.83,
@@ -286,7 +334,13 @@
    "words_per_caption": 1.22,
    "caption_lag_ms": -13.33,
    "caption_within3f_pct": 77.2,
-   "dark_shot_pct": 11.11
+   "dark_shot_pct": 11.11,
+   "first_transition_s": 1.3,
+   "first_camera_move_s": 0.9,
+   "hard_cut_in_first_1s": 0,
+   "frame0_brightness_offset": 13.23,
+   "hook_sentence_end_s": 9.3,
+   "cuts_on_clause_pct": 37.14
   },
   "a5e46eac-Why_the_Second_Draw_Always_Wins.mp4": {
    "duration_s": 56.07,
@@ -318,7 +372,13 @@
    "words_per_caption": 1.39,
    "caption_lag_ms": -26.67,
    "caption_within3f_pct": 80.89,
-   "dark_shot_pct": 29.63
+   "dark_shot_pct": 29.63,
+   "first_transition_s": 0.93,
+   "first_camera_move_s": 0.67,
+   "hard_cut_in_first_1s": 0,
+   "frame0_brightness_offset": 14.2,
+   "hook_sentence_end_s": 2.2,
+   "cuts_on_clause_pct": 46.15
   },
   "af379a47-The_Burglar_Who_Only_Moved_Furniture_-_Ricks_Clips_720p__h264.mp4": {
    "duration_s": 58.37,
@@ -350,7 +410,13 @@
    "words_per_caption": 1.34,
    "caption_lag_ms": -20.0,
    "caption_within3f_pct": 78.53,
-   "dark_shot_pct": 7.41
+   "dark_shot_pct": 7.41,
+   "first_transition_s": 1.8,
+   "first_camera_move_s": 0.03,
+   "hard_cut_in_first_1s": 0,
+   "frame0_brightness_offset": 18.34,
+   "hook_sentence_end_s": 5.26,
+   "cuts_on_clause_pct": 53.85
   },
   "bd1966d2-Your_Brains_Secret_Idea_Zone_-_Ricks_Clips_720p__h264.mp4": {
    "duration_s": 39.07,
@@ -382,7 +448,13 @@
    "words_per_caption": 1.36,
    "caption_lag_ms": -20.0,
    "caption_within3f_pct": 79.44,
-   "dark_shot_pct": 85.71
+   "dark_shot_pct": 85.71,
+   "first_transition_s": 0.53,
+   "first_camera_move_s": 0.03,
+   "hard_cut_in_first_1s": 0,
+   "frame0_brightness_offset": 4.63,
+   "hook_sentence_end_s": 3.6,
+   "cuts_on_clause_pct": 38.46
   },
   "dc1c5a3c-Why_Humans_Cant_Pick_Random_Numbers.mp4": {
    "duration_s": 47.1,
@@ -414,7 +486,13 @@
    "words_per_caption": 1.16,
    "caption_lag_ms": -20.0,
    "caption_within3f_pct": 79.02,
-   "dark_shot_pct": 0.0
+   "dark_shot_pct": 0.0,
+   "first_transition_s": 0.37,
+   "first_camera_move_s": 0.07,
+   "hard_cut_in_first_1s": 0,
+   "frame0_brightness_offset": 7.17,
+   "hook_sentence_end_s": 3.38,
+   "cuts_on_clause_pct": 73.33
   },
   "e38d13df-The_Job_Nobody_Wants_in_Japan_-_Ricks_Clips_720p__h264.mp4": {
    "duration_s": 60.5,
@@ -446,7 +524,13 @@
    "words_per_caption": 1.22,
    "caption_lag_ms": -20.0,
    "caption_within3f_pct": 74.59,
-   "dark_shot_pct": 8.11
+   "dark_shot_pct": 8.11,
+   "first_transition_s": 0.23,
+   "first_camera_move_s": 0.03,
+   "hard_cut_in_first_1s": 0,
+   "frame0_brightness_offset": 20.81,
+   "hook_sentence_end_s": 4.22,
+   "cuts_on_clause_pct": 50.0
   }
  },
  "baseline": {
@@ -599,6 +683,36 @@
    "p10": 3.9,
    "median": 13.62,
    "p90": 51.97
+  },
+  "first_transition_s": {
+   "p10": 0.42,
+   "median": 1.15,
+   "p90": 2.24
+  },
+  "first_camera_move_s": {
+   "p10": 0.03,
+   "median": 0.03,
+   "p90": 0.99
+  },
+  "hard_cut_in_first_1s": {
+   "p10": 0.0,
+   "median": 0.0,
+   "p90": 0.0
+  },
+  "frame0_brightness_offset": {
+   "p10": 4.09,
+   "median": 12.15,
+   "p90": 19.45
+  },
+  "hook_sentence_end_s": {
+   "p10": 2.21,
+   "median": 3.49,
+   "p90": 5.48
+  },
+  "cuts_on_clause_pct": {
+   "p10": 36.34,
+   "median": 44.99,
+   "p90": 67.49
   }
  }
 }

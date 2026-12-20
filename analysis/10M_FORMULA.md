@@ -1,5 +1,7 @@
 # The 10M-view formula: what all 14 videos have in common
 
+> **Superseded by `PLAYBOOK.md`**, which merges this file with passes 8–15, the outside research and all corrections. This file is kept as the original pass.
+
 All 14 Shorts have **10M+ views**. This file keeps only the patterns that hold in **almost every one of them**, counted out of 14 and ranked by how consistent they are. Use it as the checklist for a new video.
 
 > **Important limit.** Every video here is a hit, so this shows what the hits **share**. It does not prove *why* they hit. A rule found in all 14 could also be true of this channel's low-view videos. To prove which rules matter, compare against the channel's weaker Shorts (for example under 1M views). The rules most likely to matter are the ones that break viewer attention when missing: the hook, captions, pacing and the ending.
@@ -38,7 +40,7 @@ All 14 Shorts have **10M+ views**. This file keeps only the patterns that hold i
 ## C. Rules followed by about 10–11 of 14
 | # | Rule | Count |
 |---|---|---|
-| 24 | **The last line echoes the hook's key noun** (a loop for the replay) | ~11/14 |
+| 24 | **The last line echoes the hook's key noun** (a payoff callback; it is *not* a seamless loop, and no source shows replays help ranking, see pass 10 and the research report) | ~11/14 |
 | 25 | The real fact or term is held back until about 65–80% of the runtime | 11/14 (exceptions: Grave Bell gives context early, Random Numbers explains at 23%, Brain at 59%) |
 | 26 | The twist is about a character (the mocker loses, or a hidden motive) | ~10/14 |
 | 27 | Payoff line at about 91% of the runtime | 11/14 |

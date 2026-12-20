@@ -39,6 +39,8 @@
 - Expression peaks twice: at the **hook** and at the **twist**.
 
 ## 4. What the cuts follow
+
+> **Note (consistency check):** the earlier report `camera_moves_sync_sound.md` already measured this in more detail, by transition type. Cuts and dissolves land on sentence starts 2.5× more than chance (median offset 0.00 s), while camera travels run mid-sentence. The +0.1 s offset below mixes all transition types, and a travel's timestamp is the peak of its motion, so it reads slightly late. Both results agree: the edit follows the voice.
 | Test | Result |
 |---|---|
 | Transition on a **music beat** (within 15% of a beat) | 32.5% vs 30.2% random, **p = 0.43, no sync** |

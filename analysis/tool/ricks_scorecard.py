@@ -148,6 +148,16 @@ def metrics(path, title=None):
         so_count=toks.count('so'), you_see=len(re.findall(r'you see', text.lower())), grade_level=float(fk),
         caption_on_pct=100*on, words_per_caption=len(W)/max(1, len(ev)), caption_lag_ms=1000*float(np.median(lag)),
         caption_within3f_pct=100*float(np.mean(abs(lag) <= 3/fps)), dark_shot_pct=100*float(np.mean(shotL < 35)))
+    # --- first 3 seconds and cut timing (passes 13 and 15)
+    spd = np.array([np.hypot(r['tx'], r['ty']) + abs(r['scale']-1)*90 if r['inl'] > 0.3 else 0 for r in R])
+    mvf = np.where(spd > 0.8)[0]
+    clause = np.array([w['s'] for i, w in enumerate(W) if i == 0 or re.search(r'[.!?,;]$', W[i-1]['w'])])
+    tt = np.array([t['t'] for t in E['trans']])
+    se = next((i for i, w in enumerate(W) if re.search(r'[.!?]$', w['w'])), len(W)-1)
+    M.update(first_transition_s=float(tt[0]) if len(tt) else dur, first_camera_move_s=float(mvf[0]/fps) if len(mvf) else dur,
+             hard_cut_in_first_1s=int(sum(1 for t in E['trans'] if t['t'] < 1 and t['kind'] == 'cut')),
+             frame0_brightness_offset=float(abs(L[0]-L.mean())), hook_sentence_end_s=float(W[se]['e']),
+             cuts_on_clause_pct=100*float(np.mean([np.min(abs(clause-t)) < 0.3 for t in tt])) if len(tt) else 0.)
     if title:
         M['title_the_x_that'] = int(bool(re.match(r'^(the|this|how one)\b.*\b(that|who)\b', title.lower())))
         M['title_why'] = int(title.lower().startswith('why'))
@@ -156,7 +166,7 @@ def metrics(path, title=None):
 
 # ---------------------------------------------------------------- report
 # slack added to ranges that 14 videos make unrealistically tight
-TOL = {'talk_starts_s': 0.3, 'caption_on_pct': 2, 'loudness_lufs': 0.7, 'end_after_last_word_s': 0.15,
+TOL = {'first_camera_move_s': 0.5, 'hard_cut_in_first_1s': 0, 'first_transition_s': 0.3, 'talk_starts_s': 0.3, 'caption_on_pct': 2, 'loudness_lufs': 0.7, 'end_after_last_word_s': 0.15,
        'pace_flatness': 0.05, 'longest_pause_s': 0.1, 'caption_lag_ms': 20, 'caption_within3f_pct': 5, 'words_per_caption': 0.1,
        'words_per_s': 0.15, 'voice_pitch_hz': 10}
 HINT = {
@@ -169,7 +179,9 @@ HINT = {
  'first_sentence_words': 'short first sentence', 'caption_on_pct': 'caption always on', 'words_per_caption': '1-2 words per caption',
  'caption_lag_ms': 'caption lands on the word', 'shots': 'hits use about 27 shots', 'you_count': 'talk to the viewer at least once ("you")',
  'you_see': 'hits say "You see" about once before the explanation', 'grade_level': 'keep words simple (grade 5-7)',
- 'hook_avg_shot_s': 'hook cuts fastest (~1.6-1.8 s)', 'dark_shot_pct': 'use some night/dark shots for contrast', 'so_count': 'many "So," starts = filler (flop Samurai had 6)'}
+ 'hook_avg_shot_s': 'hook cuts fastest (~1.6-1.8 s)', 'dark_shot_pct': 'use some night/dark shots for contrast', 'first_transition_s': 'first scene change at ~1 s (travel or dissolve)', 'first_camera_move_s': 'camera moves from frame 1',
+ 'hard_cut_in_first_1s': 'no hard cut in the first second', 'frame0_brightness_offset': 'frame 0 clearly brighter or darker than the rest',
+ 'hook_sentence_end_s': 'finish the hook sentence by ~3.5-4 s', 'cuts_on_clause_pct': 'change picture on new sentences/clauses', 'so_count': 'many "So," starts = filler (flop Samurai had 6)'}
 
 def report(M, base, title, path):
     out = [f'# Scorecard: {os.path.basename(path)}', '' if not title else f'Title: **{title}**', '',
@@ -184,7 +196,7 @@ def report(M, base, title, path):
         ok = lo - 1e-9 <= v <= hi + 1e-9; n += 1; fails += (not ok)
         out.append(f"| {k} | {v} | {lo} - {hi} | {md} | {'OK' if ok else 'CHECK'} {'' if ok else '- ' + HINT.get(k, '')} |")
     out.insert(3, f'**Style match: {n-fails}/{n} metrics inside the range of the 14 hits.**  ')
-    out.insert(4, 'The 14 hits themselves score 20-29/30 (median 26). Inside the range means "made like the hits"; it does not guarantee views.\n')
+    out.insert(4, 'The 14 hits themselves score 25-35/36 (median 31). Inside the range means "made like the hits"; it does not guarantee views.\n')
     return '\n'.join(out)
 
 if __name__ == '__main__':

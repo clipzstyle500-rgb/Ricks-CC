@@ -1,8 +1,8 @@
 # Scorecard: 95f47065-How_One_Cart_Stopped_an_Entire_Army.mp4
 Title: **How One Cart Stopped an Entire Army**
 
-**Style match: 24/30 metrics inside the range of the 14 hits.**  
-The 14 hits themselves score 20-29/30 (median 26). Inside the range means "made like the hits"; it does not guarantee views.
+**Style match: 29/36 metrics inside the range of the 14 hits.**  
+The 14 hits themselves score 25-35/36 (median 31). Inside the range means "made like the hits"; it does not guarantee views.
 
 | Metric | This video | Hits range (p10-p90) | Hits median | |
 |---|---|---|---|---|
@@ -36,6 +36,12 @@ The 14 hits themselves score 20-29/30 (median 26). Inside the range means "made 
 | caption_lag_ms | -13.33 | -46.67 - 5.67 | -20.0 | OK  |
 | caption_within3f_pct | 77.2 | 69.01 - 85.15 | 77.5 | OK  |
 | dark_shot_pct | 11.11 | 3.9 - 51.97 | 13.62 | OK  |
+| first_transition_s | 1.3 | 0.12 - 2.54 | 1.15 | OK  |
+| first_camera_move_s | 0.9 | -0.47 - 1.49 | 0.03 | OK  |
+| hard_cut_in_first_1s | 0 | 0.0 - 0.0 | 0.0 | OK  |
+| frame0_brightness_offset | 13.23 | 4.09 - 19.45 | 12.15 | OK  |
+| hook_sentence_end_s | 9.3 | 2.21 - 5.48 | 3.49 | CHECK - finish the hook sentence by ~3.5-4 s |
+| cuts_on_clause_pct | 37.14 | 36.34 - 67.49 | 44.99 | OK  |
 
 ## Transcript
 

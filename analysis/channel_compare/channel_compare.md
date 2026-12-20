@@ -93,7 +93,7 @@ What is different from the hits:
 3. **Never repeat a premise within about 2 weeks.** Same plot, new skin = a flop (Samurai after Cart).
 4. **Alternate "so" and "but".** No more than about 3 sentences starting with "So" per video.
 5. **End with a spoken result plus irony,** not a cliffhanger.
-6. **Post often.** The 10M run happened during near-daily posting. (This is a correlation, not proven cause.)
+6. **Post often, but for more chances, not for the algorithm.** The 10M run happened during near-daily posting. YouTube's Shorts lead says frequency itself is not rewarded (research report), so more uploads only means more chances at a hit.
 7. Watch for comment spikes on low-view videos. A high comment rate with low likes is a sign the facts are being disputed.
 
 ## 6. Limits
