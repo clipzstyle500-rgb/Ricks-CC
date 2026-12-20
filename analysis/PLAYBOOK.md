@@ -159,3 +159,9 @@ This file merges all 15 analysis passes, the outside research report and every c
 - Turn: 1 tilted (about 12 degrees), smeared in-between frame, then hold the new pose (pupils to the side, face slid about 0.14 head widths) while the camera pushes and pans.
 - Shots here join with 3-4 frame cross-dissolves.
 - Rebuild gap list (what makes the hits look rich): sharp mid-ground props, foreground layers in front of the character, soft 3D lighting on the character, fine grain, props in the hands. Check with scripts/reverse_check.py.
+
+## Face light and camera (pass 21, 87 verified face shots)
+- Faces stay bright (L about 91) even when the scene is dark (L about 49). The light TINTS the white head, from warm (b up to +26) to violet or blue night. There is no shading on the face.
+- The tone is fixed inside a shot (0.6 L change) and jumps at cuts: median ΔE 8-11, and 27% of cuts are above 15, even in the same location. Big warm/cold flips mark story turns.
+- The face sits near the centre, a little high (x 0.50, y 0.44). It grows about +17% through the shot (push-in). The camera follows or pushes, and is almost never locked.
+- Milo presets: my_character/face_light_presets.json (neutral day, soft warm, warm lamp, violet night, cool blue).

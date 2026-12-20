@@ -80,11 +80,11 @@ def face(d, X, cy, D, eyes='half', look=0.0, brow=0.0, brow_tilt=0.0, mouth='lin
         d.arc([mx - Dm * 0.02, my - Dm * 0.06, mx + Dm * 0.09 * mw, my + Dm * 0.02], 20, 140, fill=K, width=sw + 1)
 
 
-def head_layer(D, pose, c=COST):
+def head_layer(D, pose, c=COST, fill=None):
     """Head + hat on its own RGBA layer, rotated about the neck. Returns (layer, neck point inside layer)."""
     S = int(D * 2.6); X = S / 2; cy = S * 0.55
     L = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(L)
-    hs.draw_head(d, X, cy, D, DOME, face=False)
+    hs.draw_head(d, X, cy, D, DOME, face=False, **({'fill': fill} if fill else {}))
     face(d, X, cy + D * 0.03, D * 0.95, **{k: v for k, v in pose.items() if k not in ('tilt', 'arm_l', 'arm_r')})
     wd.hat(d, X, cy - DOME[2] * D, D, c['hat'], c)
     neck = (X, cy + DOME[3] * D)

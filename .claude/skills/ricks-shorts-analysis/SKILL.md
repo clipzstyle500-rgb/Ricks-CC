@@ -70,3 +70,6 @@ python analysis/tool/frame_check.py scene.png                                   
 ## Face animation check (pass 20)
 Use scripts/face_tracking.py (median-smoothed head path) for head position, scale and face slide only. **Check mouth and eye timing by eye, frame by frame**: the auto tracker under-counts talking by about half and once faked "talking" from detector jumps. Hit targets: the talking mouth changes almost every frame (about 16 per second, 6 shapes); a 3-frame blink hides an instant expression swap; a turn is 1 tilted in-between frame, then a hold with a camera push.
 To test a recipe, rebuild a real shot with scripts/reverse_check.py and compare frame_check scores and colour-layout ΔE side by side.
+
+## Face light check (pass 21)
+Run scripts/shot_light_camera.py, then verify the detected heads by eye on crops (the detector also catches bells, windows and lamps). The white head shows the shot's light colour. Hit targets: face L 85-97 whatever the scene brightness; one tint per shot; tone jumps at cuts (27% of cuts above ΔE 15); no face shading; face at x 0.50, y 0.44; +17% push per shot.

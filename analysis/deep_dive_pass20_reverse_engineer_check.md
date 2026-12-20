@@ -45,7 +45,7 @@ After the fix, the automatic tracker still under-counts talking (8/s against 15.
 **What is still missing to make it look like the hits (the "secret sauce" left):**
 1. **A real set with sharp mid-ground props:** counter, lottery boards, posters, lamp. The background is blurred, but the props near the character are sharp. This is the hard-edge gap.
 2. **Foreground layers in front of the character:** the counter and the bait sign hide the body in the wide shot. Our Milo stands in the open with his legs showing.
-3. **Soft 3D lighting on the character:** a gradient on the head and body, plus warm light from the lamp. This is the smooth-gradient gap in the close-up.
+3. *(Corrected in pass 21: the face is NOT shaded. It gets a flat tint per shot, so the gap is the per-shot light colour on the head plus some gradient on the body.)* **Soft 3D lighting on the character:** a gradient on the head and body, plus warm light from the lamp. This is the smooth-gradient gap in the close-up.
 4. **Fine grain:** about 0.5 noise std. Ours is too clean.
 5. **Props in the hands:** the ticket, the fishing reel. The arm poses change with them.
 
