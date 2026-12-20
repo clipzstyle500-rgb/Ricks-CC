@@ -23,7 +23,7 @@
 | Measure | Median (range) |
 |---|---|
 | Camera starts moving | **33 ms, on frame 1** (9/14); the rest within 0.7–2 s |
-| First transition | **1.15 s** (0.23–3.73 s); 13/14 are camera travels or dissolves, none a hard cut |
+| First transition | **1.15 s** (0.23–3.73 s); 14/14 are camera travels (12) or dissolves (2), none a hard cut |
 | Words before the first transition | 4.5 (1–15) |
 | Transitions in the first 3 s | 1.5 (0–3) |
 | Share of the first 3 s with the camera moving | 58% |
