@@ -32,12 +32,10 @@ The deep research found YouTube can demonetize a whole channel for templated vid
 |---|---|---|---|
 | Why Cashiers Keep Winning The Lottery (14.4M) | He Could Spot Winning Tickets Just by Looking | 2 days | **6.9M (−52%)** |
 | How One Cart Stopped an Entire Army (11.6M) | Why Samurai Feared The Flying Thunder | 6 days | **1.9M (−84%)** |
-| The Instinct That Makes You Crash (tree; 14.7M) | The Strangest Tree of World War I | 3 weeks | **0.5M** |
 
-- Every clear repeat did much worse than the original. **Caveat:** all 5 videos after Nov 15 got ≤1.9M whatever their topic, so a channel-wide drop overlaps with this.
-- **An opposite case to check:** "This Tree Hates You" (Oct 10: 69 s, vague title, **1.1M**) may be an early version of the tree story that became "The Instinct That Makes You Crash" (Nov 15: 60 s, "The X That" title, **14.7M**).
-  - If true, a remake with a new title and a shorter cut turned a flop into a hit.
-  - I couldn't confirm it: vidIQ credits are 0 until Jan 16. **Upload "This Tree Hates You" and I will compare the two frame by frame.**
+- Both clear repeats did much worse than the original.
+- **Correction (pass 14):** I first listed "The Strangest Tree of World War I" as a repeat of the Instinct tree story. Its thumbnail shows soldiers in a trench, so it is a different story with only the word "tree" in common. I removed it. **Caveat:** all 5 videos after Nov 15 got ≤1.9M whatever their topic, so a channel-wide drop overlaps with this.
+- **Correction (pass 14):** I had guessed "This Tree Hates You" (1.1M) was an early version of the Instinct tree story. Its thumbnail shows a crying character on a beach, which looks like a poison-tree story, not the road tree. That hypothesis is dropped.
 
 ## 4. The channel-wide drop after Nov 15
 | | Videos | Median views |
@@ -72,4 +70,4 @@ python analysis/tool/variety_check.py my_script.txt --family A --recent B,A,C,D,
 3. **Era and setting:** the closest-palette pair shows that two desert/western stories in a row look alike.
 4. **Lead character design:** give each lead a distinct silhouette (hat, body shape, colour) so the shared base model is less obvious.
 5. **Never copy a premise or mechanism within a month.** Repeats lost 52–84%.
-6. **Remaking a flop is fine if you change it:** a new title in the "The X That…" form, cut to 60–65 s, and a sharper hook. Confirm with the tree pair first.
+6. Remaking a flop with a new title and a 60–65 s cut is untested; there is no confirmed example yet.
