@@ -165,6 +165,82 @@ def character(img, cx, feet, head_d, outfit, cap, skin=(250, 220, 190), arms=(20
     return dict(head=(cx, hy / S, head_d), hands=[(x / S, y / S) for x, y in hands])
 
 
+# ---------------- B2. the measured base body of the hits (pass 7 face geometry, character_deep_dive) ----------------
+def roundhead(img, cx, feet, head_d, jacket, hat, arm_l=(150, 1.0), arm_r=(-60, 0.8), leg_spread=0.18, mouth='flat'):
+    """Big round white head, half-lid oval eyes (0.315 apart, 42% down), short brows, no nose,
+    small torso (~0.45 head wide), thin black stick limbs, outline ~5% of head width.
+    arm = (angle in degrees, length in head widths). Returns head box and hand positions."""
+    S = 2; hd = head_d * S; ol = max(4, int(hd * 0.05)); K = (22, 20, 22)
+    lay = Image.new('RGBA', (W * S, H * S), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    X, Fy = cx * S, feet * S
+    leg_len, tor_h, tor_w = hd * 0.78, hd * 0.8, hd * 0.46
+    hip = Fy - leg_len; ty0 = hip - tor_h
+    r = hd / 2; hy = ty0 - r * 0.72                           # head overlaps the top of the torso (no neck)
+    stick = max(3, int(hd * 0.045))
+    for sx in (-1, 1):                                        # stick legs + small dark shoes
+        fx = X + sx * hd * leg_spread
+        d.line([(X + sx * tor_w * 0.22, hip - 4), (fx, Fy - hd * 0.04)], fill=K, width=stick)
+        d.ellipse([fx - hd * 0.09 + (sx > 0) * hd * 0.03, Fy - hd * 0.08, fx + hd * 0.09 + (sx > 0) * hd * 0.03, Fy + hd * 0.02], fill=K)
+    hands = []
+    for sx, (ang, ln) in ((-1, arm_l), (1, arm_r)):           # stick arms with a small round hand
+        x0, y0 = X + sx * tor_w * 0.42, ty0 + tor_h * 0.2
+        x1, y1 = x0 + math.cos(math.radians(ang)) * ln * hd * 0.75, y0 - math.sin(math.radians(ang)) * ln * hd * 0.75
+        d.line([(x0, y0), (x1, y1)], fill=K, width=stick)
+        rr = hd * 0.045; d.ellipse([x1 - rr, y1 - rr, x1 + rr, y1 + rr], fill=K); hands.append((x1 / S, y1 / S))
+    d.rounded_rectangle([X - tor_w / 2, ty0, X + tor_w / 2, hip + hd * 0.04], hd * 0.12, fill=jacket, outline=K, width=ol)
+    d.line([(X, ty0 + hd * 0.1), (X, hip)], fill=tuple(int(c * 0.7) for c in jacket), width=max(2, ol // 2))   # zip
+    d.polygon([(X - tor_w * 0.32, ty0 + 2), (X, ty0 + hd * 0.16), (X + tor_w * 0.32, ty0 + 2)], fill=tuple(int(c * 0.82) for c in jacket), outline=K)
+    d.ellipse([X - r, hy - r, X + r, hy + r], fill=(246, 246, 242), outline=K, width=ol)
+    ey = hy - r + 0.42 * hd; ew, eh = 0.17 * hd, 0.17 * hd
+    for sx in (-1, 1):
+        ex = X + sx * 0.1575 * hd
+        d.chord([ex - ew / 2, ey - eh / 2, ex + ew / 2, ey + eh / 2], 0, 180, fill=(38, 34, 36))      # lower half = half-lid eye
+        d.line([(ex - ew * 0.62, ey), (ex + ew * 0.62, ey)], fill=K, width=max(3, int(ol * 0.8)))    # flat lid line
+        by = ey - 0.115 * hd
+        d.arc([ex - ew * 0.65, by - hd * 0.04, ex + ew * 0.65, by + hd * 0.06], 200, 340, fill=K, width=max(3, int(ol * 1.1)))  # brow
+    if mouth == 'flat':
+        d.line([(X - hd * 0.05, hy + r * 0.45), (X + hd * 0.06, hy + r * 0.42)], fill=K, width=max(3, ol // 2))
+    if hat:                                                   # knit beanie with a folded band
+        d.chord([X - r * 0.98, hy - r * 1.12, X + r * 0.98, hy - r * 0.05], 180, 360, fill=hat, outline=K, width=ol)
+        d.rounded_rectangle([X - r * 0.97, hy - r * 0.78, X + r * 0.97, hy - r * 0.56], hd * 0.05, fill=tuple(int(c * 0.8) for c in hat), outline=K, width=ol)
+        for k in range(-4, 5):
+            d.line([(X + k * r * 0.2, hy - r * 0.76), (X + k * r * 0.2, hy - r * 0.58)], fill=tuple(int(c * 0.6) for c in hat), width=max(2, ol // 3))
+    a = np.asarray(lay.resize((W, H), Image.LANCZOS), np.float32) / 255
+    paint(img, a[..., 3], a[..., :3])
+    return dict(head=(cx, hy / S, head_d), hands=hands)
+
+
+def scene_clock_roundhead():
+    """Same clock-tower scene, with the measured base body of the hits."""
+    global haze_col
+    img = np.zeros((H, W, 3), np.float32); haze_col = C(1.0, 0.78, 0.5)
+    sky(img, C(0.85, 0.45, 0.28), C(1.0, 0.84, 0.64), 1200)
+    paint(img, ellipse_mask(190, 1080, 95, 95), C(1.6, 1.4, 1.0))
+    for x0, w, h in [(0, 200, 330), (170, 160, 260), (820, 260, 380), (960, 140, 250)]:
+        box(img, x0, 1350 - h, x0 + w, 1400, 30, 15, C(0.55, 0.3, 0.25), haze=0.55, top=False)
+    ground = poly_mask([(0, 1400), (W, 1400), (W, H), (0, H)])
+    paint(img, ground, shade(C(0.62, 0.38, 0.28), vgrad(1400, H, 0.2, -0.35), pool(330, 1450, 500, 120, 0.25)))
+    ink_lines(img, ground, 260, 50, 0, 15, dark=0.6, seed=3)
+    cast_shadow(img, [(400, 1400), (790, 1400), (1080, 1700), (1080, 1900), (700, 1900)], 0.4)
+    box(img, 330, 330, 760, 1430, 110, 45, C(0.72, 0.4, 0.3), light='left', lines=140, seed=5)
+    paint(img, poly_mask([(320, 335), (545, 120), (770, 335)]), shade(C(0.35, 0.22, 0.3), hgrad(320, 770, 0.25, -0.3)))
+    paint(img, poly_mask([(545, 120), (870, 290), (770, 335)]), shade(C(0.35, 0.22, 0.3), -0.45 * np.ones((H, W), np.float32)))
+    sphere(img, 545, 560, 175, C(0.4, 0.26, 0.22), k=0.3)
+    sphere(img, 545, 560, 150, C(1.0, 0.93, 0.78), lx=-0.6, ly=-0.4, k=0.45)
+    for a in range(0, 360, 30):
+        ca, sa = math.cos(math.radians(a)), math.sin(math.radians(a))
+        cv2.line(img, (int(545 + ca * 120), int(560 + sa * 120)), (int(545 + ca * 140), int(560 + sa * 140)), (0.15, 0.1, 0.1), 7, cv2.LINE_AA)
+    pose = dict(jacket=(214, 160, 52), hat=(52, 70, 120), arm_l=(158, 1.05), arm_r=(-70, 0.75))
+    hx, hy = roundhead(np.zeros_like(img), 720, 1000, 230, **pose)['hands'][0]
+    a = math.atan2(hy - 560, hx - 545); tip = (int(545 + math.cos(a) * 140), int(560 + math.sin(a) * 140))
+    cv2.line(img, (545, 560), (480, 470), (0.12, 0.08, 0.08), 16, cv2.LINE_AA)
+    cv2.line(img, (545, 560), tip, (0.12, 0.08, 0.08), 11, cv2.LINE_AA)
+    paint(img, ellipse_mask(545, 560, 16, 16), C(0.12, 0.08, 0.08))
+    box(img, 300, 1000, 820, 1045, 110, 45, C(0.62, 0.45, 0.38), lines=10, seed=9)
+    roundhead(img, 720, 1000, 230, **pose)
+    return caption(finish(img, warm=0.015), "He moved it back"), 'clock_roundhead'
+
+
 # ---------------- C. finish ----------------
 def finish(img, bloom=0.55, vig=0.32, warm=0.05, cool=0.05, grain=0.9):
     x = np.clip(img, 0, 1.6)
@@ -277,5 +353,5 @@ def scene_well():
 if __name__ == '__main__':
     out = sys.argv[1] if len(sys.argv) > 1 else '.'
     os.makedirs(out, exist_ok=True)
-    for fn in (scene_clock, scene_lantern, scene_well):
+    for fn in ([globals()[a] for a in sys.argv[2:]] or (scene_clock, scene_lantern, scene_well, scene_clock_roundhead)):
         im, name = fn(); p = os.path.join(out, f'scene_{name}.png'); im.save(p); print(p)
