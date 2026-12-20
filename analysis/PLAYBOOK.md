@@ -97,6 +97,8 @@ This file merges all 15 analysis passes, the outside research report and every c
 | Lifted blacks (p1 ≈ 18), almost no clipping; ~19% dark shots, blue-shifted | — | ★★ |
 | No colour-matched cuts needed; each shot should look clearly new | — | ★★ |
 
+| How the image is built: lit 3D set (49% smooth gradients) + flat 2D outlined characters + mild bloom, vignette, warm/cool grade, no grain. Check a frame with `tool/frame_check.py` (hits 7–11/12) | pass 16 | ★★ |
+
 ## 8. Characters
 | Rule | Number | Level |
 |---|---|---|

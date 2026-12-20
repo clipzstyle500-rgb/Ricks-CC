@@ -19,7 +19,9 @@ description: Analyse or score animated story YouTube Shorts (Ricks Clips style) 
 ```
 python analysis/tool/ricks_scorecard.py VIDEO.mp4 --title "Title" --out analysis/scorecards   # ~40 s, 36 metrics vs hits
 python analysis/tool/variety_check.py script.txt --family A --recent B,C,A                     # sameness / outcome-family check
+python analysis/tool/frame_check.py scene.png                                                 # one still/frame vs 343 hit shots (12 render checks)
 ```
+- frame_check: real hit frames score 7–11/12; a flat 2D drawing scored 6 (no 3D shading). Recalibrate with `--calibrate per_shot_from_frames.csv *.mp4`.
 - The 14 hits score 25–35/36 (median 31). Aim for 30+.
 - Rebuild the baseline with `--build-baseline` and the 14 hit mp4s.
 
@@ -36,6 +38,7 @@ python analysis/tool/variety_check.py script.txt --family A --recent B,C,A      
 | Scratch (may be gone) | `/tmp/claude-0/s/*/work*/` sig_*.json, words_*.json, au_*.wav |
 
 ## Methods that work
+- **Render forensics** (`scripts/render_forensics.py`): gradient classes, outline-vs-head-size, bloom ring, radial vignette, split toning. Results are in pass 16.
 - **Shots:** windowed change (frame i−6 vs i+6) plus a histogram, with the caption band (y 60–80%) masked. About 97–100% precise and ~95% recall, checked by eye. **Don't use PySceneDetect alone**: it misses dissolves and slow travels.
 - **Camera:** LK optical flow plus `estimateAffinePartial2D` (RANSAC). Trust frames with inliers over 0.3–0.45.
 - **Roll:** sum it over 1 s, then check the frames by eye. The 52 events found were real.
