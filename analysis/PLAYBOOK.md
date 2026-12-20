@@ -153,8 +153,9 @@ This file merges all 15 analysis passes, the outside research report and every c
 | 11 | Camera shake 0.025 px | Measured at 180 px width (≈0.1 px at 720p). The earlier report said ~0.3 px with another method. Both mean "no shake" |
 
 
-## Face animation (pass 19, measured frame by frame)
-- Talking: mouth drawing changes every 2-4 frames at 30 fps (about 4 shape changes per second, up to 12), 6-8 shapes, no tweens.
-- Blinks are rare and 1-4 frames long; squints are used as acting beats.
-- Fake 3D turn: pupils lead by 1 frame, features slide about 0.12-0.15 head widths over about 5 frames, far eye shrinks, head tilts 8-15 degrees, then hold.
-- The camera keeps pushing 20-40% per shot so held faces never look frozen. Milo rig: scripts/milo_animation.py.
+## Face animation (pass 20, every frame labelled by eye; replaces the pass 19 numbers)
+- Talking: the mouth swaps almost every frame at 30 fps (median hold 1 frame, about 16 changes/s, 6 shapes: line, flat slot, teeth, open, big open, small). It looks audio-driven, so use automatic lip sync.
+- Not talking: the expression is held 7-12+ frames, then swaps instantly. A 3-frame blink (squint, closed, squint) hides the swap.
+- Turn: 1 tilted (about 12 degrees), smeared in-between frame, then hold the new pose (pupils to the side, face slid about 0.14 head widths) while the camera pushes and pans.
+- Shots here join with 3-4 frame cross-dissolves.
+- Rebuild gap list (what makes the hits look rich): sharp mid-ground props, foreground layers in front of the character, soft 3D lighting on the character, fine grain, props in the hands. Check with scripts/reverse_check.py.

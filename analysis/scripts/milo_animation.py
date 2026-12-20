@@ -6,8 +6,9 @@ Fake-3D tricks measured in the hits, all done on a FLAT head:
   2. head tilt   - the whole head (hat/hair included) rotates 8-15 deg around the neck
   3. eye look    - pupils move to the side the head turns to, one frame BEFORE the slide
   4. camera push - the head scale grows 20-40 % across a shot
-Timings: mouth drawing held 3 frames at 30 fps (~10 drawings/s), blink = half/closed/closed/half (4 frames),
-turn = 5 frames eased, then held."""
+Timings (corrected in pass 20 from frames labelled by eye): talking mouth swaps almost every frame
+(median hold 1 frame, about 16 changes/s, 6 shapes); blink = squint/closed/squint (3 frames) and hides an instant
+expression swap; a turn is a 1-frame tilted in-between, then the new pose is held while the camera pushes in."""
 import math, os, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -16,11 +17,11 @@ import character_kit as ck, head_shapes as hs, wardrobe as wd
 
 K = ck.K; DOME = wd.DOME; SS = 2
 COST = [c for c in wd.COSTUMES if c['name'] == 'Everyday Milo'][0]
-MOUTH = ['line', 'small', 'open', 'wide', 'teeth', 'O', 'smile', 'smirk']
+MOUTH = ['line', 'flat', 'small', 'open', 'big', 'wide', 'teeth', 'O', 'smile', 'smirk']
 EYES = ['half', 'open', 'closed', 'happy', 'squint']
 
 
-def face(d, X, cy, D, eyes='half', look=0.0, brow=0.0, brow_tilt=0.0, mouth='line', slide=0.0):
+def face(d, X, cy, D, eyes='half', look=0.0, brow=0.0, brow_tilt=0.0, mouth='line', slide=0.0, brows='flat'):
     """slide: -0.3..0.3 head widths (fake turn). look: pupil shift -1..1. brow: + raises. brow_tilt: + angry V."""
     ol = max(3, int(D * 0.05)); lw = max(3, int(D * 0.04))
     fx = X + slide * D; sq = 1 - abs(slide) * 0.9               # features squeeze toward the edge
@@ -30,10 +31,12 @@ def face(d, X, cy, D, eyes='half', look=0.0, brow=0.0, brow_tilt=0.0, mouth='lin
         k = 1 - (abs(slide) * 1.5 if far else 0)
         ex = fx + s * sp; w, h = ew * k, eh
         px = look * w * 0.25
-        if eyes == 'half':
+        if eyes in ('look_r', 'look_l'): px = (1 if eyes == 'look_r' else -1) * w * 0.25; eyes_ = 'open'
+        else: eyes_ = eyes
+        if eyes_ == 'half':
             d.chord([ex - w / 2 + px, ey - h / 2, ex + w / 2 + px, ey + h / 2], 0, 180, fill=(30, 26, 30))
             d.line([(ex - w * 0.6, ey), (ex + w * 0.6, ey)], fill=K, width=lw)
-        elif eyes == 'open':
+        elif eyes_ == 'open':
             d.ellipse([ex - w * 0.38 + px, ey - h * 0.55, ex + w * 0.38 + px, ey + h * 0.55], fill=(30, 26, 30))
             d.ellipse([ex - w * 0.12 + px, ey - h * 0.36, ex + w * 0.06 + px, ey - h * 0.12], fill=(255, 255, 255))
         elif eyes == 'squint':
@@ -44,10 +47,17 @@ def face(d, X, cy, D, eyes='half', look=0.0, brow=0.0, brow_tilt=0.0, mouth='lin
         elif eyes == 'happy':
             d.arc([ex - w * 0.55, ey - h * 0.3, ex + w * 0.55, ey + h * 0.9], 200, 340, fill=K, width=lw)
         by = ey - D * 0.15 - brow * D; bw = D * 0.15 * k; t = brow_tilt * D * 0.04
+        if brows == 'none': continue
+        if brows == 'one_up' and s > 0: by -= D * 0.05
         d.line([(ex - bw / 2, by - s * t), (ex + bw / 2, by + s * t)], fill=K, width=lw)
     Dm = D * 1.5; mx, my = fx + slide * D * 0.15, cy + D * 0.23; mw = sq; dark = (70, 25, 35); tng = (220, 110, 120)
     sw = max(2, ol // 2)
-    if mouth == 'line':
+    if mouth == 'flat':                                          # dark wide slot (talking, 'mm/ee' between opens)
+        d.rounded_rectangle([mx - Dm * 0.07 * mw, my - Dm * 0.015, mx + Dm * 0.07 * mw, my + Dm * 0.02], Dm * 0.015, fill=dark, outline=K, width=sw)
+    elif mouth == 'big':                                         # tall open with tongue (loud vowel)
+        d.rounded_rectangle([mx - Dm * 0.075 * mw, my - Dm * 0.04, mx + Dm * 0.075 * mw, my + Dm * 0.09], Dm * 0.05, fill=dark, outline=K, width=sw)
+        d.chord([mx - Dm * 0.05 * mw, my + Dm * 0.03, mx + Dm * 0.05 * mw, my + Dm * 0.11], 180, 360, fill=tng)
+    elif mouth == 'line':
         d.line([(mx - Dm * 0.04 * mw, my), (mx + Dm * 0.04 * mw, my)], fill=K, width=sw + 1)
     elif mouth == 'small':
         d.ellipse([mx - Dm * 0.035 * mw, my - Dm * 0.02, mx + Dm * 0.035 * mw, my + Dm * 0.03], fill=dark, outline=K, width=sw)
@@ -112,26 +122,26 @@ def ease(t): return t * t * (3 - 2 * t)
 
 
 def timeline(n=120):
-    """Per-frame poses (30 fps) built from the measured timings."""
+    """Per-frame poses (30 fps), timings from the hand-labelled frames (pass 20, reverse_check_labels.csv)."""
+    import pandas as pd
+    L = pd.read_csv(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'reverse_check_labels.csv'))
+    talk = L[(L.shot == 4) & L.frame.between(4, 51)].mouth.tolist()       # the real per-frame mouth track (48 frames)
     P = []
-    talk = ['small', 'open', 'wide', 'small', 'teeth', 'open', 'O', 'small', 'wide', 'line', 'open', 'small']  # held 3 fr each
     for f in range(n):
-        p = dict(eyes='half', look=0.0, brow=0.0, brow_tilt=0.0, mouth='line', slide=0.0, tilt=0.0); bob = 0.0
-        if 16 <= f <= 19: p['eyes'] = ['squint', 'closed', 'closed', 'squint'][f - 16]           # blink (4 fr)
-        if 24 <= f < 24 + 3 * len(talk):                                                           # talk, 3-frame holds
-            i = (f - 24) // 3; p['mouth'] = talk[i]; p['eyes'] = 'open'; p['brow'] = 0.03 if talk[i] in ('wide', 'O') else 0.0
-            bob = -0.015 if talk[i] in ('wide', 'teeth') else 0.0                                  # accent head bob
-        if 62 <= f < 98:                                                                           # turn to the right
-            p['look'] = 1.0                                                                        # eyes lead by 1 frame
-            t = ease(min(1, max(0, (f - 63) / 5))); p['slide'] = 0.15 * t; p['tilt'] = -9 * t
-            if f >= 74: p['eyes'] = 'squint'; p['mouth'] = 'smirk'; p['brow_tilt'] = 0.6
-            if f in (82, 83): p['eyes'] = 'closed'
-        if f >= 98:                                                                                # snap back + happy
-            t = ease(min(1, (f - 98) / 4)); p['slide'] = 0.15 * (1 - t); p['tilt'] = -9 * (1 - t) + 6 * t
-            p['eyes'] = 'happy'; p['mouth'] = 'smile' if f < 104 else 'wide'; p['brow'] = 0.04
-            p['arm_r'] = (40, 0.8)
-        push = 1.0 + 0.18 * (f / n)                                                                # slow camera push
-        if f >= 98: push += 0.12                                                                   # scale pop on the gag
+        p = dict(eyes='half', look=0.0, brow=0.0, brow_tilt=0.0, mouth='line', slide=0.0, tilt=0.0, brows='flat'); bob = 0.0
+        if 10 <= f < 10 + len(talk):                                       # talk: mouth swaps almost every frame
+            p['mouth'] = talk[f - 10]; p['eyes'] = 'open'
+            bob = -0.012 if p['mouth'] == 'big' else 0.0
+            if f - 10 in (28, 29, 30): p['eyes'] = ['squint', 'closed', 'closed'][f - 38]   # blink, as in the hit
+        if 58 <= f <= 60: p['eyes'] = ['squint', 'closed', 'squint'][f - 58]                # blink hides the swap
+        if 61 <= f < 82:                                                   # instant swap to smug, face slid right
+            p.update(eyes='open', look=1.0, mouth='smirk', slide=0.12, brows='one_up')
+        if f == 82: p.update(eyes='look_r', mouth='smirk', slide=0.12, tilt=-12, brows='one_up')   # 1-frame tilted in-between
+        if 83 <= f <= 96: p.update(eyes='look_r', mouth='small', slide=0.14, brows='one_up')
+        if 97 <= f <= 99: p.update(eyes=['squint', 'closed', 'squint'][f - 97], slide=0.0)
+        if f >= 100: p.update(eyes='happy', mouth='smile', brows='none', tilt=5); p['arm_r'] = (40, 0.8)
+        push = 1.0 + 0.18 * (f / n)                                        # slow camera push
+        if f >= 83: push += 0.10                                           # push-in on the turn, as in Cashiers 25
         P.append((p, push, bob))
     return P
 
@@ -140,9 +150,9 @@ def rig_sheet(out):
     W, H = 2400, 1500; im = Image.new('RGB', (W, H), (238, 235, 228)); d = ImageDraw.Draw(im)
     f = lambda n: ImageFont.truetype(ck.FONT, n)
     d.text((40, 24), "Milo face rig - shapes measured from the hits' faces", font=f(48), fill=K)
-    rows = [('MOUTHS (talk = change every 3 frames)', [dict(mouth=m) for m in MOUTH], MOUTH),
-            ('EYES  (blink = squint, closed, closed, squint)', [dict(eyes=e) for e in EYES] + [dict(eyes='open', look=-1), dict(eyes='open', look=1)], EYES + ['look L', 'look R']),
-            ('FAKE 3D TURN (slide + tilt, 5 frames)', [dict(slide=s, tilt=-t, look=(1 if s else 0), eyes='open') for s, t in ((0, 0), (0.04, 2), (0.09, 5), (0.13, 7.5), (0.15, 9), (-0.15, -9), (0, 12), (0, -12))],
+    rows = [('MOUTHS (talk = new shape almost every frame)', [dict(mouth=m) for m in MOUTH], MOUTH),
+            ('EYES  (blink = squint, closed, squint)', [dict(eyes=e) for e in EYES] + [dict(eyes='open', look=-1), dict(eyes='open', look=1)], EYES + ['look L', 'look R']),
+            ('FAKE 3D TURN (slide + 1 tilted in-between frame)', [dict(slide=s, tilt=-t, look=(1 if s else 0), eyes='open') for s, t in ((0, 0), (0.04, 2), (0.09, 5), (0.13, 7.5), (0.15, 9), (-0.15, -9), (0, 12), (0, -12))],
              ['0', '1', '2', '3', '4', 'other side', 'tilt L', 'tilt R'])]
     for r, (title, poses, labels) in enumerate(rows):
         y0 = 110 + r * 460; d.text((40, y0), title, font=f(34), fill=(200, 40, 60))

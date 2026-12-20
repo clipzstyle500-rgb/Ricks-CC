@@ -1,5 +1,13 @@
 # Pass 19: frame-by-frame face tracking (mouth, eyes, brows, fake-3D turns)
 
+> **Corrected in pass 20** (`deep_dive_pass20_reverse_engineer_check.md`). Labelling every frame by eye showed:
+> - the talking mouth changes almost every frame (not every 3);
+> - Cashiers 25 is acting, not talking;
+> - blinks are 3 frames and hide expression swaps;
+> - turns use 1 tilted in-between frame.
+>
+> The mouth numbers below came from a tracker that jumped between head fits.
+
 **Method.** `scripts/face_tracking.py` follows the head in 16 dialogue shots. It works at 30 fps and measures every frame in a head-normalised crop:
 - eye area and height
 - mouth area and height

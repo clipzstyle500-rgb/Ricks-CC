@@ -67,5 +67,6 @@ python analysis/tool/frame_check.py scene.png                                   
 - Comment themes. Needs vidIQ credits.
 
 
-## Face animation check (pass 19)
-Track faces with scripts/face_tracking.py, then keep only frames verified by eye (the `ok` column): the tracker can lock onto lamps, hats or bodies. Hit targets: mouth held 2-4 frames while talking, blinks 1-4 frames and rare, turns are a feature slide of about 0.12 head widths plus a 8-15 degree tilt in about 5 frames, camera push 20-40% per shot.
+## Face animation check (pass 20)
+Use scripts/face_tracking.py (median-smoothed head path) for head position, scale and face slide only. **Check mouth and eye timing by eye, frame by frame**: the auto tracker under-counts talking by about half and once faked "talking" from detector jumps. Hit targets: the talking mouth changes almost every frame (about 16 per second, 6 shapes); a 3-frame blink hides an instant expression swap; a turn is 1 tilted in-between frame, then a hold with a camera push.
+To test a recipe, rebuild a real shot with scripts/reverse_check.py and compare frame_check scores and colour-layout ΔE side by side.

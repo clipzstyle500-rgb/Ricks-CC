@@ -68,7 +68,7 @@ def track(video, shot, out):
     hit = find_head(g, cx, cy, rr, first=True)
     if hit is None: print('no head', video, shot); return None
     cx, cy, rr = hit
-    rows, crops, prev = [], [], None
+    raw, ims = [], []
     cap.set(cv2.CAP_PROP_POS_MSEC, t0 * 1000)
     i = 0
     while True:
@@ -77,12 +77,21 @@ def track(video, shot, out):
         g = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY); hit = find_head(g, cx, cy, rr)
         lost = hit is None
         if not lost: cx, cy, rr = hit
+        raw.append((t, cx, cy, rr, lost)); ims.append(im)
+    # pass 20 fix: the circle fit sometimes snaps to the hair/hat top for 1-2 frames, which shifts the
+    # mouth band and fakes "mouth flaps". Smooth the head path with a 5-frame running median first.
+    P = pd.DataFrame(raw, columns=['t', 'cx', 'cy', 'rr', 'lost'])
+    S = P[['cx', 'cy', 'rr']].rolling(5, center=True, min_periods=1).median()
+    rows, crops, prev = [], [], None
+    for k, im in enumerate(ims):
+        t, lost = P.t[k], P.lost[k]; cx, cy, rr = S.cx[k], S.cy[k], S.rr[k]
         M = np.float32([[N * 0.4 / rr, 0, N / 2 - cx * N * 0.4 / rr], [0, N * 0.4 / rr, N / 2 - cy * N * 0.4 / rr]])
         crop = cv2.warpAffine(im, M, (N, N), borderValue=(40, 40, 40))
         m = measure(crop)
         ch = float(np.abs(crop.astype(np.float32) - prev).mean()) if prev is not None else np.nan
         prev = crop.astype(np.float32)
-        rows.append(dict(video=video, shot=shot, frame=i - 1, t=round(t, 3), head_x=cx / W, head_y=cy / H, head_r=rr / W, lost=lost, change=ch, **m))
+        rows.append(dict(video=video, shot=shot, frame=k, t=round(t, 3), head_x=cx / W, head_y=cy / H, head_r=rr / W,
+                         raw_head_y=P.cy[k] / H, lost=lost, change=ch, **m))
         crops.append(crop)
     D = pd.DataFrame(rows)
     # strip: every 2nd frame, up to 60, with frame numbers
