@@ -106,7 +106,7 @@ Torso colour was sampled under each head (85 samples; repeated characters are co
   - bowler and gold vest = boss
 - **Authority / antagonist = dark, cool colours** (navy, black, khaki), plus a **mustache**. The sheriff, captain, rail boss, buried man and Japan boss all have one. A mustache = schemer or authority figure.
 - **Lead / clever character = light or warm colours** (white, teal, orange, red) and a **plain face with no facial hair**.
-- The lead's colour is usually the **complement** of the set: the teal planter on yellow fields, the white cook on a blue sea, Kyle's red on green walls. So the lead pops without a rim light.
+- **Corrected in pass 7 (measured):** an earlier version said the lead wears the *complementary* colour of the set. Measuring 85 characters does not support that. The median hue difference between clothing and background is only 39°, and just 17% are near-complementary. Characters stand out through **brightness and saturation contrast** instead: the colour difference is 71 units (LAB ΔE) and is clear (>30) in 91% of samples.
 
 ## 6. Character design rules (from the swatch sheet)
 - **Same base body in every video:**
@@ -139,7 +139,7 @@ Torso colour was sampled under each head (85 samples; repeated characters are co
 - [ ] About half the faces deadpan. Grin = plan works. Shock = once at the turn. Smug = secret winner.
 - [ ] Change the face on about 70% of cuts.
 - [ ] Characters look at the camera in about 70% of shots. Use side gaze only for action.
-- [ ] Uniform + hat = job. Mustache + dark cool colours = authority or antagonist. Light or warm complementary colour = lead.
+- [ ] Uniform + hat = job. Mustache + dark cool colours = authority or antagonist. Light or warm, high-contrast (not necessarily complementary) colour = lead.
 - [ ] Keep sides fixed in two-shots. If the camera crosses, show it traveling.
 - [ ] Decide on one head-tint rule (stay white vs take the room colour) and use it in every video.
 
