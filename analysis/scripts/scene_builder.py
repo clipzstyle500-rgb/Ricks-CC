@@ -350,6 +350,52 @@ def scene_well():
     return caption(finish(img, bloom=0.45, vig=0.28, warm=0.04), "Nobody believed him"), 'well'
 
 
+# ---------------- Milo (the user's own lead, built with character_kit.py) in a scene ----------------
+def milo(img, X, feet, D, **kw):
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import character_kit as ck
+    lay = Image.new('RGBA', (W * 2, H * 2), (0, 0, 0, 0))
+    info = ck.character(ImageDraw.Draw(lay), X * 2, feet * 2, D * 2, **kw)
+    a = np.asarray(lay.resize((W, H), Image.LANCZOS), np.float32) / 255
+    paint(img, a[..., 3], a[..., :3])
+    return dict(hands=[(x / 2, y / 2) for x, y in info['hands']])
+
+
+def scene_well_milo():
+    """Day. Milo digs a well where everyone said there was no water (deadpan, pointing down the well)."""
+    global haze_col
+    img = np.zeros((H, W, 3), np.float32); haze_col = C(0.75, 0.85, 0.95)
+    sky(img, C(0.28, 0.55, 0.9), C(0.8, 0.9, 0.98), 950)
+    paint(img, ellipse_mask(840, 200, 75, 75), C(1.6, 1.55, 1.3))
+    mesa = poly_mask([(330, 960), (400, 800), (460, 770), (640, 770), (690, 810), (760, 960)])
+    paint(img, mesa, shade(C(0.85, 0.6, 0.5), hgrad(330, 760, 0.08, -0.12)) * 0.6 + haze_col * 0.4)
+    left = poly_mask([(0, 300), (230, 360), (330, 980), (0, 1100)])
+    paint(img, left, shade(C(0.86, 0.48, 0.3), hgrad(0, 330, -0.3, 0.12), vgrad(300, 1100, 0.1, -0.15)))
+    ink_lines(img, left, 70, 110, 80, 20, dark=0.5, width=4, seed=21)
+    right = poly_mask([(W, 250), (860, 330), (760, 990), (W, 1120)])
+    paint(img, right, shade(C(0.8, 0.44, 0.28), hgrad(760, W, 0.05, -0.4), vgrad(250, 1120, 0.05, -0.2)))
+    ink_lines(img, right, 70, 110, 100, 20, dark=0.5, width=4, seed=22)
+    ground = poly_mask([(0, 960), (W, 960), (W, H), (0, H)]) * (1 - left) * (1 - right)
+    paint(img, ground, shade(C(0.95, 0.76, 0.52), vgrad(960, H, 0.12, -0.25), pool(540, 1250, 450, 160, 0.12)))
+    ink_lines(img, ground, 120, 40, 5, 20, dark=0.7, seed=23)
+    for (x, y, r) in [(150, 1500, 40), (930, 1560, 30), (90, 1180, 25)]:            # rocks (props add detail)
+        sphere(img, x, y, r, C(0.7, 0.55, 0.45), lx=0.5, ly=-0.6, k=0.6)
+    cast_shadow(img, [(230, 1300), (600, 1300), (470, 1430), (110, 1430)], 0.45)
+    for x in (240, 560):
+        paint(img, poly_mask([(x, 830), (x + 40, 830), (x + 40, 1100), (x, 1100)]), shade(C(0.5, 0.33, 0.22), hgrad(x, x + 40, 0.1, -0.3)))
+    paint(img, poly_mask([(200, 850), (420, 710), (640, 850)]), shade(C(0.6, 0.25, 0.2), hgrad(200, 640, 0.2, -0.3)))
+    ink_lines(img, poly_mask([(200, 850), (420, 710), (640, 850)]), 25, 40, 30, 10, dark=0.6, seed=26)
+    cylinder(img, 220, 620, 1060, 1300, C(0.62, 0.6, 0.6), light_from=-1, lines=40, seed=24)
+    paint(img, ellipse_mask(420, 1060, 200, 42), C(0.7, 0.68, 0.66))
+    paint(img, ellipse_mask(420, 1062, 170, 32), C(0.08, 0.07, 0.09))
+    cv2.line(img, (420, 830), (420, 1050), (0.35, 0.25, 0.15), 5, cv2.LINE_AA)
+    paint(img, poly_mask([(850, 1250), (870, 1250), (900, 1450), (880, 1450)]), C(0.45, 0.3, 0.2))    # shovel handle
+    paint(img, poly_mask([(870, 1440), (920, 1440), (925, 1500), (868, 1500)]), C(0.55, 0.57, 0.6))
+    cast_shadow(img, [(700, 1470), (900, 1470), (1050, 1540), (850, 1540)], 0.45)
+    milo(img, 780, 1470, 200, expr='deadpan', arm_l=(-150, 0.8), arm_r=(-60, 0.75))
+    return caption(finish(img, bloom=0.45, vig=0.28, warm=0.04), "Nobody believed him"), 'well_milo'
+
+
 if __name__ == '__main__':
     out = sys.argv[1] if len(sys.argv) > 1 else '.'
     os.makedirs(out, exist_ok=True)

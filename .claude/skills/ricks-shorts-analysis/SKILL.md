@@ -31,6 +31,7 @@ python analysis/tool/frame_check.py scene.png                                   
 | `analysis/frame_timeline/<video>.csv` | Every frame of the 14 hits: camera pan/zoom/roll, colour, light, detail, the word spoken |
 | `analysis/per_shot_from_frames.csv` | 380 shots: camera path, zoom, main colours, words |
 | `analysis/full_shot_list.csv` | Hand-labelled shot size, angle, subject (11 originals) |
+| `analysis/character_body_proportions.csv`, `scripts/character_kit.py` | Measured base body (in head widths); a kit that draws characters on it (pass 17) |
 | `analysis/narrator_words_prosody.csv` | 2,961 words: pitch, loudness and length z-scores |
 | `analysis/first_3_seconds.csv` | Hook timing per video |
 | `analysis/thumbs_titles_35.csv`, `channel_compare/story_shorts.csv` | 35 story Shorts: views, titles, thumbnail features |
@@ -57,6 +58,7 @@ python analysis/tool/frame_check.py scene.png                                   
 - Cast numpy types to `float` before `json.dump`.
 - Never name a script `dis.py`, `json.py` or any other stdlib name (that caused a circular-import crash).
 - vidIQ tools cost credits: check `vidiq_balance` (free), quote the total, and wait for a yes. The balance was 0 until 2027-01-16.
+- Measure character proportions against the **full head outline**, not the detected circle (it is ~83% of the head).
 - **Correct yourself openly** and add each correction to the PLAYBOOK log.
 
 ## Backlog (not done yet; needs data)

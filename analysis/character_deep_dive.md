@@ -110,7 +110,7 @@ Torso colour was sampled under each head (85 samples; repeated characters are co
 
 ## 6. Character design rules (from the swatch sheet)
 - **Same base body in every video:**
-  - round head about 3 times the width of the torso
+  - round head; torso is about 0.85 of the head width (corrected in pass 17; an earlier "3 times" was wrong)
   - thin black stick limbs
   - bean torso
   - 2 dot eyes and line brows
