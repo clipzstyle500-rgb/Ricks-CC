@@ -1,0 +1,706 @@
+{
+ "089c80d1-The_Instinct_That_Makes_You_Crash": {
+  "brightness": 0.489,
+  "saturation": 0.289,
+  "contrast": 19.3,
+  "warmth_b": 4.0,
+  "night_pct": 12,
+  "palette": [
+   {
+    "hex": "#21211d",
+    "share": 21.5,
+    "name": "near-black"
+   },
+   {
+    "hex": "#43443d",
+    "share": 21.0,
+    "name": "grey"
+   },
+   {
+    "hex": "#c9cbce",
+    "share": 14.0,
+    "name": "white"
+   },
+   {
+    "hex": "#656468",
+    "share": 12.7,
+    "name": "grey"
+   },
+   {
+    "hex": "#958f88",
+    "share": 9.9,
+    "name": "light grey"
+   },
+   {
+    "hex": "#769fcd",
+    "share": 8.4,
+    "name": "pale blue"
+   },
+   {
+    "hex": "#837f3a",
+    "share": 6.5,
+    "name": "yellow"
+   },
+   {
+    "hex": "#cea263",
+    "share": 6.0,
+    "name": "orange"
+   }
+  ],
+  "hue_share": {
+   "red/pink": 8.0,
+   "orange/brown": 22.0,
+   "yellow": 8.1,
+   "green": 25.5,
+   "cyan/teal": 0.9,
+   "blue": 34.8,
+   "purple/magenta": 0.7
+  },
+  "white_px_pct": 1.4,
+  "bright_range": [
+   0.24,
+   0.74
+  ],
+  "sat_pixels_pct": 53
+ },
+ "12f3ec2f-Why_Sailors_Carried_Storm_Oil": {
+  "brightness": 0.666,
+  "saturation": 0.652,
+  "contrast": 20.9,
+  "warmth_b": -16.1,
+  "night_pct": 0,
+  "palette": [
+   {
+    "hex": "#2c50cf",
+    "share": 22.6,
+    "name": "blue"
+   },
+   {
+    "hex": "#1f2d88",
+    "share": 18.0,
+    "name": "blue"
+   },
+   {
+    "hex": "#231622",
+    "share": 13.1,
+    "name": "near-black"
+   },
+   {
+    "hex": "#763e25",
+    "share": 11.4,
+    "name": "orange"
+   },
+   {
+    "hex": "#cf732e",
+    "share": 9.0,
+    "name": "orange"
+   },
+   {
+    "hex": "#e2ebec",
+    "share": 9.0,
+    "name": "white"
+   },
+   {
+    "hex": "#ebb96b",
+    "share": 8.5,
+    "name": "orange"
+   },
+   {
+    "hex": "#7c91ca",
+    "share": 8.4,
+    "name": "pale blue"
+   }
+  ],
+  "hue_share": {
+   "red/pink": 14.4,
+   "orange/brown": 20.9,
+   "yellow": 3.2,
+   "green": 0.2,
+   "cyan/teal": 1.8,
+   "blue": 55.7,
+   "purple/magenta": 3.8
+  },
+  "white_px_pct": 3.8,
+  "bright_range": [
+   0.5,
+   0.86
+  ],
+  "sat_pixels_pct": 90
+ },
+ "215bc651-The_Window_That_Breaks_Japans_Gambling_Law": {
+  "brightness": 0.465,
+  "saturation": 0.52,
+  "contrast": 21.0,
+  "warmth_b": -1.6,
+  "night_pct": 55,
+  "palette": [
+   {
+    "hex": "#2b305b",
+    "share": 24.1,
+    "name": "dark blue"
+   },
+   {
+    "hex": "#131631",
+    "share": 20.3,
+    "name": "dark blue"
+   },
+   {
+    "hex": "#4c1f16",
+    "share": 13.5,
+    "name": "dark red"
+   },
+   {
+    "hex": "#cbac94",
+    "share": 11.0,
+    "name": "pale orange"
+   },
+   {
+    "hex": "#7c503c",
+    "share": 9.4,
+    "name": "orange"
+   },
+   {
+    "hex": "#e9d8c2",
+    "share": 7.6,
+    "name": "pale orange"
+   },
+   {
+    "hex": "#69658c",
+    "share": 7.1,
+    "name": "blue"
+   },
+   {
+    "hex": "#b67d53",
+    "share": 6.9,
+    "name": "orange"
+   }
+  ],
+  "hue_share": {
+   "red/pink": 21.0,
+   "orange/brown": 25.6,
+   "yellow": 0.7,
+   "green": 0.4,
+   "cyan/teal": 0.4,
+   "blue": 43.3,
+   "purple/magenta": 8.7
+  },
+  "white_px_pct": 1.4,
+  "bright_range": [
+   0.34,
+   0.69
+  ],
+  "sat_pixels_pct": 84
+ },
+ "2787ed52-The_Pink_Prison_Cell_Experiment": {
+  "brightness": 0.654,
+  "saturation": 0.374,
+  "contrast": 17.3,
+  "warmth_b": -7.1,
+  "night_pct": 5,
+  "palette": [
+   {
+    "hex": "#3c5067",
+    "share": 18.8,
+    "name": "dark blue"
+   },
+   {
+    "hex": "#a0afbb",
+    "share": 13.9,
+    "name": "pale blue"
+   },
+   {
+    "hex": "#8c8a7f",
+    "share": 13.4,
+    "name": "grey"
+   },
+   {
+    "hex": "#587891",
+    "share": 13.2,
+    "name": "blue"
+   },
+   {
+    "hex": "#ce4d84",
+    "share": 12.0,
+    "name": "pink/magenta"
+   },
+   {
+    "hex": "#e888b0",
+    "share": 11.6,
+    "name": "pale red"
+   },
+   {
+    "hex": "#e5dadc",
+    "share": 10.1,
+    "name": "white"
+   },
+   {
+    "hex": "#242436",
+    "share": 6.9,
+    "name": "dark blue"
+   }
+  ],
+  "hue_share": {
+   "red/pink": 27.5,
+   "orange/brown": 2.2,
+   "yellow": 1.5,
+   "green": 3.3,
+   "cyan/teal": 6.6,
+   "blue": 45.1,
+   "purple/magenta": 13.8
+  },
+  "white_px_pct": 3.6,
+  "bright_range": [
+   0.42,
+   0.82
+  ],
+  "sat_pixels_pct": 68
+ },
+ "396e126c-Why_Perfect_Railroads_Dont_Work": {
+  "brightness": 0.638,
+  "saturation": 0.493,
+  "contrast": 18.7,
+  "warmth_b": 2.4,
+  "night_pct": 0,
+  "palette": [
+   {
+    "hex": "#45232b",
+    "share": 19.7,
+    "name": "dark red"
+   },
+   {
+    "hex": "#7f5353",
+    "share": 16.6,
+    "name": "red"
+   },
+   {
+    "hex": "#628cd1",
+    "share": 14.4,
+    "name": "blue"
+   },
+   {
+    "hex": "#ccc9d1",
+    "share": 13.4,
+    "name": "white"
+   },
+   {
+    "hex": "#ac8886",
+    "share": 11.3,
+    "name": "pale red"
+   },
+   {
+    "hex": "#e8883e",
+    "share": 9.2,
+    "name": "orange"
+   },
+   {
+    "hex": "#c04421",
+    "share": 8.9,
+    "name": "red"
+   },
+   {
+    "hex": "#29387d",
+    "share": 6.5,
+    "name": "blue"
+   }
+  ],
+  "hue_share": {
+   "red/pink": 39.0,
+   "orange/brown": 19.8,
+   "yellow": 0.6,
+   "green": 0.7,
+   "cyan/teal": 0.7,
+   "blue": 30.2,
+   "purple/magenta": 8.9
+  },
+  "white_px_pct": 2.5,
+  "bright_range": [
+   0.41,
+   0.76
+  ],
+  "sat_pixels_pct": 81
+ },
+ "3d7c5dfc-What_the_Grave_Bell_Really_Meant": {
+  "brightness": 0.596,
+  "saturation": 0.528,
+  "contrast": 18.5,
+  "warmth_b": -11.8,
+  "night_pct": 5,
+  "palette": [
+   {
+    "hex": "#241a3a",
+    "share": 20.8,
+    "name": "dark purple"
+   },
+   {
+    "hex": "#6f4330",
+    "share": 15.3,
+    "name": "orange"
+   },
+   {
+    "hex": "#e1b9b2",
+    "share": 15.0,
+    "name": "pale red"
+   },
+   {
+    "hex": "#333688",
+    "share": 13.0,
+    "name": "blue"
+   },
+   {
+    "hex": "#4564d7",
+    "share": 10.0,
+    "name": "blue"
+   },
+   {
+    "hex": "#ad773f",
+    "share": 9.8,
+    "name": "orange"
+   },
+   {
+    "hex": "#867693",
+    "share": 9.1,
+    "name": "purple"
+   },
+   {
+    "hex": "#99a1ea",
+    "share": 6.9,
+    "name": "pale blue"
+   }
+  ],
+  "hue_share": {
+   "red/pink": 15.7,
+   "orange/brown": 17.5,
+   "yellow": 1.2,
+   "green": 3.0,
+   "cyan/teal": 0.4,
+   "blue": 42.2,
+   "purple/magenta": 20.1
+  },
+  "white_px_pct": 0.8,
+  "bright_range": [
+   0.4,
+   0.83
+  ],
+  "sat_pixels_pct": 87
+ },
+ "87b20a34-This_Shape_Saved_Roller_Coasters": {
+  "brightness": 0.57,
+  "saturation": 0.507,
+  "contrast": 16.3,
+  "warmth_b": -12.2,
+  "night_pct": 16,
+  "palette": [
+   {
+    "hex": "#4e7147",
+    "share": 17.8,
+    "name": "green"
+   },
+   {
+    "hex": "#2768c5",
+    "share": 17.2,
+    "name": "blue"
+   },
+   {
+    "hex": "#22232c",
+    "share": 15.4,
+    "name": "near-black"
+   },
+   {
+    "hex": "#223870",
+    "share": 13.6,
+    "name": "blue"
+   },
+   {
+    "hex": "#839082",
+    "share": 11.9,
+    "name": "light grey"
+   },
+   {
+    "hex": "#c9cdd1",
+    "share": 9.6,
+    "name": "white"
+   },
+   {
+    "hex": "#6f9cd4",
+    "share": 8.8,
+    "name": "blue"
+   },
+   {
+    "hex": "#9e523d",
+    "share": 5.9,
+    "name": "red"
+   }
+  ],
+  "hue_share": {
+   "red/pink": 8.7,
+   "orange/brown": 5.7,
+   "yellow": 0.9,
+   "green": 19.8,
+   "cyan/teal": 2.6,
+   "blue": 60.7,
+   "purple/magenta": 1.6
+  },
+  "white_px_pct": 2.0,
+  "bright_range": [
+   0.35,
+   0.72
+  ],
+  "sat_pixels_pct": 79
+ },
+ "8c047806-Why_Cashiers_Keep_Winning_The_Lottery": {
+  "brightness": 0.668,
+  "saturation": 0.451,
+  "contrast": 19.2,
+  "warmth_b": -1.4,
+  "night_pct": 2,
+  "palette": [
+   {
+    "hex": "#d6d3da",
+    "share": 18.9,
+    "name": "white"
+   },
+   {
+    "hex": "#7f7866",
+    "share": 15.7,
+    "name": "yellow"
+   },
+   {
+    "hex": "#6190d8",
+    "share": 14.0,
+    "name": "blue"
+   },
+   {
+    "hex": "#2c2a34",
+    "share": 13.8,
+    "name": "dark purple"
+   },
+   {
+    "hex": "#c3a794",
+    "share": 12.2,
+    "name": "pale orange"
+   },
+   {
+    "hex": "#284da4",
+    "share": 10.8,
+    "name": "blue"
+   },
+   {
+    "hex": "#934a24",
+    "share": 8.2,
+    "name": "orange"
+   },
+   {
+    "hex": "#dcaf25",
+    "share": 6.5,
+    "name": "yellow"
+   }
+  ],
+  "hue_share": {
+   "red/pink": 10.9,
+   "orange/brown": 21.4,
+   "yellow": 10.9,
+   "green": 5.7,
+   "cyan/teal": 10.7,
+   "blue": 32.5,
+   "purple/magenta": 7.9
+  },
+  "white_px_pct": 4.4,
+  "bright_range": [
+   0.41,
+   0.81
+  ],
+  "sat_pixels_pct": 70
+ },
+ "af379a47-The_Burglar_Who_Only_Moved_Furniture": {
+  "brightness": 0.715,
+  "saturation": 0.453,
+  "contrast": 20.6,
+  "warmth_b": -4.4,
+  "night_pct": 0,
+  "palette": [
+   {
+    "hex": "#e6dfd9",
+    "share": 18.4,
+    "name": "white"
+   },
+   {
+    "hex": "#abb2c0",
+    "share": 15.3,
+    "name": "light grey"
+   },
+   {
+    "hex": "#795141",
+    "share": 13.0,
+    "name": "orange"
+   },
+   {
+    "hex": "#1f2a47",
+    "share": 12.7,
+    "name": "dark blue"
+   },
+   {
+    "hex": "#1c46af",
+    "share": 12.5,
+    "name": "blue"
+   },
+   {
+    "hex": "#5d74c0",
+    "share": 11.3,
+    "name": "blue"
+   },
+   {
+    "hex": "#e7c180",
+    "share": 8.7,
+    "name": "orange"
+   },
+   {
+    "hex": "#d68440",
+    "share": 8.2,
+    "name": "orange"
+   }
+  ],
+  "hue_share": {
+   "red/pink": 16.0,
+   "orange/brown": 20.5,
+   "yellow": 3.8,
+   "green": 3.9,
+   "cyan/teal": 9.3,
+   "blue": 40.1,
+   "purple/magenta": 6.4
+  },
+  "white_px_pct": 8.1,
+  "bright_range": [
+   0.52,
+   0.83
+  ],
+  "sat_pixels_pct": 66
+ },
+ "bd1966d2-Your_Brains_Secret_Idea_Zone": {
+  "brightness": 0.318,
+  "saturation": 0.514,
+  "contrast": 20.1,
+  "warmth_b": 7.0,
+  "night_pct": 6,
+  "palette": [
+   {
+    "hex": "#241a14",
+    "share": 24.7,
+    "name": "near-black"
+   },
+   {
+    "hex": "#0b0708",
+    "share": 20.8,
+    "name": "near-black"
+   },
+   {
+    "hex": "#402d21",
+    "share": 16.5,
+    "name": "dark orange"
+   },
+   {
+    "hex": "#71472b",
+    "share": 10.6,
+    "name": "orange"
+   },
+   {
+    "hex": "#345877",
+    "share": 9.6,
+    "name": "blue"
+   },
+   {
+    "hex": "#a2744c",
+    "share": 7.7,
+    "name": "orange"
+   },
+   {
+    "hex": "#e0c4a6",
+    "share": 5.6,
+    "name": "pale orange"
+   },
+   {
+    "hex": "#7c9fb8",
+    "share": 4.5,
+    "name": "pale blue"
+   }
+  ],
+  "hue_share": {
+   "red/pink": 15.4,
+   "orange/brown": 51.7,
+   "yellow": 4.5,
+   "green": 0.6,
+   "cyan/teal": 4.3,
+   "blue": 15.3,
+   "purple/magenta": 8.1
+  },
+  "white_px_pct": 0.2,
+  "bright_range": [
+   0.16,
+   0.63
+  ],
+  "sat_pixels_pct": 84
+ },
+ "e38d13df-The_Job_Nobody_Wants_in_Japan": {
+  "brightness": 0.683,
+  "saturation": 0.435,
+  "contrast": 18.8,
+  "warmth_b": -9.4,
+  "night_pct": 0,
+  "palette": [
+   {
+    "hex": "#6c9280",
+    "share": 19.2,
+    "name": "green"
+   },
+   {
+    "hex": "#e4e5e7",
+    "share": 14.0,
+    "name": "white"
+   },
+   {
+    "hex": "#7a94ca",
+    "share": 13.7,
+    "name": "pale blue"
+   },
+   {
+    "hex": "#ceb3a1",
+    "share": 11.5,
+    "name": "pale orange"
+   },
+   {
+    "hex": "#2a55c4",
+    "share": 11.0,
+    "name": "blue"
+   },
+   {
+    "hex": "#392c32",
+    "share": 10.6,
+    "name": "dark pink/magenta"
+   },
+   {
+    "hex": "#a18e43",
+    "share": 10.3,
+    "name": "yellow"
+   },
+   {
+    "hex": "#142c86",
+    "share": 9.8,
+    "name": "blue"
+   }
+  ],
+  "hue_share": {
+   "red/pink": 7.9,
+   "orange/brown": 10.0,
+   "yellow": 6.6,
+   "green": 15.7,
+   "cyan/teal": 5.9,
+   "blue": 50.4,
+   "purple/magenta": 3.5
+  },
+  "white_px_pct": 8.9,
+  "bright_range": [
+   0.54,
+   0.85
+  ],
+  "sat_pixels_pct": 73
+ }
+}

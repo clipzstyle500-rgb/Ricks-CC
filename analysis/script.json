@@ -1,0 +1,273 @@
+{
+ "089c80d1-The_Instinct_That_Makes_You_Crash": {
+  "words": 217,
+  "sentences": 20,
+  "wps": 3.67,
+  "avg_sentence_words": 10.8,
+  "hook": "If you plant a tree beside an empty road, cars will steer right into it.",
+  "hook_words": 15,
+  "hook_seconds": 4.12,
+  "you_see_times": [
+   4.2
+  ],
+  "you_see_pct": [
+   7
+  ],
+  "questions": 1,
+  "quotes_dialogue": 1,
+  "second_person": 2,
+  "numbers": [
+   "one",
+   "15"
+  ],
+  "last": "Even when it's just a stump."
+ },
+ "12f3ec2f-Why_Sailors_Carried_Storm_Oil": {
+  "words": 246,
+  "sentences": 27,
+  "wps": 3.82,
+  "avg_sentence_words": 9.1,
+  "hook": "He poured cooking oil into the sea.",
+  "hook_words": 7,
+  "hook_seconds": 1.72,
+  "you_see_times": [
+   42.9
+  ],
+  "you_see_pct": [
+   66
+  ],
+  "questions": 3,
+  "quotes_dialogue": 2,
+  "second_person": 3,
+  "numbers": [
+   "50"
+  ],
+  "last": "And 50 yards behind, it curls over and drops straight onto the pirate's deck."
+ },
+ "215bc651-The_Window_That_Breaks_Japans_Gambling_Law": {
+  "words": 161,
+  "sentences": 11,
+  "wps": 3.58,
+  "avg_sentence_words": 14.6,
+  "hook": "Gambling is illegal in Japan, yet there's a gambling hall on almost every street.",
+  "hook_words": 14,
+  "hook_seconds": 4.24,
+  "you_see_times": [
+   30.4
+  ],
+  "you_see_pct": [
+   67
+  ],
+  "questions": 0,
+  "quotes_dialogue": 0,
+  "second_person": 6,
+  "numbers": [
+   "one"
+  ],
+  "last": "He slides the tokens through, a hand slides over cash, and on paper, nobody gambles."
+ },
+ "2787ed52-The_Pink_Prison_Cell_Experiment": {
+  "words": 237,
+  "sentences": 19,
+  "wps": 3.65,
+  "avg_sentence_words": 12.5,
+  "hook": "They painted the jail cell pink, and not just any pink.",
+  "hook_words": 11,
+  "hook_seconds": 3.2,
+  "you_see_times": [
+   52.7
+  ],
+  "you_see_pct": [
+   81
+  ],
+  "questions": 1,
+  "quotes_dialogue": 2,
+  "second_person": 1,
+  "numbers": [
+   "one",
+   "one",
+   "15",
+   "300",
+   "15",
+   "two",
+   "one",
+   "15",
+   "20",
+   "15",
+   "15"
+  ],
+  "last": "Leave someone in any longer, and it does the exact opposite."
+ },
+ "396e126c-Why_Perfect_Railroads_Dont_Work": {
+  "words": 218,
+  "sentences": 19,
+  "wps": 3.36,
+  "avg_sentence_words": 11.5,
+  "hook": "He sawed gaps into a railroad every 39 feet.",
+  "hook_words": 9,
+  "hook_seconds": 3.16,
+  "you_see_times": [
+   3.4
+  ],
+  "you_see_pct": [
+   5
+  ],
+  "questions": 1,
+  "quotes_dialogue": 1,
+  "second_person": 6,
+  "numbers": [
+   "39",
+   "two",
+   "one"
+  ],
+  "last": "And halfway across the canyon, the perfect railroad kicks sideways like a snake, right as a train rolls onto it."
+ },
+ "3d7c5dfc-What_the_Grave_Bell_Really_Meant": {
+  "words": 220,
+  "sentences": 18,
+  "wps": 3.71,
+  "avg_sentence_words": 12.2,
+  "hook": "They buried a man alive with a bell tied to his finger.",
+  "hook_words": 12,
+  "hook_seconds": 2.98,
+  "you_see_times": [
+   3.2,
+   54.0
+  ],
+  "you_see_pct": [
+   5,
+   91
+  ],
+  "questions": 1,
+  "quotes_dialogue": 1,
+  "second_person": 4,
+  "numbers": [
+   "2",
+   "one",
+   "half"
+  ],
+  "last": "You see, with him in the ground, every debt got buried right along with him, and the house was all hers."
+ },
+ "87b20a34-This_Shape_Saved_Roller_Coasters": {
+  "words": 236,
+  "sentences": 15,
+  "wps": 3.75,
+  "avg_sentence_words": 15.7,
+  "hook": "He bent the rollercoaster's loop out of shape.",
+  "hook_words": 8,
+  "hook_seconds": 2.26,
+  "you_see_times": [
+   2.5,
+   41.1
+  ],
+  "you_see_pct": [
+   4,
+   65
+  ],
+  "questions": 1,
+  "quotes_dialogue": 0,
+  "second_person": 2,
+  "numbers": [
+   "5",
+   "60"
+  ],
+  "last": "So he floats over without a scratch, just as the rival's cart hits the bottom of that perfect circle."
+ },
+ "8c047806-Why_Cashiers_Keep_Winning_The_Lottery": {
+  "words": 200,
+  "sentences": 10,
+  "wps": 3.49,
+  "avg_sentence_words": 20.0,
+  "hook": "He scanned a customer's lottery ticket, saw it had won a million dollars, and said, sorry man, not a winner.",
+  "hook_words": 20,
+  "hook_seconds": 5.58,
+  "you_see_times": [
+   43.7
+  ],
+  "you_see_pct": [
+   76
+  ],
+  "questions": 0,
+  "quotes_dialogue": 3,
+  "second_person": 1,
+  "numbers": [
+   "two",
+   "ten",
+   "two"
+  ],
+  "last": "So, they started printing winning tickets as bait and sending undercover agents into stores pretending to be regular customers."
+ },
+ "af379a47-The_Burglar_Who_Only_Moved_Furniture": {
+  "words": 237,
+  "sentences": 14,
+  "wps": 4.07,
+  "avg_sentence_words": 16.9,
+  "hook": "A man snuck into a family's house every night and moved every single thing one inch to the left.",
+  "hook_words": 19,
+  "hook_seconds": 5.26,
+  "you_see_times": [
+   51.0
+  ],
+  "you_see_pct": [
+   87
+  ],
+  "questions": 2,
+  "quotes_dialogue": 1,
+  "second_person": 2,
+  "numbers": [
+   "one",
+   "one",
+   "half",
+   "one",
+   "half"
+  ],
+  "last": "So all it took was a month of sliding furniture to buy it back at half the price."
+ },
+ "bd1966d2-Your_Brains_Secret_Idea_Zone": {
+  "words": 145,
+  "sentences": 9,
+  "wps": 3.75,
+  "avg_sentence_words": 16.1,
+  "hook": "If you fall asleep holding two steel balls, you might wake up a genius.",
+  "hook_words": 14,
+  "hook_seconds": 3.6,
+  "you_see_times": [
+   3.9
+  ],
+  "you_see_pct": [
+   10
+  ],
+  "questions": 0,
+  "quotes_dialogue": 0,
+  "second_person": 13,
+  "numbers": [
+   "two",
+   "two"
+  ],
+  "last": "Normally, you sink right past it and forget everything, but the crash yanks you out right in the middle of it, so you wake up holding the idea instead of the balls."
+ },
+ "e38d13df-The_Job_Nobody_Wants_in_Japan": {
+  "words": 225,
+  "sentences": 15,
+  "wps": 3.74,
+  "avg_sentence_words": 15.0,
+  "hook": "It's impossible to get fired in Japan, but companies found something way worse.",
+  "hook_words": 13,
+  "hook_seconds": 4.22,
+  "you_see_times": [
+   49.2
+  ],
+  "you_see_pct": [
+   81
+  ],
+  "questions": 1,
+  "quotes_dialogue": 1,
+  "second_person": 20,
+  "numbers": [
+   "6",
+   "three",
+   "one"
+  ],
+  "last": "So, they take away your work, and your friends, and just wait, because nobody can do nothing forever."
+ }
+}
