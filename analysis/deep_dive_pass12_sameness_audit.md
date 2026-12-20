@@ -34,7 +34,8 @@ The deep research found YouTube can demonetize a whole channel for templated vid
 | How One Cart Stopped an Entire Army (11.6M) | Why Samurai Feared The Flying Thunder | 6 days | **1.9M (−84%)** |
 
 - Both clear repeats did much worse than the original.
-- **Correction (pass 14):** I first listed "The Strangest Tree of World War I" as a repeat of the Instinct tree story. Its thumbnail shows soldiers in a trench, so it is a different story with only the word "tree" in common. I removed it. **Caveat:** all 5 videos after Nov 15 got ≤1.9M whatever their topic, so a channel-wide drop overlaps with this.
+- **Correction (pass 14):** I first listed "The Strangest Tree of World War I" as a repeat of the Instinct tree story. Its thumbnail shows soldiers in a trench, so it is a different story with only the word "tree" in common. I removed it.
+- **Caveat:** all 5 videos after Nov 15 got ≤1.9M whatever their topic, so a channel-wide drop overlaps with this.
 - **Correction (pass 14):** I had guessed "This Tree Hates You" (1.1M) was an early version of the Instinct tree story. Its thumbnail shows a crying character on a beach, which looks like a poison-tree story, not the road tree. That hypothesis is dropped.
 
 ## 4. The channel-wide drop after Nov 15
