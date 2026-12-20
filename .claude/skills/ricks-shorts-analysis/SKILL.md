@@ -73,3 +73,6 @@ To test a recipe, rebuild a real shot with scripts/reverse_check.py and compare 
 
 ## Face light check (pass 21)
 Run scripts/shot_light_camera.py, then verify the detected heads by eye on crops (the detector also catches bells, windows and lamps). The white head shows the shot's light colour. Hit targets: face L 85-97 whatever the scene brightness; one tint per shot; tone jumps at cuts (27% of cuts above ΔE 15); no face shading; face at x 0.50, y 0.44; +17% push per shot.
+
+## Scene content check (pass 22)
+Compare a new video's shots with scene_inventory.csv. Hit targets: about 25% of shots with no character, 90% with props, about 37% with in-world text, about 46% with effects, about 44% with a foreground layer, and one hero object repeated in 25-55% of shots with its own macro shot.

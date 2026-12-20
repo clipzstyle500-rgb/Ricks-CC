@@ -165,3 +165,9 @@ This file merges all 15 analysis passes, the outside research report and every c
 - The tone is fixed inside a shot (0.6 L change) and jumps at cuts: median ΔE 8-11, and 27% of cuts are above 15, even in the same location. Big warm/cold flips mark story turns.
 - The face sits near the centre, a little high (x 0.50, y 0.44). It grows about +17% through the shot (push-in). The camera follows or pushes, and is almost never locked.
 - Milo presets: my_character/face_light_presets.json (neutral day, soft warm, warm lamp, violet night, cool blue).
+
+## What is inside each shot (pass 22, all 380 shots by eye; scene_inventory.csv)
+- 75% of shots show a character and 25% show only an object or place. 90% have props (1-2), with about 2 named set details.
+- 37% show in-world text (signs, labels, screens) that often IS the punchline. 46% have an effect. 44% have a foreground layer close to the lens.
+- Each video has one hero object that comes back in 25-55% of shots and gets its own macro/insert shot.
+- Use visible light sources with glow, calendars and clocks for time jumps, cutaway/POV/infographic views, and weather in about 25% of shots.
