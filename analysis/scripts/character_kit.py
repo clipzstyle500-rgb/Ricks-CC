@@ -99,6 +99,10 @@ def character(d, X, Fy, D, spec=LEAD, expr='deadpan', arm_l=(-115, 0.75), arm_r=
     if view == 'back':                                      # hood on the back
         d.chord([X - D * 0.3, head_bot - D * 0.05, X + D * 0.3, head_bot + D * 0.3], 0, 180, fill=spec['top_dark'], outline=K, width=max(2, ol // 2))
     # head (drawn over the torso: no neck)
+    if spec.get('head_style') and view == 'front':
+        import head_styles
+        head_styles.head(d, X, hy, D, spec, expr)
+        return dict(hands=hands, head=(X, hy, D))
     if spec.get('hair') and view != 'back':
         for s in (-1, 1):                                   # side tufts under the hat
             d.ellipse([X + s * r * 0.82 - D * 0.1, hy - D * 0.12, X + s * r * 0.82 + D * 0.1, hy + D * 0.08], fill=spec['hair'], outline=K, width=ol)

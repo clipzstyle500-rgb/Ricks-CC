@@ -1,0 +1,76 @@
+video,start_s,end_s,shots,location,light,characters_and_outfits,story_part
+Instinct,0.0,12.8,1-8,straight rural road + lone oak tree in farmland,day,"planter: red/white trucker cap, teal shirt",hook / setup
+Instinct,12.8,22.0,9-13,the tree with a giant flashing HIT THIS TREE arrow sign,day,"planter (red cap, teal); road workers: yellow safety vest + hard hat; crashing cars",escalation
+Instinct,22.0,29.9,14-18,small town: sheriff's office + factory smoke + green/white cruiser,day,"sheriff: brown wide hat, gold sunglasses, mustache, khaki uniform with star",doubter / authority
+Instinct,29.9,32.4,19-20,the tree at roadside,day,sheriff (angry red glowing eyes) with an axe,conflict peak
+Instinct,32.4,37.2,21-23,roadside lawn chair + tow workshop with wrecked cruiser,day,"tow guy: white cap, teal shirt, lawn chair",side gag (someone profits)
+Instinct,37.2,43.5,24-25,road / the stump,day,sheriff in cruiser crashes,twist
+Instinct,43.5,58.6,26-32,driver's-seat POV on a rainy road at night + TARGET FIXATION sign,night rain,"sheriff in car (hat, sunglasses)",explanation + callback ending
+Storm Oil,0.0,6.0,1-4,pirate-era ship deck at sea + pirate ship with shark mouth,day,"cook: tall white chef hat, white apron; pirates: bandanas",hook
+Storm Oil,6.0,16.5,5-8,ship deck,day,"captain: navy bicorne with red cockade, navy coat with gold buttons + red belt, mustache; cook",doubter argues
+Storm Oil,16.5,26.5,9-15,deck + grappling enemy ship + pirate captain,day,"cook; pirates: red coat + feathered tricorn, striped shirts, bandanas",escalation
+Storm Oil,26.5,42.8,16-25,ship in a giant night storm (deck + waves),storm night (deep blue),cook pouring oil; crew in yellow rain gear,twist / climax
+Storm Oil,42.8,49.8,26-27,galley kitchen with porthole + STORM OIL can,warm interior,cook,explanation
+Storm Oil,49.8,62.0,28-31,macro inside the soup bowl -> storm sea,mixed,none (props/sea),explanation + ending
+Burglar,0.0,4.6,1-4,house exterior at night + dark living room,night (blue),"burglar: black beanie + black mask, black clothes",hook
+Burglar,4.6,21.9,5-8,family living room + kitchen (checker floor),day interior,"dad: glasses, teal sweater; cat; police officer: navy cap with star, navy uniform",setup / doubter
+Burglar,21.9,33.9,9-13,door peephole view + living room + bed at night,mixed,"dad; mom: pink top, red hair bun; couple in bed",escalation
+Burglar,33.9,48.2,14-20,dark living room at 3 am; dad on watch with a bat,night,"dad: blue cap, green jumper, slippers, baseball bat",climax
+Burglar,48.2,57.0,21-27,front yard of a blue house (SOLD sign) + living room,day,"burglar revealed as the buyer: grey beanie, yellow/black jacket; family",twist + ending
+Cashiers,0.0,10.6,1-6,lottery counter in a bait & tackle shop,warm interior,"Kyle (cashier): brown hair with a curl, red polo with name tag; customer: green bucket hat with fishing lures",hook
+Cashiers,10.6,17.1,7-10,counter + dream sequence (yacht at a castle),fantasy night,"Kyle (wins, dreams)",escalation (dream)
+Cashiers,17.1,32.6,11-17,Kyle's bedroom -> red truck on the road -> PRIZE CLAIMS office -> OUR WINNERS wall,morning / day,"Kyle in pyjamas then red polo; claims clerk: orange curly hair, glasses, teal top, pearl necklace",twist
+Cashiers,32.6,54.9,18-23,top-down diagrams of ticket rows + counter,cool blue,none (diagram),explanation
+Cashiers,54.9,57.1,24-26,bait shop exterior + counter again,evening / interior,Kyle + customer,ending callback
+Grave Bell,0.0,8.8,1-5,graveyard by a farmhouse + underground coffin cutaway,dusk (orange),"buried man: ginger hair, black suit, ginger mustache; gravedigger: brown bowler hat",hook / premise
+Grave Bell,8.8,17.3,6-10,bell on a post in snow + attic bedroom,snowy night,"wife: striped nightcap, red quilt",escalation
+Grave Bell,17.3,27.3,11-14,snowy village street at night + porches,night with lanterns,"townsfolk: red coat + mustache, striped headscarf; wife",doubters
+Grave Bell,27.3,47.9,15-24,inside the house at night (rocking chair) + town garden queue + certificate of death,night / day,"wife: dark hair bun, plum high-collar dress; buried man holding a death certificate; townspeople queue",twist
+Grave Bell,47.9,58.5,25-30,wife in rocking chair -> bell + grave in snow at dawn,dawn (pink),wife with a shovel,ending
+Job Japan,0.0,4.6,1-5,boss's office with a red FIRE button + Japanese calligraphy,warm interior,"boss: grey slicked hair, black suit, red tie, toothy grin; worker 'you': glasses, light-blue shirt",hook
+Job Japan,4.6,13.8,6-11,open office -> tiny CAREER DEVELOPMENT ROOM with an empty desk + clock,cool office light,"workers: navy suits, ID lanyards, ties; 'you': light-blue shirt, dark hair",setup
+Job Japan,13.8,28.7,12-20,the empty room / phone with empty inbox / calendar,cool,"boss (grin) with a gift box; 'you' bored, then lying on the desk in sunglasses ('paradise')",escalation (the twist on 'punishment')
+Job Japan,28.7,41.4,21-24,office + skyscraper at night (lit window),night,'you'; coworkers in teal/purple/yellow shirts,twist (it is lonely)
+Job Japan,41.4,59.2,25-37,coworkers leave -> empty desk -> CAREER DEVELOPMENT ROOM door -> FIRE alarm,cool -> dark blue,coworkers; boss in black suit grinning; 'you' in the room forever,explanation + ending
+Pink Prison,0.0,8.2,1-4,grey prison cell -> paint lab (P-618 colour card),cool grey,"guard: navy cap with badge, navy uniform; scientist: tie, white shirt",hook
+Pink Prison,8.2,15.1,5-9,the pink cell + prison canteen (Pod C),pink / cool grey,"scientist: brown side-part hair, white shirt, striped brown tie; guards in navy; inmates in grey/white",setup
+Pink Prison,15.1,30.5,10-16,cell block corridor + the pink cell,pink,"big inmate: bald, grey vest, tattoos; scientist with stopwatch",escalation (works)
+Pink Prison,30.5,45.0,17-20,aerial farmland -> prison yard with a pink truck -> guard booth,day / night,guard (forgets),twist setup
+Pink Prison,45.0,64.5,21-26,the pink cell,hot pink,"inmate: ginger curly hair, prison uniform; big inmate knitting a pink scarf then raging (red lightning)",twist + ending
+Railroads,0.0,8.6,1-5,railway in a red-rock canyon on a desert plain,day (hot orange),"engineer: blue/white striped railroad cap, teal waistcoat, dark sideburns",hook
+Railroads,8.6,16.9,6-11,station with FIRST LINE IN GETS IT ALL banner + track,day,"tycoon: black top hat, black suit; rival boss: black bowler hat, mustard waistcoat, cane, purple angry face",setup / rivals
+Railroads,16.9,31.3,12-18,track joining + red luxury carriage + station newsstand,day,"tycoons in top hat/bowler; newsboy: grey flat cap, newspaper",escalation
+Railroads,31.3,51.2,19-25,close-ups of rails in summer heat + a coin gap + pier-like track,day / hot,engineer; rival boss,explanation (heat expansion)
+Railroads,51.2,64.5,26-31,track buckling -> train over the bridge -> explosion,sunset,engineer + rival boss watching,payoff / ending
+Roller Coasters,0.0,10.0,1-4,coaster test site on green hills + blueprint board,day,"inventor: red baseball cap, yellow shirt under blue denim overalls with a patch; rival: brown hair, beige suit",hook
+Roller Coasters,10.0,16.1,5-6,park entrance with OPENING TOMORROW banner,day,inventor,setup
+Roller Coasters,16.1,26.8,7-11,the circular loop at night under a full moon,night (blue),"rival laughing (beige suit, side-parted hair) with lantern; inventor",doubter / rival
+Roller Coasters,26.8,36.5,12-17,GRAND OPENING with red carpet + Ferris wheel + coaster station + first ride,day,inventor; town crowd in dresses and caps; rival,escalation
+Roller Coasters,36.5,52.4,18-24,top-down coaster track + a car flipping on a curved road + loop shapes,day,none / car,explanation (the clothoid shape)
+Roller Coasters,52.4,62.5,25-28,upside-down coaster + rival's tower + explosion,day,inventor riding; rival's ride explodes,twist + ending
+Brain,0.0,10.7,1-3,dim study with a wooden chair on a spiral rug + steel balls in plates,low warm lamp,"sleeper: brown hair, blue long-sleeve top",hook
+Brain,10.7,18.6,4-8,macro of the eyes + see-through blue body with glowing brain,dark,sleeper (x-ray view),explanation (the jolt)
+Brain,18.6,21.2,9,old library with a man in a dark suit,warm,"inventor (historical): bald/grey, black suit",history example
+Brain,21.2,31.5,10-13,sleep-depth chart + HYPNAGOGIA face + idea map + doorway,blue / cork board,sleeper,explanation
+Brain,31.5,36.3,13-14,the chair again: holds up an idea drawing,low warm lamp,sleeper smiling,payoff / ending
+Window,0.0,4.7,1-2,neon back alley in Japan at night,night neon,"two men: yellow + white shirts, one in a green cap",hook
+Window,4.7,16.4,3-6,pachinko hall interior (rows of machines + red stools),bright interior,"player 'you': orange coat, black camera strap; staff",setup
+Window,16.4,26.9,7-9,PRIZE COUNTER + THANK YOU door,warm interior,"'you' (orange coat); clerk: purple top, brown hair",escalation
+Window,26.9,43.5,10-13,dark alley with a tiny buy-back window + PRIZE HALL,night,"window man: purple jacket, black cap, sunglasses; police officer: navy cap",twist + explanation
+Cart,0.0,4.8,1-5,stone castle wall + green river valley + army on the road,day,"inventor: brown headband, maroon/red tunic; enemy general: black lamellar armour, parasol held over him",hook
+Cart,4.8,18.1,6-9,fort gate + courtyard,day,"soldiers: chainmail hoods, green tunics; commander: red-plumed helmet, blue scale armour, beard; inventor with his cart of holes",doubters
+Cart,18.1,30.2,10-18,close-ups of the cart (arrows in paper tubes) + fort courtyard at dusk,day -> dusk,inventor; soldier slaps him; inventor with glasses at night,escalation / mocking
+Cart,30.2,43.4,19-23,inventor's workshop at night + castle wall + army charging,night -> day,inventor; general with parasol; enemy soldiers in yellow/black armour with shields,twist set-up
+Cart,43.4,58.5,24-32,battlefield wall: army close-up + cart firing 82 arrows,day,enemy soldiers; commander (red plume); inventor,payoff
+Cart,58.5,66.0,33-39,rocket arrows over the valley + huge explosion,day,inventor alone on the wall,ending
+Second Draw,0.0,8.4,1-5,Wild West main street (wooden saloons) at noon,day (sandy),"gunslinger: black hat, red bib shirt with white trim, gun",hook
+Second Draw,8.4,15.0,6-9,main street duel,day,"rival: big cream cowboy hat, mustache, teal shirt, brown leather vest; gunslinger",duel
+Second Draw,15.0,21.0,10-12,the gunslinger falling + saloon front,day,gunslinger shot (flames); cowboy with a drink,twist
+Second Draw,21.0,31.2,13-15,riders at sunset + PHOTOGRAPHS shop,sunset,"riders; Eddie: red bib shirt, mustache, round eyes",setup 2
+Second Draw,31.2,43.9,16-22,inside the saloon: card table with a phone,warm night interior,"Eddie; players in purple/yellow shirts, brown/black hats",explanation (reaction time + phone catch)
+Second Draw,43.9,51.5,23-26,telegraph office with round windows,warm interior,"telegraph clerk: green visor, red shirt, mustache",explanation 2
+Second Draw,51.5,55.0,27-29,telegraph office at night -> FIRST BANK street,night (blue),clerk; gunslinger vs. bank robber,ending
+Random Numbers,0.0,8.5,1-6,bank teller window + cheque (87.43) + car dealership billboard,day (warm pastel),"forger: dark bob hair, mustard jacket, tie, toothy grin",hook
+Random Numbers,8.5,14.1,6-9,desert city + office lift with a floor dial,day,forger; police car,setup
+Random Numbers,14.1,29.1,9-12,skyscraper windows + city of numbers + AUDIT desk,sunset (orange),"auditor: red bun hair, glasses, purple suit; police officer: navy cap",twist (the auditor)
+Random Numbers,29.1,43.0,13-17,number grid + auditor's office + jail cell,sunset interior,auditor; forger behind bars,explanation + ending
