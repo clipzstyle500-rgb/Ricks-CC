@@ -42,7 +42,7 @@ The deep research found YouTube can demonetize a whole channel for templated vid
 ## 4. The channel-wide drop after Nov 15
 | | Videos | Median views |
 |---|---|---|
-| Oct 7 – Nov 15 | 30 | about 9.8M |
+| Oct 7 – Nov 15 | 30 | **10.1M** |
 | Nov 17 – Dec 7 | 5 | **1.4M** (none above 1.9M) |
 
 - The drop hits every family and topic, so it is not just repetition.
