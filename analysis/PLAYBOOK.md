@@ -115,7 +115,7 @@ This file merges all 15 analysis passes, the outside research report and every c
 | Rule | Number | Level |
 |---|---|---|
 | Master at **−14 LUFS**, loudness range under 3 LU | 14/14 | ★★★ (the industry-measured YouTube reference) |
-| Music bed 8–15 dB under the voice, never silent | 14/14 | ★★ |
+| Music bed ~20 dB under the voice (16.8–25.3, Demucs stems, pass 25; earlier estimate 8–15 dB corrected), never silent | 14/14 | ★★★ |
 | Sound effects sparse; no whoosh on every travel | earlier test rejected | ★★ |
 
 ## 10. Ending
@@ -182,3 +182,9 @@ This file merges all 15 analysis passes, the outside research report and every c
 ## Scene look fixes (pass 24; scene_compare.py)
 - No projected shadow under characters, only a faint soft smudge at the feet. Head width ~0.40 of frame width in medium shots.
 - Use a 3D camera (perspective floor, low/high angle, 2-4 deg roll), thin ink outlines on set objects, about 470 distinct colours, a light vignette (about 13 L), a soft background blur in medium shots, and bent arms holding props.
+
+## reverse-video skill teardown (pass 25; teardowns/ricksclips-style/)
+- STEADY in 14/14: talking 98.7% of the time (longest pause 0.54 s), 223 wpm, 11 words in the first 3 s, -14.1 LUFS, a music bed always on.
+- Captions: 1 word, 0.33 s hold, y 70.5%, 4.3% of frame height, fill #FBFAF9 with a black outline, 0.13 s ahead of the voice, cut on with no animation.
+- Music: CLAP calls it "tense suspense" (13/14), with "dreamy" second. SFX are sparse: about 3 named per video (coin, chime, pop, punch).
+- The skill's cut detector undercounts this style (11/min vs ~26/min by hand), because travels and 3-frame dissolves read as camera motion.

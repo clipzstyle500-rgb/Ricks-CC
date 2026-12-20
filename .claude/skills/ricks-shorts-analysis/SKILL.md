@@ -79,3 +79,6 @@ Compare a new video's shots with scene_inventory.csv. Hit targets: about 25% of 
 
 ## Say-show and shot grammar check (pass 23)
 Run `scripts/say_show_grammar.py` logic on a new video (needs scene labels and word timings). Hit targets: about 40% of shots show a noun said in that shot; the noun is said about 0.8 s after the cut (picture leads); insert followed by a close-up; no wide-to-close-up jumps; same-size cuts change the angle; the last shot is medium or wide.
+
+## reverse-video skill (pass 25)
+To tear down a new Short, run `.claude/skills/reverse-video` (fetch, measure, listen, compare). Then read `analysis/teardowns/ricksclips-style/teardown.md` for the 14-hit baseline. The skill's cut count misses camera travels and dissolves in this style, so use the hand shot list for pacing. Its `measure.py` was patched for ffmpeg 6 (`-filter_script:v`).
