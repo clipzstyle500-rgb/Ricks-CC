@@ -171,3 +171,10 @@ This file merges all 15 analysis passes, the outside research report and every c
 - 37% show in-world text (signs, labels, screens) that often IS the punchline. 46% have an effect. 44% have a foreground layer close to the lens.
 - Each video has one hero object that comes back in 25-55% of shots and gets its own macro/insert shot.
 - Use visible light sources with glow, calendars and clocks for time jumps, cutaway/POV/infographic views, and weather in about 25% of shots.
+
+## Say-show sync and shot grammar (pass 23; say_show_sync.csv)
+- 42% of shots show a concrete thing the narrator names in that shot (random would be 18%). Longer shots (2 s+) do it 60% of the time.
+- Show first, say second: the thing is named about 0.8 s after the cut (36% into the shot). Only 4% are named before the cut.
+- An insert is followed by a close-up reaction 2.8x more than chance. Wide/medium rarely jump straight to a close-up (x0.7).
+- When two shots in a row are the same size, the angle changes (only 14% of cuts keep both). The subject changes on 63% of cuts.
+- Open wide (6 of 11). End on medium or wide, never on an insert.

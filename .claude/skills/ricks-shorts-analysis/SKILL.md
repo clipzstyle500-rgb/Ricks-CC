@@ -76,3 +76,6 @@ Run scripts/shot_light_camera.py, then verify the detected heads by eye on crops
 
 ## Scene content check (pass 22)
 Compare a new video's shots with scene_inventory.csv. Hit targets: about 25% of shots with no character, 90% with props, about 37% with in-world text, about 46% with effects, about 44% with a foreground layer, and one hero object repeated in 25-55% of shots with its own macro shot.
+
+## Say-show and shot grammar check (pass 23)
+Run `scripts/say_show_grammar.py` logic on a new video (needs scene labels and word timings). Hit targets: about 40% of shots show a noun said in that shot; the noun is said about 0.8 s after the cut (picture leads); insert followed by a close-up; no wide-to-close-up jumps; same-size cuts change the angle; the last shot is medium or wide.

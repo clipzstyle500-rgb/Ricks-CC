@@ -1,0 +1,296 @@
+video,shot,start_s,dur_s,words,content_words,shown_words,shows_spoken,first_hit,hit_offset_s,nearest_named,nearest_offset_s,has_char,text
+Instinct,1,0.0,1.0,5,2,0,False,,,"road,",1.92,True,False
+Instinct,2,1.0,2.6,9,6,1,True,"road,",0.92,tree,-0.14,True,False
+Instinct,3,3.6,1.9,7,3,1,True,road,1.14,road,1.14,True,False
+Instinct,4,5.5,2.8,11,3,1,True,straight,0.1,straight,0.1,False,False
+Instinct,5,8.3,1.2,4,2,1,True,tree.,0.38,tree.,0.38,True,False
+Instinct,6,9.5,1.73,4,2,0,False,,,tree.,-0.82,False,True
+Instinct,7,11.23,0.9,3,1,0,False,,,tree.,-2.55,False,True
+Instinct,8,12.13,0.67,2,2,0,False,,,,,True,False
+Instinct,9,12.8,1.3,5,3,3,True,giant,0.22,giant,0.22,True,False
+Instinct,10,14.1,0.7,3,1,0,False,,,arrow,-0.28,True,True
+Instinct,11,14.8,0.8,3,1,0,False,,,arrow,-0.98,True,True
+Instinct,12,15.6,1.7,6,3,1,True,crashes,0.52,crashes,0.52,True,True
+Instinct,13,17.3,4.7,20,10,4,True,truck,0.14,tow,-0.04,True,True
+Instinct,14,22.0,0.8,2,1,1,True,sheriff,0.62,sheriff,0.62,True,True
+Instinct,15,22.8,1.7,8,1,1,True,drives,0.04,drives,0.04,False,True
+Instinct,16,24.5,1.23,5,2,0,False,,,sheriff,-1.88,True,True
+Instinct,17,25.73,1.27,6,3,1,True,wheel,1.09,wheel,1.09,True,False
+Instinct,18,27.0,2.9,9,4,0,False,,,,,False,True
+Instinct,19,29.9,1.3,6,2,0,False,,,,,True,True
+Instinct,20,31.2,1.2,5,2,0,False,,,tow,-0.1,True,False
+Instinct,21,32.4,1.73,8,5,2,True,tow,0.7,tow,0.7,True,False
+Instinct,22,34.13,1.3,4,3,0,False,,,guy,-0.65,True,False
+Instinct,23,35.43,1.77,5,2,1,True,cruiser's,0.89,cruiser's,0.89,True,False
+Instinct,24,37.2,1.0,5,2,2,True,sheriff,0.12,sheriff,0.12,True,False
+Instinct,25,38.2,5.3,18,9,2,True,road,1.46,sheriff,-0.88,True,True
+Instinct,26,43.5,2.0,5,2,2,True,target,0.9,target,0.9,False,True
+Instinct,27,45.5,3.8,12,6,1,True,tree,1.78,tree,1.78,False,False
+Instinct,28,49.3,2.6,10,4,1,True,arrow,1.36,arrow,1.36,False,True
+Instinct,29,51.9,0.93,3,3,0,False,,,,,True,False
+Instinct,30,52.83,1.97,8,0,0,False,,,eyes,-0.15,True,False
+Instinct,31,54.8,3.83,15,6,0,False,,,driver's,-2.56,False,False
+Instinct,32,58.63,0.8,1,1,1,True,stump.,0.15,stump.,0.15,False,True
+Storm Oil,1,0.0,1.0,4,3,3,True,poured,0.2,poured,0.2,True,False
+Storm Oil,2,1.0,1.23,6,2,1,True,sea.,0.44,oil,-0.16,False,False
+Storm Oil,3,2.23,1.17,4,3,1,True,ship,0.19,pirate,-0.09,False,False
+Storm Oil,4,3.4,2.6,9,4,2,True,pirates,1.16,close,-0.4,True,False
+Storm Oil,5,6.0,4.3,19,5,0,False,,,captain,-0.26,True,False
+Storm Oil,6,10.3,1.2,6,1,0,False,,,,,True,False
+Storm Oil,7,11.5,1.23,4,2,0,False,,,,,True,False
+Storm Oil,8,12.73,3.77,13,6,2,True,captain,1.57,captain,1.57,True,False
+Storm Oil,9,16.5,1.9,8,2,1,True,oil.,1.68,oil.,1.68,True,False
+Storm Oil,10,18.4,0.43,2,0,0,False,,,,,True,False
+Storm Oil,11,18.83,0.97,3,2,2,True,grappling,0.39,grappling,0.39,True,False
+Storm Oil,12,19.8,0.8,3,1,0,False,,,hook,-0.18,True,False
+Storm Oil,13,20.6,2.13,10,5,2,True,captain,0.72,captain,0.72,True,False
+Storm Oil,14,22.73,0.67,1,1,0,False,,,pirates,-0.07,True,False
+Storm Oil,15,23.4,3.13,14,5,1,True,cannonball,1.38,cannonball,1.38,True,False
+Storm Oil,16,26.53,2.57,9,4,1,True,waves,1.17,waves,1.17,False,False
+Storm Oil,17,29.1,0.8,4,1,0,False,,,waves,-1.4,False,False
+Storm Oil,18,29.9,0.9,3,1,0,False,,,,,True,False
+Storm Oil,19,30.8,0.6,2,2,0,False,,,,,True,False
+Storm Oil,20,31.4,0.9,3,2,0,False,,,,,True,False
+Storm Oil,21,32.3,2.2,7,2,1,True,pouring.,0.6,pouring.,0.6,True,False
+Storm Oil,22,34.5,2.2,10,4,0,False,,,,,False,False
+Storm Oil,23,36.7,2.5,8,3,0,False,,,,,True,False
+Storm Oil,24,39.2,1.63,7,5,0,False,,,ships,1.86,False,False
+Storm Oil,25,40.83,1.97,6,3,1,True,ships,0.23,ships,0.23,False,False
+Storm Oil,26,42.8,2.83,9,3,0,False,,,ships,-1.74,True,False
+Storm Oil,27,45.63,4.2,16,7,4,True,storm,0.77,storm,0.77,True,True
+Storm Oil,28,49.83,1.87,6,5,0,False,,,soup?,-1.53,False,False
+Storm Oil,29,51.7,0.8,2,0,0,False,,,,,False,False
+Storm Oil,30,52.5,8.2,36,15,4,True,wave,1.3,wave,1.3,False,False
+Storm Oil,31,60.7,3.87,12,7,0,False,,,ship,-1.56,False,False
+Window,1,0.0,1.93,6,3,0,False,,,,,True,False
+Window,2,1.93,2.77,8,5,1,True,street.,1.87,street.,1.87,False,True
+Window,3,4.7,3.43,11,7,1,True,machines,1.12,machines,1.12,True,False
+Window,4,8.13,2.37,7,5,1,True,balls.,1.55,balls.,1.55,True,False
+Window,5,10.5,3.33,11,6,1,True,"door,",1.24,"door,",1.24,True,True
+Window,6,13.83,2.6,12,5,0,False,,,,,True,True
+Window,7,16.43,7.57,25,14,2,True,counter,0.17,counter,0.17,True,True
+Window,8,24.0,1.63,10,4,1,True,tokens,1.1,tokens.,-0.72,True,True
+Window,9,25.63,1.3,4,3,0,False,,,,,True,True
+Window,10,26.93,10.1,38,19,3,True,window,1.53,window,1.53,True,False
+Window,11,37.03,3.7,14,5,2,True,hall,0.21,hall,0.21,True,True
+Window,12,40.73,2.8,11,6,0,False,,,,,True,True
+Window,13,43.53,1.5,4,3,1,True,gambles.,1.05,gambles.,1.05,True,True
+Pink Prison,1,0.0,2.2,8,4,2,True,painted,0.26,painted,0.26,True,False
+Pink Prison,2,2.2,1.5,5,2,1,True,pink.,0.64,pink.,0.64,False,True
+Pink Prison,3,3.7,2.23,7,4,1,True,mixes,0.04,mixes,0.04,True,True
+Pink Prison,4,5.93,2.27,9,4,1,True,"white,",0.83,red,-0.31,True,True
+Pink Prison,5,8.2,1.7,7,2,0,False,,,guards,-0.6,True,False
+Pink Prison,6,9.9,1.43,6,3,0,False,,,,,True,True
+Pink Prison,7,11.33,2.67,8,4,0,False,,,guards,-0.07,True,True
+Pink Prison,8,14.0,1.1,4,1,0,False,,,,,False,True
+Pink Prison,9,15.1,4.03,12,5,1,True,prisoner,1.64,prisoner,1.64,True,True
+Pink Prison,10,19.13,1.27,4,1,0,False,,,,,True,False
+Pink Prison,11,20.4,1.6,7,3,2,True,door,0.56,door,0.56,True,True
+Pink Prison,12,22.0,1.4,7,2,0,False,,,door,-1.04,True,True
+Pink Prison,13,23.4,0.9,4,2,0,False,,,door,-2.44,True,True
+Pink Prison,14,24.3,4.4,13,5,2,True,"tattoos,",2.12,"tattoos,",2.12,True,False
+Pink Prison,15,28.7,1.8,7,3,0,False,,,scientist,1.84,True,True
+Pink Prison,16,30.5,8.6,32,15,2,True,guard,1.44,guard,1.44,True,False
+Pink Prison,17,39.1,2.23,8,3,0,False,,,,,False,False
+Pink Prison,18,41.33,1.67,5,3,0,False,,,painting,-0.41,False,True
+Pink Prison,19,43.0,2.03,9,4,1,True,guard,0.82,guard,0.82,True,True
+Pink Prison,20,45.03,1.27,6,3,0,False,,,guard,-1.21,True,False
+Pink Prison,21,46.3,4.1,16,8,0,False,,,cell.,-0.92,True,False
+Pink Prison,22,50.4,1.1,6,4,1,True,bench,1.06,bench,1.06,True,False
+Pink Prison,23,51.5,3.63,13,5,2,True,scientist,1.78,"door,",-1.32,True,False
+Pink Prison,24,55.13,2.17,8,3,0,False,,,,,True,False
+Pink Prison,25,57.3,7.23,26,11,1,True,prisoners.,2.0,prisoners.,2.0,True,False
+Pink Prison,26,64.53,0.7,1,1,0,False,,,,,True,False
+Railroads,1,0.0,2.3,8,3,0,False,,,,,True,False
+Railroads,2,2.3,1.2,3,1,0,False,,,,,True,False
+Railroads,3,3.5,4.13,15,7,1,True,railroad,2.02,railroad,2.02,False,False
+Railroads,4,7.63,0.97,3,1,0,False,,,deep,-0.57,True,False
+Railroads,5,8.6,1.8,7,3,0,False,,,,,False,False
+Railroads,6,10.4,1.3,2,2,0,False,,,,,True,True
+Railroads,7,11.7,1.9,9,4,1,True,engineer,0.62,engineer,0.62,True,False
+Railroads,8,13.6,0.9,5,3,1,True,boss,0.18,boss,0.18,True,False
+Railroads,9,14.5,1.1,3,3,1,True,gap,0.5,gap,0.5,True,False
+Railroads,10,15.6,1.33,4,2,1,True,"rail,",0.74,"rail,",0.74,True,False
+Railroads,11,16.93,1.87,6,4,1,True,purple.,0.57,purple.,0.57,True,False
+Railroads,12,18.8,2.5,8,3,0,False,,,purple.,-1.3,True,False
+Railroads,13,21.3,2.9,10,6,1,True,rails,1.52,close,-0.98,True,False
+Railroads,14,24.2,2.4,7,4,0,False,,,rails,-1.38,True,False
+Railroads,15,26.6,1.9,6,4,0,False,,,trains,-0.38,True,False
+Railroads,16,28.5,0.5,2,0,0,False,,,canyon,-1.06,False,True
+Railroads,17,29.0,2.3,6,3,0,False,,,trains,-2.78,True,False
+Railroads,18,31.3,4.8,17,9,4,True,newspapers,0.04,newspapers,0.04,True,True
+Railroads,19,36.1,0.5,1,1,0,False,,,,,False,True
+Railroads,20,36.6,1.63,5,4,0,False,,,,,True,False
+Railroads,21,38.23,5.97,22,10,1,True,"May,",2.17,"May,",2.17,False,True
+Railroads,22,44.2,3.8,12,5,1,True,boss,0.08,boss,0.08,True,False
+Railroads,23,48.0,2.73,9,5,1,True,rails,1.82,rails,1.82,True,False
+Railroads,24,50.73,0.5,2,0,0,False,,,rails,-0.91,False,False
+Railroads,25,51.23,3.27,14,5,0,False,,,rails,-1.41,True,False
+Railroads,26,54.5,2.13,7,5,0,False,,,,,True,False
+Railroads,27,56.63,1.07,2,2,1,True,close.,0.83,close.,0.83,False,False
+Railroads,28,57.7,1.7,3,3,2,True,Rail,0.16,Rail,0.16,True,False
+Railroads,29,59.4,3.6,13,8,0,False,,,train,4.48,False,False
+Railroads,30,63.0,1.53,6,3,1,True,train,0.88,train,0.88,False,False
+Railroads,31,64.53,0.63,1,0,0,False,,,,,True,False
+Grave Bell,1,0.0,0.6,2,1,0,False,,,man,0.8,True,False
+Grave Bell,2,0.6,1.7,7,4,2,True,man,0.2,man,0.2,True,False
+Grave Bell,3,2.3,2.2,9,3,0,False,,,bell,-0.5,False,True
+Grave Bell,4,4.5,4.3,19,9,3,True,coffin,1.06,coffin,1.06,True,False
+Grave Bell,5,8.8,1.93,7,3,1,True,finger.,0.82,string,-0.08,True,False
+Grave Bell,6,10.73,2.57,11,6,1,True,bell,0.11,bell,0.11,False,True
+Grave Bell,7,13.3,2.1,6,4,0,False,,,,,True,False
+Grave Bell,8,15.4,1.33,4,2,0,False,,,,,True,False
+Grave Bell,9,16.73,0.6,4,2,0,False,,,,,True,False
+Grave Bell,10,17.33,1.67,6,2,1,True,street,0.27,street,0.27,False,False
+Grave Bell,11,19.0,3.0,10,4,0,False,,,"porches,",-0.46,True,False
+Grave Bell,12,22.0,1.8,8,2,0,False,,,body's,2.32,True,False
+Grave Bell,13,23.8,3.5,11,7,0,False,,,,,True,False
+Grave Bell,14,27.3,1.43,6,4,1,True,porch.,1.04,porch.,1.04,False,False
+Grave Bell,15,28.73,3.2,13,4,2,True,shovel,1.41,shovel,1.41,True,True
+Grave Bell,16,31.93,4.57,12,8,0,False,,,,,True,False
+Grave Bell,17,36.5,0.83,2,1,0,False,,,,,False,True
+Grave Bell,18,37.33,1.57,7,3,0,False,,,,,True,False
+Grave Bell,19,38.9,1.83,8,3,0,False,,,,,True,False
+Grave Bell,20,40.73,0.47,1,1,1,True,death.,0.13,death.,0.13,True,True
+Grave Bell,21,41.2,4.2,19,8,1,True,"shovel,",2.64,"shovel,",2.64,True,True
+Grave Bell,22,45.4,0.9,3,1,0,False,,,"shovel,",-1.56,False,True
+Grave Bell,23,46.3,0.7,3,1,0,False,,,"night,",1.4,False,False
+Grave Bell,24,47.0,0.9,3,1,1,True,"night,",0.7,"night,",0.7,True,False
+Grave Bell,25,47.9,1.1,5,3,0,False,,,,,True,False
+Grave Bell,26,49.0,3.7,10,6,0,False,,,,,True,False
+Grave Bell,27,52.7,1.2,3,2,0,False,,,,,False,True
+Grave Bell,28,53.9,1.4,7,1,0,False,,,,,True,False
+Grave Bell,29,55.3,3.23,12,5,0,False,,,,,True,False
+Grave Bell,30,58.53,0.97,2,1,0,False,,,house,-0.49,True,False
+Roller Coasters,1,0.0,3.73,15,5,1,True,loop,1.36,loop,1.36,False,False
+Roller Coasters,2,3.73,1.47,4,2,0,False,,,loop,-2.37,True,False
+Roller Coasters,3,5.2,1.8,6,2,0,False,,,,,True,False
+Roller Coasters,4,7.0,3.0,11,5,1,True,rival,0.8,rival,0.8,True,True
+Roller Coasters,5,10.0,3.6,13,7,1,True,"opening,",0.56,"opening,",0.56,True,True
+Roller Coasters,6,13.6,2.5,12,4,1,True,"opening,",1.12,"opening,",1.12,True,True
+Roller Coasters,7,16.1,3.5,12,5,0,False,,,,,False,False
+Roller Coasters,8,19.6,1.6,6,2,0,False,,,,,True,False
+Roller Coasters,9,21.2,1.0,2,1,1,True,"laughs,",0.26,rival,-0.1,True,False
+Roller Coasters,10,22.2,4.63,18,9,1,True,loop,2.46,rival,-1.1,True,False
+Roller Coasters,11,26.83,1.77,7,3,0,False,,,loop,-2.17,True,False
+Roller Coasters,12,28.6,1.5,6,3,0,False,,,,,True,True
+Roller Coasters,13,30.1,1.5,4,3,0,False,,,,,True,True
+Roller Coasters,14,31.6,1.5,7,3,1,True,rival,0.36,rival,0.36,True,True
+Roller Coasters,15,33.1,1.0,4,2,0,False,,,front,-0.28,True,True
+Roller Coasters,16,34.1,1.2,5,1,0,False,,,,,True,False
+Roller Coasters,17,35.3,1.2,6,2,0,False,,,"hill,",1.42,True,True
+Roller Coasters,18,36.5,1.1,4,2,0,False,,,,,False,False
+Roller Coasters,19,37.6,2.63,8,5,3,True,"tall,",0.66,"tall,",0.66,False,False
+Roller Coasters,20,40.23,1.17,4,1,0,False,,,loop,-1.13,False,False
+Roller Coasters,21,41.4,1.9,9,5,1,True,car,0.26,car,0.26,False,True
+Roller Coasters,22,43.3,1.03,4,0,0,False,,,car,-1.64,True,False
+Roller Coasters,23,44.33,1.8,7,2,0,False,,,car,-2.67,False,False
+Roller Coasters,24,46.13,6.27,26,10,1,True,"loop,",1.77,"loop,",1.77,False,False
+Roller Coasters,25,52.4,4.33,16,8,0,False,,,,,False,False
+Roller Coasters,26,56.73,2.2,7,3,0,False,,,,,True,True
+Roller Coasters,27,58.93,2.77,10,5,1,True,rival's,1.37,rival's,1.37,False,False
+Roller Coasters,28,61.7,1.47,4,2,0,False,,,,,True,False
+Cashiers,1,0.0,1.63,6,4,1,True,lottery,1.16,lottery,1.16,True,True
+Cashiers,2,1.63,0.77,3,1,0,False,,,"ticket,",-0.25,False,True
+Cashiers,3,2.4,1.7,6,3,0,False,,,lottery,-1.24,True,True
+Cashiers,4,4.1,1.9,7,4,0,False,,,"ticket,",-2.72,True,True
+Cashiers,5,6.0,4.6,15,6,0,False,,,,,True,False
+Cashiers,6,10.6,1.8,7,3,0,False,,,trash,1.8,True,False
+Cashiers,7,12.4,2.0,8,3,1,True,ticket,1.14,ticket,1.14,True,True
+Cashiers,8,14.4,2.03,10,2,1,True,wallet,0.86,wallet,0.86,True,True
+Cashiers,9,16.43,0.67,1,1,0,False,,,ticket,-2.89,True,False
+Cashiers,10,17.1,4.93,19,11,0,False,,,,,True,False
+Cashiers,11,22.03,1.07,5,2,0,False,,,,,True,True
+Cashiers,12,23.1,0.63,2,1,1,True,"morning,",0.16,"morning,",0.16,True,True
+Cashiers,13,23.73,0.57,2,1,1,True,drives,0.11,drives,0.11,True,True
+Cashiers,14,24.3,1.33,5,3,0,False,,,drives,-0.46,True,False
+Cashiers,15,25.63,2.37,10,5,2,True,ticket,0.85,"office,",-0.25,True,True
+Cashiers,16,28.0,4.6,12,6,0,False,,,ticket,-1.52,True,True
+Cashiers,17,32.6,11.13,39,22,3,True,waits.,0.36,waits.,0.36,True,True
+Cashiers,18,43.73,1.7,7,4,0,False,,,,,False,True
+Cashiers,19,45.43,1.87,6,3,1,True,clerks,0.83,clerks,0.83,False,True
+Cashiers,20,47.3,1.43,5,3,2,True,everyone,0.76,everyone,0.76,False,True
+Cashiers,21,48.73,0.87,3,1,0,False,,,,,False,True
+Cashiers,22,49.6,1.7,4,2,0,False,,,,,True,True
+Cashiers,23,51.3,3.6,11,8,2,True,tickets,1.46,tickets,1.46,False,True
+Cashiers,24,54.9,0.9,2,1,0,False,,,bait,-1.56,True,True
+Cashiers,25,55.8,1.3,5,3,1,True,customers.,1.2,customers.,1.2,True,True
+Cashiers,26,57.1,0.63,0,0,0,False,,,customers.,-0.1,True,True
+Burglar,1,0.0,1.8,8,4,1,True,house,1.54,house,1.54,True,False
+Burglar,2,1.8,0.9,3,2,1,True,night,0.34,night,0.34,True,False
+Burglar,3,2.7,1.93,5,2,0,False,,,,,True,False
+Burglar,4,4.63,1.07,5,1,0,False,,,,,True,False
+Burglar,5,5.7,3.3,11,5,0,False,,,,,True,False
+Burglar,6,9.0,6.43,28,13,2,True,fridge,0.94,fridge,0.94,True,True
+Burglar,7,15.43,2.27,10,2,0,False,,,officer,-0.13,True,False
+Burglar,8,17.7,4.2,13,6,0,False,,,officer,-2.4,True,False
+Burglar,9,21.9,1.5,8,2,1,True,car.,0.94,car.,0.94,True,True
+Burglar,10,23.4,2.3,9,4,1,True,door,0.88,door,0.88,True,False
+Burglar,11,25.7,4.03,15,9,1,True,bed,3.12,bed,3.12,True,False
+Burglar,12,29.73,1.0,4,1,0,False,,,bed,-0.91,True,False
+Burglar,13,30.73,3.17,11,8,0,False,,,bed,-1.91,True,False
+Burglar,14,33.9,0.8,2,0,0,False,,,floor,-0.14,False,False
+Burglar,15,34.7,4.5,20,9,2,True,baseball,1.78,baseball,1.78,True,False
+Burglar,16,39.2,0.9,4,2,0,False,,,"bat,",-2.4,True,False
+Burglar,17,40.1,1.9,9,3,0,False,,,,,True,False
+Burglar,18,42.0,1.8,11,2,0,False,,,,,True,False
+Burglar,19,43.8,2.13,8,5,2,True,living,1.82,living,1.82,True,False
+Burglar,20,45.93,2.27,9,3,0,False,,,"room,",-0.13,True,True
+Burglar,21,48.2,3.83,17,6,2,True,house,0.14,house,0.14,True,True
+Burglar,22,52.03,0.97,5,3,1,True,house,0.17,house,0.17,True,True
+Burglar,23,53.0,1.1,4,2,1,True,key.,0.92,house,-0.8,True,False
+Burglar,24,54.1,0.6,2,0,0,False,,,key.,-0.18,True,False
+Burglar,25,54.7,0.43,2,1,0,False,,,key.,-0.78,True,False
+Burglar,26,55.13,1.67,8,4,0,False,,,,,True,False
+Burglar,27,56.8,1.57,7,3,0,False,,,,,True,True
+Brain,1,0.0,0.53,3,1,0,False,,,,,True,False
+Brain,2,0.53,3.37,11,7,2,True,steel,0.95,steel,0.95,True,False
+Brain,3,3.9,6.8,28,11,1,True,plates,1.74,plates,1.74,True,False
+Brain,4,10.7,1.03,3,2,0,False,,,hand.,-1.36,True,False
+Brain,5,11.73,0.7,3,1,0,False,,,hand.,-2.39,True,False
+Brain,6,12.43,5.27,20,10,0,False,,,,,True,False
+Brain,7,17.7,0.9,3,2,0,False,,,hands,-2.86,True,False
+Brain,8,18.6,2.6,8,4,0,False,,,,,True,False
+Brain,9,21.2,2.8,12,4,0,False,,,,,True,True
+Brain,10,24.0,3.0,10,7,3,True,deep,0.24,deep,0.24,True,True
+Brain,11,27.0,1.33,3,1,1,True,"hypnagogia,",0.22,"hypnagogia,",0.22,True,True
+Brain,12,28.33,3.17,10,6,1,True,ideas,0.63,ideas,0.63,False,True
+Brain,13,31.5,4.8,21,9,0,False,,,,,True,True
+Brain,14,36.3,2.77,10,5,0,False,,,,,True,True
+Job Japan,1,0.0,0.23,1,0,0,False,,,,,True,True
+Job Japan,2,0.23,0.77,2,1,0,False,,,,,True,True
+Job Japan,3,1.0,1.43,6,3,0,False,,,,,True,False
+Job Japan,4,2.43,0.6,1,1,0,False,,,,,True,False
+Job Japan,5,3.03,1.6,4,3,0,False,,,boss,1.97,True,True
+Job Japan,6,4.63,1.6,7,4,3,True,boss,0.37,boss,0.37,True,False
+Job Japan,7,6.23,0.97,4,2,1,True,room,0.83,room,0.83,True,True
+Job Japan,8,7.2,0.8,3,1,0,False,,,room,-0.14,False,True
+Job Japan,9,8.0,1.5,5,1,0,False,,,desk,-1.84,False,True
+Job Japan,10,9.5,0.53,2,2,1,True,clock,0.36,clock,0.36,False,False
+Job Japan,11,10.03,3.77,17,7,1,True,phone,2.17,clock,-0.17,True,False
+Job Japan,12,13.8,2.4,7,3,1,True,boss,0.76,boss,0.76,True,False
+Job Japan,13,16.2,1.33,6,3,0,False,,,boss,-1.64,True,True
+Job Japan,14,17.53,1.77,6,4,0,False,,,,,True,True
+Job Japan,15,19.3,0.83,3,0,0,False,,,,,True,True
+Job Japan,16,20.13,1.3,2,1,0,False,,,,,True,False
+Job Japan,17,21.43,3.07,10,5,1,True,-workers,1.05,-workers,1.05,True,True
+Job Japan,18,24.5,1.1,5,2,0,False,,,,,True,True
+Job Japan,19,25.6,3.1,11,7,1,True,desk,0.26,desk,0.26,True,False
+Job Japan,20,28.7,1.0,4,3,0,False,,,,,False,True
+Job Japan,21,29.7,3.7,16,8,0,False,,,boss,-0.24,True,False
+Job Japan,22,33.4,3.1,15,5,0,False,,,,,True,False
+Job Japan,23,36.5,3.1,14,4,1,True,building.,1.22,building.,1.22,False,False
+Job Japan,24,39.6,1.8,7,4,0,False,,,,,True,False
+Job Japan,25,41.4,1.2,5,2,0,False,,,feet,-0.34,True,False
+Job Japan,26,42.6,1.83,6,2,0,False,,,,,True,True
+Job Japan,27,44.43,0.8,3,2,0,False,,,chair,0.85,False,False
+Job Japan,28,45.23,2.37,9,4,1,True,desk,1.31,desk,1.31,False,False
+Job Japan,29,47.6,0.93,4,2,0,False,,,,,True,True
+Job Japan,30,48.53,1.07,5,1,0,False,,,,,False,True
+Job Japan,31,49.6,0.8,2,2,0,False,,,,,False,True
+Job Japan,32,50.4,1.13,4,2,0,False,,,law,-0.28,False,True
+Job Japan,33,51.53,0.57,2,1,1,True,fire,0.53,fire,0.53,True,True
+Job Japan,34,52.1,1.8,7,4,0,False,,,,,True,False
+Job Japan,35,53.9,1.4,3,1,0,False,,,"work,",2.32,True,True
+Job Japan,36,55.3,3.9,14,5,0,False,,,,,True,True
+Job Japan,37,59.2,1.3,3,2,0,False,,,,,True,True
