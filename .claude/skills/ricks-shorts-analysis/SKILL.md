@@ -65,3 +65,7 @@ python analysis/tool/frame_check.py scene.png                                   
 - Frame-level comparison with flops. Needs uploads: Samurai, Astronauts, Painkillers, Prisoner, Every Memory, and The Ancient Jar (the biggest hit).
 - Retention curves and swipe rate. Needs YouTube Studio exports or vidIQ credits.
 - Comment themes. Needs vidIQ credits.
+
+
+## Face animation check (pass 19)
+Track faces with scripts/face_tracking.py, then keep only frames verified by eye (the `ok` column): the tracker can lock onto lamps, hats or bodies. Hit targets: mouth held 2-4 frames while talking, blinks 1-4 frames and rare, turns are a feature slide of about 0.12 head widths plus a 8-15 degree tilt in about 5 frames, camera push 20-40% per shot.

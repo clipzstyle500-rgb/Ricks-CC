@@ -151,3 +151,10 @@ This file merges all 15 analysis passes, the outside research report and every c
 | 13 | "Cuts follow the words" presented as new | Already measured in more detail in `camera_moves_sync_sound.md`; the results agree |
 | 9 | Shot counts | The detector finds ~95% of shots, so true average shots are ~5% shorter |
 | 11 | Camera shake 0.025 px | Measured at 180 px width (≈0.1 px at 720p). The earlier report said ~0.3 px with another method. Both mean "no shake" |
+
+
+## Face animation (pass 19, measured frame by frame)
+- Talking: mouth drawing changes every 2-4 frames at 30 fps (about 4 shape changes per second, up to 12), 6-8 shapes, no tweens.
+- Blinks are rare and 1-4 frames long; squints are used as acting beats.
+- Fake 3D turn: pupils lead by 1 frame, features slide about 0.12-0.15 head widths over about 5 frames, far eye shrinks, head tilts 8-15 degrees, then hold.
+- The camera keeps pushing 20-40% per shot so held faces never look frozen. Milo rig: scripts/milo_animation.py.

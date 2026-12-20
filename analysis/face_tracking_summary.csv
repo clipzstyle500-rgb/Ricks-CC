@@ -1,0 +1,12 @@
+clip,sec,mouth_open_pct,opens,mouth_changes_per_s,mouth_hold_fr,eye_dips,feat_slide,fast_slide_fr,scale_pct,ones_pct
+Burglar 8,0.4,100,0,4.6,4.0,0,0.63,7,40,100
+Cashiers 3,0.4,23,3,4.6,1.0,3,0.41,7,14,100
+Cashiers 4,1.6,76,4,12.2,1.0,5,0.27,14,37,85
+Cashiers 7,1.6,100,0,0.6,24.5,0,0.07,0,21,81
+Cashiers 25,1.1,76,6,10.9,1.0,1,0.15,4,20,100
+Instinct 19,1.2,97,1,10.5,2.0,1,0.37,4,82,97
+Pink Prison 6,1.2,19,3,2.4,7.5,0,0.23,8,35,78
+Pink Prison 25,5.8,61,33,2.1,2.0,0,0.14,13,114,83
+Roller Coasters 3,1.4,88,2,1.5,9.0,0,0.07,2,38,90
+Storm Oil 1,0.8,88,2,3.6,4.5,0,0.12,0,26,100
+Storm Oil 6,1.1,6,2,0.9,16.5,0,0.11,3,22,100
