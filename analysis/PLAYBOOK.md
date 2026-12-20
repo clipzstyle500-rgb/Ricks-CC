@@ -108,6 +108,7 @@ This file merges all 15 analysis passes, the outside research report and every c
 | Deadpan is the default face (47%); looking at the camera 72%; animated on ones, never frozen | — | ★★ |
 | Faces in the centre column, never cut off at the top, out of the bottom-right button area | 0 heads cut off, 1/85 under the buttons | ★★ |
 | Base body (pass 17): head D; torso bean 0.85 D wide × 0.92 D tall, no neck; stick limbs 0.045 D, dot hands 0.12 D; legs ~0.9 D; ~2.8 heads tall; eyes 0.29 D apart on the head's middle line (under a hat) | `character_body_proportions.csv` | ★★ |
+| New costume for every video, same head and body: 14/14 hit leads wear a unique role costume; characters in one video differ by Lab dE ~52 | `scene_character_timeline.csv`, pass 18 | ★★ |
 | Give each lead a distinct silhouette (hat, shape, colour); the base model is shared by all 14 | — | ★★★ (template risk) |
 
 ## 9. Sound

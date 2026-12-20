@@ -58,3 +58,28 @@ Full per-video table: `scene_character_timeline.csv`.
 | **F. Backwards cap** | white head, backwards cap, plaster on the cheek | cheeky troublemaker energy |
 
 Rule from the hits: keep the head **brighter than the scene**; their white heads are +41 L brighter than the background. B and E use warm skin, so give them a light rim or brighter sets at night.
+
+## 4. Update after the user's picks: tall-dome head + a new costume per story
+- **The data confirms the costume rule:**
+  - all 14 hit leads wear a **unique costume**: cook, burglar, cashier, engineer, inventor and so on;
+  - the colour families repeat (red 3 times), but the costume is always new;
+  - characters inside one video differ by median Lab dE 52, so they are clearly different from each other.
+- **Milo's system:** the tall-dome head stays the same (it is his mark), and each story gets a new costume.
+- **8 starting costumes** (`my_character/wardrobe.png`, code `scripts/wardrobe.py`):
+
+  | Costume | Stand-out vs the 380 hit shots |
+  |---|---|
+  | Builder | 95% |
+  | Inventor | 93% |
+  | Office worker | 77% |
+  | Detective | 61% |
+  | Farmer | 94% |
+  | Sailor | 64% |
+  | Explorer | 98% |
+  | Everyday Milo | 91% |
+
+  The smallest colour difference between any two costumes is dE 30, so no two look alike.
+- **Rules for new costumes:**
+  - one main colour + one job detail + a hat;
+  - main colour stand-out ≥ 75% where possible;
+  - don't reuse the costume colours of the last 3 videos.

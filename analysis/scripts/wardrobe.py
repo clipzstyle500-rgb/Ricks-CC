@@ -1,0 +1,160 @@
+#!/usr/bin/env python3
+"""Milo's wardrobe: same tall-dome head (his mark), a NEW costume per story, as the hits do (14/14 leads in a unique costume).
+Each costume = one main colour + a job detail + a hat. Colours are scored for stand-out against the 380 hit shots
+and checked to be clearly different from each other (Lab dE).
+    python wardrobe.py OUTDIR -> wardrobe.png"""
+import math, os, sys, itertools
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import character_kit as ck, head_shapes as hs, outfit_colours as oc
+K = ck.K; FONT = '/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf'
+DOME = hs.SHAPES[5][3]
+
+
+def dk(c, k=0.75): return tuple(int(v * k) for v in c)
+
+
+def torso_pts(X, Fy, D):                     # same geometry as character_kit.character
+    tor_h, tor_w = D * 0.95, D * 0.85; hip = Fy - D * 0.9; head_bot = hip - tor_h; ty0 = head_bot - D * 0.08
+    w0, w1 = tor_w * 0.74, tor_w; pts = []
+    for i in range(41):
+        t = i / 40; y = ty0 + t * tor_h
+        hw = (w0 + (w1 - w0) * math.sin(min(t / 0.62, 1) * math.pi / 2)) / 2
+        if t > 0.72: hw *= math.sqrt(max(0, 1 - ((t - 0.72) / 0.28) ** 2)) * 0.55 + 0.45 * math.cos((t - 0.72) / 0.28 * math.pi / 2) ** 0.5
+        pts.append((X + hw, y))
+    return pts + [(2 * X - x, y) for x, y in reversed(pts)], ty0, hip, head_bot
+
+
+# ---------- torso details (drawn inside the torso only) ----------
+def detail(d, X, ty0, hip, D, c):
+    kind, main, sec = c['detail'], c['main'], c['sec']; h = hip - ty0
+    if kind == 'hivis':
+        d.rectangle([X - D * 0.08, ty0, X + D * 0.08, hip], fill=sec)                       # shirt in the opening
+        for t in (0.5, 0.68): d.rectangle([0, ty0 + h * t, 99999, ty0 + h * t + D * 0.06], fill=(225, 232, 232))
+    if kind == 'overalls':
+        d.rectangle([0, ty0, 99999, ty0 + h * 0.55], fill=sec)                              # shirt on top
+        d.rectangle([X - D * 0.24, ty0 + h * 0.25, X + D * 0.24, hip], fill=main)            # bib
+        d.rectangle([0, ty0 + h * 0.58, 99999, hip + 10], fill=main)
+        for s in (-1, 1):
+            d.line([(X + s * D * 0.2, ty0 + h * 0.27), (X + s * D * 0.3, ty0)], fill=main, width=int(D * 0.07))
+            d.ellipse([X + s * D * 0.19 - 6, ty0 + h * 0.3 - 6, X + s * D * 0.19 + 6, ty0 + h * 0.3 + 6], fill=(250, 220, 120), outline=K)
+        d.rectangle([X - D * 0.1, ty0 + h * 0.36, X + D * 0.1, ty0 + h * 0.5], outline=dk(main), width=3)
+    if kind == 'tie':
+        d.polygon([(X - D * 0.12, ty0), (X, ty0 + D * 0.1), (X + D * 0.12, ty0)], fill=(250, 250, 246), outline=K)
+        d.polygon([(X - D * 0.05, ty0 + D * 0.08), (X + D * 0.05, ty0 + D * 0.08), (X + D * 0.07, ty0 + h * 0.62), (X, ty0 + h * 0.72), (X - D * 0.07, ty0 + h * 0.62)], fill=sec, outline=K)
+        d.rounded_rectangle([X + D * 0.17, ty0 + h * 0.3, X + D * 0.3, ty0 + h * 0.45], 4, fill=(250, 250, 246), outline=K, width=2)
+    if kind == 'trench':
+        d.polygon([(X - D * 0.3, ty0), (X, ty0 + h * 0.45), (X - D * 0.05, ty0)], fill=dk(main, 0.85), outline=K)
+        d.polygon([(X + D * 0.3, ty0), (X, ty0 + h * 0.45), (X + D * 0.05, ty0)], fill=dk(main, 0.85), outline=K)
+        d.rectangle([0, ty0 + h * 0.6, 99999, ty0 + h * 0.7], fill=sec)
+        d.rectangle([X - D * 0.05, ty0 + h * 0.59, X + D * 0.05, ty0 + h * 0.71], outline=(230, 200, 90), width=4)
+        for s in (-1, 1):
+            for t in (0.5, 0.82): d.ellipse([X + s * D * 0.13 - 5, ty0 + h * t - 5, X + s * D * 0.13 + 5, ty0 + h * t + 5], fill=K)
+    if kind == 'plaid':
+        for k in range(-8, 9):
+            x = X + k * D * 0.11; d.line([(x, ty0), (x, hip)], fill=sec, width=int(D * 0.035))
+        for k in range(0, 12):
+            y = ty0 + k * D * 0.11; d.line([(0, y), (99999, y)], fill=sec, width=int(D * 0.035))
+        d.polygon([(X - D * 0.12, ty0), (X, ty0 + D * 0.1), (X + D * 0.12, ty0)], fill=dk(main, 0.8), outline=K)
+    if kind == 'stripes':
+        for k in range(0, 14, 2):
+            y = ty0 + k * D * 0.075; d.rectangle([0, y, 99999, y + D * 0.075], fill=sec)
+        d.polygon([(X - D * 0.22, ty0), (X, ty0 + D * 0.2), (X + D * 0.22, ty0)], fill=main, outline=K)
+        d.polygon([(X - D * 0.06, ty0 + D * 0.16), (X + D * 0.06, ty0 + D * 0.16), (X, ty0 + D * 0.28)], fill=(220, 50, 50), outline=K)
+    if kind == 'explorer':
+        for s in (-1, 1):
+            d.rectangle([X + s * D * 0.16 - D * 0.09, ty0 + h * 0.18, X + s * D * 0.16 + D * 0.09, ty0 + h * 0.36], fill=dk(main, 0.88), outline=K, width=2)
+        d.line([(X, ty0 + D * 0.05), (X, hip)], fill=dk(main, 0.7), width=3)
+        d.line([(X - D * 0.35, ty0 + h * 0.15), (X + D * 0.3, ty0 + h * 0.85)], fill=sec, width=int(D * 0.06))   # bag strap
+    if kind == 'hoodie':
+        d.rounded_rectangle([X - D * 0.25, hip - D * 0.36, X + D * 0.25, hip - D * 0.12], D * 0.04, fill=dk(main, 0.85), outline=K, width=2)
+        d.text((X - D * 0.09, ty0 + h * 0.22), 'M', font=ImageFont.truetype(FONT, int(D * 0.22)), fill=sec)
+
+
+# ---------- hats on the dome ----------
+def hat(d, X, top, D, kind, c):
+    ol = max(3, int(D * 0.05)); col = c.get('hat_col', (230, 190, 60))
+    if kind == 'hardhat':
+        d.chord([X - D * 0.42, top - D * 0.1, X + D * 0.42, top + D * 0.5], 180, 360, fill=col, outline=K, width=ol)
+        d.rounded_rectangle([X - D * 0.55, top + D * 0.16, X + D * 0.55, top + D * 0.24], 6, fill=col, outline=K, width=ol)
+        d.line([(X, top - D * 0.08), (X, top + D * 0.17)], fill=dk(col, 0.8), width=ol)
+    if kind == 'goggles':
+        d.rectangle([X - D * 0.42, top + D * 0.2, X + D * 0.42, top + D * 0.27], fill=(70, 50, 40))
+        for s in (-1, 1):
+            d.ellipse([X + s * D * 0.15 - D * 0.11, top + D * 0.12, X + s * D * 0.15 + D * 0.11, top + D * 0.34], fill=(150, 210, 230), outline=K, width=ol)
+    if kind == 'fedora':
+        d.ellipse([X - D * 0.62, top + D * 0.08, X + D * 0.62, top + D * 0.22], fill=dk(col, 0.85), outline=K, width=ol)
+        d.rounded_rectangle([X - D * 0.34, top - D * 0.2, X + D * 0.34, top + D * 0.16], D * 0.08, fill=col, outline=K, width=ol)
+        d.rectangle([X - D * 0.33, top + D * 0.04, X + D * 0.33, top + D * 0.11], fill=(40, 30, 30))
+    if kind == 'straw':
+        d.ellipse([X - D * 0.7, top + D * 0.06, X + D * 0.7, top + D * 0.24], fill=col, outline=K, width=ol)
+        d.chord([X - D * 0.33, top - D * 0.18, X + D * 0.33, top + D * 0.3], 180, 360, fill=col, outline=K, width=ol)
+        d.rectangle([X - D * 0.32, top + D * 0.0, X + D * 0.32, top + D * 0.05], fill=(200, 50, 50))
+    if kind == 'sailor':
+        d.chord([X - D * 0.36, top - D * 0.06, X + D * 0.36, top + D * 0.3], 180, 360, fill=(250, 250, 246), outline=K, width=ol)
+        d.rounded_rectangle([X - D * 0.4, top + D * 0.08, X + D * 0.4, top + D * 0.16], 6, fill=(250, 250, 246), outline=K, width=ol)
+    if kind == 'pith':
+        d.ellipse([X - D * 0.62, top + D * 0.1, X + D * 0.62, top + D * 0.24], fill=dk(col, 0.88), outline=K, width=ol)
+        d.chord([X - D * 0.4, top - D * 0.2, X + D * 0.4, top + D * 0.4], 180, 360, fill=col, outline=K, width=ol)
+        d.ellipse([X - D * 0.05, top - D * 0.24, X + D * 0.05, top - D * 0.14], fill=col, outline=K, width=2)
+    if kind == 'beanie':
+        d.chord([X - D * 0.42, top - D * 0.04, X + D * 0.42, top + D * 0.5], 180, 360, fill=col, outline=K, width=ol)
+        d.rounded_rectangle([X - D * 0.43, top + D * 0.14, X + D * 0.43, top + D * 0.25], 8, fill=dk(col, 0.82), outline=K, width=ol)
+        d.ellipse([X - D * 0.09, top - D * 0.16, X + D * 0.09, top + D * 0.02], fill=(250, 246, 236), outline=K, width=ol)
+
+
+def milo(im, X, Fy, D, c, expr='deadpan', **pose):
+    d = ImageDraw.Draw(im)
+    ck.character(d, X, Fy, D, spec=dict(ck.LEAD, top=c['main'], top_dark=dk(c['main']), head_shape=DOME), expr=expr, **pose)
+    pts, ty0, hip, head_bot = torso_pts(X, Fy, D)
+    W, H = im.size
+    mask = Image.new('L', (W, H), 0); ImageDraw.Draw(mask).polygon(pts, fill=255)
+    lay = Image.new('RGB', (W, H), c['main']); detail(ImageDraw.Draw(lay), X, ty0, hip, D, c)
+    im.paste(lay, (0, 0), mask)
+    ol = max(3, int(D * 0.05)); d.line(pts + [pts[0]], fill=K, width=ol, joint='curve')
+    cy = head_bot - DOME[3] * D; hs.draw_head(d, X, cy, D, DOME, expr=expr)
+    hat(d, X, cy - DOME[2] * D, D, c['hat'], c)
+
+
+COSTUMES = [  # story role, main, secondary, detail, hat
+    dict(name='Builder', main=(240, 120, 30), sec=(120, 130, 140), detail='hivis', hat='hardhat', hat_col=(244, 200, 40), story='construction, bridges, buildings'),
+    dict(name='Inventor', main=(70, 150, 80), sec=(236, 190, 70), detail='overalls', hat='goggles', story='inventions, machines, experiments'),
+    dict(name='Office worker', main=(150, 110, 200), sec=(240, 200, 60), detail='tie', hat=None, story='jobs, money, companies'),
+    dict(name='Detective', main=(196, 160, 104), sec=(110, 74, 50), detail='trench', hat='fedora', hat_col=(120, 84, 60), story='crime, mysteries, heists'),
+    dict(name='Farmer', main=(200, 52, 52), sec=(130, 30, 34), detail='plaid', hat='straw', hat_col=(236, 206, 120), story='land, animals, old-days tricks'),
+    dict(name='Sailor', main=(40, 70, 140), sec=(245, 245, 240), detail='stripes', hat='sailor', story='sea, ships, travel'),
+    dict(name='Explorer', main=(225, 190, 40), sec=(110, 70, 40), detail='explorer', hat='pith', hat_col=(232, 216, 170), story='history, ancient places, deserts'),
+    dict(name='Everyday Milo', main=(46, 160, 150), sec=(250, 250, 246), detail='hoodie', hat='beanie', hat_col=(236, 120, 60), story='daily-life facts, brain, body'),
+]
+
+
+def render(out):
+    import pandas as pd
+    shots = pd.read_csv(os.path.join(os.path.dirname(__file__), '..', 'per_shot_from_frames.csv')).main_colours.dropna().tolist()
+    W, H = 2400, 1520; im = Image.new('RGB', (W, H), (238, 235, 228)); d = ImageDraw.Draw(im)
+    f = lambda n: ImageFont.truetype(FONT, n)
+    d.text((40, 24), "Milo's wardrobe: same dome head, a new costume for every story", font=f(48), fill=K)
+    d.text((40, 86), 'Like the hits: 14/14 leads wear a unique costume; head and body never change', font=f(26), fill=K)
+    labs = [oc.lab(c['main']) for c in COSTUMES]
+    min_de = min(np.linalg.norm(a - b) for a, b in itertools.combinations(labs, 2))
+    for i, c in enumerate(COSTUMES):
+        x = 160 + (i % 4) * 580; Fy = 680 + (i // 4) * 680
+        d.rounded_rectangle([x - 140, Fy - 540, x + 400, Fy + 50], 24, fill=(226, 232, 238))
+        milo(im, x + 20, Fy, 165, c, arm_l=(-120, 0.72), arm_r=(-60, 0.72))
+        sc = oc.standout(c['main'], shots)
+        d.text((x + 170, Fy - 470), c['name'], font=f(34), fill=(200, 40, 60))
+        d.text((x + 170, Fy - 425), f'stand-out {sc:.0f}%', font=f(24), fill=K)
+        words, line, y = ('for: ' + c['story']).split(), '', Fy - 380
+        for w_ in words:
+            if d.textlength(line + w_, font=f(22)) > 215: d.text((x + 170, y), line, font=f(22), fill=K); line, y = '', y + 28
+            line += w_ + ' '
+        d.text((x + 170, y), line, font=f(22), fill=K)
+        d.rounded_rectangle([x + 170, Fy - 200, x + 260, Fy - 140], 10, fill=c['main'], outline=K, width=3)
+        d.rounded_rectangle([x + 270, Fy - 200, x + 360, Fy - 140], 10, fill=c['sec'], outline=K, width=3)
+    d.text((40, H - 50), f'Smallest colour difference between any two costumes: dE {min_de:.0f} (over 25 = clearly different)', font=f(26), fill=K)
+    im.save(os.path.join(out, 'wardrobe.png')); print('min dE', round(min_de, 1))
+
+
+if __name__ == '__main__':
+    render(sys.argv[1] if len(sys.argv) > 1 else '.')
