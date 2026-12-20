@@ -1,0 +1,395 @@
+#!/usr/bin/env python3
+"""Textures, cut-outs and the two 3D sets for the Milo v2 clip (pass 26).
+Set A 'street': night street, cobbles, lamp pools baked in, shop fronts, hanging signs, lamps, bins.
+Set B 'deck':   ship deck in a storm, wet planks, rails, mast, swinging lantern, endless sea, lightning sky.
+All shapes have a thin dark ink line, as the hits draw on their 3D sets (pass 24)."""
+import math, os, sys
+import numpy as np, cv2
+from PIL import Image, ImageDraw, ImageFont
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cam3d
+from cam3d import Tex
+import character_kit as ck, wardrobe as wd, head_shapes as hs, milo_animation as ma
+
+FONT = ck.FONT; K = (22, 18, 26)
+rng = np.random.default_rng(7)
+
+
+def font(n): return ImageFont.truetype(FONT, n)
+
+
+def rgba(w, h, col=(0, 0, 0, 0)): return Image.new('RGBA', (w, h), col)
+
+
+def noise(h, w, s, seed=0):
+    r = np.random.default_rng(seed).random((max(2, h // s), max(2, w // s))).astype(np.float32)
+    return cv2.resize(r, (w, h), interpolation=cv2.INTER_CUBIC)
+
+
+def pool(img, cx, cy, r, col, k):
+    """Add a soft light pool (baked lighting) to an RGB float image."""
+    h, w = img.shape[:2]; y, x = np.ogrid[:h, :w]
+    g = np.exp(-(((x - cx) ** 2 + (y - cy) ** 2) / (2 * r * r))).astype(np.float32)
+    img += k * g[..., None] * np.asarray(col, np.float32)
+
+
+def to_rgba(img_f, alpha=None):
+    a = np.full(img_f.shape[:2], 255, np.uint8) if alpha is None else alpha
+    return np.dstack([np.clip(img_f * 255, 0, 255).astype(np.uint8), a])
+
+
+def crop_sprite(im):
+    """Crop a PIL RGBA sprite to its alpha box; return (Tex, anchor at bottom-centre)."""
+    a = np.asarray(im)[..., 3]; ys, xs = np.nonzero(a > 4)
+    x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
+    arr = np.asarray(im)[y0:y1, x0:x1].copy()
+    return Tex(arr), arr
+
+
+# =================================================================== skies (equirect panoramas, RGB float)
+def pano_night(pw=4096, ph=2048, moon_az=12, moon_el=38, top=(0.05, 0.07, 0.2), hor=(0.32, 0.22, 0.45), seed=1, storm=False):
+    el = (0.5 - (np.arange(ph) + 0.5) / ph) * 180
+    t = np.clip(el / 60, 0, 1)[:, None, None]
+    sky = (np.asarray(hor) * (1 - t) + np.asarray(top) * t).astype(np.float32) * np.ones((ph, pw, 3), np.float32)
+    sky[el < 0] = np.asarray(hor, np.float32) * 0.45
+    az = ((np.arange(pw) + 0.5) / pw - 0.5) * 360
+    if not storm:
+        st = np.random.default_rng(seed).random((ph, pw)) > 0.9993
+        st &= (el > 15)[:, None]; sky[st] = 0.85
+    mx, my = (moon_az / 360 + 0.5) * pw, (0.5 - moon_el / 180) * ph
+    pool(sky, mx, my, 70, (0.5, 0.55, 0.8), 0.55)
+    if not storm:
+        cv2.circle(sky, (int(mx), int(my)), 30, (0.98, 0.97, 0.9), -1, cv2.LINE_AA)
+    # clouds: soft bands, lit from below by the moon / city
+    for k in range(26 if storm else 12):
+        cx = rng.uniform(0, pw); cy = (0.5 - rng.uniform(8, 45) / 180) * ph
+        cl = np.zeros((ph, pw), np.float32)
+        for j in range(7):
+            cv2.ellipse(cl, (int(cx + rng.normal(0, 90)), int(cy + rng.normal(0, 12))), (int(rng.uniform(60, 220)), int(rng.uniform(14, 40))), 0, 0, 360, 1, -1)
+        cl = cv2.GaussianBlur(cl, (0, 0), 14)
+        col = np.asarray((0.16, 0.18, 0.28) if storm else (0.42, 0.42, 0.62), np.float32)
+        sky = sky * (1 - 0.8 * cl[..., None]) + col * 0.8 * cl[..., None]
+        edge = np.clip(cv2.GaussianBlur(cl, (0, 0), 3) - cv2.GaussianBlur(cl, (0, 0), 9), 0, 1)
+        sky += edge[..., None] * np.asarray((0.5, 0.5, 0.7), np.float32) * (0.25 if storm else 0.6)
+    if not storm:                                                         # far city silhouette with lit windows
+        base = int(ph * 0.5); x = 0
+        while x < pw:
+            bw = int(rng.uniform(30, 90)); bh = int(rng.uniform(15, 70))
+            sky[base - bh:base + 2, x:x + bw] = (0.1, 0.08, 0.18)
+            for _ in range(bw * bh // 160):
+                wx, wy = x + rng.integers(2, max(3, bw - 3)), base - rng.integers(2, max(3, bh - 2))
+                sky[wy:wy + 2, wx:wx + 2] = (1.0, 0.8, 0.45)
+            x += bw
+    return np.clip(sky, 0, 1.2).astype(np.float32)
+
+
+def bolt(pano, az=-18, el=30, seed=3):
+    p = pano.copy(); ph, pw = p.shape[:2]; r = np.random.default_rng(seed)
+    x, y = (az / 360 + 0.5) * pw, (0.5 - el / 180) * ph; ln = np.zeros(p.shape[:2], np.float32)
+    while y < ph * 0.5:
+        nx, ny = x + r.normal(0, 14), y + r.uniform(8, 22); cv2.line(ln, (int(x), int(y)), (int(nx), int(ny)), 1, 3, cv2.LINE_AA); x, y = nx, ny
+    glow = cv2.GaussianBlur(ln, (0, 0), 18)
+    p += ln[..., None] * np.float32(1.2) + glow[..., None] * np.asarray((0.6, 0.7, 1.2), np.float32)
+    return p
+
+
+# =================================================================== set A: street
+STREET = dict(x=4.5, z0=-16.0, z1=30.0, s=0.006)   # metres; s = metres per floor texel
+LAMPS_A = [(-3.5, -9.0), (3.5, -3.0), (-3.5, 4.0), (3.5, 11.0), (-3.5, 18.0), (3.5, 25.0)]
+WARM = (1.0, 0.72, 0.4)
+
+
+def floor_street():
+    S = STREET; s = S['s']; w = int(2 * S['x'] / s); h = int((S['z1'] - S['z0']) / s)
+    img = np.zeros((h, w, 3), np.float32); img[:] = (0.15, 0.16, 0.24)
+    n = noise(h, w, 40, 2)[..., None]; img *= 0.85 + 0.3 * n
+    # cobbles: brick-laid rounded stones in the road, slabs on the pavements
+    road = int((S['x'] - 1.6) / s)
+    sw, sh = int(0.2 / s), int(0.14 / s)
+    for r_ in range(0, h, sh):
+        off = (r_ // sh % 2) * sw // 2
+        for c_ in range(w // 2 - road - sw, w // 2 + road + sw, sw):
+            x0 = c_ + off; v = rng.uniform(0.75, 1.2)
+            col = (0.2 * v, 0.21 * v, 0.3 * v)
+            cv2.rectangle(img, (x0 + 3, r_ + 3), (x0 + sw - 3, r_ + sh - 3), col, -1, cv2.LINE_AA)
+            cv2.line(img, (x0 + 5, r_ + 5), (x0 + sw - 8, r_ + 5), (0.34 * v, 0.36 * v, 0.48 * v), 3, cv2.LINE_AA)  # wet top edge
+    for side in (-1, 1):                                                  # pavements + kerb
+        xa = w // 2 + side * road; xb = 0 if side < 0 else w
+        lo, hi = min(xa, xb), max(xa, xb)
+        img[:, lo:hi] = (0.27, 0.25, 0.3); img[:, lo:hi] *= 0.85 + 0.3 * n[:, lo:hi]
+        for r_ in range(0, h, int(0.6 / s)): cv2.line(img, (lo, r_), (hi, r_), (0.12, 0.11, 0.16), 3)
+        for c_ in range(lo, hi, int(0.6 / s)): cv2.line(img, (c_, 0), (c_, h), (0.12, 0.11, 0.16), 3)
+        cv2.line(img, (xa, 0), (xa, h), (0.45, 0.42, 0.48), 10); cv2.line(img, (xa - side * 8, 0), (xa - side * 8, h), (0.05, 0.05, 0.08), 6)
+    # tram rails down the middle (strong lines for parallax)
+    for dx in (-0.55, 0.55):
+        xr = int(w / 2 + dx / s); cv2.line(img, (xr, 0), (xr, h), (0.55, 0.55, 0.65), 7, cv2.LINE_AA); cv2.line(img, (xr + 6, 0), (xr + 6, h), (0.06, 0.06, 0.1), 4)
+    # puddles
+    for _ in range(26):
+        px, pz = rng.uniform(-2.6, 2.6), rng.uniform(S['z0'], S['z1'])
+        m = np.zeros((h, w), np.float32)
+        cx, cy = int(w / 2 + px / s), int((pz - S['z0']) / s)
+        for j in range(5): cv2.ellipse(m, (cx + int(rng.normal(0, 40)), cy + int(rng.normal(0, 20))), (int(rng.uniform(40, 120)), int(rng.uniform(20, 60))), rng.uniform(0, 180), 0, 360, 1, -1)
+        m = cv2.GaussianBlur(m, (0, 0), 6)[..., None]
+        img = img * (1 - 0.7 * m) + np.asarray((0.3, 0.32, 0.55), np.float32) * 0.7 * m
+    for lx, lz in LAMPS_A:                                                # baked lamp light pools
+        pool(img, w / 2 + lx * 0.85 / s, (lz - S['z0']) / s, 1.9 / s, WARM, 0.75)
+        pool(img, w / 2 + lx * 0.85 / s, (lz - S['z0']) / s, 0.6 / s, (1, 0.85, 0.6), 0.5)
+    pool(img, w / 2 + 0.3 / s, (2.0 - S['z0']) / s, 1.2 / s, WARM, 0.35)   # Milo's spot
+    return Tex(to_rgba(np.clip(img, 0, 1.3)))
+
+
+BUILD_COLS = [(0.52, 0.2, 0.22), (0.16, 0.38, 0.4), (0.62, 0.48, 0.2), (0.36, 0.25, 0.48), (0.5, 0.3, 0.18), (0.24, 0.32, 0.5)]
+SIGNS = ['HOTEL', 'PAWN', 'BAKERY', 'DINER', 'TICKETS', 'CLOCKS', 'BOOKS', 'TAILOR']
+
+
+def facade(length, height=11.0, s=0.012, seed=0, lamps=(), z_from=0.0, flip=False):
+    """A row of buildings: columns = metres along the street."""
+    r = np.random.default_rng(seed); w, h = int(length / s), int(height / s)
+    img = np.zeros((h, w, 3), np.float32); x = 0; k = seed
+    im = Image.new('RGB', (w, h)); d = ImageDraw.Draw(im)
+    while x < w:
+        bw = int(r.uniform(5.5, 9) / s); top = int(r.uniform(0.0, 3.5) / s)
+        col = BUILD_COLS[k % len(BUILD_COLS)]; k += 1
+        c255 = tuple(int(v * 255) for v in col)
+        d.rectangle([x, top, x + bw, h], fill=c255, outline=K, width=4)
+        for yy in range(top + 20, h, int(0.32 / s)): d.line([(x, yy), (x + bw, yy)], fill=tuple(int(v * 0.85) for v in c255), width=2)   # brick rows
+        d.rectangle([x - 6, top - 14, x + bw + 6, top + 10], fill=tuple(int(v * 0.6) for v in c255), outline=K, width=3)                  # cornice
+        fl = int(3.2 / s); shop_top = h - fl
+        nwin = max(2, int(bw * s / 1.6))
+        for fy in range(top + int(0.9 / s), shop_top - int(1.6 / s), int(2.6 / s)):
+            for j in range(nwin):
+                wx = x + int((j + 0.5) * bw / nwin) - int(0.45 / s); ww, wh = int(0.9 / s), int(1.4 / s)
+                lit = r.random() < 0.45
+                fill = (255, 196, 110) if lit else (40, 46, 78)
+                d.rectangle([wx, fy, wx + ww, fy + wh], fill=fill, outline=K, width=4)
+                d.line([(wx + ww // 2, fy), (wx + ww // 2, fy + wh)], fill=K, width=3); d.line([(wx, fy + wh // 2), (wx + ww, fy + wh // 2)], fill=K, width=3)
+                if lit and r.random() < 0.5: d.rectangle([wx + 4, fy + 4, wx + ww // 2 - 2, fy + wh - 4], fill=(150, 70, 60))   # curtain
+                d.rectangle([wx - 8, fy + wh, wx + ww + 8, fy + wh + 12], fill=(200, 200, 210), outline=K, width=2)
+        # shop front
+        d.rectangle([x + 20, shop_top + 60, x + bw - 20, h], fill=(30, 26, 40), outline=K, width=4)
+        sx0, sx1 = x + int(0.4 / s), x + bw - int(0.4 / s)
+        d.rectangle([sx0, shop_top + int(0.9 / s), sx1, h - int(0.5 / s)], fill=(255, 205, 130), outline=K, width=5)  # lit window
+        for j in range(1, 4): d.line([(sx0 + (sx1 - sx0) * j // 4, shop_top + int(0.9 / s)), (sx0 + (sx1 - sx0) * j // 4, h - int(0.5 / s))], fill=K, width=4)
+        aw = [(x + 10, shop_top + 40), (x + bw - 10, shop_top + 40), (x + bw + 10, shop_top + int(0.8 / s)), (x - 10, shop_top + int(0.8 / s))]
+        acol = [(200, 60, 60), (60, 140, 120), (230, 180, 60), (120, 80, 170)][k % 4]
+        d.polygon(aw, fill=acol, outline=K)
+        for j in range(0, bw + 20, 50): d.line([(x + j, shop_top + 40), (x + j + 10, shop_top + int(0.8 / s))], fill=(250, 240, 230), width=12)
+        name = SIGNS[k % len(SIGNS)]; f = font(int(0.55 / s))
+        tw = d.textlength(name, font=f); bx = x + bw / 2 - tw / 2
+        d.rectangle([bx - 20, shop_top - 10, bx + tw + 20, shop_top + int(0.62 / s)], fill=(28, 24, 34), outline=K)
+        d.text((bx, shop_top - 4), name, font=f, fill=(255, 225, 150))
+        x += bw
+    img = np.asarray(im, np.float32) / 255
+    if flip: img = img[:, ::-1]
+    # baked light: darker up high, lamp glow near the ground, ambient occlusion at the base
+    yy = np.linspace(0, 1, h)[:, None, None]
+    img *= (0.45 + 0.55 * yy) ** 0.9
+    for lz in lamps:
+        u = (lz - z_from) / s
+        if flip: u = w - u
+        pool(img, u, h - 3.4 / s, 2.4 / s, WARM, 0.55)
+    img[-int(0.3 / s):] *= np.linspace(1, 0.5, int(0.3 / s))[:, None, None]
+    win = (img[..., 0] > 0.8) & (img[..., 2] < 0.6)                         # lit windows stay bright
+    img[win] = np.maximum(img[win], np.array([1.0, 0.78, 0.45]))
+    return Tex(to_rgba(np.clip(img, 0, 1.3)))
+
+
+def back_building(s=0.012):
+    w, h = int(14 / s), int(18 / s); im = Image.new('RGBA', (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rectangle([int(2 / s), int(4 / s), int(12 / s), h], fill=(70, 46, 90), outline=K, width=6)
+    d.rectangle([int(5 / s), int(0.5 / s), int(9 / s), int(4.2 / s)], fill=(90, 60, 110), outline=K, width=6)       # clock tower
+    cx, cy, r = int(7 / s), int(2.4 / s), int(1.4 / s)
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(255, 236, 190), outline=K, width=10)
+    for i in range(12):
+        a = i * math.pi / 6; d.line([(cx + 0.82 * r * math.cos(a), cy + 0.82 * r * math.sin(a)), (cx + 0.95 * r * math.cos(a), cy + 0.95 * r * math.sin(a))], fill=K, width=8)
+    d.line([(cx, cy), (cx, cy - 0.7 * r)], fill=K, width=14); d.line([(cx, cy), (cx + 0.5 * r, cy)], fill=K, width=14)   # 2 o'clock... 3, close enough
+    for fy in range(int(5.5 / s), h - int(2 / s), int(2.4 / s)):
+        for j in range(4):
+            wx = int((3 + j * 2.3) / s); lit = rng.random() < 0.5
+            d.rectangle([wx, fy, wx + int(1 / s), fy + int(1.4 / s)], fill=(255, 196, 110) if lit else (36, 40, 70), outline=K, width=5)
+    a = np.asarray(im).astype(np.float32); a[..., :3] *= np.linspace(0.6, 1.0, h)[:, None, None]
+    return Tex(a.astype(np.uint8))
+
+
+def lamp_sprite():
+    im = rgba(260, 1400); d = ImageDraw.Draw(im)
+    d.rectangle([118, 300, 142, 1380], fill=(40, 44, 52), outline=K, width=4)
+    d.rectangle([96, 1300, 164, 1400], fill=(36, 40, 48), outline=K, width=4)
+    d.polygon([(70, 300), (190, 300), (170, 140), (90, 140)], fill=(255, 220, 150), outline=K)
+    d.rectangle([80, 120, 180, 145], fill=(40, 44, 52), outline=K, width=4); d.polygon([(85, 120), (175, 120), (130, 70)], fill=(40, 44, 52), outline=K)
+    a = np.asarray(im).astype(np.float32)
+    g = np.zeros(a.shape[:2], np.float32); cv2.circle(g, (130, 220), 60, 1, -1); g = cv2.GaussianBlur(g, (0, 0), 40)
+    a[..., :3] = np.where(a[..., 3:4] > 0, a[..., :3], np.array([255, 200, 120], np.float32))
+    a[..., 3] = np.maximum(a[..., 3], g * 150)
+    return Tex(a.astype(np.uint8)), (130, 1400)
+
+
+def bins_sprite():
+    im = rgba(900, 620); d = ImageDraw.Draw(im)
+    d.rectangle([40, 230, 420, 610], fill=(150, 100, 56), outline=K, width=8)          # crate
+    for y in (300, 400, 500): d.line([(40, y), (420, y)], fill=(110, 70, 40), width=6)
+    d.line([(40, 230), (420, 610)], fill=(110, 70, 40), width=14)
+    d.text((110, 330), 'FISH', font=font(90), fill=(60, 36, 20))
+    d.rounded_rectangle([470, 140, 820, 610], 30, fill=(60, 110, 90), outline=K, width=8)   # bin
+    d.rectangle([450, 110, 840, 170], fill=(50, 90, 76), outline=K, width=8)
+    for x in range(520, 800, 60): d.line([(x, 190), (x, 590)], fill=(40, 80, 64), width=8)
+    d.rectangle([200, 120, 380, 230], fill=(170, 120, 70), outline=K, width=6)
+    return Tex(np.asarray(im)), (450, 615)
+
+
+def hanging_sign(text_, col):
+    f = font(120); w = int(ImageDraw.Draw(rgba(1, 1)).textlength(text_, font=f)) + 120
+    im = rgba(w + 40, 420); d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, w + 40, 26], fill=(40, 40, 48), outline=K, width=4)
+    d.line([(60, 26), (60, 120)], fill=K, width=8); d.line([(w - 20, 26), (w - 20, 120)], fill=K, width=8)
+    d.rounded_rectangle([20, 110, w + 20, 330], 24, fill=col, outline=K, width=10)
+    d.text((80, 140), text_, font=f, fill=(255, 240, 200))
+    a = np.asarray(im).astype(np.float32); g = np.zeros(a.shape[:2], np.float32); g[110:330, 20:w + 20] = 1
+    a[..., :3] = np.where(g[..., None] > 0, np.minimum(a[..., :3] * 1.15, 255), a[..., :3])
+    return Tex(a.astype(np.uint8)), (0, 0)
+
+
+def ticket_sprite():
+    im = rgba(1100, 640); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([10, 10, 1090, 630], 30, fill=(238, 214, 160), outline=K, width=12)
+    for y in range(40, 620, 40): d.ellipse([1040, y, 1060, y + 20], fill=(150, 120, 80))
+    d.line([(980, 20), (980, 620)], fill=(150, 120, 80), width=6)
+    d.text((70, 60), 'PIER 9', font=font(200), fill=(150, 30, 40))
+    d.text((80, 300), 'BOARD 2:00 AM', font=font(96), fill=(40, 30, 30))
+    d.text((80, 430), 'ONE WAY  -  NO RETURN', font=font(60), fill=(90, 60, 50))
+    d.rectangle([60, 540, 940, 560], fill=(150, 30, 40))
+    return Tex(np.asarray(im)), (550, 640)
+
+
+# =================================================================== set B: deck
+DECK = dict(x=3.4, z0=-10.0, z1=16.0, s=0.006)
+
+
+def floor_deck():
+    S = DECK; s = S['s']; w = int(2 * S['x'] / s); h = int((S['z1'] - S['z0']) / s)
+    img = np.zeros((h, w, 3), np.float32); pw = int(0.22 / s)
+    for i, x in enumerate(range(0, w, pw)):
+        v = rng.uniform(0.8, 1.15); img[:, x:x + pw] = (0.42 * v, 0.27 * v, 0.17 * v)
+        for z in range(int(rng.uniform(0, 2) / s), h, int(rng.uniform(1.8, 3.2) / s)): cv2.line(img, (x, z), (x + pw, z), (0.12, 0.07, 0.05), 4)
+        cv2.line(img, (x, 0), (x, h), (0.1, 0.06, 0.05), 5)
+        cv2.line(img, (x + 8, 0), (x + 8, h), (0.6 * v, 0.45 * v, 0.33 * v), 2)
+    n = noise(h, w, 30, 5)[..., None]; img *= 0.8 + 0.4 * n
+    for _ in range(18):                                                     # wet patches reflecting the sky
+        m = np.zeros((h, w), np.float32); cx, cy = int(rng.uniform(0, w)), int(rng.uniform(0, h))
+        cv2.ellipse(m, (cx, cy), (int(rng.uniform(60, 200)), int(rng.uniform(80, 300))), 0, 0, 360, 1, -1)
+        m = cv2.GaussianBlur(m, (0, 0), 20)[..., None]; img = img * (1 - 0.5 * m) + np.asarray((0.3, 0.38, 0.55), np.float32) * 0.5 * m
+    pool(img, w / 2 - 2.0 / s, (3.0 - S['z0']) / s, 1.8 / s, WARM, 0.8)     # lantern light
+    pool(img, w / 2, (3.0 - S['z0']) / s, 1.4 / s, (0.5, 0.6, 0.9), 0.25)
+    return Tex(to_rgba(np.clip(img, 0, 1.3)))
+
+
+def rail_tex(length, s=0.006):
+    w, h = int(length / s), int(1.15 / s); im = Image.new('RGBA', (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, w, int(0.1 / s)], fill=(120, 76, 44), outline=K, width=5)
+    d.rectangle([0, int(0.55 / s), w, int(0.62 / s)], fill=(100, 62, 38), outline=K, width=4)
+    for x in range(0, w, int(0.3 / s)): d.rectangle([x, int(0.1 / s), x + int(0.06 / s), h], fill=(110, 70, 42), outline=K, width=4)
+    d.rectangle([0, h - int(0.12 / s), w, h], fill=(80, 50, 32), outline=K, width=4)
+    return Tex(np.asarray(im))
+
+
+def sea_tex(n=1536, seed=4):
+    r = np.random.default_rng(seed); img = np.zeros((n, n, 3), np.float32); img[:] = (0.05, 0.16, 0.24)
+    nn = sum(noise(n, n, s, seed + s)[..., None] * k for s, k in ((256, 0.5), (64, 0.3), (16, 0.2)))
+    img *= 0.6 + 0.8 * nn
+    for _ in range(900):                                                     # wave crests: white strokes
+        x, y = r.uniform(0, n), r.uniform(0, n); L = r.uniform(20, 90)
+        cv2.ellipse(img, (int(x), int(y)), (int(L), int(L * 0.18)), r.normal(0, 6), 200, 340, (0.55, 0.75, 0.85), 2, cv2.LINE_AA)
+    img = cv2.GaussianBlur(img, (0, 0), 0.8)
+    big = np.zeros_like(img); cv2.ellipse(big, (n // 2, n // 2), (n // 2, n // 7), 0, 0, 360, (1, 1, 1), -1)
+    return Tex(to_rgba(np.clip(img, 0, 1)), levels=7)
+
+
+def mast_sprite():
+    im = rgba(1600, 5200); d = ImageDraw.Draw(im)
+    d.rectangle([760, 0, 840, 5200], fill=(110, 70, 42), outline=K, width=8)
+    d.rectangle([200, 900, 1400, 960], fill=(110, 70, 42), outline=K, width=8)
+    d.polygon([(230, 960), (1370, 960), (1450, 3000), (150, 3000)], fill=(222, 210, 180), outline=K)       # furled/blown sail
+    for x in (400, 700, 1000, 1250): d.line([(x, 960), (x + (x - 800) * 0.08, 3000)], fill=(180, 165, 140), width=8)
+    d.line([(800, 0), (0, 5200)], fill=K, width=6); d.line([(800, 0), (1600, 5200)], fill=K, width=6)   # stays
+    return Tex(np.asarray(im)), (800, 5200)
+
+
+def lantern_sprite():
+    im = rgba(420, 900); d = ImageDraw.Draw(im)
+    d.line([(210, 0), (210, 300)], fill=K, width=10)
+    d.rectangle([110, 300, 310, 340], fill=(50, 50, 56), outline=K, width=5)
+    d.rectangle([120, 340, 300, 640], fill=(255, 210, 120), outline=K, width=8)
+    for x in (180, 240): d.line([(x, 340), (x, 640)], fill=K, width=6)
+    d.rectangle([110, 640, 310, 680], fill=(50, 50, 56), outline=K, width=5)
+    a = np.asarray(im).astype(np.float32); g = np.zeros(a.shape[:2], np.float32); cv2.circle(g, (210, 490), 120, 1, -1); g = cv2.GaussianBlur(g, (0, 0), 60)
+    a[..., :3] = np.where(a[..., 3:4] > 0, a[..., :3], np.array([255, 200, 120], np.float32)); a[..., 3] = np.maximum(a[..., 3], g * 170)
+    return Tex(a.astype(np.uint8)), (210, 0)
+
+
+def post_sprite():
+    im = rgba(200, 2600); d = ImageDraw.Draw(im)
+    d.rectangle([70, 0, 130, 2600], fill=(100, 64, 40), outline=K, width=6); d.rectangle([0, 0, 200, 50], fill=(100, 64, 40), outline=K, width=6)
+    return Tex(np.asarray(im)), (100, 2600)
+
+
+def barrels_sprite():
+    im = rgba(1000, 700); d = ImageDraw.Draw(im)
+    for x0, col in ((40, (150, 92, 50)), (420, (130, 80, 44))):
+        d.rounded_rectangle([x0, 180, x0 + 340, 690], 80, fill=col, outline=K, width=8)
+        for y in (260, 610): d.rectangle([x0, y, x0 + 340, y + 26], fill=(70, 70, 80), outline=K, width=4)
+        d.line([(x0 + 70, 200), (x0 + 70, 680)], fill=(200, 140, 90), width=10)
+    d.rectangle([700, 330, 990, 690], fill=(170, 120, 66), outline=K, width=8); d.line([(700, 330), (990, 690)], fill=(120, 80, 44), width=12)
+    d.text((300, 420), 'RUM', font=font(110), fill=(60, 30, 20))
+    return Tex(np.asarray(im)), (500, 695)
+
+
+def cabin_tex(s=0.01):
+    w, h = int(8 / s), int(3.6 / s); im = Image.new('RGBA', (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rectangle([0, int(0.4 / s), w, h], fill=(120, 72, 44), outline=K, width=6)
+    for y in range(int(0.4 / s), h, int(0.25 / s)): d.line([(0, y), (w, y)], fill=(90, 54, 32), width=4)
+    d.polygon([(-20, int(0.45 / s)), (w + 20, int(0.45 / s)), (w - 60, 0), (60, 0)], fill=(60, 50, 70), outline=K)
+    d.rectangle([int(3.4 / s), int(1.3 / s), int(4.6 / s), h], fill=(70, 40, 26), outline=K, width=8)
+    for cx in (1.6, 6.4):
+        d.ellipse([int((cx - 0.5) / s), int(1.3 / s), int((cx + 0.5) / s), int(2.3 / s)], fill=(255, 205, 120), outline=(60, 60, 70), width=24)
+    d.text((int(3.25 / s), int(0.6 / s)), 'No. 9', font=font(int(0.5 / s)), fill=(240, 210, 140))
+    a = np.asarray(im).astype(np.float32); a[..., :3] *= np.linspace(0.75, 1.0, h)[:, None, None]
+    return Tex(a.astype(np.uint8))
+
+
+def contact_tex():
+    t = np.zeros((200, 400), np.float32); cv2.ellipse(t, (200, 100), (150, 60), 0, 0, 360, 1, -1); t = cv2.GaussianBlur(t, (0, 0), 25)
+    return Tex(np.dstack([np.zeros((200, 400, 3), np.uint8), (t * 150).astype(np.uint8)]))
+
+
+# =================================================================== Milo cut-out (animated)
+MILO_D = 380
+_cache = {}
+
+
+def milo_sprite(costume, eyes='open', mouth='line', look=0.0, slide=0.0, tilt=0.0, brow=0.0, brows='flat',
+                arm_l=(-115, 0.75), arm_r=(-65, 0.75), light=(1, 1, 1), hold=None):
+    key = (costume['name'], eyes, mouth, round(look, 2), round(slide, 2), round(tilt, 1), brow, brows, arm_l, arm_r, light, hold)
+    if key in _cache: return _cache[key]
+    D = MILO_D; Wc, Hc = int(D * 3.4), int(D * 5.6); X, Fy = Wc / 2, Hc - 10
+    im = rgba(Wc, Hc)
+    keep_h, keep_hat = hs.draw_head, wd.hat
+    hs.draw_head = lambda *a, **k: None; wd.hat = lambda *a, **k: None
+    try: wd.milo(im, X, Fy, D, costume, arm_l=arm_l, arm_r=arm_r)
+    finally: hs.draw_head, wd.hat = keep_h, keep_hat
+    _, _, _, head_bot = wd.torso_pts(X, Fy, D)
+    L, neck = ma.head_layer(D, dict(eyes=eyes, mouth=mouth, look=look, slide=slide, tilt=tilt, brow=brow, brows=brows), c=costume)
+    im.alpha_composite(L, (int(X - neck[0]), int(head_bot - neck[1] + D * 0.04)))
+    a = np.asarray(im).astype(np.float32); a[..., :3] *= np.asarray(light, np.float32)
+    a = np.clip(a, 0, 255).astype(np.uint8)
+    ys, xs = np.nonzero(a[..., 3] > 4); y0 = ys.min()
+    a = a[y0:]; anchor = (X, a.shape[0] - 10)
+    out = (Tex(a, levels=5), anchor, (head_bot - y0 - DOME_H(D)) if False else None)
+    _cache[key] = out[:2]
+    if len(_cache) > 300: _cache.pop(next(iter(_cache)))
+    return out[:2]
+
+
+def DOME_H(D): return 0
+
+
+COST = {c['name']: c for c in wd.COSTUMES}

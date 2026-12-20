@@ -1,0 +1,179 @@
+#!/usr/bin/env python3
+"""cam3d - a small 2.5D/3D camera engine for Ricks-style shots (pass 26).
+
+Why: pass 26 measured that Ricks shots move like a real 3D camera: near things slide fast, far things slow
+(parallax 0.25 px/frame residual at 180 px wide vs 0.05 in our flat-zoom test clip), 52 % of shots have a
+0.3 s speed burst, 19 % of frames roll a little. A zoom on a flat picture can never do that.
+
+What it does:
+  * Camera = position + look-at target + roll + field of view (pinhole, 1080x1920).
+  * Sky = equirectangular panorama looked up per pixel ray (infinite, turns with the camera).
+  * Sets = textured 3D planes (floor, walls, sea...) drawn with a homography; per-pixel depth comes free.
+  * Characters and props = flat cut-outs (billboards) standing at a 3D point, always facing the camera
+    (exactly how the hits put a flat 2D character into a 3D set).
+  * Particles (rain, dust) live in 3D, so they parallax too.
+  * Post: depth fog, depth-of-field blur by real depth, then scene_builder.finish (bloom/vignette/grain).
+Textures are stored premultiplied with a mip pyramid so far things do not shimmer.
+"""
+import math
+import numpy as np, cv2
+
+W, H = 1080, 1920
+XX, YY = np.meshgrid(np.arange(W, dtype=np.float32), np.arange(H, dtype=np.float32))
+
+
+def rot(yaw, pitch, roll):
+    cy, sy, cp, sp, cr, sr = math.cos(yaw), math.sin(yaw), math.cos(pitch), math.sin(pitch), math.cos(roll), math.sin(roll)
+    Ry = np.array([[cy, 0, -sy], [0, 1, 0], [sy, 0, cy]])
+    Rx = np.array([[1, 0, 0], [0, cp, -sp], [0, sp, cp]])
+    Rz = np.array([[cr, sr, 0], [-sr, cr, 0], [0, 0, 1]])
+    return Rz @ Rx @ Ry
+
+
+class Cam:
+    def __init__(self, pos, target, roll=0.0, fov=45.0):
+        self.C = np.asarray(pos, float); d = np.asarray(target, float) - self.C
+        self.R = rot(math.atan2(d[0], d[2]), math.atan2(d[1], math.hypot(d[0], d[2])), math.radians(roll))
+        self.f = (H / 2) / math.tan(math.radians(fov) / 2)
+        self.K = np.array([[self.f, 0, W / 2], [0, -self.f, H / 2], [0, 0, 1.0]])
+
+    def proj(self, P):
+        p = self.R @ (np.asarray(P, float) - self.C)
+        return np.array([self.f * p[0] / p[2] + W / 2, -self.f * p[1] / p[2] + H / 2]), p[2]
+
+    def proj_many(self, P):
+        p = (np.asarray(P, float) - self.C) @ self.R.T
+        z = p[:, 2]; zz = np.where(np.abs(z) < 1e-6, 1e-6, z)
+        return np.stack([self.f * p[:, 0] / zz + W / 2, -self.f * p[:, 1] / zz + H / 2], 1), z
+
+    def right_h(self):
+        r = self.R[0].copy(); r[1] = 0; return r / (np.linalg.norm(r) + 1e-9)
+
+
+class Tex:
+    """RGBA uint8 (straight alpha) -> premultiplied float32 pyramid."""
+    def __init__(self, rgba, levels=6):
+        a = rgba[..., 3:4].astype(np.float32) / 255
+        pm = np.concatenate([rgba[..., :3].astype(np.float32) / 255 * a, a], 2)
+        self.pyr = [pm]
+        for _ in range(levels):
+            if min(self.pyr[-1].shape[:2]) < 16: break
+            self.pyr.append(cv2.pyrDown(self.pyr[-1]))
+        self.h, self.w = rgba.shape[:2]
+
+
+class Frame:
+    def __init__(self, cam):
+        self.cam = cam
+        self.img = np.zeros((H, W, 3), np.float32)
+        self.z = np.full((H, W), np.inf, np.float32)
+
+    # ---------- sky ----------
+    def sky(self, pano, gain=1.0):
+        s = 4; xs, ys = XX[::s, ::s], YY[::s, ::s]
+        c = self.cam; xc = (xs - W / 2) / c.f; yc = -(ys - H / 2) / c.f
+        d = np.stack([xc, yc, np.ones_like(xc)], -1) @ c.R          # cam -> world (R^T applied on the right)
+        az = np.arctan2(d[..., 0], d[..., 2]); el = np.arctan2(d[..., 1], np.hypot(d[..., 0], d[..., 2]))
+        ph, pw = pano.shape[:2]
+        mx = ((az / (2 * np.pi) + 0.5) * pw).astype(np.float32); my = ((0.5 - el / np.pi) * ph).astype(np.float32)
+        mx = cv2.resize(mx, (W, H), interpolation=cv2.INTER_LINEAR); my = cv2.resize(my, (W, H), interpolation=cv2.INTER_LINEAR)
+        self.img[:] = cv2.remap(pano, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP) * gain
+
+    # ---------- planes ----------
+    def plane(self, tex, O, U, V, wrap=False, gain=1.0, tint=None):
+        c = self.cam; O, U, V = (np.asarray(v, float) for v in (O, U, V))
+        M = np.stack([c.R @ U, c.R @ V, c.R @ (O - c.C)], 1); Hm = c.K @ M
+        if abs(np.linalg.det(Hm)) < 1e-12: return
+        Hi = np.linalg.inv(Hm)
+        x0, y0, x1, y1 = 0, 0, W, H
+        if not wrap:
+            uv = np.array([[0, 0, 1], [tex.w, 0, 1], [0, tex.h, 1], [tex.w, tex.h, 1]], float)
+            pz = uv @ M[2]
+            if (pz <= 0.02).all(): return
+            if (pz > 0.02).all():
+                s = uv @ Hm.T; s = s[:, :2] / s[:, 2:3]
+                x0, y0 = np.floor(s.min(0)).astype(int); x1, y1 = np.ceil(s.max(0)).astype(int) + 1
+                x0, y0, x1, y1 = max(x0, 0), max(y0, 0), min(x1, W), min(y1, H)
+                if x1 <= x0 or y1 <= y0: return
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        t = [Hi @ np.array([cx + dx, cy + dy, 1.0]) for dx, dy in ((0, 0), (1, 0), (0, 1))]
+        if t[0][2] > 1e-9 and t[1][2] > 1e-9 and t[2][2] > 1e-9:
+            t = [v[:2] / v[2] for v in t]
+            tpp = max(np.linalg.norm(t[1] - t[0]), np.linalg.norm(t[2] - t[0]))
+        else: tpp = 1
+        lvl = int(np.clip(math.floor(math.log2(max(tpp, 1e-6)) - 0.4), 0, len(tex.pyr) - 1)) if tpp > 1 else 0
+        sc = 2.0 ** lvl
+        Hl = Hm @ np.diag([sc, sc, 1.0]); T = np.array([[1, 0, -x0], [0, 1, -y0], [0, 0, 1.0]])
+        bw, bh = x1 - x0, y1 - y0
+        wp = cv2.warpPerspective(tex.pyr[lvl], T @ Hl, (bw, bh), flags=cv2.INTER_LINEAR,
+                                 borderMode=cv2.BORDER_WRAP if wrap else cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
+        xs, ys = XX[y0:y1, x0:x1], YY[y0:y1, x0:x1]
+        h2 = Hi[2, 0] * xs + Hi[2, 1] * ys + Hi[2, 2]
+        valid = (h2 > 1e-4).astype(np.float32)
+        a = wp[..., 3] * valid
+        rgb = wp[..., :3] * valid[..., None] * gain
+        if tint is not None: rgb = rgb * np.asarray(tint, np.float32)
+        reg = self.img[y0:y1, x0:x1]
+        reg *= (1 - a)[..., None]; reg += rgb
+        depth = np.where(valid > 0, 1.0 / np.maximum(h2, 1e-6), np.inf)
+        zr = self.z[y0:y1, x0:x1]; m = a > 0.5; zr[m] = depth[m]
+
+    def billboard(self, tex, anchor, P, height, angle=0.0, gain=1.0, tint=None, facing=True):
+        """Cut-out standing at world point P (its anchor pixel), `height` metres tall, facing the camera."""
+        s = height / tex.h; r = self.cam.right_h() if facing else np.array([1.0, 0, 0])
+        U = r * s; V = np.array([0, -s, 0.0])
+        if angle:
+            a = math.radians(angle); U, V = math.cos(a) * U - math.sin(a) * V, math.sin(a) * U + math.cos(a) * V
+        O = np.asarray(P, float) - anchor[0] * U - anchor[1] * V
+        self.plane(tex, O, U, V, gain=gain, tint=tint)
+
+    def decal(self, tex, P, size, y=0.003):
+        """Flat thing lying on the floor (contact shadow, puddle)."""
+        s = size / tex.w; P = np.asarray(P, float)
+        self.plane(tex, P + np.array([-size / 2, y, size * tex.h / tex.w / 2]), [s, 0, 0], [0, 0, -s])
+
+    # ---------- particles ----------
+    def streaks(self, P, tail, col, alpha, width=1.0):
+        c = self.cam; a2, za = c.proj_many(P); b2, zb = c.proj_many(P + tail)
+        ok = (za > 0.15) & (zb > 0.15)
+        ov = np.zeros((H, W), np.float32); dz = np.zeros((H, W), np.float32)
+        for (x0, y0), (x1, y1), z in zip(a2[ok], b2[ok], za[ok]):
+            if not (-50 < x0 < W + 50 and -50 < y0 < H + 50): continue
+            xi, yi = int(np.clip(x0, 0, W - 1)), int(np.clip(y0, 0, H - 1))
+            if z > self.z[yi, xi]: continue                              # hidden behind the set
+            k = float(np.clip(alpha * 3.0 / z, 0, 0.9)); th = max(1, int(round(width * 6 / z)))
+            p0, p1 = (int(x0), int(y0)), (int(x1), int(y1))
+            cv2.line(ov, p0, p1, k, th, cv2.LINE_AA); cv2.line(dz, p0, p1, float(z), th)
+        m = ov > 0.01
+        self.img += ov[..., None] * (np.asarray(col, np.float32) - self.img) * 1.0
+        self.z[m] = np.minimum(self.z[m], np.where(dz[m] > 0, dz[m], np.inf))
+
+    def dots(self, P, col, alpha, size=0.012):
+        c = self.cam; p2, z = c.proj_many(P); ov = np.zeros((H, W), np.float32)
+        for (x, y), zz in zip(p2, z):
+            if zz < 0.2 or not (0 <= x < W and 0 <= y < H): continue
+            if zz > self.z[int(y), int(x)]: continue
+            r = max(1, int(c.f * size / zz)); cv2.circle(ov, (int(x), int(y)), r, float(np.clip(alpha * 2 / zz, 0, 0.8)), -1, cv2.LINE_AA)
+        ov = cv2.GaussianBlur(ov, (0, 0), 1.5)
+        self.img += ov[..., None] * np.asarray(col, np.float32)
+
+    # ---------- post ----------
+    def post(self, focus, aperture=6.0, fog_col=(0.2, 0.2, 0.3), fog_d=40.0, fog_max=0.7, sky_fog=0.0):
+        z = self.z; fin = np.isfinite(z)
+        fg = np.where(fin, fog_max * (1 - np.exp(-np.where(fin, z, 0) / fog_d)), sky_fog)[..., None].astype(np.float32)
+        x = self.img * (1 - fg) + np.asarray(fog_col, np.float32) * fg
+        coc = np.where(fin, aperture * np.abs(1 - focus / np.maximum(z, 0.05)), aperture).astype(np.float32)
+        coc = cv2.GaussianBlur(np.clip(coc, 0, 14), (0, 0), 4)
+        levels = [0, 2, 4.5, 8, 14]; outs = [x]
+        for sg in levels[1:]:
+            if sg >= 4:
+                sm = cv2.resize(x, (W // 4, H // 4), interpolation=cv2.INTER_AREA)
+                outs.append(cv2.resize(cv2.GaussianBlur(sm, (0, 0), sg / 4), (W, H), interpolation=cv2.INTER_LINEAR))
+            else: outs.append(cv2.GaussianBlur(x, (0, 0), sg))
+        res = np.zeros_like(x)
+        for i in range(len(levels) - 1):
+            lo, hi = levels[i], levels[i + 1]
+            w = np.clip((coc - lo) / (hi - lo), 0, 1)
+            inb = ((coc >= lo) & (coc < hi)) | ((i == len(levels) - 2) & (coc >= hi))
+            res += np.where(inb[..., None], outs[i] * (1 - w[..., None]) + outs[i + 1] * w[..., None], 0)
+        return res
