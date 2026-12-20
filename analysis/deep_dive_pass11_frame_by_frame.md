@@ -29,7 +29,7 @@
 | **Frozen frames** (nothing changes) | **0.9%**. The picture is almost never still |
 
 **What this means**
-- **Travels are eased, never linear.** They accelerate into the switch and decelerate out, so the change happens at top speed, where the eye can't read it. This is the reason travels look smooth: the "join" is hidden inside motion blur-free speed.
+- **Travels are eased, never linear.** They accelerate into the switch and decelerate out, so the change happens at top speed, where the eye can't read it. That is why travels look smooth: the join happens at peak speed, even though there is no motion blur.
 - **Push-ins are slow (15%/s) and pull-outs are fast.** A push-in builds attention gently. A pull-out is a quick reveal (pass 8: twist = pull back to show everything).
 - **After a hard cut, the shot holds still for ~0.4 s, then moves.** The viewer reads the new picture first, then the camera brings it to life.
 - **Rolls are rare (4 per video) and tied to the story:** sea, a tilting room, a fast ride. Rolling is never decoration.
