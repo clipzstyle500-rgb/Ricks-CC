@@ -99,6 +99,12 @@ def character(d, X, Fy, D, spec=LEAD, expr='deadpan', arm_l=(-115, 0.75), arm_r=
     if view == 'back':                                      # hood on the back
         d.chord([X - D * 0.3, head_bot - D * 0.05, X + D * 0.3, head_bot + D * 0.3], 0, 180, fill=spec['top_dark'], outline=K, width=max(2, ol // 2))
     # head (drawn over the torso: no neck)
+    if spec.get('head_shape'):                              # custom head outline (head_shapes.py); its bottom sits on the torso
+        import head_shapes
+        p = spec['head_shape']; cy = head_bot - p[3] * D
+        if view == 'front': head_shapes.draw_head(d, X, cy, D, p, expr=expr)
+        else: head_shapes.draw_head(d, X, cy, D, p, face=False)
+        return dict(hands=hands, head=(X, cy, D))
     if spec.get('head_style') and view == 'front':
         import head_styles
         head_styles.head(d, X, hy, D, spec, expr)
