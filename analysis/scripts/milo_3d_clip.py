@@ -47,8 +47,8 @@ WHEEL, WHEEL_A = S.wheel_sprite(); RING, RING_A = S.ring_sprite(); LIGHTH, LIGHT
 DET = S.COST['Detective']; SAIL = S.COST['Sailor']
 TALK = pd.read_csv(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'reverse_check_labels.csv'))
 TALK = TALK[(TALK.shot == 4) & TALK.frame.between(4, 51)].mouth.tolist()
-LIGHT_A = (1.0, 0.88, 0.72)      # warm lamp on Milo (face_light_presets 'warm lamp', softened)
-LIGHT_B = (0.68, 0.74, 0.86)     # cool blue storm
+LIGHT_A = (1.02, 0.96, 0.86)     # pass 27: hit faces stay bright cream (L ~90) even at night; only a warm tint
+LIGHT_B = (1.0, 0.93, 0.8)       # hits 'night rain': face L 87, warm b +29 - warm cream, NOT blue
 
 rng = np.random.default_rng(11)
 RAIN = rng.uniform([-7, -1, -6], [7, 9, 16], (2200, 3))
@@ -184,8 +184,8 @@ def render_B(p, t, flash):
     items.append((np.array([-60, 18, 159]), lambda F: F.plane(BEAM, np.array([-60, 18.6, 159]), np.array([math.cos(math.radians(ba)), 0, math.sin(math.radians(ba))]) * 0.06, [0, -0.06, 0], gain=1.0)))
     items.append((np.array([2.2, 0, -1.2]), lambda F: F.billboard(BARR, BARR_A, [2.2, 0, -1.2], 1.0)))
     items.append((np.array([-2.6, 0, 7.5]), lambda F: F.billboard(BARR, BARR_A, [-2.6, 0, 7.5], 1.0)))
-    m = p['milo']; li = tuple(min(1.3, v * (1 + 0.7 * flash)) for v in LIGHT_B)
-    spr, anc = S.milo_sprite(SAIL, light=li, **m)
+    m = p['milo']; li = tuple(round(min(1.15, v + (1.12 - v) * flash), 2) for v in LIGHT_B)          # flash: face goes white
+    spr, anc = S.milo_sprite(SAIL, light=li, side=1, **m)          # lantern is on his right in screen
     lean = 0.6 * p['rock']
     items.append((MILO_B, lambda F: (F.decal(CONTACT, MILO_B + [0, 0, 0.05], 0.95), F.billboard(spr, anc, MILO_B, MH, angle=lean))))
     for P, fn in sorted(items, key=lambda it: -np.linalg.norm(it[0] - c.C)): fn(F)

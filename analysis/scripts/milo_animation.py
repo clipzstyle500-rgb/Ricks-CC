@@ -18,6 +18,7 @@ import character_kit as ck, head_shapes as hs, wardrobe as wd
 K = ck.K; DOME = wd.DOME; SS = 2
 COST = [c for c in wd.COSTUMES if c['name'] == 'Everyday Milo'][0]
 MOUTH = ['line', 'flat', 'small', 'open', 'big', 'wide', 'teeth', 'O', 'smile', 'smirk']
+RICKS_EYES = False
 EYES = ['half', 'open', 'closed', 'happy', 'squint']
 
 
@@ -37,8 +38,11 @@ def face(d, X, cy, D, eyes='half', look=0.0, brow=0.0, brow_tilt=0.0, mouth='lin
             d.chord([ex - w / 2 + px, ey - h / 2, ex + w / 2 + px, ey + h / 2], 0, 180, fill=(30, 26, 30))
             d.line([(ex - w * 0.6, ey), (ex + w * 0.6, ey)], fill=K, width=lw)
         elif eyes_ == 'open':
-            d.ellipse([ex - w * 0.38 + px, ey - h * 0.55, ex + w * 0.38 + px, ey + h * 0.55], fill=(30, 26, 30))
-            d.ellipse([ex - w * 0.12 + px, ey - h * 0.36, ex + w * 0.06 + px, ey - h * 0.12], fill=(255, 255, 255))
+            if RICKS_EYES:                                   # hits: solid tall black ovals, no shine dot (pass 27)
+                d.ellipse([ex - w * 0.33 + px, ey - h * 0.62, ex + w * 0.33 + px, ey + h * 0.62], fill=(26, 20, 28))
+            else:
+                d.ellipse([ex - w * 0.38 + px, ey - h * 0.55, ex + w * 0.38 + px, ey + h * 0.55], fill=(30, 26, 30))
+                d.ellipse([ex - w * 0.12 + px, ey - h * 0.36, ex + w * 0.06 + px, ey - h * 0.12], fill=(255, 255, 255))
         elif eyes == 'squint':
             d.chord([ex - w / 2 + px, ey - h * 0.25, ex + w / 2 + px, ey + h * 0.35], 0, 180, fill=(30, 26, 30))
             d.line([(ex - w * 0.6, ey), (ex + w * 0.6, ey)], fill=K, width=lw)
@@ -49,7 +53,10 @@ def face(d, X, cy, D, eyes='half', look=0.0, brow=0.0, brow_tilt=0.0, mouth='lin
         by = ey - D * 0.15 - brow * D; bw = D * 0.15 * k; t = brow_tilt * D * 0.04
         if brows == 'none': continue
         if brows == 'one_up' and s > 0: by -= D * 0.05
-        d.line([(ex - bw / 2, by - s * t), (ex + bw / 2, by + s * t)], fill=K, width=lw)
+        if RICKS_EYES:                                       # hits: thick, slightly arched brows
+            bw2 = bw * 1.25; d.arc([ex - bw2 / 2, by - s * t - D * 0.03, ex + bw2 / 2, by + s * t + D * 0.05], 200, 340, fill=K, width=int(lw * 1.5))
+        else:
+            d.line([(ex - bw / 2, by - s * t), (ex + bw / 2, by + s * t)], fill=K, width=lw)
     Dm = D * 1.5; mx, my = fx + slide * D * 0.15, cy + D * 0.23; mw = sq; dark = (70, 25, 35); tng = (220, 110, 120)
     sw = max(2, ol // 2)
     if mouth == 'flat':                                          # dark wide slot (talking, 'mm/ee' between opens)

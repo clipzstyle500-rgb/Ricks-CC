@@ -400,10 +400,12 @@ _cache = {}
 
 
 def milo_sprite(costume, eyes='open', mouth='line', look=0.0, slide=0.0, tilt=0.0, brow=0.0, brows='flat',
-                arm_l=(-115, 0.75), arm_r=(-65, 0.75), light=(1, 1, 1), hold=None):
-    key = (costume['name'], eyes, mouth, round(look, 2), round(slide, 2), round(tilt, 1), brow, brows, arm_l, arm_r, light, hold)
+                arm_l=(-115, 0.75), arm_r=(-65, 0.75), light=(1, 1, 1), hold=None, side=1):
+    key = (costume['name'], eyes, mouth, round(look, 2), round(slide, 2), round(tilt, 1), brow, brows, arm_l, arm_r, light, hold, side)
     if key in _cache: return _cache[key]
     D = MILO_D; Wc, Hc = int(D * 3.4), int(D * 5.6); X, Fy = Wc / 2, Hc - 10
+    ck.LIMB, ck.HAND, ck.FOOT = 0.03, 0.04, 0.05          # pass 27: hits' limbs are thin sticks (0.045 of a ROUND head; Milo's dome is narrower)
+    ma.RICKS_EYES = True
     im = rgba(Wc, Hc)
     keep_h, keep_hat = hs.draw_head, wd.hat
     hs.draw_head = lambda *a, **k: None; wd.hat = lambda *a, **k: None
@@ -412,7 +414,15 @@ def milo_sprite(costume, eyes='open', mouth='line', look=0.0, slide=0.0, tilt=0.
     _, _, _, head_bot = wd.torso_pts(X, Fy, D)
     L, neck = ma.head_layer(D, dict(eyes=eyes, mouth=mouth, look=look, slide=slide, tilt=tilt, brow=brow, brows=brows), c=costume)
     im.alpha_composite(L, (int(X - neck[0]), int(head_bot - neck[1] + D * 0.04)))
-    a = np.asarray(im).astype(np.float32); a[..., :3] *= np.asarray(light, np.float32)
+    a = np.asarray(im).astype(np.float32)
+    # soft 3D shading as on the hits' faces/clothes: darker toward the edges and on the shadow side, never flat
+    al = (a[..., 3] > 128).astype(np.uint8)
+    dist = cv2.distanceTransform(al, cv2.DIST_L2, 5)
+    sh = 1 - 0.16 * np.exp(-dist / (0.07 * D))
+    xs = (np.arange(a.shape[1]) - X) / (D * 0.6)
+    sh *= (1 - 0.07 * np.clip(xs * side, 0, 1.5))[None, :]
+    a[..., :3] *= sh[..., None]
+    a[..., :3] *= np.asarray(light, np.float32)
     a = np.clip(a, 0, 255).astype(np.uint8)
     ys, xs = np.nonzero(a[..., 3] > 4); y0 = ys.min()
     a = a[y0:]; anchor = (X, a.shape[0] - 10)

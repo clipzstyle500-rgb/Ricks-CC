@@ -69,22 +69,25 @@ def face(d, X, hy, D, expr='deadpan'):
         for k in (-1, 0, 1): d.line([(X + k * D * 0.045, my - D * 0.03), (X + k * D * 0.045, my + D * 0.04)], fill=K, width=2)
 
 
+LIMB, HAND, FOOT = 0.045, 0.055, 0.07     # limb width / hand radius / foot half-width in head widths (Milo 3D clip sets thinner)
+
+
 def character(d, X, Fy, D, spec=LEAD, expr='deadpan', arm_l=(-115, 0.75), arm_r=(-65, 0.75), legs=(0.0, 0.0), view='front'):
     """Draw at feet (X, Fy) with head width D (pixels). arm = (angle in degrees, 0 = right, +90 = up; length in D).
     Returns hand positions and head box."""
-    ol = max(3, int(D * 0.05)); st = max(3, int(D * 0.045)); r = D / 2
+    ol = max(3, int(D * 0.05)); st = max(3, int(D * LIMB)); r = D / 2
     leg_len, tor_h, tor_w = D * 0.9, D * 0.95, D * 0.85
     hip = Fy - leg_len; head_bot = hip - tor_h; hy = head_bot - r; ty0 = head_bot - D * 0.08
     for s, sw in ((-1, legs[0]), (1, legs[1])):            # legs + feet
         x0 = X + s * D * 0.15; fx = x0 + sw * D
         d.line([(x0, hip - D * 0.2), (fx, Fy - D * 0.03)], fill=K, width=st)
-        d.ellipse([fx - D * 0.07 + s * D * 0.03, Fy - D * 0.07, fx + D * 0.07 + s * D * 0.03, Fy + D * 0.01], fill=K)
+        d.ellipse([fx - D * FOOT + s * D * 0.03, Fy - D * FOOT, fx + D * FOOT + s * D * 0.03, Fy + D * 0.01], fill=K)
     hands = []
     for s, (ang, ln) in ((-1, arm_l), (1, arm_r)):         # stick arms with dot hands
         x0, y0 = X + s * tor_w * 0.44, head_bot + D * 0.2
         x1, y1 = x0 + math.cos(math.radians(ang)) * ln * D, y0 - math.sin(math.radians(ang)) * ln * D
         d.line([(x0, y0), (x1, y1)], fill=K, width=st)
-        hr = D * 0.055; d.ellipse([x1 - hr, y1 - hr, x1 + hr, y1 + hr], fill=K); hands.append((x1, y1))
+        hr = D * HAND; d.ellipse([x1 - hr, y1 - hr, x1 + hr, y1 + hr], fill=K); hands.append((x1, y1))
     # bean torso: smooth outline, narrower at the shoulders, widest low down, round bottom
     w0, w1 = tor_w * 0.74, tor_w
     pts = []
