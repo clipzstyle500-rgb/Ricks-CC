@@ -64,8 +64,8 @@ def speed_lines(x, n=30, seed=2, amt=0.35, angle=0.0):
 
 
 def render_sky(cam, angle=0.0, alarm=False, speed=0.0):
-    F = Frame(cam); F.sky(T_['sky'])                                                                  # clean blue sky, sun out of frame
-    t, anc = T_['plane']; F.billboard(t, anc, [0, 0, 0], 4.6, angle=angle, facing=True)
+    F = Frame(cam); F.sky(T_['sky'], gain=0.84)                                                       # clean blue sky, sun out of frame (pass 2: deeper, never white)
+    t, anc = T_['plane']; F.billboard(t, anc, [0, 0, 0], 4.6, angle=angle, gain=0.9, facing=True)
     x = F.post(40.0, 0.2, fog_col=(0.85, 0.9, 1.0), fog_d=900, fog_max=0.0)
     if not alarm: x = contrail(x, [-6.4, 0.6, 0.1], [-22.0, 1.4, 0.1], cam, width=18)
     if speed: x = speed_lines(x, amt=speed, angle=-angle)
@@ -74,7 +74,8 @@ def render_sky(cam, angle=0.0, alarm=False, speed=0.0):
         k = np.zeros((1, 9), np.float32); k[0, :] = 1 / 9; x = cv2.filter2D(x, -1, k)
         x = np.clip((x - 0.5) * 1.2 + 0.45, 0, 1)                                                    # punchier: danger shot
     # open sky: the scene grade pulls a frame that is all sky to grey-purple, so only the finish (bloom, vignette, grain) here
-    return sb.finish(np.clip(x * 1.03, 0, 1), bloom=0.35, vig=0.12, warm=0.03, cool=0.0, grain=0.6)
+    x = np.clip(x, 0, 1); sat = x.mean(2, keepdims=True); x = np.clip(sat + (x - sat) * 1.35, 0, 1)   # richer blue
+    return sb.finish(np.clip(x * 0.95, 0, 1), bloom=0.2, vig=0.12, warm=0.03, cool=0.0, grain=0.6)
 
 
 # ---------------------------------------------------------------- galley (plane kitchen)

@@ -36,3 +36,24 @@ All 17 stills (16 shots, shot 16 split into 16a eat + 16b wink) measured with `t
 - Fill the back wall with props: circuit-breaker panels, coloured lights, headsets, a cap hook, coffee cups.
 - Skies: deeper blue, lower exposure, clouds with shading (target clipped white < 3%).
 - Outside nose: fill with sky and a bigger part of the plane, less flat white.
+
+---
+# Pass 2 (after fixes) + 2 new Ricks-style scenes
+
+Changes: teal cockpit walls, tan-orange seats, blue carpet, wood door, coloured breaker lights, mustard locker, red extinguisher,
+yellow oxygen box, headset, warm sun patch on the back wall; two-shots moved inside (wide view, whole room);
+cameras pulled back on shots 8, 9, 13, 16a; wink shot moved inside; alarm shot inside; skies deeper blue; sky seam line fixed in the engine.
+New scenes: N1 airport stand (catering truck lifting the meal box to the door, tug, cones, terminal, both pilots small in front),
+N2 cabin aisle (rows of passengers, attendant pushing a cart with a chicken tray and a pasta tray).
+
+| Check | Before (17 stills) | After (19 stills) |
+|---|---|---|
+| Saturation inside Ricks range | 2/17 (median 21%) | 14/19 (median 37%) |
+| Contrast inside | 6/17 | 10/19 |
+| Brightness inside | 12/17 | 15/19 |
+| Clipped white inside | 13/17 | 17/19 |
+| Main colour share inside | 11/17 | 14/19 |
+| Vignette inside | 13/17 | 19/19 |
+
+Still behind: saturation median 37% vs Ricks 47%; contrast a little high on close-ups (black outlines on light walls);
+galley + tray top views stay grey steel.

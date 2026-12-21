@@ -131,7 +131,9 @@ class Frame:
         az = np.arctan2(d[..., 0], d[..., 2]); el = np.arctan2(d[..., 1], np.hypot(d[..., 0], d[..., 2]))
         ph, pw = pano.shape[:2]
         mx = ((az / (2 * np.pi) + 0.5) * pw).astype(np.float32); my = ((0.5 - el / np.pi) * ph).astype(np.float32)
-        mx = cv2.resize(mx, (W, H), interpolation=cv2.INTER_LINEAR); my = cv2.resize(my, (W, H), interpolation=cv2.INTER_LINEAR)
+        u = np.cos(mx / pw * 2 * np.pi); v = np.sin(mx / pw * 2 * np.pi)                 # resize as an angle, not a number: no seam line where the panorama wraps
+        u = cv2.resize(u, (W, H), interpolation=cv2.INTER_LINEAR); v = cv2.resize(v, (W, H), interpolation=cv2.INTER_LINEAR)
+        mx = (np.mod(np.arctan2(v, u), 2 * np.pi) / (2 * np.pi) * pw).astype(np.float32); my = cv2.resize(my, (W, H), interpolation=cv2.INTER_LINEAR)
         self.img[:] = cv2.remap(pano, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP) * gain
 
     # ---------- planes ----------

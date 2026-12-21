@@ -181,23 +181,23 @@ SHOTS = {
                         rio=dict(legs='sit', eyes='squint', mouth='teeth', tilt=-6.0, arm_l=(-70, 0.45, 1.1), arm_r=(-110, 0.45, 1.1), fx=('sweat',)),
                         cop=dict(legs='sit', eyes='wide', mouth='O', look=-0.7, **SIT)),
     # shot 13 'someone healthy to fly it': co-pilot, one hand on the stick, thumbs up to camera
-    'E8_copilot_thumbs_up': dict(cam=Cam([0.36, 1.28, 1.3], [0.38, 1.1, 0.0], 0, 58), view='reverse', focus=1.3, ap=2.0,
+    'E8_copilot_thumbs_up': dict(cam=Cam([0.26, 1.38, 1.85], [0.38, 1.05, 0.0], 0, 58), view='reverse', focus=1.85, ap=2.0,
                                  rio=dict(legs='sit', eyes='squint', mouth='teeth', tilt=-6.0, arm_l=(-70, 0.45, 1.1), arm_r=(-110, 0.45, 1.1), fx=('sweat',)),
                                  cop=dict(legs='sit', eyes='open', mouth='grin', brow=0.1, hold='thumb', arm_l=(-112, 0.72, 0.22), arm_r=(40, 0.55, 0.3))),
     # shot 14 'If they both ate it? Nobody's landing that plane': both slumped, red alarm, cabin tipping
-    'E9_both_sick_alarm': dict(cam=Cam([0.0, 1.25, 4.0], [0.0, 1.15, 0.0], 0, 36), view='front', focus=4.0, ap=0.3, glow=0.0, post_tilt=9.0, alarm=True,
-                               rio=dict(legs='sit', eyes='closed', mouth='wide', arm_l=(-100, 0.75, 0.1), arm_r=(-80, 0.75, 0.1)),
-                               cop=dict(legs='sit', eyes='closed', mouth='teeth', arm_l=(-100, 0.75, 0.1), arm_r=(-80, 0.75, 0.1))),
+    'E9_both_sick_alarm': dict(cam=Cam([0.0, 1.45, 2.4], [0.0, 1.0, 0.0], 0, 62), view='reverse', focus=2.2, ap=0.3, glow=0.0, post_tilt=9.0, alarm=True,
+                               rio=dict(legs='sit', eyes='closed', mouth='wide', arm_l=(-100, 0.75, 0.1), arm_r=(-80, 0.75, 0.1), fx=('sweat',)),
+                               cop=dict(legs='sit', eyes='closed', mouth='teeth', arm_l=(-100, 0.75, 0.1), arm_r=(-80, 0.75, 0.1), fx=('sweat',))),
     # shot 9 'and the co-pilot gets the pasta': co-pilot holds the pasta tray, happy
-    'E11_copilot_pasta_tray': dict(cam=Cam([0.38, 1.38, 1.3], [0.48, 1.1, 0.0], 0, 50), view='reverse', focus=1.3, ap=1.4,
+    'E11_copilot_pasta_tray': dict(cam=Cam([0.28, 1.42, 1.85], [0.42, 1.05, 0.0], 0, 56), view='reverse', focus=1.85, ap=1.2,
                                    rio=dict(legs='sit', eyes='open', mouth='line', look=0.6, **SIT),
                                    cop=dict(legs='sit', eyes='happy', mouth='grin', brow=0.1, hold='tray_pasta', arm_l=(-30, 0.55, 0.3), arm_r=(-150, 0.55, 0.3))),
     # shot 16a 'Some even make them eat at different times': co-pilot eats pasta with a fork while Rio flies
-    'E12_copilot_eats_pasta': dict(cam=Cam([0.4, 1.3, 1.35], [0.48, 1.12, 0.0], 0, 54), view='reverse', focus=1.35, ap=1.8,
+    'E12_copilot_eats_pasta': dict(cam=Cam([0.3, 1.36, 1.7], [0.44, 1.08, 0.0], 0, 56), view='reverse', focus=1.7, ap=1.8,
                                    rio=dict(legs='sit', eyes='open', mouth='line', look=0.3, **SIT),
                                    cop=dict(legs='sit', eyes='happy', mouth='O', hold='fork_eat', arm_l=(-112, 0.72, 0.22), arm_r=(35, 0.42, 0.6))),
     # shot 16 'Just in case': co-pilot eats his pasta while Rio flies and winks at the camera
-    'E10_wink_ending': dict(cam=Cam([-0.3, 1.25, 3.2], [-0.36, 1.2, 0.0], 0, 30), view='front', focus=4.0, ap=0.3,
+    'E10_wink_ending': dict(cam=Cam([-0.44, 1.28, 1.25], [-0.48, 1.14, 0.0], 0, 50), view='reverse', focus=1.25, ap=2.0,
                             rio=dict(legs='sit', eyes='open', mouth='smirk', brows='one_up', fx=('wink',), **SIT),
                             cop=dict(legs='sit', eyes='happy', mouth='grin', look=-0.3, hold='tray_pasta', arm_l=(-30, 0.55, 0.3), arm_r=(-150, 0.55, 0.3))),
 }

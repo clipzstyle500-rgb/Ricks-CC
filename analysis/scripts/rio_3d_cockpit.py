@@ -18,7 +18,8 @@ import ricks_tone
 from milo_3d_sets import K, rgba, crop_sprite, pool, to_rgba, grit, noise
 SITUATION = 'day'
 
-GREY = (184, 190, 200); GREY_D = (128, 134, 146); PANEL = (58, 62, 70); PANEL_D = (40, 42, 50); SEAT = (70, 78, 96)
+GREY = (92, 138, 166); GREY_D = (58, 96, 122); PANEL = (48, 56, 68); PANEL_D = (34, 38, 48); SEAT = (150, 88, 56)   # pass 2: Ricks-level colour (teal walls, tan leather)
+CEIL = (150, 178, 198); DOOR = (170, 108, 58); CARPET = (0.16, 0.22, 0.4)
 X0, X1, Z0, ZW, YC = -1.5, 1.5, -1.5, 1.1, 1.95          # cabin box: walls x=X0/X1, back z=Z0, windscreen z=ZW, ceiling y=YC
 PANEL_Z, PANEL_TOP = 0.78, 0.8
 SEAT_X = 0.48                                               # captain at -x (left seat), co-pilot at +x
@@ -29,7 +30,7 @@ WIN_Y0, WIN_Y1 = 0.86, 1.62
 def pano_cruise(pw=4096, ph=2048, sun_az=-20, sun_el=28):
     r = np.random.default_rng(12); el = (0.5 - (np.arange(ph) + 0.5) / ph) * 180
     t = np.clip(el / 60, 0, 1)[:, None, None]
-    sky = (np.asarray((0.74, 0.88, 1.0)) * (1 - t) + np.asarray((0.16, 0.44, 0.92)) * t).astype(np.float32) * np.ones((ph, pw, 3), np.float32)
+    sky = (np.asarray((0.56, 0.76, 0.98)) * (1 - t) + np.asarray((0.1, 0.32, 0.84)) * t).astype(np.float32) * np.ones((ph, pw, 3), np.float32)
     hz = ph // 2
     sea = np.zeros((ph - hz, pw, 3), np.float32); sea[:] = (0.78, 0.85, 0.96)                    # cloud sea below the horizon
     for k in range(260):
@@ -115,7 +116,7 @@ def glare_top_tex(s=0.004):
 
 def windscreen_tex(s=0.003, inside=True, m=0.0):
     """Wall at the nose with the two front panes cut out (alpha 0). Inside = warm grey trim, outside = white nose paint."""
-    w, h = int((X1 - X0 + 2 * m) / s), int((YC + 2 * m) / s); col = (200, 204, 212) if inside else (238, 240, 244)
+    w, h = int((X1 - X0 + 2 * m) / s), int((YC + 2 * m) / s); col = (110, 150, 176) if inside else (236, 238, 242)
     im = rgba(w, h, col + (255,)); d = ImageDraw.Draw(im); px = lambda x: int((x - X0 + m) / s); py = lambda y: int((YC + m - y) / s)
     for sd in (-1, 1):
         xa, xb = sorted((sd * 0.08, sd * 1.32))
@@ -155,7 +156,7 @@ def side_wall_tex(s=0.004):
 def ceiling_tex(s=0.004):
     """Overhead panel: rows of switches and small lights over the pilots."""
     w, h = int((X1 - X0) / s), int((ZW - Z0) / s)
-    im = rgba(w, h, GREY + (255,)); d = ImageDraw.Draw(im); px = lambda x: int((x - X0) / s); pz = lambda z: int((z - Z0) / s)
+    im = rgba(w, h, CEIL + (255,)); d = ImageDraw.Draw(im); px = lambda x: int((x - X0) / s); pz = lambda z: int((z - Z0) / s)
     d.rectangle([px(-0.7), pz(0.0), px(0.7), pz(1.05)], fill=PANEL, outline=K, width=6)
     r = np.random.default_rng(4)
     for zz in np.arange(0.08, 1.0, 0.11):
@@ -169,20 +170,36 @@ def ceiling_tex(s=0.004):
 def back_wall_tex(s=0.004):
     w, h = int((X1 - X0) / s), int(YC / s)
     im = rgba(w, h, GREY + (255,)); d = ImageDraw.Draw(im); px = lambda x: int((x - X0) / s); py = lambda y: int((YC - y) / s)
-    d.rounded_rectangle([px(-0.45), py(1.95), px(0.45), py(0.0)], 20, fill=(150, 146, 140), outline=K, width=8)   # cockpit door
-    d.ellipse([px(-0.08), py(1.55), px(0.08), py(1.39)], fill=(60, 70, 90), outline=K, width=6)                    # peep hole
-    d.rounded_rectangle([px(0.28), py(1.05), px(0.38), py(0.95)], 6, fill=(90, 90, 96), outline=K, width=4)       # handle
-    d.rectangle([px(-1.4), py(1.7), px(-0.7), py(1.1)], fill=(110, 110, 116), outline=K, width=6)                 # circuit breaker panel
-    for yy in np.arange(1.15, 1.66, 0.07):
-        for xx in np.arange(-1.35, -0.74, 0.06): d.ellipse([px(xx) - 7, py(yy) - 7, px(xx) + 7, py(yy) + 7], fill=(40, 40, 46))
-    d.rounded_rectangle([px(0.75), py(1.3), px(1.35), py(0.75)], 14, fill=(80, 84, 96), outline=K, width=6)        # coat locker
+    d.rounded_rectangle([px(-0.45), py(1.95), px(0.45), py(0.0)], 20, fill=DOOR, outline=K, width=8)              # cockpit door (warm wood)
+    for yy in (1.6, 0.9): d.rounded_rectangle([px(-0.34), py(yy), px(0.34), py(yy - 0.55)], 14, outline=(130, 80, 40), width=8)   # door panels
+    d.rounded_rectangle([px(0.28), py(1.05), px(0.38), py(0.95)], 6, fill=(232, 190, 84), outline=K, width=4)     # brass handle
+    d.rectangle([px(-1.4), py(1.75), px(-0.7), py(1.05)], fill=(40, 60, 76), outline=K, width=6)                  # circuit breaker panel, coloured lights
+    rr = np.random.default_rng(9); LCOL = [(230, 60, 50), (90, 220, 110), (250, 190, 60), (60, 200, 230), (40, 44, 52)]
+    for yy in np.arange(1.12, 1.7, 0.07):
+        for xx in np.arange(-1.35, -0.74, 0.06):
+            c = LCOL[rr.integers(0, 5)] if rr.random() < 0.45 else (24, 28, 34); d.ellipse([px(xx) - 8, py(yy) - 8, px(xx) + 8, py(yy) + 8], fill=c, outline=K, width=2)
+    d.rounded_rectangle([px(0.72), py(1.3), px(1.38), py(0.62)], 14, fill=(214, 156, 46), outline=K, width=6)      # mustard coat locker
+    d.line([(px(1.05), py(1.25)), (px(1.05), py(0.67))], fill=K, width=5)
+    for xx in (0.98, 1.12): d.rounded_rectangle([px(xx) - 8, py(1.0), px(xx) + 8, py(0.9)], 4, fill=(60, 50, 40))
+    d.rounded_rectangle([px(-1.38), py(0.75), px(-1.18), py(0.2)], 40, fill=(214, 40, 40), outline=K, width=6)      # red fire extinguisher (no text)
+    d.rectangle([px(-1.33), py(0.82), px(-1.23), py(0.74)], fill=K); d.line([(px(-1.28), py(0.82)), (px(-1.16), py(0.9))], fill=K, width=8)
+    d.rounded_rectangle([px(-0.65), py(1.95), px(0.65), py(1.98) if False else py(1.85)], 6, fill=(250, 214, 80), outline=K, width=5)   # yellow oxygen box over the door
+    hx = px(0.6); hy = py(1.45)                                                                                     # headset on a hook
+    d.ellipse([hx - 10, hy - 10, hx + 10, hy + 10], fill=(232, 190, 84), outline=K, width=3)
+    d.arc([hx - 70, hy, hx + 70, hy + 150], 180, 360, fill=K, width=14)
+    for sx in (-1, 1): d.rounded_rectangle([hx + sx * 70 - 26, hy + 60, hx + sx * 70 + 26, hy + 150], 18, fill=(40, 44, 52), outline=K, width=5)
+    # warm sunlight patch from the side window falling across the wall
+    sun = Image.new('L', (w, h), 0); ds = ImageDraw.Draw(sun)
+    ds.polygon([(px(-1.5), py(1.8)), (px(-0.9), py(1.85)), (px(-0.1), py(0.6)), (px(-0.9), py(0.5))], fill=110)
+    sun = np.asarray(sun.filter(__import__('PIL.ImageFilter', fromlist=['x']).GaussianBlur(30)), np.float32) / 255
+    a = np.asarray(im).astype(np.float32); a[..., :3] = a[..., :3] * (1 + 0.45 * sun[..., None] * np.array((1.0, 0.86, 0.6))); im = Image.fromarray(a.clip(0, 255).astype(np.uint8))
     shade = (0.78 + 0.22 * np.linspace(1, 0, h))[:, None, None]
     return _tex(im, 0.04, 8, shade), s
 
 
 def floor_tex(s=0.004):
     w, h = int((X1 - X0) / s), int((ZW - Z0) / s)
-    img = np.zeros((h, w, 3), np.float32); img[:] = (0.3, 0.31, 0.36); img *= 0.9 + 0.2 * noise(h, w, 30, 2)[..., None]
+    img = np.zeros((h, w, 3), np.float32); img[:] = CARPET; img *= 0.9 + 0.2 * noise(h, w, 30, 2)[..., None]
     return Tex(to_rgba(img)), s
 
 
@@ -191,9 +208,9 @@ def seat_sprite():
     im = rgba(900, 1500); d = ImageDraw.Draw(im)
     d.rounded_rectangle([140, 60, 760, 1060], 120, fill=SEAT, outline=K, width=16)                    # high back
     d.rounded_rectangle([300, 0, 600, 200], 60, fill=SEAT, outline=K, width=14)                       # head rest
-    for x in (250, 450, 650): d.line([(x, 260), (x, 980)], fill=(56, 62, 78), width=10)               # seams
-    d.rounded_rectangle([60, 900, 840, 1120], 60, fill=(60, 66, 82), outline=K, width=14)             # cushion
-    for x in (40, 760): d.rounded_rectangle([x, 620, x + 100, 1000], 40, fill=(52, 56, 70), outline=K, width=12)   # arm rests
+    for x in (250, 450, 650): d.line([(x, 260), (x, 980)], fill=(140, 72, 34), width=10)               # seams
+    d.rounded_rectangle([60, 900, 840, 1120], 60, fill=(160, 86, 42), outline=K, width=14)             # cushion
+    for x in (40, 760): d.rounded_rectangle([x, 620, x + 100, 1000], 40, fill=(70, 74, 86), outline=K, width=12)   # arm rests
     d.rectangle([400, 1110, 500, 1500], fill=(46, 46, 52), outline=K, width=10); d.rectangle([180, 1440, 720, 1500], fill=(46, 46, 52), outline=K, width=10)
     return crop_sprite(im)[0], (450, 1500)
 
@@ -270,6 +287,9 @@ def render(cam, rio, cop, view='inside', focus=2.0, ap=1.2, glow=1.0, tilt=0.0, 
     pl('ceil', [X0, YC, Z0], [1, 0, 0], [0, 0, 1], 0.85)
     pl('back', [X0, YC, Z0], [1, 0, 0], [0, -1, 0], 0.85)
     pl('side', [X0, YC, Z0], [0, 0, 1], [0, -1, 0], 0.9); pl('side', [X1, YC, ZW], [0, 0, -1], [0, -1, 0], 0.9)
+    if view == 'reverse' and cam.C[2] > ZW - 0.2:                                                    # wide reverse: room continues behind the camera
+        pl('floor', [X0, 0, ZW], [1, 0, 0], [0, 0, 1], 0.9); pl('ceil', [X0, YC, ZW], [1, 0, 0], [0, 0, 1], 0.85)
+        pl('side', [X0, YC, ZW], [0, 0, 1], [0, -1, 0], 0.9); pl('side', [X1, YC, ZW + 2.6], [0, 0, -1], [0, -1, 0], 0.9)
     if view != 'reverse':                                                                             # reverse = camera sits where the panel is, looking back at the pilots
         pl('wsc_in', [X0, YC, ZW], [1, 0, 0], [0, -1, 0], 1.0)
         pl('glare', [X0, PANEL_TOP, PANEL_Z], [1, 0, 0], [0, 0, 1], 0.9)
@@ -331,14 +351,14 @@ def keep_navy(pre, y):
 SIT_ARMS = dict(arm_l=(-112, 0.72, 0.22), arm_r=(-68, 0.72, 0.22))
 SHOTS = {
     # shot 1 hook: through the windscreen, both pilots bite their chicken at the same time
-    'E1_hook_both_eat_chicken': dict(cam=Cam([0.0, 1.25, 4.0], [0.0, 1.15, 0.0], 0, 36), view='front', focus=4.0, ap=0.8,
+    'E1_hook_both_eat_chicken': dict(cam=Cam([0.0, 1.4, 2.2], [0.0, 1.1, 0.0], 0, 60), view='reverse', focus=2.0, ap=0.8,
                                      rio=dict(legs='sit', eyes='half', mouth='O', hold='drumstick', arm_l=(-112, 0.72, 0.22), arm_r=(40, 0.5, 0.2)),
                                      cop=dict(legs='sit', eyes='half', mouth='O', hold='drumstick', arm_l=(-112, 0.72, 0.22), arm_r=(40, 0.5, 0.2))),
     # shot 3: two-shot from outside, whole nose + sky around it (a portrait frame can't hold both seats from inside)
-    'E2_two_pilots_cockpit': dict(cam=Cam([0.0, 1.3, 5.3], [0.0, 1.05, 0.0], 0, 40), view='front', focus=5.3, ap=0.3,
+    'E2_two_pilots_cockpit': dict(cam=Cam([0.0, 1.45, 2.4], [0.0, 1.0, 0.0], 0, 62), view='reverse', focus=2.2, ap=0.6,
                                   rio=dict(legs='sit', eyes='open', mouth='smile', look=-0.3, **SIT_ARMS), cop=dict(legs='sit', eyes='open', mouth='smile', look=0.3, **SIT_ARMS)),
     # shot 8: captain gets the chicken (camera where the panel is, looking back: seat + door behind him)
-    'E3_captain_chicken_tray': dict(cam=Cam([-0.38, 1.38, 1.3], [-0.48, 1.1, 0.0], 0, 50), view='reverse', focus=1.3, ap=1.4,
+    'E3_captain_chicken_tray': dict(cam=Cam([-0.28, 1.42, 1.85], [-0.42, 1.05, 0.0], 0, 56), view='reverse', focus=1.85, ap=1.2,
                                     rio=dict(legs='sit', eyes='open', mouth='grin', brow=0.1, hold='tray_chicken', arm_l=(-30, 0.55, 0.3), arm_r=(-150, 0.55, 0.3)),
                                     cop=dict(legs='sit', eyes='open', mouth='line', look=-0.6, **SIT_ARMS)),
     # shot 10: 'weird rule, right?' shrug to camera
