@@ -4,7 +4,7 @@ Each costume = one main colour + a job detail + a hat. Colours are scored for st
 and checked to be clearly different from each other (Lab dE).
     python wardrobe.py OUTDIR -> wardrobe.png"""
 import math, os, sys, itertools
-import numpy as np
+import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import character_kit as ck, head_shapes as hs, outfit_colours as oc
@@ -198,6 +198,26 @@ def detail(d, X, ty0, hip, D, c):
         by = ty0 + h * 0.72; d.rectangle([0, by, 99999, by + D * 0.07], fill=c.get('waist', bc)); d.line([(0, by), (99999, by)], fill=K, width=2); d.line([(0, by + D * 0.07), (99999, by + D * 0.07)], fill=K, width=2)
         d.rounded_rectangle([X - D * 0.055, by - D * 0.005, X + D * 0.055, by + D * 0.075], 4, fill=btn, outline=K, width=2)
 
+    if kind == 'longcoat':                    # bridge scene: knee-length old-army coat, leather strap across, cloth belt (no badge, no letters)
+        lw = max(2, int(D * 0.012)); yb = c.get('_yb', hip + D * 0.4); col_c = c.get('collar', dk(main, 0.6)); btn = c.get('btn_col', (30, 30, 30))
+        strap = c.get('strap', (120, 74, 40)); sash = c.get('waist', (110, 70, 40))
+        d.line([(X, ty0 + D * 0.08), (X, yb + D * 0.05)], fill=dk(main, 0.55), width=lw * 2)                         # front opening down to the hem
+        for k in (-1, 1): d.line([(X + k * D * 0.22, ty0 + h * 0.8), (X + k * D * 0.3, yb)], fill=dk(main, 0.7), width=lw)   # seams on the skirt
+        d.polygon([(X - D * 0.22, ty0), (X + D * 0.22, ty0), (X + D * 0.17, ty0 + D * 0.1), (X - D * 0.17, ty0 + D * 0.1)], fill=col_c)   # standing collar
+        for t in (0.22, 0.34, 0.46, 0.58): r = D * 0.022; y = ty0 + h * t; d.ellipse([X + D * 0.04 - r, y - r, X + D * 0.04 + r, y + r], fill=btn)
+        if c.get('cuff_band'): d.rectangle([0, yb - D * 0.06, 99999, yb], fill=c['cuff_band'])                    # coloured band at the hem
+        by = ty0 + h * 0.74; d.rectangle([0, by, 99999, by + D * 0.075], fill=sash)                                    # belt
+        d.line([(0, by), (99999, by)], fill=dk(sash, 0.6), width=lw); d.line([(0, by + D * 0.075), (99999, by + D * 0.075)], fill=dk(sash, 0.6), width=lw)
+        d.rectangle([X - D * 0.05, by - D * 0.005, X + D * 0.05, by + D * 0.08], outline=(196, 196, 186), width=max(3, int(D * 0.018)))   # open metal buckle
+        sw = D * 0.075; P0, P1 = (X - D * 0.36, ty0 + D * 0.02), (X + D * 0.4, by + D * 0.04)                          # leather strap over the shoulder
+        d.polygon([(P0[0], P0[1]), (P0[0] + sw * 1.3, P0[1] - sw * 0.3), (P1[0], P1[1] - sw * 1.2), (P1[0], P1[1])], fill=strap)
+        d.line([(P0[0], P0[1]), (P1[0], P1[1])], fill=dk(strap, 0.55), width=lw); d.line([(P0[0] + sw * 1.3, P0[1] - sw * 0.3), (P1[0], P1[1] - sw * 1.2)], fill=dk(strap, 0.55), width=lw)
+        qx, qy = P0[0] + (P1[0] - P0[0]) * 0.3 + sw * 0.45, P0[1] + (P1[1] - P0[1]) * 0.3 - sw * 0.45; d.rectangle([qx - D * 0.04, qy - D * 0.03, qx + D * 0.04, qy + D * 0.05], outline=(196, 196, 186), width=max(3, int(D * 0.016)))   # strap buckle
+        if c.get('strap2'):                                                                                        # second strap: X across the chest
+            P0, P1 = (X + D * 0.36, ty0 + D * 0.02), (X - D * 0.4, by + D * 0.04)
+            d.polygon([(P0[0], P0[1]), (P0[0] - sw * 1.3, P0[1] - sw * 0.3), (P1[0], P1[1] - sw * 1.2), (P1[0], P1[1])], fill=c['strap2'])
+            d.line([(P0[0], P0[1]), (P1[0], P1[1])], fill=dk(c['strap2'], 0.55), width=lw)
+
 
 # ---------- hats on the dome ----------
 def hat(d, X, top, D, kind, c):
@@ -320,6 +340,33 @@ def spiky_hair(d, X, top, D, c, spikes=True):
         d.line([(x0, cy - 0.52 * D), (x0 + 0.05 * D, cy - 0.36 * D)], fill=dk(col, 0.8), width=max(2, ol // 2))
 
 
+def redraw_arms(d, X, D, head_bot, arm_l=(-115, 0.75), arm_r=(-65, 0.75)):
+    """Long coats cover the arm roots: draw the stick arms again on top (same maths as character_kit)."""
+    st = max(3, int(D * ck.LIMB)); tor_w = D * ck.TOR_W
+    for s, arm in ((-1, arm_l), (1, arm_r)):
+        ang, ln = arm[0], arm[1]; bend = arm[2] if len(arm) > 2 else ck.ARM_BEND
+        x0, y0 = X + s * tor_w * 0.44, head_bot + D * 0.2
+        x1, y1 = x0 + math.cos(math.radians(ang)) * ln * D, y0 - math.sin(math.radians(ang)) * ln * D
+        nx, ny = -(y1 - y0), (x1 - x0); L = math.hypot(nx, ny) + 1e-6; nx, ny = nx / L, ny / L
+        if nx * s < 0: nx, ny = -nx, -ny
+        ex, ey = (x0 + x1) / 2 + nx * bend * ln * D, (y0 + y1) / 2 + ny * bend * ln * D
+        pts = [((1 - t) ** 2 * x0 + 2 * (1 - t) * t * ex + t * t * x1, (1 - t) ** 2 * y0 + 2 * (1 - t) * t * ey + t * t * y1) for t in [i / 12 for i in range(13)]]
+        d.line(pts, fill=K, width=st, joint='curve')
+        for q in pts[1:-1]: d.ellipse([q[0] - st / 2, q[1] - st / 2, q[0] + st / 2, q[1] + st / 2], fill=K)
+        hr = D * ck.HAND; d.ellipse([x1 - hr, y1 - hr, x1 + hr, y1 + hr], fill=K)
+
+
+def fabric(lay, D, seed=3):
+    """Woven cloth look (hits' clothes carry a fine fabric grain + soft folds, never flat fills)."""
+    a = np.asarray(lay).astype(np.float32); h, w = a.shape[:2]; yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    p = max(4.0, D * 0.035)
+    weave = 0.05 * np.sin(xx * 2 * np.pi / p) * np.sin(yy * 2 * np.pi / p)
+    r = np.random.default_rng(seed); n = cv2.resize(r.random((h // 6 + 2, w // 6 + 2)).astype(np.float32), (w, h)) - 0.5
+    fold = cv2.resize(r.random((1, max(2, int(w / (D * 0.12))))).astype(np.float32), (w, h), interpolation=cv2.INTER_CUBIC) - 0.5
+    a *= (1 + weave + 0.08 * n + 0.14 * fold)[..., None]
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+
+
 def milo(im, X, Fy, D, c, expr='deadpan', **pose):
     d = ImageDraw.Draw(im)
     global LAST
@@ -327,11 +374,23 @@ def milo(im, X, Fy, D, c, expr='deadpan', **pose):
     pts, ty0, hip, head_bot = torso_pts(X, Fy, D, pose.get('legs') if isinstance(pose.get('legs'), str) else None)
     W, H = im.size
     mask = Image.new('L', (W, H), 0); ImageDraw.Draw(mask).polygon(pts, fill=255)
+    cl = c.get('coat_len')
+    if cl:                                                                                  # long coat to the knee, a little flared (hits' period costumes)
+        wt = D * ck.TOR_W / 2 * 0.98; wb = wt * c.get('flare', 1.14); ya = ty0 + D * 0.5; yb = hip + cl * D
+        sk = [(X - wt, ya), (X + wt, ya)] + [(X + wb * math.cos(math.pi * k / 10), yb + D * 0.04 * math.sin(math.pi * k / 10)) for k in range(11)]
+        ImageDraw.Draw(mask).polygon(sk, fill=255); c = dict(c, _yb=yb)
     lay = Image.new('RGB', (W, H), c['main']); detail(ImageDraw.Draw(lay), X, ty0, hip, D, c)
+    if c.get('fabric', bool(cl)): lay = fabric(lay, D)
     g = np.linspace(1.06, 0.76, H)[:, None, None] * np.ones((1, W, 1))   # pass 42: a little more contrast on the clothes
+    if cl: g = np.ones((H, 1, 1)) * np.clip(1.08 - 0.3 * (np.arange(H)[:, None, None] - ty0) / max(1, yb - ty0), 0.74, 1.08)
     lay = Image.fromarray(np.clip(np.asarray(lay).astype(np.float32) * g, 0, 255).astype(np.uint8))
     im.paste(lay, (0, 0), mask)
-    ol = max(3, int(D * ck.OUTLINE)); d.line(pts + [pts[0]], fill=K, width=ol, joint='curve')
+    ol = max(3, int(D * ck.OUTLINE))
+    if cl:
+        cs, _ = cv2.findContours((np.asarray(mask) > 127).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        for cc in cs: q = [tuple(map(float, p[0])) for p in cc]; d.line(q + [q[0]], fill=K, width=ol, joint='curve')
+        redraw_arms(d, X, D, head_bot, pose.get('arm_l', (-115, 0.75)), pose.get('arm_r', (-65, 0.75)))
+    else: d.line(pts + [pts[0]], fill=K, width=ol, joint='curve')
     cy = head_bot - DOME[3] * D; hs.draw_head(d, X, cy, D, DOME, expr=expr)
     hat(d, X, cy - DOME[2] * D, D, c['hat'], c)
 
