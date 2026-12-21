@@ -418,6 +418,7 @@ def contact_tex():
 
 # =================================================================== Milo cut-out (animated)
 MILO_D = 560
+LIMB_W, HAND_R = 0.042, 0.05     # arm/leg thickness and hand-dot radius in head widths (user picks in pass 40)
 _cache = {}
 
 
@@ -429,7 +430,7 @@ def milo_sprite(costume, eyes='open', mouth='line', look=0.0, slide=0.0, tilt=0.
     key = (costume['name'], eyes, mouth, round(look, 2), round(slide, 2), round(tilt, 1), brow, brows, arm_l, arm_r, light, hold, side, legs)
     if key in _cache: return _cache[key]
     D = MILO_D; Wc, Hc = int(D * 3.4), int(D * 5.6); X, Fy = Wc / 2, Hc - 10
-    ck.LIMB, ck.HAND, ck.FOOT = 0.042, 0.05, 0.062        # pass 27: user asked for thicker limbs than 0.03 (hits 0.045)
+    ck.LIMB, ck.HAND, ck.FOOT = LIMB_W, HAND_R, 0.062        # pass 27: user asked for thicker limbs than 0.03 (hits 0.045)
     ma.RICKS_EYES = True
     ck.LEG = 0.78
     ck.ARM_BEND = 0.14                                   # pass 39: soft elbows
