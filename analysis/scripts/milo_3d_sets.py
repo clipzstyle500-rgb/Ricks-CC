@@ -453,7 +453,7 @@ def milo_sprite(costume, eyes='open', mouth='line', look=0.0, slide=0.0, tilt=0.
     xs = (np.arange(a.shape[1]) - X) / (D * 0.6)
     sh *= (1 - 0.15 * np.clip(xs * side, 0, 1.5))[None, :]                 # far side from the sun darker
     body = (np.arange(a.shape[0]) > head_bot + D * 0.25)[:, None]      # cylinder shading on clothes: round, not flat
-    sh *= np.where(body, 1 - 0.16 * np.clip(np.abs(xs) / 0.75, 0, 1) ** 2, 1)
+    sh *= np.where(body, 1 - 0.24 * np.clip(np.abs(xs) / 0.75, 0, 1) ** 2, 1)   # pass 42: rounder cloth (more contrast)
     a[..., :3] *= sh[..., None]
     a[..., :3] *= np.asarray(light, np.float32)
     a = np.clip(a, 0, 255).astype(np.uint8)

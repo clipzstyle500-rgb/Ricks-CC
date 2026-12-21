@@ -201,7 +201,7 @@ def milo(im, X, Fy, D, c, expr='deadpan', **pose):
     W, H = im.size
     mask = Image.new('L', (W, H), 0); ImageDraw.Draw(mask).polygon(pts, fill=255)
     lay = Image.new('RGB', (W, H), c['main']); detail(ImageDraw.Draw(lay), X, ty0, hip, D, c)
-    g = np.linspace(1.08, 0.84, H)[:, None, None] * np.ones((1, W, 1))
+    g = np.linspace(1.06, 0.76, H)[:, None, None] * np.ones((1, W, 1))   # pass 42: a little more contrast on the clothes
     lay = Image.fromarray(np.clip(np.asarray(lay).astype(np.float32) * g, 0, 255).astype(np.uint8))
     im.paste(lay, (0, 0), mask)
     ol = max(3, int(D * ck.OUTLINE)); d.line(pts + [pts[0]], fill=K, width=ol, joint='curve')
@@ -219,9 +219,9 @@ COSTUMES = [  # story role, main, secondary, detail, hat
     dict(name='Explorer', main=(225, 190, 40), sec=(110, 70, 40), detail='explorer', hat='pith', hat_col=(232, 216, 170), story='history, ancient places, deserts'),
     dict(name='Everyday Milo', main=(46, 160, 150), sec=(250, 250, 246), detail='hoodie', hat='beanie', hat_col=(236, 120, 60), story='daily-life facts, brain, body'),
     # pass 29: muted, real-clothes looks (hits' torso colours: median sat 47 %, val 76 %; navy, maroon, khaki, olive)
-    dict(name='Traveller', main=(196, 146, 84), sec=(244, 238, 222), tie=(150, 46, 52), trousers=(86, 70, 62), detail='jacket', hat='flatcap', hat_col=(128, 92, 64), hair_col=(96, 168, 92), story='trains, travel, journeys'),
+    dict(name='Traveller', main=(150, 106, 62), sec=(230, 224, 208), tie=(150, 46, 52), trousers=(86, 70, 62), detail='jacket', hat='flatcap', hat_col=(128, 92, 64), hair_col=(96, 168, 92), story='trains, travel, journeys'),
     dict(name='Wanderer', main=(50, 74, 96), sec=(240, 232, 212), sash=(130, 42, 50), trousers=(46, 44, 54), detail='wanderer', hat='spiky', hair_col=(96, 168, 92), story='main look: adventure, any story'),
-    dict(name='Everyday', main=(98, 142, 196), sec=(246, 242, 232), trousers=(72, 68, 80), detail='casual', hat=None, hair_col=(96, 168, 92), story='daily-life facts'),
+    dict(name='Everyday', main=(70, 104, 148), sec=(232, 228, 218), trousers=(72, 68, 80), detail='casual', hat=None, hair_col=(96, 168, 92), story='daily-life facts'),
 ]
 
 
