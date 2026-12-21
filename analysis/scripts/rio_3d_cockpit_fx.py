@@ -206,14 +206,14 @@ if __name__ == '__main__':
     CP.build(); ims = []
     for name in sys.argv[2:] or list(SHOTS) + ['E13_trays_apart']:
         if name == 'E13_trays_apart':
-            img = trays_apart(); cv2.imwrite(os.path.join(out, name + '.jpg'), cv2.cvtColor(img, cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 92]); ims.append(img); print(name); continue
+            img = trays_apart(); img = __import__('ricks_match').u8(img); cv2.imwrite(os.path.join(out, name + '.jpg'), cv2.cvtColor(img, cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 92]); ims.append(img); print(name); continue
         sh = SHOTS[name]
         img = CP.render(sh['cam'], sh['rio'], sh['cop'], sh['view'], sh['focus'], sh['ap'], sh.get('glow', 1.0), sh.get('tilt', 0.0))
         if img.dtype != np.uint8: img = (np.clip(img, 0, 1) * 255).astype(np.uint8) if img.max() <= 1.5 else np.clip(img, 0, 255).astype(np.uint8)
         if sh.get('post_tilt'):                                  # tilt the finished frame (in-render tilt left ghost hair/hats from the colour keeps)
             M = cv2.getRotationMatrix2D((W / 2, H / 2), sh['post_tilt'], 1.14); img = cv2.warpAffine(img, M, (W, H), borderMode=cv2.BORDER_REFLECT)
         if sh.get('alarm'): img = alarm_light(img, 0.8)
-        cv2.imwrite(os.path.join(out, name + '.jpg'), cv2.cvtColor(img, cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 92]); ims.append(img); print(name, flush=True)
+        img = __import__('ricks_match').u8(img); cv2.imwrite(os.path.join(out, name + '.jpg'), cv2.cvtColor(img, cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 92]); ims.append(img); print(name, flush=True)
     if len(ims) > 1:
         sheet = np.hstack([cv2.resize(i, (540, 960), interpolation=cv2.INTER_AREA) for i in ims])
         cv2.imwrite(os.path.join(out, 'fx_sheet.jpg'), cv2.cvtColor(sheet, cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 90])

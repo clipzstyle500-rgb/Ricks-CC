@@ -204,6 +204,6 @@ if __name__ == '__main__':
     out = sys.argv[1] if len(sys.argv) > 1 else '.'; os.makedirs(out, exist_ok=True); build(); ims = []
     for name in (sys.argv[2:] or list(SHOTS)):
         img = SHOTS[name](); img = np.clip(img * (255 if img.max() <= 1.5 else 1), 0, 255).astype(np.uint8)
-        cv2.imwrite(os.path.join(out, name + '.jpg'), cv2.cvtColor(img, cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 92]); ims.append(img); print(name, flush=True)
+        img = __import__('ricks_match').u8(img); cv2.imwrite(os.path.join(out, name + '.jpg'), cv2.cvtColor(img, cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 92]); ims.append(img); print(name, flush=True)
     if len(ims) > 1:
         cv2.imwrite(os.path.join(out, 'galley_sheet.jpg'), cv2.cvtColor(np.hstack([cv2.resize(i, (540, 960), interpolation=cv2.INTER_AREA) for i in ims]), cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 90])

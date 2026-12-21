@@ -390,7 +390,7 @@ if __name__ == '__main__':
     for name in only:
         sh = SHOTS[name]
         img = render(sh['cam'], sh['rio'], sh['cop'], sh['view'], sh['focus'], sh['ap'], sh.get('glow', 1.0), sh.get('tilt', 0.0))
-        cv2.imwrite(os.path.join(out, name + '.jpg'), cv2.cvtColor(img, cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 92]); ims.append(img); print(name, flush=True)
+        img = __import__('ricks_match').u8(img); cv2.imwrite(os.path.join(out, name + '.jpg'), cv2.cvtColor(img, cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 92]); ims.append(img); print(name, flush=True)
     if len(ims) > 1:
         sheet = np.hstack([cv2.resize(i, (540, 960), interpolation=cv2.INTER_AREA) for i in ims])
         cv2.imwrite(os.path.join(out, 'cockpit_sheet.jpg'), cv2.cvtColor(sheet, cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 90])

@@ -57,3 +57,23 @@ N2 cabin aisle (rows of passengers, attendant pushing a cart with a chicken tray
 
 Still behind: saturation median 37% vs Ricks 47%; contrast a little high on close-ups (black outlines on light walls);
 galley + tray top views stay grey steel.
+
+---
+# Pass 3: Ricks colour match (`scripts/ricks_match.py`, last step of every scene script)
+
+Palette measured on all 295 shot frames of the 14 hits vs our 18 stills (`palette_ricks_before_after.png`: Ricks / ours before / ours after).
+
+| | Ricks | Ours before | Ours after |
+|---|---|---|---|
+| Lightness median | 45.6 | 59.7 | 47.3 |
+| Deep shadows (L p10) | 7.4 | 18.6 | 10.5 |
+| Grey pixels | 21 % | 35 % | 20 % |
+| Blue share of colour | 35 % | 29 % | 35 % |
+| Purple share | 12 % | 0 % | 11 % |
+| Teal share | 1 % | 8 % | 0 % |
+| Yellow-orange share | 12 % | 22 % | 13 % |
+| Saturation % (frame_check) | 47 | 37 | 50 |
+
+How: one smooth tone curve + one chroma curve for all stills (pooled quantiles, ours -> Ricks), teal pulled to blue,
+yellow-orange pulled to orange, shadows tinted blue-purple, greys tinted cool lavender; white faces and black lines untouched.
+Left: contrast a bit high (L std 28 vs 21) because the walls are now darker next to white faces.
