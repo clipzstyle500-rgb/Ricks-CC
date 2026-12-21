@@ -55,11 +55,19 @@ def fx_sprite(costume, pose, light, fx):
     mask = S.PROP_MASK.get(key)
     a = unpremul(spr); D = S.MILO_D
     ma = np.zeros(a.shape[:2], np.uint8) if mask is None else mask.pyr[0][..., 3].copy()
-    if 'wink' in fx:                                           # one eye shut: left half of the face from the eyes-closed sprite
-        p2 = dict(pose, eyes='closed'); s2, _ = S.milo_sprite(costume, light=light, **p2); b = unpremul(s2)
-        x0, y0, x1, y1 = face_box(a)
-        if b.shape == a.shape:
-            xm = (x0 + x1) // 2; a[y0:y1, x0:xm] = b[y0:y1, x0:xm]
+    if 'wink' in fx:                                           # one eye shut: erase the left eye blob, draw a bold closed-eye curve there
+        x0, y0, x1, y1 = face_box(a); a = a.copy()
+        dark = ((a[..., :3].max(2) < 70) & (a[..., 3] > 200)).astype(np.uint8)
+        dark[:y0 + (y1 - y0) // 5] = 0; dark[y0 + 3 * (y1 - y0) // 4:] = 0; fw0 = x1 - x0; dark[:, :max(0, x0 - fw0 // 4)] = 0; dark[:, x1 + fw0 // 4:] = 0
+        n, lab, st, _ = cv2.connectedComponentsWithStats(dark)
+        blobs = [st[k] for k in range(1, n) if st[k][4] > 200 and 0.8 < st[k][3] / max(st[k][2], 1) < 3.0]   # tall ovals = eyes
+        blobs = sorted(blobs, key=lambda b: -b[4])[:2]
+        if len(blobs) == 2:
+            bx, by, bw, bh, _ = min(blobs, key=lambda b: b[0]); pad = int(bw * 0.25)
+            a[by - pad:by + bh + pad, bx - pad:bx + bw + pad, :3] = np.where(dark[by - pad:by + bh + pad, bx - pad:bx + bw + pad, None] > 0, 250, a[by - pad:by + bh + pad, bx - pad:bx + bw + pad, :3])
+            im0 = Image.fromarray(a); dd = ImageDraw.Draw(im0); cx, cy = bx + bw / 2, by + bh * 0.55; rw = bw * 1.0
+            dd.arc([cx - rw, cy - rw * 0.55, cx + rw, cy + rw * 0.9], 200, 340, fill=K, width=max(6, int(bw * 0.38)))
+            a = np.asarray(im0).copy()
     im = Image.fromarray(a)
     L = Image.new('RGBA', im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(L)   # effects layer: its alpha is also the keep-colour mask
     class _N:                                                              # mask follows the drawn shapes only
@@ -115,6 +123,11 @@ def alarm_light(img, strength=1.0):
     lamp = np.zeros((H, W), np.float32); cv2.circle(lamp, (W // 2, int(H * 0.06)), 70, 1.0, -1); lamp = cv2.GaussianBlur(lamp, (0, 0), 90)
     x = x + lamp[..., None] * np.array((1.0, 0.25, 0.2)) * 0.9
     r = np.hypot((xx - W / 2) / (W * 0.62), (yy - H / 2) / (H * 0.62)); x *= (1 - 0.45 * np.clip(r - 0.45, 0, 1))[..., None]
+    src = img.astype(np.float32) / 255                          # Rio's green hair stays green under the red light
+    hm = ((src[..., 1] > src[..., 0] + 0.08) & (src[..., 1] > src[..., 2] + 0.06)).astype(np.float32)
+    hm = cv2.GaussianBlur(hm, (0, 0), 1.5)[..., None]
+    hair = np.clip(src * np.array((1.05, 1.25, 0.95)) * 0.95 + np.array((0.06, 0.0, 0.0)), 0, 1)
+    x = x * (1 - hm) + hair * hm
     out = (x.clip(0, 1) * 255).astype(np.uint8)
     o = Image.fromarray(out); d = ImageDraw.Draw(o)          # the lamp itself + light rays (no text)
     cx, cy = W // 2, int(H * 0.06)
@@ -145,7 +158,7 @@ SHOTS = {
                                rio=dict(legs='sit', eyes='closed', mouth='wide', arm_l=(-100, 0.75, 0.1), arm_r=(-80, 0.75, 0.1)),
                                cop=dict(legs='sit', eyes='closed', mouth='teeth', arm_l=(-100, 0.75, 0.1), arm_r=(-80, 0.75, 0.1))),
     # shot 16 'Just in case': co-pilot eats his pasta while Rio flies and winks at the camera
-    'E10_wink_ending': dict(cam=Cam([0.0, 1.25, 4.0], [0.0, 1.15, 0.0], 0, 36), view='front', focus=4.0, ap=0.3,
+    'E10_wink_ending': dict(cam=Cam([-0.3, 1.25, 3.2], [-0.36, 1.2, 0.0], 0, 30), view='front', focus=4.0, ap=0.3,
                             rio=dict(legs='sit', eyes='open', mouth='smirk', brows='one_up', fx=('wink',), **SIT),
                             cop=dict(legs='sit', eyes='happy', mouth='grin', look=-0.3, hold='tray_pasta', arm_l=(-30, 0.55, 0.3), arm_r=(-150, 0.55, 0.3))),
 }
