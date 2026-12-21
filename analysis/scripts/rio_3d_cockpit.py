@@ -250,13 +250,17 @@ SEAT_Y = 0.3                                              # feet on a foot rest
 
 def person(F, costume, pose, P, cam, light=(1, 1, 1)):
     """Pilot on a seat. Sprite height is scaled from the standing one so sitting keeps the same body size."""
-    spr, anc = S.milo_sprite(S.COST[costume], light=light, **pose)
+    spr, anc = S.milo_sprite(S.COST[costume], light=light, **pose); key = S.LAST_KEY[0]
     ref, _ = S.milo_sprite(S.COST[costume], light=light)
     F.billboard(spr, anc, list(P), STAND_H * spr.h / ref.h)
+    if key in S.PROP_MASK: PROPS.append((S.PROP_MASK[key], anc, list(P), STAND_H * spr.h / ref.h))
+
+
+PROPS = []
 
 
 def render(cam, rio, cop, view='inside', focus=2.0, ap=1.2, glow=1.0, tilt=0.0):
-    F = Frame(cam); F.sky(T_['pano_r'] if view == 'front' else T_['pano'], gain=0.88)   # front views look back (-z): seam turned away
+    PROPS.clear(); F = Frame(cam); F.sky(T_['pano_r'] if view == 'front' else T_['pano'], gain=0.88)   # front views look back (-z): seam turned away
     # cabin box (drawn far -> near is handled by painter order below)
     planes = []
     def pl(name, O, U, V, gain=1.0):
@@ -296,7 +300,17 @@ def render(cam, rio, cop, view='inside', focus=2.0, ap=1.2, glow=1.0, tilt=0.0):
         M = cv2.getRotationMatrix2D((W / 2, H / 2), tilt, 1.12); x = cv2.warpAffine(x, M, (W, H), borderMode=cv2.BORDER_REFLECT)
     x = ricks_tone.grade(np.clip(x, 0, 1), SITUATION)
     y = ricks_tone.match_final(sb.finish(x, bloom=0.3, vig=0.16, warm=0.04, cool=0.0, grain=0.7), SITUATION)
-    return keep_navy(x_pre, y)
+    return keep_props(cam, x_pre, keep_navy(x_pre, y))
+
+
+def keep_props(cam, pre, y):
+    """Held food keeps its own (pre-grade) colours: the day grade turns roast brown into neon orange."""
+    if not PROPS: return y
+    M = Frame(cam)
+    for t, anc, P, h in PROPS: M.billboard(t, anc, P, h)
+    m = np.clip(M.img.mean(2), 0, 1)[..., None]
+    scale = 1.0 if y.max() <= 1.5 else 255.0
+    return (y * (1 - m) + np.clip(pre * 1.06, 0, 1) * scale * m).astype(y.dtype)
 
 
 def keep_navy(pre, y):

@@ -420,6 +420,8 @@ def contact_tex():
 MILO_D = 560
 LIMB_W, HAND_R = 0.052, 0.065    # pass 41: 4C was too thick for the user -> 2B (arm/leg 0.052, hand dot 0.13; hits ~0.045 / 0.12)
 _cache = {}
+LAST_KEY = [None]
+PROP_MASK = {}                       # sprite key -> white Tex of the held prop (see keep_props in rio_3d_cockpit)
 
 
 FACE_WHITE = (255, 255, 254)   # pass 29: user asked for a white face like the hits (their face L 86-97, near white)
@@ -428,6 +430,7 @@ FACE_WHITE = (255, 255, 254)   # pass 29: user asked for a white face like the h
 def milo_sprite(costume, eyes='open', mouth='line', look=0.0, slide=0.0, tilt=0.0, brow=0.0, brows='flat',
                 arm_l=(-115, 0.75), arm_r=(-65, 0.75), light=(1, 1, 1), hold=None, side=1, legs=(0.0, 0.0)):
     key = (costume['name'], eyes, mouth, round(look, 2), round(slide, 2), round(tilt, 1), brow, brows, arm_l, arm_r, light, hold, side, legs)
+    LAST_KEY[0] = key
     if key in _cache: return _cache[key]
     D = MILO_D; Wc, Hc = int(D * 3.4), int(D * 5.6); X, Fy = Wc / 2, Hc - 10
     ck.LIMB, ck.HAND, ck.FOOT = LIMB_W, HAND_R, 0.068        # pass 27: user asked for thicker limbs than 0.03 (hits 0.045)
@@ -444,7 +447,10 @@ def milo_sprite(costume, eyes='open', mouth='line', look=0.0, slide=0.0, tilt=0.
     L, neck = ma.head_layer(D, dict(eyes=eyes, mouth=mouth, look=look, slide=slide, tilt=tilt, brow=brow, brows=brows), c=costume, fill=FACE_WHITE)
     L = sphere_shade(L, D, side)
     im.alpha_composite(L, (int(X - neck[0]), int(head_bot - neck[1] + D * 0.04)))
-    if hold: draw_hold(im, wd.LAST['hands'], D, hold)
+    fl = None
+    if hold:                                                               # props on their own layer: its alpha = 'food' mask kept out of the grade
+        fl = rgba(*im.size); hands = draw_hold(fl, wd.LAST['hands'], D, hold); im.alpha_composite(fl); dh = ImageDraw.Draw(im)
+        for x, y in hands: dh.ellipse([x - D * 0.065, y - D * 0.065, x + D * 0.065, y + D * 0.065], fill=K)
     ck.OUTLINE = 0.05; ck.LEG = 0.9; ck.KNEE_BEND = 0.0
     a = np.asarray(im).astype(np.float32)
     # soft 3D shading as on the hits' faces/clothes: darker toward the edges and on the shadow side, never flat
@@ -460,6 +466,8 @@ def milo_sprite(costume, eyes='open', mouth='line', look=0.0, slide=0.0, tilt=0.
     a = np.clip(a, 0, 255).astype(np.uint8)
     ys, xs = np.nonzero(a[..., 3] > 4); y0 = ys.min()
     a = a[y0:]; anchor = (X, a.shape[0] - 10)
+    if fl is not None:
+        fa = np.asarray(fl)[y0:, :, 3]; PROP_MASK[key] = Tex(np.dstack([np.full(fa.shape + (3,), 255, np.uint8), fa]))
     out = (Tex(a, levels=5, skin=True, keep_col=costume.get('hair_col')), anchor, (head_bot - y0 - DOME_H(D)) if False else None)
     _cache[key] = out[:2]
     if len(_cache) > 300: _cache.pop(next(iter(_cache)))
@@ -469,31 +477,18 @@ def milo_sprite(costume, eyes='open', mouth='line', look=0.0, slide=0.0, tilt=0.
 def draw_hold(im, hands, D, hold):
     """Props in a hand (pilots' scene): 'drumstick' / 'fork' in the right hand, or 'tray_chicken' / 'tray_pasta' held in both."""
     d = ImageDraw.Draw(im); ol = max(3, int(D * 0.03)); (lx, ly), (rx, ry) = hands
-    if hold == 'drumstick':                                                                                         # held sideways, meat end at the mouth
-        bx, by = rx - D * 0.13, ry - D * 0.05
-        d.line([(rx + D * 0.04, ry + D * 0.01), (bx, by)], fill=(246, 238, 220), width=int(D * 0.055))                  # bone
-        for oy in (-0.03, 0.03): d.ellipse([rx + D * 0.02, ry + D * (oy - 0.03), rx + D * 0.09, ry + D * (oy + 0.03)], fill=(246, 238, 220), outline=K, width=2)
-        meat = [(bx + D * 0.02, by - D * 0.06), (bx - D * 0.1, by - D * 0.12), (bx - D * 0.24, by - D * 0.1), (bx - D * 0.29, by - D * 0.01),
-                (bx - D * 0.24, by + D * 0.08), (bx - D * 0.1, by + D * 0.1), (bx + D * 0.02, by + D * 0.05)]
-        d.polygon(meat, fill=(150, 86, 36), outline=K); d.line(meat + [meat[0]], fill=K, width=ol)
-        d.arc([bx - D * 0.24, by - D * 0.09, bx - D * 0.04, by + D * 0.02], 200, 300, fill=(214, 150, 80), width=max(2, ol))   # crispy highlight
-        d.chord([bx - D * 0.31, by - D * 0.05, bx - D * 0.2, by + D * 0.05], 90, 270, fill=(236, 214, 180), outline=K)          # bitten bit
+    import food
+    if hold == 'drumstick':                                                                                         # food.py drumstick, bone in the hand, meat toward the mouth
+        img, (gx, gy) = food.drumstick_img(int(D * 0.62)); im.alpha_composite(img, (int(rx - gx), int(ry - gy)))
     if hold == 'fork':
         d.line([(rx, ry), (rx + D * 0.04, ry - D * 0.34)], fill=(200, 204, 214), width=int(D * 0.03))
         for k in (-1, 0, 1): d.line([(rx + D * 0.04 + k * D * 0.03, ry - D * 0.34), (rx + D * 0.04 + k * D * 0.03, ry - D * 0.44)], fill=(200, 204, 214), width=int(D * 0.018))
         d.ellipse([rx - D * 0.04, ry - D * 0.5, rx + D * 0.12, ry - D * 0.38], fill=(246, 206, 110), outline=K, width=2)    # twirl of pasta
-    if hold in ('tray_chicken', 'tray_pasta'):
-        cx, cy = (lx + rx) / 2, (ly + ry) / 2 - D * 0.05; w = abs(rx - lx) / 2 + D * 0.2
-        d.rounded_rectangle([cx - w, cy - D * 0.06, cx + w, cy + D * 0.05], 8, fill=(196, 200, 206), outline=K, width=ol)
-        d.ellipse([cx - w * 0.75, cy - D * 0.24, cx + w * 0.75, cy + D * 0.02], fill=(250, 250, 246), outline=K, width=ol)   # plate
-        if hold == 'tray_chicken':
-            d.ellipse([cx - D * 0.17, cy - D * 0.2, cx + D * 0.1, cy - D * 0.05], fill=(196, 120, 52), outline=K, width=ol)
-            d.ellipse([cx + D * 0.04, cy - D * 0.16, cx + D * 0.2, cy - D * 0.05], fill=(110, 170, 80), outline=K, width=2)   # greens
-        else:
-            d.ellipse([cx - D * 0.17, cy - D * 0.22, cx + D * 0.17, cy - D * 0.04], fill=(246, 206, 110), outline=K, width=ol)
-            for k in range(4): d.arc([cx - D * 0.13 + k * D * 0.04, cy - D * 0.2, cx + D * 0.02 + k * D * 0.04, cy - D * 0.08], 180, 360, fill=(216, 170, 80), width=2)
-            d.ellipse([cx - D * 0.05, cy - D * 0.17, cx + D * 0.03, cy - D * 0.11], fill=(200, 60, 50))                        # a bit of sauce
-    for x, y in hands: d.ellipse([x - D * 0.065, y - D * 0.065, x + D * 0.065, y + D * 0.065], fill=K)              # hands on top of the prop
+    if hold in ('tray_chicken', 'tray_pasta'):                                                                      # food.py tray: real meal on a plate
+        w = int(max(abs(rx - lx) + D * 0.5, D * 1.15)); img = food.plate_img('chicken' if hold == 'tray_chicken' else 'pasta', w)
+        cx, cy = (lx + rx) / 2, (ly + ry) / 2; im.alpha_composite(img, (int(cx - w / 2), int(cy - img.size[1] * 0.85)))
+        hands = [(cx - w * 0.47, cy - img.size[1] * 0.2), (cx + w * 0.47, cy - img.size[1] * 0.2)]                    # hands grip the tray's ends
+    return hands
 
 
 def sphere_shade(L, D, side=1.0):
