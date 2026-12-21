@@ -10,3 +10,6 @@ take1 / take2: 94 words, ~38 s, 149 wpm (raw from ElevenLabs)
 take1_fast:    pauses > 0.18 s cut, 1.25x speed, loudness -14 LUFS -> 27 s, 208 wpm (Ricks: 223 wpm, -14 LUFS)
 
 PICKED: take1 (user choice). Voice Brian - Calm Friendly Narrator kept as the Rio Clips narrator.
+
+RIO NARRATOR (designed voice, ElevenLabs id G38BsNAqHBFI2rWWNSEl) = main voice from now.
+pilots_meal_rio.mp3: 30.3 s, 186 wpm.  pilots_meal_rio_fast.mp3: pauses cut + 1.12x + -14 LUFS -> 25.1 s, 225 wpm (Ricks 223).
