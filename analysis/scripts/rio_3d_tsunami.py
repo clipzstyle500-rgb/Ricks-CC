@@ -65,46 +65,55 @@ def beach_tex(sea_from, s=0.025):
     return Tex(to_rgba(np.clip(grit(img, 0.05, 13), 0, 1.2))), s
 
 
-def sea_tex(s=0.2):
-    w, h = int(400 / s), int(400 / s); img = np.zeros((h, w, 3), np.float32); img[:] = (0.12, 0.36, 0.48)
-    img *= 0.9 + 0.2 * noise(h, w, 6, 3)[..., None]
-    for y in range(0, h, 7): cv2.line(img, (0, y), (w, y + int(3 * math.sin(y * 0.3))), (0.3, 0.6, 0.7), 1)
+def sea_tex(s=0.1):
+    w, h = int(300 / s), int(300 / s); r = np.random.default_rng(6); img = np.zeros((h, w, 3), np.float32); img[:] = (0.1, 0.5, 0.82)
+    img *= 0.9 + 0.15 * noise(h, w, 30, 3)[..., None]
+    for _ in range(2500):                                                                          # flat white foam slashes (toon water)
+        x, y = r.uniform(0, w), r.uniform(0, h); L = r.uniform(20, 90); a = r.uniform(-0.3, 0.3)
+        cv2.line(img, (int(x), int(y)), (int(x + L * math.cos(a)), int(y + L * math.sin(a))), (0.85, 0.96, 1.0), int(r.uniform(2, 5)), cv2.LINE_AA)
     return Tex(to_rgba(img)), s
 
 
-def wave_tex(width=150.0, height=30.0, s=0.03, seed=2):
-    """Front of the giant wave: dark deep water at the base, lit see-through green-cyan near the lip, foam crest, spray."""
+def wave_tex(width=150.0, height=30.0, s=0.03, seed=2, base_y=0.0, light=1.0):
+    """One wave ridge, Ricks-style water (pass 32): no black outlines; light cyan crest -> bright blue face -> deep blue base;
+    thin bright crest band, white foam streaks sliding down the face, flat lace patches, glints."""
     w, h = int(width / s), int(height / s); r = np.random.default_rng(seed)
-    xs = np.arange(w); crest = (0.16 + 0.05 * np.sin(xs / w * 2 * math.pi * 3 + 0.4) + 0.03 * np.sin(xs / w * 2 * math.pi * 11)) * h
-    sides = np.clip(np.minimum(xs, w - xs) / (0.18 * w), 0, 1); crest = crest + (1 - sides) ** 1.6 * 0.7 * h    # tapers at the ends
-    yy = np.arange(h)[:, None]; body = yy >= crest[None, :]
-    t = np.clip((yy - crest[None, :]) / (h * 0.75), 0, 1)[..., None]
-    top_c, bot_c = np.asarray((0.36, 0.78, 0.74)), np.asarray((0.04, 0.16, 0.24))
-    img = (top_c * (1 - t) + bot_c * t).astype(np.float32) * np.ones((h, w, 1), np.float32)
-    img *= 0.92 + 0.12 * noise(h, w, 25, 4)[..., None]
-    lit = np.exp(-((yy - crest[None, :] - 0.12 * h) / (0.07 * h)) ** 2)                       # see-through lit band under the lip
-    img = img + lit[..., None] * np.asarray((0.1, 0.22, 0.16), np.float32)
-    for _ in range(70):                                                                         # soft curved swirl lines (cartoon water)
-        x = int(r.uniform(0, w)); y0 = int(crest[min(x, w - 1)] + r.uniform(0.12, 0.7) * h); rw = int(r.uniform(120, 360))
-        cv2.ellipse(img, (x, y0), (rw, int(rw * 0.35)), 0, 200, 330, tuple(map(float, img[min(y0, h - 1), x] * 0.78)), int(r.uniform(4, 8)), cv2.LINE_AA)
-    shade = np.clip(1 - np.exp(-(yy - crest[None, :]) / 25.0), 0, 1)                            # dark band just under the lip
-    img *= (0.65 + 0.35 * shade)[..., None]
-    alpha = body.astype(np.float32)
-    foam = np.zeros((h, w), np.uint8)
-    for x in range(0, w, 18):                                                                   # puffy foam crest, outlined (cartoon)
-        cy = int(crest[x]); rr = int(r.uniform(28, 60)); cv2.circle(foam, (x, cy + 8), rr, 255, -1, cv2.LINE_AA)
-    for x in range(0, w, 40):                                                                   # foam dripping down the face, attached to the crest
-        if r.random() < 0.35:
-            L = int(r.uniform(40, 140)); cv2.ellipse(foam, (x, int(crest[x]) + L // 2), (int(r.uniform(14, 30)), L // 2 + 20), 0, 0, 360, 255, -1, cv2.LINE_AA)
-    fm = foam.astype(np.float32)[..., None] / 255
-    img = img * (1 - fm) + fm * np.asarray((0.96, 0.98, 0.97)); img[..., :] *= 1 - 0.12 * np.clip(fm - np.roll(fm, -10, 0), 0, 1)
-    edge = cv2.morphologyEx(np.maximum(foam, (alpha * 255).astype(np.uint8)), cv2.MORPH_GRADIENT, np.ones((5, 5), np.uint8)).astype(np.float32)[..., None] / 255
-    img = img * (1 - edge) + edge * np.asarray((0.05, 0.08, 0.12))
-    alpha = np.maximum(alpha, fm[..., 0])
-    for _ in range(900):                                                                        # spray above the crest
-        x = int(r.uniform(0, w)); cy = int(crest[x] - r.uniform(5, 110)); rr = int(r.uniform(2, 6))
-        if cy > 0: cv2.circle(img, (x, cy), rr, (0.95, 0.97, 0.97), -1); cv2.circle(alpha, (x, cy), rr, 0.85, -1)
-    return Tex(to_rgba(np.clip(img, 0, 1.2), (alpha * 255).astype(np.uint8))), s, width, height
+    xs = np.arange(w)
+    crest = (0.08 + 0.05 * np.sin(xs / w * 2 * math.pi * (2 + seed % 3) + seed) + 0.025 * np.sin(xs / w * 2 * math.pi * (9 + seed)) + 0.01 * np.sin(xs / w * 2 * math.pi * 31)) * h
+    sides = np.clip(np.minimum(xs, w - xs) / (0.16 * w), 0, 1); crest = crest + (1 - sides) ** 1.5 * 0.75 * h
+    yy = np.arange(h)[:, None]; dy = (yy - crest[None, :]); body = dy >= 0
+    t = np.clip(dy / (h * 0.85), 0, 1)[..., None]
+    c_top, c_mid, c_bot = np.asarray((0.62, 0.9, 0.97)), np.asarray((0.13, 0.58, 0.86)), np.asarray((0.03, 0.2, 0.48))
+    img = np.where(t < 0.25, c_top + (c_mid - c_top) * (t / 0.25), c_mid + (c_bot - c_mid) * ((t - 0.25) / 0.75)).astype(np.float32) * light
+    img = img * np.ones((h, w, 1), np.float32)
+    img *= 0.94 + 0.1 * noise(h, w, 40, seed + 4)[..., None]                                     # soft painted variation
+    ridge = 0.5 + 0.5 * np.sin(xs / w * 2 * math.pi * (14 + seed) + np.sin(xs / w * 9) * 2)         # vertical light/dark faces (3D roll)
+    img *= (0.88 + 0.18 * ridge)[None, :, None]
+    foam = np.zeros((h, w), np.float32)
+    band = np.clip(1 - np.abs(dy - 0.015 * h) / (0.02 * h), 0, 1) ** 0.7; foam = np.maximum(foam, band)  # thin bright crest band
+    for _ in range(int(w / 90)):                                                                   # foam streaks sliding down the face
+        x0 = r.uniform(0, w); y0 = crest[int(x0) % w] + r.uniform(0, 0.03) * h; L = r.uniform(0.08, 0.45) * h; sl = r.uniform(-0.25, 0.25)
+        th = r.uniform(3, 8); pts = []
+        for u in np.linspace(0, 1, 14): pts.append((x0 + sl * L * u + 6 * math.sin(u * 7), y0 + L * u))
+        for (xa, ya), (xb, yb) in zip(pts, pts[1:]):
+            u = (ya - y0) / L; cv2.line(foam, (int(xa), int(ya)), (int(xb), int(yb)), float(0.75 * (1 - u ** 1.2)), max(1, int(th * (1 - u * 0.7))), cv2.LINE_AA)
+    lace = noise(h, w, 8, seed + 9); lace = ((lace > 0.8) * (dy < 0.07 * h) * (dy > 0.015 * h)).astype(np.float32)   # flat lace patches near the top
+    foam = np.maximum(foam, cv2.GaussianBlur(lace, (0, 0), 1.2) * 0.85)
+    foam = np.clip(foam, 0, 1)[..., None]
+    img = img * (1 - foam) + foam * np.asarray((0.93, 0.98, 1.0)) * light
+    for _ in range(int(w * h / 9000)):                                                             # glints
+        x = int(r.uniform(0, w)); y = int(r.uniform(0, h))
+        if y > crest[x] + 0.05 * h: cv2.line(img, (x - 10, y), (x + 10, y), (1.0, 1.0, 1.0), 2, cv2.LINE_AA)
+    alpha = cv2.GaussianBlur(body.astype(np.float32), (0, 0), 1.0)
+    for _ in range(int(w / 3)):                                                                    # spray above the crest (soft, no outline)
+        x = int(r.uniform(0, w)); cy = int(crest[x] - abs(r.normal(0, 0.035 * h))); rr = int(r.uniform(1, 5))
+        if cy > 0: cv2.circle(img, (x, cy), rr, (0.92, 0.97, 1.0), -1, cv2.LINE_AA); cv2.circle(alpha, (x, cy), rr, 0.75, -1, cv2.LINE_AA)
+    return Tex(to_rgba(np.clip(img, 0, 1.2), (np.clip(alpha, 0, 1) * 255).astype(np.uint8))), s, width, height
+
+
+def wave_layers():
+    """Main wall + two smaller ridges in front (Ricks storm sea = stacked ridges, gives depth / parallax)."""
+    return [wave_tex(160.0, 30.0, 0.03, 2, light=1.0), wave_tex(150.0, 14.0, 0.025, 5, light=1.05), wave_tex(140.0, 6.0, 0.02, 7, light=1.1)]
 
 
 # ---------------------------------------------------------------- props
@@ -179,7 +188,7 @@ T_ = {}
 
 def build():
     DY.build()
-    T_['beach_far'] = beach_tex(SEABED + 6); T_['beach_near'] = beach_tex(WET - 2); T_['sea'] = sea_tex(); T_['wave'] = wave_tex()
+    T_['beach_far'] = beach_tex(SEABED + 6); T_['beach_near'] = beach_tex(WET - 2); T_['sea'] = sea_tex(); T_['wave'] = wave_layers()
     T_['row'] = DY.facade_day(50.0, 4)
     for n, f in (('boat', boat), ('fish', fish), ('crab', crab), ('tower', tower), ('castle', sandcastle), ('ball', ball), ('ice', icecream), ('phone', phone)): T_[n] = f()
     T_['props'] = S.props_street(); T_['deck'] = S.props_deck()
@@ -195,8 +204,9 @@ def render(cam, rio, wave_z=74.0, wave_h=1.0, near=False, focus=4.0, ap=1.0, sit
     bt, bs = T_['beach_near' if near else 'beach_far']; F.plane(bt, [X0, 0, Z0], [bs, 0, 0], [0, 0, bs])
     F.plane(T_['row'], [-14.0, 9, -45.0], [0, 0, 0.008], [0, -0.008, 0])                             # beachfront houses (left)
     F.plane(T_['row'], [14.0, 9, 5.0], [0, 0, -0.008], [0, -0.008, 0])
-    wt, ws, wwid, whei = T_['wave']; hh = whei * wave_h                                               # the wave: vertical wall facing the beach
-    F.plane(wt, [-wwid / 2, hh, wave_z], [ws, 0, 0], [0, -ws * wave_h, 0])
+    for k, (wt, ws, wwid, whei) in enumerate(T_['wave']):                                                # main wall + ridges in front of it
+        hh = whei * wave_h; zk = wave_z - k * 11.0
+        F.plane(wt, [-wwid / 2 + k * 7.0, hh, zk], [ws, 0, 0], [0, -ws * wave_h, 0])
     items = []
     def add(P, fn): items.append((np.asarray(P, float), fn))
     bb = lambda key, P, h: add(P, lambda F, key=key, P=P, h=h: F.billboard(T_[key][0], T_[key][1], list(P), h))
@@ -227,6 +237,9 @@ def render(cam, rio, wave_z=74.0, wave_h=1.0, near=False, focus=4.0, ap=1.0, sit
     if ice: add(rc + [0, 0, -0.1], lambda F: F.billboard(T_['ice'][0], T_['ice'][1], list(rc + [0.5, 1.02, -0.1]), 0.3))
     if sweat: add(rc + [0, 0, -0.1], lambda F: F.billboard(DY.SWEAT[0], DY.SWEAT[1], list(rc + [0.33, 1.3, -0.1]), 0.13))
     for P, fn in sorted(items, key=lambda it: -np.linalg.norm(it[0] - cam.C)): fn(F)
+    if situ == 'storm':                                                                                  # rain like the hits' storm shots
+        r = np.random.default_rng(11); C = cam.C; Q = np.c_[r.uniform(C[0] - 8, C[0] + 8, 2500), r.uniform(0, 9, 2500), r.uniform(C[2] + 1, C[2] + 30, 2500)]
+        F.streaks(Q, np.array([0.08, -0.7, 0.05]), (0.85, 0.9, 1.0), 0.35, 1.0)
     if spray:
         r = np.random.default_rng(3); Q = np.c_[r.uniform(-12, 12, spray), r.uniform(0.2, 9, spray), r.uniform(rc[2] - 1, wave_z, spray)]
         F.dots(Q, (0.92, 0.96, 0.98), 0.8, 0.035)

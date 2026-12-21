@@ -306,7 +306,7 @@ def render(cam, rio, train='front', train_z=26.0, focus=4.0, ap=1.5, case_up=Fal
     if train == 'front' and glare: x = headlight_glare(x, cam, [RAIL_X, 1.4, train_z - 0.3], glare)
     if speed: x = speed_lines(x, amt=speed)
     x = ricks_tone.grade(np.clip(x, 0, 1), SITUATION)          # pass 30: match the hits' median tone for this situation
-    return sb.finish(x, bloom=0.3, vig=0.14, warm=0.05, cool=0.0, grain=0.7)
+    return ricks_tone.match_final(sb.finish(x, bloom=0.3, vig=0.14, warm=0.05, cool=0.0, grain=0.7), SITUATION)
 
 
 SHOTS = {

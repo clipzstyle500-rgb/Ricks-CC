@@ -96,7 +96,16 @@ def grade(rgb, situ, k=1.0, face_keep=True, L_off=0.0):
         Y = x.mean(2, keepdims=True); c_ = x.max(2, keepdims=True) - x.min(2, keepdims=True)
         mk = np.clip((Y - 0.78) / 0.1, 0, 1) * np.clip((0.16 - c_) / 0.08, 0, 1)
         mk = cv2.GaussianBlur(mk[..., 0], (0, 0), 1.5)[..., None]; y = y * (1 - mk) + np.maximum(x, y) * mk
-    return y
+    return levels(y)
+
+
+BLACK, WHITE = 0.07, 0.95     # hits: darkest 1 % at L 4-12, brightest 1 % at L 87-97 (deep darks, never pure white)
+
+
+def levels(y):
+    Y = y.mean(2); lo, hi = np.percentile(Y, 0.7), np.percentile(Y, 99.5)
+    lo = min(lo, BLACK + 0.16)                                              # only pull darks down / whites in, never flatten a scene
+    return np.clip((y - lo) / max(hi - lo, 1e-3) * (WHITE - BLACK) + BLACK, 0, WHITE)
 
 
 

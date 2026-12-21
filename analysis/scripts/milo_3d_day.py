@@ -287,7 +287,7 @@ def render_day(cam, milo, car='side', car_pos=None, focus=4.0, ap=1.5, extras=Tr
     x = sun_flare(x, cam, SUN, flare)
     if speed: x = speed_lines(x, amt=speed)
     x = ricks_tone.grade(np.clip(x, 0, 1), SITUATION, L_off=-5)          # pass 30: match the hits' median 'day' tone
-    return sb.finish(x, bloom=0.25, vig=0.1, warm=0.06, cool=0.03, grain=0.7)
+    return ricks_tone.match_final(sb.finish(x, bloom=0.25, vig=0.1, warm=0.06, cool=0.03, grain=0.7), SITUATION)
 
 
 SHOTS = {   # the hook sequence (stills); hero = the car
