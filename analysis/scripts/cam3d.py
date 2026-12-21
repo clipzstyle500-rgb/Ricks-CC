@@ -160,8 +160,11 @@ class Frame:
         self.img += ov[..., None] * np.asarray(col, np.float32)
 
     # ---------- post ----------
-    def post(self, focus, aperture=6.0, fog_col=(0.2, 0.2, 0.3), fog_d=40.0, fog_max=0.7, sky_fog=0.0):
+    def post(self, focus, aperture=6.0, fog_col=(0.2, 0.2, 0.3), fog_d=40.0, fog_max=0.7, sky_fog=0.0, bg_gain=1.0):
         z = self.z; fin = np.isfinite(z)
+        if bg_gain != 1.0:                                   # lift what is behind the subject (hit close-ups keep a lit background)
+            k = np.clip((z - focus * 1.15) / (focus * 0.5), 0, 1)[..., None]
+            self.img *= 1 + (bg_gain - 1) * k
         fg = np.where(fin, fog_max * (1 - np.exp(-np.where(fin, z, 0) / fog_d)), sky_fog)[..., None].astype(np.float32)
         x = self.img * (1 - fg) + np.asarray(fog_col, np.float32) * fg
         coc = np.where(fin, aperture * np.abs(1 - focus / np.maximum(z, 0.05)), aperture).astype(np.float32)

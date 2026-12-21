@@ -43,12 +43,13 @@ FLOOR_B = S.floor_deck(); DK = S.DECK
 RAIL = S.rail_tex(DK['z1'] - DK['z0']); SEA = S.sea_tex()
 MAST, MAST_A = S.mast_sprite(); LANT, LANT_A = S.lantern_sprite(); POST, POST_A = S.post_sprite()
 BARR, BARR_A = S.barrels_sprite(); CABIN = S.cabin_tex()
+PROPS_A = S.props_street(); PROPS_B = S.props_deck()
 WHEEL, WHEEL_A = S.wheel_sprite(); RING, RING_A = S.ring_sprite(); LIGHTH, LIGHTH_A = S.lighthouse_sprite(); BEAM = S.beam_tex()
 DET = S.COST['Detective']; SAIL = S.COST['Sailor']
 TALK = pd.read_csv(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'reverse_check_labels.csv'))
 TALK = TALK[(TALK.shot == 4) & TALK.frame.between(4, 51)].mouth.tolist()
-LIGHT_A = (1.02, 0.96, 0.86)     # pass 27: hit faces stay bright cream (L ~90) even at night; only a warm tint
-LIGHT_B = (1.0, 0.93, 0.8)       # hits 'night rain': face L 87, warm b +29 - warm cream, NOT blue
+LIGHT_A = (1.0, 0.91, 0.82)     # pass 27: hit faces stay bright cream (L ~90) even at night; only a warm tint
+LIGHT_B = (1.04, 0.92, 0.8)       # hits 'night rain': face L 87, warm b +29 - warm cream, NOT blue
 
 rng = np.random.default_rng(11)
 RAIN = rng.uniform([-7, -1, -6], [7, 9, 16], (2200, 3))
@@ -61,6 +62,18 @@ def lerp(a, b, t): return np.asarray(a, float) + (np.asarray(b, float) - np.asar
 def shake(t, amp, seed=0):
     return np.array([amp * (math.sin(t * 7.3 + seed) * 0.6 + math.sin(t * 13.1 + 2 * seed) * 0.4),
                      amp * (math.sin(t * 6.1 + 1 + seed) * 0.6 + math.sin(t * 11.7 + seed) * 0.4), 0])
+
+
+def arm_track(f, keys, n=5):
+    """Arm pose with in-between frames (pass 27: v2 arms jumped between poses in 1 frame).
+    keys = [(frame, (angle, length)), ...]; each change eases over n frames."""
+    cur = keys[0][1]
+    for k, (fk, pose) in enumerate(keys[1:]):
+        if f >= fk + n: cur = pose
+        elif f >= fk:
+            u = ease((f - fk) / n); prev = cur
+            return (int(round(prev[0] + (pose[0] - prev[0]) * u)), round(prev[1] + (pose[1] - prev[1]) * u, 2))
+    return cur
 
 
 def talk(f, f0):
@@ -91,8 +104,8 @@ def plan(t):
         r = float(lerp(2.6, 2.2, u)); head = MILO_A + [0, 1.32, 0]
         pos = head + np.array([r * math.sin(a), 0.05, -r * math.cos(a)]) + shake(t / FPS, 0.01)
         m = dict(eyes=blink(f, 100) or 'open', mouth=talk(f, CUTS[1] + 4), look=0.2, slide=0.03,
-                 arm_r=(30, 0.8) if 86 <= f < 118 else (-65, 0.75), brows='one_up' if f >= 86 else 'flat')
-        return dict(set='A', cam=(pos, head + [0, -0.12, 0], float(lerp(-1, 0.5, u)), 36.0), milo=m, focus=r, ap=2.2)
+                 arm_r=arm_track(f, [(0, (-65, 0.75)), (84, (30, 0.8)), (116, (-65, 0.75))]), brows='one_up' if f >= 86 else 'flat')
+        return dict(set='A', cam=(pos, head + [0, -0.12, 0], float(lerp(-1, 0.5, u)), 36.0), milo=m, focus=r, ap=2.2, bg=1.35)
     if t < WHIP_CUT:                                                  # 3: ticket pushed into the lens
         u = (t - CUTS[2]) / (WHIP_CUT - CUTS[2]); uu = ease_out(min(u * 1.25, 1), 2)
         pos = lerp([0.35, 1.4, 0.25], [0.3, 1.45, -0.15], uu) + shake(t / FPS, 0.008, 3)
@@ -102,7 +115,7 @@ def plan(t):
             ang = math.radians(75 * w); d = tgt - pos
             tgt = pos + np.array([d[0] * math.cos(ang) + d[2] * math.sin(ang), d[1], -d[0] * math.sin(ang) + d[2] * math.cos(ang)])
         tk = lerp([0.5, 1.12, 1.75], [0.3, 1.24, 1.0], uu)
-        m = dict(eyes='open', mouth='smirk', look=0.0, slide=0.0, arm_r=(10, 0.9))
+        m = dict(eyes='open', mouth='smirk', look=0.0, slide=0.0, arm_r=arm_track(f, [(0, (-65, 0.75)), (126, (10, 0.9))], 6))
         return dict(set='A', cam=(pos, tgt, float(lerp(1, -3, u)), 44.0), milo=m, ticket=(tk, float(lerp(-14, 4, uu))),
                     focus=float(np.linalg.norm(tk - pos)), ap=3.5)
     if t < CUTS[4]:                                                   # 4: deck, low truck, ship rocks, lightning
@@ -116,7 +129,7 @@ def plan(t):
             tgt = pos + np.array([d[0] * math.cos(ang) + d[2] * math.sin(ang), d[1], -d[0] * math.sin(ang) + d[2] * math.cos(ang)])
         up = f >= 200
         m = dict(eyes='open', mouth=talk(f, 192) if f >= 192 else 'O', look=0.0, slide=0.0,
-                 arm_l=(140, 0.8) if up else (-115, 0.75), arm_r=(40, 0.8) if up else (-65, 0.75), brow=0.04)
+                 arm_l=arm_track(f, [(0, (-115, 0.75)), (197, (140, 0.8))], 6), arm_r=arm_track(f, [(0, (-65, 0.75)), (198, (40, 0.8))], 6), brow=0.04)
         return dict(set='B', cam=(pos, tgt, rock, 52.0), rock=rock, milo=m, focus=float(np.linalg.norm(tgt - pos)), ap=0.9)
     u = (t - CUTS[4]) / (N - 1 - CUTS[4])                             # 5: close-up push with handheld
     rock = 3.0 * math.sin(t / FPS * 2.1)
@@ -125,7 +138,7 @@ def plan(t):
     e = blink(f, 268) or ('open' if f < 271 else 'half')
     m = dict(eyes=e, mouth='smirk' if f >= 271 else talk(f, 246), look=0.3 if f >= 271 else 0.0,
              slide=0.08 if f >= 271 else 0.0, brows='one_up' if f >= 271 else 'flat')
-    return dict(set='B', cam=(pos, head + [0, -0.08, 0], rock * 0.5, 36.0), rock=rock, milo=m, focus=float(np.linalg.norm(head - pos)), ap=2.2)
+    return dict(set='B', cam=(pos, head + [0, -0.08, 0], rock * 0.5, 36.0), rock=rock, milo=m, focus=float(np.linalg.norm(head - pos)), ap=2.2, bg=1.15)
 
 
 def mk_cam(p):
@@ -136,16 +149,33 @@ def mk_cam(p):
 def render_A(p, t):
     c = mk_cam(p); F = Frame(c); F.sky(PANO_A)
     s, x, z0, z1 = ST['s'], ST['x'], ST['z0'], ST['z1']
-    F.plane(BACK, [-7, 13, z1], [0.012, 0, 0], [0, -0.012, 0])
+    F.plane(BACK, [-7, 13, z1], [0.012, 0, 0], [0, -0.012, 0], gain=1.15)
     F.plane(FLOOR_A, [-x, 0, z0], [s, 0, 0], [0, 0, s])
-    F.plane(FAC_L, [-x, 11, z0], [0, 0, S.FAC_S], [0, -S.FAC_S, 0])
-    F.plane(FAC_R, [x, 11, z1], [0, 0, -S.FAC_S], [0, -S.FAC_S, 0])
+    F.plane(FAC_L, [-x, 11, z0], [0, 0, S.FAC_S], [0, -S.FAC_S, 0], gain=1.2)
+    F.plane(FAC_R, [x, 11, z1], [0, 0, -S.FAC_S], [0, -S.FAC_S, 0], gain=1.2)
     items = []
     for lx, lz in S.LAMPS_A: items.append((np.array([lx, 0, lz]), lambda F, P=(lx, lz): F.billboard(LAMP, LAMP_A, [P[0], 0, P[1]], 4.6)))
     items.append((np.array([-4.4, 3.6, 7.0]), lambda F: F.billboard(SIGN1[0], SIGN1[1], [-4.4, 3.6, 7.0], 1.1, facing=False)))
     items.append((np.array([3.0, 3.8, 15.0]), lambda F: F.billboard(SIGN2[0], SIGN2[1], [3.0, 3.8, 15.0], 1.1, facing=False)))
     items.append((np.array([-2.5, 0, -5.5]), lambda F: F.billboard(BINS, BINS_A, [-2.5, 0, -5.5], 1.2)))
     items.append((np.array([2.7, 0, 6.5]), lambda F: F.billboard(BINS, BINS_A, [2.7, 0, 6.5], 1.1)))
+    T = t / FPS
+    def person(kind, P, pose=None, h=1.55, bob=0.0, tint=(1.0, 0.93, 0.86)):
+        spr_, anc_ = S.extra_sprite(kind, **(pose or {}))
+        items.append((np.array(P, float), lambda F: F.billboard(spr_, anc_, [P[0], P[1] + bob, P[2]], h, tint=tint)))
+    def walker(kind, x0, x1, z0, z1, dur, rate=1.8, h=1.55):
+        u = (t % dur) / dur; pz, b = S.walk_pose(T + x0, rate)
+        person(kind, [x0 + (x1 - x0) * u, 0, z0 + (z1 - z0) * u], pz, h, 0.02 * b)
+    walker('purple', -3.0, 3.0, 9.5, 9.5, 177); walker('yellow', 2.6, -2.6, 14.0, 14.0, 160)
+    walker('grey', -2.7, -2.4, 21.0, 13.0, 240, 1.6); walker('orange', 1.0, 2.0, 25.0, 23.0, 300, 1.5, 1.4)
+    person('green', [3.0, 0, 7.0], S.talk_pose(T, 1)); person('red', [3.75, 0, 7.4], S.talk_pose(T + 0.7, 2), 1.45)
+    person('teal', [-3.75, 0, 4.6], dict(arm_l=(-100, 0.6), arm_r=(-80, 0.6)))
+    person('navy', [-3.3, 0, 12.6], S.talk_pose(T, 3), 1.5)
+    for name, P, h in (('bench', (-3.7, 0, 12.0), 0.85), ('mailbox', (2.9, 0, 3.8), 1.15), ('booth', (-3.75, 0, 9.0), 2.5),
+                       ('stand', (3.4, 0, 16.0), 1.9), ('bike', (-3.4, 0, 1.2), 0.95), ('plant', (-3.95, 0, 6.6), 0.85),
+                       ('plant', (3.95, 0, 12.4), 0.85), ('cat', (1.9, 0, 5.6), 0.32), ('car', (3.0, 0, 20.5), 1.45)):
+        spr_, anc_ = PROPS_A[name]
+        items.append((np.array(P), lambda F, s_=spr_, a_=anc_, P=P, h=h: F.billboard(s_, a_, list(P), h)))
     m = p['milo']; spr, anc = S.milo_sprite(DET, light=LIGHT_A, **m)
     bob = 0.012 * math.sin(t / FPS * 9) if m.get('mouth') not in ('line', 'smirk') else 0
     items.append((MILO_A, lambda F: (F.decal(CONTACT, MILO_A + [0, 0, 0.05], 0.95), F.billboard(spr, anc, MILO_A + [0, bob, 0], MH))))
@@ -155,7 +185,7 @@ def render_A(p, t):
     for P, fn in sorted(items, key=lambda it: -np.linalg.norm(it[0] - c.C)): fn(F)
     mo = MOTES + np.array([0.15 * math.sin(t / 40), -0.002 * t, 0.003 * t]); mo[:, 1] = 0.2 + (mo[:, 1] - 0.2) % 4.3
     F.dots(mo, (1.0, 0.8, 0.5), 0.10)
-    return F.post(p['focus'] or 8.0, p['ap'], fog_col=(0.24, 0.18, 0.34), fog_d=45, fog_max=0.45)
+    return F.post(p['focus'] or 8.0, p['ap'], fog_col=(0.24, 0.18, 0.34), fog_d=45, fog_max=0.45, bg_gain=p.get('bg', 1.0))
 
 
 def render_B(p, t, flash):
@@ -184,6 +214,23 @@ def render_B(p, t, flash):
     items.append((np.array([-60, 18, 159]), lambda F: F.plane(BEAM, np.array([-60, 18.6, 159]), np.array([math.cos(math.radians(ba)), 0, math.sin(math.radians(ba))]) * 0.06, [0, -0.06, 0], gain=1.0)))
     items.append((np.array([2.2, 0, -1.2]), lambda F: F.billboard(BARR, BARR_A, [2.2, 0, -1.2], 1.0)))
     items.append((np.array([-2.6, 0, 7.5]), lambda F: F.billboard(BARR, BARR_A, [-2.6, 0, 7.5], 1.0)))
+    T = t / FPS; tn = (1.0 + 0.5 * flash, 0.95 + 0.5 * flash, 0.88 + 0.5 * flash)
+    def person(kind, P, pose=None, h=1.55, ang=0.0):
+        spr_, anc_ = S.extra_sprite(kind, **(pose or {}))
+        items.append((np.array(P, float), lambda F: F.billboard(spr_, anc_, list(P), h, angle=ang, tint=tn)))
+    q = int(round(math.sin(T * 4.0) * 3)) * 12
+    person('captain', [-0.25, 0, 6.6], dict(arm_l=(-20 + q, 0.7), arm_r=(-160 + q, 0.7), expr='angry'), 1.6, 0.5 * p['rock'])
+    person('oilskin', [2.45, 0, 6.0], dict(arm_l=(60 + q, 0.8), arm_r=(80 + q, 0.8)), 1.5, 0.5 * p['rock'])
+    person('navy', [-2.45, 0, 9.0], dict(arm_l=(-60 + q // 2, 0.8), arm_r=(-40 + q // 2, 0.8)), 1.5, 0.5 * p['rock'])
+    person('grey', [2.2, 3.6, 12.3], dict(arm_r=(70, 0.8)), 1.3)
+    for name, P, h, ang in (('rope', (1.5, 0, 1.4), 0.35, 0), ('bucket', (-1.25, 0, 1.0), 0.45, 0), ('net', (2.7, 0, 9.6), 0.6, 0),
+                            ('crates', (-2.75, 0, 5.0), 1.1, 0), ('flag', (1.62, 8.6, 8.0), 1.7, 6 * math.sin(T * 5))):
+        spr_, anc_ = PROPS_B[name]
+        items.append((np.array(P), lambda F, s_=spr_, a_=anc_, P=P, h=h, ang=ang: F.billboard(s_, a_, list(P), h, angle=ang, gain=1 + 0.5 * flash)))
+    for k_ in range(3):
+        gx = -9 + ((T * 2.2 + k_ * 5) % 18); gy = 7 + k_ + 0.4 * math.sin(T * 3 + k_)
+        spr_, anc_ = PROPS_B['gull']
+        items.append((np.array([gx, gy, 18 + k_ * 4]), lambda F, s_=spr_, a_=anc_, P=(gx, gy, 18 + k_ * 4), ang=12 * math.sin(T * 6 + k_): F.billboard(s_, a_, list(P), 0.5, angle=ang)))
     m = p['milo']; li = tuple(round(min(1.15, v + (1.12 - v) * flash), 2) for v in LIGHT_B)          # flash: face goes white
     spr, anc = S.milo_sprite(SAIL, light=li, side=1, **m)          # lantern is on his right in screen
     lean = 0.6 * p['rock']
@@ -192,7 +239,7 @@ def render_B(p, t, flash):
     rn = RAIN.copy(); rn[:, 1] = (rn[:, 1] - 11.0 * t / FPS) % 10 - 1; rn[:, 0] += 2.5 * t / FPS; rn[:, 0] = (rn[:, 0] + 7) % 14 - 7
     rn += c.C * [1, 0, 1] * 0 + [0, 0, 0]
     F.streaks(rn, np.array([-0.06, 0.38, 0]), (0.8, 0.86, 1.0), 0.4)
-    return F.post(p['focus'], p['ap'], fog_col=(0.16, 0.2, 0.3), fog_d=60, fog_max=0.55, sky_fog=0.0)
+    return F.post(p['focus'], p['ap'], fog_col=(0.16, 0.2, 0.3), fog_d=60, fog_max=0.55, sky_fog=0.0, bg_gain=p.get('bg', 1.0))
 
 
 def flash_at(t):
@@ -222,7 +269,8 @@ def render_frame(f):
     sp = screen_speed(f); n = int(np.clip(math.ceil(sp / 18), 1, 7))
     if n == 1: x = render_lin(f)
     else: x = sum(render_lin(f + (k + 0.5) / n * 0.6 - 0.3) for k in range(n)) / n
-    return sb.finish(x, bloom=0.5, vig=0.22, warm=0.05, cool=0.06, grain=1.2), n
+    Y = x.mean(2, keepdims=True); x = Y + (x - Y) * 1.18                       # pass 27: saturation was at the hits' low end
+    return sb.finish(x, bloom=0.5, vig=0.12, warm=0.05, cool=0.06, grain=0.7), n
 
 
 # ----------------------------------------------------------------- sound

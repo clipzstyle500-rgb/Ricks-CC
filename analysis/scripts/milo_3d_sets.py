@@ -33,6 +33,20 @@ def pool(img, cx, cy, r, col, k):
     img += k * g[..., None] * np.asarray(col, np.float32)
 
 
+def grit(img, k=0.12, seed=0):
+    """Fine painted texture (pass 27: our frames had 70 % smooth-gradient pixels vs 39-57 % in the hits).
+    Works on float 0-1 RGB or uint8 RGBA arrays."""
+    u8 = img.dtype == np.uint8; x = img[..., :3].astype(np.float32) / (255 if u8 else 1)
+    h, w = x.shape[:2]; r = np.random.default_rng(seed)
+    n = (cv2.resize(r.random((h // 3 + 1, w // 3 + 1)).astype(np.float32), (w, h)) - 0.5) * 2
+    n2 = (cv2.resize(r.random((h // 12 + 1, w // 12 + 1)).astype(np.float32), (w, h), interpolation=cv2.INTER_CUBIC) - 0.5) * 2
+    x = x * (1 + k * n[..., None] + 0.6 * k * n2[..., None])
+    sp = r.random((h, w)) < 0.004; x[sp] *= 0.75                                   # speckles / chips
+    if u8:
+        out = img.copy(); out[..., :3] = np.clip(x * 255, 0, 255).astype(np.uint8); return out
+    return x
+
+
 def to_rgba(img_f, alpha=None):
     a = np.full(img_f.shape[:2], 255, np.uint8) if alpha is None else alpha
     return np.dstack([np.clip(img_f * 255, 0, 255).astype(np.uint8), a])
@@ -84,7 +98,7 @@ def pano_night(pw=4096, ph=2048, moon_az=-8, moon_el=24, top=(0.05, 0.07, 0.2), 
                 wx, wy = x + rng.integers(2, max(3, bw - 3)), base - rng.integers(2, max(3, bh - 2))
                 sky[wy:wy + 2, wx:wx + 2] = (1.0, 0.8, 0.45)
             x += bw
-    return np.clip(sky, 0, 1.2).astype(np.float32)
+    return np.clip(grit(sky, 0.05, seed + 60), 0, 1.2).astype(np.float32)
 
 
 def bolt(pano, az=-18, el=30, seed=3):
@@ -140,7 +154,7 @@ def floor_street():
         pool(img, w / 2 + lx * 0.85 / s, (lz - S['z0']) / s, 1.9 / s, WARM, 0.75)
         pool(img, w / 2 + lx * 0.85 / s, (lz - S['z0']) / s, 0.6 / s, (1, 0.85, 0.6), 0.5)
     pool(img, w / 2 + 0.3 / s, (2.0 - S['z0']) / s, 1.2 / s, WARM, 0.35)   # Milo's spot
-    return Tex(to_rgba(np.clip(img, 0, 1.3)))
+    return Tex(to_rgba(np.clip(grit(img, 0.10, 11), 0, 1.3)))
 
 
 BUILD_COLS = [(0.52, 0.2, 0.22), (0.16, 0.38, 0.4), (0.62, 0.48, 0.2), (0.36, 0.25, 0.48), (0.5, 0.3, 0.18), (0.24, 0.32, 0.5)]
@@ -224,7 +238,7 @@ def facade(length, height=11.0, s=FAC_S, seed=0, lamps=(), z_from=0.0, flip=Fals
     img[-int(0.3 / s):] *= np.linspace(1, 0.5, int(0.3 / s))[:, None, None]
     win = (img[..., 0] > 0.8) & (img[..., 2] < 0.6)                         # lit windows stay bright
     img[win] = np.maximum(img[win], np.array([1.0, 0.78, 0.45]))
-    return Tex(to_rgba(np.clip(img, 0, 1.3)))
+    return Tex(to_rgba(np.clip(grit(img, 0.12, seed + 20), 0, 1.3)))
 
 
 def back_building(s=0.012):
@@ -241,7 +255,7 @@ def back_building(s=0.012):
             wx = int((3 + j * 2.3) / s); lit = rng.random() < 0.5
             d.rectangle([wx, fy, wx + int(1 / s), fy + int(1.4 / s)], fill=(255, 196, 110) if lit else (36, 40, 70), outline=K, width=5)
     a = np.asarray(im).astype(np.float32); a[..., :3] *= np.linspace(0.6, 1.0, h)[:, None, None]
-    return Tex(a.astype(np.uint8))
+    return Tex(grit(a.astype(np.uint8), 0.1, 31))
 
 
 def lamp_sprite():
@@ -313,7 +327,7 @@ def floor_deck():
         m = cv2.GaussianBlur(m, (0, 0), 20)[..., None]; img = img * (1 - 0.5 * m) + np.asarray((0.3, 0.38, 0.55), np.float32) * 0.5 * m
     pool(img, w / 2 - 2.0 / s, (3.0 - S['z0']) / s, 1.8 / s, WARM, 0.8)     # lantern light
     pool(img, w / 2, (3.0 - S['z0']) / s, 1.4 / s, (0.5, 0.6, 0.9), 0.25)
-    return Tex(to_rgba(np.clip(img, 0, 1.3)))
+    return Tex(to_rgba(np.clip(grit(img, 0.12, 41), 0, 1.3)))
 
 
 def rail_tex(length, s=0.006):
@@ -386,7 +400,7 @@ def cabin_tex(s=0.01):
         d.ellipse([int((cx - 0.5) / s), int(1.3 / s), int((cx + 0.5) / s), int(2.3 / s)], fill=(255, 205, 120), outline=(60, 60, 70), width=24)
     d.text((int(3.25 / s), int(0.6 / s)), 'No. 9', font=font(int(0.5 / s)), fill=(240, 210, 140))
     a = np.asarray(im).astype(np.float32); a[..., :3] *= np.linspace(0.75, 1.0, h)[:, None, None]
-    return Tex(a.astype(np.uint8))
+    return Tex(grit(a.astype(np.uint8), 0.12, 51))
 
 
 def contact_tex():
@@ -404,7 +418,7 @@ def milo_sprite(costume, eyes='open', mouth='line', look=0.0, slide=0.0, tilt=0.
     key = (costume['name'], eyes, mouth, round(look, 2), round(slide, 2), round(tilt, 1), brow, brows, arm_l, arm_r, light, hold, side)
     if key in _cache: return _cache[key]
     D = MILO_D; Wc, Hc = int(D * 3.4), int(D * 5.6); X, Fy = Wc / 2, Hc - 10
-    ck.LIMB, ck.HAND, ck.FOOT = 0.03, 0.04, 0.05          # pass 27: hits' limbs are thin sticks (0.045 of a ROUND head; Milo's dome is narrower)
+    ck.LIMB, ck.HAND, ck.FOOT = 0.042, 0.05, 0.062        # pass 27: user asked for thicker limbs than 0.03 (hits 0.045)
     ma.RICKS_EYES = True
     im = rgba(Wc, Hc)
     keep_h, keep_hat = hs.draw_head, wd.hat
@@ -473,3 +487,126 @@ def beam_tex():
     cv2.fillPoly(t, [np.array([[0, 140], [0, 160], [w, 300], [w, 0]], np.int32)], 1); t = cv2.GaussianBlur(t, (0, 0), 18)
     t *= np.linspace(1, 0, w)[None, :] ** 1.5
     return Tex(np.dstack([np.full((h, w, 3), (255, 240, 190), np.uint8), (t * 120).astype(np.uint8)]))
+
+
+
+_xcache = {}
+EXTRAS = {   # background people: round heads, varied coats / hats / hair (hit scenes are full of extras)
+    'purple':  dict(top=(120, 80, 160), hat=(60, 60, 70), hair=None),
+    'green':   dict(top=(60, 140, 90), hat=(200, 70, 60), hair=(90, 60, 40)),
+    'red':     dict(top=(200, 70, 70), hat=(40, 50, 90), hair=None),
+    'yellow':  dict(top=(230, 190, 60), hat=(120, 80, 50), hair=(60, 40, 30)),
+    'teal':    dict(top=(50, 140, 150), hat=(230, 230, 220), hair=None),
+    'grey':    dict(top=(130, 130, 140), hat=(50, 50, 60), hair=(200, 200, 200)),
+    'navy':    dict(top=(40, 60, 120), hat=(30, 30, 40), hair=None),
+    'orange':  dict(top=(230, 120, 40), hat=(240, 200, 60), hair=(120, 70, 40)),
+    'captain': dict(top=(30, 40, 90), hat=(240, 240, 240), hair=(230, 230, 230)),
+    'oilskin': dict(top=(240, 200, 40), hat=(240, 200, 40), hair=None),
+}
+
+
+def extra_sprite(kind, arm_l=(-115, 0.75), arm_r=(-65, 0.75), legs=(0.0, 0.0), expr='deadpan'):
+    key = (kind, arm_l, arm_r, legs, expr)
+    if key in _xcache: return _xcache[key]
+    e = EXTRAS[kind]; D = 260; im = rgba(int(D * 3.2), int(D * 4.6)); d = ImageDraw.Draw(im)
+    keep = (ck.LIMB, ck.HAND, ck.FOOT); ck.LIMB, ck.HAND, ck.FOOT = 0.045, 0.055, 0.065
+    spec = dict(ck.LEAD, top=e['top'], top_dark=wd.dk(e['top']), hat=e['hat'], hat_dark=wd.dk(e['hat']), hair=e['hair'], head_shape=None)
+    ck.character(d, D * 1.6, D * 4.5, D, spec=spec, expr=expr, arm_l=arm_l, arm_r=arm_r, legs=legs)
+    ck.LIMB, ck.HAND, ck.FOOT = keep
+    a = np.asarray(im).astype(np.float32); al = (a[..., 3] > 128).astype(np.uint8)
+    a[..., :3] *= (1 - 0.14 * np.exp(-cv2.distanceTransform(al, cv2.DIST_L2, 5) / (0.07 * D)))[..., None]
+    t, arr = crop_sprite(Image.fromarray(a.clip(0, 255).astype(np.uint8)))
+    out = (t, (arr.shape[1] / 2, arr.shape[0] - 2)); _xcache[key] = out
+    if len(_xcache) > 400: _xcache.pop(next(iter(_xcache)))
+    return out
+
+
+def walk_pose(t, rate=1.8, amp=0.12):
+    ph = math.sin(t * 2 * math.pi * rate); q = round(ph * amp, 2)
+    return dict(legs=(q, -q), arm_l=(int(-115 + q * 150), 0.75), arm_r=(int(-65 + q * 150), 0.75)), abs(ph)
+
+
+def talk_pose(t, seed=0):
+    g = math.sin(t * 3.1 + seed); q = int(round(g * 3)) * 10
+    return dict(arm_r=(-20 + q, 0.7) if seed % 2 else (-65, 0.75), arm_l=(-160 - q, 0.7) if seed % 2 == 0 else (-115, 0.75))
+
+
+# ---------------- extra props (Ricks sets are crowded with things) ----------------
+def _prop(w, h, draw, anchor=None):
+    im = rgba(w, h); draw(ImageDraw.Draw(im)); t, arr = crop_sprite(im)
+    return t, (arr.shape[1] / 2, arr.shape[0] - 2)
+
+
+def props_street():
+    P = {}
+    def bench(d):
+        d.rectangle([20, 120, 880, 170], fill=(150, 90, 50), outline=K, width=8); d.rectangle([20, 30, 880, 80], fill=(150, 90, 50), outline=K, width=8)
+        for x in (80, 800): d.rectangle([x, 170, x + 30, 330], fill=(40, 40, 46), outline=K, width=4); d.rectangle([x, 30, x + 30, 170], fill=(40, 40, 46))
+    P['bench'] = _prop(900, 340, bench)
+    def mailbox(d):
+        d.rounded_rectangle([40, 40, 360, 560], 60, fill=(200, 40, 40), outline=K, width=10); d.rectangle([110, 200, 290, 230], fill=K)
+        d.text((110, 300), 'MAIL', font=font(70), fill=(250, 230, 200)); d.rectangle([20, 560, 380, 620], fill=(60, 30, 30), outline=K, width=6)
+    P['mailbox'] = _prop(400, 630, mailbox)
+    def booth(d):
+        d.rectangle([20, 120, 460, 1500], fill=(190, 40, 40), outline=K, width=10); d.rectangle([20, 40, 460, 130], fill=(170, 30, 30), outline=K, width=8)
+        d.text((80, 55), 'PHONE', font=font(64), fill=(255, 235, 190))
+        for y in range(200, 1300, 220):
+            for x in (60, 250): d.rectangle([x, y, x + 170, y + 190], fill=(255, 220, 150), outline=K, width=6)
+    P['booth'] = _prop(480, 1510, booth)
+    def stand(d):
+        d.rectangle([20, 200, 680, 760], fill=(50, 110, 80), outline=K, width=10); d.polygon([(0, 210), (700, 210), (640, 60), (60, 60)], fill=(220, 200, 80), outline=K)
+        d.text((150, 90), 'NEWS', font=font(90), fill=(40, 30, 30))
+        for i in range(5): d.rectangle([50 + i * 125, 300, 160 + i * 125, 450], fill=[(240, 240, 230), (240, 210, 200), (220, 230, 240)][i % 3], outline=K, width=4)
+    P['stand'] = _prop(700, 770, stand)
+    def bike(d):
+        for cx in (160, 640): d.ellipse([cx - 140, 260, cx + 140, 540], outline=K, width=18)
+        d.line([(160, 400), (360, 400), (640, 400), (470, 220), (330, 220), (160, 400)], fill=(40, 120, 200), width=20)
+        d.line([(330, 220), (310, 160)], fill=K, width=14); d.rectangle([270, 140, 380, 170], fill=K); d.line([(470, 220), (500, 150), (560, 150)], fill=K, width=14)
+    P['bike'] = _prop(800, 560, bike)
+    def plant(d):
+        d.polygon([(100, 300), (400, 300), (360, 560), (140, 560)], fill=(190, 100, 60), outline=K)
+        for i in range(9): a = math.radians(200 + i * 18); d.ellipse([250 + 170 * math.cos(a) - 60, 260 + 170 * math.sin(a) - 30, 250 + 170 * math.cos(a) + 60, 260 + 170 * math.sin(a) + 30], fill=(60, 140, 70), outline=K, width=4)
+    P['plant'] = _prop(500, 570, plant)
+    def cat(d):
+        d.ellipse([60, 140, 360, 330], fill=(40, 36, 40)); d.ellipse([250, 60, 400, 200], fill=(40, 36, 40))
+        d.polygon([(265, 90), (285, 20), (310, 80)], fill=(40, 36, 40)); d.polygon([(340, 80), (370, 20), (385, 100)], fill=(40, 36, 40))
+        d.ellipse([290, 110, 315, 135], fill=(250, 220, 60)); d.ellipse([345, 110, 370, 135], fill=(250, 220, 60)); d.line([(70, 250), (10, 120)], fill=(40, 36, 40), width=22)
+    P['cat'] = _prop(420, 340, cat)
+    def car(d):
+        d.rounded_rectangle([20, 200, 1580, 560], 80, fill=(60, 120, 170), outline=K, width=12); d.rounded_rectangle([300, 40, 1200, 230], 70, fill=(60, 120, 170), outline=K, width=12)
+        for x0 in (360, 790): d.rectangle([x0, 80, x0 + 370, 210], fill=(200, 220, 240), outline=K, width=8)
+        for cx in (330, 1270): d.ellipse([cx - 150, 430, cx + 150, 730], fill=(30, 30, 34), outline=K, width=10); d.ellipse([cx - 60, 520, cx + 60, 640], fill=(180, 180, 190))
+        d.ellipse([1480, 280, 1570, 360], fill=(255, 240, 180), outline=K, width=6)
+    P['car'] = _prop(1600, 740, car)
+    return P
+
+
+def props_deck():
+    P = {}
+    def rope(d):
+        for r_ in range(220, 40, -30): d.ellipse([250 - r_, 200 - r_ * 0.45, 250 + r_, 200 + r_ * 0.45], outline=(200, 170, 110), width=22)
+        d.ellipse([20, 90, 480, 310], outline=K, width=6)
+    P['rope'] = _prop(500, 330, rope)
+    def bucket(d):
+        d.polygon([(60, 80), (340, 80), (300, 400), (100, 400)], fill=(150, 160, 170), outline=K); d.ellipse([60, 50, 340, 110], fill=(90, 100, 120), outline=K, width=6)
+        d.arc([60, -40, 340, 200], 200, 340, fill=K, width=8)
+    P['bucket'] = _prop(400, 410, bucket)
+    def net(d):
+        d.polygon([(40, 60), (560, 60), (500, 420), (100, 420)], fill=(150, 130, 90), outline=K)
+        for x in range(60, 560, 40): d.line([(x, 60), (300, 420)], fill=(90, 80, 60), width=4)
+        for y in range(80, 420, 40): d.line([(40, y), (560, y)], fill=(90, 80, 60), width=4)
+        for i in range(5): d.ellipse([120 + i * 70, 180 + (i % 2) * 60, 220 + i * 70, 230 + (i % 2) * 60], fill=(200, 200, 210), outline=K, width=4)
+    P['net'] = _prop(600, 430, net)
+    def crates(d):
+        for x0, y0 in ((20, 300), (420, 300), (220, 0)):
+            d.rectangle([x0, y0, x0 + 380, y0 + 300], fill=(160, 112, 62), outline=K, width=8); d.line([(x0, y0), (x0 + 380, y0 + 300)], fill=(120, 80, 44), width=12)
+        d.text((60, 400), 'TEA', font=font(90), fill=(70, 40, 20))
+    P['crates'] = _prop(820, 610, crates)
+    def flag(d):
+        d.rectangle([0, 0, 24, 900], fill=(110, 70, 42), outline=K, width=4); d.polygon([(24, 20), (520, 80), (24, 300)], fill=(200, 40, 50), outline=K)
+        d.text((60, 110), '9', font=font(120), fill=(250, 240, 220))
+    P['flag'] = _prop(540, 910, flag)
+    def gull(d):
+        d.polygon([(0, 80), (120, 40), (160, 90), (200, 40), (320, 80), (200, 70), (160, 110), (120, 70)], fill=(240, 240, 240), outline=K)
+    P['gull'] = _prop(330, 130, gull)
+    return P
