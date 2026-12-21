@@ -17,6 +17,8 @@ ImageDraw.ImageDraw.text = lambda *a, **k: None          # no words on anything
 from cam3d import Cam, Frame, Tex, W, H
 import milo_3d_sets as S
 import scene_builder as sb
+import ricks_tone
+SITUATION = 'sunset'
 from milo_3d_sets import K, rgba, crop_sprite, pool, to_rgba, grit, noise
 
 MAROON = (118, 30, 40); MAROON_D = (80, 18, 28); CREAM = (236, 214, 170); BRICK = (170, 82, 56); IRON = (50, 62, 66)
@@ -303,7 +305,7 @@ def render(cam, rio, train='front', train_z=26.0, focus=4.0, ap=1.5, case_up=Fal
     x = F.post(focus, ap, fog_col=(0.95, 0.62, 0.45), fog_d=70, fog_max=0.4)
     if train == 'front' and glare: x = headlight_glare(x, cam, [RAIL_X, 1.4, train_z - 0.3], glare)
     if speed: x = speed_lines(x, amt=speed)
-    x = grade_sunset(x) * 0.9
+    x = ricks_tone.grade(np.clip(x, 0, 1), SITUATION)          # pass 30: match the hits' median tone for this situation
     return sb.finish(x, bloom=0.3, vig=0.14, warm=0.05, cool=0.0, grain=0.7)
 
 

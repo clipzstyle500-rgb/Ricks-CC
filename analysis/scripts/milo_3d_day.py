@@ -19,6 +19,8 @@ import cam3d
 from cam3d import Cam, Frame, Tex, W, H
 import milo_3d_sets as S
 import scene_builder as sb
+import ricks_tone
+SITUATION = 'day'
 from milo_3d_sets import K, font, rgba, crop_sprite, pool, to_rgba, grit, noise
 
 RED = (206, 28, 34); RED_D = (150, 14, 22); RED_L = (246, 92, 86); CHROME = (210, 214, 222); GLASS = (120, 170, 210)
@@ -284,10 +286,7 @@ def render_day(cam, milo, car='side', car_pos=None, focus=4.0, ap=1.5, extras=Tr
     x = F.post(focus, ap, fog_col=(0.75, 0.82, 0.92), fog_d=90, fog_max=0.35)
     x = sun_flare(x, cam, SUN, flare)
     if speed: x = speed_lines(x, amt=speed)
-    x0 = x.copy(); Y = x.mean(2, keepdims=True); t = np.clip(Y / 0.9, 0, 1)                      # pass 29: hits grade every scene (warm lights, cool shade)
-    x = x * (np.asarray((0.86, 0.93, 1.08), np.float32) * (1 - t) + np.asarray((1.07, 0.97, 0.82), np.float32) * t) * 0.92
-    Y = x.mean(2, keepdims=True); x = Y + (x - Y) * 1.45
-    x = S.face_keep(x0, x)
+    x = ricks_tone.grade(np.clip(x, 0, 1), SITUATION, L_off=-5)          # pass 30: match the hits' median 'day' tone
     return sb.finish(x, bloom=0.25, vig=0.1, warm=0.06, cool=0.03, grain=0.7)
 
 
