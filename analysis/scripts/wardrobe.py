@@ -175,6 +175,29 @@ def detail(d, X, ty0, hip, D, c):
                 r = D * 0.026; d.ellipse([X + bx * D - r, y - r, X + bx * D + r, y + r], fill=sil, outline=K, width=2)
         by = ty0 + h * 0.68; d.rectangle([0, by, 99999, by + D * 0.07], fill=blk)                                    # black waist belt
         d.rounded_rectangle([X - D * 0.055, by - D * 0.005, X + D * 0.055, by + D * 0.075], 4, fill=sil, outline=K, width=2)   # plain buckle
+    if kind == 'soldier':                     # bridge scene options: one parametric old-army coat (no badge, no letters)
+        lw = max(2, int(D * 0.012)); trou = c.get('trousers', (36, 52, 44)); hem = ty0 + h * 0.88
+        col_c = c.get('collar', (22, 24, 24)); bc = c.get('belt_col', (245, 245, 240)); btn = c.get('btn_col', (214, 218, 222))
+        d.rectangle([0, hem, 99999, hip + D], fill=trou); d.line([(X, hem + D * 0.05), (X, hip + D)], fill=dk(trou, 0.7), width=lw)
+        d.line([(0, hem), (99999, hem)], fill=dk(main, 0.55), width=lw * 2)
+        if c.get('lapels'):                                                                                        # coloured front panel (plastron)
+            d.polygon([(X - D * 0.16, ty0), (X + D * 0.16, ty0), (X + D * 0.13, ty0 + h * 0.62), (X - D * 0.13, ty0 + h * 0.62)], fill=c['lapels'], outline=K)
+        d.rectangle([0, ty0, 99999, ty0 + D * 0.09], fill=col_c); d.line([(0, ty0 + D * 0.09), (99999, ty0 + D * 0.09)], fill=K, width=lw)
+        bw = D * 0.07; belts = c.get('belts', 'x')
+        if belts in ('x', 'one'):
+            d.polygon([(X - D * 0.4, ty0 + D * 0.08), (X - D * 0.3, ty0 + D * 0.04), (X + D * 0.4, ty0 + h * 0.7), (X + D * 0.4, ty0 + h * 0.7 + bw * 1.6)], fill=bc, outline=K)
+        if belts == 'x':
+            d.polygon([(X + D * 0.4, ty0 + D * 0.08), (X + D * 0.3, ty0 + D * 0.04), (X - D * 0.4, ty0 + h * 0.7), (X - D * 0.4, ty0 + h * 0.7 + bw * 1.6)], fill=bc, outline=K)
+            r = D * 0.05; cy_ = ty0 + h * 0.36; d.ellipse([X - r, cy_ - r, X + r, cy_ + r], fill=btn, outline=K, width=2)     # plain round plate where they cross
+        bt = c.get('buttons', 'single'); r = D * 0.024
+        cols = {'single': (0.0,), 'double': (-0.09, 0.09), 'rows3': (-0.17, 0.0, 0.17)}[bt]
+        for t in (0.24, 0.36, 0.48, 0.6) if belts != 'x' else (0.5, 0.6):
+            y = ty0 + h * t
+            if bt == 'rows3': d.line([(X - D * 0.17, y), (X + D * 0.17, y)], fill=(22, 24, 24), width=max(2, int(D * 0.018)))
+            for bx in cols: d.ellipse([X + bx * D - r, y - r, X + bx * D + r, y + r], fill=btn, outline=K, width=2)
+        by = ty0 + h * 0.72; d.rectangle([0, by, 99999, by + D * 0.07], fill=c.get('waist', bc)); d.line([(0, by), (99999, by)], fill=K, width=2); d.line([(0, by + D * 0.07), (99999, by + D * 0.07)], fill=K, width=2)
+        d.rounded_rectangle([X - D * 0.055, by - D * 0.005, X + D * 0.055, by + D * 0.075], 4, fill=btn, outline=K, width=2)
+
 
 # ---------- hats on the dome ----------
 def hat(d, X, top, D, kind, c):
@@ -240,6 +263,29 @@ def hat(d, X, top, D, kind, c):
         d.chord([X - D * 0.34, b0 - D * 0.1, X + D * 0.34, b0 + D * 0.14], 0, 180, fill=(14, 14, 16), outline=K, width=ol)   # black peak
         tuft = [(X - D * 0.08, t0 - D * 0.02), (X - D * 0.05, t0 - D * 0.2), (X, t0 - D * 0.3), (X + D * 0.05, t0 - D * 0.2), (X + D * 0.08, t0 - D * 0.02)]
         d.polygon(tuft, fill=grn); d.line(tuft, fill=K, width=max(2, ol // 2), joint='curve')                         # green tuft on top
+    if kind in ('shako2', 'forage', 'bell'):  # bridge scene hat options (no badge)
+        blk = c.get('hat_col', (26, 28, 28)); acc = c.get('ball', (60, 140, 80)); hh = c.get('hat_h', 0.36)
+        if kind == 'forage':                                                                                        # round soft cap with a peak
+            d.ellipse([X - D * 0.42, top - D * 0.12, X + D * 0.42, top + D * 0.14], fill=blk, outline=K, width=ol)
+            d.rectangle([X - D * 0.3, top + D * 0.04, X + D * 0.3, top + D * 0.17], fill=dk(blk, 0.8), outline=K, width=ol)
+            d.rectangle([X - D * 0.3, top + D * 0.08, X + D * 0.3, top + D * 0.13], fill=acc)
+            d.chord([X - D * 0.32, top + D * 0.08, X + D * 0.32, top + D * 0.3], 0, 180, fill=(14, 14, 16), outline=K, width=ol)
+        else:
+            b0, t0 = top + D * 0.2, top + D * 0.2 - hh * D; tw = 0.4 if kind == 'bell' else 0.33
+            drum = [(X - D * 0.29, b0), (X + D * 0.29, b0), (X + D * tw, t0), (X - D * tw, t0)]
+            d.polygon(drum, fill=blk); d.line(drum + [drum[0]], fill=K, width=ol, joint='curve')
+            d.ellipse([X - D * tw, t0 - D * 0.06, X + D * tw, t0 + D * 0.06], fill=dk(blk, 1.6), outline=K, width=ol)
+            d.rectangle([X - D * (tw - 0.01), t0 + D * 0.06, X + D * (tw - 0.01), t0 + D * 0.11], fill=c.get('band', acc))
+            d.rectangle([X - D * 0.29, b0 - D * 0.06, X + D * 0.29, b0], fill=dk(blk, 0.55))
+            d.chord([X - D * 0.33, b0 - D * 0.1, X + D * 0.33, b0 + D * 0.14], 0, 180, fill=(14, 14, 16), outline=K, width=ol)
+            top_k = c.get('topper', 'tuft')
+            if top_k == 'tuft':
+                tuft = [(X - D * 0.07, t0 - D * 0.02), (X - D * 0.045, t0 - D * 0.18), (X, t0 - D * 0.28), (X + D * 0.045, t0 - D * 0.18), (X + D * 0.07, t0 - D * 0.02)]
+                d.polygon(tuft, fill=acc); d.line(tuft, fill=K, width=max(2, ol // 2), joint='curve')
+            if top_k == 'ball': d.ellipse([X - D * 0.08, t0 - D * 0.2, X + D * 0.08, t0 - D * 0.04], fill=acc, outline=K, width=max(2, ol // 2))
+            if top_k == 'plume':
+                pl = [(X - D * 0.05, t0), (X - D * 0.12, t0 - D * 0.22), (X - D * 0.02, t0 - D * 0.42), (X + D * 0.08, t0 - D * 0.24), (X + D * 0.05, t0)]
+                d.polygon(pl, fill=acc); d.line(pl + [pl[0]], fill=K, width=max(2, ol // 2), joint='curve')
     if kind == 'spiky': spiky_hair(d, X, top, D, c)
     if kind == 'beanie':
         d.chord([X - D * 0.42, top - D * 0.04, X + D * 0.42, top + D * 0.5], 180, 360, fill=col, outline=K, width=ol)
