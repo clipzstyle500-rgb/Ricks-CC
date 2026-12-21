@@ -15,7 +15,7 @@ from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ImageDraw.ImageDraw.text = lambda *a, **k: None          # no words on anything
 from cam3d import Cam, Frame, Tex, W, H
-import milo_3d_sets as S
+import milo_3d_sets as S, crowd_kit as CK
 import scene_builder as sb
 import ricks_tone
 SITUATION = 'sunset'
@@ -300,6 +300,8 @@ def render(cam, rio, train='front', train_z=26.0, focus=4.0, ap=1.5, case_up=Fal
                               ('orange', (-2.6, 0, 12.4), S.talk_pose(0.4, 2), 1.45), ('purple', (-1.2, 0, 17.0), S.walk_pose(0.3)[0], 1.5),
                               ('red', (-4.0, 0, 21.0), S.walk_pose(0.8)[0], 1.5), ('green', (-0.8, 0, 26.0), dict(arm_l=(-100, 0.6)), 1.5)):
         add(Pp, lambda F, k=kind, Pp=Pp, pose=pose, h=h: F.billboard(S.extra_sprite(k, **pose)[0], S.extra_sprite(k, **pose)[1], list(Pp), h))
+    avoid = [(RIO_C[0], RIO_C[2], 1.6), (cam.C[0], cam.C[2], 2.0), (-2.6, 9.0, 0.8), (-4.6, 7.5, 1.0), (-4.6, 15.0, 1.0)] + [(0.3, z, 0.6) for z in np.arange(-8, Z1, 6.0)]
+    CK.add_crowd(add, CK.crowd(20, (-4.8, 0.9, 1.0, 46.0), 21, mood='wait', avoid=avoid, gap=1.0))   # pass 36: busy platform (26 people in all)
     spr, anc = S.milo_sprite(S.COST[RIO], light=(1.0, 0.98, 0.96), **rio)
     add(RIO_C, lambda F: (F.decal(S.contact_tex(), RIO_C + [0, 0, 0.05], 0.95), F.billboard(spr, anc, list(RIO_C), 1.75)))
     if case_up: add(RIO_C + [0, 0, -0.05], lambda F: F.billboard(T_['case'][0], T_['case'][1], list(RIO_C + [0.0, 1.6, -0.08]), 0.46))

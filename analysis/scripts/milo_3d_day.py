@@ -17,7 +17,7 @@ ImageDraw.ImageDraw.text = lambda *a, **k: None          # pass 29: no words / n
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cam3d
 from cam3d import Cam, Frame, Tex, W, H
-import milo_3d_sets as S
+import milo_3d_sets as S, crowd_kit as CK
 import scene_builder as sb
 import ricks_tone
 SITUATION = 'day'
@@ -247,6 +247,7 @@ def build():
     PALM, UMB, SWEAT, CLOTH = palm(), umbrella_table(), sweat(), cloth(); globals()['CONE'] = cone()
 
 
+TRAFFIC = None
 MILO_C = np.array([-0.6, 0.0, 4.0]); CAR_C = np.array([2.1, 0.0, 4.4])
 PROPS = None
 
@@ -279,6 +280,15 @@ def render_day(cam, milo, car='side', car_pos=None, focus=4.0, ap=1.5, extras=Tr
                                  ('orange', (-4.5, 0, 14.5), S.walk_pose(T + 0.3)[0], 1.5), ('grey', (-1.5, 0, 22.0), S.walk_pose(T + 0.6)[0], 1.5),
                                  ('purple', (4.6, 0, 6.6), dict(arm_l=(-100, 0.6), arm_r=(-80, 0.6)), 1.5), ('navy', (2.4, 0, 26.0), S.walk_pose(T + 0.9)[0], 1.5)):
             add(P, lambda F, k=kind, P=P, pose=pose, h=h: F.billboard(S.extra_sprite(k, **pose)[0], S.extra_sprite(k, **pose)[1], list(P), h))
+    global TRAFFIC
+    if TRAFFIC is None:
+        TRAFFIC = dict(blue=CK.car((60, 120, 180)), white=CK.car((236, 236, 232)), taxi=CK.car((246, 196, 40)), green=CK.car((70, 150, 100)),
+                       bus=CK.bus(), van=CK.van(), scooter=CK.scooter())
+    for key, P, ln, hgt, dr in (('blue', (-2.9, 0, 12.0), 4.3, 1.45, 1), ('white', (-2.9, 0, 19.5), 4.3, 1.45, 1), ('green', (2.95, 0, 21.0), 4.3, 1.45, -1),
+                                ('taxi', (1.4, 0, 23.0), 4.3, 1.45, -1), ('bus', (-1.6, 0, 27.0), 10.0, 3.1, 1), ('van', (1.7, 0, 33.0), 5.0, 2.3, -1),
+                                ('scooter', (2.9, 0, 9.5), 1.8, 1.2, -1)):
+        add(P, lambda F, k=key, P=P, ln=ln, hgt=hgt, dr=dr: CK.along(F, TRAFFIC[k][0], TRAFFIC[k][1], P, ln, hgt, dr))
+    add((-3.9, 0, 13.5), lambda F: F.billboard(PROPS['bike'][0], PROPS['bike'][1], [-3.9, 0, 13.5], 0.95))   # pass 36: 9 vehicles in all
     cp = CAR_C if car_pos is None else np.asarray(car_pos, float)
     tex, anc, ln = (CAR_S[0], CAR_S[1], 1.3) if car == 'side' else (CAR_F[0], CAR_F[1], 1.3)
     add(cp, lambda F: (F.decal(S.contact_tex(), cp + [0, 0, 0.1], 4.6 if car == 'side' else 2.0), F.billboard(tex, anc, list(cp), ln)))

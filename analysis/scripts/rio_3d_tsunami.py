@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ImageDraw.ImageDraw.text = lambda *a, **k: None          # no words on anything
 from cam3d import Cam, Frame, Tex, W, H
 import milo_3d_sets as S, milo_3d_day as DY, wardrobe as wd
-import scene_builder as sb, ricks_tone, cam3d
+import scene_builder as sb, ricks_tone, cam3d, crowd_kit as CK
 from milo_3d_sets import K, rgba, crop_sprite, to_rgba, grit, noise
 
 X0, X1, Z0, Z1 = -30.0, 30.0, -40.0, 80.0
@@ -268,15 +268,14 @@ def render(cam, rio, wave_z=74.0, wave_h=1.0, near=False, focus=4.0, ap=1.0, sit
     for P in ((-2.5, 0, 5.0), (3.5, 0, -1.0)): add(P, lambda F, P=P: F.billboard(T_['deck']['bucket'][0], T_['deck']['bucket'][1], list(P), 0.35))
     G = T_['deck']['gull']
     for P in ((-6, 9, 30), (4, 11, 36), (12, 8, 26)): add(P, lambda F, P=P: F.billboard(G[0], G[1], list(P), 0.7))
-    if run:      # everyone runs toward the camera / up the beach
-        for k, (kind, P) in enumerate((('red', (-2.2, 0, 4.5)), ('yellow', (1.8, 0, 5.5)), ('purple', (-4.5, 0, 8.0)), ('green', (3.8, 0, 9.0)), ('orange', (-0.8, 0, 11.0)),
-                                       ('teal', (5.6, 0, 12.5)), ('navy', (-6.0, 0, 13.5)), ('grey', (2.0, 0, 15.0)), ('red', (-3.2, 0, 17.0)))):
-            pose, _ = S.walk_pose(T + k * 0.23, amp=0.22); pose = dict(pose, arm_l=(130 + (k % 3) * 10, 0.8), arm_r=(50 - (k % 3) * 10, 0.8))
-            add(P, lambda F, k_=kind, P=P, pose=pose: F.billboard(S.extra_sprite(k_, expr='shocked', **pose)[0], S.extra_sprite(k_, expr='shocked', **pose)[1], list(P), 1.5))
-    else:        # curious people walk out onto the seabed, one films with a phone
+    umbs = [(-5.5, 6.0, 1.2), (6.0, 9.0, 1.2), (-3.0, 13.0, 1.2), (8.5, 15.0, 1.2), (9.0, 18.0, 1.6), (1.6, 0.4, 0.8)]
+    me = [(rc[0], rc[2], 1.6), (cam.C[0], cam.C[2], 2.5)]
+    if run:      # pass 36: the whole beach (30+) runs toward the camera / up the beach
+        CK.add_crowd(add, CK.crowd(32, (-10.0, 10.0, rc[2] + 1.5, 26.0), 5, mood='run', avoid=me + umbs, gap=1.0))
+    else:        # pass 36: a full beach day (36 having fun) + curious people out on the seabed
+        CK.add_crowd(add, CK.crowd(36, (-11.0, 11.0, max(rc[2] - 4.0, 0.5), 21.0), 9, mood='fun', avoid=me + umbs, gap=1.1))
         for kind, P, pose in (('green', (-1.5, 0, 30.0), dict(arm_r=(40, 0.8))), ('red', (1.0, 0, 31.0), S.talk_pose(0.3, 1)), ('yellow', (3.5, 0, 27.0), dict(arm_r=(10, 0.75))),
-                              ('teal', (-4.0, 0, 26.0), S.walk_pose(0.4)[0]), ('purple', (5.5, 0, 34.0), dict(arm_l=(-100, 0.6))), ('orange', (-0.5, 0, 22.0), S.walk_pose(0.7)[0]),
-                              ('grey', (-7.0, 0, 9.0), dict()), ('navy', (7.0, 0, 7.0), S.talk_pose(0.2, 2)), ('red', (-3.5, 0, 7.5), dict(arm_l=(-160, 0.6), arm_r=(-20, 0.6)))):
+                              ('teal', (-4.0, 0, 26.0), S.walk_pose(0.4)[0]), ('purple', (5.5, 0, 34.0), dict(arm_l=(-100, 0.6))), ('orange', (-0.5, 0, 22.0), S.walk_pose(0.7)[0])):
             add(P, lambda F, k_=kind, P=P, pose=pose: F.billboard(S.extra_sprite(k_, **pose)[0], S.extra_sprite(k_, **pose)[1], list(P), 1.5))
         bb('phone', (3.75, 1.05, 27.0), 0.16)
     spr, anc = S.milo_sprite(S.COST['Beach'], light=(1.0, 0.98, 0.96), **rio)

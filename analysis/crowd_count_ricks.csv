@@ -1,0 +1,381 @@
+video,shot,start_s,dur_s,pos,setting,characters,people,bucket
+Brain,1,0.0,0.53,0.0,dark lab room,sleeper (blue shirt) close-up,1,1
+Brain,2,0.53,3.37,0.013565395444074738,dark lab room,"sleeper sitting, steel balls in hands",1,1
+Brain,3,3.9,6.8,0.09982083439979524,dark lab room,"sleeper smug, eyes open",1,1
+Brain,4,10.7,1.03,0.27386741745584847,top-down macro over spiral rug,hands holding steel balls,0,0 (object/place)
+Brain,5,11.73,0.7,0.3002303557716918,top-down macro,"hands, balls slipping",0,0 (object/place)
+Brain,6,12.43,5.27,0.3181469157921679,dark lab room,x-ray see-through sleeper with pink brain,1,1
+Brain,7,17.7,0.9,0.45303301766060916,dark lab room,"x-ray sleeper, signal hand->brain",1,1
+Brain,8,18.6,2.6,0.4760685948297927,dark lab room,sleeper close-up frown,1,1
+Brain,9,21.2,2.8,0.5426158177629895,"Menlo Park lab (shelves, organ pipes)","inventor (bow tie, black suit) winks",1,1
+Brain,10,24.0,3.0,0.6142820578448938,infographic: underwater sleep-depth chart,tiny sleeper sinking,1,1
+Brain,11,27.0,1.33,0.6910673150755055,face extreme close-up,"sleeper face, glowing blue eyes",1,1
+Brain,12,28.33,3.17,0.72510877911441,cork board,-,0,0 (object/place)
+Brain,13,31.5,4.8,0.806245200921423,corridor to DEEP SLEEP door,sleeper on chair,1,1
+Brain,14,36.3,2.77,0.9291016124904018,dark lab room,"sleeper grin, hand up",1,1
+Burglar,1,0.0,1.8,0.0,house exterior at night,burglar (black mask suit),1,1
+Burglar,2,1.8,0.9,0.030837759122837077,living room at night,burglar wide-eyed,1,1
+Burglar,3,2.7,1.93,0.04625663868425561,living room,burglar lifting armchair,1,1
+Burglar,4,4.63,1.07,0.07932156929929758,floor macro,burglar arm,0,0 (object/place)
+Burglar,5,5.7,3.3,0.09765290388898408,living room day,"homeowner man (glasses, teal) on sofa; orange cat",1,1
+Burglar,6,9.0,6.43,0.1541887956141854,kitchen,homeowner man,1,1
+Burglar,7,15.43,2.27,0.26434812403632,living room low angle,police officer leaning; man in background,2,2
+Burglar,8,17.7,4.2,0.3032379647078979,living room,police officer close-up; man in background,2,2
+Burglar,9,21.9,1.5,0.37519273599451775,peephole/fisheye view of street,police officer by cruiser,1,1
+Burglar,10,23.4,2.3,0.40089086859688194,living room,woman (pink) with broom; man,2,2
+Burglar,11,25.7,4.03,0.44029467192050714,bedroom top-down (bed),man and woman in bed,2,2
+Burglar,12,29.73,1.0,0.5093369881788591,bedroom top-down close,"man worried, woman smiling in bed",2,2
+Burglar,13,30.73,3.17,0.5264690765804352,bedroom night,woman under quilt in bed,1,1
+Burglar,14,33.9,0.8,0.5807777968134316,hallway floor low angle,-,0,0 (object/place)
+Burglar,15,34.7,4.5,0.5944834675346925,living room night,man with bat and headlamp on sofa,1,1
+Burglar,16,39.2,0.9,0.6715778653417852,living room dawn,"man with bat, headlamp",1,1
+Burglar,17,40.1,1.9,0.6869967449032037,floor macro,sofa leg,0,0 (object/place)
+Burglar,18,42.0,1.8,0.7195477128661985,floor macro,man's legs in slippers,0,0 (object/place)
+Burglar,19,43.8,2.13,0.7503854719890355,living room high wide,man on sofa,1,1
+Burglar,20,45.93,2.27,0.7868768202843927,living room high,man holding moving box; woman by boxes,2,2
+Burglar,21,48.2,3.83,0.8257666609559706,house front,"burglar as buyer (beanie, yellow jacket) smirk",1,1
+Burglar,22,52.03,0.97,0.8913825595340072,front lawn,"burglar, man, woman with cat",4,3-5
+Burglar,23,53.0,1.1,0.9080006852835361,front lawn,"burglar holding key, grinning",1,1
+Burglar,24,54.1,0.6,0.9268459825252698,front lawn close,burglar hand with key,1,1
+Burglar,25,54.7,0.43,0.9371252355662156,living room close,burglar with key,1,1
+Burglar,26,55.13,1.67,0.9444920335788933,living room,burglar pushing sofa,1,1
+Burglar,27,56.8,1.57,0.9731026212095254,living room,burglar and cat on sofa,1,1
+Cart,1,0.0,1.3,0.0,castle courtyard grass,"soldier (headband, red tunic)",1,1
+Cart,2,1.3,0.83,0.019452341762681426,cart macro,-,0,0 (object/place)
+Cart,3,2.13,1.07,0.031871913811162646,aerial valley,(tiny army far away),100,21+ (crowd)
+Cart,4,3.2,1.6,0.04788268741583121,road through valley,general (samurai helmet) on palanquin under parasol; army rows,30,21+ (crowd)
+Cart,5,4.8,1.2,0.0718240311237468,road to fort,"general on palanquin, soldiers",6,6-20
+Cart,6,6.0,1.83,0.08978003890468352,castle gate,"3 soldiers (beard, chainmail hoods)",4,3-5
+Cart,7,7.83,5.27,0.11716295077061198,castle courtyard,"officer (red plume helmet, mustache) and soldier",2,2
+Cart,8,13.1,1.2,0.196019751608559,courtyard,officer and soldier with cart,2,2
+Cart,9,14.3,3.8,0.2139757593894957,cart close,soldier behind cart,0,0 (object/place)
+Cart,10,18.1,1.33,0.27083645069579526,cart macro inside,-,0,0 (object/place)
+Cart,11,19.43,1.4,0.2907376926530001,cart macro under,-,0,0 (object/place)
+Cart,12,20.83,1.37,0.3116863683974262,courtyard gate,soldier pulling strings,1,1
+Cart,13,22.2,1.7,0.332186143947329,courtyard,soldier crouching; soldiers watching,6,6-20
+Cart,14,23.9,1.2,0.3576238216369893,castle field,"soldiers in a row, headband soldier",6,6-20
+Cart,15,25.1,1.2,0.37557982941792606,castle field,soldier slaps ground; soldiers react,7,6-20
+Cart,16,26.3,0.53,0.3935358371988627,castle field,soldiers around crater,8,6-20
+Cart,17,26.83,2.17,0.40146640730210975,fort gate wide,soldiers small,6,6-20
+Cart,18,29.0,1.23,0.43393685470597027,fort night rain,headband soldier (glasses) close-up,1,1
+Cart,19,30.23,3.87,0.4523417626814304,fort night rain,soldier lying on cart,3,3-5
+Cart,20,34.1,2.7,0.5102498877749513,fort night rain,soldier (helmet) and headband soldier,2,2
+Cart,21,36.8,2.3,0.5506509052820588,fort rampart,soldier sleeping on cart,1,1
+Cart,22,39.1,1.33,0.5850665868621876,field,general with parasol; army with shields,15,6-20
+Cart,23,40.43,3.0,0.6049678288193924,fort rampart,officer and 3 soldiers,4,3-5
+Cart,24,43.43,1.67,0.6498578482717341,fort view of army,enemy army (hundreds); soldier close,100,21+ (crowd)
+Cart,25,45.1,1.83,0.674846625766871,field,huge army,50,21+ (crowd)
+Cart,26,46.93,1.4,0.7022295376327995,field,"enemy soldiers close, grinning",5,3-5
+Cart,27,48.33,2.47,0.7231782133772257,rampart,officer and soldier with cart and fuse,2,2
+Cart,28,50.8,1.13,0.7601376627263203,cart macro,-,0,0 (object/place)
+Cart,29,51.93,1.8,0.7770462367200358,cart macro,-,0,0 (object/place)
+Cart,30,53.73,2.07,0.8039802483914408,arrows launching,-,0,0 (object/place)
+Cart,31,55.8,2.73,0.8349543618135565,single arrow macro,-,0,0 (object/place)
+Cart,32,58.53,1.87,0.8758042795151877,rampart,officer and soldier beside cart,2,2
+Cart,33,60.4,0.8,0.9037857249738139,rampart,-,0,0 (object/place)
+Cart,34,61.2,1.4,0.9157563968277719,sky over army,enemy army below,200,21+ (crowd)
+Cart,35,62.6,1.1,0.9367050725721979,sky,-,0,0 (object/place)
+Cart,36,63.7,0.63,0.9531647463713899,field below,-,0,0 (object/place)
+Cart,37,64.33,0.5,0.9625916504563816,field,-,0,0 (object/place)
+Cart,38,64.83,0.57,0.9700733203651053,rampart view,-,0,0 (object/place)
+Cart,39,65.4,1.43,0.9786024240610504,rampart,"headband soldier arms crossed, smug",1,1
+Cashiers,1,0.0,1.63,0.0,lottery shop counter,cashier Kyle (red polo) at register,1,1
+Cashiers,2,1.63,0.77,0.028234886540793345,counter top-down macro,-,0,0 (object/place)
+Cashiers,3,2.4,1.7,0.04157283907846873,counter,"Kyle shocked, sweat drop",1,1
+Cashiers,4,4.1,1.9,0.07102026675905074,counter,"Kyle talking, holding ticket",1,1
+Cashiers,5,6.0,4.6,0.10393209769617183,counter,"customer (bucket hat with lures, mustache)",2,2
+Cashiers,6,10.6,1.8,0.18361337259657023,shop back,Kyle's arm in trash can,1,1
+Cashiers,7,12.4,2.0,0.21479300190542178,vignette,Kyle grin,1,1
+Cashiers,8,14.4,2.03,0.2494370344708124,counter top-down,Kyle's hands,1,1
+Cashiers,9,16.43,0.67,0.28460072752468385,counter,Kyle happy eyes closed,1,1
+Cashiers,10,17.1,4.93,0.29620647843408976,dream: yacht at sea,Kyle as captain at wheel,1,1
+Cashiers,11,22.03,1.07,0.3816040187077776,small apartment top-down night,Kyle in bed grinning,1,1
+Cashiers,12,23.1,0.63,0.40013857613026155,apartment morning top-down,Kyle sleeping,1,1
+Cashiers,13,23.73,0.57,0.4110514463883596,road at sunset,Kyle driving,1,1
+Cashiers,14,24.3,1.33,0.4209249956694959,road close,"Kyle driving, scared",1,1
+Cashiers,15,25.63,2.37,0.44396327732548063,lottery office,"clerk woman (curly hair, glasses) behind glass",2,2
+Cashiers,16,28.0,4.6,0.48501645591546855,lottery office close,clerk woman cheering,1,1
+Cashiers,17,32.6,11.13,0.5646977308158669,winners wall,Kyle in brown suit cheering in chair; customer in hat at door,1,1
+Cashiers,18,43.73,1.7,0.7574917720422656,cork board close,-,0,0 (object/place)
+Cashiers,19,45.43,1.87,0.7869391997228476,cork board top,-,0,0 (object/place)
+Cashiers,20,47.3,1.43,0.8193313701714878,cork board,-,0,0 (object/place)
+Cashiers,21,48.73,0.87,0.8441018534557422,cork board,-,0,0 (object/place)
+Cashiers,22,49.6,1.7,0.8591720076216871,cork board,investigator arm pointing,0,0 (object/place)
+Cashiers,23,51.3,3.6,0.8886194353022691,shop shelves top-down,-,0,0 (object/place)
+Cashiers,24,54.9,0.9,0.9509786939199721,shop exterior night,customer in hat with tackle box,1,1
+Cashiers,25,55.8,1.3,0.9665685085743979,lottery shop counter,trainee clerk (red polo); customer back,1,1
+Cashiers,26,57.1,0.63,0.9890871297419019,counter,trainee smug,1,1
+Grave Bell,1,0.0,0.6,0.0,graveyard field dusk,undertaker (mustache) in grave; man in coat watching,2,2
+Grave Bell,2,0.6,1.7,0.010084033613445377,coffin close,"dead man in coffin, sly grin",1,1
+Grave Bell,3,2.3,2.2,0.038655462184873944,grave top-down,-,0,0 (object/place)
+Grave Bell,4,4.5,4.3,0.07563025210084033,cutaway underground,man in coffin pulling string; neighbour in nightcap at window,1,1
+Grave Bell,5,8.8,1.93,0.14789915966386555,cutaway coffin close,"man in coffin grinning, pulls string with finger",1,1
+Grave Bell,6,10.73,2.57,0.18033613445378152,snowy graveyard night,-,0,0 (object/place)
+Grave Bell,7,13.3,2.1,0.2235294117647059,attic bedroom night,neighbour in nightcap sitting up in bed,1,1
+Grave Bell,8,15.4,1.33,0.25882352941176473,attic bedroom,neighbour sleeping in bed,1,1
+Grave Bell,9,16.73,0.6,0.2811764705882353,window close,neighbour's nightcap from behind,0,0 (object/place)
+Grave Bell,10,17.33,1.67,0.29126050420168065,snowy town street night,-,0,0 (object/place)
+Grave Bell,11,19.0,3.0,0.31932773109243695,porch night,man (mustache) arguing with woman; kid,3,3-5
+Grave Bell,12,22.0,1.8,0.3697478991596639,snowy street,woman dragging something; man by porch,2,2
+Grave Bell,13,23.8,3.5,0.4,porch,risen man in pyjamas sitting; neighbours,4,3-5
+Grave Bell,14,27.3,1.43,0.45882352941176474,house front night,-,0,0 (object/place)
+Grave Bell,15,28.73,3.2,0.4828571428571429,house interior night,woman in rocking chair (back),0,0 (object/place)
+Grave Bell,16,31.93,4.57,0.5366386554621849,interior close,woman (bun) deadpan,1,1
+Grave Bell,17,36.5,0.83,0.6134453781512605,wall close,-,0,0 (object/place)
+Grave Bell,18,37.33,1.57,0.6273949579831932,parlour day,man with mustache standing in coffin,1,1
+Grave Bell,19,38.9,1.83,0.653781512605042,garden day,line of townspeople queueing; top-hat man,25,21+ (crowd)
+Grave Bell,20,40.73,0.47,0.6845378151260504,coffin close,mustache man holding death certificate,1,1
+Grave Bell,21,41.2,4.2,0.6924369747899161,garden day,"woman (bun, purple dress) with shovel; head popping out of dirt",1,1
+Grave Bell,22,45.4,0.9,0.7630252100840336,garden close,-,0,0 (object/place)
+Grave Bell,23,46.3,0.7,0.7781512605042016,interior night,-,0,0 (object/place)
+Grave Bell,24,47.0,0.9,0.7899159663865546,parlour night,woman in rocking chair,1,1
+Grave Bell,25,47.9,1.1,0.8050420168067227,parlour close,woman deadpan,1,1
+Grave Bell,26,49.0,3.7,0.8235294117647058,parlour,woman asleep in rocking chair,1,1
+Grave Bell,27,52.7,1.2,0.8857142857142858,snowy graveyard dawn,-,0,0 (object/place)
+Grave Bell,28,53.9,1.4,0.9058823529411765,graveyard dawn,woman with shovel; crow on post,1,1
+Grave Bell,29,55.3,3.23,0.9294117647058823,graveyard,woman shovelling snow on grave,1,1
+Grave Bell,30,58.53,0.97,0.9836974789915967,graveyard,woman smug,1,1
+Instinct,1,0.0,1.0,0.0,roadside field,planter (cap) digging,1,1
+Instinct,2,1.0,2.6,0.016826518593303044,roadside,planter small next to tree; car far,1,1
+Instinct,3,3.6,1.9,0.06057546693589096,under tree,planter sitting; crashed car,1,1
+Instinct,4,5.5,2.8,0.09254585226316675,aerial road,-,0,0 (object/place)
+Instinct,5,8.3,1.2,0.13966010432441528,road,planter tiny; car,0,0 (object/place)
+Instinct,6,9.5,1.73,0.15985192663637893,tree by road,-,0,0 (object/place)
+Instinct,7,11.23,0.9,0.1889618038027932,sign close,-,0,0 (object/place)
+Instinct,8,12.13,0.67,0.20410567053676595,tree,man (orange cap) on ladder,1,1
+Instinct,9,12.8,1.3,0.215379437994279,tree by road,worker in hi-vis and hard hat; man on ladder,3,3-5
+Instinct,10,14.1,0.7,0.23725391216557293,tree,worker; man on ladder,3,3-5
+Instinct,11,14.8,0.8,0.2490324751808851,tree,worker; man on ladder,3,3-5
+Instinct,12,15.6,1.7,0.26249369005552753,tree by road,worker tiny,2,2
+Instinct,13,17.3,4.7,0.2910987716641427,roadside,tow-truck guy (cap) in lawn chair,1,1
+Instinct,14,22.0,0.8,0.370183409052667,town street,"sheriff (hat, sunglasses, mustache) in cruiser",1,1
+Instinct,15,22.8,1.7,0.38364462392730947,town street,-,0,0 (object/place)
+Instinct,16,24.5,1.23,0.4122497055359246,road,sheriff in cruiser; old lady crossing,2,2
+Instinct,17,25.73,1.27,0.4329463234056874,in car close,sheriff at wheel,1,1
+Instinct,18,27.0,2.9,0.4543160020191822,tree,-,0,0 (object/place)
+Instinct,19,29.9,1.3,0.503112905939761,road crash,"sheriff angry with red glowing eyes, axe",2,2
+Instinct,20,31.2,1.2,0.5249873801110551,tree,sheriff chopping tree; tow guy in background,2,2
+Instinct,21,32.4,1.73,0.5451792024230186,sky,tow guy small in chair,1,1
+Instinct,22,34.13,1.3,0.574289079589433,field,"tow guy in lawn chair, relaxed",1,1
+Instinct,23,35.43,1.77,0.5961635537607269,garage,tow guy with wrecked cruiser,1,1
+Instinct,24,37.2,1.0,0.6259464916708734,road,sheriff driving cruiser,1,1
+Instinct,25,38.2,5.3,0.6427730102641764,road,sheriff in cruiser; tree stump,0,0 (object/place)
+Instinct,26,43.5,2.0,0.7319535588086825,driver POV night rain,-,0,0 (object/place)
+Instinct,27,45.5,3.8,0.7656065959952886,road at night in rain,-,0,0 (object/place)
+Instinct,28,49.3,2.6,0.8295473666498401,driver POV,-,0,0 (object/place)
+Instinct,29,51.9,0.93,0.8732963149924281,in cruiser,sheriff at wheel,1,1
+Instinct,30,52.83,1.97,0.8889449772841999,in cruiser close,sheriff with spiral hypnotised eyes,1,1
+Instinct,31,54.8,3.83,0.9220932189130069,driver POV,-,0,0 (object/place)
+Instinct,32,58.63,0.8,0.9865387851253576,road at night,-,0,0 (object/place)
+Job Japan,1,0.0,0.23,0.0,office close,worker (blue shirt) blurred behind button,1,1
+Job Japan,2,0.23,0.77,0.0038016528925619835,button macro,hand,0,0 (object/place)
+Job Japan,3,1.0,1.43,0.01652892561983471,office,worker (glasses) sweating in chair,1,1
+Job Japan,4,2.43,0.6,0.04016528925619835,boss office,boss torso (red tie),1,1
+Job Japan,5,3.03,1.6,0.05008264462809917,boss office,"boss (grey hair) grinning, holds cut tag",1,1
+Job Japan,6,4.63,1.6,0.07652892561983471,office floor,boss walking worker,2,2
+Job Japan,7,6.23,0.97,0.10297520661157025,corridor,worker and boss by door,2,2
+Job Japan,8,7.2,0.8,0.11900826446280992,doorway,-,0,0 (object/place)
+Job Japan,9,8.0,1.5,0.1322314049586777,desk top-down,-,0,0 (object/place)
+Job Japan,10,9.5,0.53,0.15702479338842976,wall clock macro,-,0,0 (object/place)
+Job Japan,11,10.03,3.77,0.16578512396694214,small room,worker sitting on desk with phone,1,1
+Job Japan,12,13.8,2.4,0.22809917355371903,doorway,boss grinning with gift box,1,1
+Job Japan,13,16.2,1.33,0.2677685950413223,small room,boss grinning in doorway; worker's head (back),2,2
+Job Japan,14,17.53,1.77,0.2897520661157025,desk top-down,worker's hands,0,0 (object/place)
+Job Japan,15,19.3,0.83,0.31900826446280994,small room close,worker grinning holding phone,1,1
+Job Japan,16,20.13,1.3,0.3327272727272727,floor top-down,two workers sunbathing in sunglasses,2,2
+Job Japan,17,21.43,3.07,0.35421487603305785,open office,"workers at desks; colleague (glasses, purple)",5,3-5
+Job Japan,18,24.5,1.1,0.4049586776859504,phone screen macro,hand,0,0 (object/place)
+Job Japan,19,25.6,3.1,0.42314049586776864,open office,worker standing; colleagues at desks,4,3-5
+Job Japan,20,28.7,1.0,0.4743801652892562,wall calendar macro,-,0,0 (object/place)
+Job Japan,21,29.7,3.7,0.4909090909090909,office close,boss laughing,1,1
+Job Japan,22,33.4,3.1,0.5520661157024793,small room,"worker in office chair, feet up",1,1
+Job Japan,23,36.5,3.1,0.6033057851239669,building exterior night,-,1,1
+Job Japan,24,39.6,1.8,0.6545454545454545,small room,two workers on desk with drinks,2,2
+Job Japan,25,41.4,1.2,0.684297520661157,small room close,two workers laughing with cocktails,2,2
+Job Japan,26,42.6,1.83,0.7041322314049587,small room,worker in doorway,1,1
+Job Japan,27,44.43,0.8,0.7343801652892562,small room,-,0,0 (object/place)
+Job Japan,28,45.23,2.37,0.7476033057851239,small room,-,0,0 (object/place)
+Job Japan,29,47.6,0.93,0.7867768595041322,corridor,worker with boss and colleague at door,3,3-5
+Job Japan,30,48.53,1.07,0.8021487603305786,door close,-,0,0 (object/place)
+Job Japan,31,49.6,0.8,0.8198347107438017,corridor night,-,1,1
+Job Japan,32,50.4,1.13,0.8330578512396694,wall close,-,0,0 (object/place)
+Job Japan,33,51.53,0.57,0.8517355371900827,wall close,boss grinning,1,1
+Job Japan,34,52.1,1.8,0.8611570247933884,corridor,boss grinning,1,1
+Job Japan,35,53.9,1.4,0.8909090909090909,corridor,"boss grinning, opens switch panel",1,1
+Job Japan,36,55.3,3.9,0.9140495867768594,corridor,boss,1,1
+Job Japan,37,59.2,1.3,0.978512396694215,door window,worker seen through door window sitting on desk,1,1
+Pink Prison,1,0.0,2.2,0.0,prison cell,guard (cap) at wall,1,1
+Pink Prison,2,2.2,1.5,0.03372681281618887,cell wall,-,0,0 (object/place)
+Pink Prison,3,3.7,2.23,0.05672236700904492,paint shop,man (tie) mixing paint,1,1
+Pink Prison,4,5.93,2.27,0.0909090909090909,table top-down,hand stirring,0,0 (object/place)
+Pink Prison,5,8.2,1.7,0.12570902958761304,pink corridor,two guards with prisoner,3,3-5
+Pink Prison,6,9.9,1.43,0.15177065767284992,pink cell,man (tie) close-up squinting,1,1
+Pink Prison,7,11.33,2.67,0.17369308600337266,prison canteen,two guards eating,2,2
+Pink Prison,8,14.0,1.1,0.21462517246665644,cell block,-,0,0 (object/place)
+Pink Prison,9,15.1,4.03,0.23148857887475086,cell block,man with stopwatch; prisoner (red hair),2,2
+Pink Prison,10,19.13,1.27,0.2932699678062241,cell block close,man's head,1,1
+Pink Prison,11,20.4,1.6,0.3127395370228422,cell block,man with stopwatch,1,1
+Pink Prison,12,22.0,1.4,0.33726812816188867,cell block,two guards bringing big prisoner,3,3-5
+Pink Prison,13,23.4,0.9,0.3587306454085543,cell doorway,big prisoner sitting in pink cell,1,1
+Pink Prison,14,24.3,4.4,0.37252797792426795,pink cell,big tattooed prisoner flexing,1,1
+Pink Prison,15,28.7,1.8,0.4399816035566457,cell block,scientist with stopwatch; calm prisoner,2,2
+Pink Prison,16,30.5,8.6,0.46757626858807294,canteen,calm prisoner hugging guard; guards,3,3-5
+Pink Prison,17,39.1,2.23,0.5994174459604477,aerial countryside,-,0,0 (object/place)
+Pink Prison,18,41.33,1.67,0.6336041698604936,prison yard,-,1,1
+Pink Prison,19,43.0,2.03,0.6592058868618733,guard booth,guard napping,1,1
+Pink Prison,20,45.03,1.27,0.6903265368695385,guard booth,guard smirking,1,1
+Pink Prison,21,46.3,4.1,0.7097961060861566,pink cell,prisoner (red curly hair) on bench,1,1
+Pink Prison,22,50.4,1.1,0.7726506208799632,pink cell,"prisoner raging, shaking",1,1
+Pink Prison,23,51.5,3.63,0.7895140272880576,cell block,guard and scientist; prisoner breaking out,3,3-5
+Pink Prison,24,55.13,2.17,0.8451632684347693,cell doorway,guard shocked; prisoner smashing out,2,2
+Pink Prison,25,57.3,7.23,0.8784301701671009,pink cell,"big prisoner knitting a scarf, happy",1,1
+Pink Prison,26,64.53,0.7,0.9892687413766671,pink cell,"big prisoner raging, red eyes",1,1
+Railroads,1,0.0,2.3,0.0,desert canyon railway,railway worker (cap) on track; train coming,1,1
+Railroads,2,2.3,1.2,0.035297728667894414,canyon railway,worker on track,1,1
+Railroads,3,3.5,4.13,0.053713934929404544,aerial cliff,-,0,0 (object/place)
+Railroads,4,7.63,0.97,0.11709637814610191,trestle top-down,tiny worker on trestle,1,1
+Railroads,5,8.6,1.8,0.1319828115408226,desert POV,-,0,0 (object/place)
+Railroads,6,10.4,1.3,0.1596071209330878,grand station,tycoon (top hat) with money bags,1,1
+Railroads,7,11.7,1.9,0.17955801104972374,canyon edge,workers sitting on beam; engineer (striped cap),4,3-5
+Railroads,8,13.6,0.9,0.2087170042971148,railway,"boss (bowler hat, yellow vest, cane) inspecting",1,1
+Railroads,9,14.5,1.1,0.2225291589932474,railway close,boss squinting at gap,1,1
+Railroads,10,15.6,1.33,0.23941068139963168,railway,"boss with cane, sun behind",1,1
+Railroads,11,16.93,1.87,0.25982197667280543,canyon railway,"boss turned purple with rage, steam from ears",1,1
+Railroads,12,18.8,2.5,0.2885205647636587,railway,engineer shaking hands with purple boss,2,2
+Railroads,13,21.3,2.9,0.32688766114180484,trestle,tycoon far; worker hammering,2,2
+Railroads,14,24.2,2.4,0.37139349294045426,trestle,tycoon; crane; workers,3,3-5
+Railroads,15,26.6,1.9,0.4082259054634746,train carriage,tycoon drinking tea in red armchair,1,1
+Railroads,16,28.5,0.5,0.4373848987108656,canyon,-,4,3-5
+Railroads,17,29.0,2.3,0.4450583179864948,train window,moustached man in bowler at window,1,1
+Railroads,18,31.3,4.8,0.48035604665438925,station,"man with glasses reading newspaper, sweating",1,1
+Railroads,19,36.1,0.5,0.5540208717004298,railway wall,-,0,0 (object/place)
+Railroads,20,36.6,1.63,0.5616942909760589,railway,engineer with coin,1,1
+Railroads,21,38.23,5.97,0.5867096378146102,railway close,-,0,0 (object/place)
+Railroads,22,44.2,3.8,0.6783302639656231,railway,engineer sleepy and boss smug,2,2
+Railroads,23,48.0,2.73,0.7366482504604052,trestle,tycoon tiny under parasol,1,1
+Railroads,24,50.73,0.5,0.7785451197053407,rail macro,-,0,0 (object/place)
+Railroads,25,51.23,3.27,0.7862185389809699,trestle,tycoon under umbrella,1,1
+Railroads,26,54.5,2.13,0.836402701043585,railway,engineer grinning wide-eyed,1,1
+Railroads,27,56.63,1.07,0.8690914671577656,rail macro,-,0,0 (object/place)
+Railroads,28,57.7,1.7,0.8855125844076122,railway,engineer smiling small,1,1
+Railroads,29,59.4,3.6,0.9116022099447514,trestle,-,0,0 (object/place)
+Railroads,30,63.0,1.53,0.9668508287292819,trestle bridge,-,0,0 (object/place)
+Railroads,31,64.53,0.63,0.9903314917127073,trestle,boss shocked; engineer,2,2
+Random Numbers,1,0.0,0.4,0.0,cheque macro,hand with pen,0,0 (object/place)
+Random Numbers,2,0.4,3.13,0.008492569002123142,bank office,bank clerk (yellow vest) smirking with magnifier,1,1
+Random Numbers,3,3.53,2.77,0.07494692144373673,drive-thru bank,clerk in booth; customer in car,2,2
+Random Numbers,4,6.3,1.2,0.1337579617834395,teller window,clerk sweating,1,1
+Random Numbers,5,7.5,1.03,0.1592356687898089,teller window,clerk sweating,1,1
+Random Numbers,6,8.53,1.47,0.181104033970276,teller window,clerk,2,2
+Random Numbers,7,10.0,1.5,0.21231422505307854,booth close,clerk (through glass) suspicious,1,1
+Random Numbers,8,11.5,2.6,0.24416135881104034,tower exterior,-,0,0 (object/place)
+Random Numbers,9,14.1,10.53,0.29936305732484075,elevator lobby,thief (yellow vest) pressing elevator buttons,1,1
+Random Numbers,10,24.63,1.27,0.5229299363057325,tower exterior,two people in glass elevator cage,2,2
+Random Numbers,11,25.9,3.2,0.5498938428874734,city aerial,-,0,0 (object/place)
+Random Numbers,12,29.1,2.63,0.6178343949044586,audit office,"auditor (glasses, purple) at desk; guard; clerk",3,3-5
+Random Numbers,13,31.73,3.6,0.6736730360934182,wall grid macro,pencil hand,0,0 (object/place)
+Random Numbers,14,35.33,3.07,0.7501061571125265,audit office,auditor holding cheque stacks,1,1
+Random Numbers,15,38.4,2.1,0.8152866242038216,audit office,clerk writing at desk,1,1
+Random Numbers,16,40.5,2.5,0.8598726114649681,office,auditor,1,1
+Random Numbers,17,43.0,4.1,0.9129511677282378,jail,auditor with magnifier; thief behind bars,2,2
+Roller Coasters,1,0.0,3.73,0.0,amusement park,-,0,0 (object/place)
+Roller Coasters,2,3.73,1.47,0.05904701598860218,coaster site,"engineer (red cap, overalls) on platform",1,1
+Roller Coasters,3,5.2,1.8,0.08231755580180465,coaster site close,engineer grinning holding toolbox,1,1
+Roller Coasters,4,7.0,3.0,0.11081209434858319,park,rival engineer (beige jacket) with blueprint easel,1,1
+Roller Coasters,5,10.0,3.6,0.1583029919265474,coaster platform,engineer far; train car,1,1
+Roller Coasters,6,13.6,2.5,0.21529206902010448,platform,engineer serious with sledgehammer,1,1
+Roller Coasters,7,16.1,3.5,0.2548678170017413,park night,-,0,0 (object/place)
+Roller Coasters,8,19.6,1.6,0.3102738641760329,platform night,engineer with hammer,1,1
+Roller Coasters,9,21.2,1.0,0.3356023428842805,park night,rival laughing with telescope,1,1
+Roller Coasters,10,22.2,4.63,0.35143264207693525,park night,rival tiny under lit loop,1,1
+Roller Coasters,11,26.83,1.77,0.42472692733892664,park night,"rival smoking cigar, smug",1,1
+Roller Coasters,12,28.6,1.5,0.4527465569099256,fairground day,man and girl walking red carpet,2,2
+Roller Coasters,13,30.1,1.5,0.4764920056989077,fairground entrance,people on red carpet,4,3-5
+Roller Coasters,14,31.6,1.5,0.5002374544878898,coaster station,rival and riders boarding; engineer in car,8,6-20
+Roller Coasters,15,33.1,1.0,0.5239829032768719,coaster station,rival cheering; engineer annoyed in front car; riders,9,6-20
+Roller Coasters,16,34.1,1.2,0.5398132024695267,station,engineer sitting in car,1,1
+Roller Coasters,17,35.3,1.2,0.5588095615007123,coaster car,engineer winking upside-down tilted,1,1
+Roller Coasters,18,36.5,1.1,0.577805920531898,coaster POV,-,0,0 (object/place)
+Roller Coasters,19,37.6,2.63,0.5952192496438182,aerial coaster,-,0,0 (object/place)
+Roller Coasters,20,40.23,1.17,0.6368529365205001,aerial coaster,-,0,0 (object/place)
+Roller Coasters,21,41.4,1.9,0.6553743865759063,road,-,1,1
+Roller Coasters,22,43.3,1.03,0.6854519550419502,road,driver in vintage car,1,1
+Roller Coasters,23,44.33,1.8,0.7017571632103846,road,-,1,1
+Roller Coasters,24,46.13,6.27,0.7302517017571633,park,-,2,2
+Roller Coasters,25,52.4,4.33,0.8295076776951084,coaster,-,0,0 (object/place)
+Roller Coasters,26,56.73,2.2,0.8980528731993034,coaster,engineer upside down in car,1,1
+Roller Coasters,27,58.93,2.77,0.9328795314231438,countryside,-,0,0 (object/place)
+Roller Coasters,28,61.7,1.47,0.9767294601867975,field,engineer's head (back) in car,1,1
+Second Draw,1,0.0,0.93,0.0,western street,"gunslinger (black hat, red shirt) aiming revolver",1,1
+Second Draw,2,0.93,0.67,0.01658640984483681,street macro,-,0,0 (object/place)
+Second Draw,3,1.6,1.1,0.028535758872837526,street,cowboy far; bullet,1,1
+Second Draw,4,2.7,1.63,0.048154093097913325,street,cowboy holster,0,0 (object/place)
+Second Draw,5,4.33,4.1,0.07722489744961655,street,gunslinger sweating; man far,2,2
+Second Draw,6,8.43,1.2,0.1503477795612627,street close,cowboy waist with holster,1,1
+Second Draw,7,9.63,4.87,0.17174959871589085,street,"sheriff-like cowboy (white hat, mustache, straw in mouth)",1,1
+Second Draw,8,14.5,0.5,0.2586053147850901,street,gunslinger's hand drawing,1,1
+Second Draw,9,15.0,2.0,0.26752273943285176,street,"gunslinger dizzy with bandage, hit",2,2
+Second Draw,10,17.0,2.8,0.30319243802389867,street,gunslinger face down; hat off,2,2
+Second Draw,11,19.8,1.23,0.3531300160513644,street top-down,"gunslinger face in sand, face imprint",1,1
+Second Draw,12,21.03,4.67,0.3750668806848582,saloon front,cowboy with beer mug walking out,1,1
+Second Draw,13,25.7,1.0,0.45835562689495274,street sunset,cowboy on horse; others,2,2
+Second Draw,14,26.7,4.5,0.47619047619047616,street sunset,cowboys and horses; man lying,5,3-5
+Second Draw,15,31.2,4.3,0.5564472980203317,street,young gunslinger (tongue out) and mustache cowboy,2,2
+Second Draw,16,35.5,1.3,0.6331371499910826,street close,two cowboys hands near holsters,2,2
+Second Draw,17,36.8,0.7,0.656322454075263,saloon interior,gunslinger smug eating beans,1,1
+Second Draw,18,37.5,1.63,0.6688068485821295,saloon table,"two card players (purple, yellow)",2,2
+Second Draw,19,39.13,1.17,0.6978776529338327,saloon,"gunslinger smug, catches phone",1,1
+Second Draw,20,40.3,2.5,0.7187444266095951,saloon,gunslinger (back) and card players shocked,3,3-5
+Second Draw,21,42.8,1.1,0.7633315498484037,saloon,gunslinger wide-eyed holding phone,1,1
+Second Draw,22,43.9,0.7,0.7829498840734795,eye macro,-,0,0 (object/place)
+Second Draw,23,44.6,2.83,0.795434278580346,telegraph office,telegraph operator (green visor); men seen in round windows,2,2
+Second Draw,24,47.43,1.07,0.8459069020866774,telegraph office,operator smug tapping,1,1
+Second Draw,25,48.5,1.3,0.8649901908328874,telegraph office,operator,2,2
+Second Draw,26,49.8,1.7,0.8881754949170679,telegraph office,operator face down asleep,1,1
+Second Draw,27,51.5,1.8,0.9184947387194579,telegraph office night,-,0,0 (object/place)
+Second Draw,28,53.3,0.8,0.9505974674514,telegraph office night,-,0,0 (object/place)
+Second Draw,29,54.1,1.97,0.9648653468878188,street night,young gunslinger and cowboy smoking,2,2
+Storm Oil,1,0.0,1.0,0.0,ship deck,cook (chef hat) pouring oil from pot,1,1
+Storm Oil,2,1.0,1.23,0.015487068297971193,ship side,-,0,0 (object/place)
+Storm Oil,3,2.23,1.17,0.03453616230447576,open sea,-,2,2
+Storm Oil,4,3.4,2.6,0.052656032213102055,pirate ship,"pirates (captain, bandana kid); shark-mouth figurehead; cat",5,3-5
+Storm Oil,5,6.0,4.3,0.09292240978782715,ship deck,captain (bicorne) and cook,2,2
+Storm Oil,6,10.3,1.2,0.1595168034691033,ship deck,captain and cook,2,2
+Storm Oil,7,11.5,1.23,0.1781012854266687,ship deck high,captain and cook pouring oil,2,2
+Storm Oil,8,12.73,3.77,0.1971503794331733,ship deck,captain yelling; cook calm,2,2
+Storm Oil,9,16.5,1.9,0.2555366269165247,ship deck,cook pouring,1,1
+Storm Oil,10,18.4,0.43,0.28496205668266994,ship side,cook,1,1
+Storm Oil,11,18.83,0.97,0.2916214960507975,sea,pirate ship with grappling hook line,1,1
+Storm Oil,12,19.8,0.8,0.3066439522998296,ship deck,cook; grappling hook lands,1,1
+Storm Oil,13,20.6,2.13,0.3190336069382066,ship deck,captain at wheel,3,3-5
+Storm Oil,14,22.73,0.67,0.3520210624128852,pirate ship deck,"pirates drinking (bandana, top hat, captain)",5,3-5
+Storm Oil,15,23.4,3.13,0.36239739817252586,pirate deck,pirate captain (feathered hat) with cannon; parrot; man,2,2
+Storm Oil,16,26.53,2.57,0.41087192194517574,stormy sea,-,0,0 (object/place)
+Storm Oil,17,29.1,0.8,0.4506736874709617,stormy sea,-,0,0 (object/place)
+Storm Oil,18,29.9,0.9,0.46306334210933864,pirate deck storm,pirates at wheel; cannon,2,2
+Storm Oil,19,30.8,0.6,0.47700170357751276,ship deck storm,cook calm,1,1
+Storm Oil,20,31.4,0.9,0.48629394455629543,ship deck storm,cook and sailor (yellow raincoat),2,2
+Storm Oil,21,32.3,2.2,0.5002323060244694,ship side storm,cook pouring oil,3,3-5
+Storm Oil,22,34.5,2.2,0.5343038562800061,sea storm aerial,-,2,2
+Storm Oil,23,36.7,2.5,0.5683754065355427,pirate ship storm,pirate falling overboard,1,1
+Storm Oil,24,39.2,1.63,0.6070930772804708,sea storm,-,0,0 (object/place)
+Storm Oil,25,40.83,1.97,0.6323369986061638,stormy sea,-,0,0 (object/place)
+Storm Oil,26,42.8,2.83,0.6628465231531669,ship galley,cook stirring,1,1
+Storm Oil,27,45.63,4.2,0.7066749264364255,ship galley,cook smug,1,1
+Storm Oil,28,49.83,1.87,0.7717206132879045,soup bowl top-down,-,0,0 (object/place)
+Storm Oil,29,51.7,0.8,0.8006814310051107,soup macro,-,0,0 (object/place)
+Storm Oil,30,52.5,8.2,0.8130710856434876,stormy sea,-,0,0 (object/place)
+Storm Oil,31,60.7,3.87,0.9400650456868515,stormy sea,-,0,0 (object/place)
+Window,1,0.0,1.93,0.0,back alley night,man in suit with shopkeeper at tiny window,2,2
+Window,2,1.93,2.77,0.042860315345325334,Japanese street night,-,2,2
+Window,3,4.7,3.43,0.10437486120364202,pachinko hall,rows of players on stools,4,3-5
+Window,4,8.13,2.37,0.18054630246502332,pachinko hall,players; tower of ball boxes,3,3-5
+Window,5,10.5,3.33,0.23317788141239174,prize hall entrance,guard; player with prize,2,2
+Window,6,13.83,2.6,0.30712858094603596,pachinko hall,"player grinning, balls pouring",1,1
+Window,7,16.43,7.57,0.3648678658671996,prize counter,player (orange) and clerk,2,2
+Window,8,24.0,1.63,0.5329780146568954,prize counter,player and clerk with mustache,3,3-5
+Window,9,25.63,1.3,0.5691761048190095,exit door,two players walking out,2,2
+Window,10,26.93,10.1,0.5980457472795914,alley,player at small window,1,1
+Window,11,37.03,3.7,0.8223406617810348,prize hall exterior,players with prizes; vending machine,3,3-5
+Window,12,40.73,2.8,0.9045081057073061,alley window,"man (sunglasses, cap) at tiny prize-exchange window",1,1
+Window,13,43.53,1.5,0.966688874083944,alley,police officer with patrol log; players queue; old lady sitting,4,3-5
