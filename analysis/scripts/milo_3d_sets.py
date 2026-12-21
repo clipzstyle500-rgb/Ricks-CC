@@ -456,7 +456,7 @@ def milo_sprite(costume, eyes='open', mouth='line', look=0.0, slide=0.0, tilt=0.
     a = np.clip(a, 0, 255).astype(np.uint8)
     ys, xs = np.nonzero(a[..., 3] > 4); y0 = ys.min()
     a = a[y0:]; anchor = (X, a.shape[0] - 10)
-    out = (Tex(a, levels=5, skin=True), anchor, (head_bot - y0 - DOME_H(D)) if False else None)
+    out = (Tex(a, levels=5, skin=True, keep_col=costume.get('hair_col')), anchor, (head_bot - y0 - DOME_H(D)) if False else None)
     _cache[key] = out[:2]
     if len(_cache) > 300: _cache.pop(next(iter(_cache)))
     return out[:2]

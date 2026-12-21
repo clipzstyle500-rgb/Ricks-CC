@@ -248,6 +248,7 @@ def build():
 
 
 TRAFFIC = None
+MAIN = 'Everyday'                      # dress changes by situation (as the hits do); green spiky hair on every look
 MILO_C = np.array([-0.6, 0.0, 4.0]); CAR_C = np.array([2.1, 0.0, 4.4])
 PROPS = None
 
@@ -292,7 +293,7 @@ def render_day(cam, milo, car='side', car_pos=None, focus=4.0, ap=1.5, extras=Tr
     cp = CAR_C if car_pos is None else np.asarray(car_pos, float)
     tex, anc, ln = (CAR_S[0], CAR_S[1], 1.3) if car == 'side' else (CAR_F[0], CAR_F[1], 1.3)
     add(cp, lambda F: (F.decal(S.contact_tex(), cp + [0, 0, 0.1], 4.6 if car == 'side' else 2.0), F.billboard(tex, anc, list(cp), ln)))
-    spr, anc_m = S.milo_sprite(S.COST['Everyday'], light=(1.0, 0.98, 0.96), **milo)
+    spr, anc_m = S.milo_sprite(S.COST[MAIN], light=(1.0, 0.98, 0.96), **milo)
     add(MILO_C, lambda F: (F.decal(S.contact_tex(), MILO_C + [0, 0, 0.05], 0.95), F.billboard(spr, anc_m, list(MILO_C), 1.75)))
     if sweat_on: add(MILO_C + [0.3, 1.45, -0.1], lambda F: F.billboard(SWEAT[0], SWEAT[1], list(MILO_C + [0.3, 1.45, -0.1]), 0.13))
     for P, fn in sorted(items, key=lambda it: -np.linalg.norm(it[0] - cam.C)): fn(F)

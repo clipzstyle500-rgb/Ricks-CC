@@ -52,7 +52,7 @@ class Cam:
 
 class Tex:
     """RGBA uint8 (straight alpha) -> premultiplied float32 pyramid."""
-    def __init__(self, rgba, levels=6, skin=False):
+    def __init__(self, rgba, levels=6, skin=False, keep_col=None):
         a = rgba[..., 3:4].astype(np.float32) / 255            # premultiplied, kept as uint8 to save memory
         pm = np.concatenate([rgba[..., :3].astype(np.float32) * a, a * 255], 2).round().clip(0, 255).astype(np.uint8)
         self.pyr = [pm]
@@ -67,9 +67,17 @@ class Tex:
             fm = (np.clip((44 - ch) / 20.0, 0, 1) * np.clip(tone, 0, 1) * a[..., 0] * 255).astype(np.uint8)   # (dark-grey trousers keep their colour)
             self.fmp = [fm]
             for _ in range(len(self.pyr) - 1): self.fmp.append(cv2.pyrDown(self.fmp[-1]))
+        self.hmp, self.keep_col = None, keep_col
+        if keep_col is not None:  # pass 37: colour that must survive every grade (the main character's cream hair)
+            dist = np.abs(rgba[..., :3].astype(np.float32) - np.asarray(keep_col, np.float32)).max(2)
+            Yc = rgba[..., :3].astype(np.float32).mean(2); kc = np.mean(keep_col)
+            hm = (np.clip((34 - dist) / 14.0, 0, 1) * (Yc > kc * 0.6) * a[..., 0] * 255).astype(np.uint8)
+            self.hmp = [hm]
+            for _ in range(len(self.pyr) - 1): self.hmp.append(cv2.pyrDown(self.hmp[-1]))
 
 
 LAST_FM = None
+LAST_HM = None
 
 
 def sun_screen(cam, sun_dir):
@@ -111,7 +119,7 @@ class Frame:
     def __init__(self, cam):
         self.cam = cam
         self.img = np.zeros((H, W, 3), np.float32)
-        self.fm = np.zeros((H, W), np.float32)                  # 'skin' mask: colourless character parts (see Tex skin)
+        self.fm = np.zeros((H, W), np.float32); self.hm = np.zeros((H, W), np.float32); self.keep_col = None                  # 'skin' mask: colourless character parts (see Tex skin)
         self.z = np.full((H, W), np.inf, np.float32)
         self.sharpen = 0.7
 
@@ -162,6 +170,10 @@ class Frame:
         if tint is not None: rgb = rgb * np.asarray(tint, np.float32)
         reg = self.img[y0:y1, x0:x1]
         reg *= (1 - a)[..., None]; reg += rgb
+        hr = self.hm[y0:y1, x0:x1]; hr *= (1 - a)
+        if getattr(tex, 'hmp', None) is not None:
+            hr += cv2.warpPerspective(tex.hmp[lvl], T @ Hl, (bw, bh), flags=cv2.INTER_LINEAR, borderValue=0).astype(np.float32) / 255 * valid
+            self.keep_col = tex.keep_col
         fr = self.fm[y0:y1, x0:x1]; fr *= (1 - a)
         if getattr(tex, 'fmp', None) is not None:
             fr += cv2.warpPerspective(tex.fmp[lvl], T @ Hl, (bw, bh), flags=cv2.INTER_LINEAR, borderValue=0).astype(np.float32) / 255 * valid
@@ -219,8 +231,8 @@ class Frame:
 
     # ---------- post ----------
     def post(self, focus, aperture=6.0, fog_col=(0.2, 0.2, 0.3), fog_d=40.0, fog_max=0.7, sky_fog=0.0, bg_gain=1.0):
-        global LAST_FM
-        LAST_FM = np.clip(self.fm, 0, 1)
+        global LAST_FM, LAST_HM
+        LAST_FM = np.clip(self.fm, 0, 1); LAST_HM = (np.clip(self.hm, 0, 1), self.keep_col)
         z = self.z; fin = np.isfinite(z)
         if bg_gain != 1.0:                                   # lift what is behind the subject (hit close-ups keep a lit background)
             k = np.clip((z - focus * 1.15) / (focus * 0.5), 0, 1)[..., None]

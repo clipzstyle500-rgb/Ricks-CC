@@ -22,8 +22,8 @@ from milo_3d_sets import K, rgba, crop_sprite, to_rgba, grit, noise
 X0, X1, Z0, Z1 = -30.0, 30.0, -40.0, 80.0
 DRY, WET, SEABED = 18.0, 34.0, 60.0          # z where dry sand ends, wet sand ends, exposed seabed ends (sea pulled back)
 
-wd.COSTUMES.append(dict(name='Beach', main=(192, 94, 76), sec=(240, 232, 214), trousers=(176, 150, 112), detail='casual', hat='straw',
-                        hat_col=(226, 200, 140), story='sea, beach, disasters'))
+wd.COSTUMES.append(dict(name='Beach', main=(192, 94, 76), sec=(240, 232, 214), trousers=(176, 150, 112), detail='casual', hat=None,
+                        hat_col=(226, 200, 140), hair_col=(96, 168, 92), story='sea, beach, disasters'))
 S.COST['Beach'] = wd.COSTUMES[-1]
 
 

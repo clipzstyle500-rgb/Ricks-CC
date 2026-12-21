@@ -129,7 +129,14 @@ def ricks_faces(y, situ):
     Yn = np.clip(Y / max(hi, 1e-3) * top, 0, top)                                        # face fill up to the hits' near-white
     Yn = np.where(Yn < 0.25, Yn * 0.45, Yn)                                              # lines / eyes / mouth pure near-black
     face = Yn * np.asarray((0.985, 0.985, 1.0), np.float32) + (Yn < 0.9) * (Yn > 0.25) * np.asarray((-0.01, -0.005, 0.012), np.float32)  # cool grey rim
-    return np.clip(y * (1 - m) + face * m, 0, WHITE)
+    y = np.clip(y * (1 - m) + face * m, 0, WHITE)
+    hm, col = cam3d.LAST_HM if cam3d.LAST_HM is not None else (None, None)
+    if hm is not None and col is not None and hm.shape == y.shape[:2] and (hm > 0.5).sum() > 30:   # main character's hair keeps its own colour
+        hm = cv2.GaussianBlur(hm, (0, 0), 0.7)[..., None]; Y = y.mean(2, keepdims=True)
+        ref = np.percentile(Y[hm[..., 0] > 0.5], 90); c = np.asarray(col, np.float32) / 255
+        hair = np.clip(c * np.clip(Y / max(ref, 1e-3), 0.55, 1.05) * (top / 0.95), 0, WHITE)
+        y = y * (1 - hm) + hair * hm
+    return y
 
 
 # hits' 'day'/'sunset' shots (brilliance_check.py, 120+ shots): detail pop |L-blur6| median 6.8 (5.1-8.0),

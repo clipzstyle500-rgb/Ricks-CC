@@ -69,6 +69,19 @@ def detail(d, X, ty0, hip, D, c):
         d.line([(X - D * 0.35, ty0 + h * 0.15), (X + D * 0.3, ty0 + h * 0.85)], fill=sec, width=int(D * 0.06))   # bag strap
     if kind == 'hoodie':
         d.rounded_rectangle([X - D * 0.25, hip - D * 0.36, X + D * 0.25, hip - D * 0.12], D * 0.04, fill=dk(main, 0.85), outline=K, width=2)
+    if kind == 'wanderer':     # pass 37: original wrap-front top, crossed collar, wide sash tied at the side, dark trousers
+        trou = c.get('trousers', (52, 48, 58)); sash = c.get('sash', (130, 42, 50)); belt = ty0 + h * 0.62
+        d.rectangle([0, belt, 99999, hip + D], fill=trou)
+        d.polygon([(X - D * 0.24, ty0), (X + D * 0.24, ty0), (X, ty0 + h * 0.46)], fill=sec, outline=K)                     # cream undershirt V
+        d.polygon([(X + D * 0.2, ty0 - D * 0.01), (X + D * 0.34, ty0 + D * 0.03), (X - D * 0.06, belt - D * 0.07), (X - D * 0.24, belt - D * 0.07)],
+                  fill=dk(main, 0.8), outline=K)                                                                         # wrap flap crossing over
+        d.line([(X - D * 0.24, ty0), (X - D * 0.02, ty0 + h * 0.42)], fill=dk(main, 0.6), width=max(2, int(D * 0.014)))       # under-flap edge
+        d.rectangle([0, belt - D * 0.07, 99999, belt + D * 0.07], fill=sash)                                    # wide sash
+        d.line([(0, belt - D * 0.02), (99999, belt - D * 0.02)], fill=dk(sash, 0.75), width=max(2, int(D * 0.012)))
+        kx = X + D * 0.22
+        d.ellipse([kx - D * 0.06, belt - D * 0.06, kx + D * 0.06, belt + D * 0.06], fill=dk(sash, 0.9), outline=K, width=2)   # knot
+        for dx, ln in ((-0.02, 0.3), (0.05, 0.24)):                                                             # hanging tails
+            d.polygon([(kx + dx * D - D * 0.03, belt + D * 0.04), (kx + dx * D + D * 0.03, belt + D * 0.04), (kx + dx * D + D * 0.05, belt + D * ln), (kx + dx * D - D * 0.01, belt + D * ln)], fill=sash, outline=K)
     if kind in ('jacket', 'casual'):          # pass 29: real clothes like the hits' leads (collar, buttons, belt, trousers), no letters
         trou = c.get('trousers', (58, 52, 60)); belt = ty0 + h * 0.64
         d.rectangle([0, belt, 99999, hip + D], fill=trou)                                          # trousers below the belt
@@ -92,6 +105,8 @@ def detail(d, X, ty0, hip, D, c):
 # ---------- hats on the dome ----------
 def hat(d, X, top, D, kind, c):
     ol = max(3, int(D * ck.OUTLINE)); col = c.get('hat_col', (230, 190, 60))
+    if c.get('hair_col') and kind != 'spiky':                      # pass 37: green spiky hair is the main character's own; under a hat only a smooth crown + fringe
+        spiky_hair(d, X, top, D, c, spikes=kind is None)
     if kind == 'hardhat':
         d.chord([X - D * 0.42, top - D * 0.1, X + D * 0.42, top + D * 0.5], 180, 360, fill=col, outline=K, width=ol)
         d.rounded_rectangle([X - D * 0.55, top + D * 0.16, X + D * 0.55, top + D * 0.24], 6, fill=col, outline=K, width=ol)
@@ -119,10 +134,38 @@ def hat(d, X, top, D, kind, c):
         d.chord([X - D * 0.4, top - D * 0.02, X + D * 0.4, top + D * 0.42], 180, 360, fill=col, outline=K, width=ol)
         d.pieslice([X - D * 0.05, top + D * 0.08, X + D * 0.55, top + D * 0.3], 270, 90, fill=dk(col, 0.8), outline=K, width=ol)   # short brim
         d.line([(X - D * 0.36, top + D * 0.12), (X + D * 0.3, top + D * 0.06)], fill=dk(col, 0.75), width=max(2, ol // 2))
+    if kind == 'spiky': spiky_hair(d, X, top, D, c)
     if kind == 'beanie':
         d.chord([X - D * 0.42, top - D * 0.04, X + D * 0.42, top + D * 0.5], 180, 360, fill=col, outline=K, width=ol)
         d.rounded_rectangle([X - D * 0.43, top + D * 0.14, X + D * 0.43, top + D * 0.25], 8, fill=dk(col, 0.82), outline=K, width=ol)
         d.ellipse([X - D * 0.09, top - D * 0.16, X + D * 0.09, top + D * 0.02], fill=(250, 246, 236), outline=K, width=ol)
+
+
+def spiky_hair(d, X, top, D, c, spikes=True):
+    """Pass 37: original short spiky hair (cream), sitting on the dome: jagged crown, sideburns, zig-zag fringe."""
+    import math
+    ol = max(3, int(D * ck.OUTLINE)); col = c.get('hair_col', (238, 222, 182)); cy = top + DOME[2] * D
+    pts = hs.outline(X, cy, D, DOME)
+    lim = lambda x: cy - 0.33 * D + 0.2 * D * min(1.0, abs(x - X) / (0.44 * D)) ** 2
+    up = [(x, y) for x, y in pts if y < lim(x)]
+    up.sort(key=lambda p: -math.atan2(-(p[1] - (cy - 0.1 * D)), p[0] - X))
+    n = 22; arc = [up[int(i * (len(up) - 1) / (n - 1))] for i in range(n)]
+    C = (X, cy - 0.1 * D); poly = []
+    for i, (x, y) in enumerate(arc):
+        vx, vy = x - C[0], y - C[1]; L = math.hypot(vx, vy) + 1e-6
+        push = (0.05 + 0.06 * ((i * 7) % 5) / 4) * D if i % 2 else -0.01 * D       # spikes on every other point
+        if not spikes: push = 0.015 * D
+        if i in (0, n - 1): push = 0
+        poly.append((x + vx / L * push, y + vy / L * push))
+    xl, xr = arc[0][0], arc[-1][0]; fr = []                                         # arc runs left -> right, fringe returns right -> left
+    for k in range(9):                                                                 # zig-zag fringe, right -> left
+        x = xr + (xl - xr) * k / 8; y = lim(x) + (0.07 * D if k % 2 else 0)
+        fr.append((x, y))
+    poly = poly + fr
+    d.polygon(poly, fill=col); d.line(poly + [poly[0]], fill=K, width=ol, joint='curve')
+    for k in range(5 if spikes else 0):                                                # a few darker strand lines
+        x0 = X + (-0.28 + 0.14 * k) * D
+        d.line([(x0, cy - 0.52 * D), (x0 + 0.05 * D, cy - 0.36 * D)], fill=dk(col, 0.8), width=max(2, ol // 2))
 
 
 def milo(im, X, Fy, D, c, expr='deadpan', **pose):
@@ -150,8 +193,9 @@ COSTUMES = [  # story role, main, secondary, detail, hat
     dict(name='Explorer', main=(225, 190, 40), sec=(110, 70, 40), detail='explorer', hat='pith', hat_col=(232, 216, 170), story='history, ancient places, deserts'),
     dict(name='Everyday Milo', main=(46, 160, 150), sec=(250, 250, 246), detail='hoodie', hat='beanie', hat_col=(236, 120, 60), story='daily-life facts, brain, body'),
     # pass 29: muted, real-clothes looks (hits' torso colours: median sat 47 %, val 76 %; navy, maroon, khaki, olive)
-    dict(name='Traveller', main=(62, 104, 74), sec=(236, 228, 210), tie=(128, 40, 46), trousers=(70, 58, 52), detail='jacket', hat='flatcap', hat_col=(120, 86, 60), story='trains, travel, journeys'),
-    dict(name='Everyday', main=(74, 110, 156), sec=(240, 236, 226), trousers=(66, 62, 70), detail='casual', hat=None, story='daily-life facts'),
+    dict(name='Traveller', main=(62, 104, 74), sec=(236, 228, 210), tie=(128, 40, 46), trousers=(70, 58, 52), detail='jacket', hat='flatcap', hat_col=(120, 86, 60), hair_col=(96, 168, 92), story='trains, travel, journeys'),
+    dict(name='Wanderer', main=(50, 74, 96), sec=(240, 232, 212), sash=(130, 42, 50), trousers=(46, 44, 54), detail='wanderer', hat='spiky', hair_col=(96, 168, 92), story='main look: adventure, any story'),
+    dict(name='Everyday', main=(74, 110, 156), sec=(240, 236, 226), trousers=(66, 62, 70), detail='casual', hat=None, hair_col=(96, 168, 92), story='daily-life facts'),
 ]
 
 
