@@ -89,7 +89,7 @@ def grade(rgb, situ, k=1.0, face_keep=True, L_off=0.0):
     sh = L < np.percentile(L, 25); hi = L > np.percentile(L, 75)
     da = (T.sh_a - a[sh].mean()) * (1 - w) + (T.hi_a - a[hi].mean()) * w     # split-tone shift toward the hits' shadow / light tint
     db = (T.sh_b - b[sh].mean()) * (1 - w) + (T.hi_b - b[hi].mean()) * w
-    ch = np.hypot(a, b).mean() + 1e-6; g = np.clip(T.chroma / ch, 0.7, 1.6)  # colour strength
+    ch = np.hypot(a, b).mean() + 1e-6; g = np.clip(T.chroma / ch, 0.5, 1.6)  # colour strength
     out = np.stack([L * (1 - k) + L2 * k, (a * g + da) * k + a * (1 - k), (b * g + db) * k + b * (1 - k)], -1)
     y = np.clip(cv2.cvtColor(np.clip(out, [0, -127, -127], [100, 127, 127]).astype(np.float32), cv2.COLOR_LAB2RGB), 0, 1)
     if face_keep:                                                           # hits: faces stay near white (L 86-97) in every situation
@@ -97,6 +97,13 @@ def grade(rgb, situ, k=1.0, face_keep=True, L_off=0.0):
         mk = np.clip((Y - 0.78) / 0.1, 0, 1) * np.clip((0.16 - c_) / 0.08, 0, 1)
         mk = cv2.GaussianBlur(mk[..., 0], (0, 0), 1.5)[..., None]; y = y * (1 - mk) + np.maximum(x, y) * mk
     return y
+
+
+
+def match_final(rgb8, situ, k=0.85):
+    """Second pass after bloom / vignette / grain: pull the finished frame onto the hits' numbers again."""
+    y = grade(rgb8.astype(np.float32) / 255, situ, k=k)
+    return np.clip(y * 255, 0, 255).astype(np.uint8)
 
 
 if __name__ == '__main__':
