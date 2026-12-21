@@ -26,7 +26,7 @@ def face(d, X, cy, D, eyes='half', look=0.0, brow=0.0, brow_tilt=0.0, mouth='lin
     """slide: -0.3..0.3 head widths (fake turn). look: pupil shift -1..1. brow: + raises. brow_tilt: + angry V."""
     ol = max(3, int(D * 0.05)); lw = max(3, int(D * 0.04))
     fx = X + slide * D; sq = 1 - abs(slide) * 0.9               # features squeeze toward the edge
-    ey = cy; ew, eh = D * 0.17, D * 0.14; sp = D * 0.145 * sq
+    ey = cy; ew, eh = D * 0.18, D * 0.155; sp = D * 0.145 * sq
     for s in (-1, 1):
         far = (s * slide) < 0                                    # eye on the far side shrinks
         k = 1 - (abs(slide) * 1.5 if far else 0)

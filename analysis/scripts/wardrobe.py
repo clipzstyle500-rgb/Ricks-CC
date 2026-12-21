@@ -9,14 +9,14 @@ from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import character_kit as ck, head_shapes as hs, outfit_colours as oc
 K = ck.K; FONT = '/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf'
-DOME = hs.SHAPES[5][3]
+DOME = (0.48, 0.5, 0.6, 0.46, 2.4)   # pass 39: rounder dome, near the hits' round heads (was tall bullet 0.42/0.46/0.72/0.42, n=3)
 
 
 def dk(c, k=0.75): return tuple(int(v * k) for v in c)
 
 
 def torso_pts(X, Fy, D):                     # same geometry as character_kit.character
-    tor_h, tor_w = D * 0.95, D * ck.TOR_W; hip = Fy - D * 0.9; head_bot = hip - tor_h; ty0 = head_bot - D * 0.08
+    tor_h, tor_w = D * 0.95, D * ck.TOR_W; hip = Fy - D * ck.LEG; head_bot = hip - tor_h; ty0 = head_bot - D * 0.08
     w0, w1 = tor_w * ck.TOR_TOP, tor_w; pts = []
     for i in range(41):
         t = i / 40; y = ty0 + t * tor_h

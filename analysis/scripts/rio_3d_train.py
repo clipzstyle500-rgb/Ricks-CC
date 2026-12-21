@@ -323,7 +323,7 @@ SHOTS = {
                              train='side', train_z=-6.0, focus=8.5, ap=0.45),
     'D3_train_rushes': dict(cam=Cam([-1.3, 1.0, 1.4], [1.5, 1.2, 6.0], -5, 46), rio=dict(eyes='open', mouth='grin', brow=0.1, arm_l=(150, 0.7), arm_r=(30, 0.7)),
                             train='side', train_z=-20.0, focus=3.0, ap=1.4, speed=0.4, blur_train=70),
-    'D4_closeup_rio': dict(cam=Cam([-0.9, 1.25, 1.2], [-0.1, 1.2, 4.2], 1.5, 40), rio=dict(eyes='open', mouth='flat', look=0.8, slide=0.12, brows='one_up'),
+    'D4_closeup_rio': dict(cam=Cam([-0.9, 1.25, 1.2], [-0.1, 1.2, 4.2], 1.5, 40), rio=dict(eyes='open', mouth='flat', look=0.8, slide=0.12, brows='one_up', arm_l=(-70, 0.45, 1.1), arm_r=(-110, 0.45, 1.1)),
                            train='side', train_z=-10.0, focus=2.4, ap=2.2, blur_train=40),
 }
 

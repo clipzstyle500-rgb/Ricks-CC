@@ -75,23 +75,34 @@ LIMB, HAND, FOOT = 0.045, 0.055, 0.07     # limb width / hand radius / foot half
 
 # pass 38: hits' bodies are slim capsules (torso 0.58-0.97 head wide, median ~0.8), straight sides, no pot belly
 TOR_W, TOR_TOP = 0.8, 0.86
+LEG = 0.9        # legs in head widths (hits 0.54-1.0); main character sets 0.78
+ARM_BEND = 0.0   # main character sets ~0.14 (hits' arms curve at the elbow, never ruler-straight)
 
 
 def character(d, X, Fy, D, spec=LEAD, expr='deadpan', arm_l=(-115, 0.75), arm_r=(-65, 0.75), legs=(0.0, 0.0), view='front'):
     """Draw at feet (X, Fy) with head width D (pixels). arm = (angle in degrees, 0 = right, +90 = up; length in D).
     Returns hand positions and head box."""
     ol = max(3, int(D * OUTLINE)); st = max(3, int(D * LIMB)); r = D / 2
-    leg_len, tor_h, tor_w = D * 0.9, D * 0.95, D * TOR_W
+    leg_len, tor_h, tor_w = D * LEG, D * 0.95, D * TOR_W
     hip = Fy - leg_len; head_bot = hip - tor_h; hy = head_bot - r; ty0 = head_bot - D * 0.08
     for s, sw in ((-1, legs[0]), (1, legs[1])):            # legs + feet
         x0 = X + s * D * 0.15; fx = x0 + sw * D
         d.line([(x0, hip - D * 0.2), (fx, Fy - D * 0.03)], fill=K, width=st)
         d.ellipse([fx - D * FOOT + s * D * 0.03, Fy - D * FOOT, fx + D * FOOT + s * D * 0.03, Fy + D * 0.01], fill=K)
     hands = []
-    for s, (ang, ln) in ((-1, arm_l), (1, arm_r)):         # stick arms with dot hands
+    for s, arm in ((-1, arm_l), (1, arm_r)):               # stick arms with dot hands; pass 39: soft elbow bend like the hits
+        ang, ln = arm[0], arm[1]; bend = arm[2] if len(arm) > 2 else ARM_BEND
         x0, y0 = X + s * tor_w * 0.44, head_bot + D * 0.2
         x1, y1 = x0 + math.cos(math.radians(ang)) * ln * D, y0 - math.sin(math.radians(ang)) * ln * D
-        d.line([(x0, y0), (x1, y1)], fill=K, width=st)
+        if bend:
+            nx, ny = -(y1 - y0), (x1 - x0); L = math.hypot(nx, ny) + 1e-6; nx, ny = nx / L, ny / L
+            if nx * s < 0: nx, ny = -nx, -ny                 # elbow points away from the body
+            ex, ey = (x0 + x1) / 2 + nx * bend * ln * D, (y0 + y1) / 2 + ny * bend * ln * D
+            pts = [((1 - t) ** 2 * x0 + 2 * (1 - t) * t * ex + t * t * x1, (1 - t) ** 2 * y0 + 2 * (1 - t) * t * ey + t * t * y1) for t in [i / 12 for i in range(13)]]
+            d.line(pts, fill=K, width=st, joint='curve')
+            for q in pts[1:-1]: d.ellipse([q[0] - st / 2, q[1] - st / 2, q[0] + st / 2, q[1] + st / 2], fill=K)
+        else:
+            d.line([(x0, y0), (x1, y1)], fill=K, width=st)
         hr = D * HAND; d.ellipse([x1 - hr, y1 - hr, x1 + hr, y1 + hr], fill=K); hands.append((x1, y1))
     # bean torso: smooth outline, narrower at the shoulders, widest low down, round bottom
     w0, w1 = tor_w * TOR_TOP, tor_w
