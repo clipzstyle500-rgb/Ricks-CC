@@ -418,7 +418,7 @@ def contact_tex():
 
 # =================================================================== Milo cut-out (animated)
 MILO_D = 560
-LIMB_W, HAND_R = 0.042, 0.05     # arm/leg thickness and hand-dot radius in head widths (user picks in pass 40)
+LIMB_W, HAND_R = 0.075, 0.08     # pass 40: user picked 4C (arm/leg 0.075 head widths, hand dot 0.16 across)
 _cache = {}
 
 
@@ -430,9 +430,9 @@ def milo_sprite(costume, eyes='open', mouth='line', look=0.0, slide=0.0, tilt=0.
     key = (costume['name'], eyes, mouth, round(look, 2), round(slide, 2), round(tilt, 1), brow, brows, arm_l, arm_r, light, hold, side, legs)
     if key in _cache: return _cache[key]
     D = MILO_D; Wc, Hc = int(D * 3.4), int(D * 5.6); X, Fy = Wc / 2, Hc - 10
-    ck.LIMB, ck.HAND, ck.FOOT = LIMB_W, HAND_R, 0.062        # pass 27: user asked for thicker limbs than 0.03 (hits 0.045)
+    ck.LIMB, ck.HAND, ck.FOOT = LIMB_W, HAND_R, 0.08        # pass 27: user asked for thicker limbs than 0.03 (hits 0.045)
     ma.RICKS_EYES = True
-    ck.LEG = 0.78
+    ck.LEG = 0.78; ck.KNEE_BEND = 0.035
     ck.ARM_BEND = 0.14                                   # pass 39: soft elbows
     ck.OUTLINE = 0.034                                   # pass 33: hits' outlines ~0.03 head widths (ours were 0.05-0.07)
     im = rgba(Wc, Hc)
@@ -444,7 +444,7 @@ def milo_sprite(costume, eyes='open', mouth='line', look=0.0, slide=0.0, tilt=0.
     L, neck = ma.head_layer(D, dict(eyes=eyes, mouth=mouth, look=look, slide=slide, tilt=tilt, brow=brow, brows=brows), c=costume, fill=FACE_WHITE)
     L = sphere_shade(L, D, side)
     im.alpha_composite(L, (int(X - neck[0]), int(head_bot - neck[1] + D * 0.04)))
-    ck.OUTLINE = 0.05; ck.LEG = 0.9
+    ck.OUTLINE = 0.05; ck.LEG = 0.9; ck.KNEE_BEND = 0.0
     a = np.asarray(im).astype(np.float32)
     # soft 3D shading as on the hits' faces/clothes: darker toward the edges and on the shadow side, never flat
     al = (a[..., 3] > 128).astype(np.uint8)

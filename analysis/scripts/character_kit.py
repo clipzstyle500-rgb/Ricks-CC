@@ -76,6 +76,7 @@ LIMB, HAND, FOOT = 0.045, 0.055, 0.07     # limb width / hand radius / foot half
 # pass 38: hits' bodies are slim capsules (torso 0.58-0.97 head wide, median ~0.8), straight sides, no pot belly
 TOR_W, TOR_TOP = 0.8, 0.86
 LEG = 0.9        # legs in head widths (hits 0.54-1.0); main character sets 0.78
+KNEE_BEND = 0.0  # main character sets ~0.03 (soft relaxed knees)
 ARM_BEND = 0.0   # main character sets ~0.14 (hits' arms curve at the elbow, never ruler-straight)
 
 
@@ -86,9 +87,18 @@ def character(d, X, Fy, D, spec=LEAD, expr='deadpan', arm_l=(-115, 0.75), arm_r=
     leg_len, tor_h, tor_w = D * LEG, D * 0.95, D * TOR_W
     hip = Fy - leg_len; head_bot = hip - tor_h; hy = head_bot - r; ty0 = head_bot - D * 0.08
     for s, sw in ((-1, legs[0]), (1, legs[1])):            # legs + feet
-        x0 = X + s * D * 0.15; fx = x0 + sw * D
-        d.line([(x0, hip - D * 0.2), (fx, Fy - D * 0.03)], fill=K, width=st)
-        d.ellipse([fx - D * FOOT + s * D * 0.03, Fy - D * FOOT, fx + D * FOOT + s * D * 0.03, Fy + D * 0.01], fill=K)
+        lift = 0.0
+        if isinstance(sw, (tuple, list)): sw, lift = sw                # (swing, lift): lifted foot = walking step seen from the front
+        x0 = X + s * D * 0.15; fx = x0 + sw * D; y0 = hip - D * 0.2; y1 = Fy - D * 0.03 - lift * D
+        kb = s * KNEE_BEND + 0.6 * sw + s * lift * 0.9                       # pass 40: hits' legs bend at the knee (relaxed bow; in a stride the knee leads)
+        if abs(kb) > 1e-3:
+            kx, ky = (x0 + fx) / 2 + kb * D, (y0 + y1) / 2
+            pts = [((1 - t) ** 2 * x0 + 2 * (1 - t) * t * kx + t * t * fx, (1 - t) ** 2 * y0 + 2 * (1 - t) * t * ky + t * t * y1) for t in [i / 12 for i in range(13)]]
+            d.line(pts, fill=K, width=st, joint='curve')
+            for q in pts[1:-1]: d.ellipse([q[0] - st / 2, q[1] - st / 2, q[0] + st / 2, q[1] + st / 2], fill=K)
+        else:
+            d.line([(x0, y0), (fx, y1)], fill=K, width=st)
+        d.ellipse([fx - D * FOOT + s * D * 0.03, y1 + D * 0.03 - D * FOOT, fx + D * FOOT + s * D * 0.03, y1 + D * 0.04], fill=K)
     hands = []
     for s, arm in ((-1, arm_l), (1, arm_r)):               # stick arms with dot hands; pass 39: soft elbow bend like the hits
         ang, ln = arm[0], arm[1]; bend = arm[2] if len(arm) > 2 else ARM_BEND
