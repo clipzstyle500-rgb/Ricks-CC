@@ -165,7 +165,7 @@ def facade(length, height=11.0, s=FAC_S, seed=0, lamps=(), z_from=0.0, flip=Fals
     """A row of buildings: columns = metres along the street."""
     r = np.random.default_rng(seed); w, h = int(length / s), int(height / s)
     img = np.zeros((h, w, 3), np.float32); x = 0; k = seed
-    im = Image.new('RGB', (w, h)); d = ImageDraw.Draw(im)
+    im = Image.new('RGBA', (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     while x < w:
         bw = int(r.uniform(5.5, 9) / s); top = int(r.uniform(0.0, 3.5) / s)
         col = BUILD_COLS[k % len(BUILD_COLS)]; k += 1
@@ -226,19 +226,19 @@ def facade(length, height=11.0, s=FAC_S, seed=0, lamps=(), z_from=0.0, flip=Fals
         d.rectangle([bx - 20, shop_top - 10, bx + tw + 20, shop_top + int(0.62 / s)], fill=(28, 24, 34), outline=K)
         d.text((bx, shop_top - 4), name, font=f, fill=(255, 225, 150))
         x += bw
-    img = np.asarray(im, np.float32) / 255
-    if flip: img = img[:, ::-1]
+    alpha = np.asarray(im)[..., 3].copy()                  # sky shows above the roofs (v2 had a black band)
+    img = np.asarray(im)[..., :3].astype(np.float32) / 255  # no mirroring: right-side text used to read backwards
     # baked light: darker up high, lamp glow near the ground, ambient occlusion at the base
     yy = np.linspace(0, 1, h)[:, None, None]
     img *= (0.45 + 0.55 * yy) ** 0.9
     for lz in lamps:
         u = (lz - z_from) / s
-        if flip: u = w - u
+        if flip: u = w - u                                  # right wall runs the other way along z
         pool(img, u, h - 3.4 / s, 2.4 / s, WARM, 0.55)
     img[-int(0.3 / s):] *= np.linspace(1, 0.5, int(0.3 / s))[:, None, None]
     win = (img[..., 0] > 0.8) & (img[..., 2] < 0.6)                         # lit windows stay bright
     img[win] = np.maximum(img[win], np.array([1.0, 0.78, 0.45]))
-    return Tex(to_rgba(np.clip(grit(img, 0.12, seed + 20), 0, 1.3)))
+    return Tex(to_rgba(np.clip(grit(img, 0.12, seed + 20), 0, 1.3), alpha))
 
 
 def back_building(s=0.012):
