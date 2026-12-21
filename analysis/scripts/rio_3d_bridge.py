@@ -37,11 +37,12 @@ def water_tex(s=0.1, Wd=31.0, L=260.0):
     w, h = int(Wd / s), int(L / s); img = np.zeros((h, w, 3), np.float32); img[:] = (0.3, 0.6, 0.66)
     img *= (0.85 + 0.25 * noise(h, w, 60, 2) + 0.1 * noise(h, w, 8, 3))[..., None]
     im = Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8)).convert('RGBA'); d = ImageDraw.Draw(im); r = np.random.default_rng(5)
-    for _ in range(900):                                                           # light ripple streaks along the flow
-        x, y = r.uniform(0, w), r.uniform(0, h); L_ = r.uniform(8, 40)
-        d.line([(x, y), (x + r.uniform(-1, 1), y + L_)], fill=(170, 215, 220, 255), width=int(r.integers(1, 3)))
+    for _ in range(700):                                                           # soft ripple glints along the flow (v1: hard dashes read as road lines)
+        x, y = r.uniform(0, w), r.uniform(0, h); L_ = r.uniform(6, 22)
+        d.line([(x, y), (x + r.uniform(-1, 1), y + L_)], fill=(120, 190, 205, 255), width=1)
     for x in (2, w - 3): d.line([(x, 0), (x, h)], fill=(210, 230, 230, 255), width=4)  # foam line at the banks
-    return _t(im, 0.03, 4), s
+    a = np.asarray(im).astype(np.float32); a[..., :3] = cv2.GaussianBlur(a[..., :3], (0, 0), 1.2)    # no grit: it made dark dots on the water
+    return Tex(a.clip(0, 255).astype(np.uint8)), s
 
 
 def grass_tex(s=0.25, Wd=105.0, L=260.0):
@@ -148,15 +149,118 @@ def tree_sprite(seed=0):
 
 
 def splash_sprite():
-    im = rgba(1400, 1000); d = ImageDraw.Draw(im); r = np.random.default_rng(3)
-    for k in range(16):                                                                  # crown of white water
-        a = math.pi * (0.1 + 0.8 * k / 15); L_ = r.uniform(500, 900)
-        x1, y1 = 700 + math.cos(a) * L_ * 0.9, 980 - math.sin(a) * L_
-        d.line([(700, 980), (x1, y1)], fill=(236, 248, 250), width=int(r.uniform(50, 90)))
-        d.ellipse([x1 - 50, y1 - 50, x1 + 50, y1 + 50], fill=(250, 252, 252))
-    for _ in range(40):
-        x, y, rr = r.uniform(150, 1250), r.uniform(150, 800), r.uniform(15, 40); d.ellipse([x - rr, y - rr, x + rr, y + rr], fill=(220, 240, 245))
+    """Crown of water with shading + outline (v1 was a flat white fan): blue-green at the root, white at the tips."""
+    w, h = 1400, 1100; lay = np.zeros((h, w), np.float32); r = np.random.default_rng(3)
+    m = Image.new('L', (w, h), 0); d = ImageDraw.Draw(m)
+    for k in range(13):                                                                  # fingers of the crown
+        a = math.pi * (0.12 + 0.76 * k / 12) + r.uniform(-0.05, 0.05); L_ = r.uniform(520, 950)
+        x1, y1 = 700 + math.cos(a) * L_ * 0.75, 1060 - math.sin(a) * L_
+        wd = r.uniform(70, 120); d.polygon([(700 - wd, 1060), (700 + wd, 1060), (x1 + wd * 0.25, y1), (x1 - wd * 0.25, y1)], fill=255)
+        rr = wd * 0.45; d.ellipse([x1 - rr, y1 - rr, x1 + rr, y1 + rr], fill=255)
+        for j in range(3):                                                               # drops breaking off the tips
+            t_ = 1 + 0.12 * (j + 1); xd, yd = 700 + (x1 - 700) * t_, 1060 + (y1 - 1060) * t_; rd = rr * (0.5 - 0.12 * j)
+            d.ellipse([xd - rd, yd - rd, xd + rd, yd + rd], fill=255)
+    d.ellipse([260, 930, 1140, 1180], fill=255)                                          # foam skirt at the waterline
+    mk = np.asarray(m) > 0
+    yy = np.linspace(0, 1, h)[:, None] * np.ones((1, w)); t = np.clip((yy - 0.15) / 0.8, 0, 1)
+    top, root = np.asarray((255, 255, 255), np.float32), np.asarray((96, 186, 204), np.float32)
+    col = top * (1 - t[..., None] ** 1.5) + root * t[..., None] ** 1.5
+    sh = cv2.GaussianBlur(mk.astype(np.float32), (0, 0), 28)                             # soft inner shade = volume
+    col *= (0.82 + 0.18 * sh)[..., None]
+    col += 30 * np.clip(noise(h, w, 30, 5) - 0.5, 0, 1)[..., None]
+    a = np.zeros((h, w, 4), np.uint8); a[..., :3] = col.clip(0, 255); a[..., 3] = mk * 255
+    edge = cv2.dilate(mk.astype(np.uint8), np.ones((9, 9), np.uint8)).astype(bool) & ~mk
+    a[edge, :3] = (40, 96, 112); a[edge, 3] = 255                                        # Ricks-style outline
+    im = Image.fromarray(a); return spr(im)
+
+
+def foam_ring():
+    n = 512; yy, xx = np.mgrid[0:n, 0:n]; rr = np.hypot(xx - n / 2, yy - n / 2) / (n / 2)
+    al = np.clip(1 - np.abs(rr - 0.82) / 0.16, 0, 1) * (0.7 + 0.3 * noise(n, n, 10, 4)) + 0.25 * (rr < 0.78) * noise(n, n, 18, 9)
+    a = np.zeros((n, n, 4), np.uint8); a[..., :3] = (232, 246, 248); a[..., 3] = (np.clip(al, 0, 1) * (rr < 1) * 230).astype(np.uint8)
+    return Tex(a)
+
+
+def droplet():
+    im = rgba(60, 90); d = ImageDraw.Draw(im); d.polygon([(30, 4), (52, 56), (8, 56)], fill=(150, 210, 240, 255)); d.ellipse([8, 36, 52, 86], fill=(150, 210, 240, 255))
+    d.ellipse([18, 50, 28, 62], fill=(240, 250, 255, 255)); return spr(im)
+
+
+def horse_cart(k=0):
+    """Side view (facing +x): brown horse pulling a two-wheel farm cart. Plain wood, no writing. k = leg frame."""
+    im = rgba(2600, 1300); d = ImageDraw.Draw(im); OL = (34, 24, 20, 255); B = (140, 88, 52, 255); Bd = (104, 64, 38, 255)
+    # cart (left)
+    d.rectangle([80, 520, 1100, 840], fill=(168, 118, 70, 255), outline=OL, width=14)
+    for x in range(180, 1100, 160): d.line([(x, 530), (x, 830)], fill=(120, 80, 46, 255), width=10)
+    d.rectangle([60, 470, 1120, 530], fill=(130, 88, 52, 255), outline=OL, width=12)
+    for cx in (380, 820):
+        d.ellipse([cx - 230, 820 - 230, cx + 230, 820 + 230], fill=(120, 80, 46, 255), outline=OL, width=16); d.ellipse([cx - 175, 645, cx + 175, 995], fill=(0, 0, 0, 0))
+        for q in range(8):
+            a = q * math.pi / 4 + k * 0.4; d.line([(cx, 820), (cx + 190 * math.cos(a), 820 + 190 * math.sin(a))], fill=(96, 62, 36, 255), width=18)
+        d.ellipse([cx - 230, 590, cx + 230, 1050], outline=OL, width=16); d.ellipse([cx - 40, 780, cx + 40, 860], fill=(60, 60, 64, 255), outline=OL, width=8)
+    d.line([(1100, 700), (1560, 690)], fill=(110, 74, 44, 255), width=30)                 # shafts
+    # horse (right)
+    legs = ((1520, 1880), (1700, 2060)) if k == 0 else ((1580, 1960), (1640, 1990))
+    for i, (a_, b_) in enumerate(legs):
+        for x, sw in ((a_, -1), (b_, 1)):
+            off = (40 if k == 0 else -40) * sw * (1 if i == 0 else -1)
+            d.line([(x, 700), (x + off, 1180)], fill=Bd if i == 0 else B, width=70); d.rectangle([x + off - 42, 1170, x + off + 42, 1230], fill=OL)
+    d.ellipse([1430, 480, 2140, 820], fill=B, outline=OL, width=14)
+    d.polygon([(2000, 560), (2120, 520), (2260, 240), (2180, 200), (2060, 360), (1980, 480)], fill=B, outline=OL)
+    d.polygon([(2180, 190), (2420, 300), (2440, 380), (2380, 410), (2200, 330)], fill=B, outline=OL)
+    d.polygon([(2160, 180), (2200, 100), (2230, 190)], fill=B, outline=OL)               # ear
+    d.ellipse([2250, 240, 2290, 280], fill=OL); d.ellipse([2410, 340, 2430, 360], fill=OL)
+    for q in range(6): d.line([(2170 - q * 30, 210 + q * 45), (2120 - q * 30, 250 + q * 45)], fill=(60, 36, 24, 255), width=26)   # mane
+    d.line([(1440, 560), (1360, 760)], fill=(60, 36, 24, 255), width=44)                  # tail
+    d.line([(1560, 690), (1700, 560)], fill=(70, 46, 30, 255), width=16)                  # harness
     return spr(im)
+
+
+def swing_seat():
+    im = rgba(500, 90); d = ImageDraw.Draw(im); d.rectangle([4, 10, 496, 80], fill=(150, 104, 62, 255), outline=K, width=8); return spr(im)
+
+
+def blank_sign():
+    """Old iron warning plate on a post: plain cream board, red edge, NO words (user rule)."""
+    im = rgba(700, 1500); d = ImageDraw.Draw(im)
+    d.rectangle([310, 380, 390, 1500], fill=(46, 48, 54, 255), outline=K, width=8)
+    d.rounded_rectangle([40, 40, 660, 460], 30, fill=(236, 226, 196, 255), outline=K, width=12)
+    d.rounded_rectangle([80, 80, 620, 420], 20, outline=(176, 50, 44, 255), width=22)
+    for x, y in ((70, 70), (630, 70), (70, 430), (630, 430)): d.ellipse([x - 12, y - 12, x + 12, y + 12], fill=(90, 90, 96, 255))
+    return spr(im)
+
+
+_SWIM = {}
+
+
+def swimmer(F, costume, pose, P, bob=0.0):
+    """Soldier in the river: only head + shoulders above the water, a foam ring round him."""
+    sp, anc = S.milo_sprite(S.COST[costume], **pose); key = S.LAST_KEY[0]
+    if key not in _SWIM:
+        pm = sp.pyr[0].astype(np.float32); al = pm[..., 3:4] / 255; rgb = np.where(al > 0, pm[..., :3] / np.maximum(al, 1e-3), 0)
+        cut = int(sp.h * 0.5); arr = np.concatenate([rgb, pm[..., 3:4]], 2)[:cut].clip(0, 255).astype(np.uint8)
+        _SWIM[key] = (Tex(arr), (anc[0], cut))
+    t, a = _SWIM[key]; ref, _ = S.milo_sprite(S.COST[costume], hold='rifle', arm_r=(-75, 0.55, 0.25)); h = STAND * t.h / ref.h
+    r = 0.55; F.plane(T_['foam'], [P[0] - r, 0.02, P[2] - r], [2 * r / T_['foam'].w, 0, 0], [0, 0, 2 * r / T_['foam'].h])
+    F.billboard(t, a, [P[0], P[1] - 0.1 + bob, P[2]], h)
+
+
+def splash_fx(F, add, dist, t, P0):
+    """t = 0..1 through the splash: crown rises fast and sinks, foam ring spreads on the water."""
+    P0 = np.asarray(P0, float); r = 2.0 + 7.0 * t; ft = T_['foam']; g = max(0.0, 1.0 - 0.6 * t)
+    add(dist(P0) + 6, lambda F: F.plane(ft, P0 + [-r, 0.03, -r], [2 * r / ft.w, 0, 0], [0, 0, 2 * r / ft.h], gain=g))
+    hgt = 6.5 * math.sin(math.pi * min(1.0, t * 1.15)) ** 0.7
+    if hgt > 0.3:
+        sp_, an_ = T_['splash']; add(dist(P0) - 3, lambda F: F.billboard(sp_, an_, list(P0), hgt))
+
+
+def spray_dots(F, t, P0, n=500):
+    """Spray: droplets thrown up and falling back (ballistic), drawn after everything (they catch the light)."""
+    rr = np.random.default_rng(17); v = np.stack([rr.normal(0, 2.6, n), rr.uniform(3, 11, n), rr.normal(0, 2.0, n)], 1)
+    tau = t * 1.7 * rr.uniform(0.7, 1.1, n)[:, None]
+    P = np.asarray(P0, float) + v * tau + np.array([0, -4.9, 0]) * tau ** 2
+    ok = P[:, 1] > 0.05
+    if ok.any(): F.dots(P[ok], (0.95, 0.98, 1.0), 6.0, size=0.045)
 
 
 def pano_bridge(pw=2048, ph=1024):
@@ -175,6 +279,7 @@ def pano_bridge(pw=2048, ph=1024):
 
 
 # ------------------------------------------------------------------ geometry helpers
+BNC = [0.0, 0.0]                                  # current deck bounce: mode-1 and mode-2 amplitude in metres (set by render)
 XB = 3.0                                          # where the deck snaps: the far part swings down on this line
 
 
@@ -184,6 +289,7 @@ def ang(drop): return math.asin(min(1.0, (YD + 0.5) * drop / (X1 - XB)))
 def deck_pt(x, y, z, drop):
     """Point in deck space (x along span, y height above deck, z across) -> world. Near part sags a little,
     the far part (x > XB) swings down into the river as `drop` goes 0 -> 1."""
+    y = y + BNC[0] * math.sin(math.pi * min(max((x - X0) / (X1 - X0), 0), 1)) + BNC[1] * math.sin(2 * math.pi * min(max((x - X0) / (X1 - X0), 0), 1))   # deck bounce (mode 1 + 2)
     a0 = math.atan(0.5 * drop / (XB - X0))                                          # near part dips 0.5 m at the break
     def rot(px, py, ox, oy, a): dx, dy = px - ox, py - oy; return ox + dx * math.cos(a) + dy * math.sin(a), oy - dx * math.sin(a) + dy * math.cos(a)
     if x <= XB: X_, Y_ = rot(x, YD + y, X0, YD, a0)
@@ -235,8 +341,18 @@ def box(F, items, c, half, tex_x, tex_z, cam):
 STAND = 1.5
 
 
+_FXC = {}
+
+
 def person(F, costume, pose, P, cam, angle=0.0):
-    sp, anc = S.milo_sprite(S.COST[costume], **pose); ref, _ = S.milo_sprite(S.COST[costume], hold='rifle', arm_r=(-75, 0.55, 0.25))
+    pose = dict(pose); fx = tuple(pose.pop('fx', ()))
+    if fx:                                                                           # wink etc. drawn on the sprite (cockpit fx module)
+        import rio_3d_cockpit_fx as FX
+        S.milo_sprite(S.COST[costume], **pose); ck = (S.LAST_KEY[0], fx)
+        if ck not in _FXC: _FXC[ck] = FX.fx_sprite(S.COST[costume], pose, (1, 1, 1), fx)[:2]
+        sp, anc = _FXC[ck]
+    else: sp, anc = S.milo_sprite(S.COST[costume], **pose)
+    ref, _ = S.milo_sprite(S.COST[costume], hold='rifle', arm_r=(-75, 0.55, 0.25))
     h = STAND * sp.h / ref.h
     if P[1] > 0.3 and abs(angle) < 8: F.cast_shadow(sp, anc, list(P), h, sun=SHADOW_DIR, stretch=0.9, strength=0.42)   # long soft shadow on the deck
     F.billboard(sp, anc, list(P), h, angle=angle)
@@ -256,7 +372,11 @@ def troop(front=9.0, rows=18, gap=0.85, cols=(-1.35, -0.45, 0.45, 1.35), rio=(0,
 
 
 # ------------------------------------------------------------------ render
-def render(cam, drop=0.0, step=0, rio_pose=None, troops=None, splash=None, focus=10.0, ap=0.6):
+def render(cam, drop=0.0, step=0, rio_pose=None, troops=None, splash=None, focus=10.0, ap=0.6, bounce=(0.0, 0.0), glow=None,
+           extras=(), pose_fn=None, hide_chain=None, grade=True):
+    """bounce = (mode-1, mode-2) deck lift in metres; glow = wave position 0..1 along the deck (resonance glow) or None;
+    extras = [(world point, fn(F))] props sorted with everything else; pose_fn(sd) -> (pose, costume) overrides people."""
+    BNC[0], BNC[1] = bounce
     RL.CHARS.clear(); F = Frame(cam); F.sky(T_['day'], gain=0.98)
     t, s = T_['far']; F.plane(t, [-210, 40, -170], [s, 0, 0], [0, -s, 0], gain=0.95)
     t, s = T_['water']; F.plane(t, [-15.5, 0, -200], [s, 0, 0], [0, 0, s])
@@ -275,6 +395,8 @@ def render(cam, drop=0.0, step=0, rio_pose=None, troops=None, splash=None, focus
     for k, (tx, tz) in enumerate(((-24, -9), (-34, -4), (-22, -16), (23, -8), (30, -12), (36, -2), (-40, -2), (26, -20))):
         P = [tx, YD, tz]; add(dist(P), lambda F, P=P, k=k: F.billboard(*T_['tree%d' % (k % 3)], P, 6.5 + (k % 3)))
     deck = lambda x, y, z: deck_pt(x, y, z, drop)
+    cuts = [X0, XB, X1] if not any(bounce) else sorted(set([X0, XB, X1] + list(np.linspace(X0, X1, 13))))
+    segs = list(zip(cuts[:-1], cuts[1:]))
     far_z, near_z = (-ZW, ZW) if cam.C[2] > 0 else (ZW, -ZW)
     # deck = floor: drawn right after the far railing / chain, before anyone standing on it
     pre = []
@@ -283,11 +405,11 @@ def render(cam, drop=0.0, step=0, rio_pose=None, troops=None, splash=None, focus
         for xh in np.arange(X0 + 1.5, X1 - 1.0, 1.5):
             i = int(round((xh + TX) / (2 * TX) * 40)); top = P[min(40, max(0, i))]; bot = deck(xh, 0.0, z)
             pre.append(lambda F, A=top, B=bot: ribbon(F, T_['rod'], A, B, 0.06))
-        for a_, b_ in ((X0, XB), (XB, X1)):
+        for a_, b_ in segs:
             rt = T_['rail'][0]; k = (b_ - a_) / (X1 - X0)
             pre.append(lambda F, z=z, a_=a_, b_=b_, k=k: F.plane(T_['rail'][0], deck(a_, 1.15, z), (deck(b_, 1.15, z) - deck(a_, 1.15, z)) / (rt.w * k),
                                                          (deck(a_, 0, z) - deck(a_, 1.15, z)) / rt.h))
-    for a_, b_ in ((X0, XB), (XB, X1)):                                             # deck in two pieces (snaps at XB)
+    for a_, b_ in segs:                                                             # deck in pieces (snaps at XB; bends when it bounces)
         t, s = T_['plank']; k = (b_ - a_) / (X1 - X0); Od = deck(a_, 0, -ZW); Ux = (deck(b_, 0, -ZW) - Od) / (t.w * k); Vz = np.array([0, 0, 2 * ZW]) / t.h
         pre.append(lambda F, t=t, Od=Od, Ux=Ux, Vz=Vz: F.plane(t, Od, Ux, Vz))
         for zr in (-ZW, ZW):                                                            # railing shadows lying on the planks
@@ -298,11 +420,16 @@ def render(cam, drop=0.0, step=0, rio_pose=None, troops=None, splash=None, focus
             pre.append(lambda F, st_=st_, A0=A0, A1=A1, tip=tip, k2=k2: F.plane(st_, A0 + tip, (A1 - A0) / (st_.w * k2), -tip / st_.h))
         ft, fs = T_['fascia']; Of = deck(a_, 0.0, near_z); Uf = (deck(b_, 0.0, near_z) - Of) / (ft.w * k); Vf = (deck(a_, -0.5, near_z) - Of) / ft.h
         pre.append(lambda F, ft=ft, Of=Of, Uf=Uf, Vf=Vf: F.plane(ft, Of, Uf, Vf))
+    if glow is not None:                                                            # resonance: a warm glow running along the deck
+        for a_, b_ in segs:
+            xm = (a_ + b_) / 2; g_ = math.exp(-((xm - (X0 + glow * (X1 - X0))) / 4.0) ** 2) * 0.85 + 0.15
+            gt = T_['glow']; Og = deck(a_, 0.02, -ZW); Ug = (deck(b_, 0.02, -ZW) - Og) / gt.w; Vg = np.array([0, 0, 2 * ZW]) / gt.h
+            pre.append(lambda F, gt=gt, Og=Og, Ug=Ug, Vg=Vg, g_=g_: F.plane(gt, Og, Ug, Vg, gain=g_))
     deck_d = dist(deck(0, 0, 0)) + 40
     items.append((deck_d, lambda F: [fn(F) for fn in pre]))
     # near side: chain, hangers, railing, sorted with the soldiers
     P = chain_pts(near_z * 1.2, drop)
-    for A, B in zip(P[:-1], P[1:]): add(dist((A + B) / 2) - 0.2, lambda F, A=A, B=B: ribbon(F, T_['chain'], A, B, 0.32))
+    for A, B in ([] if hide_chain else zip(P[:-1], P[1:])): add(dist((A + B) / 2) - 0.2, lambda F, A=A, B=B: ribbon(F, T_['chain'], A, B, 0.32))
     for xh in np.arange(X0 + 1.5, X1 - 1.0, 1.5):
         i = int(round((xh + TX) / (2 * TX) * 40)); top = P[min(40, max(0, i))]; bot = deck(xh, 0.0, near_z)
         add(dist(bot) - 0.3, lambda F, A=top, B=bot: ribbon(F, T_['rod'], A, B, 0.06))
@@ -317,13 +444,17 @@ def render(cam, drop=0.0, step=0, rio_pose=None, troops=None, splash=None, focus
             tumble = -rr.uniform(0, 22) * min(1, drop * 2) * (0.3 + 0.7 * (sd['x'] > XB))
         if sd['rio']: pose, cost = (rio_pose or MARCH[step % 2]), 'Rifleman'
         else: pose, cost = (SCARED[(sd['row'] + step) % 2] if drop > 0.05 else MARCH[(sd['row'] + step) % 2]), 'Soldier'
-        bob = 0.04 * ((sd['row'] + step) % 2) if drop == 0 else 0.0
+        if pose_fn: pose, cost = pose_fn(sd, pose, cost)
+        bob = 0.04 * ((sd['row'] + sd.get('ph', 0) + step) % 2) if drop == 0 else 0.0
         P = P + np.array([0, bob, 0])
         add(dist(P), lambda F, P=P, pose=pose, cost=cost, an=-(math.degrees(ang(drop)) if sd['x'] > XB else 0.5 * drop) + tumble: person(F, cost, pose, P, cam, an))
     if splash:
-        sp_, an_ = T_['splash']; Ps = [X1 - 0.5, 0.0, 0.0]; add(dist(Ps) - 3, lambda F: F.billboard(sp_, an_, Ps, 6.0 * splash))
+        splash_fx(F, add, dist, splash, [X1 - 1.5, 0.0, 0.0])
+    for P_, fn in extras: add(dist(P_), fn)
     for _, fn in sorted(items, key=lambda it: -it[0]): fn(F)
+    if splash: spray_dots(F, splash, [X1 - 1.5, 0.0, 0.0])
     x = F.post(focus, ap, fog_col=(0.7, 0.8, 0.92), fog_d=220, fog_max=0.3)
+    if not grade: return x
     sky_m = ~np.isfinite(F.z)
     x = np.where(sky_m[..., None], x, x * WARM)                                         # warm sunlight on everything lit
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); sx, sy = -0.1 * W, -0.06 * H      # soft sun glow from the top-left corner (no beams)
@@ -345,6 +476,9 @@ def build():
     rs = np.asarray(T_['rail'][0].pyr[0]).copy(); rs[..., :3] = (20, 14, 40); rs[..., 3] = (rs[..., 3] * 0.32).astype(np.uint8); T_['rail_sh'] = Tex(rs)
     ts = np.zeros((64, 64, 4), np.uint8); ts[..., :3] = (20, 14, 40); ts[..., 3] = 80; T_['tower_sh'] = Tex(ts)
     T_['chain'] = chain_tex(); T_['rod'] = rod_tex(); T_['splash'] = splash_sprite()
+    gl = np.zeros((32, 256, 4), np.uint8); gl[..., :3] = (255, 200, 80); gl[..., 3] = (225 * np.sin(np.linspace(0, np.pi, 32)) ** 0.6)[:, None].astype(np.uint8); T_['glow'] = Tex(gl)
+    T_['foam'] = foam_ring(); T_['horse'] = [horse_cart(k) for k in range(2)]; T_['seat'] = swing_seat(); T_['sign'] = blank_sign()
+    T_['dropl'] = droplet()
     for k in range(3): T_['tree%d' % k] = tree_sprite(k)
 
 
