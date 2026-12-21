@@ -149,6 +149,17 @@ def detail(d, X, ty0, hip, D, c):
             d.polygon([(wx, wy), (wx + s * D * 0.1, wy - D * 0.03), (wx + s * D * 0.085, wy + D * 0.005), (wx + s * D * 0.06, wy + D * 0.02)], fill=gold, outline=dk(gold, 0.6))
         d.ellipse([wx - D * 0.022, wy - D * 0.022, wx + D * 0.022, wy + D * 0.022], fill=gold, outline=dk(gold, 0.6), width=2)
         d.rectangle([X + D * 0.13, ty0 + h * 0.4, X + D * 0.27, ty0 + h * 0.4 + D * 0.03], fill=dk(main, 0.75))     # breast-pocket welt
+    if kind == 'attendant':                   # cabin crew: navy jacket, red neck scarf, one row of gold buttons (no badge, no letters)
+        lw = max(2, int(D * 0.012)); gold = (232, 190, 84); trou = c.get('trousers', (30, 36, 62)); hem = ty0 + h * 0.8; red = c.get('scarf', (190, 40, 48))
+        d.rectangle([0, hem, 99999, hip + D], fill=trou); d.line([(0, hem), (99999, hem)], fill=dk(main, 0.6), width=lw * 2)
+        d.polygon([(X - D * 0.16, ty0), (X, ty0 + h * 0.36), (X + D * 0.16, ty0)], fill=sec, outline=K)
+        for s in (-1, 1): d.polygon([(X + s * D * 0.15, ty0), (X + s * D * 0.02, ty0 + h * 0.38), (X + s * D * 0.1, ty0 + h * 0.18), (X + s * D * 0.27, ty0)], fill=dk(main, 0.7), outline=K)
+        ky = ty0 + D * 0.2                                                                                              # scarf knot + two tails
+        d.polygon([(X - D * 0.12, ky - D * 0.06), (X + D * 0.12, ky - D * 0.06), (X, ky + D * 0.04)], fill=red, outline=K)
+        d.polygon([(X - D * 0.01, ky), (X - D * 0.13, ky + D * 0.2), (X - D * 0.04, ky + D * 0.21)], fill=red, outline=K)
+        d.polygon([(X + D * 0.01, ky), (X + D * 0.11, ky + D * 0.17), (X + D * 0.03, ky + D * 0.2)], fill=dk(red, 0.85), outline=K)
+        d.ellipse([X - D * 0.04, ky - D * 0.05, X + D * 0.04, ky + D * 0.03], fill=dk(red, 0.8), outline=K, width=2)
+        for t in (0.5, 0.62, 0.74): d.ellipse([X - D * 0.025, ty0 + h * t - D * 0.025, X + D * 0.025, ty0 + h * t + D * 0.025], fill=gold, outline=K, width=2)
 
 
 # ---------- hats on the dome ----------
@@ -193,6 +204,17 @@ def hat(d, X, top, D, kind, c):
         d.arc([X - D * 0.3, top + D * 0.14, X + D * 0.3, top + D * 0.29], 20, 160, fill=(110, 110, 130), width=max(2, ol // 2))   # shine on the peak
         d.ellipse([X - D * 0.07, top - D * 0.04, X + D * 0.07, top + D * 0.1], fill=gold, outline=K, width=max(2, ol // 2))       # plain badge
         for s in (-1, 1): d.polygon([(X + s * D * 0.07, top + D * 0.03), (X + s * D * 0.17, top - D * 0.01), (X + s * D * 0.15, top + D * 0.05)], fill=gold, outline=K)
+    if kind == 'crew':                        # dark brown bob (one shape: crown + straight sides to the jaw) + small navy pillbox hat
+        hc = c.get('hair', (58, 38, 30)); cy = top + DOME[2] * D
+        pts = hs.outline(X, cy, D, DOME); up = [(x, y) for x, y in pts if y < cy - 0.02 * D]
+        up.sort(key=lambda p: math.atan2(p[1] - cy, p[0] - X))                           # left -> over the top -> right
+        xl, xr = min(p[0] for p in up), max(p[0] for p in up)
+        hair = [(xl - 0.04 * D, cy + 0.36 * D)] + up + [(xr + 0.04 * D, cy + 0.36 * D), (X + 0.36 * D, cy + 0.33 * D), (X + 0.35 * D, cy - 0.1 * D),
+                (X + 0.12 * D, cy - 0.24 * D), (X - 0.2 * D, cy - 0.2 * D), (X - 0.35 * D, cy - 0.1 * D), (X - 0.36 * D, cy + 0.33 * D)]
+        d.polygon(hair, fill=hc); d.line(hair + [hair[0]], fill=K, width=ol, joint='curve')
+        d.line([(X + 0.12 * D, cy - 0.24 * D), (X + 0.02 * D, cy - 0.4 * D)], fill=dk(hc, 0.7), width=max(2, ol // 2))   # parting
+        d.rounded_rectangle([X - 0.24 * D, top - 0.12 * D, X + 0.14 * D, top + 0.08 * D], 0.05 * D, fill=col, outline=K, width=ol)
+        d.rectangle([X - 0.24 * D, top + 0.0 * D, X + 0.14 * D, top + 0.05 * D], fill=c.get('scarf', (190, 40, 48)))
     if kind == 'spiky': spiky_hair(d, X, top, D, c)
     if kind == 'beanie':
         d.chord([X - D * 0.42, top - D * 0.04, X + D * 0.42, top + D * 0.5], 180, 360, fill=col, outline=K, width=ol)
@@ -257,6 +279,7 @@ COSTUMES = [  # story role, main, secondary, detail, hat
     dict(name='Wanderer', main=(50, 74, 96), sec=(240, 232, 212), sash=(130, 42, 50), trousers=(46, 44, 54), detail='wanderer', hat='spiky', hair_col=(96, 168, 92), story='main look: adventure, any story'),
     dict(name='Captain', main=(14, 44, 82), sec=(244, 244, 240), tie=(24, 24, 32), trousers=(30, 36, 62), detail='pilot', stripes=4, hat='pilotcap', hat_col=(14, 44, 82), hair_col=(96, 168, 92), story='planes, pilots, airports'),
     dict(name='Co-pilot', main=(14, 44, 82), sec=(244, 244, 240), tie=(24, 24, 32), trousers=(30, 36, 62), detail='pilot', stripes=3, hat='pilotcap', hat_col=(14, 44, 82), story='second pilot (extra)'),
+    dict(name='Attendant', main=(14, 44, 82), sec=(244, 244, 240), trousers=(30, 36, 62), scarf=(190, 40, 48), detail='attendant', hat='crew', hat_col=(14, 44, 82), hair=(58, 38, 30), story='cabin crew (extra)'),
     dict(name='Everyday', main=(70, 104, 148), sec=(232, 228, 218), trousers=(72, 68, 80), detail='casual', hat=None, hair_col=(96, 168, 92), story='daily-life facts'),
 ]
 

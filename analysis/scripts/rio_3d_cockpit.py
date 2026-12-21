@@ -259,7 +259,7 @@ def person(F, costume, pose, P, cam, light=(1, 1, 1)):
 PROPS = []
 
 
-def render(cam, rio, cop, view='inside', focus=2.0, ap=1.2, glow=1.0, tilt=0.0):
+def render(cam, rio, cop, view='inside', focus=2.0, ap=1.2, glow=1.0, tilt=0.0, extra=None):
     PROPS.clear(); F = Frame(cam); F.sky(T_['pano_r'] if view == 'front' else T_['pano'], gain=0.88)   # front views look back (-z): seam turned away
     # cabin box (drawn far -> near is handled by painter order below)
     planes = []
@@ -285,6 +285,8 @@ def render(cam, rio, cop, view='inside', focus=2.0, ap=1.2, glow=1.0, tilt=0.0):
         add(Ps, lambda F, Ps=Ps: F.billboard(T_['seat'][0], T_['seat'][1], list(Ps), 1.3))
         if pose is not None: add(P, lambda F, P=P, cost=cost, pose=pose: person(F, cost, pose, P, cam, light_in))
         Pk = np.array([sx + np.sign(sx) * 0.42, 0.55, 0.15]); add(Pk, lambda F, Pk=Pk: F.billboard(T_['stick'][0], T_['stick'][1], list(Pk), 0.22))   # side-stick by the outer arm rest
+    if extra:                                                                                         # someone standing in the cockpit (flight attendant)
+        ec, ep, eP = extra; add(eP, lambda F: person(F, ec, ep, np.asarray(eP, float), cam, light_in))
     add([0, 0, 0.45], lambda F: F.billboard(T_['ped'][0], T_['ped'][1], [0, 0, 0.45], 0.62))
     add([0.12, 0.6, 0.3], lambda F: F.billboard(T_['cup'][0], T_['cup'][1], [0.12, 0.6, 0.3], 0.12))
     for P, fn in sorted(items, key=lambda it: -np.linalg.norm(it[0] - cam.C)): fn(F)
