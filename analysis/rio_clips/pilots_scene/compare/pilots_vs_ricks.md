@@ -1,0 +1,38 @@
+# Pilots' meal stills vs Ricks Clips (14 hits, 295 shot frames)
+
+All 17 stills (16 shots, shot 16 split into 16a eat + 16b wink) measured with `tool/frame_check.py`, against the p10-p90 range of the middle frame of every shot in the 14 hits.
+
+| Check | Ricks median | Ricks range | Ours median | Ours inside |
+|---|---|---|---|---|
+| Brightness L | 49.7 | 27-66 | 56.5 | 12/17 |
+| Contrast (L std) | 21.3 | 15-27 | 26.9 | 6/17 |
+| **Saturation %** | **47.4** | **30-64** | **21.4** | **2/17** |
+| Main colour share | 0.50 | 0.39-0.63 | 0.51 | 11/17 |
+| Black level | 7.2 | 1-16 | 4.0 | 16/17 |
+| Clipped white % | 0.2 | 0-2.7 | 0.3 | 13/17 |
+| Smooth gradients | 0.47 | 0.39-0.57 | 0.53 | 10/17 |
+| Hard edges | 0.07 | 0.03-0.17 | 0.06 | 15/17 |
+| Highlight warmth | 5.3 | -12-26 | 1.0 | 17/17 |
+| Shadow warmth | -6.6 | -26-8 | -12.7 | 17/17 |
+| Vignette | -14.6 | -36-3 | -9.1 | 13/17 |
+| Grain | 0.82 | 0.5-1.4 | 0.59 | 13/17 |
+
+## What is close
+- Black lines, edges, white face, highlight/shadow warmth, grain: inside Ricks range on almost every still.
+- Uniform navy, food colours, expressions (grin, teeth, sweat, wink) read clearly.
+- Shot length plan (avg 1.63 s) is near Ricks (avg ~2.0 s, median ~1.7 s).
+
+## Biggest gaps (by size)
+1. **Colour is too grey.** Saturation 21% vs Ricks 47%. Only 2/17 stills inside. Cockpit walls are flat grey/beige; Ricks sets are full of strong colour (red, blue, orange, teal).
+2. **Characters too big in frame.** Most of our shots are chest-up close-ups that fill 60-70% of the frame. Ricks mostly shows the character smaller inside a detailed place (medium/wide), and saves close-ups for reactions.
+3. **Sets look empty / flat.** Ricks rooms are deep 3D with lots of props and strong directional light (sun beams, lamp pools, coloured light). Our cockpit back wall is plain grey with a beige door.
+4. **Too much contrast** in cockpit close-ups (27 vs 21): black outlines + navy uniform on a light grey wall.
+5. **Sky/outside shots blow out** (shots 2 and 5): 35-42% clipped white, brightness 90. Ricks skies are deep blue with clouds, never white.
+6. **Outside nose shots (1, 3, 16b)**: half the frame is a blank white fuselage.
+
+## Suggested fixes (not done yet)
+- Re-colour the cockpit: deep blue-teal panels, warm orange seat leather, coloured screens glowing, sun beam through the window; target saturation 40-50%.
+- Pull the camera back on 6-8 shots so the whole cockpit shows; keep close-ups only for 10, 12, 16b.
+- Fill the back wall with props: circuit-breaker panels, coloured lights, headsets, a cap hook, coffee cups.
+- Skies: deeper blue, lower exposure, clouds with shading (target clipped white < 3%).
+- Outside nose: fill with sky and a bigger part of the plane, less flat white.

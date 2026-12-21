@@ -138,6 +138,37 @@ def alarm_light(img, strength=1.0):
     return np.asarray(o)
 
 
+
+def trays_apart():
+    """Shot 4 'never allowed to eat the same meal': top view, a hand slides the chicken tray and the pasta tray apart."""
+    import rio_3d_galley as G, food, scene_builder as sb
+    BG = np.zeros((H, W, 3), np.float32); BG[:] = np.asarray(G.STEEL, np.float32) / 255
+    BG *= (0.96 + 0.05 * G.noise(H, W, 60, 5)[..., None])
+    for y in range(0, H, 240): cv2.line(BG, (0, y), (W, y), (0.62, 0.64, 0.7), 3)
+    im = Image.fromarray((BG * 255).astype(np.uint8)).convert('RGBA')
+    spots = [('chicken', (-70, 150), -6), ('pasta', (250, 1130), 5)]
+    for kind, (x, y), ang in spots:
+        pimg = food.plate_img(kind, 900, 640).rotate(ang, expand=True, resample=Image.BICUBIC)
+        sh = np.zeros((H, W), np.float32); pa = np.asarray(pimg)[..., 3].astype(np.float32) / 255     # drop shadow = the tray's own shape, offset
+        y0, x0 = y + 35, x + 25; ys, xs = slice(max(y0, 0), min(y0 + pa.shape[0], H)), slice(max(x0, 0), min(x0 + pa.shape[1], W))
+        sh[ys, xs] = pa[ys.start - y0: ys.stop - y0, xs.start - x0: xs.stop - x0]
+        sh = cv2.GaussianBlur(sh, (0, 0), 18) * 0.35; base = np.asarray(im).astype(np.float32); base[..., :3] *= (1 - sh[..., None])
+        im = Image.fromarray(base.astype(np.uint8)); im.alpha_composite(pimg, (x, y))
+    d = ImageDraw.Draw(im)
+    for k in range(4):                                                 # motion lines: trays pushed away from each other
+        yy = 330 + k * 90; d.line([(880 + k * 18, yy), (1060, yy - 30)], fill=(255, 255, 255), width=10)
+        yy = 1290 + k * 90; d.line([(40, yy + 30), (230 - k * 18, yy)], fill=(255, 255, 255), width=10)
+    # the attendant's arm from the top-right edge, black stick arm + navy cuff, hand on the pasta tray
+    hx, hy = 1000, 1450
+    d.line([(1100, 1120), (hx, hy)], fill=K, width=46)
+    cx, cy = 1075, 1180; d.polygon([(cx - 70, cy - 30), (cx + 40, cy - 120), (cx + 110, cy - 30), (cx, cy + 60)], fill=(14, 44, 82), outline=K)
+    d.line([(cx - 55, cy - 20), (cx + 10, cy + 45)], fill=(212, 170, 60), width=12)
+    d.ellipse([hx - 52, hy - 52, hx + 52, hy + 52], fill=K)
+    x = np.asarray(im.convert('RGB')).astype(np.float32) / 255
+    y = sb.finish(x, bloom=0.25, vig=0.2, warm=0.04, cool=0.0, grain=0.6)
+    return (np.clip(y, 0, 1) * 255).astype(np.uint8) if y.max() <= 1.5 else np.clip(y, 0, 255).astype(np.uint8)
+
+
 SIT = CP.SIT_ARMS
 SHOTS = {
     # shot 11 'Imagine the chicken was bad': Rio holds the tray, chicken turned olive, stink lines, a fly
@@ -157,6 +188,14 @@ SHOTS = {
     'E9_both_sick_alarm': dict(cam=Cam([0.0, 1.25, 4.0], [0.0, 1.15, 0.0], 0, 36), view='front', focus=4.0, ap=0.3, glow=0.0, post_tilt=9.0, alarm=True,
                                rio=dict(legs='sit', eyes='closed', mouth='wide', arm_l=(-100, 0.75, 0.1), arm_r=(-80, 0.75, 0.1)),
                                cop=dict(legs='sit', eyes='closed', mouth='teeth', arm_l=(-100, 0.75, 0.1), arm_r=(-80, 0.75, 0.1))),
+    # shot 9 'and the co-pilot gets the pasta': co-pilot holds the pasta tray, happy
+    'E11_copilot_pasta_tray': dict(cam=Cam([0.38, 1.38, 1.3], [0.48, 1.1, 0.0], 0, 50), view='reverse', focus=1.3, ap=1.4,
+                                   rio=dict(legs='sit', eyes='open', mouth='line', look=0.6, **SIT),
+                                   cop=dict(legs='sit', eyes='happy', mouth='grin', brow=0.1, hold='tray_pasta', arm_l=(-30, 0.55, 0.3), arm_r=(-150, 0.55, 0.3))),
+    # shot 16a 'Some even make them eat at different times': co-pilot eats pasta with a fork while Rio flies
+    'E12_copilot_eats_pasta': dict(cam=Cam([0.4, 1.3, 1.35], [0.48, 1.12, 0.0], 0, 54), view='reverse', focus=1.35, ap=1.8,
+                                   rio=dict(legs='sit', eyes='open', mouth='line', look=0.3, **SIT),
+                                   cop=dict(legs='sit', eyes='happy', mouth='O', hold='fork_eat', arm_l=(-112, 0.72, 0.22), arm_r=(35, 0.42, 0.6))),
     # shot 16 'Just in case': co-pilot eats his pasta while Rio flies and winks at the camera
     'E10_wink_ending': dict(cam=Cam([-0.3, 1.25, 3.2], [-0.36, 1.2, 0.0], 0, 30), view='front', focus=4.0, ap=0.3,
                             rio=dict(legs='sit', eyes='open', mouth='smirk', brows='one_up', fx=('wink',), **SIT),
@@ -167,7 +206,9 @@ SHOTS = {
 if __name__ == '__main__':
     out = sys.argv[1] if len(sys.argv) > 1 else '.'; os.makedirs(out, exist_ok=True)
     CP.build(); ims = []
-    for name in sys.argv[2:] or list(SHOTS):
+    for name in sys.argv[2:] or list(SHOTS) + ['E13_trays_apart']:
+        if name == 'E13_trays_apart':
+            img = trays_apart(); cv2.imwrite(os.path.join(out, name + '.jpg'), cv2.cvtColor(img, cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 92]); ims.append(img); print(name); continue
         sh = SHOTS[name]
         img = CP.render(sh['cam'], sh['rio'], sh['cop'], sh['view'], sh['focus'], sh['ap'], sh.get('glow', 1.0), sh.get('tilt', 0.0))
         if img.dtype != np.uint8: img = (np.clip(img, 0, 1) * 255).astype(np.uint8) if img.max() <= 1.5 else np.clip(img, 0, 255).astype(np.uint8)

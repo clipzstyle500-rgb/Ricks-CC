@@ -484,6 +484,12 @@ def draw_hold(im, hands, D, hold):
         d.line([(rx, ry), (rx + D * 0.04, ry - D * 0.34)], fill=(200, 204, 214), width=int(D * 0.03))
         for k in (-1, 0, 1): d.line([(rx + D * 0.04 + k * D * 0.03, ry - D * 0.34), (rx + D * 0.04 + k * D * 0.03, ry - D * 0.44)], fill=(200, 204, 214), width=int(D * 0.018))
         d.ellipse([rx - D * 0.04, ry - D * 0.5, rx + D * 0.12, ry - D * 0.38], fill=(246, 206, 110), outline=K, width=2)    # twirl of pasta
+    if hold == 'fork_eat':                                                                                          # fork tipped in toward the mouth, pasta twirl on the end
+        ex, ey = rx - D * 0.6, ry - D * 0.1; C = (200, 204, 214)
+        d.line([(rx, ry), (ex, ey)], fill=K, width=int(D * 0.045)); d.line([(rx, ry), (ex, ey)], fill=C, width=int(D * 0.026))
+        d.ellipse([ex - D * 0.09, ey - D * 0.07, ex + D * 0.07, ey + D * 0.07], fill=(236, 196, 104), outline=K, width=3)
+        for k in range(3): d.arc([ex - D * 0.07 + k * 6, ey - D * 0.05, ex + D * 0.05 - k * 6, ey + D * 0.05], 200, 340, fill=(196, 150, 70), width=3)
+        d.ellipse([ex - D * 0.02, ey - D * 0.02, ex + D * 0.03, ey + D * 0.03], fill=(200, 52, 40))
     if hold == 'thumb':                                                                                             # thumbs up: wide fist with finger creases, thumb up on the side
         r = D * 0.085; G = (96, 96, 104)
         d.rounded_rectangle([rx - r * 1.05, ry - r * 0.7, rx + r * 1.05, ry + r * 0.9], radius=int(r * 0.45), fill=K)
