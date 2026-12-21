@@ -44,7 +44,7 @@ def _cdf_map(x, src_q, dst_q):
     return np.interp(x, src_q, dst_q)
 
 
-def apply(rgb8, k_L=0.9, k_C=0.85, protect=None):
+def apply(rgb8, k_L=0.75, k_C=0.85, protect=None):
     """rgb8: HxWx3 uint8 RGB. Returns uint8 RGB."""
     global _R
     if _R is None: _R = json.load(open(REF))
@@ -98,4 +98,5 @@ def u8(img):
     """Last step of every scene script: any float/uint8 RGB frame -> Ricks colour-matched uint8 RGB."""
     img = np.asarray(img)
     if img.dtype != np.uint8: img = (np.clip(img, 0, 1) * 255).astype(np.uint8) if img.max() <= 1.5 else np.clip(img, 0, 255).astype(np.uint8)
-    return apply(img)
+    import ricks_light
+    return ricks_light.apply(apply(img))

@@ -269,7 +269,7 @@ def person(F, costume, pose, P, cam, light=(1, 1, 1)):
     """Pilot on a seat. Sprite height is scaled from the standing one so sitting keeps the same body size."""
     spr, anc = S.milo_sprite(S.COST[costume], light=light, **pose); key = S.LAST_KEY[0]
     ref, _ = S.milo_sprite(S.COST[costume], light=light)
-    F.billboard(spr, anc, list(P), STAND_H * spr.h / ref.h)
+    F.billboard(spr, anc, list(P), STAND_H * spr.h / ref.h); __import__('ricks_light').add_char(spr, anc, P, STAND_H * spr.h / ref.h, cam)
     if key in S.PROP_MASK: PROPS.append((S.PROP_MASK[key], anc, list(P), STAND_H * spr.h / ref.h))
 
 

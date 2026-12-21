@@ -105,7 +105,7 @@ def person(F, costume, pose, P, cam, light=(1, 1, 1)):
     ref, _ = S.milo_sprite(S.COST[costume], light=light)
     t, anc, mt = fx_sprite(S.COST[costume], pose, light, fx)
     h = CP.STAND_H * t.h / ref.h
-    F.billboard(t, anc, list(P), h)
+    F.billboard(t, anc, list(P), h); __import__('ricks_light').add_char(t, anc, P, h, cam)
     if mt is not None: CP.PROPS.append((mt, anc, list(P), h))
 
 
@@ -212,7 +212,7 @@ if __name__ == '__main__':
         if img.dtype != np.uint8: img = (np.clip(img, 0, 1) * 255).astype(np.uint8) if img.max() <= 1.5 else np.clip(img, 0, 255).astype(np.uint8)
         if sh.get('post_tilt'):                                  # tilt the finished frame (in-render tilt left ghost hair/hats from the colour keeps)
             M = cv2.getRotationMatrix2D((W / 2, H / 2), sh['post_tilt'], 1.14); img = cv2.warpAffine(img, M, (W, H), borderMode=cv2.BORDER_REFLECT)
-        if sh.get('alarm'): img = alarm_light(img, 0.8)
+        if sh.get('alarm'): img = alarm_light(img, 0.8); __import__('ricks_light').OFF[0] = True
         img = __import__('ricks_match').u8(img); cv2.imwrite(os.path.join(out, name + '.jpg'), cv2.cvtColor(img, cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 92]); ims.append(img); print(name, flush=True)
     if len(ims) > 1:
         sheet = np.hstack([cv2.resize(i, (540, 960), interpolation=cv2.INTER_AREA) for i in ims])
