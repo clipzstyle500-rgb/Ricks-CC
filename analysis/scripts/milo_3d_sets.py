@@ -403,6 +403,14 @@ def cabin_tex(s=0.01):
     return Tex(grit(a.astype(np.uint8), 0.12, 51))
 
 
+def face_keep(before, after, k=1.0):
+    """Hits keep faces bright cream under any scene grade (face L 86-97): bright, low-colour pixels keep most of their ungraded colour."""
+    Y = before.mean(2, keepdims=True); ch = before.max(2, keepdims=True) - before.min(2, keepdims=True)
+    m = np.clip((Y - 0.72) / 0.12, 0, 1) * np.clip((0.2 - ch) / 0.1, 0, 1) * k
+    m = cv2.GaussianBlur(m[..., 0], (0, 0), 1.5)[..., None]
+    return after * (1 - m) + before * m
+
+
 def contact_tex():
     t = np.zeros((200, 400), np.float32); cv2.ellipse(t, (200, 100), (150, 60), 0, 0, 360, 1, -1); t = cv2.GaussianBlur(t, (0, 0), 25)
     return Tex(np.dstack([np.zeros((200, 400, 3), np.uint8), (t * 150).astype(np.uint8)]))
@@ -411,6 +419,9 @@ def contact_tex():
 # =================================================================== Milo cut-out (animated)
 MILO_D = 560
 _cache = {}
+
+
+FACE_WHITE = (255, 255, 254)   # pass 29: user asked for a white face like the hits (their face L 86-97, near white)
 
 
 def milo_sprite(costume, eyes='open', mouth='line', look=0.0, slide=0.0, tilt=0.0, brow=0.0, brows='flat',
@@ -426,13 +437,13 @@ def milo_sprite(costume, eyes='open', mouth='line', look=0.0, slide=0.0, tilt=0.
     try: wd.milo(im, X, Fy, D, costume, arm_l=arm_l, arm_r=arm_r)
     finally: hs.draw_head, wd.hat = keep_h, keep_hat
     _, _, _, head_bot = wd.torso_pts(X, Fy, D)
-    L, neck = ma.head_layer(D, dict(eyes=eyes, mouth=mouth, look=look, slide=slide, tilt=tilt, brow=brow, brows=brows), c=costume)
+    L, neck = ma.head_layer(D, dict(eyes=eyes, mouth=mouth, look=look, slide=slide, tilt=tilt, brow=brow, brows=brows), c=costume, fill=FACE_WHITE)
     im.alpha_composite(L, (int(X - neck[0]), int(head_bot - neck[1] + D * 0.04)))
     a = np.asarray(im).astype(np.float32)
     # soft 3D shading as on the hits' faces/clothes: darker toward the edges and on the shadow side, never flat
     al = (a[..., 3] > 128).astype(np.uint8)
     dist = cv2.distanceTransform(al, cv2.DIST_L2, 5)
-    sh = 1 - 0.16 * np.exp(-dist / (0.07 * D))
+    sh = 1 - 0.1 * np.exp(-dist / (0.05 * D))
     xs = (np.arange(a.shape[1]) - X) / (D * 0.6)
     sh *= (1 - 0.07 * np.clip(xs * side, 0, 1.5))[None, :]
     a[..., :3] *= sh[..., None]

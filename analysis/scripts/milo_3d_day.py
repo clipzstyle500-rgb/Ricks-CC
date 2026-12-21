@@ -13,6 +13,7 @@ The car is a classic rear-engine sports coupe in the 911 style (round lamps, fas
 import math, os, sys
 import numpy as np, cv2
 from PIL import Image, ImageDraw
+ImageDraw.ImageDraw.text = lambda *a, **k: None          # pass 29: no words / names on anything (user rule)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cam3d
 from cam3d import Cam, Frame, Tex, W, H
@@ -92,7 +93,7 @@ def car_front(col=RED, dk=RED_D, lt=RED_L):
 
 # ---------------------------------------------------------------- day set textures
 DAY = dict(x=6.0, z0=-14.0, z1=40.0, s=0.005)
-PASTEL = [(244, 170, 150), (150, 205, 200), (250, 214, 120), (190, 170, 230), (240, 150, 190), (160, 200, 150), (255, 190, 110)]
+PASTEL = [(236, 168, 136), (240, 206, 150), (206, 120, 96), (130, 180, 176), (244, 188, 146), (222, 146, 118)]   # pass 29: 2 families (warm + one teal), like the hits
 SIGNS_DAY = ['GARAGE', 'GELATO', 'CAFE', 'SURF', 'PARTS', 'FLOWERS', 'RADIO']
 
 
@@ -274,7 +275,7 @@ def render_day(cam, milo, car='side', car_pos=None, focus=4.0, ap=1.5, extras=Tr
     cp = CAR_C if car_pos is None else np.asarray(car_pos, float)
     tex, anc, ln = (CAR_S[0], CAR_S[1], 1.3) if car == 'side' else (CAR_F[0], CAR_F[1], 1.3)
     add(cp, lambda F: (F.decal(S.contact_tex(), cp + [0, 0, 0.1], 4.6 if car == 'side' else 2.0), F.billboard(tex, anc, list(cp), ln)))
-    spr, anc_m = S.milo_sprite(S.COST['Everyday Milo'], light=(0.97, 0.93, 0.89), **milo)
+    spr, anc_m = S.milo_sprite(S.COST['Everyday'], light=(1.0, 0.98, 0.96), **milo)
     add(MILO_C, lambda F: (F.decal(S.contact_tex(), MILO_C + [0, 0, 0.05], 0.95), F.billboard(spr, anc_m, list(MILO_C), 1.75)))
     if sweat_on: add(MILO_C + [0.3, 1.45, -0.1], lambda F: F.billboard(SWEAT[0], SWEAT[1], list(MILO_C + [0.3, 1.45, -0.1]), 0.13))
     for P, fn in sorted(items, key=lambda it: -np.linalg.norm(it[0] - cam.C)): fn(F)
@@ -283,7 +284,10 @@ def render_day(cam, milo, car='side', car_pos=None, focus=4.0, ap=1.5, extras=Tr
     x = F.post(focus, ap, fog_col=(0.75, 0.82, 0.92), fog_d=90, fog_max=0.35)
     x = sun_flare(x, cam, SUN, flare)
     if speed: x = speed_lines(x, amt=speed)
-    Y = x.mean(2, keepdims=True); x = Y + (x - Y) * 1.3
+    x0 = x.copy(); Y = x.mean(2, keepdims=True); t = np.clip(Y / 0.9, 0, 1)                      # pass 29: hits grade every scene (warm lights, cool shade)
+    x = x * (np.asarray((0.86, 0.93, 1.08), np.float32) * (1 - t) + np.asarray((1.07, 0.97, 0.82), np.float32) * t) * 0.92
+    Y = x.mean(2, keepdims=True); x = Y + (x - Y) * 1.45
+    x = S.face_keep(x0, x)
     return sb.finish(x, bloom=0.25, vig=0.1, warm=0.06, cool=0.03, grain=0.7)
 
 

@@ -69,7 +69,24 @@ def detail(d, X, ty0, hip, D, c):
         d.line([(X - D * 0.35, ty0 + h * 0.15), (X + D * 0.3, ty0 + h * 0.85)], fill=sec, width=int(D * 0.06))   # bag strap
     if kind == 'hoodie':
         d.rounded_rectangle([X - D * 0.25, hip - D * 0.36, X + D * 0.25, hip - D * 0.12], D * 0.04, fill=dk(main, 0.85), outline=K, width=2)
-        d.text((X - D * 0.09, ty0 + h * 0.22), 'M', font=ImageFont.truetype(FONT, int(D * 0.22)), fill=sec)
+    if kind in ('jacket', 'casual'):          # pass 29: real clothes like the hits' leads (collar, buttons, belt, trousers), no letters
+        trou = c.get('trousers', (58, 52, 60)); belt = ty0 + h * 0.64
+        d.rectangle([0, belt, 99999, hip + D], fill=trou)                                          # trousers below the belt
+        d.line([(X, belt + D * 0.07), (X, hip + D)], fill=dk(trou, 0.7), width=max(2, int(D * 0.012)))
+        d.rectangle([0, belt - D * 0.035, 99999, belt + D * 0.035], fill=(70, 46, 30))              # belt + buckle
+        d.rounded_rectangle([X - D * 0.05, belt - D * 0.045, X + D * 0.05, belt + D * 0.045], 3, outline=(226, 186, 90), width=max(2, int(D * 0.014)))
+        if kind == 'jacket':
+            d.polygon([(X - D * 0.2, ty0), (X, ty0 + h * 0.36), (X + D * 0.2, ty0)], fill=sec, outline=K)       # shirt in the V
+            d.polygon([(X - D * 0.035, ty0 + D * 0.04), (X + D * 0.035, ty0 + D * 0.04), (X + D * 0.045, ty0 + h * 0.3), (X, ty0 + h * 0.36), (X - D * 0.045, ty0 + h * 0.3)], fill=c.get('tie', (60, 40, 40)), outline=K)
+            for s in (-1, 1):                                                                          # lapels
+                d.polygon([(X + s * D * 0.2, ty0), (X + s * D * 0.02, ty0 + h * 0.4), (X + s * D * 0.13, ty0 + h * 0.18), (X + s * D * 0.3, ty0)], fill=dk(main, 0.82), outline=K)
+                d.line([(X + s * D * 0.16, ty0 + h * 0.5), (X + s * D * 0.3, ty0 + h * 0.5)], fill=dk(main, 0.7), width=max(2, int(D * 0.012)))   # pocket flaps
+            for t in (0.46, 0.56):
+                d.ellipse([X - D * 0.026, ty0 + h * t - D * 0.026, X + D * 0.026, ty0 + h * t + D * 0.026], fill=(226, 186, 90), outline=K, width=2)
+        else:
+            for s in (-1, 1): d.polygon([(X, ty0 + D * 0.08), (X + s * D * 0.22, ty0 - D * 0.01), (X + s * D * 0.2, ty0 + D * 0.12)], fill=sec, outline=K)   # shirt collar
+            d.line([(X, ty0 + D * 0.08), (X, belt - D * 0.04)], fill=dk(main, 0.72), width=max(2, int(D * 0.012)))
+            for t in (0.24, 0.4, 0.55): d.ellipse([X - D * 0.018, ty0 + h * t - D * 0.018, X + D * 0.018, ty0 + h * t + D * 0.018], fill=sec)
 
 
 # ---------- hats on the dome ----------
@@ -98,6 +115,10 @@ def hat(d, X, top, D, kind, c):
         d.ellipse([X - D * 0.62, top + D * 0.1, X + D * 0.62, top + D * 0.24], fill=dk(col, 0.88), outline=K, width=ol)
         d.chord([X - D * 0.4, top - D * 0.2, X + D * 0.4, top + D * 0.4], 180, 360, fill=col, outline=K, width=ol)
         d.ellipse([X - D * 0.05, top - D * 0.24, X + D * 0.05, top - D * 0.14], fill=col, outline=K, width=2)
+    if kind == 'flatcap':
+        d.chord([X - D * 0.4, top - D * 0.02, X + D * 0.4, top + D * 0.42], 180, 360, fill=col, outline=K, width=ol)
+        d.pieslice([X - D * 0.05, top + D * 0.08, X + D * 0.55, top + D * 0.3], 270, 90, fill=dk(col, 0.8), outline=K, width=ol)   # short brim
+        d.line([(X - D * 0.36, top + D * 0.12), (X + D * 0.3, top + D * 0.06)], fill=dk(col, 0.75), width=max(2, ol // 2))
     if kind == 'beanie':
         d.chord([X - D * 0.42, top - D * 0.04, X + D * 0.42, top + D * 0.5], 180, 360, fill=col, outline=K, width=ol)
         d.rounded_rectangle([X - D * 0.43, top + D * 0.14, X + D * 0.43, top + D * 0.25], 8, fill=dk(col, 0.82), outline=K, width=ol)
@@ -111,6 +132,8 @@ def milo(im, X, Fy, D, c, expr='deadpan', **pose):
     W, H = im.size
     mask = Image.new('L', (W, H), 0); ImageDraw.Draw(mask).polygon(pts, fill=255)
     lay = Image.new('RGB', (W, H), c['main']); detail(ImageDraw.Draw(lay), X, ty0, hip, D, c)
+    g = np.linspace(1.08, 0.84, H)[:, None, None] * np.ones((1, W, 1))
+    lay = Image.fromarray(np.clip(np.asarray(lay).astype(np.float32) * g, 0, 255).astype(np.uint8))
     im.paste(lay, (0, 0), mask)
     ol = max(3, int(D * 0.05)); d.line(pts + [pts[0]], fill=K, width=ol, joint='curve')
     cy = head_bot - DOME[3] * D; hs.draw_head(d, X, cy, D, DOME, expr=expr)
@@ -126,6 +149,9 @@ COSTUMES = [  # story role, main, secondary, detail, hat
     dict(name='Sailor', main=(40, 70, 140), sec=(245, 245, 240), detail='stripes', hat='sailor', story='sea, ships, travel'),
     dict(name='Explorer', main=(225, 190, 40), sec=(110, 70, 40), detail='explorer', hat='pith', hat_col=(232, 216, 170), story='history, ancient places, deserts'),
     dict(name='Everyday Milo', main=(46, 160, 150), sec=(250, 250, 246), detail='hoodie', hat='beanie', hat_col=(236, 120, 60), story='daily-life facts, brain, body'),
+    # pass 29: muted, real-clothes looks (hits' torso colours: median sat 47 %, val 76 %; navy, maroon, khaki, olive)
+    dict(name='Traveller', main=(62, 104, 74), sec=(236, 228, 210), tie=(128, 40, 46), trousers=(70, 58, 52), detail='jacket', hat='flatcap', hat_col=(120, 86, 60), story='trains, travel, journeys'),
+    dict(name='Everyday', main=(74, 110, 156), sec=(240, 236, 226), trousers=(66, 62, 70), detail='casual', hat=None, story='daily-life facts'),
 ]
 
 
