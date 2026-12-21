@@ -1,0 +1,10 @@
+Idea #1: Why Pilots Never Eat the Same Meal  (ElevenLabs, voice "Brian - Calm Friendly Narrator", model eleven_v4)
+
+The pilot and the co-pilot are starving. Same plane, same kitchen, same trays. But they are not allowed to eat the same meal.
+So the captain gets the chicken... and the co-pilot gets the pasta. Sounds like a weird rule, right? Here's the trick.
+Imagine the chicken was bad. One pilot gets food poisoning, and the plane still has someone healthy to fly it.
+If they both ate the chicken? Nobody's landing that plane. That's why most airlines keep the pilots' meals different.
+Some even make them eat at different times. Just in case.
+
+take1 / take2: 94 words, ~38 s, 149 wpm (raw from ElevenLabs)
+take1_fast:    pauses > 0.18 s cut, 1.25x speed, loudness -14 LUFS -> 27 s, 208 wpm (Ricks: 223 wpm, -14 LUFS)
