@@ -28,7 +28,7 @@ def outline(X, cy, D, p):
 
 
 def draw_head(d, X, cy, D, p, fill=ck.HEAD, face=True, expr='deadpan'):
-    ol = max(3, int(D * 0.05)); pts = outline(X, cy, D, p)
+    ol = max(3, int(D * ck.OUTLINE)); pts = outline(X, cy, D, p)
     d.polygon(pts, fill=fill); d.line(pts + [pts[0]], fill=K, width=ol, joint='curve')
     if face: ck.face(d, X, cy + D * 0.03, D * 0.95, expr)
 

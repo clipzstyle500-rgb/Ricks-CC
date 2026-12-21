@@ -91,7 +91,7 @@ def detail(d, X, ty0, hip, D, c):
 
 # ---------- hats on the dome ----------
 def hat(d, X, top, D, kind, c):
-    ol = max(3, int(D * 0.05)); col = c.get('hat_col', (230, 190, 60))
+    ol = max(3, int(D * ck.OUTLINE)); col = c.get('hat_col', (230, 190, 60))
     if kind == 'hardhat':
         d.chord([X - D * 0.42, top - D * 0.1, X + D * 0.42, top + D * 0.5], 180, 360, fill=col, outline=K, width=ol)
         d.rounded_rectangle([X - D * 0.55, top + D * 0.16, X + D * 0.55, top + D * 0.24], 6, fill=col, outline=K, width=ol)
@@ -135,7 +135,7 @@ def milo(im, X, Fy, D, c, expr='deadpan', **pose):
     g = np.linspace(1.08, 0.84, H)[:, None, None] * np.ones((1, W, 1))
     lay = Image.fromarray(np.clip(np.asarray(lay).astype(np.float32) * g, 0, 255).astype(np.uint8))
     im.paste(lay, (0, 0), mask)
-    ol = max(3, int(D * 0.05)); d.line(pts + [pts[0]], fill=K, width=ol, joint='curve')
+    ol = max(3, int(D * ck.OUTLINE)); d.line(pts + [pts[0]], fill=K, width=ol, joint='curve')
     cy = head_bot - DOME[3] * D; hs.draw_head(d, X, cy, D, DOME, expr=expr)
     hat(d, X, cy - DOME[2] * D, D, c['hat'], c)
 

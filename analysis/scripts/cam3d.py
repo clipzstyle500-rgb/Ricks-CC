@@ -62,6 +62,20 @@ class Tex:
         self.h, self.w = rgba.shape[:2]
 
 
+_SH = {}
+
+
+def _shadow_tex(tex, strength):
+    k = (id(tex), strength)
+    if k not in _SH:
+        al = tex.pyr[min(2, len(tex.pyr) - 1)][..., 3].astype(np.float32); f = tex.h / al.shape[0]
+        al = cv2.GaussianBlur(cv2.dilate(al, np.ones((3, 3), np.uint8)), (0, 0), 1.2) * strength
+        rgba = np.zeros(al.shape + (4,), np.uint8); rgba[..., :3] = (18, 22, 40); rgba[..., 3] = al.clip(0, 255).astype(np.uint8)
+        _SH[k] = (Tex(rgba, levels=4), f)
+        if len(_SH) > 600: _SH.pop(next(iter(_SH)))
+    return _SH[k]
+
+
 class Frame:
     def __init__(self, cam):
         self.cam = cam
@@ -132,6 +146,15 @@ class Frame:
         """Flat thing lying on the floor (contact shadow, puddle)."""
         s = size / tex.w; P = np.asarray(P, float)
         self.plane(tex, P + np.array([-size / 2, y, size * tex.h / tex.w / 2]), [s, 0, 0], [0, 0, -s])
+
+    def cast_shadow(self, tex, anchor, P, height, sun=(0.5, -1.0), stretch=0.85, strength=0.42):
+        """Hits' sun trick: every person / prop throws a long soft-edged shadow on the ground, all in the same direction.
+        sun = (x, z) direction the shadow points along the ground."""
+        st, f = _shadow_tex(tex, strength)
+        s = height / tex.h * f; d = np.array([sun[0], 0.0, sun[1]]); d /= np.linalg.norm(d)
+        U = self.cam.right_h() * s; V = -d * s * stretch
+        O = np.asarray(P, float) + np.array([0, 0.004, 0]) - anchor[0] / f * U - anchor[1] / f * V
+        self.plane(st, O, U, V)
 
     # ---------- particles ----------
     def streaks(self, P, tail, col, alpha, width=1.0):

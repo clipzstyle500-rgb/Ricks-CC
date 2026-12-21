@@ -96,6 +96,8 @@ def grade(rgb, situ, k=1.0, face_keep=True, L_off=0.0):
         Y = x.mean(2, keepdims=True); c_ = x.max(2, keepdims=True) - x.min(2, keepdims=True)
         mk = np.clip((Y - 0.78) / 0.1, 0, 1) * np.clip((0.16 - c_) / 0.08, 0, 1)
         mk = cv2.GaussianBlur(mk[..., 0], (0, 0), 1.5)[..., None]; y = y * (1 - mk) + np.maximum(x, y) * mk
+        dk = np.clip((0.16 - Y) / 0.08, 0, 1) * np.clip((0.12 - c_) / 0.06, 0, 1)        # outlines stay near-black, never tinted
+        dk = cv2.GaussianBlur(dk[..., 0], (0, 0), 1.0)[..., None]; y = y * (1 - dk) + np.minimum(x, y).mean(2, keepdims=True) * dk
     return levels(y)
 
 
@@ -112,7 +114,36 @@ def levels(y):
 def match_final(rgb8, situ, k=0.85):
     """Second pass after bloom / vignette / grain: pull the finished frame onto the hits' numbers again."""
     y = grade(rgb8.astype(np.float32) / 255, situ, k=k)
-    return np.clip(y * 255, 0, 255).astype(np.uint8)
+    return np.clip(brilliance(y, situ) * 255, 0, 255).astype(np.uint8)
+
+
+# hits' 'day'/'sunset' shots (brilliance_check.py, 120+ shots): detail pop |L-blur6| median 6.8 (5.1-8.0),
+# colour in lit areas median 25.8 (17-33), highlights L p90 median 84 (77-91)
+POP, LIT_CHROMA, HIGH90 = 6.8, 25.8, 82.0
+
+
+def brilliance(y, situ='day'):
+    """'Brilliance' the hits have: crisp local contrast (shapes pop off each other), rich colour where light falls,
+    highlights that reach high. Each is pushed only up to the hits' median, never past it."""
+    lab = cv2.cvtColor(np.clip(y, 0, 1).astype(np.float32), cv2.COLOR_RGB2LAB); L, a, b = lab[..., 0], lab[..., 1], lab[..., 2]
+    sm = cv2.resize(L, (270, 480), interpolation=cv2.INTER_AREA)[:400]
+    pop = np.abs(sm - cv2.GaussianBlur(sm, (0, 0), 6)).mean()
+    if pop < POP:                                                              # local contrast (clarity), medium radius
+        sig = 6 * L.shape[1] / 270; det = L - cv2.GaussianBlur(L, (0, 0), sig)
+        L = L + det * min(1.2, POP / max(pop, 1e-3) - 1)
+    if situ in ('day', 'sunset', 'pink / dream'):
+        p90 = np.percentile(sm, 90)
+        if p90 < HIGH90: L = L + np.clip((L - 45) / 40, 0, 1) * (HIGH90 - p90) * 0.8     # lift the lights only
+        ch = np.hypot(a, b); lit = L > np.percentile(L, 60); c = ch[lit].mean()
+        if c < LIT_CHROMA:
+            g = 1 + (min(1.45, LIT_CHROMA / max(c, 1e-3)) - 1) * np.clip((L - 30) / 40, 0, 1) * np.clip(ch / 6, 0, 1)  # skip white/grey (faces)
+            a, b = a * g, b * g
+    out = cv2.cvtColor(np.stack([np.clip(L, 0, 100), np.clip(a, -127, 127), np.clip(b, -127, 127)], -1).astype(np.float32), cv2.COLOR_LAB2RGB)
+    Y = out.mean(2, keepdims=True); c_ = out.max(2, keepdims=True) - out.min(2, keepdims=True)
+    fm = np.clip((Y - 0.62) / 0.12, 0, 1) * np.clip((0.24 - c_) / 0.1, 0, 1)                # hits: faces neutral white + grey shading, never cream
+    fm = cv2.GaussianBlur(fm[..., 0], (0, 0), 1.2)[..., None] * 0.8
+    out = out * (1 - fm) + (Y * np.asarray((0.99, 1.0, 1.01), np.float32) + 0.02) * fm
+    return np.clip(out, 0, WHITE)
 
 
 if __name__ == '__main__':

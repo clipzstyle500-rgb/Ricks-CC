@@ -255,6 +255,11 @@ def render_day(cam, milo, car='side', car_pos=None, focus=4.0, ap=1.5, extras=Tr
     global PROPS
     if PROPS is None: PROPS = S.props_street()
     F = Frame(cam); F.sky(PANO)
+    _bb = F.billboard                                                               # pass 33: sun trick, long shadows on the street
+    def _bill(tex, anchor, P, height, **kw):
+        if P[1] < 0.05: F.cast_shadow(tex, anchor, P, height, sun=(0.55, -1.0))
+        _bb(tex, anchor, P, height, **kw)
+    F.billboard = _bill
     s, x, z0, z1 = DAY['s'], DAY['x'], DAY['z0'], DAY['z1']
     F.plane(FLOOR, [-x, 0, z0], [s, 0, 0], [0, 0, s])
     F.plane(FB, [-x - 3, 9, z1], [0.008, 0, 0], [0, -0.008, 0])
@@ -284,6 +289,7 @@ def render_day(cam, milo, car='side', car_pos=None, focus=4.0, ap=1.5, extras=Tr
     if dust:
         rr = np.random.default_rng(4); P = cp + rr.uniform([-2.5, 0, -1], [2.5, 0.8, 1], (500, 3)); F.dots(P, (0.85, 0.78, 0.65), 0.25, 0.02)
     x = F.post(focus, ap, fog_col=(0.75, 0.82, 0.92), fog_d=90, fog_max=0.35)
+    import rio_3d_tsunami as _ts; x = _ts.sun_glow(x, (0.1, 0.03), k=0.26)
     x = sun_flare(x, cam, SUN, flare)
     if speed: x = speed_lines(x, amt=speed)
     x = ricks_tone.grade(np.clip(x, 0, 1), SITUATION, L_off=-5)          # pass 30: match the hits' median 'day' tone

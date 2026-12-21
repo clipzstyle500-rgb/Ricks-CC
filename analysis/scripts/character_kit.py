@@ -28,7 +28,7 @@ def _dk(c, k=0.78): return tuple(int(v * k) for v in c)
 
 
 def face(d, X, hy, D, expr='deadpan'):
-    ol = max(3, int(D * 0.05)); r = D / 2
+    ol = max(3, int(D * OUTLINE)); r = D / 2
     ey = hy + D * 0.0                                       # eyes on the head's middle line
     ew, eh, sp = D * 0.17, D * 0.14, D * 0.145
     blink = expr.endswith('+blink'); expr = expr.replace('+blink', '')   # 'deadpan+blink' = same face, eyes shut
@@ -69,13 +69,14 @@ def face(d, X, hy, D, expr='deadpan'):
         for k in (-1, 0, 1): d.line([(X + k * D * 0.045, my - D * 0.03), (X + k * D * 0.045, my + D * 0.04)], fill=K, width=2)
 
 
+OUTLINE = 0.05                             # outline width in head widths (pass 33: Ricks ~0.03, set per sprite)
 LIMB, HAND, FOOT = 0.045, 0.055, 0.07     # limb width / hand radius / foot half-width in head widths (Milo 3D clip sets thinner)
 
 
 def character(d, X, Fy, D, spec=LEAD, expr='deadpan', arm_l=(-115, 0.75), arm_r=(-65, 0.75), legs=(0.0, 0.0), view='front'):
     """Draw at feet (X, Fy) with head width D (pixels). arm = (angle in degrees, 0 = right, +90 = up; length in D).
     Returns hand positions and head box."""
-    ol = max(3, int(D * 0.05)); st = max(3, int(D * LIMB)); r = D / 2
+    ol = max(3, int(D * OUTLINE)); st = max(3, int(D * LIMB)); r = D / 2
     leg_len, tor_h, tor_w = D * 0.9, D * 0.95, D * 0.85
     hip = Fy - leg_len; head_bot = hip - tor_h; hy = head_bot - r; ty0 = head_bot - D * 0.08
     for s, sw in ((-1, legs[0]), (1, legs[1])):            # legs + feet

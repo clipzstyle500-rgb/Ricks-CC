@@ -431,6 +431,7 @@ def milo_sprite(costume, eyes='open', mouth='line', look=0.0, slide=0.0, tilt=0.
     D = MILO_D; Wc, Hc = int(D * 3.4), int(D * 5.6); X, Fy = Wc / 2, Hc - 10
     ck.LIMB, ck.HAND, ck.FOOT = 0.042, 0.05, 0.062        # pass 27: user asked for thicker limbs than 0.03 (hits 0.045)
     ma.RICKS_EYES = True
+    ck.OUTLINE = 0.034                                   # pass 33: hits' outlines ~0.03 head widths (ours were 0.05-0.07)
     im = rgba(Wc, Hc)
     keep_h, keep_hat = hs.draw_head, wd.hat
     hs.draw_head = lambda *a, **k: None; wd.hat = lambda *a, **k: None
@@ -438,14 +439,18 @@ def milo_sprite(costume, eyes='open', mouth='line', look=0.0, slide=0.0, tilt=0.
     finally: hs.draw_head, wd.hat = keep_h, keep_hat
     _, _, _, head_bot = wd.torso_pts(X, Fy, D)
     L, neck = ma.head_layer(D, dict(eyes=eyes, mouth=mouth, look=look, slide=slide, tilt=tilt, brow=brow, brows=brows), c=costume, fill=FACE_WHITE)
+    L = sphere_shade(L, D)
     im.alpha_composite(L, (int(X - neck[0]), int(head_bot - neck[1] + D * 0.04)))
+    ck.OUTLINE = 0.05
     a = np.asarray(im).astype(np.float32)
     # soft 3D shading as on the hits' faces/clothes: darker toward the edges and on the shadow side, never flat
     al = (a[..., 3] > 128).astype(np.uint8)
     dist = cv2.distanceTransform(al, cv2.DIST_L2, 5)
-    sh = 1 - 0.1 * np.exp(-dist / (0.05 * D))
+    sh = 1 - 0.05 * np.exp(-dist / (0.03 * D))                       # thin edge falloff only (thick dark rim read as fat outline)
     xs = (np.arange(a.shape[1]) - X) / (D * 0.6)
     sh *= (1 - 0.07 * np.clip(xs * side, 0, 1.5))[None, :]
+    body = (np.arange(a.shape[0]) > head_bot + D * 0.25)[:, None]      # cylinder shading on clothes: round, not flat
+    sh *= np.where(body, 1 - 0.16 * np.clip(np.abs(xs) / 0.75, 0, 1) ** 2, 1)
     a[..., :3] *= sh[..., None]
     a[..., :3] *= np.asarray(light, np.float32)
     a = np.clip(a, 0, 255).astype(np.uint8)
@@ -455,6 +460,19 @@ def milo_sprite(costume, eyes='open', mouth='line', look=0.0, slide=0.0, tilt=0.
     _cache[key] = out[:2]
     if len(_cache) > 300: _cache.pop(next(iter(_cache)))
     return out[:2]
+
+
+def sphere_shade(L, D):
+    """Hits' heads are white spheres: brightest upper-left, soft grey toward the lower/right rim, never flat paper."""
+    a = np.asarray(L).astype(np.float32); al = a[..., 3] > 128
+    ys, xs = np.nonzero(al)
+    if len(xs) == 0: return L
+    cx, cy, rx, ry = (xs.min() + xs.max()) / 2, (ys.min() + ys.max()) / 2, (xs.max() - xs.min()) / 2 + 1, (ys.max() - ys.min()) / 2 + 1
+    X, Y = np.meshgrid((np.arange(a.shape[1]) - cx) / rx, (np.arange(a.shape[0]) - cy) / ry)
+    rr = np.hypot(X + 0.28, Y + 0.32)                                   # light from upper-left
+    sh = 1 - 0.13 * np.clip((rr - 0.35) / 0.95, 0, 1) ** 1.6
+    a[..., :3] *= sh[..., None]
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
 
 
 def DOME_H(D): return 0

@@ -74,46 +74,60 @@ def sea_tex(s=0.1):
     return Tex(to_rgba(img)), s
 
 
-def wave_tex(width=150.0, height=30.0, s=0.03, seed=2, base_y=0.0, light=1.0):
-    """One wave ridge, Ricks-style water (pass 32): no black outlines; light cyan crest -> bright blue face -> deep blue base;
-    thin bright crest band, white foam streaks sliding down the face, flat lace patches, glints."""
+def wave_tex(width=150.0, height=30.0, s=0.03, seed=2, base_y=0.0, light=1.0, haze=0.0):
+    """One wave ridge, Ricks-style water (pass 33): rolling mountain-like crest line with uneven peaks, no outlines;
+    pale crest -> bright blue face -> deep blue base; far ridges fade into sky haze; a few big soft lavender-white
+    foam slashes instead of many small dots; soft crest band; big painterly light/dark patches."""
     w, h = int(width / s), int(height / s); r = np.random.default_rng(seed)
-    xs = np.arange(w)
-    crest = (0.08 + 0.05 * np.sin(xs / w * 2 * math.pi * (2 + seed % 3) + seed) + 0.025 * np.sin(xs / w * 2 * math.pi * (9 + seed)) + 0.01 * np.sin(xs / w * 2 * math.pi * 31)) * h
-    sides = np.clip(np.minimum(xs, w - xs) / (0.16 * w), 0, 1); crest = crest + (1 - sides) ** 1.5 * 0.75 * h
+    xs = np.arange(w); u = xs / w
+    prof = np.zeros(w)
+    for _ in range(5 + seed % 3):                                                                  # uneven peaks (mountains)
+        c, sg, hh = r.uniform(0.05, 0.95), r.uniform(0.05, 0.16), r.uniform(0.35, 1.0)
+        prof = np.maximum(prof, hh * np.exp(-np.abs(u - c) / sg) ** 1.3)
+    prof += 0.06 * np.abs(np.sin(u * 2 * math.pi * (6 + seed))) + 0.02 * np.sin(u * 2 * math.pi * 23 + seed)
+    prof = cv2.GaussianBlur(prof.astype(np.float32).reshape(1, -1), (0, 0), 0.003 * w)[0]                # round the kinks a little
+    crest = (0.04 + 0.42 * (1 - prof / prof.max())) * h
+    sides = np.clip(np.minimum(xs, w - xs) / (0.12 * w), 0, 1); crest = crest + (1 - sides) ** 1.5 * 0.6 * h
     yy = np.arange(h)[:, None]; dy = (yy - crest[None, :]); body = dy >= 0
     t = np.clip(dy / (h * 0.85), 0, 1)[..., None]
-    c_top, c_mid, c_bot = np.asarray((0.62, 0.9, 0.97)), np.asarray((0.13, 0.58, 0.86)), np.asarray((0.03, 0.2, 0.48))
-    img = np.where(t < 0.25, c_top + (c_mid - c_top) * (t / 0.25), c_mid + (c_bot - c_mid) * ((t - 0.25) / 0.75)).astype(np.float32) * light
+    c_top, c_mid, c_bot = np.asarray((0.66, 0.9, 0.96)), np.asarray((0.15, 0.58, 0.86)), np.asarray((0.04, 0.22, 0.5))
+    img = np.where(t < 0.22, c_top + (c_mid - c_top) * (t / 0.22), c_mid + (c_bot - c_mid) * ((t - 0.22) / 0.78)).astype(np.float32) * light
     img = img * np.ones((h, w, 1), np.float32)
-    img *= 0.94 + 0.1 * noise(h, w, 40, seed + 4)[..., None]                                     # soft painted variation
-    ridge = 0.5 + 0.5 * np.sin(xs / w * 2 * math.pi * (14 + seed) + np.sin(xs / w * 9) * 2)         # vertical light/dark faces (3D roll)
-    img *= (0.88 + 0.18 * ridge)[None, :, None]
+    img *= 0.9 + 0.16 * noise(h, w, 160, seed + 4)[..., None]                                     # big painted patches
+    img *= 0.97 + 0.05 * noise(h, w, 30, seed + 6)[..., None]
+    slope = np.gradient(cv2.GaussianBlur(crest.astype(np.float32).reshape(1, -1), (0, 0), 0.012 * w)[0])  # lit / shadow side of each peak
+    img *= 1 + np.clip(-slope * 6, -0.12, 0.12)[None, :, None] * np.exp(-np.clip(dy, 0, None) / (0.18 * h))[..., None]   # fades down the face (no flat panels)
     foam = np.zeros((h, w), np.float32)
-    band = np.clip(1 - np.abs(dy - 0.015 * h) / (0.02 * h), 0, 1) ** 0.7; foam = np.maximum(foam, band)  # thin bright crest band
-    for _ in range(int(w / 90)):                                                                   # foam streaks sliding down the face
-        x0 = r.uniform(0, w); y0 = crest[int(x0) % w] + r.uniform(0, 0.03) * h; L = r.uniform(0.08, 0.45) * h; sl = r.uniform(-0.25, 0.25)
-        th = r.uniform(3, 8); pts = []
-        for u in np.linspace(0, 1, 14): pts.append((x0 + sl * L * u + 6 * math.sin(u * 7), y0 + L * u))
-        for (xa, ya), (xb, yb) in zip(pts, pts[1:]):
-            u = (ya - y0) / L; cv2.line(foam, (int(xa), int(ya)), (int(xb), int(yb)), float(0.75 * (1 - u ** 1.2)), max(1, int(th * (1 - u * 0.7))), cv2.LINE_AA)
-    lace = noise(h, w, 8, seed + 9); lace = ((lace > 0.8) * (dy < 0.07 * h) * (dy > 0.015 * h)).astype(np.float32)   # flat lace patches near the top
-    foam = np.maximum(foam, cv2.GaussianBlur(lace, (0, 0), 1.2) * 0.85)
+    band = np.clip(1 - np.abs(dy - 0.02 * h) / (0.035 * h), 0, 1) ** 1.2 * (dy > -2); foam = np.maximum(foam, band * 0.85)
+    for _ in range(max(3, int(w / 420))):                                                          # few big soft diagonal slashes
+        x0 = r.uniform(0, w); y0 = crest[int(x0) % w] + r.uniform(0.0, 0.06) * h; L = r.uniform(0.2, 0.55) * h; sl = r.uniform(0.3, 0.8) * r.choice([-1, 1])
+        th = r.uniform(0.012, 0.03) * h
+        sl_ = np.zeros_like(foam); n = 80
+        for k in range(n):                                                                          # tapered soft stroke (dense, no beads)
+            q = k / (n - 1); xa, ya = x0 + sl * L * q + 0.03 * h * math.sin(q * 4), y0 + L * q
+            cv2.circle(sl_, (int(xa), int(ya)), max(2, int(th * (1 - 0.8 * q))), float(0.8 * (1 - q ** 1.5)), -1, cv2.LINE_AA)
+        foam = np.maximum(foam, sl_)
+    foam = cv2.GaussianBlur(foam, (0, 0), max(3.0, 0.012 * h))
     foam = np.clip(foam, 0, 1)[..., None]
-    img = img * (1 - foam) + foam * np.asarray((0.93, 0.98, 1.0)) * light
-    for _ in range(int(w * h / 9000)):                                                             # glints
-        x = int(r.uniform(0, w)); y = int(r.uniform(0, h))
-        if y > crest[x] + 0.05 * h: cv2.line(img, (x - 10, y), (x + 10, y), (1.0, 1.0, 1.0), 2, cv2.LINE_AA)
-    alpha = cv2.GaussianBlur(body.astype(np.float32), (0, 0), 1.0)
-    for _ in range(int(w / 3)):                                                                    # spray above the crest (soft, no outline)
-        x = int(r.uniform(0, w)); cy = int(crest[x] - abs(r.normal(0, 0.035 * h))); rr = int(r.uniform(1, 5))
-        if cy > 0: cv2.circle(img, (x, cy), rr, (0.92, 0.97, 1.0), -1, cv2.LINE_AA); cv2.circle(alpha, (x, cy), rr, 0.75, -1, cv2.LINE_AA)
+    img = img * (1 - foam) + foam * np.asarray((0.92, 0.93, 1.0)) * light
+    if haze > 0:                                                                                   # atmospheric fade (far ridges)
+        hz = haze * (1 - 0.5 * np.clip(dy / h, 0, 1))[..., None]
+        img = img * (1 - hz) + np.asarray((0.72, 0.8, 0.88)) * light * hz
+    alpha = cv2.GaussianBlur(body.astype(np.float32), (0, 0), 1.5)
+    sp = np.zeros((h, w), np.float32)
+    for _ in range(int(w / 60)):                                                                   # light soft spray mist on peaks
+        x = int(r.uniform(0, w))
+        if prof[x] / prof.max() < 0.6: continue
+        cy = int(crest[x] - abs(r.normal(0, 0.03 * h))); rr = int(r.uniform(0.01, 0.025) * h)
+        if cy > 0: cv2.circle(sp, (x, cy), rr, 0.5, -1, cv2.LINE_AA)
+    sp = cv2.GaussianBlur(sp, (0, 0), 0.01 * h)
+    img = img * (1 - sp[..., None]) + sp[..., None] * np.asarray((0.92, 0.94, 1.0)) * light; alpha = np.maximum(alpha, sp)
     return Tex(to_rgba(np.clip(img, 0, 1.2), (np.clip(alpha, 0, 1) * 255).astype(np.uint8))), s, width, height
 
 
 def wave_layers():
-    """Main wall + two smaller ridges in front (Ricks storm sea = stacked ridges, gives depth / parallax)."""
-    return [wave_tex(160.0, 30.0, 0.03, 2, light=1.0), wave_tex(150.0, 14.0, 0.025, 5, light=1.05), wave_tex(140.0, 6.0, 0.02, 7, light=1.1)]
+    """Main wall + two smaller ridges in front (Ricks storm sea = stacked ridges, gives depth / parallax); far wall hazier."""
+    return [wave_tex(160.0, 30.0, 0.03, 2, light=1.0, haze=0.28), wave_tex(150.0, 14.0, 0.025, 5, light=1.04, haze=0.12), wave_tex(140.0, 6.0, 0.02, 7, light=1.08)]
 
 
 # ---------------------------------------------------------------- props
@@ -182,6 +196,24 @@ def phone():
     return Tex(np.asarray(im)), (60, 215)
 
 
+# ---------------------------------------------------------------- sun (pass 33)
+SUN_POS = {}
+def cam_key(cam): return tuple(np.round(cam.C, 2))
+
+
+def sun_glow(x, pos=(0.9, 0.04), k=0.32, col=(1.0, 0.86, 0.62)):
+    """Hits' sunny look: a warm light wash from the sun's corner (screen blend), lit areas warmer, bright parts bloom a bit."""
+    h, w = x.shape[:2]; yy, xx = np.mgrid[0:h, 0:w]
+    d = np.hypot((xx / w - pos[0]) * 0.56, yy / h - pos[1])
+    g = (np.exp(-(d / 0.42) ** 2) * k + np.exp(-(d / 0.09) ** 2) * 0.35)[..., None] * np.asarray(col, np.float32)
+    x0 = np.clip(x, 0, 1); Y0 = x0.mean(2, keepdims=True); c0 = x0.max(2, keepdims=True) - x0.min(2, keepdims=True)
+    face = np.clip((Y0 - 0.7) / 0.12, 0, 1) * np.clip((0.18 - c0) / 0.08, 0, 1)           # white faces stay white (hits) under the sun
+    x = 1 - (1 - x0) * (1 - g * (1 - face) - g.mean(2, keepdims=True) * 0.6 * face)
+    Y = x.mean(2, keepdims=True); hi = np.clip((Y - 0.6) / 0.3, 0, 1)
+    x = x * (1 + hi * np.asarray((0.04, 0.01, -0.04), np.float32))
+    return np.clip(x + cv2.GaussianBlur(np.clip(x - 0.8, 0, 1), (0, 0), 18) * 0.6, 0, 1.0)
+
+
 # ---------------------------------------------------------------- scene
 T_ = {}
 
@@ -207,8 +239,13 @@ def render(cam, rio, wave_z=74.0, wave_h=1.0, near=False, focus=4.0, ap=1.0, sit
     for k, (wt, ws, wwid, whei) in enumerate(T_['wave']):                                                # main wall + ridges in front of it
         hh = whei * wave_h; zk = wave_z - k * 11.0
         F.plane(wt, [-wwid / 2 + k * 7.0, hh, zk], [ws, 0, 0], [0, -ws * wave_h, 0])
-    items = []
+    items = []; SUN = (0.45, -1.0) if situ == 'day' else None                                         # hits: sunny shots = long shadows toward camera
     def add(P, fn): items.append((np.asarray(P, float), fn))
+    _bb = F.billboard
+    def bill(tex, anchor, P, height, **kw):
+        if SUN is not None and P[1] < 0.05: F.cast_shadow(tex, anchor, P, height, sun=SUN)
+        _bb(tex, anchor, P, height, **kw)
+    F.billboard = bill
     bb = lambda key, P, h: add(P, lambda F, key=key, P=P, h=h: F.billboard(T_[key][0], T_[key][1], list(P), h))
     for px, pz in ((-10, -6), (10, -2), (-11, 4), (11, 10), (-12, 14)): add([px, 0, pz], lambda F, px=px, pz=pz: F.billboard(DY.PALM[0], DY.PALM[1], [px, 0, pz], 7.0))
     for P in ((-5.5, 0, 6.0), (6.0, 0, 9.0), (-3.0, 0, 13.0), (8.5, 0, 15.0)): add(P, lambda F, P=P: F.billboard(DY.UMB[0], DY.UMB[1], list(P), 2.4))
@@ -245,6 +282,7 @@ def render(cam, rio, wave_z=74.0, wave_h=1.0, near=False, focus=4.0, ap=1.0, sit
         F.dots(Q, (0.92, 0.96, 0.98), 0.8, 0.035)
     fog = (0.75, 0.84, 0.92) if situ == 'day' else (0.5, 0.58, 0.66)
     x = F.post(focus, ap, fog_col=fog, fog_d=110, fog_max=0.3)
+    if situ == 'day': x = sun_glow(x, SUN_POS.get(cam_key(cam), (0.12, 0.03)))
     if speed: x = DY.speed_lines(x, amt=speed)
     x = ricks_tone.grade(np.clip(x, 0, 1), situ, L_off=-3 if situ == 'day' else 0)
     return ricks_tone.match_final(sb.finish(x, bloom=0.25, vig=0.14, warm=0.03, cool=0.03, grain=0.7), situ)
