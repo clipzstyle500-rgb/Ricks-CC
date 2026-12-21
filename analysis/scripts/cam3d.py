@@ -70,6 +70,22 @@ class Tex:
 
 
 LAST_FM = None
+
+
+def sun_screen(cam, sun_dir):
+    """Pass 35: one sun drives everything. Returns ((x, y) in 0..1 screen units, in_front). Off-screen suns land outside 0..1
+    on the side they are on; a sun behind the camera returns in_front=False and the edge it lights from."""
+    d = np.asarray(sun_dir, float); d = d / np.linalg.norm(d); p = cam.R @ d
+    if p[2] > 0.05: return (float((cam.f * p[0] / p[2] + W / 2) / W), float((-cam.f * p[1] / p[2] + H / 2) / H)), True
+    v = np.array([p[0], -p[1]]); v = v / (np.linalg.norm(v) + 1e-9)
+    return (float(0.5 + 0.75 * v[0]), float(0.5 + 0.75 * v[1])), False
+
+
+def sun_shadow(sun_dir):
+    """Ground direction + length factor of shadows for a sun direction (low sun = long shadows)."""
+    d = np.asarray(sun_dir, float); d = d / np.linalg.norm(d)
+    g = np.array([-d[0], -d[2]]); el = math.atan2(d[1], np.hypot(d[0], d[2]))
+    return (float(g[0]), float(g[1])), float(np.clip(1 / math.tan(max(el, 0.2)), 0.35, 1.6))
 _SH = {}
 
 
@@ -166,7 +182,7 @@ class Frame:
         s = size / tex.w; P = np.asarray(P, float)
         self.plane(tex, P + np.array([-size / 2, y, size * tex.h / tex.w / 2]), [s, 0, 0], [0, 0, -s])
 
-    def cast_shadow(self, tex, anchor, P, height, sun=(0.5, -1.0), stretch=0.85, strength=0.42):
+    def cast_shadow(self, tex, anchor, P, height, sun=(0.5, -1.0), stretch=0.85, strength=0.5):
         """Hits' sun trick: every person / prop throws a long soft-edged shadow on the ground, all in the same direction.
         sun = (x, z) direction the shadow points along the ground."""
         st, f, pad = _shadow_tex(tex, strength)

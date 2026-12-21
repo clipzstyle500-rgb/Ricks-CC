@@ -439,7 +439,7 @@ def milo_sprite(costume, eyes='open', mouth='line', look=0.0, slide=0.0, tilt=0.
     finally: hs.draw_head, wd.hat = keep_h, keep_hat
     _, _, _, head_bot = wd.torso_pts(X, Fy, D)
     L, neck = ma.head_layer(D, dict(eyes=eyes, mouth=mouth, look=look, slide=slide, tilt=tilt, brow=brow, brows=brows), c=costume, fill=FACE_WHITE)
-    L = sphere_shade(L, D)
+    L = sphere_shade(L, D, side)
     im.alpha_composite(L, (int(X - neck[0]), int(head_bot - neck[1] + D * 0.04)))
     ck.OUTLINE = 0.05
     a = np.asarray(im).astype(np.float32)
@@ -448,7 +448,7 @@ def milo_sprite(costume, eyes='open', mouth='line', look=0.0, slide=0.0, tilt=0.
     dist = cv2.distanceTransform(al, cv2.DIST_L2, 5)
     sh = 1 - 0.05 * np.exp(-dist / (0.03 * D))                       # thin edge falloff only (thick dark rim read as fat outline)
     xs = (np.arange(a.shape[1]) - X) / (D * 0.6)
-    sh *= (1 - 0.07 * np.clip(xs * side, 0, 1.5))[None, :]
+    sh *= (1 - 0.15 * np.clip(xs * side, 0, 1.5))[None, :]                 # far side from the sun darker
     body = (np.arange(a.shape[0]) > head_bot + D * 0.25)[:, None]      # cylinder shading on clothes: round, not flat
     sh *= np.where(body, 1 - 0.16 * np.clip(np.abs(xs) / 0.75, 0, 1) ** 2, 1)
     a[..., :3] *= sh[..., None]
@@ -462,14 +462,14 @@ def milo_sprite(costume, eyes='open', mouth='line', look=0.0, slide=0.0, tilt=0.
     return out[:2]
 
 
-def sphere_shade(L, D):
+def sphere_shade(L, D, side=1.0):
     """Hits' heads are white spheres: brightest upper-left, soft grey toward the lower/right rim, never flat paper."""
     a = np.asarray(L).astype(np.float32); al = a[..., 3] > 128
     ys, xs = np.nonzero(al)
     if len(xs) == 0: return L
     cx, cy, rx, ry = (xs.min() + xs.max()) / 2, (ys.min() + ys.max()) / 2, (xs.max() - xs.min()) / 2 + 1, (ys.max() - ys.min()) / 2 + 1
     X, Y = np.meshgrid((np.arange(a.shape[1]) - cx) / rx, (np.arange(a.shape[0]) - cy) / ry)
-    rr = np.hypot(X + 0.28, Y + 0.32)                                   # light from upper-left
+    rr = np.hypot(X + 0.4 * side, Y + 0.32)                            # highlight on the sun's side (side=1: sun on the left)
     sh = 1 - 0.075 * np.clip((rr - 0.45) / 0.85, 0, 1) ** 1.8          # pass 34: hits shade faces only lightly at the rim
     a[..., :3] *= sh[..., None]
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))

@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ImageDraw.ImageDraw.text = lambda *a, **k: None          # no words on anything
 from cam3d import Cam, Frame, Tex, W, H
 import milo_3d_sets as S, milo_3d_day as DY, wardrobe as wd
-import scene_builder as sb, ricks_tone
+import scene_builder as sb, ricks_tone, cam3d
 from milo_3d_sets import K, rgba, crop_sprite, to_rgba, grit, noise
 
 X0, X1, Z0, Z1 = -30.0, 30.0, -40.0, 80.0
@@ -201,11 +201,14 @@ SUN_POS = {}
 def cam_key(cam): return tuple(np.round(cam.C, 2))
 
 
-def sun_glow(x, pos=(0.9, 0.04), k=0.32, col=(1.0, 0.86, 0.62)):
+def sun_glow(x, pos=(0.9, 0.04), k=0.32, col=(1.0, 0.86, 0.62), disc=True):
     """Hits' sunny look: a warm light wash from the sun's corner (screen blend), lit areas warmer, bright parts bloom a bit."""
     h, w = x.shape[:2]; yy, xx = np.mgrid[0:h, 0:w]
+    edge = not (0 <= pos[0] <= 1 and 0 <= pos[1] <= 1)
+    pos = (float(np.clip(pos[0], -0.06, 1.06)), float(np.clip(pos[1], -0.06, 1.06)))   # off-screen sun: glow hugs that edge (hits do this)
+    if edge: k = k * 1.25
     d = np.hypot((xx / w - pos[0]) * 0.56, yy / h - pos[1])
-    g = (np.exp(-(d / 0.42) ** 2) * k + np.exp(-(d / 0.09) ** 2) * 0.35)[..., None] * np.asarray(col, np.float32)
+    g = (np.exp(-(d / 0.42) ** 2) * k + np.exp(-(d / 0.09) ** 2) * 0.35 * disc)[..., None] * np.asarray(col, np.float32)
     x0 = np.clip(x, 0, 1); Y0 = x0.mean(2, keepdims=True); c0 = x0.max(2, keepdims=True) - x0.min(2, keepdims=True)
     face = np.clip((Y0 - 0.7) / 0.12, 0, 1) * np.clip((0.18 - c0) / 0.08, 0, 1)           # white faces stay white (hits) under the sun
     x = 1 - (1 - x0) * (1 - g * (1 - face) - g.mean(2, keepdims=True) * 0.6 * face)
@@ -229,8 +232,15 @@ def build():
 RIO_C = np.array([0.0, 0.0, 2.0])
 
 
-def render(cam, rio, wave_z=74.0, wave_h=1.0, near=False, focus=4.0, ap=1.0, situ='day', speed=0.0, spray=0, ice=True, run=False, sweat=False, rio_c=None, T=0.0):
+SUN_DIR = (-0.45, 0.62, 1.0)     # world direction toward the sun: far and to the left, mid-high
+
+
+def render(cam, rio, wave_z=74.0, wave_h=1.0, near=False, focus=4.0, ap=1.0, situ='day', speed=0.0, spray=0, ice=True, run=False, sweat=False, rio_c=None, T=0.0, sun_dir=None):
     rc = np.asarray(rio_c if rio_c is not None else RIO_C, float)
+    sd = sun_dir if sun_dir is not None else SUN_DIR
+    sun_xy, sun_front = cam3d.sun_screen(cam, sd); sh_dir, sh_len = cam3d.sun_shadow(sd)
+    rio_x = cam.proj(rc + [0, 1.4, 0])[0][0] / cam3d.W
+    rio = dict(dict(side=float(np.round(np.clip((rio_x - sun_xy[0]) * 3, -1, 1) * 2) / 2) or 0.5), **rio)   # lit side faces the sun
     F = Frame(cam); F.sky(DY.PANO, gain=1.0 if situ == 'day' else 0.6)
     st, ss = T_['sea']; F.plane(st, [-200, -0.02, wave_z - 5], [ss, 0, 0], [0, 0, ss])
     bt, bs = T_['beach_near' if near else 'beach_far']; F.plane(bt, [X0, 0, Z0], [bs, 0, 0], [0, 0, bs])
@@ -239,11 +249,11 @@ def render(cam, rio, wave_z=74.0, wave_h=1.0, near=False, focus=4.0, ap=1.0, sit
     for k, (wt, ws, wwid, whei) in enumerate(T_['wave']):                                                # main wall + ridges in front of it
         hh = whei * wave_h; zk = wave_z - k * 11.0
         F.plane(wt, [-wwid / 2 + k * 7.0, hh, zk], [ws, 0, 0], [0, -ws * wave_h, 0])
-    items = []; SUN = (0.45, -1.0) if situ == 'day' else None                                         # hits: sunny shots = long shadows toward camera
+    items = []; SUN = sh_dir if situ == 'day' else None                                         # hits: sunny shots = long shadows toward camera
     def add(P, fn): items.append((np.asarray(P, float), fn))
     _bb = F.billboard
     def bill(tex, anchor, P, height, **kw):
-        if SUN is not None and P[1] < 0.05: F.cast_shadow(tex, anchor, P, height, sun=SUN)
+        if SUN is not None and P[1] < 0.05: F.cast_shadow(tex, anchor, P, height, sun=SUN, stretch=sh_len)
         _bb(tex, anchor, P, height, **kw)
     F.billboard = bill
     bb = lambda key, P, h: add(P, lambda F, key=key, P=P, h=h: F.billboard(T_[key][0], T_[key][1], list(P), h))
@@ -282,7 +292,7 @@ def render(cam, rio, wave_z=74.0, wave_h=1.0, near=False, focus=4.0, ap=1.0, sit
         F.dots(Q, (0.92, 0.96, 0.98), 0.8, 0.035)
     fog = (0.75, 0.84, 0.92) if situ == 'day' else (0.5, 0.58, 0.66)
     x = F.post(focus, ap, fog_col=fog, fog_d=110, fog_max=0.3)
-    if situ == 'day': x = sun_glow(x, SUN_POS.get(cam_key(cam), (0.12, 0.03)))
+    if situ == 'day': x = sun_glow(x, sun_xy, disc=sun_front, k=0.32 if sun_front else 0.2)
     if speed: x = DY.speed_lines(x, amt=speed)
     x = ricks_tone.grade(np.clip(x, 0, 1), situ, L_off=-3 if situ == 'day' else 0)
     return ricks_tone.match_final(sb.finish(x, bloom=0.25, vig=0.14, warm=0.03, cool=0.03, grain=0.7), situ)
