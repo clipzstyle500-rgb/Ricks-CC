@@ -161,6 +161,20 @@ def detail(d, X, ty0, hip, D, c):
         d.ellipse([X - D * 0.04, ky - D * 0.05, X + D * 0.04, ky + D * 0.03], fill=dk(red, 0.8), outline=K, width=2)
         for t in (0.5, 0.62, 0.74): d.ellipse([X - D * 0.025, ty0 + h * t - D * 0.025, X + D * 0.025, ty0 + h * t + D * 0.025], fill=gold, outline=K, width=2)
 
+    if kind == 'rifleman':                    # bridge scene: 1830s rifleman. Short green coat, black collar, 3 rows of silver buttons, black belt (no badge, no letters)
+        lw = max(2, int(D * 0.012)); blk = (22, 24, 24); sil = (214, 218, 222); trou = c.get('trousers', (36, 52, 44)); hem = ty0 + h * 0.88
+        d.rectangle([0, hem, 99999, hip + D], fill=trou)                                                              # trousers below the coat
+        d.line([(X, hem + D * 0.05), (X, hip + D)], fill=dk(trou, 0.7), width=lw)
+        d.line([(0, hem), (99999, hem)], fill=dk(main, 0.55), width=lw * 2)
+        d.rectangle([0, ty0, 99999, ty0 + D * 0.09], fill=blk)                                                      # high black collar
+        d.line([(0, ty0 + D * 0.09), (99999, ty0 + D * 0.09)], fill=sil, width=lw)                                  # thin silver piping
+        for t in (0.24, 0.35, 0.46, 0.57):                                                                          # three rows of silver buttons, joined by black cord
+            y = ty0 + h * t
+            d.line([(X - D * 0.17, y), (X + D * 0.17, y)], fill=blk, width=max(2, int(D * 0.018)))
+            for bx in (-0.17, 0.0, 0.17):
+                r = D * 0.026; d.ellipse([X + bx * D - r, y - r, X + bx * D + r, y + r], fill=sil, outline=K, width=2)
+        by = ty0 + h * 0.68; d.rectangle([0, by, 99999, by + D * 0.07], fill=blk)                                    # black waist belt
+        d.rounded_rectangle([X - D * 0.055, by - D * 0.005, X + D * 0.055, by + D * 0.075], 4, fill=sil, outline=K, width=2)   # plain buckle
 
 # ---------- hats on the dome ----------
 def hat(d, X, top, D, kind, c):
@@ -215,6 +229,17 @@ def hat(d, X, top, D, kind, c):
         d.line([(X + 0.12 * D, cy - 0.24 * D), (X + 0.02 * D, cy - 0.4 * D)], fill=dk(hc, 0.7), width=max(2, ol // 2))   # parting
         d.rounded_rectangle([X - 0.24 * D, top - 0.12 * D, X + 0.14 * D, top + 0.08 * D], 0.05 * D, fill=col, outline=K, width=ol)
         d.rectangle([X - 0.24 * D, top + 0.0 * D, X + 0.14 * D, top + 0.05 * D], fill=c.get('scarf', (190, 40, 48)))
+    if kind == 'shako':                       # 1830s shako: short black drum, a little wider at the top, black peak, green cord + green tuft (no badge)
+        blk = c.get('hat_col', (26, 28, 28)); grn = c.get('ball', (60, 140, 80)); b0, t0 = top + D * 0.2, top - D * 0.16
+        drum = [(X - D * 0.3, b0), (X + D * 0.3, b0), (X + D * 0.34, t0), (X - D * 0.34, t0)]
+        d.polygon(drum, fill=blk); d.line(drum + [drum[0]], fill=K, width=ol, joint='curve')
+        d.ellipse([X - D * 0.34, t0 - D * 0.07, X + D * 0.34, t0 + D * 0.07], fill=dk(blk, 1.7), outline=K, width=ol)   # flat top
+        d.rectangle([X - D * 0.3, b0 - D * 0.07, X + D * 0.3, b0], fill=dk(blk, 0.55))                                  # band at the base
+        d.rectangle([X - D * 0.315, t0 + D * 0.08, X + D * 0.315, t0 + D * 0.13], fill=grn)                             # green band near the top (plain)
+        d.line([(X - D * 0.22, t0 + D * 0.08), (X - D * 0.2, b0 - D * 0.1)], fill=dk(blk, 2.6), width=max(2, ol // 2))  # shine
+        d.chord([X - D * 0.34, b0 - D * 0.1, X + D * 0.34, b0 + D * 0.14], 0, 180, fill=(14, 14, 16), outline=K, width=ol)   # black peak
+        tuft = [(X - D * 0.08, t0 - D * 0.02), (X - D * 0.05, t0 - D * 0.2), (X, t0 - D * 0.3), (X + D * 0.05, t0 - D * 0.2), (X + D * 0.08, t0 - D * 0.02)]
+        d.polygon(tuft, fill=grn); d.line(tuft, fill=K, width=max(2, ol // 2), joint='curve')                         # green tuft on top
     if kind == 'spiky': spiky_hair(d, X, top, D, c)
     if kind == 'beanie':
         d.chord([X - D * 0.42, top - D * 0.04, X + D * 0.42, top + D * 0.5], 180, 360, fill=col, outline=K, width=ol)
@@ -280,6 +305,8 @@ COSTUMES = [  # story role, main, secondary, detail, hat
     dict(name='Captain', main=(14, 44, 82), sec=(244, 244, 240), tie=(24, 24, 32), trousers=(30, 36, 62), detail='pilot', stripes=4, hat='pilotcap', hat_col=(14, 44, 82), hair_col=(96, 168, 92), story='planes, pilots, airports'),
     dict(name='Co-pilot', main=(14, 44, 82), sec=(244, 244, 240), tie=(24, 24, 32), trousers=(30, 36, 62), detail='pilot', stripes=3, hat='pilotcap', hat_col=(14, 44, 82), story='second pilot (extra)'),
     dict(name='Attendant', main=(14, 44, 82), sec=(244, 244, 240), trousers=(30, 36, 62), scarf=(190, 40, 48), detail='attendant', hat='crew', hat_col=(14, 44, 82), hair=(58, 38, 30), story='cabin crew (extra)'),
+    dict(name='Rifleman', main=(58, 138, 78), sec=(22, 24, 24), trousers=(40, 60, 50), detail='rifleman', hat='shako', hat_col=(26, 28, 28), hair_col=(96, 168, 92), story='soldiers, marching, old wars'),
+    dict(name='Soldier', main=(58, 138, 78), sec=(22, 24, 24), trousers=(40, 60, 50), detail='rifleman', hat='shako', hat_col=(26, 28, 28), story='marching soldier (extra)'),
     dict(name='Everyday', main=(70, 104, 148), sec=(232, 228, 218), trousers=(72, 68, 80), detail='casual', hat=None, hair_col=(96, 168, 92), story='daily-life facts'),
 ]
 

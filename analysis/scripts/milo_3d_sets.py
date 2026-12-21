@@ -499,6 +499,11 @@ def draw_hold(im, hands, D, hold):
         d.ellipse([rx - r * 1.42, ry - r * 2.05, rx - r * 0.4, ry - r * 1.25], fill=K)
         d.ellipse([rx - r * 1.15, ry - r * 1.9, rx - r * 0.85, ry - r * 1.55], fill=G)                         # shine on the thumb nail
         hands = [(lx, ly)]
+    if hold == 'rifle':                                                                                             # bridge scene: long rifle held upright at the side (plain, no marks)
+        top_y = ry - D * 1.45; bx = rx + D * 0.02
+        d.polygon([(bx - D * 0.08, ry + D * 0.3), (bx + D * 0.1, ry + D * 0.3), (bx + D * 0.05, ry - D * 0.55), (bx - D * 0.03, ry - D * 0.55)], fill=(150, 92, 48), outline=K)   # wooden stock
+        d.line([(bx + D * 0.01, ry - D * 0.5), (bx + D * 0.01, top_y)], fill=K, width=int(D * 0.075)); d.line([(bx + D * 0.01, ry - D * 0.5), (bx + D * 0.01, top_y)], fill=(96, 100, 110), width=int(D * 0.04))   # barrel
+        d.line([(bx - D * 0.01, ry - D * 0.3), (bx - D * 0.01, top_y + D * 0.2)], fill=(120, 74, 40), width=int(D * 0.022))   # wood under the barrel
     if hold in ('tray_chicken', 'tray_pasta'):                                                                    # food.py tray: real meal on a plate
         w = int(max(abs(rx - lx) + D * 0.5, D * 1.15)); img = food.plate_img('chicken' if hold == 'tray_chicken' else 'pasta', w)
         cx, cy = (lx + rx) / 2, (ly + ry) / 2; im.alpha_composite(img, (int(cx - w / 2), int(cy - img.size[1] * 0.85)))
