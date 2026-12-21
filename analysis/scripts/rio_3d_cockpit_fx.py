@@ -49,7 +49,7 @@ def fly(d, x, y, s):
     for i in range(3): d.arc([x - s * 1.6 - i * s * 0.4, y - s * 0.7, x - s * 0.7 - i * s * 0.4, y + s * 0.7], 120, 240, fill=K, width=3)   # buzz path
 
 
-def fx_sprite(costume, pose, light, fx):
+def fx_sprite(costume, pose, light, fx, ph=0.0):
     """Character sprite with drawn effects. Returns (Tex, anchor, mask Tex or None)."""
     spr, anc = S.milo_sprite(costume, light=light, **pose); key = S.LAST_KEY[0]
     mask = S.PROP_MASK.get(key)
@@ -91,8 +91,8 @@ def fx_sprite(costume, pose, light, fx):
         my, mx = np.nonzero(meat); top = my.min() if len(my) else by0; cxm = mx.mean() if len(mx) else (bx0 + bx1) / 2
         for i, dx in enumerate((-0.2, 0.0, 0.2)):
             x = cxm + dx * D * 0.9; y0s = top - D * 0.02; y1s = top - D * (0.5 if i == 1 else 0.38)
-            wavy(d, x, y0s, y1s, D * 0.05, int(D * 0.028), STINK, ph=i); dm.rectangle([x - D * 0.1, y1s - 8, x + D * 0.1, y0s + 8], fill=255)
-        fx_, fy_ = cxm + D * 0.38, top - D * 0.3; fly(d, fx_, fy_, D * 0.09); dm.ellipse([fx_ - D * 0.3, fy_ - D * 0.15, fx_ + D * 0.1, fy_ + D * 0.1], fill=255)
+            wavy(d, x, y0s, y1s, D * 0.05, int(D * 0.028), STINK, ph=i + ph); dm.rectangle([x - D * 0.1, y1s - 8, x + D * 0.1, y0s + 8], fill=255)
+        fx_, fy_ = cxm + D * (0.38 * math.cos(ph * 0.7) - 0.05), top - D * (0.3 + 0.12 * math.sin(ph * 1.1)); fly(d, fx_, fy_, D * 0.09); dm.ellipse([fx_ - D * 0.3, fy_ - D * 0.15, fx_ + D * 0.1, fy_ + D * 0.1], fill=255)
     im.alpha_composite(L); a = np.asarray(im)
     ma = np.maximum(ma, np.asarray(L)[..., 3])
     t = Tex(a, levels=5, skin=True, keep_col=costume.get('hair_col'))
@@ -101,14 +101,23 @@ def fx_sprite(costume, pose, light, fx):
 
 
 def person(F, costume, pose, P, cam, light=(1, 1, 1)):
-    pose = dict(pose); fx = pose.pop('fx', ())
+    pose = dict(pose); fx = pose.pop('fx', ()); ph = pose.pop('ph', 0.0); dy = pose.pop('dy', 0.0)
     ref, _ = S.milo_sprite(S.COST[costume], light=light)
-    t, anc, mt = fx_sprite(S.COST[costume], pose, light, fx)
+    if fx:
+        S.milo_sprite(S.COST[costume], light=light, **pose); ck = (S.LAST_KEY[0], tuple(fx), round(ph, 1))
+        if ck not in _FXC:
+            _FXC[ck] = fx_sprite(S.COST[costume], pose, light, fx, ph)
+            if len(_FXC) > 40: _FXC.pop(next(iter(_FXC)))
+        t, anc, mt = _FXC[ck]
+    else:
+        t, anc = S.milo_sprite(S.COST[costume], light=light, **pose); key = S.LAST_KEY[0]; mt = S.PROP_MASK.get(key)
+    P = np.asarray(P, float) + [0, dy, 0]
     h = CP.STAND_H * t.h / ref.h
     F.billboard(t, anc, list(P), h); __import__('ricks_light').add_char(t, anc, P, h, cam)
     if mt is not None: CP.PROPS.append((mt, anc, list(P), h))
 
 
+_FXC = {}
 CP.person = person
 
 
