@@ -76,6 +76,7 @@ LIMB, HAND, FOOT = 0.045, 0.055, 0.07     # limb width / hand radius / foot half
 # pass 38: hits' bodies are slim capsules (torso 0.58-0.97 head wide, median ~0.8), straight sides, no pot belly
 TOR_W, TOR_TOP = 0.8, 0.86
 LEG = 0.9        # legs in head widths (hits 0.54-1.0); main character sets 0.78
+LEG_SCALE = {'sit': 0.5, 'crouch': 0.4}   # hip height vs standing
 KNEE_BEND = 0.0  # main character sets ~0.03 (soft relaxed knees)
 ARM_BEND = 0.0   # main character sets ~0.14 (hits' arms curve at the elbow, never ruler-straight)
 
@@ -84,9 +85,20 @@ def character(d, X, Fy, D, spec=LEAD, expr='deadpan', arm_l=(-115, 0.75), arm_r=
     """Draw at feet (X, Fy) with head width D (pixels). arm = (angle in degrees, 0 = right, +90 = up; length in D).
     Returns hand positions and head box."""
     ol = max(3, int(D * OUTLINE)); st = max(3, int(D * LIMB)); r = D / 2
-    leg_len, tor_h, tor_w = D * LEG, D * 0.95, D * TOR_W
+    mode = legs if isinstance(legs, str) else None                  # pass 41: 'sit' / 'crouch' (the hits' waiting + working poses)
+    if mode: legs = (0.0, 0.0)
+    leg_len, tor_h, tor_w = D * LEG * LEG_SCALE.get(mode, 1.0), D * 0.95, D * TOR_W
     hip = Fy - leg_len; head_bot = hip - tor_h; hy = head_bot - r; ty0 = head_bot - D * 0.08
-    for s, sw in ((-1, legs[0]), (1, legs[1])):            # legs + feet
+    if mode:                                               # bent legs: hip -> knee -> foot, thick knee joint
+        for s in (-1, 1):
+            x0, y0 = X + s * D * 0.15, hip - D * 0.2
+            if mode == 'sit': kx, ky, fx = X + s * D * 0.3, hip + D * 0.2, X + s * D * 0.27          # front view: thighs foreshortened, shins straight down
+            else: kx, ky, fx = X + s * D * 0.46, hip - D * 0.05, X + s * D * 0.3                      # crouch: knees out wide and up
+            fy = Fy - D * 0.03
+            d.line([(x0, y0), (kx, ky), (fx, fy)], fill=K, width=st, joint='curve')
+            d.ellipse([kx - st / 2, ky - st / 2, kx + st / 2, ky + st / 2], fill=K)
+            d.ellipse([fx - D * FOOT + s * D * 0.03, Fy - D * FOOT, fx + D * FOOT + s * D * 0.03, Fy + D * 0.01], fill=K)
+    for s, sw in (() if mode else ((-1, legs[0]), (1, legs[1]))):            # legs + feet
         lift = 0.0
         if isinstance(sw, (tuple, list)): sw, lift = sw                # (swing, lift): lifted foot = walking step seen from the front
         x0 = X + s * D * 0.15; fx = x0 + sw * D; y0 = hip - D * 0.2; y1 = Fy - D * 0.03 - lift * D

@@ -15,8 +15,8 @@ DOME = (0.48, 0.5, 0.6, 0.46, 2.4)   # pass 39: rounder dome, near the hits' rou
 def dk(c, k=0.75): return tuple(int(v * k) for v in c)
 
 
-def torso_pts(X, Fy, D):                     # same geometry as character_kit.character
-    tor_h, tor_w = D * 0.95, D * ck.TOR_W; hip = Fy - D * ck.LEG; head_bot = hip - tor_h; ty0 = head_bot - D * 0.08
+def torso_pts(X, Fy, D, mode=None):                     # same geometry as character_kit.character
+    tor_h, tor_w = D * 0.95, D * ck.TOR_W; hip = Fy - D * ck.LEG * ck.LEG_SCALE.get(mode, 1.0); head_bot = hip - tor_h; ty0 = head_bot - D * 0.08
     w0, w1 = tor_w * ck.TOR_TOP, tor_w; pts = []
     for i in range(41):
         t = i / 40; y = ty0 + t * tor_h
@@ -197,7 +197,7 @@ def spiky_hair(d, X, top, D, c, spikes=True):
 def milo(im, X, Fy, D, c, expr='deadpan', **pose):
     d = ImageDraw.Draw(im)
     ck.character(d, X, Fy, D, spec=dict(ck.LEAD, top=c['main'], top_dark=dk(c['main']), head_shape=DOME), expr=expr, **pose)
-    pts, ty0, hip, head_bot = torso_pts(X, Fy, D)
+    pts, ty0, hip, head_bot = torso_pts(X, Fy, D, pose.get('legs') if isinstance(pose.get('legs'), str) else None)
     W, H = im.size
     mask = Image.new('L', (W, H), 0); ImageDraw.Draw(mask).polygon(pts, fill=255)
     lay = Image.new('RGB', (W, H), c['main']); detail(ImageDraw.Draw(lay), X, ty0, hip, D, c)

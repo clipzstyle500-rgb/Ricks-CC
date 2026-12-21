@@ -300,7 +300,7 @@ def render(cam, rio, wave_z=74.0, wave_h=1.0, near=False, focus=4.0, ap=1.0, sit
 SHOTS = {
     'E1_hook_wave_behind': dict(cam=Cam([0.3, 0.9, -1.6], [0.0, 5.5, 40.0], -3, 58), rio=dict(eyes='half', mouth='smile', look=0.6, arm_r=(35, 0.8)),
                                 wave_z=74.0, wave_h=1.15, focus=3.6, ap=0.9, situ='day'),
-    'E2_sea_pulled_back': dict(cam=Cam([-6.0, 8.5, -6.0], [2.0, 0.0, 34.0], 2, 56), rio=dict(eyes='open', mouth='O', look=0.6, brow=0.05, arm_r=(35, 0.8)),
+    'E2_sea_pulled_back': dict(cam=Cam([-6.0, 8.5, -6.0], [2.0, 0.0, 34.0], 2, 56), rio=dict(eyes='open', mouth='O', look=0.6, brow=0.05, legs='crouch', arm_l=(-130, 0.55, 0.3), arm_r=(-50, 0.55, 0.3)),
                                wave_z=74.0, wave_h=0.6, focus=30.0, ap=0.3, situ='day', rio_c=[-1.0, 0, 8.0]),
     'E3_everyone_runs': dict(cam=Cam([0.6, 1.1, -2.8], [0.0, 4.0, 30.0], 4, 60), rio=dict(eyes='wide', mouth='O', brow=0.16, arm_l=(150, 0.7, 0.3), arm_r=(-40, 0.7, 0.35), legs=((-0.12, 0.05), (0.1, 0.2))),
                              wave_z=34.0, wave_h=1.0, near=True, focus=2.4, ap=1.0, situ='storm', speed=0.35, spray=700, ice=False, run=True, rio_c=[0.2, 0, 0.6]),

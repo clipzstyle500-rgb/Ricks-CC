@@ -418,7 +418,7 @@ def contact_tex():
 
 # =================================================================== Milo cut-out (animated)
 MILO_D = 560
-LIMB_W, HAND_R = 0.075, 0.08     # pass 40: user picked 4C (arm/leg 0.075 head widths, hand dot 0.16 across)
+LIMB_W, HAND_R = 0.052, 0.065    # pass 41: 4C was too thick for the user -> 2B (arm/leg 0.052, hand dot 0.13; hits ~0.045 / 0.12)
 _cache = {}
 
 
@@ -430,7 +430,7 @@ def milo_sprite(costume, eyes='open', mouth='line', look=0.0, slide=0.0, tilt=0.
     key = (costume['name'], eyes, mouth, round(look, 2), round(slide, 2), round(tilt, 1), brow, brows, arm_l, arm_r, light, hold, side, legs)
     if key in _cache: return _cache[key]
     D = MILO_D; Wc, Hc = int(D * 3.4), int(D * 5.6); X, Fy = Wc / 2, Hc - 10
-    ck.LIMB, ck.HAND, ck.FOOT = LIMB_W, HAND_R, 0.08        # pass 27: user asked for thicker limbs than 0.03 (hits 0.045)
+    ck.LIMB, ck.HAND, ck.FOOT = LIMB_W, HAND_R, 0.068        # pass 27: user asked for thicker limbs than 0.03 (hits 0.045)
     ma.RICKS_EYES = True
     ck.LEG = 0.78; ck.KNEE_BEND = 0.035
     ck.ARM_BEND = 0.14                                   # pass 39: soft elbows
@@ -440,7 +440,7 @@ def milo_sprite(costume, eyes='open', mouth='line', look=0.0, slide=0.0, tilt=0.
     hs.draw_head = lambda *a, **k: None; wd.hat = lambda *a, **k: None
     try: wd.milo(im, X, Fy, D, costume, arm_l=arm_l, arm_r=arm_r, legs=legs)
     finally: hs.draw_head, wd.hat = keep_h, keep_hat; ck.ARM_BEND = 0.0
-    _, _, _, head_bot = wd.torso_pts(X, Fy, D)
+    _, _, _, head_bot = wd.torso_pts(X, Fy, D, legs if isinstance(legs, str) else None)
     L, neck = ma.head_layer(D, dict(eyes=eyes, mouth=mouth, look=look, slide=slide, tilt=tilt, brow=brow, brows=brows), c=costume, fill=FACE_WHITE)
     L = sphere_shade(L, D, side)
     im.alpha_composite(L, (int(X - neck[0]), int(head_bot - neck[1] + D * 0.04)))

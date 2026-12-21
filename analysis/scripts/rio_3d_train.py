@@ -296,7 +296,9 @@ def render(cam, rio, train='front', train_z=26.0, focus=4.0, ap=1.5, case_up=Fal
         add(Pp, lambda F, n=name, Pp=Pp, h=h: F.billboard(P[n][0], P[n][1], list(Pp), h))
     add([-2.6, 0, 9.0], lambda F: F.billboard(T_['trol'][0], T_['trol'][1], [-2.6, 0, 9.0], 1.0))
     for pp in ((-0.9, 0, 2.6), (-1.3, 0, 3.1), (0.4, 0, 6.0)): add(pp, lambda F, pp=pp: F.billboard(T_['pig'][0], T_['pig'][1], list(pp), 0.22))
-    for kind, Pp, pose, h in (('grey', (-4.6, 0, 7.6), dict(), 1.25), ('navy', (-3.2, 0, 12.0), dict(arm_r=(-20, 0.7)), 1.55),
+    for kind, Pp, pose, h in (('grey', (-4.6, 0, 7.42), dict(legs='sit', arm_l=(-112, 0.72, 0.22), arm_r=(-68, 0.72, 0.22)), 1.08),   # pass 41: sits on the bench (hits' waiting pose)
+                              ('teal', (-4.5, 0, 14.92), dict(legs='sit', arm_l=(-112, 0.72, 0.22), arm_r=(-60, 0.6, 0.4)), 1.08),
+                              ('yellow', (-2.05, 0, 8.7), dict(legs='crouch', arm_l=(-130, 0.55, 0.3), arm_r=(-50, 0.55, 0.3)), 1.0),   # crouches by the luggage trolley ('navy', (-3.2, 0, 12.0), dict(arm_r=(-20, 0.7)), 1.55),
                               ('orange', (-2.6, 0, 12.4), S.talk_pose(0.4, 2), 1.45), ('purple', (-1.2, 0, 17.0), S.walk_pose(0.3)[0], 1.5),
                               ('red', (-4.0, 0, 21.0), S.walk_pose(0.8)[0], 1.5), ('green', (-0.8, 0, 26.0), dict(arm_l=(-100, 0.6)), 1.5)):
         add(Pp, lambda F, k=kind, Pp=Pp, pose=pose, h=h: F.billboard(S.extra_sprite(k, **pose)[0], S.extra_sprite(k, **pose)[1], list(Pp), h))
