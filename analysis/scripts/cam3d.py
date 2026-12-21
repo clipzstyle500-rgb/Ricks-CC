@@ -53,8 +53,8 @@ class Cam:
 class Tex:
     """RGBA uint8 (straight alpha) -> premultiplied float32 pyramid."""
     def __init__(self, rgba, levels=6):
-        a = rgba[..., 3:4].astype(np.float32) / 255
-        pm = np.concatenate([rgba[..., :3].astype(np.float32) / 255 * a, a], 2)
+        a = rgba[..., 3:4].astype(np.float32) / 255            # premultiplied, kept as uint8 to save memory
+        pm = np.concatenate([rgba[..., :3].astype(np.float32) * a, a * 255], 2).round().clip(0, 255).astype(np.uint8)
         self.pyr = [pm]
         for _ in range(levels):
             if min(self.pyr[-1].shape[:2]) < 16: break
@@ -67,6 +67,7 @@ class Frame:
         self.cam = cam
         self.img = np.zeros((H, W, 3), np.float32)
         self.z = np.full((H, W), np.inf, np.float32)
+        self.sharpen = 0.7
 
     # ---------- sky ----------
     def sky(self, pano, gain=1.0):
@@ -101,12 +102,12 @@ class Frame:
             t = [v[:2] / v[2] for v in t]
             tpp = max(np.linalg.norm(t[1] - t[0]), np.linalg.norm(t[2] - t[0]))
         else: tpp = 1
-        lvl = int(np.clip(math.floor(math.log2(max(tpp, 1e-6)) - 0.4), 0, len(tex.pyr) - 1)) if tpp > 1 else 0
+        lvl = int(np.clip(math.floor(math.log2(max(tpp, 1e-6)) - 0.9), 0, len(tex.pyr) - 1)) if tpp > 1 else 0
         sc = 2.0 ** lvl
         Hl = Hm @ np.diag([sc, sc, 1.0]); T = np.array([[1, 0, -x0], [0, 1, -y0], [0, 0, 1.0]])
         bw, bh = x1 - x0, y1 - y0
         wp = cv2.warpPerspective(tex.pyr[lvl], T @ Hl, (bw, bh), flags=cv2.INTER_LINEAR,
-                                 borderMode=cv2.BORDER_WRAP if wrap else cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
+                                 borderMode=cv2.BORDER_WRAP if wrap else cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0)).astype(np.float32) / 255
         xs, ys = XX[y0:y1, x0:x1], YY[y0:y1, x0:x1]
         h2 = Hi[2, 0] * xs + Hi[2, 1] * ys + Hi[2, 2]
         valid = (h2 > 1e-4).astype(np.float32)
@@ -141,7 +142,8 @@ class Frame:
             if not (-50 < x0 < W + 50 and -50 < y0 < H + 50): continue
             xi, yi = int(np.clip(x0, 0, W - 1)), int(np.clip(y0, 0, H - 1))
             if z > self.z[yi, xi]: continue                              # hidden behind the set
-            k = float(np.clip(alpha * 3.0 / z, 0, 0.9)); th = max(1, int(round(width * 6 / z)))
+            if z < 1.4: continue                                         # no huge drops smeared over the lens
+            k = float(np.clip(alpha * 3.0 / z, 0, 0.6)); th = int(np.clip(round(width * 4 / z), 1, 2))
             p0, p1 = (int(x0), int(y0)), (int(x1), int(y1))
             cv2.line(ov, p0, p1, k, th, cv2.LINE_AA); cv2.line(dz, p0, p1, float(z), th)
         m = ov > 0.01
@@ -176,4 +178,5 @@ class Frame:
             w = np.clip((coc - lo) / (hi - lo), 0, 1)
             inb = ((coc >= lo) & (coc < hi)) | ((i == len(levels) - 2) & (coc >= hi))
             res += np.where(inb[..., None], outs[i] * (1 - w[..., None]) + outs[i + 1] * w[..., None], 0)
-        return res
+        sh = cv2.GaussianBlur(res, (0, 0), 1.1)                          # crisp edges, as the hits (unsharp mask)
+        return res + self.sharpen * (res - sh)

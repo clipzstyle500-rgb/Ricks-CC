@@ -43,6 +43,7 @@ FLOOR_B = S.floor_deck(); DK = S.DECK
 RAIL = S.rail_tex(DK['z1'] - DK['z0']); SEA = S.sea_tex()
 MAST, MAST_A = S.mast_sprite(); LANT, LANT_A = S.lantern_sprite(); POST, POST_A = S.post_sprite()
 BARR, BARR_A = S.barrels_sprite(); CABIN = S.cabin_tex()
+WHEEL, WHEEL_A = S.wheel_sprite(); RING, RING_A = S.ring_sprite(); LIGHTH, LIGHTH_A = S.lighthouse_sprite(); BEAM = S.beam_tex()
 DET = S.COST['Detective']; SAIL = S.COST['Sailor']
 TALK = pd.read_csv(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'reverse_check_labels.csv'))
 TALK = TALK[(TALK.shot == 4) & TALK.frame.between(4, 51)].mouth.tolist()
@@ -84,14 +85,14 @@ def plan(t):
         e = blink(f, 40) or 'open'
         m = dict(eyes=e, mouth='line', look=-0.6 if f < 34 else 0.4, slide=-0.08 if f < 34 else 0.06, arm_r=(-65, 0.75))
         if f == 34: m.update(slide=0.0, tilt=8)
-        return dict(set='A', cam=(pos, tgt, roll, fov), milo=m, focus=None, ap=2.0)
+        return dict(set='A', cam=(pos, tgt, roll, fov), milo=m, focus=float(np.linalg.norm(MILO_A + [0, 1.0, 0] - pos)), ap=0.5)
     if t < CUTS[2]:                                                   # 2: orbit arc round Milo, he talks
         u = (t - CUTS[1]) / (CUTS[2] - CUTS[1] - 1); a = math.radians(lerp(-24, 4, ease(u)))
         r = float(lerp(2.6, 2.2, u)); head = MILO_A + [0, 1.32, 0]
         pos = head + np.array([r * math.sin(a), 0.05, -r * math.cos(a)]) + shake(t / FPS, 0.01)
         m = dict(eyes=blink(f, 100) or 'open', mouth=talk(f, CUTS[1] + 4), look=0.2, slide=0.03,
                  arm_r=(30, 0.8) if 86 <= f < 118 else (-65, 0.75), brows='one_up' if f >= 86 else 'flat')
-        return dict(set='A', cam=(pos, head + [0, -0.12, 0], float(lerp(-1, 0.5, u)), 36.0), milo=m, focus=r, ap=7.0)
+        return dict(set='A', cam=(pos, head + [0, -0.12, 0], float(lerp(-1, 0.5, u)), 36.0), milo=m, focus=r, ap=2.2)
     if t < WHIP_CUT:                                                  # 3: ticket pushed into the lens
         u = (t - CUTS[2]) / (WHIP_CUT - CUTS[2]); uu = ease_out(min(u * 1.25, 1), 2)
         pos = lerp([0.35, 1.4, 0.25], [0.3, 1.45, -0.15], uu) + shake(t / FPS, 0.008, 3)
@@ -103,7 +104,7 @@ def plan(t):
         tk = lerp([0.5, 1.12, 1.75], [0.3, 1.24, 1.0], uu)
         m = dict(eyes='open', mouth='smirk', look=0.0, slide=0.0, arm_r=(10, 0.9))
         return dict(set='A', cam=(pos, tgt, float(lerp(1, -3, u)), 44.0), milo=m, ticket=(tk, float(lerp(-14, 4, uu))),
-                    focus=float(np.linalg.norm(tk - pos)), ap=9.0)
+                    focus=float(np.linalg.norm(tk - pos)), ap=3.5)
     if t < CUTS[4]:                                                   # 4: deck, low truck, ship rocks, lightning
         u = (t - WHIP_CUT) / (CUTS[4] - WHIP_CUT)
         rock = 3.0 * math.sin(t / FPS * 2.1)
@@ -111,20 +112,20 @@ def plan(t):
         tgt = MILO_B + [0.0, 1.35, 0]
         if t < WHIP[1]:                                               # whip lands: rotating in from the left
             w = 1 - ease((t - WHIP_CUT) / (WHIP[1] - WHIP_CUT)) ** 0.6
-            ang = math.radians(-60 * w); d = tgt - pos
+            ang = math.radians(-32 * w); d = tgt - pos
             tgt = pos + np.array([d[0] * math.cos(ang) + d[2] * math.sin(ang), d[1], -d[0] * math.sin(ang) + d[2] * math.cos(ang)])
         up = f >= 200
         m = dict(eyes='open', mouth=talk(f, 192) if f >= 192 else 'O', look=0.0, slide=0.0,
                  arm_l=(140, 0.8) if up else (-115, 0.75), arm_r=(40, 0.8) if up else (-65, 0.75), brow=0.04)
-        return dict(set='B', cam=(pos, tgt, rock, 52.0), rock=rock, milo=m, focus=float(np.linalg.norm(tgt - pos)), ap=3.0)
+        return dict(set='B', cam=(pos, tgt, rock, 52.0), rock=rock, milo=m, focus=float(np.linalg.norm(tgt - pos)), ap=0.9)
     u = (t - CUTS[4]) / (N - 1 - CUTS[4])                             # 5: close-up push with handheld
     rock = 3.0 * math.sin(t / FPS * 2.1)
     head = MILO_B + [0, 1.32, 0]
-    pos = lerp(head + [0.3, 0.05, -2.9], head + [0.12, 0.02, -2.05], ease_out(u * 1.6, 3)) + shake(t / FPS, 0.014, 7)
+    pos = lerp(head + [0.3, 0.05, -3.4], head + [0.12, 0.02, -2.55], ease_out(u * 1.6, 3)) + shake(t / FPS, 0.014, 7)
     e = blink(f, 268) or ('open' if f < 271 else 'half')
     m = dict(eyes=e, mouth='smirk' if f >= 271 else talk(f, 246), look=0.3 if f >= 271 else 0.0,
              slide=0.08 if f >= 271 else 0.0, brows='one_up' if f >= 271 else 'flat')
-    return dict(set='B', cam=(pos, head + [0, -0.08, 0], rock * 0.5, 36.0), rock=rock, milo=m, focus=float(np.linalg.norm(head - pos)), ap=8.0)
+    return dict(set='B', cam=(pos, head + [0, -0.08, 0], rock * 0.5, 36.0), rock=rock, milo=m, focus=float(np.linalg.norm(head - pos)), ap=2.2)
 
 
 def mk_cam(p):
@@ -135,10 +136,10 @@ def mk_cam(p):
 def render_A(p, t):
     c = mk_cam(p); F = Frame(c); F.sky(PANO_A)
     s, x, z0, z1 = ST['s'], ST['x'], ST['z0'], ST['z1']
-    F.plane(BACK, [-7, 18, z1], [0.012, 0, 0], [0, -0.012, 0])
+    F.plane(BACK, [-7, 13, z1], [0.012, 0, 0], [0, -0.012, 0])
     F.plane(FLOOR_A, [-x, 0, z0], [s, 0, 0], [0, 0, s])
-    F.plane(FAC_L, [-x, 11, z0], [0, 0, 0.012], [0, -0.012, 0])
-    F.plane(FAC_R, [x, 11, z1], [0, 0, -0.012], [0, -0.012, 0])
+    F.plane(FAC_L, [-x, 11, z0], [0, 0, S.FAC_S], [0, -S.FAC_S, 0])
+    F.plane(FAC_R, [x, 11, z1], [0, 0, -S.FAC_S], [0, -S.FAC_S, 0])
     items = []
     for lx, lz in S.LAMPS_A: items.append((np.array([lx, 0, lz]), lambda F, P=(lx, lz): F.billboard(LAMP, LAMP_A, [P[0], 0, P[1]], 4.6)))
     items.append((np.array([-4.4, 3.6, 7.0]), lambda F: F.billboard(SIGN1[0], SIGN1[1], [-4.4, 3.6, 7.0], 1.1, facing=False)))
@@ -154,12 +155,12 @@ def render_A(p, t):
     for P, fn in sorted(items, key=lambda it: -np.linalg.norm(it[0] - c.C)): fn(F)
     mo = MOTES + np.array([0.15 * math.sin(t / 40), -0.002 * t, 0.003 * t]); mo[:, 1] = 0.2 + (mo[:, 1] - 0.2) % 4.3
     F.dots(mo, (1.0, 0.8, 0.5), 0.10)
-    return F.post(p['focus'] or 8.0, p['ap'], fog_col=(0.24, 0.18, 0.34), fog_d=28, fog_max=0.75)
+    return F.post(p['focus'] or 8.0, p['ap'], fog_col=(0.24, 0.18, 0.34), fog_d=45, fog_max=0.45)
 
 
 def render_B(p, t, flash):
     c = mk_cam(p); F = Frame(c); rock = math.radians(p['rock'])
-    F.sky(PANO_B_FLASH if flash > 0.5 else PANO_B, gain=1 + 0.6 * flash)
+    F.sky(PANO_B * (1 - min(flash, 1)) + PANO_B_FLASH * min(flash, 1) * 0.75, gain=1 + 0.3 * flash)
     # sea in the ship's frame: tilt the sea plane by the rock angle around z
     cr, sr = math.cos(-rock), math.sin(-rock); Rr = np.array([[cr, -sr, 0], [sr, cr, 0], [0, 0, 1]])
     sc = 0.04; off = t / FPS * 0.6
@@ -176,6 +177,11 @@ def render_B(p, t, flash):
     items.append((np.array([-2.0, 0, 3.0]), lambda F: F.billboard(POST, POST_A, [-2.0, 0, 3.0], 2.6)))
     sw = 14 * math.sin(t / FPS * 3.2)
     items.append((np.array([-1.8, 2.5, 3.0]), lambda F: F.billboard(LANT, LANT_A, [-1.8, 2.55, 3.0], 0.8, angle=sw)))
+    items.append((np.array([-0.9, 0, 6.0]), lambda F: F.billboard(WHEEL, WHEEL_A, [-0.9, 0, 6.0], 1.7, gain=1 + 0.4 * flash)))
+    items.append((np.array([2.6, 1.9, 11.9]), lambda F: F.billboard(RING, RING_A, [2.6, 1.6, 11.9], 0.75, facing=False)))
+    items.append((np.array([-60, 0, 160]), lambda F: F.billboard(LIGHTH, LIGHTH_A, [-60, -2.2, 160], 22.0)))
+    ba = (t / FPS) * 70 % 360
+    items.append((np.array([-60, 18, 159]), lambda F: F.plane(BEAM, np.array([-60, 18.6, 159]), np.array([math.cos(math.radians(ba)), 0, math.sin(math.radians(ba))]) * 0.06, [0, -0.06, 0], gain=1.0)))
     items.append((np.array([2.2, 0, -1.2]), lambda F: F.billboard(BARR, BARR_A, [2.2, 0, -1.2], 1.0)))
     items.append((np.array([-2.6, 0, 7.5]), lambda F: F.billboard(BARR, BARR_A, [-2.6, 0, 7.5], 1.0)))
     m = p['milo']; li = tuple(min(1.3, v * (1 + 0.7 * flash)) for v in LIGHT_B)
@@ -186,14 +192,14 @@ def render_B(p, t, flash):
     rn = RAIN.copy(); rn[:, 1] = (rn[:, 1] - 11.0 * t / FPS) % 10 - 1; rn[:, 0] += 2.5 * t / FPS; rn[:, 0] = (rn[:, 0] + 7) % 14 - 7
     rn += c.C * [1, 0, 1] * 0 + [0, 0, 0]
     F.streaks(rn, np.array([-0.06, 0.38, 0]), (0.8, 0.86, 1.0), 0.4)
-    return F.post(p['focus'], p['ap'], fog_col=(0.12, 0.16, 0.24), fog_d=30, fog_max=0.8, sky_fog=0.0)
+    return F.post(p['focus'], p['ap'], fog_col=(0.16, 0.2, 0.3), fog_d=60, fog_max=0.55, sky_fog=0.0)
 
 
 def flash_at(t):
     v = 0.0
     for at in (212, 219):
         d = t - at
-        if 0 <= d < 7: v = max(v, [1, 0.35, 0.9, 0.5, 0.25, 0.1, 0.04][int(d)])
+        if 0 <= d < 7: v = max(v, ([0.8, 0.55, 0.7, 0.45, 0.28, 0.15, 0.06] if at == 212 else [0.5, 0.35, 0.22, 0.12, 0.06, 0.03, 0.01])[int(d)])
     return v
 
 
@@ -268,12 +274,12 @@ def main(out):
         if f % 10 == 0: thumbs.append(cv2.resize(img, (180, 320), interpolation=cv2.INTER_AREA)); print(f, 'samples', n, flush=True)
     pr.stdin.close(); pr.wait()
     wav = os.path.join(out, '_audio.wav'); audio(wav, N / FPS)
-    mp4 = os.path.join(out, 'milo_test_clip_v2.mp4')
+    mp4 = os.path.join(out, 'milo_test_clip_v3.mp4')
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', vid, '-i', wav, '-c:v', 'copy', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=7',
                     '-c:a', 'aac', '-b:a', '192k', '-shortest', mp4], check=True)
     os.remove(vid); os.remove(wav)
     strip = np.vstack([np.hstack(thumbs[i:i + 10]) for i in range(0, 30, 10)])
-    cv2.imwrite(os.path.join(out, 'milo_test_clip_v2_strip.jpg'), cv2.cvtColor(strip, cv2.COLOR_RGB2BGR)); print(mp4)
+    cv2.imwrite(os.path.join(out, 'milo_test_clip_v3_strip.jpg'), cv2.cvtColor(strip, cv2.COLOR_RGB2BGR)); print(mp4)
 
 
 if __name__ == '__main__':
