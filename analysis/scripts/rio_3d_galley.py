@@ -13,6 +13,7 @@ import milo_3d_sets as S, scene_builder as sb, ricks_tone, food
 import rio_3d_cockpit as CP
 from milo_3d_sets import K, rgba, crop_sprite, to_rgba, grit, noise
 NAVY = (14, 44, 82); GOLD = (232, 190, 84); STEEL = (196, 202, 212); STEEL_D = (150, 156, 168)
+GWALL = (64, 128, 150); WOOD = (182, 116, 62); MUSTARD = (226, 172, 56); OVEN = (206, 84, 52); COUNTER = (52, 150, 150)   # pass 2: Ricks-level colour
 
 
 # ---------------------------------------------------------------- the airliner (side view, no logo, no name)
@@ -85,16 +86,16 @@ GX0, GX1, GZ0, GZ1, GYC = -1.6, 1.6, -2.8, 0.0, 2.1       # back wall at z=0 (ca
 def galley_wall_tex(s=0.003):
     """Back wall: steel trolley carts in bays at the bottom, ovens + coffee makers above the counter, latched lockers on top."""
     w, h = int((GX1 - GX0) / s), int(GYC / s)
-    im = rgba(w, h, (214, 218, 226, 255)); d = ImageDraw.Draw(im); px = lambda x: int((x - GX0) / s); py = lambda y: int((GYC - y) / s)
+    im = rgba(w, h, GWALL + (255,)); d = ImageDraw.Draw(im); px = lambda x: int((x - GX0) / s); py = lambda y: int((GYC - y) / s)
     for k, x in enumerate(np.arange(-1.5, 1.5, 0.5)):                                                 # trolley carts
         x0, x1 = px(x + 0.03), px(x + 0.47); d.rectangle([x0, py(0.95), x1, py(0.0)], fill=STEEL, outline=K, width=7)
         d.rectangle([x0 + 10, py(0.9), x1 - 10, py(0.82)], fill=STEEL_D)
         d.rounded_rectangle([(x0 + x1) // 2 - 40, py(0.62), (x0 + x1) // 2 + 40, py(0.56)], 8, fill=(100, 106, 118), outline=K, width=4)   # latch
         d.rectangle([x0 + 10, py(0.08), x1 - 10, py(0.04)], fill=(200, 60, 60) if k % 2 else (60, 64, 76))   # brake pedal strip
-    d.rectangle([0, py(1.04), w, py(0.95)], fill=(170, 176, 188), outline=K, width=7)                  # counter
+    d.rectangle([0, py(1.04), w, py(0.95)], fill=WOOD, outline=K, width=7)                             # counter (warm wood)
     for k, x in enumerate(np.arange(-1.5, 1.5, 0.6)):                                                 # ovens / coffee makers
         x0, x1 = px(x + 0.04), px(x + 0.56)
-        d.rectangle([x0, py(1.55), x1, py(1.06)], fill=(176, 182, 194), outline=K, width=7)
+        d.rectangle([x0, py(1.55), x1, py(1.06)], fill=OVEN if k % 2 == 0 else (230, 230, 226), outline=K, width=7)
         if k % 2 == 0:
             d.rounded_rectangle([x0 + 20, py(1.48), x1 - 20, py(1.16)], 14, fill=(40, 36, 40), outline=K, width=6)   # oven window, warm glow
             d.rounded_rectangle([x0 + 34, py(1.44), x1 - 34, py(1.2)], 10, fill=(255, 170, 70))
@@ -104,7 +105,7 @@ def galley_wall_tex(s=0.003):
             d.rectangle([cx - 60, py(1.36), cx + 60, py(1.32)], fill=(60, 60, 66)); d.rectangle([cx - 45, py(1.28), cx + 45, py(1.14)], fill=(110, 66, 40))
             for j in (-1, 1): d.ellipse([cx + j * 150 - 14, py(1.5) - 14, cx + j * 150 + 14, py(1.5) + 14], fill=(120, 230, 120) if j < 0 else (250, 190, 70))
     for x in np.arange(-1.5, 1.5, 0.375):                                                             # top lockers
-        x0, x1 = px(x + 0.02), px(x + 0.355); d.rectangle([x0, py(2.0), x1, py(1.6)], fill=(226, 230, 236), outline=K, width=6)
+        x0, x1 = px(x + 0.02), px(x + 0.355); d.rectangle([x0, py(2.0), x1, py(1.6)], fill=MUSTARD, outline=K, width=6)
         d.rounded_rectangle([(x0 + x1) // 2 - 24, py(1.68), (x0 + x1) // 2 + 24, py(1.63)], 6, fill=(200, 60, 60), outline=K, width=3)
     shade = (0.86 + 0.14 * np.linspace(1, 0, h))[:, None, None]
     return CP._tex(im, 0.008, 11, shade), s
@@ -112,14 +113,23 @@ def galley_wall_tex(s=0.003):
 
 def galley_floor_tex(s=0.004):
     w, h = int((GX1 - GX0) / s), int((GZ1 - GZ0) / s)
-    img = np.zeros((h, w, 3), np.float32); img[:] = (0.55, 0.56, 0.6)
-    for x in range(0, w, int(0.3 / s)): cv2.line(img, (x, 0), (x, h), (0.45, 0.46, 0.5), 3)
+    img = np.zeros((h, w, 3), np.float32); img[:] = (0.88, 0.84, 0.74); q = int(0.3 / s)                 # red / cream checker lino
+    for y in range(0, h, q):
+        for x in range(0, w, q):
+            if ((x // q) + (y // q)) % 2: img[y:y + q, x:x + q] = (0.72, 0.24, 0.2)
     return Tex(to_rgba(img * (0.94 + 0.1 * noise(h, w, 20, 3)[..., None]))), s
+
+
+def galley_ceil_tex(s=0.004):
+    w, h = int((GX1 - GX0) / s), int((GZ1 - GZ0) / s); im = rgba(w, h, (238, 234, 222, 255)); d = ImageDraw.Draw(im)
+    for x in range(0, w, int(0.8 / s)): d.line([(x, 0), (x, h)], fill=(200, 196, 184), width=4)
+    d.rectangle([int(1.2 / s), int(0.6 / s), int(2.0 / s), int(2.2 / s)], fill=(255, 250, 230), outline=(200, 196, 184), width=4)   # light panel
+    return CP._tex(im, 0.006, 13), s
 
 
 def galley_side_tex(s=0.004):
     w, h = int((GZ1 - GZ0) / s), int(GYC / s)
-    im = rgba(w, h, (204, 208, 216, 255)); d = ImageDraw.Draw(im)
+    im = rgba(w, h, GWALL + (255,)); d = ImageDraw.Draw(im)
     d.rounded_rectangle([int(0.3 / s), int(0.5 / s), int(0.62 / s), int(0.85 / s)], 40, fill=(150, 190, 230), outline=K, width=6)   # small round window
     return CP._tex(im, 0.008, 12), s
 
@@ -128,7 +138,7 @@ def render_galley(cam, att_pose, att_P=(0.3, 0, -0.55), trays_on_counter=True, f
     CP.PROPS.clear(); F = Frame(cam); F.sky(T_['pano'])
     t, s = T_['gwall']; F.plane(t, [GX0, GYC, GZ1], [s, 0, 0], [0, -s, 0])
     t, s = T_['gfloor']; F.plane(t, [GX0, 0, GZ0], [s, 0, 0], [0, 0, s])
-    t, s = T_['gfloor']; F.plane(t, [GX0, GYC, GZ0], [s, 0, 0], [0, 0, s], gain=1.15)              # ceiling
+    t, s = T_['gceil']; F.plane(t, [GX0, GYC, GZ0], [s, 0, 0], [0, 0, s])                          # ceiling (light cream panels)
     t, s = T_['gside']; F.plane(t, [GX0, GYC, GZ0], [0, 0, s], [0, -s, 0], gain=0.9); F.plane(t, [GX1, GYC, GZ1], [0, 0, -s], [0, -s, 0], gain=0.9)
     if trays_on_counter:                                                                               # trays waiting on the counter
         for x, kind in ((-0.85, 'chicken'), (-0.2, 'pasta')):
@@ -141,11 +151,19 @@ def render_galley(cam, att_pose, att_P=(0.3, 0, -0.55), trays_on_counter=True, f
     return CP.keep_props(cam, pre, CP.keep_navy(pre, y))
 
 
+def counter_bg():
+    """Top view of the galley counter: teal laminate with a warm wood edge, soft light from the top-left."""
+    BG = np.zeros((H, W, 3), np.float32); BG[:] = np.asarray(COUNTER, np.float32) / 255
+    BG *= (0.95 + 0.07 * noise(H, W, 60, 5) + 0.03 * noise(H, W, 6, 6))[..., None]
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); BG *= (1.12 - 0.22 * np.hypot(xx / W, yy / H) / 1.4)[..., None]
+    BG[:, :70] = np.asarray(WOOD, np.float32) / 255; BG[:, 70:78] = 0.06                         # wood edge strip on the left
+    for y in range(0, H, 480): cv2.line(BG, (78, y), (W, y), (0.16, 0.42, 0.44), 3)
+    return BG
+
+
 def render_trays_top():
     """Shot 7 'same trays': two identical trays side by side, seen from straight above on the steel counter."""
-    BG = np.zeros((H, W, 3), np.float32); BG[:] = np.asarray(STEEL, np.float32) / 255
-    BG *= (0.96 + 0.05 * noise(H, W, 60, 5)[..., None])
-    for y in range(0, H, 240): cv2.line(BG, (0, y), (W, y), (0.62, 0.64, 0.7), 3)                  # brushed-steel panel seams
+    BG = counter_bg()
     out = (BG * 255).astype(np.uint8); im = Image.fromarray(out).convert('RGBA')
     for k in range(2):                                                                               # identical trays, top-down
         p = food.plate_img('chicken', 900, 640); p = p.rotate(0, expand=True)
@@ -166,7 +184,7 @@ def build():
     sea += (0.12 * noise(ph - hz, pw, 90, 21) + 0.05 * noise(ph - hz, pw, 25, 22))[..., None] * np.asarray((1, 1, 0.6), np.float32)
     sea[:30] = sea[:30] * 0.4 + np.asarray((0.78, 0.86, 0.97), np.float32) * 0.6; sky[hz:] = np.clip(sea, 0, 1.05); T_['sky'] = sky
     T_['plane'] = plane_side()
-    T_['gwall'] = galley_wall_tex(); T_['gfloor'] = galley_floor_tex(); T_['gside'] = galley_side_tex()
+    T_['gceil'] = galley_ceil_tex(); T_['gwall'] = galley_wall_tex(); T_['gfloor'] = galley_floor_tex(); T_['gside'] = galley_side_tex()
 
 
 TRAY_ARMS = dict(arm_l=(-30, 0.55, 0.3), arm_r=(-150, 0.55, 0.3))

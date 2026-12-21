@@ -142,9 +142,7 @@ def alarm_light(img, strength=1.0):
 def trays_apart():
     """Shot 4 'never allowed to eat the same meal': top view, a hand slides the chicken tray and the pasta tray apart."""
     import rio_3d_galley as G, food, scene_builder as sb
-    BG = np.zeros((H, W, 3), np.float32); BG[:] = np.asarray(G.STEEL, np.float32) / 255
-    BG *= (0.96 + 0.05 * G.noise(H, W, 60, 5)[..., None])
-    for y in range(0, H, 240): cv2.line(BG, (0, y), (W, y), (0.62, 0.64, 0.7), 3)
+    BG = G.counter_bg()
     im = Image.fromarray((BG * 255).astype(np.uint8)).convert('RGBA')
     spots = [('chicken', (-70, 150), -6), ('pasta', (250, 1130), 5)]
     for kind, (x, y), ang in spots:
