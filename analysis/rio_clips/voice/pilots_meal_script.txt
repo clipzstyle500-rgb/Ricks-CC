@@ -8,3 +8,5 @@ Some even make them eat at different times. Just in case.
 
 take1 / take2: 94 words, ~38 s, 149 wpm (raw from ElevenLabs)
 take1_fast:    pauses > 0.18 s cut, 1.25x speed, loudness -14 LUFS -> 27 s, 208 wpm (Ricks: 223 wpm, -14 LUFS)
+
+PICKED: take1 (user choice). Voice Brian - Calm Friendly Narrator kept as the Rio Clips narrator.
