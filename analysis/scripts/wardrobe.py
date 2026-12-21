@@ -306,6 +306,68 @@ def hat(d, X, top, D, kind, c):
             if top_k == 'plume':
                 pl = [(X - D * 0.05, t0), (X - D * 0.12, t0 - D * 0.22), (X - D * 0.02, t0 - D * 0.42), (X + D * 0.08, t0 - D * 0.24), (X + D * 0.05, t0)]
                 d.polygon(pl, fill=acc); d.line(pl + [pl[0]], fill=K, width=max(2, ol // 2), joint='curve')
+    if kind in ('h_shako', 'h_cap', 'h_felt', 'h_helmet', 'h_bell', 'h_round') and not c.get('_inner'):   # drawn small, then widened + pulled down so it sits ON the head (hits' hats hug the head)
+        base = d._image; sx, sy, dy = c.get('hat_sx', 1.5), c.get('hat_sy', 1.18), c.get('hat_dy', 0.13)
+        Wl, Hl = base.size; lay = Image.new('RGBA', (Wl, Hl), (0, 0, 0, 0))
+        hat(ImageDraw.Draw(lay), X, top, D, kind, dict(c, _inner=True, hair_col=None))
+        bb = lay.getbbox()
+        if bb:
+            crop = lay.crop(bb); nw, nh = int(crop.width * sx), int(crop.height * sy)
+            crop = crop.resize((nw, nh), Image.LANCZOS)
+            ox = int(X - (X - bb[0]) * sx); oy = int(top + D * c.get('hat_bot', 0.3 if kind in ('h_felt', 'h_helmet') else 0.4) - nh)   # hat's lowest edge sits on the brow line, eyes stay clear
+            base.alpha_composite(crop, (ox, oy)) if base.mode == 'RGBA' else base.paste(crop, (ox, oy), crop)
+        return
+    if kind in ('h_shako', 'h_cap', 'h_felt', 'h_helmet', 'h_bell', 'h_round'):   # bridge scene hat options v2: shaded like real material (no badge)
+        col = c.get('hat_col', (30, 30, 32)); acc = c.get('ball', (236, 232, 222)); lw2 = max(2, ol // 2)
+        def shade(poly_x0, poly_x1, y0, y1, base):                                    # soft light stripe left, dark stripe right
+            w_ = poly_x1 - poly_x0
+            d.rectangle([poly_x0 + w_ * 0.14, y0, poly_x0 + w_ * 0.26, y1], fill=dk(base, 1.0) if sum(base) > 600 else tuple(min(255, int(v * 1.5 + 18)) for v in base))
+            d.rectangle([poly_x1 - w_ * 0.16, y0, poly_x1 - w_ * 0.02, y1], fill=dk(base, 0.7))
+        if kind == 'h_shako':                                                                   # short neat shako, white ball, white band
+            b0, t0 = top + D * 0.2, top - D * 0.12
+            d.polygon([(X - D * 0.28, b0), (X + D * 0.28, b0), (X + D * 0.31, t0), (X - D * 0.31, t0)], fill=col)
+            shade(X - D * 0.3, X + D * 0.3, t0 + D * 0.02, b0 - D * 0.02, col)
+            d.line([(X - D * 0.28, b0), (X - D * 0.31, t0), (X + D * 0.31, t0), (X + D * 0.28, b0)], fill=K, width=ol, joint='curve')
+            d.ellipse([X - D * 0.31, t0 - D * 0.05, X + D * 0.31, t0 + D * 0.05], fill=dk(col, 1.6) if sum(col) < 300 else col, outline=K, width=ol)
+            d.rectangle([X - D * 0.3, t0 + D * 0.07, X + D * 0.3, t0 + D * 0.11], fill=acc)
+            d.chord([X - D * 0.31, b0 - D * 0.08, X + D * 0.31, b0 + D * 0.13], 0, 180, fill=(14, 14, 16), outline=K, width=ol)
+            d.arc([X - D * 0.22, b0 - D * 0.02, X + D * 0.22, b0 + D * 0.09], 30, 150, fill=(90, 90, 100), width=lw2)
+            d.ellipse([X - D * 0.085, t0 - D * 0.2, X + D * 0.085, t0 - D * 0.03], fill=acc, outline=K, width=lw2)
+            d.ellipse([X - D * 0.05, t0 - D * 0.17, X - D * 0.01, t0 - D * 0.13], fill=(255, 255, 255))
+        if kind == 'h_cap':                                                                     # soft round cap, coloured band, glossy peak
+            d.ellipse([X - D * 0.44, top - D * 0.1, X + D * 0.44, top + D * 0.15], fill=col, outline=K, width=ol)
+            d.ellipse([X - D * 0.3, top - D * 0.08, X + D * 0.05, top + D * 0.02], fill=tuple(min(255, int(v * 1.3 + 14)) for v in col))
+            d.rectangle([X - D * 0.31, top + D * 0.05, X + D * 0.31, top + D * 0.17], fill=acc, outline=K, width=lw2)
+            d.chord([X - D * 0.33, top + D * 0.09, X + D * 0.33, top + D * 0.3], 0, 180, fill=(14, 14, 16), outline=K, width=ol)
+            d.arc([X - D * 0.22, top + D * 0.14, X + D * 0.22, top + D * 0.26], 30, 150, fill=(90, 90, 100), width=lw2)
+        if kind == 'h_felt':                                                                    # round felt hat with a wide soft brim and a band
+            d.ellipse([X - D * 0.58, top + D * 0.06, X + D * 0.58, top + D * 0.26], fill=dk(col, 0.85), outline=K, width=ol)
+            d.chord([X - D * 0.34, top - D * 0.26, X + D * 0.34, top + D * 0.36], 180, 360, fill=col, outline=K, width=ol)
+            d.rectangle([X - D * 0.33, top + D * 0.0, X + D * 0.33, top + D * 0.06], fill=acc)
+            d.arc([X - D * 0.26, top - D * 0.2, X + D * 0.1, top + D * 0.2], 200, 260, fill=tuple(min(255, int(v * 1.6 + 20)) for v in col), width=max(3, ol))
+        if kind == 'h_helmet':                                                                  # plain steel cap with rim (no crest)
+            m = (150, 156, 164)
+            d.ellipse([X - D * 0.5, top + D * 0.08, X + D * 0.5, top + D * 0.24], fill=dk(m, 0.8), outline=K, width=ol)
+            d.chord([X - D * 0.36, top - D * 0.26, X + D * 0.36, top + D * 0.4], 180, 360, fill=m, outline=K, width=ol)
+            d.arc([X - D * 0.28, top - D * 0.2, X + D * 0.1, top + D * 0.3], 200, 260, fill=(225, 230, 236), width=max(3, ol))
+            for k in range(-3, 4): d.ellipse([X + k * D * 0.1 - D * 0.015, top + D * 0.14, X + k * D * 0.1 + D * 0.015, top + D * 0.17], fill=dk(m, 0.55))
+        if kind == 'h_bell':                                                                    # bell-top shako, fluffy white pompom, cord swag at the side
+            b0, t0 = top + D * 0.2, top - D * 0.2
+            d.polygon([(X - D * 0.27, b0), (X + D * 0.27, b0), (X + D * 0.37, t0), (X - D * 0.37, t0)], fill=col)
+            shade(X - D * 0.33, X + D * 0.33, t0 + D * 0.03, b0 - D * 0.02, col)
+            d.line([(X - D * 0.27, b0), (X - D * 0.37, t0), (X + D * 0.37, t0), (X + D * 0.27, b0)], fill=K, width=ol, joint='curve')
+            d.ellipse([X - D * 0.37, t0 - D * 0.05, X + D * 0.37, t0 + D * 0.05], fill=dk(col, 1.6) if sum(col) < 300 else col, outline=K, width=ol)
+            d.arc([X - D * 0.3, t0 + D * 0.1, X + D * 0.3, b0 - D * 0.05], 10, 170, fill=acc, width=max(3, int(D * 0.02)))
+            d.chord([X - D * 0.3, b0 - D * 0.08, X + D * 0.3, b0 + D * 0.13], 0, 180, fill=(14, 14, 16), outline=K, width=ol)
+            for k in range(7):                                                                  # fluffy pompom = ring of small balls
+                a_ = k / 7 * 2 * math.pi; px, py = X + math.cos(a_) * D * 0.06, t0 - D * 0.12 + math.sin(a_) * D * 0.06
+                d.ellipse([px - D * 0.05, py - D * 0.05, px + D * 0.05, py + D * 0.05], fill=acc, outline=K, width=lw2)
+            d.ellipse([X - D * 0.06, t0 - D * 0.18, X + D * 0.06, t0 - D * 0.06], fill=acc)
+        if kind == 'h_round':                                                                   # low round leather cap with peak + white chin strap, no plume
+            d.chord([X - D * 0.4, top - D * 0.16, X + D * 0.4, top + D * 0.42], 180, 360, fill=col, outline=K, width=ol)
+            d.rectangle([X - D * 0.4, top + D * 0.08, X + D * 0.4, top + D * 0.14], fill=acc, outline=K, width=lw2)
+            d.arc([X - D * 0.3, top - D * 0.1, X + D * 0.05, top + D * 0.3], 200, 250, fill=tuple(min(255, int(v * 1.6 + 30)) for v in col), width=max(3, ol))
+            d.chord([X - D * 0.34, top + D * 0.06, X + D * 0.34, top + D * 0.3], 0, 180, fill=(14, 14, 16), outline=K, width=ol)
     if kind == 'spiky': spiky_hair(d, X, top, D, c)
     if kind == 'beanie':
         d.chord([X - D * 0.42, top - D * 0.04, X + D * 0.42, top + D * 0.5], 180, 360, fill=col, outline=K, width=ol)
@@ -410,8 +472,8 @@ COSTUMES = [  # story role, main, secondary, detail, hat
     dict(name='Captain', main=(14, 44, 82), sec=(244, 244, 240), tie=(24, 24, 32), trousers=(30, 36, 62), detail='pilot', stripes=4, hat='pilotcap', hat_col=(14, 44, 82), hair_col=(96, 168, 92), story='planes, pilots, airports'),
     dict(name='Co-pilot', main=(14, 44, 82), sec=(244, 244, 240), tie=(24, 24, 32), trousers=(30, 36, 62), detail='pilot', stripes=3, hat='pilotcap', hat_col=(14, 44, 82), story='second pilot (extra)'),
     dict(name='Attendant', main=(14, 44, 82), sec=(244, 244, 240), trousers=(30, 36, 62), scarf=(190, 40, 48), detail='attendant', hat='crew', hat_col=(14, 44, 82), hair=(58, 38, 30), story='cabin crew (extra)'),
-    dict(name='Rifleman', main=(58, 138, 78), sec=(22, 24, 24), trousers=(40, 60, 50), detail='rifleman', hat='shako', hat_col=(26, 28, 28), hair_col=(96, 168, 92), story='soldiers, marching, old wars'),
-    dict(name='Soldier', main=(58, 138, 78), sec=(22, 24, 24), trousers=(40, 60, 50), detail='rifleman', hat='shako', hat_col=(26, 28, 28), story='marching soldier (extra)'),
+    dict(name='Rifleman', main=(150, 54, 50), sec=(24, 24, 24), collar=(232, 226, 210), strap=(232, 226, 210), strap2=(232, 226, 210), waist=(232, 226, 210), btn_col=(220, 190, 110), detail='longcoat', coat_len=0.42, hat='h_shako', hat_col=(30, 30, 32), ball=(196, 48, 44), hat_sx=1.75, hat_sy=1.75, hair_col=(96, 168, 92), story='soldiers, marching, old wars (user pick: coat 4 + hat 7)'),
+    dict(name='Soldier', main=(150, 54, 50), sec=(24, 24, 24), collar=(232, 226, 210), strap=(232, 226, 210), strap2=(232, 226, 210), waist=(232, 226, 210), btn_col=(220, 190, 110), detail='longcoat', coat_len=0.42, hat='h_shako', hat_col=(30, 30, 32), ball=(196, 48, 44), hat_sx=1.75, hat_sy=1.75, story='marching soldier (extra)'),
     dict(name='Everyday', main=(70, 104, 148), sec=(232, 228, 218), trousers=(72, 68, 80), detail='casual', hat=None, hair_col=(96, 168, 92), story='daily-life facts'),
 ]
 
