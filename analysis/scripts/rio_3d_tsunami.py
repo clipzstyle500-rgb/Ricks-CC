@@ -22,7 +22,7 @@ from milo_3d_sets import K, rgba, crop_sprite, to_rgba, grit, noise
 X0, X1, Z0, Z1 = -30.0, 30.0, -40.0, 80.0
 DRY, WET, SEABED = 18.0, 34.0, 60.0          # z where dry sand ends, wet sand ends, exposed seabed ends (sea pulled back)
 
-wd.COSTUMES.append(dict(name='Beach', main=(192, 94, 76), sec=(240, 232, 214), trousers=(176, 150, 112), detail='casual', hat=None,
+wd.COSTUMES.append(dict(name='Beach', main=(214, 96, 84), sec=(248, 246, 240), trousers=(196, 172, 128), print=(252, 222, 130), detail='beach', hat=None,
                         hat_col=(226, 200, 140), hair_col=(96, 168, 92), story='sea, beach, disasters'))
 S.COST['Beach'] = wd.COSTUMES[-1]
 
@@ -302,9 +302,9 @@ SHOTS = {
                                 wave_z=74.0, wave_h=1.15, focus=3.6, ap=0.9, situ='day'),
     'E2_sea_pulled_back': dict(cam=Cam([-6.0, 8.5, -6.0], [2.0, 0.0, 34.0], 2, 56), rio=dict(eyes='open', mouth='O', look=0.6, brow=0.05, arm_r=(35, 0.8)),
                                wave_z=74.0, wave_h=0.6, focus=30.0, ap=0.3, situ='day', rio_c=[-1.0, 0, 8.0]),
-    'E3_everyone_runs': dict(cam=Cam([0.6, 1.1, -2.8], [0.0, 4.0, 30.0], 4, 60), rio=dict(eyes='open', mouth='O', brow=0.16, arm_l=(140, 0.8), arm_r=(40, 0.8), legs=(-0.2, 0.2)),
+    'E3_everyone_runs': dict(cam=Cam([0.6, 1.1, -2.8], [0.0, 4.0, 30.0], 4, 60), rio=dict(eyes='wide', mouth='O', brow=0.16, arm_l=(140, 0.8), arm_r=(40, 0.8), legs=(-0.2, 0.2)),
                              wave_z=34.0, wave_h=1.0, near=True, focus=2.4, ap=1.0, situ='storm', speed=0.35, spray=700, ice=False, run=True, rio_c=[0.2, 0, 0.6]),
-    'E4_closeup_rio': dict(cam=Cam([-0.15, 1.2, -1.0], [0.2, 2.1, 8.0], 1.5, 48), rio=dict(eyes='open', mouth='flat', look=0.7, slide=0.1, brows='one_up', arm_r=(35, 0.8)),
+    'E4_closeup_rio': dict(cam=Cam([-0.15, 1.2, -1.0], [0.2, 2.1, 8.0], 1.5, 48), rio=dict(eyes='open', mouth='teeth', look=0.7, slide=0.1, brows='one_up', arm_r=(35, 0.8)),
                            wave_z=30.0, wave_h=1.0, near=True, focus=1.9, ap=2.2, situ='storm', spray=500, sweat=True, rio_c=[0.0, 0, 1.0]),
 }
 

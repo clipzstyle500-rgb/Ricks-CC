@@ -124,7 +124,7 @@ def ricks_faces(y, situ):
     if m is None or m.shape != y.shape[:2]: return y
     m = cv2.GaussianBlur(m, (0, 0), 0.7)[..., None]
     Y = y.mean(2, keepdims=True)
-    top = 0.95 if situ in ('day', 'sunset', 'pink / dream', 'indoor cool', 'indoor warm') else 0.9
+    top = 0.97 if situ in ('day', 'sunset', 'pink / dream', 'indoor cool', 'indoor warm') else 0.92   # pass 38: faces/teeth white high (hits' white p50 ~0.96-0.99)
     hi = np.percentile(Y[m[..., 0] > 0.6], 97) if (m > 0.6).sum() > 50 else top
     Yn = np.clip(Y / max(hi, 1e-3) * top, 0, top)                                        # face fill up to the hits' near-white
     Yn = np.where(Yn < 0.25, Yn * 0.45, Yn)                                              # lines / eyes / mouth pure near-black
@@ -142,6 +142,7 @@ def ricks_faces(y, situ):
 # hits' 'day'/'sunset' shots (brilliance_check.py, 120+ shots): detail pop |L-blur6| median 6.8 (5.1-8.0),
 # colour in lit areas median 25.8 (17-33), highlights L p90 median 84 (77-91)
 POP, LIT_CHROMA, HIGH90 = 6.8, 25.8, 82.0
+MEAN_L = 60.0
 
 
 def brilliance(y, situ='day'):
@@ -156,6 +157,8 @@ def brilliance(y, situ='day'):
     if situ in ('day', 'sunset', 'pink / dream'):
         p90 = np.percentile(sm, 90)
         if p90 < HIGH90: L = L + np.clip((L - 45) / 40, 0, 1) * (HIGH90 - p90) * 0.8     # lift the lights only
+        mL = cv2.resize(L, (270, 480), interpolation=cv2.INTER_AREA)[:400].mean()        # pass 38: user asked a little brighter:
+        if mL < MEAN_L: L = L + (MEAN_L - mL) * 1.6 * np.sin(np.clip(L, 0, 100) / 100 * np.pi)   # mids up toward 60 (hits median 57, p75 63.5), ends kept
         ch = np.hypot(a, b); lit = L > np.percentile(L, 60); c = ch[lit].mean()
         if c < LIT_CHROMA:
             g = 1 + (min(1.45, LIT_CHROMA / max(c, 1e-3)) - 1) * np.clip((L - 30) / 40, 0, 1) * np.clip(ch / 6, 0, 1)  # skip white/grey (faces)

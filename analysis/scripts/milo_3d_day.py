@@ -310,7 +310,7 @@ def render_day(cam, milo, car='side', car_pos=None, focus=4.0, ap=1.5, extras=Tr
 SHOTS = {   # the hook sequence (stills); hero = the car
     'C1_hook_low': dict(cam=Cam([0.2, 0.35, -0.3], [0.2, 0.75, 4.5], -3, 50), car='front', car_pos=[0.9, 0, 2.2],
                         milo=dict(eyes='open', mouth='smirk', look=-0.6, slide=-0.08, arm_r=(40, 0.8)), focus=2.6, ap=1.5),
-    'C2_wide_street': dict(cam=Cam([-2.6, 1.7, -3.5], [0.2, 0.9, 5.0], 2, 52), car='side', milo=dict(eyes='open', mouth='open', arm_l=(150, 0.75), arm_r=(30, 0.8)),
+    'C2_wide_street': dict(cam=Cam([-2.6, 1.7, -3.5], [0.2, 0.9, 5.0], 2, 52), car='side', milo=dict(eyes='open', mouth='grin', arm_l=(150, 0.75), arm_r=(30, 0.8)),
                            focus=8.5, ap=0.5),
     'C3_car_passes': dict(cam=Cam([-1.5, 0.9, 1.0], [1.0, 0.8, 5.5], -4, 46), car='side', car_pos=[1.6, 0, 6.2], milo=dict(eyes='open', mouth='O', brow=0.05),
                           focus=4.0, ap=1.2, speed=0.45, dust=True),

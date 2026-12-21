@@ -16,8 +16,8 @@ def dk(c, k=0.75): return tuple(int(v * k) for v in c)
 
 
 def torso_pts(X, Fy, D):                     # same geometry as character_kit.character
-    tor_h, tor_w = D * 0.95, D * 0.85; hip = Fy - D * 0.9; head_bot = hip - tor_h; ty0 = head_bot - D * 0.08
-    w0, w1 = tor_w * 0.74, tor_w; pts = []
+    tor_h, tor_w = D * 0.95, D * ck.TOR_W; hip = Fy - D * 0.9; head_bot = hip - tor_h; ty0 = head_bot - D * 0.08
+    w0, w1 = tor_w * ck.TOR_TOP, tor_w; pts = []
     for i in range(41):
         t = i / 40; y = ty0 + t * tor_h
         hw = (w0 + (w1 - w0) * math.sin(min(t / 0.62, 1) * math.pi / 2)) / 2
@@ -89,17 +89,43 @@ def detail(d, X, ty0, hip, D, c):
         d.rectangle([0, belt - D * 0.035, 99999, belt + D * 0.035], fill=(70, 46, 30))              # belt + buckle
         d.rounded_rectangle([X - D * 0.05, belt - D * 0.045, X + D * 0.05, belt + D * 0.045], 3, outline=(226, 186, 90), width=max(2, int(D * 0.014)))
         if kind == 'jacket':
-            d.polygon([(X - D * 0.2, ty0), (X, ty0 + h * 0.36), (X + D * 0.2, ty0)], fill=sec, outline=K)       # shirt in the V
-            d.polygon([(X - D * 0.035, ty0 + D * 0.04), (X + D * 0.035, ty0 + D * 0.04), (X + D * 0.045, ty0 + h * 0.3), (X, ty0 + h * 0.36), (X - D * 0.045, ty0 + h * 0.3)], fill=c.get('tie', (60, 40, 40)), outline=K)
+            d.polygon([(X - D * 0.22, ty0), (X, ty0 + h * 0.46), (X + D * 0.22, ty0)], fill=sec, outline=K)       # shirt in the V (deeper: shows below the head)
+            d.polygon([(X - D * 0.035, ty0 + D * 0.04), (X + D * 0.035, ty0 + D * 0.04), (X + D * 0.045, ty0 + h * 0.42), (X, ty0 + h * 0.48), (X - D * 0.045, ty0 + h * 0.42)], fill=c.get('tie', (60, 40, 40)), outline=K)
             for s in (-1, 1):                                                                          # lapels
-                d.polygon([(X + s * D * 0.2, ty0), (X + s * D * 0.02, ty0 + h * 0.4), (X + s * D * 0.13, ty0 + h * 0.18), (X + s * D * 0.3, ty0)], fill=dk(main, 0.82), outline=K)
+                d.polygon([(X + s * D * 0.2, ty0), (X + s * D * 0.02, ty0 + h * 0.4), (X + s * D * 0.13, ty0 + h * 0.18), (X + s * D * 0.3, ty0)], fill=dk(main, 0.72), outline=K)
                 d.line([(X + s * D * 0.16, ty0 + h * 0.5), (X + s * D * 0.3, ty0 + h * 0.5)], fill=dk(main, 0.7), width=max(2, int(D * 0.012)))   # pocket flaps
             for t in (0.46, 0.56):
                 d.ellipse([X - D * 0.026, ty0 + h * t - D * 0.026, X + D * 0.026, ty0 + h * t + D * 0.026], fill=(226, 186, 90), outline=K, width=2)
-        else:
-            for s in (-1, 1): d.polygon([(X, ty0 + D * 0.08), (X + s * D * 0.22, ty0 - D * 0.01), (X + s * D * 0.2, ty0 + D * 0.12)], fill=sec, outline=K)   # shirt collar
-            d.line([(X, ty0 + D * 0.08), (X, belt - D * 0.04)], fill=dk(main, 0.72), width=max(2, int(D * 0.012)))
-            for t in (0.24, 0.4, 0.55): d.ellipse([X - D * 0.018, ty0 + h * t - D * 0.018, X + D * 0.018, ty0 + h * t + D * 0.018], fill=sec)
+        else:                                  # pass 38: hits' shirts carry 3-5 small readable details (collar, placket, buttons, pocket, folds)
+            lw = max(2, int(D * 0.012))
+            d.rectangle([X - D * 0.035, ty0 + D * 0.06, X + D * 0.035, belt - D * 0.04], fill=dk(main, 0.9))                # placket
+            d.line([(X + D * 0.035, ty0 + D * 0.07), (X + D * 0.035, belt - D * 0.04)], fill=dk(main, 0.65), width=lw)
+            for s in (-1, 1): d.polygon([(X, ty0 + D * 0.09), (X + s * D * 0.21, ty0 - D * 0.01), (X + s * D * 0.19, ty0 + D * 0.13)], fill=sec, outline=K)   # collar
+            for t in (0.26, 0.4, 0.54): d.ellipse([X - D * 0.022, ty0 + h * t - D * 0.022, X + D * 0.022, ty0 + h * t + D * 0.022], fill=sec, outline=dk(main, 0.55), width=2)
+            px0, py0 = X + D * 0.11, ty0 + h * 0.24                                                                     # chest pocket + flap
+            d.rectangle([px0, py0, px0 + D * 0.15, py0 + D * 0.15], fill=dk(main, 0.93), outline=dk(main, 0.6), width=lw)
+            d.rectangle([px0, py0, px0 + D * 0.15, py0 + D * 0.035], fill=dk(main, 0.82), outline=dk(main, 0.6), width=lw)
+            for s in (-1, 1):                                                                                          # cloth folds at the waist
+                d.arc([X + s * D * 0.26 - D * 0.1, belt - D * 0.16, X + s * D * 0.26 + D * 0.1, belt - D * 0.02], 200 if s < 0 else 250, 290 if s < 0 else 340, fill=dk(main, 0.72), width=lw)
+    if kind == 'beach':                       # pass 38: beach = open short-sleeve print shirt over a white tee, khaki shorts (role read in one look)
+        import random as _r
+        rnd = _r.Random(7); lw = max(2, int(D * 0.012)); belt = ty0 + h * 0.7; trou = c.get('trousers', (176, 150, 112))
+        for _ in range(26):                                                                                            # flower print
+            fx, fy = X + rnd.uniform(-0.45, 0.45) * D, ty0 + rnd.uniform(0.02, 0.68) * h; r = D * rnd.uniform(0.025, 0.04)
+            for k in range(5):
+                a = k * 1.2566; d.ellipse([fx + math.cos(a) * r - r * 0.7, fy + math.sin(a) * r - r * 0.7, fx + math.cos(a) * r + r * 0.7, fy + math.sin(a) * r + r * 0.7], fill=c.get('print', (250, 214, 120)))
+            d.ellipse([fx - r * 0.45, fy - r * 0.45, fx + r * 0.45, fy + r * 0.45], fill=dk(main, 0.7))
+        d.polygon([(X - D * 0.15, ty0), (X + D * 0.15, ty0), (X + D * 0.13, belt), (X - D * 0.13, belt)], fill=sec)      # white tee in the opening
+        for s in (-1, 1):
+            d.line([(X + s * D * 0.15, ty0), (X + s * D * 0.13, belt)], fill=dk(main, 0.6), width=lw * 2)            # open shirt fronts
+            d.polygon([(X + s * D * 0.15, ty0), (X + s * D * 0.3, ty0 - D * 0.01), (X + s * D * 0.17, ty0 + D * 0.17)], fill=dk(main, 0.85), outline=K)   # open collar
+        d.arc([X - D * 0.12, ty0 - D * 0.08, X + D * 0.12, ty0 + D * 0.08], 20, 160, fill=dk(sec, 0.75), width=lw)    # tee neckline
+        for s in (-1, 1): d.ellipse([X + s * D * 0.055 - D * 0.05, ty0 + D * 0.22, X + s * D * 0.055 + D * 0.05, ty0 + D * 0.28], fill=(30, 34, 44))   # sunglasses hooked on the tee
+        d.line([(X - D * 0.01, ty0 + D * 0.24), (X + D * 0.01, ty0 + D * 0.24)], fill=(30, 34, 44), width=lw)
+        d.rectangle([0, belt, 99999, hip + D], fill=trou)                                                              # shorts
+        d.line([(0, belt), (99999, belt)], fill=dk(trou, 0.7), width=lw * 2)
+        d.line([(X, belt + D * 0.05), (X, hip + D)], fill=dk(trou, 0.7), width=lw)
+        for s in (-1, 1): d.line([(X + s * D * 0.03, belt + D * 0.01), (X + s * D * 0.05, belt + D * 0.12)], fill=(250, 246, 236), width=lw)   # drawstring
 
 
 # ---------- hats on the dome ----------
@@ -193,9 +219,9 @@ COSTUMES = [  # story role, main, secondary, detail, hat
     dict(name='Explorer', main=(225, 190, 40), sec=(110, 70, 40), detail='explorer', hat='pith', hat_col=(232, 216, 170), story='history, ancient places, deserts'),
     dict(name='Everyday Milo', main=(46, 160, 150), sec=(250, 250, 246), detail='hoodie', hat='beanie', hat_col=(236, 120, 60), story='daily-life facts, brain, body'),
     # pass 29: muted, real-clothes looks (hits' torso colours: median sat 47 %, val 76 %; navy, maroon, khaki, olive)
-    dict(name='Traveller', main=(62, 104, 74), sec=(236, 228, 210), tie=(128, 40, 46), trousers=(70, 58, 52), detail='jacket', hat='flatcap', hat_col=(120, 86, 60), hair_col=(96, 168, 92), story='trains, travel, journeys'),
+    dict(name='Traveller', main=(196, 146, 84), sec=(244, 238, 222), tie=(150, 46, 52), trousers=(86, 70, 62), detail='jacket', hat='flatcap', hat_col=(128, 92, 64), hair_col=(96, 168, 92), story='trains, travel, journeys'),
     dict(name='Wanderer', main=(50, 74, 96), sec=(240, 232, 212), sash=(130, 42, 50), trousers=(46, 44, 54), detail='wanderer', hat='spiky', hair_col=(96, 168, 92), story='main look: adventure, any story'),
-    dict(name='Everyday', main=(74, 110, 156), sec=(240, 236, 226), trousers=(66, 62, 70), detail='casual', hat=None, hair_col=(96, 168, 92), story='daily-life facts'),
+    dict(name='Everyday', main=(98, 142, 196), sec=(246, 242, 232), trousers=(72, 68, 80), detail='casual', hat=None, hair_col=(96, 168, 92), story='daily-life facts'),
 ]
 
 

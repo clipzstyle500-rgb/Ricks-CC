@@ -17,9 +17,9 @@ import character_kit as ck, head_shapes as hs, wardrobe as wd
 
 K = ck.K; DOME = wd.DOME; SS = 2
 COST = [c for c in wd.COSTUMES if c['name'] == 'Everyday Milo'][0]
-MOUTH = ['line', 'flat', 'small', 'open', 'big', 'wide', 'teeth', 'O', 'smile', 'smirk']
+MOUTH = ['line', 'flat', 'small', 'open', 'big', 'wide', 'teeth', 'grin', 'O', 'smile', 'smirk']
 RICKS_EYES = False
-EYES = ['half', 'open', 'closed', 'happy', 'squint']
+EYES = ['half', 'open', 'wide', 'closed', 'happy', 'squint']
 
 
 def face(d, X, cy, D, eyes='half', look=0.0, brow=0.0, brow_tilt=0.0, mouth='line', slide=0.0, brows='flat'):
@@ -39,10 +39,14 @@ def face(d, X, cy, D, eyes='half', look=0.0, brow=0.0, brow_tilt=0.0, mouth='lin
             d.line([(ex - w * 0.6, ey), (ex + w * 0.6, ey)], fill=K, width=lw)
         elif eyes_ == 'open':
             if RICKS_EYES:                                   # hits: solid tall black ovals, no shine dot (pass 27)
-                d.ellipse([ex - w * 0.33 + px, ey - h * 0.62, ex + w * 0.33 + px, ey + h * 0.62], fill=(26, 20, 28))
+                d.ellipse([ex - w * 0.33 + px, ey - h * 0.62, ex + w * 0.33 + px, ey + h * 0.62], fill=(30, 20, 18))   # hits' eyes: warm near-black (RGB ~30,20,18), no colour iris
             else:
                 d.ellipse([ex - w * 0.38 + px, ey - h * 0.55, ex + w * 0.38 + px, ey + h * 0.55], fill=(30, 26, 30))
                 d.ellipse([ex - w * 0.12 + px, ey - h * 0.36, ex + w * 0.06 + px, ey - h * 0.12], fill=(255, 255, 255))
+        elif eyes_ == 'wide':                                 # pass 38: hits' surprised eyes: white ball, thick black ring, black pupil
+            r = w * 0.52; ring = max(3, int(D * 0.035))
+            d.ellipse([ex - r, ey - r * 1.05, ex + r, ey + r * 1.05], fill=(255, 255, 255), outline=(24, 18, 18), width=ring)
+            pr = r * 0.36; d.ellipse([ex - pr + px * 1.2, ey - pr, ex + pr + px * 1.2, ey + pr], fill=(24, 18, 18))
         elif eyes == 'squint':
             d.chord([ex - w / 2 + px, ey - h * 0.25, ex + w / 2 + px, ey + h * 0.35], 0, 180, fill=(30, 26, 30))
             d.line([(ex - w * 0.6, ey), (ex + w * 0.6, ey)], fill=K, width=lw)
@@ -75,10 +79,18 @@ def face(d, X, cy, D, eyes='half', look=0.0, brow=0.0, brow_tilt=0.0, mouth='lin
     elif mouth == 'wide':
         d.chord([mx - Dm * 0.1 * mw, my - Dm * 0.06, mx + Dm * 0.1 * mw, my + Dm * 0.08], 0, 180, fill=dark, outline=K, width=sw)
         d.rectangle([mx - Dm * 0.07 * mw, my + Dm * 0.005, mx + Dm * 0.07 * mw, my + Dm * 0.025], fill=(255, 255, 255))
-    elif mouth == 'teeth':
-        d.rounded_rectangle([mx - Dm * 0.09 * mw, my - Dm * 0.03, mx + Dm * 0.09 * mw, my + Dm * 0.04], Dm * 0.015, fill=(255, 255, 255), outline=K, width=sw)
-        for j in (-1, 0, 1): d.line([(mx + j * Dm * 0.045 * mw, my - Dm * 0.03), (mx + j * Dm * 0.045 * mw, my + Dm * 0.04)], fill=K, width=2)
-        d.line([(mx - Dm * 0.09 * mw, my + Dm * 0.005), (mx + Dm * 0.09 * mw, my + Dm * 0.005)], fill=K, width=2)
+    elif mouth == 'teeth':                                       # hits: boxed clenched grin, pure-white teeth in a black grid
+        tw = max(2, int(sw * 0.8))
+        d.rounded_rectangle([mx - Dm * 0.085 * mw, my - Dm * 0.04, mx + Dm * 0.085 * mw, my + Dm * 0.045], Dm * 0.025, fill=(255, 255, 255), outline=K, width=sw)
+        for j in (-1.5, -0.5, 0.5, 1.5): d.line([(mx + j * Dm * 0.036 * mw, my - Dm * 0.04), (mx + j * Dm * 0.036 * mw, my + Dm * 0.045)], fill=K, width=tw)
+        d.line([(mx - Dm * 0.085 * mw, my + Dm * 0.002), (mx + Dm * 0.085 * mw, my + Dm * 0.002)], fill=K, width=tw)
+    elif mouth == 'grin':                                        # hits: wide open D-grin, white top teeth row, dark inside
+        b = [mx - Dm * 0.11 * mw, my - Dm * 0.07, mx + Dm * 0.11 * mw, my + Dm * 0.08]
+        d.chord(b, 0, 180, fill=dark, outline=K, width=sw)
+        d.chord([mx - Dm * 0.06 * mw, my + Dm * 0.025, mx + Dm * 0.06 * mw, my + Dm * 0.085], 180, 360, fill=tng)
+        d.rectangle([mx - Dm * 0.095 * mw, my + Dm * 0.004, mx + Dm * 0.095 * mw, my + Dm * 0.032], fill=(255, 255, 255))
+        for j in (-1.5, -0.5, 0.5, 1.5): d.line([(mx + j * Dm * 0.038 * mw, my + Dm * 0.004), (mx + j * Dm * 0.038 * mw, my + Dm * 0.032)], fill=K, width=max(2, int(sw * 0.6)))
+        d.line([(b[0], my + Dm * 0.005), (b[2], my + Dm * 0.005)], fill=K, width=sw)
     elif mouth == 'O':
         d.ellipse([mx - Dm * 0.03 * mw, my - Dm * 0.035, mx + Dm * 0.03 * mw, my + Dm * 0.05], fill=dark, outline=K, width=sw)
     elif mouth == 'smile':

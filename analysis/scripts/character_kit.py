@@ -73,11 +73,15 @@ OUTLINE = 0.05                             # outline width in head widths (pass 
 LIMB, HAND, FOOT = 0.045, 0.055, 0.07     # limb width / hand radius / foot half-width in head widths (Milo 3D clip sets thinner)
 
 
+# pass 38: hits' bodies are slim capsules (torso 0.58-0.97 head wide, median ~0.8), straight sides, no pot belly
+TOR_W, TOR_TOP = 0.8, 0.86
+
+
 def character(d, X, Fy, D, spec=LEAD, expr='deadpan', arm_l=(-115, 0.75), arm_r=(-65, 0.75), legs=(0.0, 0.0), view='front'):
     """Draw at feet (X, Fy) with head width D (pixels). arm = (angle in degrees, 0 = right, +90 = up; length in D).
     Returns hand positions and head box."""
     ol = max(3, int(D * OUTLINE)); st = max(3, int(D * LIMB)); r = D / 2
-    leg_len, tor_h, tor_w = D * 0.9, D * 0.95, D * 0.85
+    leg_len, tor_h, tor_w = D * 0.9, D * 0.95, D * TOR_W
     hip = Fy - leg_len; head_bot = hip - tor_h; hy = head_bot - r; ty0 = head_bot - D * 0.08
     for s, sw in ((-1, legs[0]), (1, legs[1])):            # legs + feet
         x0 = X + s * D * 0.15; fx = x0 + sw * D
@@ -90,7 +94,7 @@ def character(d, X, Fy, D, spec=LEAD, expr='deadpan', arm_l=(-115, 0.75), arm_r=
         d.line([(x0, y0), (x1, y1)], fill=K, width=st)
         hr = D * HAND; d.ellipse([x1 - hr, y1 - hr, x1 + hr, y1 + hr], fill=K); hands.append((x1, y1))
     # bean torso: smooth outline, narrower at the shoulders, widest low down, round bottom
-    w0, w1 = tor_w * 0.74, tor_w
+    w0, w1 = tor_w * TOR_TOP, tor_w
     pts = []
     for i in range(41):                                    # right side, top -> bottom
         t = i / 40; y = ty0 + t * tor_h

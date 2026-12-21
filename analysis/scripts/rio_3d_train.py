@@ -317,11 +317,11 @@ def render(cam, rio, train='front', train_z=26.0, focus=4.0, ap=1.5, case_up=Fal
 
 
 SHOTS = {
-    'D1_hook_train_coming': dict(cam=Cam([0.9, 0.5, -0.3], [0.2, 1.4, 8.0], -4, 50), rio=dict(eyes='open', mouth='O', look=0.7, brow=0.08, arm_l=(97, 1.05), arm_r=(83, 1.05)),
+    'D1_hook_train_coming': dict(cam=Cam([0.9, 0.5, -0.3], [0.2, 1.4, 8.0], -4, 50), rio=dict(eyes='wide', mouth='O', look=0.7, brow=0.08, arm_l=(97, 1.05), arm_r=(83, 1.05)),
                                  train='front', train_z=24.0, focus=3.0, ap=1.0, case_up=True, rio_c=[0.45, 0, 2.6]),
     'D2_wide_platform': dict(cam=Cam([-3.4, 3.1, -4.5], [0.6, 0.6, 8.0], 2, 54), rio=dict(eyes='open', mouth='smirk', look=0.6, arm_r=(-40, 0.75)),
                              train='side', train_z=-6.0, focus=8.5, ap=0.45),
-    'D3_train_rushes': dict(cam=Cam([-1.3, 1.0, 1.4], [1.5, 1.2, 6.0], -5, 46), rio=dict(eyes='open', mouth='wide', brow=0.1, arm_l=(150, 0.7), arm_r=(30, 0.7)),
+    'D3_train_rushes': dict(cam=Cam([-1.3, 1.0, 1.4], [1.5, 1.2, 6.0], -5, 46), rio=dict(eyes='open', mouth='grin', brow=0.1, arm_l=(150, 0.7), arm_r=(30, 0.7)),
                             train='side', train_z=-20.0, focus=3.0, ap=1.4, speed=0.4, blur_train=70),
     'D4_closeup_rio': dict(cam=Cam([-0.9, 1.25, 1.2], [-0.1, 1.2, 4.2], 1.5, 40), rio=dict(eyes='open', mouth='flat', look=0.8, slide=0.12, brows='one_up'),
                            train='side', train_z=-10.0, focus=2.4, ap=2.2, blur_train=40),
