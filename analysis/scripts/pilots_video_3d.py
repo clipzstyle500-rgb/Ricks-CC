@@ -48,7 +48,23 @@ def cam(u, p0, t0, p1, t1, roll=(0, 0), fov=(56, 56), arc=0.0, amt=1.0):
         roll = (roll[0] * amt, roll[1] * amt); arc *= amt
     e = prof(u); P = lerp(p0, p1, e); T = lerp(t0, t1, e)
     if arc: P = P + np.array([arc * math.sin(math.pi * e), 0, 0])
-    return Cam(P, T, roll[0] + (roll[1] - roll[0]) * e, fov[0] + (fov[1] - fov[0]) * e)
+    r, fv = roll[0] + (roll[1] - roll[0]) * e, fov[0] + (fov[1] - fov[0]) * e
+    if PROBE[0]: raise _Probe((P, T, r, fv))
+    if CAMCTL[0]: P, T, r, fv = CAMCTL[0](P, T, r, fv)
+    return Cam(P, T, r, fv)
+
+
+class _Probe(Exception): pass
+PROBE, CAMCTL, TOPW = [False], [None], [(0.0, 0.0)]
+
+
+def probe(name, k, f, n):
+    """Camera a shot uses at frame k, without rendering it (None for the flat top views)."""
+    PROBE[0] = True
+    try: SHOT_FN[name](k / max(n - 1, 1), k, f, n)
+    except _Probe as e: return e.args[0]
+    finally: PROBE[0] = False
+    return None
 
 
 def arm(a, b, t):
@@ -166,6 +182,8 @@ def sky(c, angle, alarm, speed, plane_P=(0, 0, 0), clouds_dy=0.0):
 
 def layered_top(bg, layer, s_bg, s_fg, rot=0.0, dx=0.0, dy=0.0):
     """Top-view insert with depth: the counter moves slower than the trays above it (parallax)."""
+    if PROBE[0]: return None
+    dx += TOPW[0][0]; dy += TOPW[0][1]
     Mb = cv2.getRotationMatrix2D((W / 2, H / 2), rot * 0.6, s_bg); Mb[0, 2] += dx * 0.6 * W; Mb[1, 2] += dy * 0.6 * H
     Mf = cv2.getRotationMatrix2D((W / 2, H / 2), rot, s_fg); Mf[0, 2] += dx * W; Mf[1, 2] += dy * H
     b = cv2.warpAffine(bg, Mb, (W, H), borderMode=cv2.BORDER_REFLECT).astype(np.float32)
@@ -349,11 +367,64 @@ SHOT_FN = {'1': s1, '2': s2, '3': s3, '4': s4, '5': s5, '6': s6, '7': s7, '8': s
            '13': s13, '14': s14, '15a': s15a, '15b': s15b, '16a': s16a, '16b': s16b}
 COST = {'15a': 6, '3': 3, '6': 2}
 
-# transitions into the next shot (Ricks: travel ~60 %, dissolve ~30 %, cut ~5 %)
-TRANS = {'1': 'travel_d', '2': 'travel_u', '3': 'dissolve', '4': 'travel_l', '5': 'travel_l', '6': 'dissolve', '7': 'travel_r',
-         '8': 'travel_l', '9': 'dissolve', '10': 'dissolve', '11': 'dissolve', '12': 'travel_r', '13': 'travel_d', '14': 'travel_u',
-         '15a': 'travel_l', '15b': 'dissolve', '16a': 'dissolve', '16b': None}
-TRAVEL_F, DISS_F = 12, 12
+# transitions into the next shot, the Ricks way (v6; v5 slid flat panels, which Ricks never does):
+#  'move'  same set: ONE continuous 3D camera move from shot A's framing to shot B's (eased, switch at peak speed)
+#  'whip'  new place: the camera whips (pan/tilt) out of A, a 4-frame dissolve at peak speed, B's camera settles
+#  'dissolve'  4 frames (Ricks dissolves are 3-5 frames), both shots keep moving
+TRANS = {'1': ('whip', 'up'), '2': ('whip', 'down'), '3': ('dissolve',), '4': ('whip', 'up'), '5': ('whip', 'right'),
+         '6': ('dissolve',), '7': ('whip', 'down'), '8': ('move',), '9': ('move',), '10': ('dissolve',), '11': ('move',),
+         '12': ('dissolve',), '13': ('move',), '14': ('whip', 'right'), '15a': ('whip', 'left'), '15b': ('move',),
+         '16a': ('move',), '16b': None}
+TRAVEL_F, DISS_F = 12, 4
+TF = 9                                       # half-length of a move / whip: 18 frames in all (Ricks median ~18)
+CONTENT_DIR = {'up': (0, 1), 'down': (0, -1), 'right': (-1, 0), 'left': (1, 0)}
+
+
+def whip_ctl(direction, mag):
+    """Camera control for a whip: turns the look direction by 'mag' (x the target distance) toward 'direction'."""
+    def ctl(P, T, r, fv):
+        P, T = np.asarray(P, float), np.asarray(T, float); d = T - P; dist = np.linalg.norm(d); fw = d / dist
+        if direction in ('up', 'down'): v = np.array([0, 1.0, 0]) * (1 if direction == 'up' else -1)
+        else:
+            rt = np.cross(np.array([0, 1.0, 0]), fw); rt /= np.linalg.norm(rt) + 1e-9; v = rt * (1 if direction == 'right' else -1)
+        return P, T + v * dist * 1.3 * mag, r, fv
+    return ctl
+
+
+def trans_frames(sh, i):
+    """(kind, frames list) for the transition out of shot i: each frame = (global f, part, content shot, mag/p)."""
+    name, f0, f1 = sh[i]; nn, n0, n1 = sh[i + 1]; tr = TRANS[name]; fc = n0
+    if tr[0] == 'move': return [(fc + j, 'M', name if j < 0 else nn) for j in range(-TF, TF)]
+    if tr[0] == 'whip': return [(fc + j, 'A', name) for j in range(-TF, 2)] + [(fc + j, 'B', nn) for j in range(-2, TF)]
+    return []
+
+
+def render_trans(job):
+    i, items = job
+    if not M: build()
+    if 'bg' not in M: M['bg'] = (M['G'].counter_bg() * 255).astype(np.uint8)
+    sh = shots(); name, f0, f1 = sh[i]; nn, n0, n1 = sh[i + 1]; tr = TRANS[name]; fc = n0; t0 = time.time()
+    d = os.path.join(SCR, f'T{i:02d}'); os.makedirs(d, exist_ok=True)
+    info = {name: (f0, f1), nn: (n0, n1)}
+    if tr[0] == 'move':
+        cA = probe(name, fc - TF - f0, fc - TF, f1 - f0); cB = probe(nn, fc + TF - 1 - n0, fc + TF - 1, n1 - n0)
+    for f, part, who in items:
+        p = os.path.join(d, f'{part}_{f:04d}.jpg')
+        if os.path.exists(p): continue
+        s0, s1 = info[who]; k = f - s0; n = s1 - s0; j = f - fc
+        if tr[0] == 'move':
+            q = ease((j + TF + 0.5) / (2 * TF)); lift = math.sin(math.pi * q)
+            P = lerp(cA[0], cB[0], q) + np.array([0, 0.08, 0.22]) * lift          # crane up + back a little mid-move
+            T = lerp(cA[1], cB[1], q); r = cA[2] + (cB[2] - cA[2]) * q; fv = cA[3] + (cB[3] - cA[3]) * q + 4 * lift
+            CAMCTL[0] = lambda *_a, P=P, T=T, r=r, fv=fv: (P, T, r, fv)
+        else:
+            if part == 'A': q = (j + TF + 1) / (TF + 2); mag = q * q; cd = np.array(CONTENT_DIR[tr[1]]) * mag
+            else: q = (j + 2) / (TF + 2); mag = -(1 - q) ** 2; cd = np.array(CONTENT_DIR[tr[1]]) * mag
+            CAMCTL[0] = whip_ctl(tr[1], mag); TOPW[0] = (float(cd[0]) * 1.1, float(cd[1]) * 1.1)
+        try: img = SHOT_FN[who](min(max(k, 0), n - 1) / max(n - 1, 1) if tr[0] == 'move' else k / max(n - 1, 1), k, f, n)
+        finally: CAMCTL[0] = None; TOPW[0] = (0.0, 0.0)
+        trim(); cv2.imwrite(p, cv2.cvtColor(img, cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 94])
+    return f'T{i:02d}', len(items), time.time() - t0
 
 
 def shots():
@@ -376,17 +447,44 @@ def render_shot(job):
 
 
 # ------------------------------------------------------------------ edit + sound
-def travel(a, b, kind, k, n):
-    p = ease((k + 0.5) / (2 * n)); dd = {'travel_l': (1, 0), 'travel_r': (-1, 0), 'travel_u': (0, 1), 'travel_d': (0, -1)}[kind]
-    off = p * (W if dd[0] else H)
-    M1 = np.float32([[1, 0, dd[0] * off], [0, 1, dd[1] * off]]); M2 = np.float32([[1, 0, dd[0] * (off - W)], [0, 1, dd[1] * (off - H)]])
-    fa = cv2.warpAffine(a, M1, (W, H)); fb = cv2.warpAffine(b, M2, (W, H)); m = cv2.warpAffine(np.full((H, W), 255, np.uint8), M2, (W, H))
-    return np.where(m[..., None] > 127, fb, fa)
-
-
 def get(name, k):
-    p = os.path.join(SCR, name, f'{k + PAD:04d}.jpg')
-    return cv2.cvtColor(cv2.imread(p), cv2.COLOR_BGR2RGB)
+    return cv2.cvtColor(cv2.imread(os.path.join(SCR, name, f'{k + PAD:04d}.jpg')), cv2.COLOR_BGR2RGB)
+
+
+def getT(i, part, f):
+    return cv2.cvtColor(cv2.imread(os.path.join(SCR, f'T{i:02d}', f'{part}_{f:04d}.jpg')), cv2.COLOR_BGR2RGB)
+
+
+def frame_at(sh, f):
+    for i in range(len(sh) - 1):
+        name, f0, f1 = sh[i]; nn, n0, n1 = sh[i + 1]; tr = TRANS[name]; j = f - n0
+        if tr[0] == 'move' and -TF <= j < TF: return getT(i, 'M', f)
+        if tr[0] == 'whip' and -TF <= j < TF:
+            if j < -2: return getT(i, 'A', f)
+            if j > 1: return getT(i, 'B', f)
+            a = (j + 2.5) / 4; return (getT(i, 'A', f) * (1 - a) + getT(i, 'B', f) * a).astype(np.uint8)
+        if tr[0] == 'dissolve' and -2 <= j < 2:
+            a = (j + 2.5) / 4; return (get(name, f - f0) * (1 - a) + get(nn, f - n0) * a).astype(np.uint8)
+    i = max(j for j, s in enumerate(sh) if s[1] <= f) if f < sh[-1][2] else len(sh) - 1
+    name, f0, f1 = sh[i]; return get(name, min(f - f0, f1 - f0 + PAD - 1))
+
+
+SFX_DIR = os.path.join(A, 'rio_clips/sfx')
+# sound effects on the THINGS on screen (user: "sound effect add not transition other things"); seconds, file, gain
+SFX = [(0.22, 'bite', 0.5), (1.0, 'bite', 0.4), (1.84, 'dive', 0.45), (3.0, 'airport', 0.3), (4.45, 'tray_slide', 0.5),
+       (6.25, 'flyby', 0.45), (7.15, 'ding', 0.35), (7.95, 'tray_clack', 0.45), (8.95, 'tray_clack', 0.4),
+       (10.3, 'sparkle', 0.25), (13.3, 'sparkle', 0.25), (13.9, 'fly', 0.4), (15.15, 'gurgle', 0.55), (17.0, 'sparkle', 0.4),
+       (18.55, 'alarm', 0.3), (20.9, 'cart', 0.45), (22.35, 'tray_clack', 0.4), (23.4, 'slurp', 0.45), (24.4, 'slurp', 0.35),
+       (25.82, 'wink', 0.5)]
+
+
+def load_sfx(name, n_max):
+    from scipy.io import wavfile
+    src = os.path.join(SFX_DIR, name + '.mp3'); wv = os.path.join(SCR, f'_sfx_{name}.wav')
+    if not os.path.exists(wv): subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-ac', '1', '-ar', str(SR), wv], check=True)
+    _, x = wavfile.read(wv); x = x.astype(np.float64) / 32767; x = x[:n_max]
+    fade = min(len(x), int(0.08 * SR)); x[-fade:] *= np.linspace(1, 0, fade)
+    return x / (np.abs(x).max() + 1e-9)
 
 
 def edit(sh, tag):
@@ -396,30 +494,14 @@ def edit(sh, tag):
                            '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '17', vid], stdin=subprocess.PIPE)
     thumbs = []
     for f in range(N):
-        i = max(j for j, s in enumerate(sh) if s[1] <= f) if f < sh[-1][2] else len(sh) - 1
-        name, f0, f1 = sh[i]; k = f - f0; frame = get(name, min(k, f1 - f0 + PAD - 1))
-        if i > 0:
-            pn, p0, p1 = sh[i - 1]; tr = TRANS[pn]
-            if tr and tr.startswith('travel') and k < TRAVEL_F: frame = travel(get(pn, f - p0), frame, tr, TRAVEL_F + k, TRAVEL_F)
-            if tr == 'dissolve' and k < DISS_F // 2:
-                a = 0.5 + 0.5 * (k + 0.5) / (DISS_F / 2); frame = (frame * a + get(pn, f - p0) * (1 - a)).astype(np.uint8)
-        if i + 1 < len(sh) and TRANS[name]:
-            nn, n0, n1 = sh[i + 1]; tr = TRANS[name]; kk = n0 - f
-            if tr.startswith('travel') and 0 < kk <= TRAVEL_F: frame = travel(frame, get(nn, f - n0), tr, TRAVEL_F - kk, TRAVEL_F)
-            if tr == 'dissolve' and 0 < kk <= DISS_F // 2:
-                a = 0.5 - 0.5 * (kk - 0.5) / (DISS_F / 2); frame = (frame * (1 - a) + get(nn, f - n0) * a).astype(np.uint8)
-        pr.stdin.write(np.ascontiguousarray(frame).tobytes())
+        frame = frame_at(sh, f); pr.stdin.write(np.ascontiguousarray(frame).tobytes())
         if f % 15 == 0: thumbs.append(cv2.resize(frame, (135, 240), interpolation=cv2.INTER_AREA))
     pr.stdin.close(); pr.wait()
-    # sound: voice + music bed ~20 dB under + sparse SFX (pass: no whoosh on every travel): 2 whooshes on the dives, alarm beeps
     from scipy.io import wavfile
     total = N / FPS; n = int(total * SR); _, v = wavfile.read(os.path.join(SCR, '_voice.wav')); v = v.astype(np.float64) / 32767
-    v = np.pad(v, (0, max(0, n - len(v))))[:n]; bed = PV.music(total) * 0.08; fx = np.zeros(n); r = np.random.default_rng(3)
-    for at in (sh[1][1] / FPS, sh[13][1] / FPS):
-        L = int(0.5 * SR); s = int((at - 0.3) * SR); w = PV.whoosh(L, r) * 0.2; fx[s:s + L] += w[:max(0, n - s)]
-    tt = np.arange(int(0.18 * SR)) / SR
-    for j, at in enumerate(np.arange(sh[13][1] / FPS + 0.2, sh[14][1] / FPS - 0.2, 0.42)):
-        b = 0.05 * np.sin(2 * np.pi * (880 if j % 2 else 660) * tt) * np.minimum(1, (0.18 - tt) / 0.03) * np.minimum(1, tt / 0.01); s = int(at * SR); fx[s:s + len(b)] += b
+    v = np.pad(v, (0, max(0, n - len(v))))[:n]; bed = PV.music(total) * 0.08; fx = np.zeros(n)
+    for at, nm, g in SFX:
+        x = load_sfx(nm, int((2.4 if nm == 'alarm' else 1.4) * SR)) * g * 0.35; s0 = int(at * SR); e = min(n, s0 + len(x)); fx[s0:e] += x[:e - s0]
     mix = v + bed + fx; mix /= np.abs(mix).max() * 1.05
     wav = os.path.join(SCR, '_audio.wav'); wavfile.write(wav, SR, (np.stack([mix, np.roll(mix, int(0.008 * SR))], 1) * 32767).astype(np.int16))
     mp4 = os.path.join(OUT, f'pilots_meal_rio_{tag}.mp4')
@@ -442,13 +524,22 @@ def main():
         step = 14
         for c in range(0, len(ks), step): jobs.append((name, f0, f1, ks[c:c + step]))
     jobs.sort(key=lambda j: -COST.get(j[0], 1))
+    tjobs = []
+    for i in range(len(sh) - 1):
+        it = trans_frames(sh, i)
+        if '--tonly' in sys.argv and str(i) not in sys.argv: continue
+        for c in range(0, len(it), 6): tjobs.append((i, it[c:c + 6]))
     from multiprocessing import Pool
     t0 = time.time()
-    with Pool(4) as pool:
-        for name, nk, dt in pool.imap_unordered(render_shot, jobs):
-            print(f'{name}: {nk} frames {dt:.0f}s  (total {time.time() - t0:.0f}s)', flush=True)
-    if '--still' in sys.argv or only: return
-    print(edit(sh, 'v5'))
+    with Pool(4, maxtasksperchild=6) as pool:
+        if '--tonly' not in sys.argv:
+            for name, nk, dt in pool.imap_unordered(render_shot, jobs):
+                print(f'{name}: {nk} frames {dt:.0f}s  (total {time.time() - t0:.0f}s)', flush=True)
+        if '--still' not in sys.argv and not only:
+            for name, nk, dt in pool.imap_unordered(render_trans, tjobs):
+                print(f'{name}: {nk} frames {dt:.0f}s  (total {time.time() - t0:.0f}s)', flush=True)
+    if '--still' in sys.argv or only or '--tonly' in sys.argv: return
+    print(edit(sh, 'v6'))
 
 
 if __name__ == '__main__':

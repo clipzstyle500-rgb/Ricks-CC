@@ -47,3 +47,17 @@ v4 had too much roll (50 %) and an arm that swung across the body in the shrug; 
 Still a bit busier than Ricks (typical speed 0.62 vs 0.30); next step would be 2-3 true hold shots.
 Edit scorecard: 20/36 (travel 57 %, camera moving 61 %, -14.2 LUFS in range). The cut detector reads some
 dissolves/sprite swaps as cuts. Still off for script reasons: 26 s length, no "you", captions off by user rule.
+
+## v6: transitions and sound effects (user: "transition look bad, sound effect on things not transition")
+- v5 slid flat panels across the screen and used 12-frame dissolves. Ricks never does that: frame-by-frame
+  (Instinct video, `ricks_travel.jpg`) shows the camera flying continuously through the 3D world, and dissolves are 3-5 frames.
+- v6, scene by scene:
+  - same set (cockpit 8→9, 9→10, 11→12, 13→14, 15b→16a, 16a→16b): ONE 3D camera move from shot A's framing to shot B's,
+    eased, cranes up a little mid-move, poses switch at peak speed
+  - new place (1→2, 2→3, 4→5, 5→6, 7→8, 14→15a, 15a→15b): the camera whips up/down/left/right out of A, 4-frame blend at
+    peak speed, B's camera settles (cockpit tilts up into the sky, sky tilts down onto the airport, ...)
+  - 3→4, 6→7, 10→11, 12→13: 4-frame dissolves with both shots still moving
+- Sound effects on the things on screen, not on transitions (ElevenLabs SFX, rio_clips/sfx/): bites, plane dive, airport,
+  trays sliding, fly-by, kitchen ding, tray clacks, sparkles, fly buzz, stomach gurgle, thumbs-up ting, alarm, cart,
+  fork + slurp, wink.
+- Scorecard 22/36: travel 64 %, dissolve 23 %, cut 14 % (reads some fast whips as cuts), camera moving 61 %, -14.2 LUFS: all in range.
