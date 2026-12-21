@@ -300,17 +300,20 @@ def render(cam, rio, cop, view='inside', focus=2.0, ap=1.2, glow=1.0, tilt=0.0, 
             x = x + glow * 0.35 * ov[..., None] * np.asarray((1.0, 0.95, 0.82), np.float32)
     if tilt:                                                                                          # plane tipping (alarm shots)
         M = cv2.getRotationMatrix2D((W / 2, H / 2), tilt, 1.12); x = cv2.warpAffine(x, M, (W, H), borderMode=cv2.BORDER_REFLECT)
+        x_pre = cv2.warpAffine(x_pre, M, (W, H), borderMode=cv2.BORDER_REFLECT)                    # colour keeps follow the tilt (no ghost hats)
     x = ricks_tone.grade(np.clip(x, 0, 1), SITUATION)
     y = ricks_tone.match_final(sb.finish(x, bloom=0.3, vig=0.16, warm=0.04, cool=0.0, grain=0.7), SITUATION)
-    return keep_props(cam, x_pre, keep_navy(x_pre, y))
+    return keep_props(cam, x_pre, keep_navy(x_pre, y), tilt)
 
 
-def keep_props(cam, pre, y):
+def keep_props(cam, pre, y, tilt=0.0):
     """Held food keeps its own (pre-grade) colours: the day grade turns roast brown into neon orange."""
     if not PROPS: return y
     M = Frame(cam)
     for t, anc, P, h in PROPS: M.billboard(t, anc, P, h)
-    m = np.clip(M.img.mean(2), 0, 1)[..., None]
+    m = np.clip(M.img.mean(2), 0, 1).astype(np.float32)
+    if tilt: m = cv2.warpAffine(m, cv2.getRotationMatrix2D((W / 2, H / 2), tilt, 1.12), (W, H))
+    m = m[..., None]
     scale = 1.0 if y.max() <= 1.5 else 255.0
     return (y * (1 - m) + np.clip(pre * 1.06, 0, 1) * scale * m).astype(y.dtype)
 

@@ -484,7 +484,16 @@ def draw_hold(im, hands, D, hold):
         d.line([(rx, ry), (rx + D * 0.04, ry - D * 0.34)], fill=(200, 204, 214), width=int(D * 0.03))
         for k in (-1, 0, 1): d.line([(rx + D * 0.04 + k * D * 0.03, ry - D * 0.34), (rx + D * 0.04 + k * D * 0.03, ry - D * 0.44)], fill=(200, 204, 214), width=int(D * 0.018))
         d.ellipse([rx - D * 0.04, ry - D * 0.5, rx + D * 0.12, ry - D * 0.38], fill=(246, 206, 110), outline=K, width=2)    # twirl of pasta
-    if hold in ('tray_chicken', 'tray_pasta'):                                                                      # food.py tray: real meal on a plate
+    if hold == 'thumb':                                                                                             # thumbs up: wide fist with finger creases, thumb up on the side
+        r = D * 0.085; G = (96, 96, 104)
+        d.rounded_rectangle([rx - r * 1.05, ry - r * 0.7, rx + r * 1.05, ry + r * 0.9], radius=int(r * 0.45), fill=K)
+        for k in (-0.35, 0.05, 0.45): d.line([(rx + k * r * 1.6 - r * 0.25, ry - r * 0.05), (rx + k * r * 1.6 + r * 0.25, ry - r * 0.05)], fill=G, width=max(2, int(r * 0.12)))
+        for k in (-0.55, 0.0, 0.55): d.line([(rx + k * r, ry + r * 0.15), (rx + k * r, ry + r * 0.75)], fill=G, width=max(2, int(r * 0.1)))
+        d.polygon([(rx - r * 1.05, ry - r * 0.5), (rx - r * 1.35, ry - r * 1.55), (rx - r * 0.45, ry - r * 1.75), (rx - r * 0.2, ry - r * 0.55)], fill=K)
+        d.ellipse([rx - r * 1.42, ry - r * 2.05, rx - r * 0.4, ry - r * 1.25], fill=K)
+        d.ellipse([rx - r * 1.15, ry - r * 1.9, rx - r * 0.85, ry - r * 1.55], fill=G)                         # shine on the thumb nail
+        hands = [(lx, ly)]
+    if hold in ('tray_chicken', 'tray_pasta'):                                                                    # food.py tray: real meal on a plate
         w = int(max(abs(rx - lx) + D * 0.5, D * 1.15)); img = food.plate_img('chicken' if hold == 'tray_chicken' else 'pasta', w)
         cx, cy = (lx + rx) / 2, (ly + ry) / 2; im.alpha_composite(img, (int(cx - w / 2), int(cy - img.size[1] * 0.85)))
         hands = [(cx - w * 0.47, cy - img.size[1] * 0.2), (cx + w * 0.47, cy - img.size[1] * 0.2)]                    # hands grip the tray's ends
