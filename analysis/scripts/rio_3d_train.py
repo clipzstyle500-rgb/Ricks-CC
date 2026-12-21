@@ -267,6 +267,11 @@ RIO = 'Traveller'
 def render(cam, rio, train='front', train_z=26.0, focus=4.0, ap=1.5, case_up=False, speed=0.0, blur_train=0, glare=1.0, papers=False, rio_c=None):
     RIO_C = np.asarray(rio_c if rio_c is not None else globals()['RIO_C'], float)
     F = Frame(cam); F.sky(T_['pano'])
+    _bb = F.billboard                                                               # pass 34: low sunset sun = long shadows (hits' trick)
+    def _bill(tex, anchor, P, height, **kw):
+        if P[1] < 0.05 and height < 3.0: F.cast_shadow(tex, anchor, P, height, sun=(-0.35, -1.0), stretch=1.5, strength=0.38)
+        _bb(tex, anchor, P, height, **kw)
+    F.billboard = _bill
     pt, ps = T_['plat']; F.plane(pt, [-6.0, 0, Z0], [ps, 0, 0], [0, 0, ps])
     bt, bs = T_['bed']; F.plane(bt, [EDGE, -1.0, Z0], [bs, 0, 0], [0, 0, bs])
     ft, fs = T_['face']; F.plane(ft, [EDGE, 0, Z0], [0, 0, fs], [0, -fs, 0])

@@ -114,7 +114,22 @@ def levels(y):
 def match_final(rgb8, situ, k=0.85):
     """Second pass after bloom / vignette / grain: pull the finished frame onto the hits' numbers again."""
     y = grade(rgb8.astype(np.float32) / 255, situ, k=k)
-    return np.clip(brilliance(y, situ) * 255, 0, 255).astype(np.uint8)
+    return np.clip(ricks_faces(brilliance(y, situ), situ) * 255, 0, 255).astype(np.uint8)
+
+
+# hits' faces (close-up crops): fill L ~98 neutral (a,b ~ +1/+2), shading a cool light grey only at the rim, features pure black
+def ricks_faces(y, situ):
+    import cam3d
+    m = cam3d.LAST_FM
+    if m is None or m.shape != y.shape[:2]: return y
+    m = cv2.GaussianBlur(m, (0, 0), 0.7)[..., None]
+    Y = y.mean(2, keepdims=True)
+    top = 0.95 if situ in ('day', 'sunset', 'pink / dream', 'indoor cool', 'indoor warm') else 0.9
+    hi = np.percentile(Y[m[..., 0] > 0.6], 97) if (m > 0.6).sum() > 50 else top
+    Yn = np.clip(Y / max(hi, 1e-3) * top, 0, top)                                        # face fill up to the hits' near-white
+    Yn = np.where(Yn < 0.25, Yn * 0.45, Yn)                                              # lines / eyes / mouth pure near-black
+    face = Yn * np.asarray((0.985, 0.985, 1.0), np.float32) + (Yn < 0.9) * (Yn > 0.25) * np.asarray((-0.01, -0.005, 0.012), np.float32)  # cool grey rim
+    return np.clip(y * (1 - m) + face * m, 0, WHITE)
 
 
 # hits' 'day'/'sunset' shots (brilliance_check.py, 120+ shots): detail pop |L-blur6| median 6.8 (5.1-8.0),

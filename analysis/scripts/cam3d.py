@@ -52,7 +52,7 @@ class Cam:
 
 class Tex:
     """RGBA uint8 (straight alpha) -> premultiplied float32 pyramid."""
-    def __init__(self, rgba, levels=6):
+    def __init__(self, rgba, levels=6, skin=False):
         a = rgba[..., 3:4].astype(np.float32) / 255            # premultiplied, kept as uint8 to save memory
         pm = np.concatenate([rgba[..., :3].astype(np.float32) * a, a * 255], 2).round().clip(0, 255).astype(np.uint8)
         self.pyr = [pm]
@@ -60,8 +60,16 @@ class Tex:
             if min(self.pyr[-1].shape[:2]) < 16: break
             self.pyr.append(cv2.pyrDown(self.pyr[-1]))
         self.h, self.w = rgba.shape[:2]
+        self.fmp = None
+        if skin:      # pass 34: mark the character's colourless parts (white face, black lines) so the grade can't tint them
+            c = rgba[..., :3].astype(np.int16); ch = c.max(2) - c.min(2)
+            Yc = c.mean(2); tone = np.clip((Yc - 110) / 30.0, 0, 1) + np.clip((48 - Yc) / 12.0, 0, 1)   # white face/shading + black lines only
+            fm = (np.clip((44 - ch) / 20.0, 0, 1) * np.clip(tone, 0, 1) * a[..., 0] * 255).astype(np.uint8)   # (dark-grey trousers keep their colour)
+            self.fmp = [fm]
+            for _ in range(len(self.pyr) - 1): self.fmp.append(cv2.pyrDown(self.fmp[-1]))
 
 
+LAST_FM = None
 _SH = {}
 
 
@@ -69,9 +77,16 @@ def _shadow_tex(tex, strength):
     k = (id(tex), strength)
     if k not in _SH:
         al = tex.pyr[min(2, len(tex.pyr) - 1)][..., 3].astype(np.float32); f = tex.h / al.shape[0]
-        al = cv2.GaussianBlur(cv2.dilate(al, np.ones((3, 3), np.uint8)), (0, 0), 1.2) * strength
-        rgba = np.zeros(al.shape + (4,), np.uint8); rgba[..., :3] = (18, 22, 40); rgba[..., 3] = al.clip(0, 255).astype(np.uint8)
-        _SH[k] = (Tex(rgba, levels=4), f)
+        al = cv2.dilate(al, np.ones((3, 3), np.uint8)); hh = al.shape[0]
+        ramp = (np.arange(hh, dtype=np.float32) / max(hh - 1, 1))[:, None]           # 0 = head end, 1 = feet
+        soft = cv2.GaussianBlur(al, (0, 0), max(2.0, hh * 0.03))
+        al = al * ramp ** 1.5 + soft * (1 - ramp ** 1.5)                               # hits: sharp at the feet, soft far end
+        al = al * (0.18 + 0.82 * ramp ** 1.2) * strength                               # darker at the feet, fading out
+        pad = int(hh * 0.12); al = np.pad(al, ((0, pad), (pad, pad)))                  # contact pool under the feet
+        cv2.ellipse(al, (al.shape[1] // 2, hh - 2), (int(al.shape[1] * 0.16), max(2, int(hh * 0.025))), 0, 0, 360, float(255 * strength * 1.4), -1)
+        al = cv2.GaussianBlur(al, (0, 0), 1.0)
+        rgba = np.zeros(al.shape + (4,), np.uint8); rgba[..., :3] = (30, 28, 62); rgba[..., 3] = al.clip(0, 255).astype(np.uint8)
+        _SH[k] = (Tex(rgba, levels=4), f, pad)
         if len(_SH) > 600: _SH.pop(next(iter(_SH)))
     return _SH[k]
 
@@ -80,6 +95,7 @@ class Frame:
     def __init__(self, cam):
         self.cam = cam
         self.img = np.zeros((H, W, 3), np.float32)
+        self.fm = np.zeros((H, W), np.float32)                  # 'skin' mask: colourless character parts (see Tex skin)
         self.z = np.full((H, W), np.inf, np.float32)
         self.sharpen = 0.7
 
@@ -130,6 +146,9 @@ class Frame:
         if tint is not None: rgb = rgb * np.asarray(tint, np.float32)
         reg = self.img[y0:y1, x0:x1]
         reg *= (1 - a)[..., None]; reg += rgb
+        fr = self.fm[y0:y1, x0:x1]; fr *= (1 - a)
+        if getattr(tex, 'fmp', None) is not None:
+            fr += cv2.warpPerspective(tex.fmp[lvl], T @ Hl, (bw, bh), flags=cv2.INTER_LINEAR, borderValue=0).astype(np.float32) / 255 * valid
         depth = np.where(valid > 0, 1.0 / np.maximum(h2, 1e-6), np.inf)
         zr = self.z[y0:y1, x0:x1]; m = a > 0.5; zr[m] = depth[m]
 
@@ -150,10 +169,10 @@ class Frame:
     def cast_shadow(self, tex, anchor, P, height, sun=(0.5, -1.0), stretch=0.85, strength=0.42):
         """Hits' sun trick: every person / prop throws a long soft-edged shadow on the ground, all in the same direction.
         sun = (x, z) direction the shadow points along the ground."""
-        st, f = _shadow_tex(tex, strength)
+        st, f, pad = _shadow_tex(tex, strength)
         s = height / tex.h * f; d = np.array([sun[0], 0.0, sun[1]]); d /= np.linalg.norm(d)
         U = self.cam.right_h() * s; V = -d * s * stretch
-        O = np.asarray(P, float) + np.array([0, 0.004, 0]) - anchor[0] / f * U - anchor[1] / f * V
+        O = np.asarray(P, float) + np.array([0, 0.004, 0]) - (anchor[0] / f + pad) * U - anchor[1] / f * V
         self.plane(st, O, U, V)
 
     # ---------- particles ----------
@@ -184,6 +203,8 @@ class Frame:
 
     # ---------- post ----------
     def post(self, focus, aperture=6.0, fog_col=(0.2, 0.2, 0.3), fog_d=40.0, fog_max=0.7, sky_fog=0.0, bg_gain=1.0):
+        global LAST_FM
+        LAST_FM = np.clip(self.fm, 0, 1)
         z = self.z; fin = np.isfinite(z)
         if bg_gain != 1.0:                                   # lift what is behind the subject (hit close-ups keep a lit background)
             k = np.clip((z - focus * 1.15) / (focus * 0.5), 0, 1)[..., None]

@@ -456,7 +456,7 @@ def milo_sprite(costume, eyes='open', mouth='line', look=0.0, slide=0.0, tilt=0.
     a = np.clip(a, 0, 255).astype(np.uint8)
     ys, xs = np.nonzero(a[..., 3] > 4); y0 = ys.min()
     a = a[y0:]; anchor = (X, a.shape[0] - 10)
-    out = (Tex(a, levels=5), anchor, (head_bot - y0 - DOME_H(D)) if False else None)
+    out = (Tex(a, levels=5, skin=True), anchor, (head_bot - y0 - DOME_H(D)) if False else None)
     _cache[key] = out[:2]
     if len(_cache) > 300: _cache.pop(next(iter(_cache)))
     return out[:2]
@@ -470,7 +470,7 @@ def sphere_shade(L, D):
     cx, cy, rx, ry = (xs.min() + xs.max()) / 2, (ys.min() + ys.max()) / 2, (xs.max() - xs.min()) / 2 + 1, (ys.max() - ys.min()) / 2 + 1
     X, Y = np.meshgrid((np.arange(a.shape[1]) - cx) / rx, (np.arange(a.shape[0]) - cy) / ry)
     rr = np.hypot(X + 0.28, Y + 0.32)                                   # light from upper-left
-    sh = 1 - 0.13 * np.clip((rr - 0.35) / 0.95, 0, 1) ** 1.6
+    sh = 1 - 0.075 * np.clip((rr - 0.45) / 0.85, 0, 1) ** 1.8          # pass 34: hits shade faces only lightly at the rim
     a[..., :3] *= sh[..., None]
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
 
@@ -544,7 +544,7 @@ def extra_sprite(kind, arm_l=(-115, 0.75), arm_r=(-65, 0.75), legs=(0.0, 0.0), e
     ck.LIMB, ck.HAND, ck.FOOT = keep
     a = np.asarray(im).astype(np.float32); al = (a[..., 3] > 128).astype(np.uint8)
     a[..., :3] *= (1 - 0.14 * np.exp(-cv2.distanceTransform(al, cv2.DIST_L2, 5) / (0.07 * D)))[..., None]
-    t, arr = crop_sprite(Image.fromarray(a.clip(0, 255).astype(np.uint8)))
+    t, arr = crop_sprite(Image.fromarray(a.clip(0, 255).astype(np.uint8))); t = Tex(arr, skin=True)
     out = (t, (arr.shape[1] / 2, arr.shape[0] - 2)); _xcache[key] = out
     if len(_xcache) > 400: _xcache.pop(next(iter(_xcache)))
     return out
