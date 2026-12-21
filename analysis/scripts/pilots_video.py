@@ -19,13 +19,13 @@ VOICE = os.path.join(A, 'rio_clips/voice/pilots_hook_rio_fast.mp3')
 # per shot: move (push / pull / pan_l / pan_r / tilt_up / roll), transition INTO the next shot (travel_l/r/u/d, dissolve, cut)
 PLAN = {
     '1': ('push', 'travel_d'), '2': ('push_roll', 'travel_u'), '3': ('pull', 'dissolve'), '4': ('push', 'travel_l'),
-    '5': ('pan_l', 'travel_l'), '6': ('push', 'cut'), '7': ('push', 'travel_r'), '8': ('push', 'travel_l'),
-    '9': ('push', 'dissolve'), '10': ('push', 'cut'), '11': ('push', 'dissolve'), '12': ('push', 'travel_r'),
+    '5': ('pan_l', 'travel_l'), '6': ('push', 'dissolve'), '7': ('push', 'travel_r'), '8': ('push', 'travel_l'),
+    '9': ('push', 'dissolve'), '10': ('push', 'dissolve'), '11': ('push', 'dissolve'), '12': ('push', 'travel_r'),
     '13': ('pull', 'travel_d'), '14': ('push_roll', 'travel_u'), '15a': ('push', 'travel_l'), '15b': ('pull', 'dissolve'),
-    '16a': ('push', 'cut'), '16b': ('push', None),
+    '16a': ('push', 'dissolve'), '16b': ('push', None),
 }
 TRAVEL_F = 12            # frames each side of a travel (eased: speeding up, switch at peak, slowing down)
-DISS_F = 8
+DISS_F = 12
 
 
 def ease(t): t = np.clip(t, 0, 1); return t * t * (3 - 2 * t)
@@ -92,8 +92,9 @@ def whoosh(n_samp, r):
 def main(out):
     os.makedirs(out, exist_ok=True)
     O = pd.read_csv(os.path.join(A, 'rio_clips/pilots_scene/shot_list_v2.csv'), dtype={'shot': str})
-    shots = [(r.shot, float(r.start_s), float(r.end_s), load(os.path.join(A, 'rio_clips', r.still + '.jpg'))) for r in O.itertuples()]
-    total = shots[-1][2] + 0.35; N = int(round(total * FPS))
+    fr = lambda x: round(float(x) * FPS) / FPS
+    shots = [(r.shot, fr(r.start_s), fr(r.end_s), load(os.path.join(A, 'rio_clips', r.still + '.jpg'))) for r in O.itertuples()]
+    total = shots[-1][2] + 0.1; N = int(round(total * FPS))
     vid = os.path.join(out, '_silent.mp4')
     pr = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                            '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', vid], stdin=subprocess.PIPE)
@@ -136,12 +137,12 @@ def main(out):
     mix = v + bed + fx; mix /= np.abs(mix).max() * 1.05
     st = np.stack([mix, np.roll(mix, int(0.008 * SR))], 1)
     wav = os.path.join(out, '_audio.wav'); wavfile.write(wav, SR, (st * 32767).astype(np.int16))
-    mp4 = os.path.join(out, 'pilots_meal_rio_v1.mp4')
+    mp4 = os.path.join(out, 'pilots_meal_rio_v3.mp4')
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', vid, '-i', wav, '-c:v', 'copy', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=7',
                     '-c:a', 'aac', '-b:a', '192k', '-shortest', mp4], check=True)
     for p in (vid, wav, wv): os.remove(p)
     rows = [np.hstack(thumbs[i:i + 12]) for i in range(0, len(thumbs) - 11, 12)]
-    cv2.imwrite(os.path.join(out, 'pilots_meal_rio_v1_strip.jpg'), cv2.cvtColor(np.vstack(rows), cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 85])
+    cv2.imwrite(os.path.join(out, 'pilots_meal_rio_v3_strip.jpg'), cv2.cvtColor(np.vstack(rows), cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 85])
     print(mp4, N, 'frames', len(travels), 'travels')
 
 
