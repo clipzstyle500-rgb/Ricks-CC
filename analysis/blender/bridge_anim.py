@@ -495,7 +495,31 @@ def add_heads(s, name, f):
         fb = int(round((q - 1) * TURN_F)) if cur != prev else -1                   # frames since the turn ended
         if 0 <= fb <= 2 and p.get('eyes', 'open') not in ('closed', 'wide'): np_['eyes'] = ('half', 'closed', 'half')[fb]
         a['pose'] = np_
+    for i, a in enumerate(acts):                                                   # idle life on every character: no paper cut-outs standing still
+        if a.get('kind') not in ('rio', 'sol', 'off') or a.get('lie') or not isinstance(a['pose'], dict): continue
+        life(a, f'{name}:{i}:{a["kind"]}', t, f)
     return s
+
+
+GESTURES = [(-115, 0.75, 0.0), (-100, 0.72, 0.2), (-140, 0.7, 0.3), (150, 0.62, 0.45), (-160, 0.62, 0.3), (-115, 0.75, 0.0)]
+
+
+def life(a, key, t, f):
+    """Breathing bob, body sway, random blinks, arm swing on the march, hand gestures and chatting when standing."""
+    r = random.Random(key + 'life'); ph = r.uniform(0, 6.3); p = dict(a['pose'])
+    x, y, z = a['P']; a['P'] = (x, y, z + 0.012 * math.sin(2 * math.pi * t / 1.7 + ph))
+    a['rot'] = a.get('rot', 0) + 2.0 * math.sin(2 * math.pi * t / 2.6 + ph)                # weight shift / sway
+    per = r.uniform(2.2, 4.5); k = int(round(((t + ph) % per) * FPS))                    # own blink rhythm
+    if k <= 2 and p.get('eyes', 'open') in ('open', 'half'): p['eyes'] = ('half', 'closed', 'half')[k]
+    marching = isinstance(p.get('legs'), tuple) and abs(p['legs'][0]) > 0.05
+    scared = p.get('eyes') == 'wide'
+    if marching and 'arm_l' not in p: p['arm_l'] = (-100, 0.72, 0.2) if p['legs'][0] > 0 else (-128, 0.72, 0.2)   # arm swings with the step
+    elif not marching and not scared and 'arm_l' not in p:
+        g = GESTURES[int((t + ph * 3) / r.uniform(1.4, 2.6)) % len(GESTURES)]; p['arm_l'] = g
+    if not marching and not scared and p.get('mouth', 'line') in ('line', 'flat', 'smile') and a['kind'] != 'rio':
+        cyc = (t + ph) % 6.0                                                             # chat with a neighbour now and then
+        if cyc < 1.4: p['mouth'] = ('open', 'small', 'line', 'teeth', 'small', 'line')[int(t * FPS / 3) % 6]
+    a['pose'] = p
 
 
 TF = 9                                                         # half-length of a camera 'move' between two shots in the same set
