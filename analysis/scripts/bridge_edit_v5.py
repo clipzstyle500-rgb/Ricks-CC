@@ -10,7 +10,8 @@ import numpy as np, cv2
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FR = '/tmp/claude-0/s/543218172822/scratchpad/anim'; SCR = '/tmp/claude-0/s/543218172822/scratchpad/edit_v5'
-OUT = os.path.join(A, 'rio_clips/bridge_scene/video/bridge_rio_v5_travel.mp4')
+OUT = os.path.join(A, 'rio_clips/bridge_scene/video/bridge_rio_v6.mp4')
+VOICE = os.path.join(A, 'rio_clips/voice/bridge_rio_bright.mp3')
 SFXD = os.path.join(A, 'rio_clips/sfx'); FPS, SR, W, H = 30, 44100, 1080, 1920
 DISS = 6
 
@@ -61,7 +62,7 @@ def frame(f):
 def compose(sh, f):
     """Frame f with transitions: move-cuts inside one set are already one continuous 3D camera move."""
     y, meta = frame(f); i = max(j for j, s in enumerate(sh) if s[1] <= f); name, f0, f1, tr = sh[i]
-    if meta.get('moveblur', 0) > 0.05:                                       # travel between shots: camera motion blur
+    if False and meta.get('moveblur', 0) > 0.05:                             # Ricks rule: no motion blur on travels                                       # travel between shots: camera motion blur
         p, _ = frame(max(f - 1, 0)); y = y * (1 - 0.45 * meta['moveblur']) + p * 0.45 * meta['moveblur']
     if i > 0:
         pn, p0, p1, ptr = sh[i - 1]; k = f - f0
@@ -131,10 +132,12 @@ BEDS = []
 def audio(total):
     import bridge_video_3d as BV, pilots_video as PVa
     from scipy.io import wavfile
-    n = int(total * SR); _, v = wavfile.read(os.path.join(BV.SCR, '_voice.wav')) if os.path.exists(os.path.join(BV.SCR, '_voice.wav')) else (None, None)
-    if v is None: BV._rms(); _, v = wavfile.read(os.path.join(BV.SCR, '_voice.wav'))
+    n = int(total * SR); vw = os.path.join(SCR, '_voice_bright.wav'); os.makedirs(SCR, exist_ok=True)
+    if not os.path.exists(vw):   # v6: voice raised 2 semitones (165 -> ~196 Hz, the picked Rio voice 2 / Ricks ~200 Hz), formants kept, a bit brighter
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', VOICE, '-ac', '1', '-ar', str(SR), vw], check=True)
+    _, v = wavfile.read(vw)
     v = v.astype(np.float64) / 32767; v = np.pad(v, (0, max(0, n - len(v))))[:n]
-    bed = PVa.music(total) * 0.07; fx = np.zeros(n); amb = np.zeros(n)
+    bed = PVa.music(total) * 0.045                     # v6: music ~20 dB under the voice (hits 17-25 dB; was 16 dB); fx = np.zeros(n); amb = np.zeros(n)
     for t0, t1, nm, g in BEDS:
         x = load(nm); s0, s1 = int(t0 * SR), min(n, int(t1 * SR)); L = s1 - s0; seg = np.resize(x, L).copy()
         fd = min(L // 2, int(0.25 * SR)); seg[:fd] *= np.linspace(0, 1, fd); seg[-fd:] *= np.linspace(1, 0, fd); amb[s0:s1] += seg * g
