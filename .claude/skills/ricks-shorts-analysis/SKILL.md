@@ -6,6 +6,7 @@ description: Analyse or score animated story YouTube Shorts (Ricks Clips style) 
 # Ricks Clips Shorts analysis
 
 ## Start every request here
+0. **Read `analysis/USER_RULES.md` (strict user rules: NEVER and KEEP) before making anything.**
 1. **Read `analysis/PLAYBOOK.md` first.** It is the single source of truth: all rules, evidence levels (★★★/★★/★) and the corrections log.
 2. **Before calling a finding "new", grep the earlier reports.** In pass 13, "cuts follow the words" turned out to be already measured in `camera_moves_sync_sound.md`.
    - Command: `grep -ril "<keyword>" analysis/*.md`
