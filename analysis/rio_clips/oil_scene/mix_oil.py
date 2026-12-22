@@ -35,7 +35,15 @@ HITS = [('thunder', 0.0, 3.0, -9, ''),        # lightning on the hook frame
         ('gust', 43.98, 1.8, -13, ''),        # wind slides over the patch
         ('slap', 46.6, 1.3, -14, ''),         # wave rolls but can't break
         ('oars', 49.0, 2.4, -11, ''),         # row up the trail
-        ('cheer', 53.3, 1.5, -12, '')]        # pull the fishermen in
+        ('cheer', 53.3, 1.5, -12, ''),        # pull the fishermen in
+        # pass 2: more action sounds (main chat kit) - boat creaks, oar splashes, gasps, flooding, the yacht passing, head-turn ticks
+        ('creak', 2.9, 1.6, -13, ''), ('creak', 25.4, 1.8, -11, ''), ('creak', 27.9, 1.8, -10, ''), ('creak', 50.3, 1.6, -14, ''),
+        ('flyby', 12.5, 1.0, -12, ''), ('splash', 13.4, 1.4, -14, ''), ('gurgle', 20.4, 1.0, -10, ''),
+        ('gasp', 29.9, 1.4, -11, ''), ('step', 30.55, 0.5, -9, ''), ('step', 30.8, 0.5, -10, ''),
+        ('splash', 17.3, 1.2, -15, ''), ('splash', 47.0, 1.2, -15, ''), ('splash', 51.6, 1.2, -14, ''),
+        ('splash', 53.5, 1.6, -9, ''), ('gasp', 54.0, 1.3, -11, ''), ('splash', 54.2, 1.4, -11, ''),
+        ('wink', 0.35, 0.5, -16, ''), ('wink', 7.83, 0.5, -15, ''), ('wink', 22.1, 0.5, -16, ''), ('wink', 32.06, 0.5, -16, ''),
+        ('wink', 38.43, 0.5, -14, ''), ('wink', 40.64, 0.5, -16, ''), ('wink', 55.22, 0.5, -13, ''), ('wink', 57.46, 0.5, -14, '')]        # pull the fishermen in
 
 
 def main(out):

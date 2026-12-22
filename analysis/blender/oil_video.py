@@ -43,14 +43,14 @@ SPEC = {
     23: ('20_locker_day', None, [('push', 0.6)], [], []),
     24: ('22_pond_spoon', None, [('push_late', 0.45)], ['drops'], []),
     25: ('23_pond_wide', ((-8.0, -1.0, 2.2), (-1.0, 10.0, 0.0), 28), [('crane', 9.0)], ['slick:0.2:0.7'], []),
-    26: ('23_pond_wide', ((0.0, 11.9, 40.0), (0.0, 12.0, 0.0), 30), [('pull', 26.0)], ['slick:0.7:0.86'], []),
+    26: ('23_pond_wide', ((0.0, -15.0, 25.0), (0.0, 11.0, 0.0), 30), [('pull', 12.0), ('orbit', 20)], ['slick:0.7:0.86'], []),
     27: ('23_pond_wide', ((-13.0, 3.0, 1.8), (0.0, 12.0, 0.2), 30), [('truck', 5.0)], ['slick:0.86:0.86'], []),
     28: ('28_row_trail', ((10.0, 0.5, 0.7), (0.0, 0.5, 0.8), 26), [('truck', 2.0)], ['row', 'dimlane'], []),
     29: ('28_row_trail', None, [('push', 0.6)], ['row', 'carry', 'dimlane'], []),
     30: ('28_row_trail', ((2.4, -5.5, 0.9), (0.0, 1.0, 1.1), 22), [('bob', 0.3)], ['row', 'carry', 'dimlane'], []),
     31: ('29_rescue', None, [('push', 1.0)], [], []),
-    32: ('33_end', ((-1.0, -5.2, 1.6), (-0.35, -3.5, 1.45), 34), [('whip', 40)], ['swapc:rio_calm:rio_ear'], []),
-    33: ('33_end', None, [('push', 0.7)], [], []),
+    32: ('33_end', ((-1.0, -5.2, 1.6), (-0.35, -3.5, 1.45), 34), [('whip', 40)], ['swapc:rio_calm:rio_ear', 'cliprope:9'], []),
+    33: ('33_end', None, [('push', 0.7)], ['cliprope:9'], []),
 }
 # character animation (main chat method): what each card does, who speaks a quoted line, head turns (card, at, look a -> b)
 ACT = {'rower_row': 'row', 'rower_row2': 'row', 'rower_scared': 'scared', 'rower_cheer': 'cheer', 'fisher1': 'wave', 'fisher2': 'wave',
@@ -140,6 +140,14 @@ def setup_extra(e, S):
                 for nd in m.node_tree.nodes:
                     if nd.type == 'BSDF_PRINCIPLED' and nd.inputs['Metallic'].default_value > 0.8:
                         nd.inputs['Emission Strength'].default_value = 0.08; nd.inputs['Base Color'].default_value = (0.3, 0.38, 0.6, 1); nd.inputs['Roughness'].default_value = 0.18
+    if e.startswith('cliprope'):                             # ink lines are not hidden by the flat cards: drop ropes that pass near the lens
+        lim = float(e.split(':')[1]); cam = S['L0']
+        for o in bpy.data.objects:
+            if o.type == 'CURVE' and o.name.startswith('rope'):
+                pts = [o.matrix_world @ p.co.xyz for sp in o.data.splines for p in (list(sp.points) + list(sp.bezier_points))]
+                for k in range(len(pts) - 1):
+                    for j in range(11):
+                        if ((pts[k].lerp(pts[k + 1], j / 10)) - cam).length < lim: o.hide_render = True
     if e == 'nomoon':
         for o in bpy.data.objects:
             if o.type == 'MESH' and o.data.materials and o.data.materials[0].name == 'moon': o.hide_render = True

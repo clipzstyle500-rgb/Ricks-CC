@@ -24,8 +24,8 @@ def m(name):
             tower=ramp_mat('s_tower', 'Object', 'Z', [(0.0, (0.95, 0.94, 0.9)), (0.5, (0.8, 0.08, 0.06))], scale=0.12, rough=0.5),
             lamp=flat('s_lamp', (1.0, 0.92, 0.6), 0.2, emit=25.0), beam=flat('s_beam', (0.9, 0.9, 0.75), 0.2, emit=0.35), black=flat('s_black', (0.04, 0.04, 0.05), 0.4),
             gravel=flat('s_gravel', (0.34, 0.29, 0.22), 0.9), bench=flat('s_bench', (0.42, 0.24, 0.1), 0.6), iron=flat('s_iron', (0.08, 0.1, 0.09), 0.4, metal=0.5),
-            glass=flat('s_glass', (1.0, 0.95, 0.8), 0.2, emit=0.6), flower_r=flat('s_fr', (0.9, 0.15, 0.2), 0.7), flower_y=flat('s_fy', (1.0, 0.82, 0.15), 0.7),
-            flower_w=flat('s_fw', (0.97, 0.95, 0.9), 0.7), hedge=flat('s_hedge', (0.1, 0.38, 0.12), 0.85), duck=flat('s_duck', (0.95, 0.94, 0.88), 0.6),
+            glass=flat('s_glass', (1.0, 0.95, 0.8), 0.2, emit=0.6), flower_r=flat('s_fr', (0.9, 0.15, 0.2), 0.7, emit=0.25), flower_y=flat('s_fy', (1.0, 0.82, 0.15), 0.7, emit=0.25),
+            flower_w=flat('s_fw', (0.97, 0.95, 0.9), 0.7, emit=0.25), hedge=flat('s_hedge', (0.1, 0.38, 0.12), 0.85), duck=flat('s_duck', (0.95, 0.94, 0.88), 0.6),
             beak=flat('s_beak', (1.0, 0.6, 0.1), 0.5), brick=ramp_mat('s_brick', 'Object', 'Z', [(0.0, (0.62, 0.3, 0.2)), (0.9, (0.45, 0.2, 0.14))], scale=3.0, rough=0.8),
             roofs=flat('s_roof', (0.3, 0.32, 0.4), 0.7), win=flat('s_win', (0.55, 0.75, 0.9), 0.1), plank=ramp_mat('s_plank', 'Object', 'X', [(0.0, (0.6, 0.4, 0.22)), (0.95, (0.3, 0.18, 0.08))], scale=3.0, noise=0.25, rough=0.7),
             beam_w=flat('s_beamw', (0.35, 0.2, 0.1), 0.7), rope=flat('s_rope', (0.6, 0.48, 0.3), 0.9), white=flat('s_white', (0.95, 0.94, 0.9), 0.5),
@@ -106,10 +106,12 @@ def park(coll, cx=0.0, cy=12.0, R=10.0):
             _add('cone', m('iron'), coll, vertices=6, radius1=0.3, depth=0.25, location=tuple(p + Vector((0, 0, 3.75))))
     for k in range(14):                                                                       # flower beds and clipped hedges outside the path
         a = k / 14 * 2 * math.pi; p = C + Vector((math.cos(a), math.sin(a), 0)) * (R + 7.5)
-        h = _add('cube', m('hedge'), coll, size=1, location=tuple(p + Vector((0, 0, 0.45)))); h.scale = (3.2, 1.0, 0.9); h.rotation_euler.z = a + math.pi / 2
+        for j in (-1, 0, 1):                                                                  # round leafy bushes, not boxes
+            q = p + Vector((-math.sin(a), math.cos(a), 0)) * j * 1.05
+            h = _add('ico_sphere', m('hedge'), coll, subdivisions=2, radius=0.62 + 0.08 * ((j + k) % 2), location=tuple(q + Vector((0, 0, 0.5)))); h.scale.z = 0.85
         for j in range(9):
             q = p + Vector((math.cos(a), math.sin(a), 0)) * -1.2 + Vector((-math.sin(a), math.cos(a), 0)) * (j - 4) * 0.35
-            _add('ico_sphere', (m('flower_r'), m('flower_y'), m('flower_w'))[(j + k) % 3], coll, subdivisions=1, radius=0.16, location=tuple(q + Vector((0, 0, 0.18))))
+            _add('ico_sphere', (m('flower_r'), m('flower_y'), m('flower_w'))[(j + k) % 3], coll, subdivisions=2, radius=0.2, location=tuple(q + Vector((0, 0, 0.2))))
     for k, (dx, dy, rz) in enumerate(((-3, 2, 0.4), (-2.2, 2.8, 0.9), (3.5, 5, 2.3), (4.2, 4.2, 2.0))):  # ducks
         p = C + Vector((dx, dy, 0.1))
         b = _add('uv_sphere', m('duck'), coll, radius=0.22, location=tuple(p + Vector((0, 0, 0.1))), segments=12, ring_count=8); b.scale = (0.8, 1.2, 0.7)

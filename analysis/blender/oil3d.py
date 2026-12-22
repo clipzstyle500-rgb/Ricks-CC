@@ -32,7 +32,7 @@ def mats():
         oil=flat('oil', (0.62, 0.34, 0.03), 0.02, emit=0.1), iron=flat('iron', (0.04, 0.04, 0.05), 0.4, metal=0.5),
         lamp=flat('lamp', (1.0, 0.8, 0.35), 0.3, emit=6.0), gold=flat('gold', (0.85, 0.6, 0.12), 0.25, metal=0.9),
         varnish=flat('varnish', (0.42, 0.2, 0.07), 0.25), buff=flat('buff', (0.85, 0.66, 0.35), 0.5), black=flat('black', (0.02, 0.02, 0.03), 0.5),
-        port=flat('port', (1.0, 0.75, 0.35), 0.3, emit=4.0), smoke=flat('smoke', (0.08, 0.08, 0.1), 0.95),
+        port=flat('port', (1.0, 0.75, 0.35), 0.3, emit=1.6), smoke=flat('smoke', (0.08, 0.08, 0.1), 0.95),
         rock=flat('rock', (0.12, 0.12, 0.15), 0.9), foam=flat('foam', (0.9, 0.93, 1.0), 0.6, emit=0.15),
         wreck=flat('wreck', (0.5, 0.18, 0.12), 0.7), sail=flat('sail', (0.82, 0.78, 0.68), 0.9),
         slick=flat('slick', (0.3, 0.24, 0.1), 0.02, emit=0.1, metal=0.6), lane=flat('lane', (0.62, 0.5, 0.26), 0.02, emit=0.3, metal=0.85), moon=flat('moon', (1.0, 0.97, 0.88), 0.5, emit=12.0),
@@ -342,8 +342,8 @@ def glass_mat(name, col, rough=0.03, film=0.0, rainbow=0.0, silver=0.0):
         P.inputs['Thin Film IOR'].default_value = 1.5; P.inputs['IOR'].default_value = 1.9
     if rainbow or silver:                                                    # painted sheen: radial rainbow bands / moonlit silver
         tc = nt.nodes.new('ShaderNodeTexCoord'); vl = nt.nodes.new('ShaderNodeVectorMath'); vl.operation = 'LENGTH'; nt.links.new(tc.outputs['Object'], vl.inputs[0])
-        mu = nt.nodes.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'; mu.inputs[1].default_value = 0.9; nt.links.new(vl.outputs['Value'], mu.inputs[0])
-        nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 1.6; nz.inputs['Detail'].default_value = 8; nt.links.new(tc.outputs['Object'], nz.inputs['Vector'])
+        mu = nt.nodes.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'; mu.inputs[1].default_value = 0.12; nt.links.new(vl.outputs['Value'], mu.inputs[0])
+        nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 0.45; nz.inputs['Detail'].default_value = 8; nz.inputs['Distortion'].default_value = 2.5; nt.links.new(tc.outputs['Object'], nz.inputs['Vector'])
         ad = nt.nodes.new('ShaderNodeMath'); ad.operation = 'ADD'; nt.links.new(mu.outputs[0], ad.inputs[0]); nt.links.new(nz.outputs['Fac'], ad.inputs[1])
         fr = nt.nodes.new('ShaderNodeMath'); fr.operation = 'FRACT'; nt.links.new(ad.outputs[0], fr.inputs[0])
         r = nt.nodes.new('ShaderNodeValToRGB'); e = r.color_ramp.elements
@@ -425,8 +425,57 @@ def S20(sc, M, nol, st):        # warm lifeboat house: Rio waist-up by the locke
     return dict()
 
 
+def grass_mat():
+    """Real-looking lawn: big soft light/dark patches + fine speckle, no mowing stripes."""
+    m, nt, P = nodes_mat('lawn'); P.inputs['Roughness'].default_value = 0.85
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    n1 = nt.nodes.new('ShaderNodeTexNoise'); n1.inputs['Scale'].default_value = 0.06; n1.inputs['Detail'].default_value = 4; nt.links.new(tc.outputs['Object'], n1.inputs['Vector'])
+    r = nt.nodes.new('ShaderNodeValToRGB'); e = r.color_ramp.elements
+    e[0].position, e[0].color = 0.35, (0.1, 0.27, 0.04, 1); e[1].position, e[1].color = 0.68, (0.34, 0.56, 0.1, 1)
+    nt.links.new(n1.outputs['Fac'], r.inputs['Fac'])
+    n2 = nt.nodes.new('ShaderNodeTexNoise'); n2.inputs['Scale'].default_value = 9.0; nt.links.new(tc.outputs['Object'], n2.inputs['Vector'])
+    mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs['Factor'].default_value = 0.35
+    nt.links.new(r.outputs['Color'], mx.inputs[6]); nt.links.new(n2.outputs['Color'], mx.inputs[7]); nt.links.new(mx.outputs[2], P.inputs['Base Color'])
+    return m
+
+
+def grass_tufts(nol, cx, cy, r0, r1, count, mat_lawn):
+    """3D grass: thousands of instanced blade tufts on a ring round the pond (no ink lines), plus scattered daisies."""
+    blade = flat('blade', (0.22, 0.5, 0.08), 0.7); dark = flat('blade_d', (0.12, 0.33, 0.05), 0.7)
+    bm = bmesh.new()
+    for k in range(5):                                                       # one tuft = 5 thin bent blades
+        a = k / 5 * 2 * math.pi; ox, oy = 0.03 * math.cos(a), 0.03 * math.sin(a); tx, ty = 0.09 * math.cos(a + 0.6), 0.09 * math.sin(a + 0.6)
+        v = [bm.verts.new((ox - 0.012, oy, 0)), bm.verts.new((ox + 0.012, oy, 0)), bm.verts.new((tx, ty, 0.16 + 0.05 * (k % 2)))]
+        bm.faces.new(v)
+    tuft = obj_from_bm('tuft', bm, blade); link(tuft, nol); tuft.location = (0, 0, -60); tuft.data.materials.append(dark)
+    for i, f in enumerate(tuft.data.polygons): f.material_index = i % 2
+    bm = bmesh.new(); n = 64
+    for rr in (r0, r1):
+        for k in range(n): a = k / n * 2 * math.pi; bm.verts.new((cx + rr * math.cos(a), cy + rr * math.sin(a), 0.01))
+    bm.verts.ensure_lookup_table(); V = bm.verts
+    for k in range(n): bm.faces.new((V[k], V[(k + 1) % n], V[n + (k + 1) % n], V[n + k]))
+    em = obj_from_bm('grass_em', bm, mat_lawn); link(em, nol)
+    def scatter(name, obj, cnt, size, rnd):
+        ps = em.modifiers.new(name, 'PARTICLE_SYSTEM').particle_system; st_ = ps.settings
+        st_.type = 'HAIR'; st_.count = cnt; st_.hair_length = 1.0; st_.render_type = 'OBJECT'; st_.instance_object = obj
+        st_.particle_size = size; st_.size_random = rnd; st_.use_rotations = True; st_.rotation_mode = 'NOR'; st_.phase_factor_random = 2.0
+        st_.use_advanced_hair = True; st_.use_emit_random = True; ps.seed = len(name)
+    scatter('grass', tuft, count, 2.4, 0.5)
+    bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=1, radius=0.05)
+    for vv in bm.verts: vv.co.z += 0.12
+    dz = obj_from_bm('daisy', bm, flat('daisy', (0.98, 0.97, 0.9), 0.6)); link(dz, nol); dz.location = (0, 0, -60)
+    scatter('daisies', dz, count // 25, 1.0, 0.4)
+    bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=1, radius=0.05)
+    for vv in bm.verts: vv.co.z += 0.12
+    bt = obj_from_bm('buttercup', bm, flat('buttercup', (1.0, 0.82, 0.12), 0.6)); link(bt, nol); bt.location = (0, 0, -60)
+    scatter('buttercups', bt, count // 30, 1.0, 0.4)
+    em.show_instancer_for_render = True
+
+
 def pond_set(M, st, nol, slick=0.0):
-    bpy.ops.mesh.primitive_plane_add(size=200, location=(0, 0, 0)); g = bpy.context.object; g.data.materials.append(M['grass']); link(g, st)
+    lawn = grass_mat()
+    bpy.ops.mesh.primitive_plane_add(size=200, location=(0, 0, 0)); g = bpy.context.object; g.data.materials.append(lawn); link(g, st)
+    grass_tufts(nol, 0, 12, 14.0, 27, 20000, lawn)
     add('cylinder', ripple_mat('pond_r', (0.05, 0.25, 0.4), strength=0.9, scale=3.0), nol, vertices=96, radius=10, depth=0.1, location=(0, 12, 0.02))
     add('torus', M['stone'], st, major_radius=10.1, minor_radius=0.3, location=(0, 12, 0.05))
     if slick:                                                                # glassy patch with a thin-film rainbow sheen
@@ -490,7 +539,7 @@ def S33(sc, M, nol, st):        # dawn: the soaked yacht captain on the half-sun
     from mathutils import Euler
     Rr = (math.radians(-9), math.radians(10), math.radians(150)); X = Vector((3.0, 11.0, 0.8))
     L = tuple(X - Euler(Rr).to_matrix() @ Vector(ydeck(13.0))); yacht(M, st, L, Rr, smoke=False, lit=False)
-    lifeboat(M, st, (-1.0, -5.8, -0.1), (0, 0, math.radians(4)), lantern=False, oars=False)
+    lifeboat(M, st, (-0.3, -4.6, -0.1), (0, 0, math.radians(4)), lantern=False, oars=False, bags=(False, False))
     ocean(M, nol, scale=0.8, day=True); cam = (-0.4, -6.0, 1.75)
     card('yacht_ask', tuple(X), 2.7, cam, nol)
     card('rio_calm', (-0.35, -3.5, 0.25), 1.75, cam, nol)
