@@ -315,9 +315,9 @@ def s13(u, k, f, t):        # a bolt snapped (bolt set): crack glows, snap, nut 
     sp = ([], [])
     if q > 0:
         rr = np.random.default_rng(5); m = 50; v = np.stack([rr.normal(0, 1.2, m), rr.normal(0.6, 0.8, m), rr.uniform(0.5, 2.5, m)], 1)
-        P = np.array([1.5, 2.45, 2.95]) + v * q + np.array([0, 0, -4.9]) * q * q; sp = (list(P), [0.008 * max(0, 1 - q * 1.5)] * m)
-    nut = None if q <= 0 else ((1.5 + 0.4 * q, 2.36 + 2.6 * q, 2.95 + 1.6 * q - 4.9 * q * q), 900 * q)
-    return S(addv(lerpv((1.5, 3.55, 3.05), (1.5, 3.25, 3.0), e), sh), (1.5, 2.4, 2.95), 45, roll=-8 + r, sparks=sp,
+        v[:, 0] += 1.2; P = np.array([1.6, 2.4, 2.95]) + v * q + np.array([0, 0, -4.9]) * q * q; sp = (list(P), [0.012 * max(0, 1 - q * 1.5)] * m)
+    nut = None if q <= 0 else ((1.5 + 2.4 * q, 2.36 + 0.5 * q, 2.95 + 2.2 * q - 4.9 * q * q), 900 * q)
+    return S(addv(lerpv((2.9, 4.9, 3.7), (2.3, 4.0, 3.35), e), sh), (1.55, 2.3, 2.95), 32, roll=-8 + r, sparks=sp,
              extra=dict(crack=ease((t - 24.95) / 0.75), nut=nut), post=dict(red=0.35 * math.exp(-q * 5) if q > 0 else 0))
 
 
@@ -353,8 +353,8 @@ def s16(u, k, f, t):        # 20 men hurt + how can boots break a bridge? wet so
 
 
 def s17(u, k, f, t):        # DUSK: the empty bridge sways; a warm glow wave starts running along the deck (slow wide orbit)
-    d = bounce(t, 0.2, per=1.6); a = math.radians(lerp(128, 112, ease(u)))
-    return S((34 * math.cos(a), 34 * math.sin(a), 9), (0, 0, 4.6), 22, d=d, glow=(XA + ((t * 9) % 40), 3.0 * ease((t - 37.4) / 0.8)))
+    d = bounce(t, 0.2, per=1.6); a = math.radians(lerp(132, 108, ease(u)))
+    return S((21 * math.cos(a) - 3, 21 * math.sin(a), 6.8), (-1, 0, 4.4), 22, d=d, glow=(XA + ((t * 9) % 40), 3.0 * ease((t - 37.4) / 0.8)))
 
 
 PIV = (31.6, 6.0, 6.48); ROPE = 2.5
@@ -479,7 +479,8 @@ def build_set(which):
         cyl((1.5, 2.5, 2.95), 0.07, 0.55, bm, rot=(math.pi / 2, 0, 0), v=16)
         G['nut'] = cyl((1.5, 2.36, 2.95), 0.17, 0.12, bm, rot=(math.pi / 2, 0, 0), v=6)
         cm = flat('crackm', (1, 0.45, 0.15), 0.5, emit=0.001); G['crack_m'] = cm
-        ck = box((1.5, 2.37, 2.95), (0.16, 0.03, 0.025), cm); ck.rotation_euler.y = 0.35
+        for cx, cz, ang, ln in ((1.74, 3.08, 0.5, 0.26), (1.86, 3.22, -0.3, 0.18), (1.27, 2.78, 0.9, 0.2)):
+            ck = box((cx, 2.30, cz), (ln, 0.012, 0.022), cm); ck.rotation_euler.y = ang
         rope([(1.5, 2.25, 3.4), (1.5, 2.25, 8)], 0.05, M['iron'])
         bpy.ops.object.light_add(type='SPOT', location=(0.6, 3.4, 4.0)); l = bpy.context.object; l.data.energy = 60; l.data.spot_size = math.radians(35); l.data.color = (1, 0.65, 0.4)
         l.rotation_euler = (Vector((1.5, 2.4, 2.95)) - l.location).to_track_quat('-Z', 'Y').to_euler()
