@@ -6,8 +6,8 @@ A=$1; B=$2; NAME=$3; ROOT=$(pwd)
 python -c "import bpy" 2>/dev/null || pip install -q bpy==5.3.1
 python -c "import cv2, scipy, PIL, pandas" 2>/dev/null || pip install -q opencv-python-headless scipy pillow pandas
 FR=/tmp/claude-0/s/543218172822/scratchpad/anim; mkdir -p $FR
-cd analysis/blender && python bridge_anim.py day --frames $A $B 2>&1 | grep -E "^frame|Error|Traceback" ; cd $ROOT
-mkdir -p analysis/render_parts /tmp/pack_$NAME
+cd analysis/blender && python bridge_anim.py day --frames $A $B 2>&1 | grep -E "^frame|Error|Traceback" || true; cd $ROOT
+rm -rf /tmp/pack_$NAME; mkdir -p analysis/render_parts /tmp/pack_$NAME
 python - "$FR" "$A" "$B" "/tmp/pack_$NAME" <<'PY'
 import sys, os, glob, shutil
 from PIL import Image
