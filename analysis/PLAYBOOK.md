@@ -188,3 +188,9 @@ This file merges all 15 analysis passes, the outside research report and every c
 - Captions: 1 word, 0.33 s hold, y 70.5%, 4.3% of frame height, fill #FBFAF9 with a black outline, 0.13 s ahead of the voice, cut on with no animation.
 - Music: CLAP calls it "tense suspense" (13/14), with "dreamy" second. SFX are sparse: about 3 named per video (coin, chime, pop, punch).
 - The skill's cut detector undercounts this style (11/min vs ~26/min by hand), because travels and 3-frame dissolves read as camera motion.
+
+
+## Head turns (pass 42, cart video checked frame by frame; deep_dive_pass42_head_turns_cart.md)
+- The head is a 3D ball with a painted face. On a turn, the features slide around it (about 0.15–0.2 head widths at 3/4), the hat or helmet turns and tilts with it (about 10°), and the turn takes about 5–6 eased frames. A blink at the end hides the swap to a new expression. ★★
+- Characters look at each other or at the action, not at the camera. On shock: head back, round eyes, body lifts. ★★
+- Correction to pass 20: the turn is not always 1 smeared frame. Here it is a 5–6 frame eased rotation.
