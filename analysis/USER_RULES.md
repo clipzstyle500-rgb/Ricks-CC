@@ -1,0 +1,87 @@
+# USER RULES — read before EVERY scene, image, sound or video (strict)
+
+The user's standing order (2026-12-22):
+> "If I tell a mistake, don't make it in another video. All videos in Ricks Clips format and style.
+> If I say good, keep it. If not good, delete it. Every time I tell you something, don't repeat the mistake; add all the details I told."
+
+How to use this file:
+- Before building anything, check every NEVER and KEEP line below.
+- When the user flags a new mistake, add it here in the same turn, then commit.
+- When the user says "good" or "ok", move that thing to KEEP.
+- When the user says something is bad, delete that output (or replace it) and add the reason to NEVER.
+
+## 0. Format: every video
+- Ricks Clips format: vertical 1080x1920, 30 fps, about 55–65 s, narrator starts at 0.0 s, about 210–235 words at about 3.7 words/s.
+- Hook in the first 3 s, with a picture of the end result.
+- Last shot medium or wide, looping back to the hook.
+- Run `tool/ricks_scorecard.py` and `tool/frame_check.py` before sending. Target 30+/36 (the hits score 25–35).
+- Sound master at **−14 LUFS**, peak at or below −1 dB.
+- Brand: **Rio Clips** (never "Milo").
+
+## 1. NEVER (mistakes the user already flagged)
+### Camera and edit
+- MUST follow the 14-video camera rules (user, 2026-12-22, "Must Ricks Clips 14 video style camera travel"):
+  - travels eased about 18 frames in and 18 frames out, with the switch at peak speed;
+  - camera moving about 58 % of the time; push-ins about 0.5 % per frame (about 20 % a shot);
+  - ZERO shake and NO motion blur. Rolls only on big story moments (up to about 7°/s, about 4 per video);
+  - never more than 4–5 s without a cut or a move; keep the camera still during a dissolve;
+  - face near x 0.50, y 0.44; frame 0 bright and bold; camera moving from frame 1.
+- NEVER a slideshow or 2D zoom on still pictures. Use a real 3D moving camera in every shot ("no Camara moment", "slide show don't add").
+- NEVER bad or obvious transitions. Use camera travel, dissolves and whips, like Ricks.
+- NEVER put sound effects only on transitions. Put SFX on on-screen actions (steps, snap, crash, splash, laugh, whistle…).
+- NEVER heads that always face the camera. Heads TURN to look at the speaker or the action: face slides on the head, the hat turns with it, 5–6 eased frames with a blink at the swap (pass 42, cart video).
+- NEVER paper-standing characters that do nothing (user, 2026-12-22). Every character has idle life: blinks on its own rhythm, breathing bob, body sway, arm swing on the march, hand gestures and chatting when standing.
+- NEVER keep characters stiff. Add character turning, blinks, mouth moving and 3D feel.
+- NEVER flicker or blur problems.
+- NEVER too many far-away shots with small characters. Aim for about 40 % medium, 8 % close-up and 10 % insert shots, and keep Rio big (head about 0.40 of frame width) in many shots. (Comparison of 2026-12-22: v5 had 65 % wide.)
+- NEVER frames that are mostly water or sky. One colour should cover at most about 60 % of the frame.
+
+### Sound
+- NEVER background noise or hiss (ambience beds of river, town or wind under the voice). Keep the background clean: voice, soft music and action SFX only.
+- NEVER louder than −14 LUFS.
+- NEVER a deep or flat voice. Narrator pitch about 195–200 Hz like the picked Rio voice 2 and Ricks (the bridge v5 voice came out at 165 Hz and the user said it was bad). Check the pitch of every new voiceover.
+- NEVER a slow voice. Speed it to about 210–225 words per minute.
+
+### Look, light and colour
+- NEVER a grey or dark face. The face stays WHITE and bright (L 85–97), with no shading on it.
+- NEVER wrong shadows: the shadow side must follow the sun, and there are no box-shaped shadows.
+- NEVER scene colours that don't match. Each scene needs the Ricks colour tone and warm sun light, kept the same through the scene.
+- NEVER crushed black or a burnt white sky. Lift blacks, avoid shooting into the sun, and keep clipped white under 3 %.
+- NEVER weak or empty backgrounds. Add houses, trees, props, people and detail ("add some house or whatever look great").
+- NEVER too few people. Beach 30–50, train station 20–30, main road 3–10 people with cars, bikes and a bus. Close story scenes have 1–5 people.
+
+### Characters and dress
+- NEVER bad dress colours or flat dresses. Use dress-code colours with detail (straps, belt, seams, buckle) and good fit. Every scene and story gets a new, unique dress.
+- NEVER dress brightness too high. Keep it lower, with a little contrast.
+- NEVER thick arms and legs. Use 2B (arms 0.052, hands 0.13 of head width).
+- NEVER straight-stick legs only. Bend the knees in walk, sit and crouch poses.
+- NEVER food or props that look fake. Use real food on plates and real detail.
+
+### Content
+- NEVER names, letters, words or logos in scenes. Signs and banners are blank.
+- NEVER copy Ricks' characters, footage, music, lines or voice. Copy only the techniques.
+- NEVER wrong-period items (1831: no hard hats and so on).
+- NEVER captions until the user says so ("Captions not add now after I tell").
+- NEVER spend vidIQ credits without a quote and a "yes". The user said "No thanks".
+
+## 2. KEEP (user said good or ok)
+| What | User said |
+|---|---|
+| Head shape 6: tall dome, flat jaw | "6 great" |
+| Rio: white face, green spiky hair | brand |
+| Face brightness (bridge stills) | "This brightness face good" |
+| Arms and hands 2B (asked for thicker, then settled on 2B) | pass 41 |
+| Sit and crouch poses like Ricks | asked for and added |
+| Bridge soldier: red coat (4), white X straps, hat 7 (black shako) | "4", "7" |
+| Fast voice (pauses cut, sped up) | "Fast ok" |
+| Narrator voice 2 (about 197 Hz, lively) | "voice 2 save" |
+| Ship scene look | "Ship ok" |
+| Wave and character improvement | "Good improvement" |
+| Bridge v5 video: 3D camera travel, action SFX, no ambience, −14 LUFS | "now video ok but normal" (OK, but needs to be better than normal) |
+
+## 3. Open: next fixes for the bridge video (from `scorecards/bridge_v5_vs_ricks.md`)
+- Move closer, or put Rio or a soldier face in front, on shots 4, 8, 9, 16, 17, 20 and 25.
+- Grade: softer S-curve, lifted blacks, no burnt sky.
+- Less water in the frame. Fix the dusk shot (17).
+- Hold the camera still for about 1 s on 2–3 shots.
+- Voice: the user said the voice is bad. The bridge voice was raised 2 semitones (165 -> 198 Hz, formants kept). ElevenLabs refused a new take on 2026-12-22 (server error); make a livelier new take when it works.

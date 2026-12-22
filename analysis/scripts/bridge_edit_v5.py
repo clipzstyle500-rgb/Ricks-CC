@@ -10,7 +10,8 @@ import numpy as np, cv2
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FR = '/tmp/claude-0/s/543218172822/scratchpad/anim'; SCR = '/tmp/claude-0/s/543218172822/scratchpad/edit_v5'
-OUT = os.path.join(A, 'rio_clips/bridge_scene/video/bridge_rio_v5_travel.mp4')
+OUT = os.path.join(A, 'rio_clips/bridge_scene/video/bridge_rio_v6.mp4')
+VOICE = os.path.join(A, 'rio_clips/voice/bridge_rio_bright.mp3')
 SFXD = os.path.join(A, 'rio_clips/sfx'); FPS, SR, W, H = 30, 44100, 1080, 1920
 DISS = 6
 
@@ -25,15 +26,19 @@ SETS = {'14': 'bolt', '20': 'dusk', '29': 'london'}
 
 
 def grade(x):
+    """v6 (comparison pass 2026-12-22): softer contrast, lifted blacks, rolled-off highlights so the sky is not burnt
+    (hits: black level L 1-16, clipped white < 3 %), less saturation (one colour was filling 64-79 % of the frame)."""
     x = x.astype(np.float32) / 255
-    x = np.clip((x - 0.5) * 1.14 + 0.5, 0, 1); x = x * x * (3 - 2 * x) * 0.35 + x * 0.65
-    g = x.mean(2, keepdims=True); x = np.clip(g + (x - g) * 1.22, 0, 1)
+    x = np.clip((x - 0.5) * 1.05 + 0.5, 0, 1); x = x * x * (3 - 2 * x) * 0.18 + x * 0.82
+    g = x.mean(2, keepdims=True); x = np.clip(g + (x - g) * 1.10, 0, 1)
     if 'vig' not in G:
-        h, w = x.shape[:2]; yy, xx = np.mgrid[0:h, 0:w]; r = np.hypot((xx - w / 2) / w, (yy - h / 2) / h); G['vig'] = (1 - 0.35 * np.clip(r - 0.3, 0, 1))[..., None]
+        h, w = x.shape[:2]; yy, xx = np.mgrid[0:h, 0:w]; r = np.hypot((xx - w / 2) / w, (yy - h / 2) / h); G['vig'] = (1 - 0.30 * np.clip(r - 0.3, 0, 1))[..., None]
     x *= G['vig']
-    br = np.clip((x.max(2, keepdims=True) - 0.78) / 0.22, 0, 1) * x
+    br = np.clip((x.max(2, keepdims=True) - 0.82) / 0.18, 0, 1) * x
     b1 = cv2.GaussianBlur(br, (0, 0), 0.035 * x.shape[0]); b2 = cv2.GaussianBlur(br, (0, 0), 0.009 * x.shape[0] + 1)
-    x = 1 - (1 - x) * (1 - np.clip(0.55 * (b1 * 1.6 + b2 * 0.8), 0, 1))
+    x = 1 - (1 - x) * (1 - np.clip(0.35 * (b1 * 1.6 + b2 * 0.8), 0, 1))
+    k = 0.80; x = np.where(x > k, k + (1 - k) * (1 - np.exp(-(x - k) / (1 - k) * 1.6)) / (1 - np.exp(-1.6)) * 0.97, x)   # highlight roll-off
+    x = 0.035 + x * 0.955                                                                                          # lift blacks
     return x
 
 
@@ -57,7 +62,7 @@ def frame(f):
 def compose(sh, f):
     """Frame f with transitions: move-cuts inside one set are already one continuous 3D camera move."""
     y, meta = frame(f); i = max(j for j, s in enumerate(sh) if s[1] <= f); name, f0, f1, tr = sh[i]
-    if meta.get('moveblur', 0) > 0.05:                                       # travel between shots: camera motion blur
+    if False and meta.get('moveblur', 0) > 0.05:                             # Ricks rule: no motion blur on travels                                       # travel between shots: camera motion blur
         p, _ = frame(max(f - 1, 0)); y = y * (1 - 0.45 * meta['moveblur']) + p * 0.45 * meta['moveblur']
     if i > 0:
         pn, p0, p1, ptr = sh[i - 1]; k = f - f0
@@ -120,15 +125,17 @@ def events():
     return E
 
 
-BEDS = [(0.0, 36.13, 'river', 0.16), (39.97, 55.4, 'river', 0.14), (36.13, 39.97, 'dusk_amb', 0.3), (55.4, 59.97, 'town', 0.25),
-        (59.97, 64.0, 'river', 0.14)]
+# Ambience beds (river/dusk/town hiss) removed on review: "Background noise clear". Only voice, music and action SFX stay.
+BEDS = []
 
 
 def audio(total):
     import bridge_video_3d as BV, pilots_video as PVa
     from scipy.io import wavfile
-    n = int(total * SR); _, v = wavfile.read(os.path.join(BV.SCR, '_voice.wav')) if os.path.exists(os.path.join(BV.SCR, '_voice.wav')) else (None, None)
-    if v is None: BV._rms(); _, v = wavfile.read(os.path.join(BV.SCR, '_voice.wav'))
+    n = int(total * SR); vw = os.path.join(SCR, '_voice_bright.wav'); os.makedirs(SCR, exist_ok=True)
+    if not os.path.exists(vw):   # v6: voice raised 2 semitones (165 -> ~196 Hz, the picked Rio voice 2 / Ricks ~200 Hz), formants kept, a bit brighter
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', VOICE, '-ac', '1', '-ar', str(SR), vw], check=True)
+    _, v = wavfile.read(vw)
     v = v.astype(np.float64) / 32767; v = np.pad(v, (0, max(0, n - len(v))))[:n]
     bed = PVa.music(total) * 0.07; fx = np.zeros(n); amb = np.zeros(n)
     for t0, t1, nm, g in BEDS:
@@ -158,5 +165,13 @@ def main():
     p.stdin.close(); p.wait(); print(OUT)
 
 
+def remux():
+    """Rebuild only the sound and put it on the existing video (no frame re-render)."""
+    sh = shots(); total = sh[-1][2] / FPS; wav = audio(total); tmp = os.path.join(SCR, 'remux.mp4')
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', OUT, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
+                    '-af', 'loudnorm=I=-14:TP=-1:LRA=11', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', tmp], check=True)
+    os.replace(tmp, OUT); print(OUT)
+
+
 if __name__ == '__main__':
-    main()
+    remux() if '--audio' in sys.argv else main()
