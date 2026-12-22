@@ -16,7 +16,7 @@ from pilots_video_3d import prof, ease, lerp
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FPS, SR, PAD = 30, 44100, 3
 VOICE = os.path.join(A, 'rio_clips/voice/bridge_rio_fast.mp3')
-SCR = '/tmp/claude-0/s/543218172822/scratchpad/bridge_v2_frames'
+SCR = '/tmp/claude-0/s/543218172822/scratchpad/bridge_v3_frames'
 OUT = os.path.join(A, 'rio_clips/bridge_scene/video')
 SFX_DIR = os.path.join(A, 'rio_clips/sfx')
 M = {}
@@ -24,9 +24,12 @@ M = {}
 # ------------------------------------------------------------------ camera (with probe for 'move' transitions)
 class _Probe(Exception): pass
 PROBE, CAMCTL = [False], [None]
+MOVE_GAIN = 1.4
 
 
 def cam(u, p0, t0, p1, t1, roll=(0, 0), fov=(55, 55), arc=0.0, shake=0.0, t=0.0, rb=0.0):
+    p0 = np.asarray(p1, float) + MOVE_GAIN * (np.asarray(p0, float) - np.asarray(p1, float))   # v3: bigger moves in every shot
+    t0 = np.asarray(t1, float) + MOVE_GAIN * (np.asarray(t0, float) - np.asarray(t1, float))
     e = prof(u); P = lerp(p0, p1, e); T = lerp(t0, t1, e)
     if rb: P, T = ride(P, rb), ride(T, rb)                       # camera on the deck rides the bounce
     if arc: P = P + np.array([arc * math.sin(math.pi * e), 0, 0])
@@ -132,13 +135,15 @@ SCARED = dict(eyes='wide', mouth='O', arm_l=(165, 0.8, 0.2), arm_r=(15, 0.8, 0.2
 HAPPY = lambda st: dict(hold='rifle', arm_r=(-75, 0.55, 0.25), eyes='happy', mouth='grin', legs=(-0.12, 0.12) if st % 2 else (0.12, -0.12))
 
 
-def R(c, dark=0.0, glow2d=None, flash=0.0, **kw):
+def R(c, dark=0.0, glow2d=None, flash=0.0, mood=None, **kw):
     """render + colour match -> uint8. v2: red coats protected from the purple shadow pull; dark = night/dramatic grade
     (0..1); glow2d = deck position 0..1 of a warm additive glow drawn after the dark grade; flash = red rim flash 0..1."""
     B = M['B']; x = B.render(c, **kw); x8 = (np.clip(x, 0, 1) * 255).astype(np.uint8) if x.dtype != np.uint8 else x
     r, g, b = [x8[..., i].astype(np.float32) for i in range(3)]
     red = np.clip((r - 1.35 * np.maximum(g, b)) / 30, 0, 1); red = cv2.GaussianBlur(red, (0, 0), 1.5)
     y = M['RM'].apply(x8, protect=red).astype(np.float32) / 255
+    if mood == 'gold': y = 1 - (1 - y * np.asarray((1.06, 1.0, 0.86), np.float32)) * (1 - 0.08 * np.asarray((1.0, 0.8, 0.4), np.float32))
+    if mood == 'cold': y = y * np.asarray((0.88, 0.96, 1.1), np.float32)
     if dark:
         yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); vg = 1 - 0.55 * (np.hypot((xx - W / 2) / W, (yy - H / 2) / H) * 1.6) ** 2
         y = y * (1 - dark * np.asarray((0.62, 0.58, 0.42), np.float32)) * (1 - dark * (1 - np.clip(vg, 0, 1)))[..., None]
@@ -183,6 +188,7 @@ def drips(t, P, n=6, seed=0, h=1.6):
 # ------------------------------------------------------------------ shots
 def s1(u, k, f, n):   # hook: close on the boots at the far end, the deck snaps and swings down, fast pull-out
     B = M['B']; t = t_of(f); fr = front(24.9); dr = 0.8 * ease((u - 0.22) / 0.78)
+    u = max(0.0, (u - 0.35) / 0.65); dr = 0.8 * ease((u - 0.05) / 0.6)                  # v3: hold on the boots 0.6 s, then snap + pull-out
     c = cam(u, [15.2, 3.8, 3.6], [12.6, 3.75, 1.0], [14.2, 2.0, 13.5], [8.5, 2.6, 0.0], roll=(0, -9), fov=(52, 60), shake=0.6 if u > 0.2 else 0, t=t)
     return R(c, drop=dr, step=step_of(t, 0.3), rio_pose=SCARED if dr > 0.03 else RIO(legs=(-0.12, 0.12) if step_of(t, 0.3) % 2 else (0.12, -0.12)),
              troops=troops(fr), focus=9, ap=0.4)
@@ -203,13 +209,13 @@ def approach(t):      # the column on the left bank walking in (shots 3-5)
 def s3(u, k, f, n):   # 1831: high crane down onto the intact bridge
     t = t_of(f)
     c = cam(u, [-30, 21, 34], [-4, 4, 0], [-24, 13, 26], [-4, 4, 0], fov=(52, 50))
-    return R(c, troops=troops(approach(t), rows=18), step=step_of(t), focus=30, ap=0.2)
+    return R(c, mood='gold', troops=troops(approach(t), rows=18), step=step_of(t), focus=30, ap=0.2)
 
 
 def s4(u, k, f, n):   # Broughton + only 5 years old: arc round the left tower, then tilt up the fresh chain to the tower top
     t = t_of(f)
     c = cam(u, [-26, 6.5, 11], [-16, 8.0, 0], [-10, 5.6, 13], [-13.5, 9.6, 0.5], fov=(55, 54), arc=-2.0)
-    return R(c, troops=troops(approach(t)), step=step_of(t), focus=14, ap=0.3)
+    return R(c, mood='gold', troops=troops(approach(t)), step=step_of(t), focus=14, ap=0.3)
 
 
 def s5(u, k, f, n):   # only 5 years old: push in on the fresh chain + tower top
@@ -222,12 +228,12 @@ def s6(u, k, f, n):   # carts and horses: truck along with the cart
     B = M['B']; t = t_of(f); x = -11 + 2.6 * (t - 8.46); kf = (f // 5) % 2
     def cart(F, x=x, kf=kf): F.billboard(*B.T_['horse'][kf], [x, B.YD, 0.4], 2.4)
     c = cam(u, [x - 4.5, 6.2, 10.5], [x - 0.5, 4.3, 0], [x - 1.0, 6.0, 9.0], [x + 0.5, 4.2, 0], fov=(52, 50))
-    return R(c, troops=[], extras=[([x, B.YD + 1, 0.4], cart)], focus=8.5, ap=0.5)
+    return R(c, mood='gold', troops=[], extras=[([x, B.YD + 1, 0.4], cart)], focus=8.5, ap=0.5)
 
 
 def s7(u, k, f, n):   # marching in perfect step: side truck with the column
     t = t_of(f); fr = front(t)
-    c = cam(u, [fr - 5.0, 5.0, 8.0], [fr - 3.0, 4.2, 0], [fr - 2.0, 4.8, 6.5], [fr - 1.5, 4.2, 0], fov=(54, 52))
+    c = cam(u, [fr - 3.0, 4.8, 5.2], [fr - 1.6, 4.3, 0.8], [fr + 0.6, 4.6, 4.0], [fr - 0.4, 4.3, 0.8], fov=(50, 46))
     return R(c, troops=troops(fr), step=step_of(t), focus=6.5, ap=0.5)
 
 
@@ -306,7 +312,7 @@ def drop_of(t): return 0.06 + 0.94 * ease((t - 26.3) / 1.5)
 def s15(u, k, f, n):  # one whole end dropped into the river: wide
     t = t_of(f); dr = drop_of(t); st = (t - 27.75) / 1.6
     c = cam(u, [5, 6.5, 24], [6, 3, 0], [8.5, 4.0, 18], [7, 2.4, 0], roll=(0, -4), fov=(52, 56), shake=0.5 if t > 27.6 else 0, t=t)
-    return R(c, drop=dr, troops=troops(front(t)), rio_pose=SCARED, splash=st if st > 0 else None, focus=18, ap=0.2)
+    return R(c, mood='cold', drop=dr, troops=troops(front(t)), rio_pose=SCARED, splash=st if st > 0 else None, focus=18, ap=0.2)
 
 
 def s16(u, k, f, n):  # soldiers went down + nobody died: splash, push in to water level, Rio pops up and smiles (v2: merged)
@@ -316,7 +322,7 @@ def s16(u, k, f, n):  # soldiers went down + nobody died: splash, push in to wat
     near = [sd for sd in troops(front(24.9)) if sd['x'] < B.XB]
     ex = swimmers(t, 29.0, seed=5)
     if t > 30.5: ex.append(([10.5, 0, 3.6], lambda F, up=up: B.swimmer(F, 'Rifleman', rio, [10.5, -0.6 * (1 - up), 3.6], 0.04 * math.sin(t * 4))))
-    return R(c, drop=1.0, troops=near, splash=st if st < 1 else None, extras=ex, rio_pose=SCARED, focus=lerp(9, 3.6, ease(u)), ap=lerp(0.4, 0.9, ease(u)))
+    return R(c, mood='cold', drop=1.0, troops=near, splash=st if st < 1 else None, extras=ex, rio_pose=SCARED, focus=lerp(9, 3.6, ease(u)), ap=lerp(0.4, 0.9, ease(u)))
 
 
 def s17(u, k, f, n):  # nobody died: heads bob, Rio pops up and smiles
@@ -428,15 +434,19 @@ def s26(u, k, f, n):  # that's called resonance: Rio to camera, glow behind
     return R(c, troops=troops(fr, rio=(0, 3)), bounce=b, rio_pose=pose, pose_fn=pf, glow=((t - 49.32) / 0.9) % 1.0, focus=3.0, ap=1.0)
 
 
-def s27(u, k, f, n):  # British Army made a new rule: officer raises a hand at the bridge entrance
-    B = M['B']; t = t_of(f); Po = [-19.5, B.YD, 1.2]; up = ease((t - 51.0) / 0.3)
-    pose = dict(eyes=blink(k, 30, 'open'), mouth='open' if (f // 4) % 2 and up > 0.5 else 'flat', brows='down',
-                arm_l=PV.arm((-120, 0.7, 0.2), (150, 0.95, 0.08), up), arm_r=(-60, 0.7, 0.2))
-    line = [dict(x=-21.6 - i * 0.85, z=z, row=i, rio=(i, j) == (1, 3)) for i in range(10) for j, z in enumerate((-1.35, -0.45, 0.45, 1.35))]
-    pf = lambda sd, pose_, cost: (dict(hold='rifle', arm_r=(-75, 0.55, 0.25), eyes='open'), cost)
-    c = cam(u, [-16.2, 4.8, 6.8], [-19.6, 4.3, 1.2], [-16.9, 4.7, 5.8], [-19.6, 4.4, 1.2], fov=(48, 46))
-    return R(c, troops=line, pose_fn=pf, rio_pose=dict(hold='rifle', arm_r=(-75, 0.55, 0.25), eyes='open', mouth='small'),
-             extras=[(Po, lambda F: B.person(F, 'Soldier', pose, Po, F.cam))], focus=5.5, ap=0.6)
+def s27(u, k, f, n):  # new rule + break step (v3: one long shot): officer raises a hand, then the soldiers walk past him out of step
+    B = M['B']; t = t_of(f); Po = [-19.5, B.YD, 2.7]; up = ease((t - 51.0) / 0.3)
+    pose = dict(eyes=blink(k, 30, 'open'), mouth='open' if (f // 4) % 2 and 51.0 < t < 52.4 else ('smile' if t > 52.6 else 'flat'), brows='down' if t < 52.4 else 'flat',
+                arm_l=PV.arm((-120, 0.7, 0.2), (150, 0.95, 0.08), up), arm_r=(-60, 0.7, 0.2), **PV.turn(k, int((52.7 - 50.62) * FPS), 0.0, 0.3))
+    if t < 52.4:
+        tr = [dict(x=-21.6 - i * 0.85, z=z, row=i, rio=(i, j) == (1, 3)) for i in range(10) for j, z in enumerate((-1.35, -0.45, 0.45, 1.35))]
+        pf = lambda sd, pose_, cost: (dict(hold='rifle', arm_r=(-75, 0.55, 0.25), eyes='open'), cost)
+        rp = dict(hold='rifle', arm_r=(-75, 0.55, 0.25), eyes='open', mouth='small')
+    else:
+        tr = loose(-20.4 + 0.95 * (t - 52.4), t); pf = loose_pose(t); rp = dict(hold='rifle', arm_r=(-75, 0.55, 0.25), eyes='happy', mouth='smile')
+    c = cam(u, [-16.4, 4.8, 7.6], [-19.6, 4.3, 2.4], [-13.5, 5.4, 12.0], [-19.0, 3.9, 0.0], fov=(48, 52))
+    return R(c, troops=tr, pose_fn=pf, rio_pose=rp, extras=[(Po, lambda F: B.person(F, 'Soldier', pose, Po, F.cam))],
+             focus=lerp(5.5, 9.0, ease(u)), ap=lerp(0.6, 0.3, ease(u)))
 
 
 def loose(fr, t, n_rows=10, seed=3):
@@ -509,11 +519,11 @@ SHOT_FN = {str(i + 1): fn for i, fn in enumerate((s1, s2, s3, s4, s5, s6, s7, s8
 
 
 def shots():
-    O = pd.read_csv(os.path.join(A, 'rio_clips/bridge_scene/shot_list_v2.csv'), dtype={'fn': str})
+    O = pd.read_csv(os.path.join(A, 'rio_clips/bridge_scene/shot_list_v3.csv'), dtype={'fn': str})
     return [(r.fn, int(round(r.start_s * FPS)), int(round(r.end_s * FPS)), r.transition_out) for r in O.itertuples()]
 
 
-TF = 7                                                 # half-length of a move / whip (18 frames, Ricks median)
+TF = 11                                                 # half-length of a move / whip (18 frames, Ricks median)
 CONTENT_DIR = {'up': (0, 1), 'down': (0, -1), 'right': (-1, 0), 'left': (1, 0)}
 WHIP_DIR = {'13': 'right', '22': 'right'}
 
@@ -622,12 +632,12 @@ def frame_at(sh, f):
 
 
 # sound effects on the actions on screen only (no transition whooshes); seconds, file, gain, max length
-SFX = [(0.35, 'creak', 0.5, 1.5), (0.6, 'bolt_snap', 0.45, 1.0), (1.75, 'splash', 0.75, 2.6), (4.0, 'boots', 0.22, 2.0),
+SFX = [(0.5, 'creak', 0.5, 1.5), (0.65, 'bolt_snap', 0.45, 1.0), (1.75, 'splash', 0.75, 2.6), (4.0, 'boots', 0.22, 2.0),
        (8.5, 'horse_cart', 0.55, 2.8), (11.3, 'boots', 0.4, 2.0), (13.32, 'boots', 0.5, 0.35), (13.72, 'boots', 0.5, 0.35),
        (14.10, 'boots', 0.5, 0.35), (14.56, 'boots', 0.5, 0.35), (15.1, 'boots', 0.45, 2.9), (18.1, 'creak', 0.5, 1.6),
        (20.9, 'whistle', 0.55, 1.6), (22.45, 'boots', 0.6, 2.4), (23.2, 'creak', 0.55, 1.6), (25.72, 'bolt_snap', 0.8, 1.3),
        (26.4, 'creak', 0.6, 1.4), (27.75, 'splash', 0.9, 3.0), (36.2, 'creak', 0.25, 1.8), (40.0, 'swing', 0.5, 3.0), (25.62, 'creak', 0.5, 0.5),
-       (43.12, 'boots', 0.45, 3.8), (46.0, 'creak', 0.55, 1.6), (47.6, 'creak', 0.65, 1.6), (52.5, 'boots', 0.18, 2.8),
+       (43.12, 'boots', 0.45, 3.8), (46.0, 'creak', 0.55, 1.6), (47.6, 'creak', 0.65, 1.6), (52.45, 'boots', 0.18, 2.8),
        (59.98, 'boots', 0.3, 1.5), (61.7, 'creak', 0.55, 1.4), (62.95, 'wink', 0.55, 0.5)]
 
 
@@ -648,7 +658,9 @@ def edit(sh, tag):
                            '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '17', vid], stdin=subprocess.PIPE)
     thumbs = []
     for f in range(N):
-        fr = frame_at(sh, f); pr.stdin.write(np.ascontiguousarray(fr).tobytes())
+        fr = frame_at(sh, f)
+        if f < 4: a_ = (0.4, 0.25, 0.12, 0.04)[f]; fr = (fr * (1 - a_) + 255 * a_).astype(np.uint8)      # v3: bright first frame (impact)
+        pr.stdin.write(np.ascontiguousarray(fr).tobytes())
         if f % 15 == 0: thumbs.append(cv2.resize(fr, (135, 240), interpolation=cv2.INTER_AREA))
     pr.stdin.close(); pr.wait()
     total = N / FPS; n = int(total * SR); _, v = wavfile.read(os.path.join(SCR, '_voice.wav')); v = v.astype(np.float64) / 32767
@@ -677,7 +689,7 @@ def main():
         for p, nk, dt in pool.imap_unordered(render_job, jobs):
             done += nk; print(f'{done}/{len(items)}  {os.path.basename(os.path.dirname(p))}  {dt:.0f}s  total {time.time() - t0:.0f}s', flush=True)
     if still or only: return
-    print(edit(sh, 'v2'))
+    print(edit(sh, 'v3'))
 
 
 if __name__ == '__main__':

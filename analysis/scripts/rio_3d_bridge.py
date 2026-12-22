@@ -187,6 +187,77 @@ def tree_sprite(seed=0):
     return spr(im)
 
 
+def _ol(d, shape, *a, **k): getattr(d, shape)(*a, **k)
+
+
+def lamp_sprite():
+    im = rgba(300, 1600); d = ImageDraw.Draw(im)
+    d.rectangle([128, 380, 172, 1560], fill=(44, 48, 56), outline=K, width=8); d.rectangle([95, 1500, 205, 1600], fill=(44, 48, 56), outline=K, width=8)
+    d.polygon([(70, 140), (230, 140), (200, 380), (100, 380)], fill=(250, 226, 150), outline=K); d.line([(150, 140), (150, 380)], fill=K, width=8)
+    d.polygon([(50, 150), (150, 40), (250, 150)], fill=(44, 48, 56), outline=K); d.ellipse([130, 10, 170, 50], fill=(44, 48, 56), outline=K, width=6)
+    return spr(im)
+
+
+def barrel_sprite():
+    im = rgba(500, 640); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([20, 20, 480, 620], 120, fill=(150, 98, 56), outline=K, width=12)
+    for x in (140, 250, 360): d.line([(x, 40), (x, 600)], fill=(112, 70, 38), width=8)
+    for y in (130, 510): d.rectangle([24, y - 18, 476, y + 18], fill=(70, 74, 82), outline=K, width=6)
+    d.ellipse([60, 30, 200, 90], fill=(186, 132, 84))
+    return spr(im)
+
+
+def bush_sprite(seed=0):
+    r = np.random.default_rng(seed + 20); im = rgba(900, 560); d = ImageDraw.Draw(im); g = (70 + int(r.integers(0, 25)), 138 + int(r.integers(0, 25)), 64)
+    for k in range(7):
+        x, y, rr = 450 + r.uniform(-300, 300), 330 + r.uniform(-90, 60), r.uniform(150, 220)
+        d.ellipse([x - rr, y - rr, x + rr, min(y + rr, 556)], fill=g, outline=K, width=12)
+    for k in range(4):
+        x, y, rr = 450 + r.uniform(-260, 260), 280 + r.uniform(-60, 40), r.uniform(80, 130)
+        d.ellipse([x - rr, y - rr, x + rr, y + rr], fill=tuple(min(255, int(v * 1.14)) for v in g))
+    return spr(im)
+
+
+def cottage_sprite():
+    """Small whitewashed cottage, dark slate roof, timber beams, two windows, a door. No writing."""
+    im = rgba(1600, 1300); d = ImageDraw.Draw(im)
+    d.rectangle([1080, 120, 1200, 420], fill=(150, 110, 90), outline=K, width=12)                       # chimney
+    d.rectangle([140, 560, 1460, 1290], fill=(238, 232, 214), outline=K, width=14)
+    for x in (140, 560, 1040, 1460): d.rectangle([x - 18, 560, x + 18, 1290], fill=(98, 66, 44))
+    d.polygon([(60, 600), (800, 180), (1540, 600)], fill=(70, 76, 96), outline=K)
+    for y in range(260, 600, 70): d.line([(800 - (y - 180) * 1.76, y), (800 + (y - 180) * 1.76, y)], fill=(54, 58, 76), width=6)
+    for x0 in (260, 1110):
+        d.rectangle([x0, 720, x0 + 230, 930], fill=(250, 220, 140), outline=K, width=12); d.line([(x0 + 115, 720), (x0 + 115, 930)], fill=K, width=10); d.line([(x0, 825), (x0 + 230, 825)], fill=K, width=10)
+    d.rectangle([700, 860, 900, 1290], fill=(120, 60, 46), outline=K, width=12); d.ellipse([855, 1070, 880, 1095], fill=(220, 180, 80))
+    return spr(im)
+
+
+def fence_tex(L=4.0, Hh=1.2, s=0.01):
+    w, h = int(L / s), int(Hh / s); im = rgba(w, h); d = ImageDraw.Draw(im); C = (138, 96, 58, 255)
+    for y in (int(0.25 / s), int(0.65 / s)): d.rectangle([0, y, w, y + int(0.12 / s)], fill=C, outline=K, width=5)
+    for x in range(10, w, int(1.0 / s)): d.rectangle([x, 0, x + int(0.12 / s), h], fill=(124, 86, 52, 255), outline=K, width=5)
+    return Tex(np.asarray(im))
+
+
+PROPS = [('lamp', [-18.3, YD, -2.6], 3.2), ('lamp', [18.3, YD, -2.6], 3.2), ('barrel', [-22.5, YD, -5.5], 1.0), ('barrel', [-23.5, YD, -5.0], 1.0),
+         ('barrel', [24.5, YD, -4.5], 1.0), ('bush', [-20.5, YD, -7.5], 1.4), ('bush', [-26.5, YD, -3.0], 1.6), ('bush', [21.5, YD, -6.5], 1.5),
+         ('bush', [27.5, YD, -3.5], 1.4), ('bush', [-31.0, YD, 5.5], 1.6), ('bush', [30.0, YD, 9.0], 1.5),
+         ('cottage', [-34.0, YD, -15.0], 7.0), ('cottage', [32.0, YD, -17.0], 7.0)]
+
+
+def draw_props(F, add, dist):
+    for i, (nm, P, h) in enumerate(PROPS):
+        sp = T_[nm] if nm != 'bush' else T_['bush%d' % (i % 2)]; fac = nm != 'cottage'
+        def fn(F, sp=sp, P=P, h=h, fac=fac):
+            F.cast_shadow(*sp, list(P), h, sun=SHADOW_DIR, stretch=0.8, strength=0.35); F.billboard(*sp, list(P), h, facing=fac)
+        add(dist(P), fn)
+    ft = T_['fence']
+    for sx in (-1, 1):                                                               # fences along the river edge, away from the bridge
+        for z0 in np.arange(-38, -6, 4.0):                                             # behind the bridge only (cameras live in front)
+            O = np.array([sx * 15.9, YD + 1.2, z0]); U = np.array([0, 0, 4.0 / ft.w]); V = np.array([0, -1.2 / ft.h, 0])
+            add(dist(O + [0, -0.6, 2.0]), lambda F, O=O, U=U, V=V: F.plane(ft, O, U, V))
+
+
 def splash_sprite():
     """Crown of water with shading + outline (v1 was a flat white fan): blue-green at the root, white at the tips."""
     w, h = 1400, 1100; lay = np.zeros((h, w), np.float32); r = np.random.default_rng(3)
@@ -456,7 +527,7 @@ def troop(front=9.0, rows=18, gap=0.85, cols=(-1.35, -0.45, 0.45, 1.35), rio=(0,
 
 # ------------------------------------------------------------------ render
 def render(cam, drop=0.0, step=0, rio_pose=None, troops=None, splash=None, focus=10.0, ap=0.6, bounce=(0.0, 0.0), glow=None,
-           extras=(), pose_fn=None, hide_chain=None, grade=True):
+           extras=(), pose_fn=None, hide_chain=None, grade=True, props=True):
     """bounce = (mode-1, mode-2) deck lift in metres; glow = wave position 0..1 along the deck (resonance glow) or None;
     extras = [(world point, fn(F))] props sorted with everything else; pose_fn(sd) -> (pose, costume) overrides people."""
     BNC[0], BNC[1] = bounce
@@ -477,6 +548,7 @@ def render(cam, drop=0.0, step=0, rio_pose=None, troops=None, splash=None, focus
         F.plane(T_['tower_sh'], base, np.array([2 * TT, 0, 0]) / T_['tower_sh'].w, (off + np.array([0, 0, 2 * TZ])) / T_['tower_sh'].h)
     for k, (tx, tz) in enumerate(((-24, -9), (-34, -4), (-22, -16), (23, -8), (30, -12), (36, -2), (-40, -2), (26, -20))):
         P = [tx, YD, tz]; add(dist(P), lambda F, P=P, k=k: F.billboard(*T_['tree%d' % (k % 3)], P, 6.5 + (k % 3)))
+    if props: draw_props(F, add, dist)
     deck = lambda x, y, z: deck_pt(x, y, z, drop)
     cuts = [X0, XB, X1] if not any(bounce) else sorted(set([X0, XB, X1] + list(np.linspace(X0, X1, 13))))
     segs = list(zip(cuts[:-1], cuts[1:]))
@@ -563,6 +635,8 @@ def build():
     T_['foam'] = foam_ring(); T_['horse'] = [horse_cart(k) for k in range(2)]; T_['seat'] = swing_seat(); T_['sign'] = blank_sign()
     T_['dropl'] = droplet()
     for k in range(3): T_['tree%d' % k] = tree_sprite(k)
+    T_['lamp'] = lamp_sprite(); T_['barrel'] = barrel_sprite(); T_['cottage'] = cottage_sprite(); T_['fence'] = fence_tex()
+    for k in range(2): T_['bush%d' % k] = bush_sprite(k)
 
 
 RIO_SCARED = dict(eyes='wide', mouth='O', arm_l=(165, 0.8, 0.2), arm_r=(15, 0.8, 0.2), legs=(-0.15, 0.15))
