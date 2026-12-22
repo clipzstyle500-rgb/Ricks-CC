@@ -229,7 +229,8 @@ def S(cam, tgt, lens, actors=(), roll=0.0, d=0.0, drop=0.0, dots=None, foam=None
 
 
 def shake(t, a):
-    return (a * 0.05 * math.sin(t * 37), a * 0.06 * math.sin(t * 29 + 1), a * 0.05 * math.sin(t * 31 + 2)), a * 2.0 * math.sin(t * 23)
+    """Ricks rule: zero camera shake. Big moments get a slow roll instead (up to ~7 deg/s), no jitter."""
+    return (0.0, 0.0, 0.0), a * 2.5 * math.sin(t * 2.2)
 
 
 def addv(a, b): return tuple(x + y for x, y in zip(a, b))
@@ -522,7 +523,7 @@ def life(a, key, t, f):
     a['pose'] = p
 
 
-TF = 9                                                         # half-length of a camera 'move' between two shots in the same set
+TF = 18                                                         # half-length of a camera 'move' between two shots in the same set
 
 
 def state_at(sh, f):
