@@ -8,6 +8,7 @@ import bpy, bmesh, math, os, sys, time
 from mathutils import Vector, Quaternion
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from ship3d import flat, ramp_mat, nodes_mat, obj_from_bm, rope, sag, person, postgrade
+import oil_ships, oil_sets
 CARDS = os.path.join(HERE, 'oil')
 
 
@@ -85,13 +86,12 @@ def lifeboat(M, coll, loc=(0, 0, 0), rot=(0, 0, 0), bags=(True, True), lantern=T
     for k in range(-5, 6):                                                              # cork fender line
         y = k * 0.55; w = 1.15 * math.sin(math.pi * (y + 3.5) / 7.0) ** 0.7
         for sg in (-1, 1): objs.append(add('uv_sphere', M['buff'], coll, radius=0.09, location=(sg * (w + 0.02), y, 0.62), segments=10, ring_count=6))
+    hb = lambda y: 1.15 * max(0.02, math.sin(math.pi * min(1, max(0, (y + 3.5) / 7.0)))) ** 0.7
+    objs += oil_sets.lifeboat_detail(coll, hb)
     if oars:
         for sg in (-1, 1):
             for y in (-1.6, 0.0, 1.6):
-                w = 1.15 * math.sin(math.pi * (y + 3.5) / 7.0) ** 0.7
-                o = add('cylinder', M['oar'], coll, vertices=8, radius=0.04, depth=3.6, location=(sg * (w + 0.9), y + 0.2, 0.55), rotation=(0, math.radians(sg * 72), math.radians(8 * sg)))
-                objs.append(o)
-                objs.append(add('cube', M['oar'], coll, size=1, location=(sg * (w + 2.45), y + 0.2, 0.05))); objs[-1].scale = (0.5, 0.05, 0.16); objs[-1].rotation_euler = (0, math.radians(sg * 18), 0)
+                objs += oil_sets.oar(coll, (sg * (hb(y) + 0.05), y, 0.95), (sg * (hb(y) + 2.9), y + 0.5, -0.35))
     pos = [(1.05, 2.6), (-1.0, -2.7)]
     for on, (x, y) in zip(bags, pos):                                                    # oil bags hanging over the side on short ropes
         if not on: continue
@@ -106,20 +106,14 @@ def lifeboat(M, coll, loc=(0, 0, 0), rot=(0, 0, 0), bags=(True, True), lantern=T
     return parent_all(objs, 'lifeboat_rig', loc, rot)
 
 
-def yacht(M, coll, loc, rot, sink=0.0, smoke=True):
-    objs = hull(M, coll, 26.0, 2.6, 1.6, 2.0, [(-1.6, -0.6, M['black']), (-0.6, 1.25, M['white']), (1.25, 1.45, M['gold']), (1.45, 2.0, M['white'])], 'yacht', deck=1.7)
-    d = add('cube', M['varnish'], coll, size=1, location=(0, -1.0, 2.6)); d.scale = (3.0, 9.0, 1.8); objs.append(d)
-    for y in range(-5, 4, 1):
-        for sg in (-1, 1): objs.append(add('cylinder', M['port'], coll, vertices=12, radius=0.22, depth=0.05, location=(sg * 1.51, y, 2.7), rotation=(0, math.pi / 2, 0)))
-    f = add('cylinder', M['buff'], coll, vertices=20, radius=0.75, depth=5.0, location=(0, 0.5, 5.4), rotation=(math.radians(-8), 0, 0)); objs.append(f)
-    objs.append(add('cylinder', M['black'], coll, vertices=20, radius=0.78, depth=0.6, location=(0, 0.85, 7.7), rotation=(math.radians(-8), 0, 0)))
-    for y in (-9.0, 8.0): objs.append(add('cylinder', M['varnish'], coll, vertices=8, radius=0.12, depth=12, location=(0, y, 7.5)))
-    objs.append(rope([(0, -9, 13.4), (0, 8, 13.4)], 0.03, M['rope'])); link(objs[-1], coll)
-    for k in range(9 if smoke else 0):                                                  # smoke puffs streaming back
-        objs.append(add('ico_sphere', M['smoke'], coll, subdivisions=2, radius=0.9 + 0.35 * k, location=(0.3 * k, 1.5 - 2.2 * k, 8.6 + 0.7 * k)))
-    if sink:
-        for k in range(10): objs.append(add('ico_sphere', M['foam'], coll, subdivisions=2, radius=0.5 + 0.2 * (k % 3), location=(1.8 * math.cos(k), -6 + 1.4 * k, 0.6)))
-    return parent_all(objs, 'yacht_rig', loc, rot)
+def yacht(M, coll, loc, rot, sink=0.0, smoke=True, lit=True):
+    """Detailed 1880s-style steam yacht (oil_ships.py), 34 m, waterline at the rig origin."""
+    return parent_all(oil_ships.steam_yacht(coll, smoke=smoke, sink=sink, lit=lit), 'yacht_rig', loc, rot)
+
+
+def ydeck(y, x=0.0, up=0.0):
+    """A point on the yacht deck in rig coordinates (for standing a card there)."""
+    return (x, y, oil_ships.deck_z(y) + up)
 
 
 def wreck(M, coll, loc, breaker=0.0):
@@ -219,8 +213,9 @@ def base(kind='storm', world_strength=1.0):
     set_ = bpy.data.collections.new('set'); sc.collection.children.link(set_)
     world(sc, kind, world_strength); lines(sc, nol)
     if kind == 'storm':
-        bpy.ops.object.light_add(type='SUN', rotation=(math.radians(60), 0, math.radians(150))); s = bpy.context.object.data; s.energy = 3.2; s.color = (0.7, 0.8, 1.0); s.angle = math.radians(3)
+        bpy.ops.object.light_add(type='SUN', rotation=(math.radians(60), 0, math.radians(150))); s = bpy.context.object.data; s.energy = 3.6; s.color = (0.92, 0.94, 1.0); s.angle = math.radians(3)
         add('uv_sphere', M['moon'], nol, radius=14, location=(-120, 420, 150))
+        oil_sets.lighthouse_coast(set_, (-60, 165, -1.0))
     elif kind == 'day':
         bpy.ops.object.light_add(type='SUN', rotation=(math.radians(55), 0, math.radians(-35))); s = bpy.context.object.data; s.energy = 4.5; s.color = (1.0, 0.94, 0.82); s.angle = math.radians(3)
     else:
@@ -267,30 +262,29 @@ def S06(sc, M, nol, st):        # lifeboat captain screaming, pointing at the wr
     return dict(rain=1.0)
 
 
-def S09(sc, M, nol, st):        # the shiny steam yacht cuts right past: whole ship side-on, lifeboat small in front
-    L, Rr = (6, 34, 0.0), (0, 0, math.radians(-78)); yacht(M, st, L, Rr)
-    lifeboat(M, st, (-1.2, 4, -0.1), (math.radians(-6), math.radians(6), math.radians(20)))
-    ocean(M, nol); cam = (-3.0, -5.0, 2.4)
-    card('yacht_laugh', on(L, Rr, (1.2, 6.0, 1.7)), 1.8, cam, nol)
-    card('rio_calm', (-1.0, 4.6, 0.15), 1.75, cam, nol); card('rower_scared', (-1.5, 3.2, 0.15), 1.65, cam, nol)
-    camera(sc, cam, (3.0, 30.0, 4.5), 24, roll=-4, focus=9, fstop=8)
-    return dict(rain=0.7)
+def S09(sc, M, nol, st):        # the shiny steam yacht bears down and roars past: huge 3/4 bow view, captain laughing on the bridge
+    L, Rr = (1.5, 15, -0.6), (math.radians(2), math.radians(5), math.radians(205)); yacht(M, st, L, Rr)
+    lifeboat(M, st, (-2.8, 1.0, -0.1), (math.radians(-6), math.radians(6), math.radians(-15)), oars=False)
+    ocean(M, nol); cam = (0.2, -5.5, 1.4)
+    card('yacht_laugh', on(L, Rr, ydeck(5.6, 0.0, 2.35)), 2.0, cam, nol)
+    card('rio_calm', (-2.4, 1.6, 0.15), 1.75, cam, nol)
+    camera(sc, cam, (1.5, 12.0, 6.5), 20, roll=4, focus=17, fstop=11)
+    return dict(rain=0.6)
 
-
-def S13(sc, M, nol, st):        # first wave spins the yacht sideways and fills it; its captain waves for help
-    L, Rr = (0, 30, -0.9), (math.radians(-8), math.radians(22), math.radians(125)); yacht(M, st, L, Rr, sink=1.0, smoke=False)
-    for k in range(18): add('ico_sphere', M['foam'], nol, subdivisions=2, radius=0.6 + 0.3 * (k % 3), location=on(L, Rr, (1.8, -9 + k, 2.2 + 0.4 * math.sin(k))))
-    ocean(M, nol, scale=2.0); cam = (-16, 4, 4.5); cp = on(L, Rr, (0.0, 10.5, 1.7))
+def S13(sc, M, nol, st):        # the first wave spins the yacht sideways and fills it; its captain clings to the bridge
+    L, Rr = (0, 20, -1.0), (math.radians(-4), math.radians(24), math.radians(100)); yacht(M, st, L, Rr, sink=1.0, smoke=True)
+    for k in range(26): add('ico_sphere', M['foam'], nol, subdivisions=2, radius=0.7 + 0.4 * (k % 3), location=on(L, Rr, (2.6 + 0.5 * math.sin(k), -14 + 1.1 * k, oil_ships.deck_z(-14 + 1.1 * k) + 0.3 + 0.5 * math.sin(k * 1.7))))
+    ocean(M, nol, scale=2.0); cam = (-6, -6, 3.0); cp = on(L, Rr, ydeck(5.6, 0.0, 2.35))
     card('yacht_wave', cp, 1.9, cam, nol)
-    camera(sc, cam, (cp[0] + 1.0, cp[1], cp[2] + 0.8), 36, roll=9, focus=(Vector(cp) - Vector(cam)).length, fstop=8)
+    camera(sc, cam, (cp[0] - 2, cp[1], cp[2] - 0.5), 22, roll=10, focus=(Vector(cp) - Vector(cam)).length, fstop=8)
     return dict(rain=0.7)
+
 
 def S16(sc, M, nol, st):        # a giant wave wall towers over the lifeboat (Ricks: wall of blue with a white crest)
     lifeboat(M, st, (0, 0, -0.1), (math.radians(-10), 0, 0))
     wall = flat('wall', (0.05, 0.28, 0.95), 0.2, emit=0.5)
     bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=14, depth=80, location=(0, 22, -3), rotation=(0, math.pi / 2, 0)); w = bpy.context.object; w.data.materials.append(wall); link(w, nol)
     for k in range(60): add('ico_sphere', M['foam'], nol, subdivisions=2, radius=1.2 + 0.5 * (k % 3), location=(-30 + k, 19.0 + 0.8 * math.sin(k * 1.3), 10.6 + 0.7 * math.cos(k * 0.9)))
-    for k in range(25): add('cube', M['foam'], nol, size=1, location=(-12 + k, 9.6 + 0.4 * math.sin(k), 4 + 3 * math.sin(k * 0.7))).scale = (0.15, 0.1, 2.5)
     ocean(M, nol); cam = (5.5, -13, 2.0)
     for nm, P in (('rower_scared', (-0.4, -1.4, 0.25)), ('rower_scared', (0.45, -0.2, 0.25)), ('rio_calm', (0.0, 1.0, 0.25))): card(nm, P, 1.65, cam, nol)
     camera(sc, cam, (0, 6, 6.0), 22, roll=-4, focus=13, fstop=8)
@@ -305,18 +299,17 @@ def S19(sc, M, nol, st):        # high wide: a glowing silver trail of oil behin
     return dict(rain=0.5)
 
 
-def S20(sc, M, nol, st):        # bright day: lifeboat shed, Rio opens the locker of oil cans and bags
-    bpy.ops.mesh.primitive_plane_add(size=80, location=(0, 0, 0)); g = bpy.context.object; g.data.materials.append(M['stone']); link(g, st)
-    sh = add('cube', M['shed'], st, size=1, location=(0, 8, 3)); sh.scale = (14, 0.4, 6)
-    add('cube', M['roof'], st, size=1, location=(0, 6.5, 6.4)).scale = (15, 3.5, 0.3)
-    lifeboat(M, st, (-5, 3, 0.8), (0, 0, math.radians(90)), bags=(False, False), lantern=False, oars=False)
-    lk = add('cube', M['wood'], st, size=1, location=(1.4, 1.5, 0.6)); lk.scale = (1.6, 0.9, 1.2)
-    lid = add('cube', M['wood'], st, size=1, location=(1.4, 1.95, 1.65)); lid.scale = (1.6, 0.08, 0.9); lid.rotation_euler = (math.radians(-20), 0, 0)
-    for x in (0.9, 1.4, 1.9): add('cylinder', M['can'], st, vertices=16, radius=0.17, depth=0.45, location=(x, 1.4, 1.35))
-    for x in (1.1, 1.7):
-        b = add('uv_sphere', M['canvas'], st, radius=0.2, location=(x, 1.6, 1.5), segments=14, ring_count=10); b.scale = (1, 1, 1.3)
-    cam = (-0.4, -3.2, 1.5); card('rio_point', (0.0, 0.9, 0.0), 1.75, cam, nol)
-    camera(sc, cam, (0.6, 1.0, 1.1), 30, focus=4, fstop=4)
+def S20(sc, M, nol, st):        # bright day inside the lifeboat house: Rio opens the locker of oil cans and bags
+    oil_sets.boathouse(st)
+    lifeboat(M, st, (0, 9, 1.65), (0, 0, 0), bags=(False, False), lantern=False, oars=False)
+    lk = add('cube', M['wood'], st, size=1, location=(1.6, 2.2, 0.6)); lk.scale = (1.8, 0.9, 1.2)
+    lid = add('cube', M['wood'], st, size=1, location=(1.6, 2.68, 1.62)); lid.scale = (1.8, 0.08, 0.9); lid.rotation_euler = (math.radians(-20), 0, 0)
+    for x in (1.0, 1.6, 2.2): add('cylinder', M['can'], st, vertices=16, radius=0.17, depth=0.45, location=(x, 2.1, 1.35))
+    for x in (1.3, 1.9):
+        b = add('uv_sphere', M['canvas'], st, radius=0.2, location=(x, 2.3, 1.5), segments=14, ring_count=10); b.scale = (1, 1, 1.3)
+    bpy.ops.object.light_add(type='AREA', location=(0, -6, 4)); A = bpy.context.object; A.data.energy = 700; A.data.size = 8; A.rotation_euler = (math.radians(70), 0, 0); A.data.color = (1, 0.93, 0.8)
+    cam = (-0.6, -2.8, 1.55); card('rio_point', (0.2, 1.6, 0.0), 1.75, cam, nol)
+    camera(sc, cam, (0.7, 4.0, 1.5), 26, focus=4.5, fstop=4)
     return dict()
 
 
@@ -334,7 +327,7 @@ def pond_set(M, st, nol, slick=0.0):
             a = k / 7 * 2 * math.pi
             add('ico_sphere', M['leaf'], st, subdivisions=2, radius=1.6 * s, location=(x + 1.3 * s * math.cos(a), y + 1.3 * s * math.sin(a), 5 * s + 0.6 * math.sin(3 * a)))
         add('ico_sphere', M['leaf'], st, subdivisions=2, radius=2.0 * s, location=(x, y, 6.2 * s))
-    for k in range(-8, 9): add('cube', M['path'], st, size=1, location=(k * 0.75, 0.2, 0.01)).scale = (0.7, 0.6, 0.02)
+    oil_sets.park(st, 0, 12, 10)
 
 
 def S22(sc, M, nol, st):        # one spoonful on a sunny pond
@@ -371,15 +364,15 @@ def S29(sc, M, nol, st):        # they pull the last fisherman in; crew cheers; 
     return dict(rain=0.3)
 
 
-def S33(sc, M, nol, st):        # dawn: soaked yacht captain on the half-sunk yacht's raised bow asks for a spare bag; Rio deadpan in front
+def S33(sc, M, nol, st):        # dawn: the soaked yacht captain on the half-sunk yacht's raised bow asks for a spare bag; Rio deadpan in front
     from mathutils import Euler
-    X = Vector((2.6, 10.0, 0.9)); Rr = (math.radians(-12), math.radians(8), math.radians(160))
-    L = tuple(X - Euler(Rr).to_matrix() @ Vector((0.0, 10.0, 1.7))); yacht(M, st, L, Rr, smoke=False)
+    Rr = (math.radians(-9), math.radians(10), math.radians(150)); X = Vector((3.0, 11.0, 0.8))
+    L = tuple(X - Euler(Rr).to_matrix() @ Vector(ydeck(13.0))); yacht(M, st, L, Rr, smoke=False, lit=False)
     lifeboat(M, st, (-1.0, -5.8, -0.1), (0, 0, math.radians(4)), lantern=False)
     ocean(M, nol, scale=0.8, day=True); cam = (-0.4, -6.0, 1.75)
-    card('yacht_ask', tuple(X), 2.1, cam, nol)
-    card('rio_calm', (-0.75, -3.5, 0.25), 1.75, cam, nol)
-    camera(sc, cam, (0.5, 6.0, 1.5), 28, focus=2.6, fstop=4)
+    card('yacht_ask', tuple(X), 2.0, cam, nol)
+    card('rio_calm', (-0.35, -3.5, 0.25), 1.75, cam, nol)
+    camera(sc, cam, (0.9, 6.0, 2.4), 28, focus=2.6, fstop=4)
     return dict()
 
 
