@@ -145,7 +145,9 @@ def R(c, dark=0.0, glow2d=None, flash=0.0, mood=None, **kw):
     B = M['B']
     if GRADE[0] == 'rich':                                                           # v3: no haze stack; one clean rich grade
         x = B.render(c, grade=False, **kw); x8 = (np.clip(x, 0, 1) * 255).astype(np.uint8) if x.dtype != np.uint8 else x
-        y = M['G'].grade(x8, **GRADE[1]).astype(np.float32) / 255
+        from cam3d import sun_screen
+        (sx_, sy_), front_ = sun_screen(c, -B.SUN_L)
+        y = M['G'].grade(x8, sun=0.22 if front_ else 0.15, sun_xy=(sx_, sy_), **GRADE[1]).astype(np.float32) / 255
         return _finish(c, y, dark, glow2d, flash, mood)
     x = B.render(c, **kw); x8 = (np.clip(x, 0, 1) * 255).astype(np.uint8) if x.dtype != np.uint8 else x
     r, g, b = [x8[..., i].astype(np.float32) for i in range(3)]
@@ -155,7 +157,9 @@ def R(c, dark=0.0, glow2d=None, flash=0.0, mood=None, **kw):
 
 
 def _finish(c, y, dark, glow2d, flash, mood):
-    if mood == 'gold': y = 1 - (1 - y * np.asarray((1.06, 1.0, 0.86), np.float32)) * (1 - 0.08 * np.asarray((1.0, 0.8, 0.4), np.float32))
+    if mood == 'gold':                                                               # warm the land, keep the sky blue
+        land = np.clip((y[..., 0] + y[..., 1] - 1.6 * y[..., 2] + 0.2) / 0.4, 0, 1)[..., None]
+        y = y * (1 + land * np.asarray((0.07, 0.02, -0.08), np.float32))
     if mood == 'cold': y = y * np.asarray((0.88, 0.96, 1.1), np.float32)
     if dark:
         yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); vg = 1 - 0.55 * (np.hypot((xx - W / 2) / W, (yy - H / 2) / H) * 1.6) ** 2
@@ -246,8 +250,8 @@ def s6(u, k, f, n):   # carts and horses: truck along with the cart
 
 def s7(u, k, f, n):   # marching in perfect step: side truck with the column
     t = t_of(f); fr = front(t)
-    c = cam(u, [fr - 3.0, 4.8, 5.2], [fr - 1.6, 4.3, 0.8], [fr + 0.6, 4.6, 4.0], [fr - 0.4, 4.3, 0.8], fov=(50, 46))
-    return R(c, troops=troops(fr), step=step_of(t), focus=6.5, ap=0.5)
+    c = cam(u, [fr - 3.5, 3.95, 7.6], [fr - 1.6, 4.25, 0.8], [fr + 0.4, 3.9, 6.6], [fr - 0.4, 4.3, 0.8], fov=(42, 40))   # low + further out: chain stays above
+    return R(c, troops=troops(fr), step=step_of(t), hide_chain=True, focus=6.5, ap=0.5)
 
 
 WORDS_LR = (13.32, 13.72, 14.10, 14.56)
