@@ -25,15 +25,19 @@ SETS = {'14': 'bolt', '20': 'dusk', '29': 'london'}
 
 
 def grade(x):
+    """v6 (comparison pass 2026-12-22): softer contrast, lifted blacks, rolled-off highlights so the sky is not burnt
+    (hits: black level L 1-16, clipped white < 3 %), less saturation (one colour was filling 64-79 % of the frame)."""
     x = x.astype(np.float32) / 255
-    x = np.clip((x - 0.5) * 1.14 + 0.5, 0, 1); x = x * x * (3 - 2 * x) * 0.35 + x * 0.65
-    g = x.mean(2, keepdims=True); x = np.clip(g + (x - g) * 1.22, 0, 1)
+    x = np.clip((x - 0.5) * 1.05 + 0.5, 0, 1); x = x * x * (3 - 2 * x) * 0.18 + x * 0.82
+    g = x.mean(2, keepdims=True); x = np.clip(g + (x - g) * 1.10, 0, 1)
     if 'vig' not in G:
-        h, w = x.shape[:2]; yy, xx = np.mgrid[0:h, 0:w]; r = np.hypot((xx - w / 2) / w, (yy - h / 2) / h); G['vig'] = (1 - 0.35 * np.clip(r - 0.3, 0, 1))[..., None]
+        h, w = x.shape[:2]; yy, xx = np.mgrid[0:h, 0:w]; r = np.hypot((xx - w / 2) / w, (yy - h / 2) / h); G['vig'] = (1 - 0.30 * np.clip(r - 0.3, 0, 1))[..., None]
     x *= G['vig']
-    br = np.clip((x.max(2, keepdims=True) - 0.78) / 0.22, 0, 1) * x
+    br = np.clip((x.max(2, keepdims=True) - 0.82) / 0.18, 0, 1) * x
     b1 = cv2.GaussianBlur(br, (0, 0), 0.035 * x.shape[0]); b2 = cv2.GaussianBlur(br, (0, 0), 0.009 * x.shape[0] + 1)
-    x = 1 - (1 - x) * (1 - np.clip(0.55 * (b1 * 1.6 + b2 * 0.8), 0, 1))
+    x = 1 - (1 - x) * (1 - np.clip(0.35 * (b1 * 1.6 + b2 * 0.8), 0, 1))
+    k = 0.80; x = np.where(x > k, k + (1 - k) * (1 - np.exp(-(x - k) / (1 - k) * 1.6)) / (1 - np.exp(-1.6)) * 0.97, x)   # highlight roll-off
+    x = 0.035 + x * 0.955                                                                                          # lift blacks
     return x
 
 

@@ -257,9 +257,10 @@ def s3(u, k, f, t):         # 1831: high crane down onto the intact bridge, the 
 
 
 def s4(u, k, f, t):         # Broughton, 5 years old: arc round the left tower, then tilt up the chain to the tower top
-    e = ease(u); ang = math.radians(lerp(115, 55, e)); R_ = lerp(8.5, 6.5, e)
-    cam = (-16 + R_ * math.cos(ang) * 0.6 - 4, R_ * math.sin(ang), lerp(4.6, 6.5, e)); tgt = (-16, 0, lerp(4.5, 10.8, ease((u - 0.25) / 0.75)))
-    return S(cam, tgt, 20, column(-18.5 + 1.0 * (t - 5.28), t, rows=10))
+    e = ease(u); fr = -18.5 + 1.0 * (t - 5.28); rp = rio_pos(fr); up = ease((u - 0.35) / 0.65)       # v6: medium on Rio first, then tilt up the tower
+    cam = lerpv((rp[0] + 2.4, rp[1] + 1.9, rp[2] + 1.55), (rp[0] + 3.6, 3.4, rp[2] + 0.9), e)
+    tgt = lerpv((rp[0], rp[1], rp[2] + 1.15), (-16, 0, 10.8), up)
+    return S(cam, tgt, lerp(28, 22, e), column(fr, t, rows=10, rio_pose=march(int(t / 0.41), eyes=blink(k, 22), mouth=talk(f, 'smile')), keep=clear_front(rp)))
 
 
 def s5(u, k, f, t):         # carts and horses: truck along with the cart
@@ -281,12 +282,12 @@ def s7(u, k, f, t):         # left, right, left, right: low ground-level close, 
 
 def s8(u, k, f, t):         # four men wide: crane up over the column
     e = ease(u); fr = -3.8 + 1.0 * (t - 15.08)
-    return S(lerpv((-9, 5.5, 8), (-7.5, 3.5, 15.5), e), (fr - 6, 0, 3.2), 24, column(fr, t))
+    return S(lerpv((fr - 3.5, 3.0, 7.2), (fr - 5.0, 1.6, 10.5), e), (fr - 6, 0, 3.2), 28, column(fr, t))   # v6: closer, less water
 
 
 def s9(u, k, f, t):         # the bridge starts to bounce: wide side view, pan along
     e = ease(u); d = bounce(t, lerp(0.12, 0.32, u)) * 1.3
-    return S(lerpv((-4, 17, 6.0), (3, 16, 5.6), e), lerpv((-3, 0, 4.4), (2, 0, 4.4), e), 22, column(4.0 + 1.0 * (t - 17.96), t, d=d), d=d, post=dict(creak=d))
+    return S(lerpv((-1, 9.0, 5.0), (3.5, 8.6, 4.9), e), lerpv((-1.5, 0, 4.1), (2.5, 0, 4.1), e), 26, column(4.0 + 1.0 * (t - 17.96), t, d=d), d=d, post=dict(creak=d))   # v6: closer
 
 
 def front10(t): return -1.6
@@ -300,7 +301,7 @@ def clear_front(rp): return lambda x, y: not (x > rp[0] + 0.3 and abs(y - rp[1])
 
 
 def s11(u, k, f, t):        # whistling: push in on Rio
-    b = bounce(t, 0.22); e = ease(u); rp = rio_pos(front10(t), b); head = (rp[0], rp[1], rp[2] + 1.25)
+    b = bounce(t, 0.22); e = ease(min(u / 0.7, 1)); rp = rio_pos(front10(t), b); head = (rp[0], rp[1], rp[2] + 1.25)
     return S(lerpv((1.3, 1.0, 4.05 + b * 0.8), (rp[0] + 1.9, rp[1] + 0.35, rp[2] + 1.45 + b * 0.5), e), lerpv((-6, -0.4, 5.0), head, e), lerp(24, 30, e),
              column(front10(t), t, d=b, pose='grin', rio_pose=march(int(t / 0.41), eyes=blink(k, 20, 'half'), mouth='O'), keep=clear_front(rp)), d=b)
 
@@ -348,13 +349,15 @@ def s16(u, k, f, t):        # 20 men hurt + how can boots break a bridge? wet so
     dr = []
     for i, (x, y) in enumerate(((-22.8, 5.0), (-19.6, 4.6), (-21.4, 6.9))):
         for j in range(3): ph = (t * 1.4 + j / 3 + i * 0.37) % 1; dr.append((x + 0.15 * (j - 1), y, YD + 1.0 - 1.0 * ph * ph))
-    return S(lerpv((-26, 12.5, 6.2), (-23.2, 10.2, 5.0), e), lerpv((-20.4, 4.8, 3.9), (-21.4, 6.9, 4.1), e), lerp(28, 32, e), act, drop=55,
+    e = ease(min(u / 0.75, 1))
+    return S(lerpv((-24.6, 11.0, 5.4), (-22.6, 9.4, 4.6), e), lerpv((-20.6, 5.2, 3.9), (-21.4, 6.9, 4.1), e), lerp(30, 34, e), act, drop=55,   # v6: closer
              drips=(dr, [0.025] * len(dr)))
 
 
 def s17(u, k, f, t):        # DUSK: the empty bridge sways; a warm glow wave starts running along the deck (slow wide orbit)
-    d = bounce(t, 0.2, per=1.6); a = math.radians(lerp(132, 108, ease(u)))
-    return S((21 * math.cos(a) - 3, 21 * math.sin(a), 6.8), (-1, 0, 4.4), 22, d=d, glow=(XA + ((t * 9) % 40), 3.0 * ease((t - 37.4) / 0.8)))
+    d = bounce(t, 0.2, per=1.6); e = ease(u)                                     # v6: low on the deck, the bridge fills the frame
+    return S(lerpv((-9.5, 1.3, YD + 1.5), (-7.0, 1.0, YD + 1.25), e), lerpv((6, -0.4, YD + 1.2), (6, -0.2, YD + 0.9), e), 24, d=d,
+             glow=(XA + ((t * 9) % 40), 3.0 * ease((t - 37.4) / 0.8)), roll=lerp(-3, 2, e))
 
 
 PIV = (31.6, 6.0, 6.48); ROPE = 2.5
@@ -378,7 +381,7 @@ def s19(u, k, f, t):        # 74 men stepping together: the column marches at th
 
 def s20(u, k, f, t):        # pushing at exactly the right moment: wide, glow on each step, bounce grows
     e = ease(u); d = bounce(t, lerp(0.18, 0.4, u)) * 1.3; pulse = math.exp(-((t % 0.41) / 0.12))
-    return S(lerpv((6, 13, 5.8), (-2, 13.5, 5.5), e), lerpv((2, 0, 4.4), (0, 0, 4.4), e), 22, column(5.5 + 0.9 * (t - 44.82), t, d=d), d=d,
+    return S(lerpv((5, 8.2, 5.0), (0, 8.6, 4.9), e), lerpv((2, 0, 4.1), (0, 0, 4.1), e), 24, column(5.5 + 0.9 * (t - 44.82), t, d=d), d=d,   # v6: closer
              glow=(0.0, 1.6 * pulse), extra=dict(wide_glow=True), post=dict(creak=d))
 
 
@@ -389,7 +392,7 @@ def s21(u, k, f, t):        # again and again until something had to give: huge 
 
 
 def s22(u, k, f, t):        # that's called resonance: close on Rio, glow behind
-    e = ease(u); rp = rio_pos(front10(t)); head = (rp[0], rp[1], rp[2] + 1.2)
+    e = ease(min(u / 0.65, 1)); rp = rio_pos(front10(t)); head = (rp[0], rp[1], rp[2] + 1.2)
     act = column(front10(t), t, pose=dict(RIF, eyes='half', mouth='flat'), rio_pose=dict(RIF, eyes=blink(k, 14), mouth=talk(f)), keep=clear_front(rp))
     return S(lerpv((rp[0] + 2.2, rp[1] + 0.5, rp[2] + 1.5), (rp[0] + 1.6, rp[1] + 0.3, rp[2] + 1.4), e), head, 30, act, glow=(-6.0, 2.5))
 
@@ -412,7 +415,7 @@ def rio_x(t): return -6.0 + 1.1 * (min(t, 62.55) - 59.98)
 
 def s25(u, k, f, t):        # if you march across a bridge: Rio alone, side truck
     d = bounce(t, lerp(0.05, 0.14, u), per=0.8); x = rio_x(t)
-    return S((x + 0.8, 6.2, 4.7 + d * 0.3), (x - 0.4, 0.45, 4.1), 28, [dict(kind='rio', P=(x, 0.45, deck_z(x, d)), pose=march(int(t / 0.4), eyes=blink(k, 25), mouth=talk(f, 'smirk')))], d=d)
+    return S((x + 0.7, 3.7, 4.6 + d * 0.3), (x - 0.3, 0.45, 4.3), 28, [dict(kind='rio', P=(x, 0.45, deck_z(x, d)), pose=march(int(t / 0.4), eyes=blink(k, 25), mouth=talk(f, 'smirk')))], d=d)
 
 
 def s26(u, k, f, t):        # the bridge might start marching with you: push in, it bounces, he freezes, winks
@@ -439,6 +442,61 @@ def shots():
     return [(r['fn'], int(round(float(r['start_s']) * FPS)), int(round(float(r['end_s']) * FPS)), r['transition_out']) for r in rows]
 
 
+# ------------------------------------------------------------------ head turns (pass 42: Ricks heads turn to look at the speaker / action)
+TURN_F = 6                                                     # a turn takes ~6 eased frames, then a 3-frame blink hides the swap
+QUIET = ('line', 'flat', 'smile', 'smirk', 'O', None)
+
+
+def _turn_plan(key, rio):
+    """Per-actor schedule: list of (start_time, mode). Modes: 'focus' (look at Rio / the action), 'cam', 'other' (glance away)."""
+    pl = G.setdefault('plans', {})
+    if key not in pl:
+        r = random.Random(key); t = -r.uniform(0, 1.5); out = []
+        while t < 80:
+            m = r.choices(('focus', 'cam', 'other'), (0.4, 0.45, 0.15) if rio else (0.5, 0.3, 0.2))[0]
+            out.append((t, m)); t += r.uniform(1.0, 2.3)
+        pl[key] = out
+    return pl[key]
+
+
+def _talking(f):
+    try: return any(talk(f + j, 'line') not in QUIET for j in range(-5, 6, 2))
+    except Exception: return False
+
+
+def add_heads(s, name, f):
+    """Give every character a head turn: face slides on the head (0.14 head widths), head tilts, pupils lead, blink after the turn."""
+    t = f / FPS; acts = s['actors']; cam = Vector(s['cam']); fw = (Vector(s['tgt']) - cam).normalized(); right = fw.cross(Vector((0, 0, 1))).normalized()
+    rio = next((a for a in acts if a.get('kind') == 'rio'), None)
+    for i, a in enumerate(acts):
+        if a.get('kind') not in ('rio', 'sol', 'off') or a.get('lie'): continue
+        p = a['pose']
+        if not isinstance(p, dict) or p.get('fx') or 'slide' in p: continue
+        isr = a['kind'] == 'rio'; P = Vector(a['P'])
+        focus = Vector(s['tgt']) if (isr or rio is None) else Vector(rio['P'])
+        def target(mode):
+            if mode == 'cam': return 0.0
+            dx = (focus - P).dot(right)
+            if abs(dx) < 0.25: dx = (1 if (i % 2) else -1) * 0.6                    # focus straight ahead: look to a neighbour
+            v = -math.copysign(min(1.0, abs(dx) / 0.8), dx) * 0.14                 # cards show the image mirrored -> minus
+            return -v if mode == 'other' else v
+        plan = _turn_plan(f'{name}:{i}:{a["kind"]}', isr)
+        j = max(k for k, (ts, _) in enumerate(plan) if ts <= t) if plan[0][0] <= t else 0
+        if isr and _talking(f):                                                    # Rio looks at the viewer while he talks
+            cur, prev, tc = 0.0, 0.0, -9
+        else:
+            cur = target(plan[j][1]); prev = target(plan[j - 1][1]) if j > 0 else cur; tc = plan[j][0]
+        q = (t - tc) * FPS / TURN_F
+        if q < 1: v = lerp(prev, cur, ease(q)); tilt = 9 * math.sin(math.pi * min(max(q, 0), 1)) * (1 if cur > prev else -1)
+        else: v = cur; tilt = 3 * (1 if cur > 0 else -1 if cur < 0 else 0)
+        np_ = dict(p); np_['slide'] = round(v / 0.02) * 0.02; np_['tilt'] = float(round(tilt / 2) * 2)
+        np_['look'] = round(max(-1, min(1, cur / 0.14)) * 2) / 2
+        fb = int(round((q - 1) * TURN_F)) if cur != prev else -1                   # frames since the turn ended
+        if 0 <= fb <= 2 and p.get('eyes', 'open') not in ('closed', 'wide'): np_['eyes'] = ('half', 'closed', 'half')[fb]
+        a['pose'] = np_
+    return s
+
+
 TF = 9                                                         # half-length of a camera 'move' between two shots in the same set
 
 
@@ -454,7 +512,7 @@ def state_at(sh, f):
             A_ = st(j, n0 - TF - 1); B_ = st(j + 1, n0 + TF); q = ease((w + TF + 0.5) / (2 * TF)); lift = math.sin(math.pi * q)
             s['cam'] = addv(lerpv(A_['cam'], B_['cam'], q), (0, 0, 1.6 * lift)); s['tgt'] = lerpv(A_['tgt'], B_['tgt'], q)
             s['lens'] = lerp(A_['lens'], B_['lens'], q); s['roll'] = lerp(A_['roll'], B_['roll'], q); s['post']['moveblur'] = lift
-    return s, name
+    return add_heads(s, name, f), name
 
 
 # ------------------------------------------------------------------ set building
