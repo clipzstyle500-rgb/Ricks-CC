@@ -9,8 +9,9 @@ OUT = os.path.join(HERE, 'oil'); os.makedirs(OUT, exist_ok=True)
 GREEN = (96, 168, 92)
 C = {
  'Lifeboat': dict(main=(252, 210, 48), sec=(226, 178, 40), trousers=(52, 60, 84), detail='plain', hat='h_felt', hat_col=(252, 210, 48), ball=(214, 170, 36), hat_sx=1.25, hat_sy=1.0, hat_bot=0.2, hair_col=GREEN),
- 'Rower':    dict(main=(252, 210, 48), sec=(226, 178, 40), trousers=(52, 60, 84), detail='plain', hat='h_felt', hat_col=(252, 210, 48), ball=(214, 170, 36), hat_sx=1.45, hat_sy=1.2, hat_bot=0.46),
- 'Skipper':  dict(main=(38, 50, 92), sec=(230, 226, 214), trousers=(36, 40, 56), detail='plain', hat='h_felt', hat_col=(252, 210, 48), ball=(214, 170, 36), hat_sx=1.45, hat_sy=1.2, hat_bot=0.46),
+ 'Rower':    dict(main=(40, 132, 150), sec=(30, 104, 120), trousers=(40, 44, 60), detail='plain', hat='beanie', hat_col=(36, 52, 96)),
+ 'Rower2':   dict(main=(232, 222, 196), sec=(200, 188, 160), trousers=(50, 56, 72), detail='stripes', hat='flatcap', hat_col=(70, 60, 52)),
+ 'Skipper':  dict(main=(30, 40, 78), sec=(230, 226, 214), trousers=(30, 34, 48), detail='pilot', stripes=2, hat='pilotcap', hat_col=(30, 40, 78)),
  'Yacht':    dict(main=(244, 244, 238), sec=(170, 200, 230), tie=(30, 50, 100), trousers=(240, 240, 234), detail='pilot', stripes=3, hat='pilotcap', hat_col=(244, 244, 238)),
  'Fisher1':  dict(main=(170, 70, 50), sec=(230, 220, 200), trousers=(60, 60, 70), detail='plaid', hat='beanie', hat_col=(60, 80, 120)),
  'Fisher2':  dict(main=(60, 110, 90), sec=(220, 220, 210), trousers=(70, 60, 50), detail='overalls', hat='flatcap', hat_col=(90, 80, 70)),
@@ -29,8 +30,8 @@ CARDS = {
  'rio_point':    ('Lifeboat', dict(eyes='half', mouth='smirk', arm_r=(20, 0.85), arm_l=(-110, 0.75))),
  'skipper_shout':('Skipper',  dict(eyes='wide', mouth='big', brow=0.12, arm_r=(10, 0.9), arm_l=(-130, 0.7))),
  'rower_row':    ('Rower',    dict(eyes='half', mouth='line', arm_l=(-30, 0.8), arm_r=(-10, 0.8))),
- 'rower_row2':   ('Rower',    dict(eyes='open', mouth='flat', arm_l=(-50, 0.8), arm_r=(-25, 0.8))),
- 'rower_scared': ('Rower',    dict(eyes='wide', mouth='O', arm_l=(160, 0.8), arm_r=(20, 0.8))),
+ 'rower_row2':   ('Rower2',    dict(eyes='open', mouth='flat', arm_l=(-50, 0.8), arm_r=(-25, 0.8))),
+ 'rower_scared': ('Rower2',    dict(eyes='wide', mouth='O', arm_l=(160, 0.8), arm_r=(20, 0.8))),
  'rower_cheer':  ('Rower',    dict(eyes='happy', mouth='grin', arm_l=(150, 0.8), arm_r=(30, 0.8))),
  'yacht_laugh':  ('Yacht',    dict(eyes='half', mouth='grin', brows='one_up', arm_r=(40, 0.85), arm_l=(-110, 0.75))),
  'yacht_wave':   ('Yacht',    dict(eyes='wide', mouth='O', brow=0.1, arm_l=(160, 0.8), arm_r=(120, 0.7))),

@@ -28,14 +28,14 @@ def mats():
     return dict(
         white=flat('white', (0.92, 0.9, 0.84), 0.45), blue=flat('blue', (0.05, 0.2, 0.6), 0.45), red=flat('red', (0.7, 0.06, 0.04), 0.45),
         wood=ramp_mat('wood', 'Object', 'X', [(0.0, (0.6, 0.36, 0.15)), (0.9, (0.18, 0.09, 0.03)), (0.5, (0.7, 0.44, 0.2))], scale=3.0, noise=0.3),
-        oar=flat('oar', (0.75, 0.55, 0.3), 0.5), canvas=flat('canvas', (0.85, 0.72, 0.48), 0.85, emit=0.25), rope=flat('rope', (0.32, 0.22, 0.12), 0.9),
-        oil=flat('oil', (0.7, 0.42, 0.06), 0.05, emit=0.12), iron=flat('iron', (0.04, 0.04, 0.05), 0.4, metal=0.5),
+        oar=flat('oar', (0.75, 0.55, 0.3), 0.5), canvas=flat('canvas', (0.5, 0.36, 0.16), 0.35, emit=0.08), rope=flat('rope', (0.32, 0.22, 0.12), 0.9),
+        oil=flat('oil', (0.62, 0.34, 0.03), 0.02, emit=0.1), iron=flat('iron', (0.04, 0.04, 0.05), 0.4, metal=0.5),
         lamp=flat('lamp', (1.0, 0.8, 0.35), 0.3, emit=6.0), gold=flat('gold', (0.85, 0.6, 0.12), 0.25, metal=0.9),
         varnish=flat('varnish', (0.42, 0.2, 0.07), 0.25), buff=flat('buff', (0.85, 0.66, 0.35), 0.5), black=flat('black', (0.02, 0.02, 0.03), 0.5),
         port=flat('port', (1.0, 0.75, 0.35), 0.3, emit=4.0), smoke=flat('smoke', (0.08, 0.08, 0.1), 0.95),
         rock=flat('rock', (0.12, 0.12, 0.15), 0.9), foam=flat('foam', (0.9, 0.93, 1.0), 0.6, emit=0.15),
         wreck=flat('wreck', (0.5, 0.18, 0.12), 0.7), sail=flat('sail', (0.82, 0.78, 0.68), 0.9),
-        slick=flat('slick', (0.55, 0.78, 0.95), 0.02, emit=0.12, metal=0.5), lane=flat('lane', (0.72, 0.84, 1.0), 0.02, emit=0.45, metal=0.8), moon=flat('moon', (1.0, 0.97, 0.88), 0.5, emit=12.0),
+        slick=flat('slick', (0.3, 0.24, 0.1), 0.02, emit=0.1, metal=0.6), lane=flat('lane', (0.62, 0.5, 0.26), 0.02, emit=0.3, metal=0.85), moon=flat('moon', (1.0, 0.97, 0.88), 0.5, emit=12.0),
         grass=ramp_mat('grass', 'Object', 'X', [(0.0, (0.2, 0.42, 0.08)), (0.5, (0.28, 0.55, 0.1))], scale=0.6, noise=0.5, rough=0.9),
         pond=flat('pond', (0.1, 0.35, 0.5), 0.08), leaf=flat('leaf', (0.16, 0.5, 0.12), 0.8), bark=flat('bark', (0.3, 0.18, 0.08), 0.9),
         path=flat('path', (0.62, 0.52, 0.38), 0.9), can=flat('can', (0.2, 0.42, 0.3), 0.4, metal=0.4), shed=flat('shed', (0.55, 0.32, 0.18), 0.8),
@@ -342,15 +342,15 @@ def glass_mat(name, col, rough=0.03, film=0.0, rainbow=0.0, silver=0.0):
         P.inputs['Thin Film IOR'].default_value = 1.5; P.inputs['IOR'].default_value = 1.9
     if rainbow or silver:                                                    # painted sheen: radial rainbow bands / moonlit silver
         tc = nt.nodes.new('ShaderNodeTexCoord'); vl = nt.nodes.new('ShaderNodeVectorMath'); vl.operation = 'LENGTH'; nt.links.new(tc.outputs['Object'], vl.inputs[0])
-        mu = nt.nodes.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'; mu.inputs[1].default_value = 0.22; nt.links.new(vl.outputs['Value'], mu.inputs[0])
-        nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 0.6; nt.links.new(tc.outputs['Object'], nz.inputs['Vector'])
+        mu = nt.nodes.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'; mu.inputs[1].default_value = 0.9; nt.links.new(vl.outputs['Value'], mu.inputs[0])
+        nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 1.6; nz.inputs['Detail'].default_value = 8; nt.links.new(tc.outputs['Object'], nz.inputs['Vector'])
         ad = nt.nodes.new('ShaderNodeMath'); ad.operation = 'ADD'; nt.links.new(mu.outputs[0], ad.inputs[0]); nt.links.new(nz.outputs['Fac'], ad.inputs[1])
         fr = nt.nodes.new('ShaderNodeMath'); fr.operation = 'FRACT'; nt.links.new(ad.outputs[0], fr.inputs[0])
         r = nt.nodes.new('ShaderNodeValToRGB'); e = r.color_ramp.elements
         if rainbow:
-            cols = [(1, 0.35, 0.6), (1, 0.8, 0.3), (0.4, 1, 0.6), (0.35, 0.7, 1), (0.75, 0.4, 1)]
+            cols = [(0.35, 0.2, 0.05), (0.85, 0.15, 0.5), (0.9, 0.65, 0.08), (0.15, 0.7, 0.3), (0.12, 0.3, 0.95), (0.55, 0.15, 0.8)]
             e[0].position, e[0].color = 0.0, (*cols[0], 1); e[1].position, e[1].color = 1.0, (*cols[0], 1)
-            for k, c in enumerate(cols[1:]): x = e.new((k + 1) / 5); x.color = (*c, 1)
+            for k, c in enumerate(cols[1:]): x = e.new((k + 1) / len(cols)); x.color = (*c, 1)
         else:
             e[0].position, e[0].color = 0.0, (0.55, 0.62, 0.8, 1); e[1].position, e[1].color = 0.5, (0.92, 0.95, 1.0, 1); x = e.new(1.0); x.color = (0.55, 0.62, 0.8, 1)
         nt.links.new(fr.outputs[0], r.inputs['Fac']); nt.links.new(r.outputs['Color'], P.inputs['Emission Color'])
@@ -400,6 +400,26 @@ def S20(sc, M, nol, st):        # warm lifeboat house: Rio waist-up by the locke
     l = add('cylinder', M['lamp'], nol, vertices=12, radius=0.13, depth=0.28, location=(-1.4, 2.0, 2.6))
     add('cylinder', M['iron'], st, vertices=8, radius=0.012, depth=1.0, location=(-1.4, 2.0, 3.25))
     bpy.ops.object.light_add(type='POINT', location=(-1.4, 1.8, 2.5)); L = bpy.context.object; L.data.energy = 90; L.data.color = (1, 0.72, 0.4)
+    # real set dressing behind Rio: plank wall with seams, shelf of oil cans and lanterns, barrel, life-ring, coiled rope, oilskin coat
+    wall = add('cube', oil_sets.m('plank'), st, size=1, location=(0, 4.2, 2.0)); wall.scale = (6.0, 0.12, 4.0)
+    for k in range(-14, 15): add('cube', M['varnish'], st, size=1, location=(0.2 * k, 4.13, 2.0)).scale = (0.025, 0.02, 4.0)
+    sh2 = add('cube', M['varnish'], st, size=1, location=(-0.6, 4.0, 2.25)); sh2.scale = (2.4, 0.35, 0.06)
+    for k, x in enumerate((-1.6, -1.2, -0.8, -0.35, 0.1)):
+        if k == 2:
+            add('cylinder', M['lamp'], nol, vertices=12, radius=0.09, depth=0.22, location=(x, 3.95, 2.4))
+            add('cylinder', M['iron'], st, vertices=12, radius=0.1, depth=0.03, location=(x, 3.95, 2.52))
+        else:
+            add('cylinder', M['can'], st, vertices=16, radius=0.11 - 0.015 * (k % 2), depth=0.3 + 0.06 * (k % 2), location=(x, 3.95, 2.43 + 0.03 * (k % 2)))
+    bpy.ops.object.light_add(type='POINT', location=(-0.8, 3.7, 2.45)); Lq = bpy.context.object; Lq.data.energy = 25; Lq.data.color = (1, 0.75, 0.4)
+    add('cylinder', M['varnish'], st, vertices=20, radius=0.38, depth=0.9, location=(-2.0, 3.4, 0.45))
+    for z in (0.15, 0.75): add('torus', M['iron'], st, major_radius=0.385, minor_radius=0.02, location=(-2.0, 3.4, z))
+    for j in range(5): add('torus', M['rope'], st, major_radius=0.3 - 0.04 * j, minor_radius=0.045, location=(-2.0, 3.4, 0.95 + 0.07 * j))
+    add('torus', M['white'], st, major_radius=0.34, minor_radius=0.09, location=(0.55, 4.05, 1.25), rotation=(math.radians(90), 0, 0))
+    for k in range(4):
+        a_ = k * math.pi / 2 + math.pi / 4; band = add('cube', M['red'], st, size=1, location=(0.55 + 0.34 * math.cos(a_), 4.04, 1.25 + 0.34 * math.sin(a_)))
+        band.scale = (0.1, 0.2, 0.2); band.rotation_euler = (0, -a_, 0)
+    coat = add('cube', flat('oilskin', (0.95, 0.75, 0.1), 0.25), st, size=1, location=(-0.9, 4.05, 1.25)); coat.scale = (0.55, 0.08, 0.95)
+    add('cylinder', M['iron'], st, vertices=8, radius=0.02, depth=0.15, location=(-0.9, 4.0, 1.78), rotation=(math.radians(90), 0, 0))
     cam = (-0.75, -1.2, 1.45); card('rio_point', (-0.5, 1.4, 0.0), 1.75, cam, nol)
     camera(sc, cam, (-0.15, 2.0, 1.3), 30, roll=2, focus=2.6, fstop=2.8)
     return dict()
@@ -414,7 +434,7 @@ def pond_set(M, st, nol, slick=0.0):
         for k in range(72):
             a = k / 72 * 2 * math.pi; r = 9.2 * slick * (1 + 0.06 * math.sin(3 * a) + 0.04 * math.cos(5 * a))
             ring.append(bm.verts.new((r * math.cos(a), 12 - 2.5 + r * math.sin(a) * 0.98 + 2.5 * (1 - slick), 0.08)))
-        bm.faces.new(ring); s = obj_from_bm('slick', bm, glass_mat('slick_film', (0.1, 0.25, 0.32), rough=0.0, film=1.0, rainbow=0.45)); link(s, nol)
+        bm.faces.new(ring); s = obj_from_bm('slick', bm, glass_mat('slick_film', (0.06, 0.05, 0.025), rough=0.0, film=1.0, rainbow=0.13)); link(s, nol)
     for x, y, s in ((-13, 22, 1.2), (12, 24, 1.0), (-8, 34, 1.4), (16, 8, 0.9), (-17, 8, 1.1), (4, 38, 1.3)):
         add('cylinder', M['bark'], st, vertices=8, radius=0.3 * s, depth=4 * s, location=(x, y, 2 * s))
         for k in range(7):
@@ -470,9 +490,9 @@ def S33(sc, M, nol, st):        # dawn: the soaked yacht captain on the half-sun
     from mathutils import Euler
     Rr = (math.radians(-9), math.radians(10), math.radians(150)); X = Vector((3.0, 11.0, 0.8))
     L = tuple(X - Euler(Rr).to_matrix() @ Vector(ydeck(13.0))); yacht(M, st, L, Rr, smoke=False, lit=False)
-    lifeboat(M, st, (-1.0, -5.8, -0.1), (0, 0, math.radians(4)), lantern=False)
+    lifeboat(M, st, (-1.0, -5.8, -0.1), (0, 0, math.radians(4)), lantern=False, oars=False)
     ocean(M, nol, scale=0.8, day=True); cam = (-0.4, -6.0, 1.75)
-    card('yacht_ask', tuple(X), 2.0, cam, nol)
+    card('yacht_ask', tuple(X), 2.7, cam, nol)
     card('rio_calm', (-0.35, -3.5, 0.25), 1.75, cam, nol)
     camera(sc, cam, (0.9, 6.0, 2.4), 28, focus=2.6, fstop=4)
     return dict()

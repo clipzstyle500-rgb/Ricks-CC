@@ -7,6 +7,7 @@ import bpy, math, os, sys, csv, random
 from mathutils import Vector, Quaternion, Euler, Matrix
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import oil3d as O
+import oil_anim as OA
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
@@ -21,29 +22,29 @@ SPEC = {
     2:  ('01_hook', ((0.95, -1.35, 1.55), (0.42, -0.1, 1.3), 34), [('push', 0.35), ('shake', 0.01)], ['knife'], []),
     3:  ('03_tie_bag', None, [('crane', 1.6)], ['row'], []),
     4:  ('04_wreck', None, [('push', 7.0)], [], []),
-    5:  ('04_wreck', ((-7.0, 13.0, 1.4), (0.0, 30.0, 4.2), 26), [('push', 2.0), ('shake', 0.09)], ['surge'], [0.25]),
+    5:  ('04_wreck', ((-3.5, 21.0, 2.0), (0.0, 30.0, 3.6), 30), [('push', 2.0), ('shake', 0.09)], ['surge'], [0.25]),
     6:  ('06_captain', None, [('push', 1.3)], [], []),
     7:  ('06_captain', ((-0.45, -3.75, 1.72), (0.0, -2.4, 1.6), 34), [('roll', -14, 6), ('push', 0.25)], [], [0.1]),
     8:  ('03_tie_bag', ((-2.8, 3.2, 2.3), (0.5, 2.1, 0.9), 26), [('truck', 1.6)], ['row'], []),
     9:  ('09_yacht', None, [('truck', 3.0), ('push', 1.2)], ['charge'], []),
-    10: ('09_yacht', None, [('aim', 'yacht_laugh'), ('zoom', 30, 62), ('push', 1.0)], [], []),
-    11: ('09_yacht', None, [('aim', 'yacht_laugh'), ('zoom', 75, 80), ('tilt', 0.3)], ['swapc:yacht_laugh:yacht_wave'], []),
+    10: ('09_yacht', None, [('aim', 'yacht_laugh'), ('zoom', 40, 95), ('push', 1.0)], [], []),
+    11: ('09_yacht', None, [('aim', 'yacht_laugh'), ('zoom', 120, 140), ('tilt', 0.2)], [], []),
     12: ('09_yacht', None, [('pull', 3.0), ('shake', 0.05)], ['charge2'], []),
-    13: ('13_yacht_spins', None, [('whip', 20), ('roll', 12, -6), ('shake', 0.04)], ['spin', 'nofoam', 'lift:yacht_wave:0.7:1.6'], [0.5]),
-    14: ('13_yacht_spins', None, [('aim', 'yacht_wave'), ('zoom', 40, 58), ('push', 2.0)], ['sink', 'nofoam', 'lift:yacht_wave:0.7:1.6'], []),
-    15: ('06_captain', ((1.7, -1.6, 1.75), (0.4, 0.4, 1.5), 30), [('push', 0.6)], ['swapc:skipper_shout:rower_row'], []),
-    16: ('13_yacht_spins', None, [('aim', 'yacht_wave'), ('zoom', 85, 95), ('push', 1.0), ('shake', 0.05)], ['sink2', 'nofoam', 'lift:yacht_wave:0.7:1.6'], [0.6]),
+    13: ('13_yacht_spins', None, [('aim', 'yacht_wave'), ('zoom', 45, 62), ('whip', 20), ('roll', 12, -6), ('shake', 0.04)], ['spin', 'nomoon', 'nofoam', 'lift:yacht_wave:0.7:1.6'], [0.5]),
+    14: ('13_yacht_spins', None, [('aim', 'yacht_wave'), ('zoom', 40, 58), ('push', 2.0)], ['sink', 'nomoon', 'nofoam', 'lift:yacht_wave:0.7:1.6'], []),
+    15: ('06_captain', ((1.7, -1.6, 1.75), (0.4, 0.4, 1.5), 30), [('push', 0.6)], [], []),
+    16: ('13_yacht_spins', None, [('aim', 'yacht_wave'), ('zoom', 110, 130), ('push', 1.0), ('shake', 0.05)], ['sink2', 'nomoon', 'nofoam', 'lift:yacht_wave:0.7:1.6'], [0.6]),
     17: ('28_row_trail', None, [('orbit', 50)], ['row'], []),
-    18: ('16_big_wave', None, [('tilt', 9.0), ('pull', 1.0)], ['wave'], []),
+    18: ('16_big_wave', ((-1.2, -7.0, 0.9), (0.0, 4.0, 4.0), 20), [('push', 2.0), ('roll', -4, 4)], ['wave'], []),
     19: ('16_big_wave', ((2.3, -3.8, 1.6), (0.0, -0.6, 1.25), 28), [('push', 0.8), ('roll', 0, 9), ('shake', 0.05)], ['wave2'], [0.7]),
-    20: ('01_hook', ((1.15, -1.0, 0.95), (0.45, -0.1, 0.92), 38), [('push', 0.25)], ['drip', 'dimlane'], []),
+    20: ('01_hook', ((1.7, -1.7, 1.45), (0.35, -0.1, 1.1), 30), [('push', 0.25)], ['drip', 'dimlane'], []),
     21: ('19_silver_trail', ((-3.5, -9.0, 2.2), (0.0, -2.0, 0.0), 24), [('orbit', -35), ('push', 2.0)], ['row'], []),
     22: ('19_silver_trail', None, [('crane', 5.0), ('pull', 2.0)], ['row'], []),
     23: ('20_locker_day', None, [('push', 0.6)], [], []),
     24: ('22_pond_spoon', None, [('push_late', 0.45)], ['drops'], []),
-    25: ('23_pond_wide', ((-8.0, -1.0, 2.2), (-1.0, 10.0, 0.0), 28), [('crane', 9.0)], ['slick:0.25:0.75'], []),
-    26: ('23_pond_wide', ((0.0, 11.9, 40.0), (0.0, 12.0, 0.0), 30), [('pull', 26.0)], ['slick:0.8:1.0'], []),
-    27: ('23_pond_wide', ((-13.0, 3.0, 1.8), (0.0, 12.0, 0.2), 30), [('truck', 5.0)], ['slick:1.0:1.0'], []),
+    25: ('23_pond_wide', ((-8.0, -1.0, 2.2), (-1.0, 10.0, 0.0), 28), [('crane', 9.0)], ['slick:0.2:0.7'], []),
+    26: ('23_pond_wide', ((0.0, 11.9, 40.0), (0.0, 12.0, 0.0), 30), [('pull', 26.0)], ['slick:0.7:0.86'], []),
+    27: ('23_pond_wide', ((-13.0, 3.0, 1.8), (0.0, 12.0, 0.2), 30), [('truck', 5.0)], ['slick:0.86:0.86'], []),
     28: ('28_row_trail', ((10.0, 0.5, 0.7), (0.0, 0.5, 0.8), 26), [('truck', 2.0)], ['row', 'dimlane'], []),
     29: ('28_row_trail', None, [('push', 0.6)], ['row', 'carry', 'dimlane'], []),
     30: ('28_row_trail', ((2.4, -5.5, 0.9), (0.0, 1.0, 1.1), 22), [('bob', 0.3)], ['row', 'carry', 'dimlane'], []),
@@ -51,6 +52,13 @@ SPEC = {
     32: ('33_end', ((-1.0, -5.2, 1.6), (-0.35, -3.5, 1.45), 34), [('whip', 40)], ['swapc:rio_calm:rio_ear'], []),
     33: ('33_end', None, [('push', 0.7)], [], []),
 }
+# character animation (main chat method): what each card does, who speaks a quoted line, head turns (card, at, look a -> b)
+ACT = {'rower_row': 'row', 'rower_row2': 'row', 'rower_scared': 'scared', 'rower_cheer': 'cheer', 'fisher1': 'wave', 'fisher2': 'wave',
+       'fisher3': 'wave', 'yacht_wave': 'wave', 'yacht_laugh': 'laugh', 'skipper_shout': 'shout', 'rio_knife': 'stab', 'rio_pull': 'pull',
+       'rio_point': 'point', 'yacht_ask': 'point', 'rio_tie': 'pull'}
+SPEAK = {7: 'skipper_shout', 11: 'yacht_laugh', 6: 'skipper_shout'}        # quoted lines; elsewhere Rio narrates (lip-sync)
+TURN = {32: ('rio_calm', 0.4, 0.0, -0.5), 6: ('rio_calm', 0.55, 0.0, 0.45), 20: ('rio_calm', 0.5, 0.35, -0.2), 23: ('rio_calm', 0.5, 0.0, 0.4),
+        33: ('rio_calm', 0.35, 0.0, -0.45), 15: ('rio_calm', 0.5, 0.4, 0.0), 1: ('rio_knife', 0.6, 0.0, 0.3), 24: ('rio_spoon', 0.6, 0.3, 0.0)}
 FAST = {4, 5, 12, 13, 18, 25, 26, 32}             # Ricks fast travels: hard ease-out
 
 
@@ -72,8 +80,14 @@ def cards():
 
 
 def card_img(o, name):
+    set_img(o, os.path.join(O.CARDS, name + '.png'))
+
+
+def set_img(o, path):
     for n in o.data.materials[0].node_tree.nodes:
-        if n.type == 'TEX_IMAGE': n.image = bpy.data.images.load(os.path.join(O.CARDS, name + '.png'), check_existing=True)
+        if n.type == 'TEX_IMAGE':
+            old = n.image; n.image = bpy.data.images.load(path, check_existing=True)
+            if old and old != n.image and old.users == 0: bpy.data.images.remove(old)
 
 
 def cname(o):
@@ -126,6 +140,9 @@ def setup_extra(e, S):
                 for nd in m.node_tree.nodes:
                     if nd.type == 'BSDF_PRINCIPLED' and nd.inputs['Metallic'].default_value > 0.8:
                         nd.inputs['Emission Strength'].default_value = 0.08; nd.inputs['Base Color'].default_value = (0.3, 0.38, 0.6, 1); nd.inputs['Roughness'].default_value = 0.18
+    if e == 'nomoon':
+        for o in bpy.data.objects:
+            if o.type == 'MESH' and o.data.materials and o.data.materials[0].name == 'moon': o.hide_render = True
     if e == 'nofoam':
         for o in bpy.data.objects:
             if o.type == 'MESH' and o.data.materials and o.data.materials[0].name.startswith('foam') and o.location.z < 10: o.hide_render = True
@@ -185,14 +202,16 @@ def frame(sc, S, n, t, tg, fps, k):
     for o, r, loc in S['bind']:
         P = (r.matrix_world @ loc) if r else loc
         o.location = P; dv = (L if True else L) - Vector(P); o.rotation_euler.z = math.atan2(dv.y, dv.x) - math.pi / 2
+    nf = max(1, round((TIMES[n][1] - TIMES[n][0]) * fps))
+    for i, (o, r, loc) in enumerate(S['bind']):
         nm = cname(o)
-        if 'row' in extras and nm.startswith('rower_row'):
-            card_img(o, ('rower_row2' if (k // 6 + (1 if nm == 'rower_row2' else 0)) % 2 else 'rower_row'))
+        for e_ in extras:
+            if e_.startswith('swapc') and t > 0.45 and nm == e_.split(':')[1]: nm = e_.split(':')[2]
+        if nm not in OA.OC.CARDS: continue
+        spk = (nm == SPEAK[n]) if n in SPEAK else nm.startswith('rio_')
+        tn = TURN.get(n); turn = (int(tn[1] * nf), tn[2], tn[3]) if tn and tn[0] == nm else None
+        set_img(o, OA.pose(nm, ACT.get(nm, ''), k, fps, tg, speaker=spk, seed=i + 1, turn=turn))
     for e_ in extras:
-        if e_.startswith('swapc') and t > 0.45:
-            _, a, b = e_.split(':')
-            for o, r, loc in S['bind']:
-                if cname(o) == a: card_img(o, b)
         if e_ == 'knife':
             p = abs(math.sin(math.pi * 3 * t)) ** 2; S['knife'].location = S['knife0'] + Vector((0.05, 0.04, -0.07)) * p
         if e_ == 'drip':
