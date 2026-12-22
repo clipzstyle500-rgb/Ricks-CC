@@ -428,8 +428,8 @@ FACE_WHITE = (255, 255, 254)   # pass 29: user asked for a white face like the h
 
 
 def milo_sprite(costume, eyes='open', mouth='line', look=0.0, slide=0.0, tilt=0.0, brow=0.0, brows='flat',
-                arm_l=(-115, 0.75), arm_r=(-65, 0.75), light=(1, 1, 1), hold=None, side=1, legs=(0.0, 0.0)):
-    key = (costume['name'], eyes, mouth, round(look, 2), round(slide, 2), round(tilt, 1), brow, brows, arm_l, arm_r, light, hold, side, legs)
+                arm_l=(-115, 0.75), arm_r=(-65, 0.75), light=(1, 1, 1), hold=None, side=1, legs=(0.0, 0.0), brow_tilt=0.0):
+    key = (costume['name'], eyes, mouth, round(look, 2), round(slide, 2), round(tilt, 1), brow, brows, arm_l, arm_r, light, hold, side, legs, brow_tilt)
     LAST_KEY[0] = key
     if key in _cache: return _cache[key]
     D = MILO_D; Wc, Hc = int(D * 3.4), int(D * 5.6); X, Fy = Wc / 2, Hc - 10
@@ -444,7 +444,7 @@ def milo_sprite(costume, eyes='open', mouth='line', look=0.0, slide=0.0, tilt=0.
     try: wd.milo(im, X, Fy, D, costume, arm_l=arm_l, arm_r=arm_r, legs=legs)
     finally: hs.draw_head, wd.hat = keep_h, keep_hat; ck.ARM_BEND = 0.0
     _, _, _, head_bot = wd.torso_pts(X, Fy, D, legs if isinstance(legs, str) else None)
-    L, neck = ma.head_layer(D, dict(eyes=eyes, mouth=mouth, look=look, slide=slide, tilt=tilt, brow=brow, brows=brows), c=costume, fill=FACE_WHITE)
+    L, neck = ma.head_layer(D, dict(eyes=eyes, mouth=mouth, look=look, slide=slide, tilt=tilt, brow=brow, brows=brows, **({'brow_tilt': brow_tilt} if brow_tilt else {})), c=costume, fill=FACE_WHITE)
     L = sphere_shade(L, D, side)
     im.alpha_composite(L, (int(X - neck[0]), int(head_bot - neck[1] + D * 0.04)))
     fl = None

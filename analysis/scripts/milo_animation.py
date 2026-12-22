@@ -57,7 +57,9 @@ def face(d, X, cy, D, eyes='half', look=0.0, brow=0.0, brow_tilt=0.0, mouth='lin
         by = ey - D * 0.15 - brow * D; bw = D * 0.15 * k; t = brow_tilt * D * 0.04
         if brows == 'none': continue
         if brows == 'one_up' and s > 0: by -= D * 0.05
-        if RICKS_EYES:                                       # hits: thick, slightly arched brows
+        if RICKS_EYES and t:                                 # tilted brow (angry V / worried) as a thick slanted stroke
+            bw2 = bw * 1.25; d.line([(ex - bw2 / 2, by - s * t), (ex + bw2 / 2, by + s * t)], fill=K, width=int(lw * 1.5))
+        elif RICKS_EYES:                                     # hits: thick, slightly arched brows
             bw2 = bw * 1.25; d.arc([ex - bw2 / 2, by - s * t - D * 0.03, ex + bw2 / 2, by + s * t + D * 0.05], 200, 340, fill=K, width=int(lw * 1.5))
         else:
             d.line([(ex - bw / 2, by - s * t), (ex + bw / 2, by + s * t)], fill=K, width=lw)

@@ -18,25 +18,25 @@ TIMES[33] = (TIMES[33][0], 60.06)
 # shot: builder, base-camera override (loc, tgt, lens) or None, camera moves, extras, flash times (0..1 of the shot)
 R = math.radians
 SPEC = {
-    1:  ('01_hook', None, [('pull', 0.9), ('shake', 0.015)], [], [0.0]),
-    2:  ('01_hook', ((0.95, -1.35, 1.55), (0.42, -0.1, 1.3), 34), [('push', 0.35), ('shake', 0.01)], ['knife'], []),
+    1:  ('01_hook', None, [('pull', 0.9)], [], [0.0]),
+    2:  ('01_hook', ((0.95, -1.35, 1.55), (0.42, -0.1, 1.3), 34), [('push', 0.35)], ['knife'], []),
     3:  ('03_tie_bag', None, [('crane', 1.6)], ['row'], []),
     4:  ('04_wreck', None, [('push', 7.0)], [], []),
-    5:  ('04_wreck', ((-3.5, 21.0, 2.0), (0.0, 30.0, 3.6), 30), [('push', 2.0), ('shake', 0.09)], ['surge'], [0.25]),
+    5:  ('04_wreck', ((-3.5, 21.0, 2.0), (0.0, 30.0, 3.6), 30), [('push', 2.0)], ['surge'], [0.25]),
     6:  ('06_captain', None, [('push', 1.3)], [], []),
     7:  ('06_captain', ((-0.45, -3.75, 1.72), (0.0, -2.4, 1.6), 34), [('roll', -14, 6), ('push', 0.25)], [], [0.1]),
     8:  ('03_tie_bag', ((-2.8, 3.2, 2.3), (0.5, 2.1, 0.9), 26), [('truck', 1.6)], ['row'], []),
     9:  ('09_yacht', None, [('truck', 3.0), ('push', 1.2)], ['charge'], []),
     10: ('09_yacht', None, [('aim', 'yacht_laugh'), ('zoom', 40, 95), ('push', 1.0)], [], []),
     11: ('09_yacht', None, [('aim', 'yacht_laugh'), ('zoom', 120, 140), ('tilt', 0.2)], [], []),
-    12: ('09_yacht', None, [('pull', 3.0), ('shake', 0.05)], ['charge2'], []),
-    13: ('13_yacht_spins', None, [('aim', 'yacht_wave'), ('zoom', 45, 62), ('whip', 20), ('roll', 12, -6), ('shake', 0.04)], ['spin', 'nomoon', 'nofoam', 'lift:yacht_wave:0.7:1.6'], [0.5]),
+    12: ('09_yacht', None, [('pull', 3.0)], ['charge2'], []),
+    13: ('13_yacht_spins', None, [('aim', 'yacht_wave'), ('zoom', 45, 62), ('whip', 20), ('roll', 5, -3)], ['spin', 'nomoon', 'nofoam', 'lift:yacht_wave:0.7:1.6'], [0.5]),
     14: ('13_yacht_spins', None, [('aim', 'yacht_wave'), ('zoom', 40, 58), ('push', 2.0)], ['sink', 'nomoon', 'nofoam', 'lift:yacht_wave:0.7:1.6'], []),
     15: ('06_captain', ((1.7, -1.6, 1.75), (0.4, 0.4, 1.5), 30), [('push', 0.6)], [], []),
-    16: ('13_yacht_spins', None, [('aim', 'yacht_wave'), ('zoom', 110, 130), ('push', 1.0), ('shake', 0.05)], ['sink2', 'nomoon', 'nofoam', 'lift:yacht_wave:0.7:1.6'], [0.6]),
+    16: ('13_yacht_spins', None, [('aim', 'yacht_wave'), ('zoom', 110, 130), ('push', 1.0)], ['sink2', 'nomoon', 'nofoam', 'lift:yacht_wave:0.7:1.6'], [0.6]),
     17: ('28_row_trail', None, [('orbit', 50)], ['row'], []),
     18: ('16_big_wave', ((-1.2, -7.0, 0.9), (0.0, 4.0, 4.0), 20), [('push', 2.0), ('roll', -4, 4)], ['wave'], []),
-    19: ('16_big_wave', ((2.3, -3.8, 1.6), (0.0, -0.6, 1.25), 28), [('push', 0.8), ('roll', 0, 9), ('shake', 0.05)], ['wave2'], [0.7]),
+    19: ('16_big_wave', ((2.3, -3.8, 1.6), (0.0, -0.6, 1.25), 28), [('push', 0.8), ('roll', 0, 9)], ['wave2'], [0.7]),
     20: ('01_hook', ((1.7, -1.7, 1.45), (0.35, -0.1, 1.1), 30), [('push', 0.25)], ['drip', 'dimlane'], []),
     21: ('19_silver_trail', ((-3.5, -9.0, 2.2), (0.0, -2.0, 0.0), 24), [('orbit', -35), ('push', 2.0)], ['row'], []),
     22: ('19_silver_trail', None, [('crane', 5.0), ('pull', 2.0)], ['row'], []),
@@ -57,6 +57,43 @@ ACT = {'rower_row': 'row', 'rower_row2': 'row', 'rower_scared': 'scared', 'rower
        'fisher3': 'wave', 'yacht_wave': 'wave', 'yacht_laugh': 'laugh', 'skipper_shout': 'shout', 'rio_knife': 'stab', 'rio_pull': 'pull',
        'rio_point': 'point', 'yacht_ask': 'point', 'rio_tie': 'pull'}
 SPEAK = {7: 'skipper_shout', 11: 'yacht_laugh', 6: 'skipper_shout'}        # quoted lines; elsewhere Rio narrates (lip-sync)
+# every character's emotion per shot: [(fraction of shot, preset in oil_anim.EMO)]; swaps hide inside a blink
+W_ = 'worried'
+MOOD = {
+    1: {'rio_knife': [(0, 'deadpan'), (0.6, 'smug')], 'rower_row': [(0, W_)], 'rower_row2': [(0, W_)]},
+    2: {'rio_knife': [(0, 'focus')], 'rower_row': [(0, W_)], 'rower_row2': [(0, 'shock')]},
+    3: {'rio_tie': [(0, 'focus')], 'rower_row': [(0, W_)], 'rower_row2': [(0, W_), (0.5, 'shock')]},
+    4: {'fisher1': [(0, 'panic')], 'fisher2': [(0, 'terror')], 'fisher3': [(0, 'scared')]},
+    5: {'fisher1': [(0, 'terror')], 'fisher2': [(0, 'panic')], 'fisher3': [(0, 'terror')]},
+    6: {'skipper_shout': [(0, 'angry')], 'rio_calm': [(0, 'deadpan'), (0.6, 'bored')]},
+    7: {'skipper_shout': [(0, 'panic'), (0.5, 'angry')], 'rio_calm': [(0, 'unimpressed')]},
+    8: {'rio_tie': [(0, 'deadpan')], 'rower_row': [(0, W_), (0.5, 'shock')], 'rower_row2': [(0, 'shock')]},
+    9: {'yacht_laugh': [(0, 'smug')], 'rio_calm': [(0, 'unimpressed')]},
+    10: {'yacht_laugh': [(0, 'laugh')], 'rio_calm': [(0, 'unimpressed')]},
+    11: {'yacht_laugh': [(0, 'smug')], 'rio_calm': [(0, 'unimpressed')]},
+    12: {'yacht_laugh': [(0, 'laugh')], 'rio_calm': [(0, 'bored')]},
+    13: {'yacht_wave': [(0, 'shock'), (0.4, 'panic')]},
+    14: {'yacht_wave': [(0, 'terror')]},
+    15: {'rio_calm': [(0, 'deadpan'), (0.55, 'unimpressed')], 'skipper_shout': [(0, 'shock')]},
+    16: {'yacht_wave': [(0, 'panic')]},
+    17: {'rio_calm': [(0, 'focus')], 'rower_row': [(0, W_)], 'rower_row2': [(0, 'scared')]},
+    18: {'rio_calm': [(0, 'focus')], 'rower_scared': [(0, 'terror')]},
+    19: {'rio_calm': [(0, 'deadpan')], 'rower_scared': [(0, 'panic'), (0.5, 'terror')]},
+    20: {'rio_knife': [(0, 'deadpan')], 'rio_point': [(0, 'deadpan')], 'rower_row': [(0, W_)], 'rower_row2': [(0, W_)]},
+    21: {'rio_tie': [(0, 'deadpan')], 'rower_row': [(0, W_)], 'rower_row2': [(0, W_)]},
+    22: {'rio_tie': [(0, 'smug')], 'rower_row': [(0, 'shock')], 'rower_row2': [(0, 'shock')]},
+    23: {'rio_point': [(0, 'explain')], 'rio_calm': [(0, 'explain')]},
+    24: {'rio_spoon': [(0, 'explain'), (0.6, 'smug')]},
+    25: {'rio_spoon': [(0, 'explain')]},
+    26: {'rio_spoon': [(0, 'happy')]},
+    27: {'rio_spoon': [(0, 'explain'), (0.5, 'smug')]},
+    28: {'rio_calm': [(0, 'smug')], 'rower_row': [(0, 'shock')], 'rower_row2': [(0, 'shock'), (0.5, 'happy')]},
+    29: {'rio_calm': [(0, 'smug')], 'rower_row': [(0, 'happy')], 'rower_row2': [(0, 'cheer')], 'rower_cheer': [(0, 'cheer')]},
+    30: {'rio_calm': [(0, 'smug')], 'rower_row': [(0, 'relief'), (0.5, 'happy')], 'rower_row2': [(0, 'happy')]},
+    31: {'rio_pull': [(0, 'strain'), (0.6, 'happy')], 'fisher2_swim': [(0, 'panic'), (0.6, 'relief')], 'fisher1': [(0, 'cheer')], 'rower_cheer': [(0, 'cheer')]},
+    32: {'rio_calm': [(0, 'happy'), (0.4, 'shock')]},
+    33: {'yacht_ask': [(0, 'plead')], 'rio_calm': [(0, 'deadpan'), (0.5, 'unimpressed')]},
+}
 TURN = {32: ('rio_calm', 0.4, 0.0, -0.5), 6: ('rio_calm', 0.55, 0.0, 0.45), 20: ('rio_calm', 0.5, 0.35, -0.2), 23: ('rio_calm', 0.5, 0.0, 0.4),
         33: ('rio_calm', 0.35, 0.0, -0.45), 15: ('rio_calm', 0.5, 0.4, 0.0), 1: ('rio_knife', 0.6, 0.0, 0.3), 24: ('rio_spoon', 0.6, 0.3, 0.0)}
 FAST = {4, 5, 12, 13, 18, 25, 26, 32}             # Ricks fast travels: hard ease-out
@@ -102,6 +139,7 @@ def build(n):
     T0 = L0 + fwd * foc; lens0 = c.data.lens
     up_ref = c.matrix_world.to_quaternion() @ Vector((1, 0, 0)); roll0 = 0.0
     q = fwd.to_track_quat('-Z', 'Y'); xr = q @ Vector((1, 0, 0)); roll0 = math.degrees(math.atan2(up_ref.cross(xr).dot(fwd), up_ref.dot(xr)))
+    Ls, Ts, lenss, rolls = L0.copy(), T0.copy(), lens0, roll0                 # the set's own camera (base of other shots in this set)
     if ov: L0, T0, lens0 = Vector(ov[0]), Vector(ov[1]), ov[2]; roll0 = 0.0
     if c.data.dof.use_dof and ov: c.data.dof.focus_distance = (T0 - L0).length
     rigs = [o for o in bpy.data.objects if o.name.startswith(('lifeboat_rig', 'yacht_rig'))]
@@ -114,7 +152,7 @@ def build(n):
             if dd < rad and (best is None or dd < best[0]): best = (dd, r)
         bind.append((o, best[1] if best else None, (rest[best[1].name][2].inverted() @ Vector(o.location)) if best else Vector(o.location)))
     ocs = [m for o in bpy.data.objects for m in o.modifiers if m.type == 'OCEAN']
-    st_ = dict(L0=L0, T0=T0, lens0=lens0, roll0=roll0, foc0=c.data.dof.focus_distance, rigs=rigs, rest=rest, bind=bind, ocs=ocs, fx=fx, kind=kind, M=M, nol=nol)
+    st_ = dict(L0=L0, T0=T0, lens0=lens0, roll0=roll0, Ls=Ls, Ts=Ts, lenss=lenss, rolls=rolls, foc0=c.data.dof.focus_distance, rigs=rigs, rest=rest, bind=bind, ocs=ocs, fx=fx, kind=kind, M=M, nol=nol)
     for e in extras: setup_extra(e, st_)
     return sc, st_
 
@@ -165,9 +203,14 @@ def setup_extra(e, S):
         S['wall0'] = [o.location.copy() for o in S['wall']]
 
 
-def frame(sc, S, n, t, tg, fps, k):
-    key, ov, moves, extras, flashes = SPEC[n]; c = sc.camera; fast = n in FAST
-    L, T, lens, roll = S['L0'].copy(), S['T0'].copy(), S['lens0'], S['roll0']
+TF = 9          # USER_RULES: travels eased ~18 frames in + 18 out at 30 fps (9 + 9 here at 15 fps), switch at peak speed
+
+
+def campose(S, n, t, tg):
+    """Camera (L, T, lens, roll) of shot n at shot time t (0..1). Works for any shot built on the same set."""
+    key, ov, moves, extras, flashes = SPEC[n]; fast = n in FAST
+    if ov: L, T, lens, roll = Vector(ov[0]), Vector(ov[1]), ov[2], 0.0
+    else: L, T, lens, roll = S['Ls'].copy(), S['Ts'].copy(), S['lenss'], S['rolls']
     d = (T - L).normalized(); rgt = d.cross(Vector((0, 0, 1))).normalized()
     e = ease(t, fast); push = 0.0
     for m in moves:
@@ -189,10 +232,23 @@ def frame(sc, S, n, t, tg, fps, k):
         if m[0] == 'aim':
             for o in cards():
                 if cname(o).startswith(m[1]): T = Vector(o.location) + Vector((0, 0, o.dimensions.z * 0.78)); break
-    for m in moves:
-        if m[0] == 'shake':
-            a = m[1]; L = L + Vector((math.sin(tg * 37.0) * a, math.sin(tg * 29.0 + 1) * a, math.sin(tg * 41.0 + 2) * a))
-            roll += math.sin(tg * 23.0) * a * 40
+    return L, T, lens, roll, push                                           # USER_RULES: zero camera shake (old 'shake' moves ignored)
+
+
+def same_set(a, b): return a in SPEC and b in SPEC and SPEC[a][0] == SPEC[b][0]
+
+
+def frame(sc, S, n, t, tg, fps, k):
+    key, ov, moves, extras, flashes = SPEC[n]; c = sc.camera; fast = n in FAST
+    nf = max(1, round((TIMES[n][1] - TIMES[n][0]) * fps)); tf = min(TF, nf // 2)
+    L, T, lens, roll, push = campose(S, n, t, tg)
+    nb, w = None, 0.0
+    if same_set(n, n + 1) and k >= nf - tf:                                    # ease out of this shot toward the next one's start
+        u = (k - (nf - tf) + 1) / (tf + 1); nb, w = campose(S, n + 1, 0.0, tg), 0.5 * u * u
+    elif same_set(n, n - 1) and k < tf:                                        # arrive from the previous shot's end at full speed
+        u = (k + 1) / (tf + 1); nb, w = campose(S, n - 1, 1.0, tg), 0.5 * (1 - u) ** 2
+    if nb:
+        L, T = L.lerp(nb[0], w), T.lerp(nb[1], w); lens, roll = lens + (nb[2] - lens) * w, roll + (nb[3] - roll) * w
     if 'carry' in extras: off = Vector((0, 0.9 * tg - 0.9 * TIMES[n][0], 0)); L = L + off; T = T + off
     else: off = Vector((0, 0, 0))
     # sea and boats
@@ -210,15 +266,31 @@ def frame(sc, S, n, t, tg, fps, k):
     for o, r, loc in S['bind']:
         P = (r.matrix_world @ loc) if r else loc
         o.location = P; dv = (L if True else L) - Vector(P); o.rotation_euler.z = math.atan2(dv.y, dv.x) - math.pi / 2
+        o.location.z += 0.012 * math.sin(2 * math.pi * tg / 1.7 + len(cname(o)) * 1.3)     # idle life: breathing bob (USER_RULES)
     nf = max(1, round((TIMES[n][1] - TIMES[n][0]) * fps))
+    fw = (T - L).normalized(); rg = fw.cross(Vector((0, 0, 1))).normalized()
+    sx = lambda P: (Vector(P) - L).dot(rg) / max(0.1, (Vector(P) - L).dot(fw))      # screen x of a world point
+    names = {}
+    for o, r, loc in S['bind']:
+        nm = cname(o)
+        for e_ in extras:
+            if e_.startswith('swapc') and t > 0.45 and nm == e_.split(':')[1]: nm = e_.split(':')[2]
+        names.setdefault(nm, o)
+    tgt_name = SPEAK.get(n) or next((x for x in names if x.startswith('rio_')), None)
     for i, (o, r, loc) in enumerate(S['bind']):
         nm = cname(o)
         for e_ in extras:
             if e_.startswith('swapc') and t > 0.45 and nm == e_.split(':')[1]: nm = e_.split(':')[2]
         if nm not in OA.OC.CARDS: continue
         spk = (nm == SPEAK[n]) if n in SPEAK else nm.startswith('rio_')
+        la = None                                                                # heads look at the speaker / Rio (pass 42)
+        if tgt_name and nm != tgt_name and tgt_name in names:
+            dx = sx(names[tgt_name].location) - sx(o.location); la = (0.5 if dx > 0 else -0.5) if abs(dx) > 0.02 else 0.0
+        elif tgt_name and nm == tgt_name and n in SPEAK:
+            oth = [x for x in names if x != nm]
+            if oth: dx = sx(names[oth[0]].location) - sx(o.location); la = (0.45 if dx > 0 else -0.45) if abs(dx) > 0.02 else 0.0
         tn = TURN.get(n); turn = (int(tn[1] * nf), tn[2], tn[3]) if tn and tn[0] == nm else None
-        set_img(o, OA.pose(nm, ACT.get(nm, ''), k, fps, tg, speaker=spk, seed=i + 1, turn=turn))
+        set_img(o, OA.pose(nm, ACT.get(nm, ''), k, fps, tg, speaker=spk, seed=i + 1, turn=turn, emo=MOOD.get(n, {}).get(nm), nf=nf, look_at=la))
     for e_ in extras:
         if e_ == 'knife':
             p = abs(math.sin(math.pi * 3 * t)) ** 2; S['knife'].location = S['knife0'] + Vector((0.05, 0.04, -0.07)) * p
@@ -231,6 +303,7 @@ def frame(sc, S, n, t, tg, fps, k):
             _, a, b = e_.split(':'); f = float(a) + (float(b) - float(a)) * ease(t, True); S['slick'].scale = (f, f, 1)
         if e_ in ('wave', 'wave2') and 'wall' in S:
             for o, l0 in zip(S['wall'], S['wall0']): o.location = l0 + Vector((0, -2.5 * t, (-6.0 * (1 - ease(t))) if e_ == 'wave' else 1.0 * t))
+    d = (S['T0'] - S['L0']).normalized()
     c.data.dof.focus_distance = max(0.4, S['foc0'] - d.dot(L - S['L0']))
     look(c, L, T, lens, roll)
     # flash strength for this frame

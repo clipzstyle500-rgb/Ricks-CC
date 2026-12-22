@@ -52,12 +52,44 @@ def base_h(name):
     return _hb[name]
 
 
-def pose(name, act, k, fps, tg, speaker=False, seed=0, turn=None, rest_mouth=None):
+# Emotion presets (Ricks faces: deadpan default, big readable swaps hidden behind a blink)
+EMO = {
+    'deadpan':   dict(eyes='half', mouth='line', brow=0.0, brows='flat'),
+    'bored':     dict(eyes='half', mouth='flat', brow=-0.02, brows='flat'),
+    'smug':      dict(eyes='half', mouth='smirk', brow=0.0, brows='one_up'),
+    'unimpressed': dict(eyes='half', mouth='flat', brow=0.0, brows='one_up'),
+    'focus':     dict(eyes='squint', mouth='flat', brow=-0.02, brow_tilt=-0.6, brows='flat'),
+    'strain':    dict(eyes='squint', mouth='teeth', brow=-0.02, brow_tilt=-1.0, brows='flat'),
+    'angry':     dict(eyes='open', mouth='big', brow=-0.03, brow_tilt=-1.4, brows='flat'),
+    'scared':    dict(eyes='wide', mouth='O', brow=0.12, brows='flat'),
+    'panic':     dict(eyes='wide', mouth='big', brow=0.14, brows='flat'),
+    'terror':    dict(eyes='wide', mouth='teeth', brow=0.14, brows='flat'),
+    'shock':     dict(eyes='wide', mouth='small', brow=0.12, brows='flat'),
+    'worried':   dict(eyes='open', mouth='flat', brow=0.08, brow_tilt=0.8, brows='flat'),
+    'plead':     dict(eyes='open', mouth='small', brow=0.1, brow_tilt=1.0, brows='flat'),
+    'laugh':     dict(eyes='happy', mouth='grin', brow=0.04, brows='flat'),
+    'happy':     dict(eyes='happy', mouth='smile', brow=0.04, brows='flat'),
+    'cheer':     dict(eyes='happy', mouth='grin', brow=0.06, brows='flat'),
+    'relief':    dict(eyes='closed', mouth='smile', brow=0.02, brows='flat'),
+    'explain':   dict(eyes='open', mouth='line', brow=0.04, brows='one_up'),
+}
+REST = {'line': 'line', 'flat': 'flat', 'smirk': 'smirk', 'smile': 'smile', 'grin': 'grin', 'O': 'O', 'big': 'big', 'teeth': 'teeth', 'small': 'small'}
+
+
+def pose(name, act, k, fps, tg, speaker=False, seed=0, turn=None, rest_mouth=None, emo=None, nf=None, look_at=None):
     """Per-frame pose for a card. act: '', 'row', 'wave', 'stab', 'point', 'shout', 'cheer', 'scared', 'pull', 'laugh'."""
     cost, p = base(name); r = (seed * 7919) % 97
+    swap = False
+    if emo:                                                                 # mood timeline [(fraction_of_shot, preset), ...]
+        cur = emo[0][1]; nf_ = nf or 1
+        for fr, e in emo:
+            if k >= int(fr * nf_): cur = e
+            if fr > 0 and 0 <= k - int(fr * nf_) < 2: swap = True        # swap happens inside a forced blink
+        p.update(EMO[cur])
     # blink: 3 frames (at 30 fps) every ~2.6-3.8 s, staggered per character
     per = int(fps * (2.6 + (r % 12) / 10)); ph = (k + r * 5) % per; nb = max(1, round(3 * fps / 30))
-    if p.get('eyes') not in ('closed', 'happy') and ph < nb: p['eyes'] = 'closed' if ph == nb // 2 else 'half'
+    if swap and p.get('eyes') not in ('closed', 'happy'): p['eyes'] = 'closed'
+    elif p.get('eyes') not in ('closed', 'happy') and ph < nb: p['eyes'] = 'closed' if ph == nb // 2 else 'half'
     # mouth: lip-sync when this card speaks, else its rest mouth
     if rest_mouth: p['mouth'] = rest_mouth
     if speaker:
@@ -69,7 +101,7 @@ def pose(name, act, k, fps, tg, speaker=False, seed=0, turn=None, rest_mouth=Non
         a0, l0 = p[side][:2]; p[side] = (int(round(a0 + da)), round(l0 + dl, 2))
     q = lambda v, s=5: s * round(v / s)                                     # quantise so the pose cache repeats
     if act == 'row':                                                        # both arms pull the oar back and forth
-        s = math.sin(w / 1.3 + seed); arm('arm_l', q(28 * s)); arm('arm_r', q(28 * s))
+        s = math.sin(w / 1.3 + seed); arm('arm_l', q(-28 * s)); arm('arm_r', q(28 * s))
     elif act == 'wave':                                                     # big frantic waving
         s = math.sin(w * 2.2 + seed); arm('arm_l', q(25 * s)); arm('arm_r', q(-20 * s))
     elif act == 'stab':
@@ -81,16 +113,25 @@ def pose(name, act, k, fps, tg, speaker=False, seed=0, turn=None, rest_mouth=Non
     elif act == 'scared':                                                   # tremble
         s = math.sin(w * 6.0 + seed); arm('arm_l', q(6 * s, 3)); arm('arm_r', q(-6 * s, 3))
     elif act == 'pull':                                                     # hauling a fisherman up
-        s = math.sin(w / 1.1 + seed); arm('arm_r', q(30 * s)); arm('arm_l', q(20 * s))
+        s = math.sin(w / 1.1 + seed); arm('arm_r', q(30 * s)); arm('arm_l', q(-30 * s))
     elif act == 'laugh':                                                    # shoulders bounce
         s = math.sin(w * 3.0 + seed); arm('arm_r', q(10 * s)); arm('arm_l', q(-6 * s))
+    for side, sg in (() if name == 'rio_ear' else (('arm_l', -1), ('arm_r', 1))):                          # never let an arm swing behind the body (one-armed look)
+        a0, l0 = p[side][:2]
+        if sg * math.cos(math.radians(a0)) < 0.15: p[side] = (int(round(180 - a0)) if a0 >= 0 else int(round(-180 - a0)), l0)
     if act == 'shout' and not speaker:
         p['mouth'] = ('big', 'open', 'big', 'teeth')[(k // max(1, fps // 8)) % 4]
     if act == 'laugh' and not speaker:
         p['mouth'] = ('grin', 'teeth', 'grin', 'big')[(k // max(1, fps // 8)) % 4]
-    if turn:                                                                # head turn: hold, one tilted smear frame, new hold
-        kt, a, b = turn
-        if k < kt: p['look'], p['slide'] = a, round(0.05 * a, 2)
-        elif k == kt: p['look'], p['slide'], p['tilt'] = round((a + b) / 2, 2), 0.0, 12.0 * (1 if b > a else -1)
-        else: p['look'], p['slide'] = b, round(0.05 * b, 2)
+    if turn:                                                                # head turn (pass 42): ~6 frames at 30 fps, eased, blink at the swap, hat turns with the head
+        kt, a, b = turn; sg = 1 if b > a else -1
+        U = {kt - 1: 0.2, kt: 0.5, kt + 1: 0.85}
+        if k in U:
+            u = U[k]; lk = a + (b - a) * u
+            p['look'], p['slide'], p['tilt'] = round(lk, 2), round(0.15 * lk, 2), 6.0 * sg * (1 - abs(2 * u - 1)) + 2.0 * sg
+            if k == kt and p.get('eyes') not in ('happy',): p['eyes'] = 'closed'
+        elif k < kt: p['look'], p['slide'] = a, round(0.15 * a, 2)
+        else: p['look'], p['slide'] = b, round(0.15 * b, 2)
+    elif look_at is not None:                                               # watch the speaker / the action (eyes + face slide on the head)
+        p['look'], p['slide'] = round(look_at, 2), round(0.15 * look_at, 2)
     return png(cost, p, base_h(name))

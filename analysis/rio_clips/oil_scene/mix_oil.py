@@ -4,11 +4,12 @@ Times are seconds on the voice timeline (shot_list_v3). Loudness -14 LUFS, hard 
 """
 import json, os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); SFX = os.path.join(HERE, 'sfx')
-VOICE = os.path.join(HERE, '..', 'voice', 'oil_rio_fast.mp3')
+VOICE = os.path.join(HERE, '..', 'voice', 'oil_rio_bright.mp3')     # +2 semitones, ~198 Hz (USER_RULES voice pitch)
 END = json.load(open(os.path.join(HERE, '..', 'voice', 'oil_rio_fast_words.json')))[-1]['e'] + 0.3
 
 # (file, start, length or None, gain dB, extra filter)
-BEDS = [('storm', 0.0, 36.86, -17, 'aloop=loop=-1:size=2e6'), ('birds', 40.0, 5.82, -19, ''),
+BEDS = []     # USER_RULES: no ambience beds under the voice (clean background: voice + action SFX)
+OLD_BEDS = [('storm', 0.0, 36.86, -17, 'aloop=loop=-1:size=2e6'), ('birds', 40.0, 5.82, -19, ''),
         ('storm', 45.82, 7.16, -17, 'aloop=loop=-1:size=2e6'), ('calm', 52.98, END - 52.98, -18, '')]
 HITS = [('thunder', 0.0, 3.0, -9, ''),        # lightning on the hook frame
         ('stab', 0.58, 1.1, -8, ''),          # knife pokes the bag
@@ -56,7 +57,7 @@ def main(out):
     fl.append('[0:a]aresample=44100,aformat=channel_layouts=stereo,volume=0dB,asplit=2[v][v2]')
     fl.append('%samix=inputs=%d:normalize=0:duration=longest[sx]' % (''.join(labs), len(labs)))
     fl.append('[sx][v]sidechaincompress=threshold=0.05:ratio=4:attack=20:release=250[sd]')       # duck effects under the voice
-    fl.append('[sd][v2]amix=inputs=2:normalize=0,atrim=0:%.3f,afade=t=out:st=%.3f:d=0.08,loudnorm=I=-14:TP=-1.0:LRA=11[o]' % (END, END - 0.08))
+    fl.append('[sd][v2]amix=inputs=2:normalize=0,atrim=0:%.3f,afade=t=out:st=%.3f:d=0.08,loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.88:level=0[o]' % (END, END - 0.08))
     subprocess.run(['ffmpeg', '-y', '-v', 'error'] + ins + ['-filter_complex', ';'.join(fl), '-map', '[o]', '-ar', '48000', out], check=True)
     print('mixed', out, round(END, 2), 's')
 
