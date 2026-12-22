@@ -1,0 +1,28 @@
+new,fn,start_s,end_s,words,picture,camera,transition_out,sfx
+1,1,0.0,1.72,Seventy-four soldiers broke a bridge,"Close on marching boots at the far end; the deck snaps and swings down, soldiers scared, Rio wide-eyed",fast pull-out + crane down + dutch roll,move,creak + bolt
+2,2,1.72,4.0,"without a single bomb, just by walking.","Big splash: crown, spray, foam ring; soldiers' heads pop up in the river",push in low over the water,dissolve,splash
+3,3,4.0,5.28,"It was 1831,","Back in time: whole bridge intact, sunny; the column marches in on the left bank",high crane down,move,boots (soft)
+4,4,5.28,8.46,"at the Broughton Suspension Bridge near Manchester, only 5 years old,","Arc round the stone tower, then up the fresh chain to the tower top",arc round the left tower,move,nan / nan
+5,6,8.46,11.24,strong enough to carry carts and horses every single day.,Horse and cart crossing the bridge,truck along with the cart,dissolve,hooves + cart
+6,7,11.24,13.32,But these soldiers were marching in perfect step.,"Column of 74 marching onto the deck, Rio in the front row",side truck with the column,move,boots
+7,8,13.32,15.08,"Left, right, left, right.",Boots hit the planks on each word; deck kicks,low ground-level close,move,boots on each word
+8,9,15.08,17.96,"Four men wide, every boot hitting the planks at the same moment,",Four columns from above,crane over the column,dissolve,boots
+9,10,17.96,19.6,and the bridge started to bounce.,Whole deck bounces up and down,wide side view,move,creak
+10,11,19.6,20.86,The soldiers thought it was fun.,Front rows grin,medium on front rows (camera rides the bounce),move,
+11,12,20.86,22.44,Some started whistling a marching tune,Rio whistling (O mouth) happy,push in on Rio,move,whistle
+12,13,22.44,24.9,"and stamped even harder, just to feel it bounce more.",Big bounce; soldiers stamp,low 3/4 with shake,whip,boots + creak
+13,14,24.9,26.02,"Then, a bolt snapped.","DARK close-up: one big hanger bolt fills the frame, a crack runs through it, it snaps, the nut flies off with sparks, red flash",tight push + shake on the snap,dissolve,bolt snap
+14,15,26.02,28.62,One whole end of the bridge dropped into the river,Far half drops into the river,wide pull-back,move,creak + splash
+15,16,28.62,31.86,"and dozens of soldiers went down with it. Somehow, nobody died.","Splash, soldiers in the water; push in to water level, Rio pops up and smiles",low over the water,move,splash / nan
+16,18,31.86,36.14,"But around 20 men were hurt. So, how can boots break a bridge that carries horses?","Wet soldiers on the bank (lying ones have shadows); push in to Rio, he turns to camera and shrugs",3/4 on the bank,dissolve,nan / nan
+17,20,36.14,39.98,"You see, every bridge has its own rhythm. A speed it naturally likes to sway at.",DUSK: the empty bridge sways; a warm glow wave starts running along the deck,slow wide orbit,dissolve,creak (soft) / nan
+18,22,39.98,43.12,"Push a swing at just the right moment, and it goes higher every time.",Rio on a tree swing; the soldier pushes the seat with both hands at the back of each swing,side view tracking the swing,whip,swing creak
+19,23,43.12,44.82,74 men stepping together,Column marching straight at camera,low front dolly back,move,boots
+20,24,44.82,46.98,were pushing that bridge at exactly the right moment,"Glow wave on each step, bounce grows",wide,move,boots + creak
+21,25,46.98,49.32,"again and again, until something had to give.","Huge bounce, soldiers go scared",closer 3/4 with roll shake,move,creak
+22,26,49.32,50.62,That's called resonance.,"Rio talks to camera, glow behind him",close on Rio,dissolve,
+23,27,50.62,52.4,"So, the British Army made a new rule.",Officer raises a hand at the bridge entrance,medium on officer,move,
+24,28,52.4,55.4,"When you reach a bridge, break step. Everyone walks at their own pace.","Soldiers cross out of step, deck calm",side truck,dissolve,footsteps (loose)
+25,29,55.4,59.98,"And in London, some old bridges still carry the warning sign, telling marching troops to break step.",Stone ARCH bridge (London) with the blank warning sign; troops stroll past out of step,push in,move,nan / nan
+26,31,59.98,61.58,Because if you march across a bridge,Rio marches alone on the bridge,side truck,move,boots (one man)
+27,32,61.58,63.45,the bridge might start marching with you.,"Bridge bounces with his steps, Rio freezes, then winks at camera",push in,end,creak + wink

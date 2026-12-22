@@ -16,7 +16,7 @@ from pilots_video_3d import prof, ease, lerp
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FPS, SR, PAD = 30, 44100, 3
 VOICE = os.path.join(A, 'rio_clips/voice/bridge_rio_fast.mp3')
-SCR = '/tmp/claude-0/s/543218172822/scratchpad/bridge_v1_frames'
+SCR = '/tmp/claude-0/s/543218172822/scratchpad/bridge_v2_frames'
 OUT = os.path.join(A, 'rio_clips/bridge_scene/video')
 SFX_DIR = os.path.join(A, 'rio_clips/sfx')
 M = {}
@@ -70,13 +70,34 @@ blink = PV.blink
 
 def build():
     import rio_3d_bridge as B, ricks_match as RM, milo_3d_sets as S
-    B.build(); M.update(B=B, RM=RM, S=S, rms=_rms(), nut=nut_sprite())
+    B.build(); M.update(B=B, RM=RM, S=S, rms=_rms(), nut=nut_sprite(), bolt=bolt_sprites())
+    bl = np.zeros((80, 200, 4), np.uint8); yy, xx = np.mgrid[0:80, 0:200]; e = ((xx - 100) / 96.0) ** 2 + ((yy - 40) / 36.0) ** 2
+    bl[..., :3] = (24, 18, 34); bl[..., 3] = (np.clip(1 - e, 0, 1) ** 0.7 * 150).astype(np.uint8); M['blob'] = Tex(bl)
+    st, ss = B.stone_tex(s=0.04, Wd=16.0, Hh=5.5, col=(186, 176, 160), arch=(5.0, 11.0, 4.4)); M['arch'] = (st, ss)
     br = np.zeros((24, 200, 4), np.uint8); br[..., :3] = (110, 76, 48); br[:4, :, :3] = 34; br[-4:, :, :3] = 34; br[..., 3] = 255; M['branch'] = Tex(br)
 
 
 def trim():
     S = M['S']
     while len(S._cache) > 60: S._cache.pop(next(iter(S._cache)))
+
+
+def bolt_sprites():
+    """Big readable hanger bolt for the snap close-up (1 px = 1/600 m): bottom = bracket plate + rod stub (+crack variant),
+    top = the rod above the break. The nut is drawn separately so it can fly off."""
+    def bot(crack):
+        im = Image.new('RGBA', (360, 300), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        d.rectangle([155, 110, 205, 215], fill=(92, 96, 104), outline=(18, 18, 22), width=5); d.line([(165, 115), (165, 210)], fill=(150, 156, 166), width=6)
+        d.rectangle([10, 205, 350, 296], fill=(70, 74, 82), outline=(18, 18, 22), width=6)
+        for x in (45, 315): d.ellipse([x - 16, 234, x + 16, 266], fill=(120, 124, 132), outline=(18, 18, 22), width=4)
+        if crack:
+            pts = [(150, 128), (168, 138), (180, 124), (192, 140), (210, 130)]
+            d.line(pts, fill=(255, 150, 40), width=14); d.line(pts, fill=(255, 245, 200), width=5)
+        a = np.asarray(im); t = Tex(a); return t, (180, 300)
+    im = Image.new('RGBA', (80, 620), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rectangle([15, 0, 65, 615], fill=(92, 96, 104), outline=(18, 18, 22), width=5); d.line([(25, 4), (25, 610)], fill=(150, 156, 166), width=6)
+    top = Tex(np.asarray(im)), (40, 615)
+    return dict(bot=bot(False), crack=bot(True), top=top)
 
 
 def nut_sprite():
@@ -111,9 +132,29 @@ SCARED = dict(eyes='wide', mouth='O', arm_l=(165, 0.8, 0.2), arm_r=(15, 0.8, 0.2
 HAPPY = lambda st: dict(hold='rifle', arm_r=(-75, 0.55, 0.25), eyes='happy', mouth='grin', legs=(-0.12, 0.12) if st % 2 else (0.12, -0.12))
 
 
-def R(c, **kw):
-    """render + colour match -> uint8."""
-    B = M['B']; return M['RM'].apply(B.render(c, **kw))
+def R(c, dark=0.0, glow2d=None, flash=0.0, **kw):
+    """render + colour match -> uint8. v2: red coats protected from the purple shadow pull; dark = night/dramatic grade
+    (0..1); glow2d = deck position 0..1 of a warm additive glow drawn after the dark grade; flash = red rim flash 0..1."""
+    B = M['B']; x = B.render(c, **kw); x8 = (np.clip(x, 0, 1) * 255).astype(np.uint8) if x.dtype != np.uint8 else x
+    r, g, b = [x8[..., i].astype(np.float32) for i in range(3)]
+    red = np.clip((r - 1.35 * np.maximum(g, b)) / 30, 0, 1); red = cv2.GaussianBlur(red, (0, 0), 1.5)
+    y = M['RM'].apply(x8, protect=red).astype(np.float32) / 255
+    if dark:
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); vg = 1 - 0.55 * (np.hypot((xx - W / 2) / W, (yy - H / 2) / H) * 1.6) ** 2
+        y = y * (1 - dark * np.asarray((0.62, 0.58, 0.42), np.float32)) * (1 - dark * (1 - np.clip(vg, 0, 1)))[..., None]
+    if glow2d is not None:
+        B = M['B']; yy, xx = np.mgrid[0:H:4, 0:W:4].astype(np.float32); gl = np.zeros_like(xx)
+        for xs in np.linspace(B.X0, B.X1, 31):
+            wgt = math.exp(-((xs - (B.X0 + glow2d * (B.X1 - B.X0))) / 3.5) ** 2) * 0.9 + 0.1
+            (px, py), z = c.proj(B.deck_pt(xs, 0.3, 0.0, 0.0))
+            if z <= 0.1: continue
+            rad = max(18.0, 1400.0 / z); gl += wgt * np.exp(-((xx - px) ** 2 + (yy - py) ** 2) / (2 * rad ** 2))
+        gl = cv2.resize(np.clip(gl, 0, 1.2), (W, H))[..., None]
+        y = 1 - (1 - np.clip(y, 0, 1)) * (1 - 1.0 * np.clip(gl, 0, 1) * np.asarray((1.0, 0.72, 0.3), np.float32))
+    if flash:
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); rim = np.clip((np.hypot((xx - W / 2) / W, (yy - H / 2) / H) - 0.3) / 0.35, 0, 1)
+        y = y + flash * rim[..., None] * np.asarray((0.75, 0.05, 0.02), np.float32)
+    return (np.clip(y, 0, 1) * 255).astype(np.uint8)
 
 
 def swimmers(t, t_in, rio=None, n=14, seed=4):
@@ -165,9 +206,9 @@ def s3(u, k, f, n):   # 1831: high crane down onto the intact bridge
     return R(c, troops=troops(approach(t), rows=18), step=step_of(t), focus=30, ap=0.2)
 
 
-def s4(u, k, f, n):   # Broughton: arc round the left tower
+def s4(u, k, f, n):   # Broughton + only 5 years old: arc round the left tower, then tilt up the fresh chain to the tower top
     t = t_of(f)
-    c = cam(u, [-26, 6.5, 11], [-16, 8.0, 0], [-11, 5.2, 15], [-9, 6.0, 0], fov=(55, 52))
+    c = cam(u, [-26, 6.5, 11], [-16, 8.0, 0], [-10, 5.6, 13], [-13.5, 9.6, 0.5], fov=(55, 54), arc=-2.0)
     return R(c, troops=troops(approach(t)), step=step_of(t), focus=14, ap=0.3)
 
 
@@ -200,15 +241,15 @@ def s8(u, k, f, n):   # left, right, left, right: boots on the beat
     return R(c, troops=troops(fr), step=st, bounce=(-kick, 0), focus=2.6, ap=1.0)
 
 
-def s9(u, k, f, n):   # four men wide: crane over the column
+def s9(u, k, f, n):   # four men wide: crane UP over the column (v2: pull-out, not another push-in)
     t = t_of(f); fr = front(t)
-    c = cam(u, [fr + 6, 13, 7], [fr - 4, 3.2, 0], [fr + 2.5, 9, 4.5], [fr - 4, 3.2, 0], fov=(55, 52))
+    c = cam(u, [fr + 2.5, 8.5, 4.2], [fr - 4, 3.2, 0], [fr + 6.5, 13.5, 7.5], [fr - 4, 3.2, 0], fov=(52, 55))
     return R(c, troops=troops(fr), step=step_of(t), bounce=bounce_res(t, 0.04 * (u)), focus=10, ap=0.3)
 
 
-def s10(u, k, f, n):  # bridge started to bounce: wide side view
+def s10(u, k, f, n):  # bridge started to bounce: wide side view, PAN along the deck (v2)
     t = t_of(f); fr = front(t)
-    c = cam(u, [-3, 5.5, 25], [0, 4, 0], [0, 5.2, 22], [0, 3.8, 0], fov=(52, 50))
+    c = cam(u, [-1, 5.4, 23], [-7, 4, 0], [1, 5.2, 22.5], [6, 3.8, 0], fov=(52, 50))
     return R(c, troops=troops(fr), step=step_of(t), bounce=bounce_res(t, 0.15 + 0.25 * u), focus=22, ap=0.2)
 
 
@@ -222,7 +263,7 @@ def s11(u, k, f, n):  # thought it was fun: grins (camera rides the bounce)
 def s12(u, k, f, n):  # whistling: push in on Rio
     B = M['B']; t = t_of(f); fr = front(t); b = bounce_res(t, 0.4); st = step_of(t); rx = fr
     c = cam(u, [rx + 2.8, 4.75, 3.2], [rx, 4.35, 1.35], [rx + 1.9, 4.65, 2.6], [rx, 4.4, 1.35], fov=(46, 44), rb=b[0])
-    rio = RIO(eyes=blink(k, 20, 'happy'), mouth='O', legs=(-0.12, 0.12) if st % 2 else (0.12, -0.12))
+    rio = RIO(eyes=blink(k, 20, 'happy'), mouth='O', legs=(-0.12, 0.12) if st % 2 else (0.12, -0.12), **PV.turn(k, 6, 0.35, 0.0))
     pf = lambda sd, pose, cost: (HAPPY(sd['row'] + st), cost)
     return R(c, troops=troops(fr), step=st, bounce=b, rio_pose=rio, pose_fn=pf, focus=2.8, ap=1.0)
 
@@ -237,19 +278,26 @@ def s13(u, k, f, n):  # stamped even harder: big bounce, shake
 SNAP_T = 25.72
 
 
-def s14(u, k, f, n):  # a bolt snapped: macro on the hanger bolt
+def s14(u, k, f, n):  # a bolt snapped: DARK close-up on one big hanger bolt; crack, snap, nut flies, sparks, red flash
     B = M['B']; t = t_of(f); fr = front(t); dt = t - SNAP_T
     b = bounce_res(t, 0.5, per=0.6) if dt < 0 else (0.0, 0.0); dr = 0.0 if dt < 0 else min(0.06, dt * 0.2)
-    bolt = np.array(B.deck_pt(3.0, 0.0, 2.0, dr)) + [0, 0.05, 0.05]
-    ex = []
+    P = np.array(B.deck_pt(3.0, 0.0, 2.15, dr)) + [0, 0.02, 0]; brk = P + [0, 0.30, 0]; Bt = M['bolt']; nt, na = M['nut']
+    jig = 0.012 * math.sin(t * 60) if -0.45 < dt < 0 else 0.0
+    def bolt(F, dt=dt, jig=jig):
+        F.billboard(*(Bt['crack'] if dt > -0.4 else Bt['bot']), list(P), 0.5)
+        if dt < 0: F.billboard(*Bt['top'], list(brk + [jig, 0, 0]), 1.03); F.billboard(nt, na, list(P + [0, 0.12, 0.02]), 0.2)
+        else:
+            F.billboard(*Bt['top'], list(brk + np.array([0.25, 2.2, 0]) * dt + [0, 0.05, 0]), 1.03, angle=-25 * min(1, dt * 3))
+            Pn = P + [0, 0.12, 0.02] + np.array([1.2, 2.6, 0.9]) * dt + np.array([0, -4.9, 0]) * dt ** 2
+            F.billboard(nt, na, list(Pn), 0.2, angle=dt * 900)
+    ex = [(P + [0, 0, 1.2], bolt)]                                                  # sorted in front of the near rail
     if dt >= 0:
-        rr = np.random.default_rng(9); v = np.stack([rr.normal(0, 2.5, 90), rr.uniform(0.5, 5, 90), rr.uniform(0.5, 3, 90)], 1); tau = min(dt, 0.6)
-        sp = bolt + v * tau + np.array([0, -4.9, 0]) * tau ** 2; nt, na = M['nut']
-        Pn = bolt + np.array([1.6, 2.4, 1.2]) * dt + np.array([0, -4.9, 0]) * dt ** 2
-        ex = [(bolt + [0, 0, 0.4], lambda F, sp=sp, a=max(0, 1 - dt * 2.2): F.dots(sp, (1.0, 0.72, 0.3), 3.0 * a, size=0.012) if a > 0 else None),
-              (Pn, lambda F, Pn=Pn, dt=dt: F.billboard(nt, na, list(Pn), 0.12, angle=dt * 900))]
-    c = cam(u, [4.1, 2.55, 3.9], [3.0, 3.15, 2.0], [3.6, 2.7, 3.2], [3.0, 3.15, 2.0], fov=(42, 38), shake=1.2 if 0 <= dt < 0.5 else 0.3, t=t)
-    return R(c, drop=dr, troops=[sd for sd in troops(fr) if abs(sd['x'] - 3.0) > 4], step=step_of(t, 0.3), bounce=b, extras=ex, focus=2.0, ap=1.4)
+        rr = np.random.default_rng(9); v = np.stack([rr.normal(0, 2.0, 120), rr.uniform(0.5, 4, 120), rr.uniform(0.3, 2.5, 120)], 1); tau = min(dt, 0.6)
+        sp = brk + v * tau + np.array([0, -4.9, 0]) * tau ** 2
+        ex.append((brk + [0, 0, 0.3], lambda F, sp=sp, a=max(0, 1 - dt * 2.2): F.dots(sp, (1.0, 0.72, 0.3), 3.5 * a, size=0.014) if a > 0 else None))
+    c = cam(u, [3.75, 4.15, 3.95], [3.0, 3.75, 2.15], [3.45, 4.0, 3.45], [3.0, 3.75, 2.15], fov=(44, 40), shake=1.4 if 0 <= dt < 0.5 else 0.3, t=t)
+    fl = math.exp(-dt * 7) if dt >= 0 else 0.0
+    return R(c, dark=0.85, flash=fl, drop=dr, troops=[sd for sd in troops(fr) if abs(sd['x'] - 3.0) > 3], step=step_of(t, 0.3), bounce=b, extras=ex, focus=1.9, ap=1.6)
 
 
 def drop_of(t): return 0.06 + 0.94 * ease((t - 26.3) / 1.5)
@@ -261,11 +309,14 @@ def s15(u, k, f, n):  # one whole end dropped into the river: wide
     return R(c, drop=dr, troops=troops(front(t)), rio_pose=SCARED, splash=st if st > 0 else None, focus=18, ap=0.2)
 
 
-def s16(u, k, f, n):  # soldiers went down: splash + swimmers
-    B = M['B']; t = t_of(f); st = min(1.0, (t - 27.75) / 1.6)
-    c = cam(u, [9.0, 1.5, 11.0], [12.5, 1.6, 0], [10.2, 1.2, 8.6], [12.5, 1.3, 0], roll=(-3, 0), fov=(56, 52))
+def s16(u, k, f, n):  # soldiers went down + nobody died: splash, push in to water level, Rio pops up and smiles (v2: merged)
+    B = M['B']; t = t_of(f); st = min(1.0, (t - 27.75) / 1.6); up = ease((t - 30.6) / 0.3)
+    rio = dict(eyes='half' if t < 31.2 else blink(k, 30, 'happy'), mouth='small' if t < 31.2 else 'smile', arm_l=(165, 0.8, 0.2), arm_r=(15, 0.8, 0.2))
+    c = cam(u, [9.0, 1.5, 11.0], [12.5, 1.6, 0], [8.6, 0.85, 6.6], [10.6, 0.8, 3.4], roll=(-3, 0), fov=(56, 46))
     near = [sd for sd in troops(front(24.9)) if sd['x'] < B.XB]
-    return R(c, drop=1.0, troops=near, splash=st if st < 1 else None, extras=swimmers(t, 29.0, seed=5), rio_pose=SCARED, focus=9, ap=0.4)
+    ex = swimmers(t, 29.0, seed=5)
+    if t > 30.5: ex.append(([10.5, 0, 3.6], lambda F, up=up: B.swimmer(F, 'Rifleman', rio, [10.5, -0.6 * (1 - up), 3.6], 0.04 * math.sin(t * 4))))
+    return R(c, drop=1.0, troops=near, splash=st if st < 1 else None, extras=ex, rio_pose=SCARED, focus=lerp(9, 3.6, ease(u)), ap=lerp(0.4, 0.9, ease(u)))
 
 
 def s17(u, k, f, n):  # nobody died: heads bob, Rio pops up and smiles
@@ -280,18 +331,23 @@ def s17(u, k, f, n):  # nobody died: heads bob, Rio pops up and smiles
 BANK = [(18.0, -1.0), (19.4, 1.2), (20.6, -0.4), (21.8, 1.6), (22.6, -1.6), (17.6, 2.4), (23.6, 0.6)]
 
 
-def s18(u, k, f, n):  # 20 men were hurt: wet soldiers on the bank
+def s18(u, k, f, n):  # 20 men hurt + how can boots break a bridge? wet soldiers, push in to Rio, he turns and shrugs (v2: merged)
     B = M['B']; t = t_of(f); ex = []
     for i, (x, z) in enumerate(BANK):
         P = [x, B.YD, z]; lying = i in (2, 4)
         pose = dict(eyes='closed' if lying else 'half', mouth='flat' if i % 2 else 'small', arm_l=(-120, 0.7, 0.2), arm_r=(-60, 0.7, 0.2))
-        ex.append((P, lambda F, P=P, pose=pose, lying=lying: B.person(F, 'Soldier', pose, [P[0] - (0.7 if lying else 0), P[1] + (0.25 if lying else 0), P[2]], F.cam, 90 if lying else 0)))
+        if lying: ex.append(([x - 0.7, B.YD, z - 0.4], lambda F, P=P: F.decal(M['blob'], [P[0] - 0.75, P[1] + 0.01, P[2]], 1.9)))
+        ex.append((P, lambda F, P=P, pose=pose, lying=lying: B.person(F, 'Soldier', pose, [P[0] - (0.7 if lying else 0), P[1] + (0.1 if lying else 0), P[2]], F.cam, 90 if lying else 0)))
         if not lying: ex += drips(t, P, 4, seed=i)
-    Pr = [18.8, B.YD, 2.9]
-    ex.append((Pr, lambda F: B.person(F, 'Rifleman', dict(eyes=blink(k, 14, 'half'), mouth='flat', arm_l=(-120, 0.7, 0.2), arm_r=(-60, 0.7, 0.2)), Pr, F.cam)))
-    ex += drips(t, Pr, 7, seed=11)
-    c = cam(u, [14.6, 5.0, 10], [20, 4.0, 0], [15.0, 4.6, 8.5], [20, 4.0, 0], fov=(54, 52))
-    return R(c, drop=1.0, troops=[], extras=ex + swimmers(t, 0, n=5, seed=8), focus=10, ap=0.3)
+    Pr = [20.5, B.YD, 5.0]; ts = int((33.4 - 31.86) * FPS)
+    if t < 33.28: pose = dict(eyes=blink(k, 14, 'half'), mouth='flat', arm_l=(-120, 0.7, 0.2), arm_r=(-60, 0.7, 0.2), **PV.turn(k, ts, 0.0, -0.35))
+    else:
+        shrug = ease((t - 35.0) / 0.3)
+        arms = dict(arm_l=PV.arm((-120, 0.7, 0.2), (165, 0.8, 0.2), shrug), arm_r=PV.arm((-60, 0.7, 0.2), (15, 0.8, 0.2), shrug))
+        pose = dict(eyes=blink(k, 40, 'open'), mouth=talk(f), brows='up' if shrug > 0.5 else 'flat', **PV.turn(k, ts, -0.35, 0.0), **arms)
+    ex.append((Pr, lambda F: B.person(F, 'Rifleman', pose, Pr, F.cam))); ex += drips(t, Pr, 6, seed=11)
+    c = cam(u, [14.6, 5.0, 10], [20, 4.0, 0], [22.2, 4.6, 8.2], [19.8, 4.25, 4.2], fov=(54, 46), arc=-1.5)
+    return R(c, drop=1.0, troops=[], extras=ex + swimmers(t, 0, n=5, seed=8), focus=lerp(10, 3.0, ease(u)), ap=lerp(0.3, 0.9, ease(u)))
 
 
 def s19(u, k, f, n):  # how can boots break a bridge that carries horses? Rio talks to camera
@@ -305,10 +361,10 @@ def s19(u, k, f, n):  # how can boots break a bridge that carries horses? Rio ta
     return R(c, drop=1.0, troops=[], extras=ex + swimmers(t, 0, n=5, seed=8), focus=2.8, ap=0.9)
 
 
-def s20(u, k, f, n):  # every bridge has its own rhythm: empty bridge swaying, slow orbit
-    t = t_of(f)
-    c = cam(u, [-9, 8, 19], [0, 4, 0], [6, 7.5, 19], [0, 4, 0], fov=(54, 54))
-    return R(c, troops=[], bounce=bounce_res(t, 0.3, per=1.3), focus=25, ap=0.2)
+def s20(u, k, f, n):  # rhythm + likes to sway: DUSK, empty bridge sways, a warm glow wave starts running along it (v2: merged, dark)
+    t = t_of(f); g = ((t - 38.16) / 1.3) % 1.0 if t > 37.9 else None
+    c = cam(u, [-9, 8, 19], [0, 4, 0], [4, 6.0, 13.5], [2, 3.4, 0], fov=(54, 50))
+    return R(c, dark=0.72, glow2d=g, troops=[], bounce=bounce_res(t, 0.32, per=1.3), glow=g, focus=20, ap=0.2)
 
 
 def s21(u, k, f, n):  # a speed it likes to sway at: glow wave runs along the deck
@@ -321,9 +377,10 @@ SW = np.array([-24.0, 3.2 + 4.4, 8.0]); SW_L = 3.3
 
 
 def s22(u, k, f, n):  # push a swing at just the right moment: Rio on a tree swing, goes higher every time
-    B = M['B']; t = t_of(f); tt = t - 39.98; amp = math.radians(10 + 9 * tt); th = amp * math.sin(2 * math.pi * tt / 1.45)
+    B = M['B']; t = t_of(f); tt = t - 39.98; amp = math.radians(min(30, 10 + 7 * tt)); th = amp * math.sin(2 * math.pi * tt / 1.45)
     seat = SW + SW_L * np.array([math.sin(th), -math.cos(th), 0]); deg = math.degrees(th)
-    pusher = [-25.4, B.YD, 7.8]; push = max(0.0, -math.sin(2 * math.pi * tt / 1.45))
+    px = SW[0] - SW_L * math.sin(amp) - 0.45; pusher = [px, B.YD, 8.0]            # v2: stands where the seat comes back to, hands meet it
+    push = float(np.clip(1 - (seat[0] - px - 0.55) / 0.45, 0, 1))
     def draw_swing(F):
         for dz in (-0.35, 0.35): B.ribbon(F, B.T_['rod'], SW + [0, 0, dz], seat + [0, 0.05, dz], 0.05)
         F.billboard(*B.T_['seat'], list(seat), 0.14, angle=-deg)
@@ -331,9 +388,11 @@ def s22(u, k, f, n):  # push a swing at just the right moment: Rio on a tree swi
                     list(seat + [0, 0.02, 0.05]), 1.5, angle=-deg)
     def tree(F):
         F.billboard(*B.T_['tree1'], [-27.6, B.YD, 7.4], 9.0); B.ribbon(F, M['branch'], [-27.4, 7.3, 7.8], SW + [0.6, 0.15, 0], 0.32)
-    pp = dict(hold=None, eyes='open', mouth='smile', arm_l=PV.arm((-150, 0.6, 0.2), (-10, 0.85, 0.1), push), arm_r=PV.arm((-30, 0.6, 0.2), (5, 0.85, 0.1), push))
-    ex = [([-27.6, 6, 7.0], tree), (seat + [0, 0, 0.4], draw_swing), (pusher, lambda F: B.person(F, 'Soldier', pp, pusher, F.cam))]
-    c = cam(u, [-23.4, 5.4, 15.5], [-24.4, 5.0, 8], [-23.8, 5.2, 14.2], [-24.4, 5.0, 8], fov=(50, 48))
+    # arms reach screen-left (+x world) toward the seat: 180 deg in sprite space
+    pp = dict(hold=None, eyes='open', mouth='grin' if push > 0.5 else 'smile', arm_l=PV.arm((-150, 0.6, 0.2), (-212, 0.92, 0.05), push), arm_r=PV.arm((-30, 0.6, 0.2), (-196, 0.92, 0.05), push),
+              legs=(-0.18, 0.18) if push > 0.3 else (0.0, 0.0))
+    ex = [([-27.6, 6, 7.0], tree), (seat + [0, 0, 0.4], draw_swing), ([px, B.YD, 8.3], lambda F: B.person(F, 'Soldier', pp, pusher, F.cam))]
+    c = cam(u, [-23.4, 5.4, 15.5], [-24.4, 5.0, 8], [-24.0, 5.2, 14.2], [-24.8, 5.0, 8], fov=(50, 48))
     return R(c, troops=[], extras=ex, focus=7.5, ap=0.4)
 
 
@@ -346,9 +405,9 @@ def s23(u, k, f, n):  # 74 men stepping together: column marching at camera, dol
     return R(c, troops=troops(fr, rio=(0, 2)), step=st, bounce=b, hide_chain=True, focus=4.5, ap=0.6)
 
 
-def s24(u, k, f, n):  # pushing at exactly the right moment: glow on every step, bounce grows
+def s24(u, k, f, n):  # pushing at exactly the right moment: glow on every step, bounce grows (v2: pull-out)
     t = t_of(f); fr = res_front(t); b = bounce_res(t, 0.4 + 0.35 * u)
-    c = cam(u, [-5, 7, 21], [0, 3.5, 0], [-1, 6, 18], [0, 3.5, 0], fov=(52, 50))
+    c = cam(u, [-1, 6, 17], [0, 3.5, 0], [-6, 7.5, 22], [0, 3.6, 0], fov=(50, 53))
     return R(c, troops=troops(fr, rio=(0, 2)), step=step_of(t), bounce=b, glow=((t - 44.82) / 0.82) % 1.0, focus=18, ap=0.2)
 
 
@@ -362,7 +421,8 @@ def s25(u, k, f, n):  # again and again, until something had to give
 
 def s26(u, k, f, n):  # that's called resonance: Rio to camera, glow behind
     B = M['B']; t = t_of(f); fr = res_front(49.3); b = bounce_res(t, 0.25)
-    rx = fr; pose = RIO(eyes=blink(k, 22, 'open'), mouth=talk(f), hold=None, arm_r=(35, 0.85, 0.15), arm_l=(-120, 0.7, 0.2), brows='up')
+    rx = fr; pose = RIO(eyes=blink(k, 22, 'open'), mouth=talk(f), hold=None, arm_r=PV.arm((-75, 0.55, 0.25), (35, 0.85, 0.15), ease(k / 6)), arm_l=(-120, 0.7, 0.2), brows='up',
+                        **PV.turn(k, 4, -0.35, 0.0))
     c = cam(u, [rx + 2.6, 4.7, 3.6], [rx, 4.35, 1.35], [rx + 2.0, 4.6, 3.0], [rx, 4.4, 1.35], fov=(46, 44))
     pf = lambda sd, pose_, cost: (dict(eyes='wide', mouth='small', hold='rifle', arm_r=(-75, 0.55, 0.25)), cost)
     return R(c, troops=troops(fr, rio=(0, 3)), bounce=b, rio_pose=pose, pose_fn=pf, glow=((t - 49.32) / 0.9) % 1.0, focus=3.0, ap=1.0)
@@ -396,9 +456,9 @@ def loose_pose(t):
     return pf
 
 
-def s28(u, k, f, n):  # break step: out of step, deck calm
+def s28(u, k, f, n):  # break step: out of step, deck calm (v2: side PAN with them)
     t = t_of(f); fr = -6 + 0.9 * (t - 52.4)
-    c = cam(u, [fr - 5, 5.6, 10.5], [fr - 4, 3.9, 0], [fr - 3, 5.2, 9.0], [fr - 3.5, 3.9, 0], fov=(54, 52))
+    c = cam(u, [fr - 4.5, 5.4, 10.0], [fr - 7, 3.9, 0], [fr - 3.5, 5.2, 9.5], [fr - 0.5, 3.9, 0], fov=(54, 52))
     return R(c, troops=loose(fr, t), pose_fn=loose_pose(t), rio_pose=dict(hold='rifle', arm_r=(-75, 0.55, 0.25), eyes='happy', mouth='smile'), focus=9, ap=0.3)
 
 
@@ -409,9 +469,13 @@ def sign_ex():
     B = M['B']; return [(SIGN, lambda F: (F.cast_shadow(*B.T_['sign'], SIGN, 2.3, sun=B.SHADOW_DIR, strength=0.4), F.billboard(*B.T_['sign'], SIGN, 2.3)))]
 
 
-def s29(u, k, f, n):  # London: the old warning sign (blank)
-    c = cam(u, [-12, 6.5, 14], [-19.2, 4.6, 3.6], [-16, 5.0, 9.5], [-19.2, 4.7, 3.6], fov=(52, 48))
-    return R(c, troops=[], extras=sign_ex(), focus=7, ap=0.4)
+def s29(u, k, f, n):  # London: stone ARCH bridge + the old blank warning sign; troops stroll past out of step (v2: merged)
+    t = t_of(f); fr = -20.5 + 0.9 * (t - 57.6); at, s_ = M['arch']
+    d = np.array([-0.57, 0, -0.82]); uu = np.array([0.82, 0, -0.57]); C0 = np.array(SIGN) + 13 * d
+    O = C0 - 8.0 * uu + np.array([0, 5.5, 0]); O[1] = 3.2 + 5.5
+    arch = (C0, lambda F: F.plane(at, O, uu * s_, np.array([0, -s_, 0])))
+    c = cam(u, [-12, 6.5, 14], [-19.2, 4.6, 3.6], [-16.4, 4.8, 7.8], [-19.2, 4.7, 3.3], fov=(52, 44))
+    return R(c, troops=loose(fr, t, 6, seed=5), pose_fn=loose_pose(t), extras=sign_ex() + [arch], focus=lerp(7, 4.6, ease(u)), ap=lerp(0.4, 0.6, ease(u)))
 
 
 def s30(u, k, f, n):  # telling troops to break step: they stroll past the sign
@@ -434,9 +498,9 @@ def s32(u, k, f, n):  # the bridge might start marching with you: it bounces, he
     t = t_of(f); x = rio_x(t); st = step_of(t, 0.4); a = min(0.7, 0.15 + 0.5 * (t - 61.58))
     b = bounce_res(t, a, per=0.8)
     if t < 62.55: pose = RIO(eyes=blink(k, 10, 'open'), mouth=talk(f), legs=(-0.14, 0.14) if st % 2 else (0.14, -0.14))
-    elif t < 63.25: pose = RIO(eyes='wide', mouth='O' if t < 62.95 else talk(f, 'small'), **PV.turn(k, int((62.8 - 61.58) * FPS), -0.3, 0.0))
+    elif t < 62.95: pose = RIO(eyes='wide', mouth='O', **PV.turn(k, int((62.62 - 61.58) * FPS), -0.3, 0.0))
     else: pose = RIO(eyes='open', mouth='smirk', brows='one_up', fx=('wink',))
-    c = cam(u, [x + 3.4, 4.8, 1.6], [x, 4.3, -0.5], [x + 1.9, 4.55, 1.3], [x, 4.4, -0.5], fov=(48, 44), shake=0.4 if 62.55 < t < 63.2 else 0, t=t, rb=b[0] * 0.5)
+    c = cam(u, [x + 3.4, 4.8, 1.6], [x, 4.3, -0.5], [x + 1.9, 4.55, 1.3], [x, 4.4, -0.5], fov=(48, 44), shake=0.4 if 62.55 < t < 62.95 else 0, t=t, rb=b[0] * 0.5)
     return R(c, troops=[dict(x=x, z=-0.5, row=0, rio=True)], rio_pose=pose, bounce=b, focus=3.5, ap=0.8)
 
 
@@ -445,13 +509,13 @@ SHOT_FN = {str(i + 1): fn for i, fn in enumerate((s1, s2, s3, s4, s5, s6, s7, s8
 
 
 def shots():
-    O = pd.read_csv(os.path.join(A, 'rio_clips/bridge_scene/shot_list_v1.csv'), dtype={'shot': str})
-    return [(r.shot, int(round(r.start_s * FPS)), int(round(r.end_s * FPS)), r.transition_out) for r in O.itertuples()]
+    O = pd.read_csv(os.path.join(A, 'rio_clips/bridge_scene/shot_list_v2.csv'), dtype={'fn': str})
+    return [(r.fn, int(round(r.start_s * FPS)), int(round(r.end_s * FPS)), r.transition_out) for r in O.itertuples()]
 
 
-TF = 9                                                 # half-length of a move / whip (18 frames, Ricks median)
+TF = 7                                                 # half-length of a move / whip (18 frames, Ricks median)
 CONTENT_DIR = {'up': (0, 1), 'down': (0, -1), 'right': (-1, 0), 'left': (1, 0)}
-WHIP_DIR = {'13': 'right', '14': 'down', '21': 'left', '22': 'right', '30': 'right'}
+WHIP_DIR = {'13': 'right', '22': 'right'}
 
 
 def whip_ctl(direction, mag):
@@ -460,7 +524,7 @@ def whip_ctl(direction, mag):
         if direction in ('up', 'down'): v = np.array([0, 1.0, 0]) * (1 if direction == 'up' else -1)
         else:
             rt = np.cross(np.array([0, 1.0, 0]), fw); rt /= np.linalg.norm(rt) + 1e-9; v = rt * (1 if direction == 'right' else -1)
-        return P, T + v * dist * 1.3 * mag, r, fv
+        return P, T + v * dist * 0.55 * mag, r, fv          # v2: smaller turn + motion blur (v1 swung into empty sky)
     return ctl
 
 
@@ -470,6 +534,16 @@ def in_trans(sh, f):
         tr = sh[i][3]; j = f - sh[i + 1][1]
         if tr in ('move', 'whip') and -TF <= j < TF: return i, tr, j
     return None
+
+
+def mblur(img, direction, a):
+    """Directional motion blur for whips: the smear keeps the colours of the shot itself."""
+    L = int(4 + 150 * a)
+    if L < 5: return img
+    kk = np.zeros((L, L), np.float32)
+    if direction in ('up', 'down'): kk[:, L // 2] = 1
+    else: kk[L // 2, :] = 1
+    return cv2.filter2D(img, -1, kk / kk.sum(), borderType=cv2.BORDER_REFLECT)
 
 
 def save(p, img): cv2.imwrite(p, cv2.cvtColor(img, cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 93])
@@ -499,6 +573,7 @@ def render_job(job):
             k = f - s0; n = s1 - s0
             try: img = SHOT_FN[who](min(max(k, 0), n - 1) / max(n - 1, 1), k, f, n)
             finally: CAMCTL[0] = None
+            if tr == 'whip': img = mblur(img, WHIP_DIR.get(name, 'right'), q * q if part == 'A' else (1 - q) ** 2)
         trim(); save(p, img); done += 1
     return job[0][0], done, time.time() - t0
 
@@ -551,9 +626,9 @@ SFX = [(0.35, 'creak', 0.5, 1.5), (0.6, 'bolt_snap', 0.45, 1.0), (1.75, 'splash'
        (8.5, 'horse_cart', 0.55, 2.8), (11.3, 'boots', 0.4, 2.0), (13.32, 'boots', 0.5, 0.35), (13.72, 'boots', 0.5, 0.35),
        (14.10, 'boots', 0.5, 0.35), (14.56, 'boots', 0.5, 0.35), (15.1, 'boots', 0.45, 2.9), (18.1, 'creak', 0.5, 1.6),
        (20.9, 'whistle', 0.55, 1.6), (22.45, 'boots', 0.6, 2.4), (23.2, 'creak', 0.55, 1.6), (25.72, 'bolt_snap', 0.8, 1.3),
-       (26.4, 'creak', 0.6, 1.4), (27.75, 'splash', 0.9, 3.0), (36.2, 'creak', 0.25, 1.8), (40.0, 'swing', 0.5, 3.0),
+       (26.4, 'creak', 0.6, 1.4), (27.75, 'splash', 0.9, 3.0), (36.2, 'creak', 0.25, 1.8), (40.0, 'swing', 0.5, 3.0), (25.62, 'creak', 0.5, 0.5),
        (43.12, 'boots', 0.45, 3.8), (46.0, 'creak', 0.55, 1.6), (47.6, 'creak', 0.65, 1.6), (52.5, 'boots', 0.18, 2.8),
-       (59.98, 'boots', 0.3, 1.5), (61.7, 'creak', 0.55, 1.4), (63.3, 'wink', 0.55, 0.7)]
+       (59.98, 'boots', 0.3, 1.5), (61.7, 'creak', 0.55, 1.4), (62.95, 'wink', 0.55, 0.5)]
 
 
 def load_sfx(name, n_max):
@@ -602,7 +677,7 @@ def main():
         for p, nk, dt in pool.imap_unordered(render_job, jobs):
             done += nk; print(f'{done}/{len(items)}  {os.path.basename(os.path.dirname(p))}  {dt:.0f}s  total {time.time() - t0:.0f}s', flush=True)
     if still or only: return
-    print(edit(sh, 'v1'))
+    print(edit(sh, 'v2'))
 
 
 if __name__ == '__main__':
