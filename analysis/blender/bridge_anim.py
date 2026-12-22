@@ -258,9 +258,10 @@ def s3(u, k, f, t):         # 1831: high crane down onto the intact bridge, the 
 
 def s4(u, k, f, t):         # Broughton, 5 years old: arc round the left tower, then tilt up the chain to the tower top
     e = ease(u); fr = -18.5 + 1.0 * (t - 5.28); rp = rio_pos(fr); up = ease((u - 0.35) / 0.65)       # v6: medium on Rio first, then tilt up the tower
-    cam = lerpv((rp[0] + 2.4, rp[1] + 1.9, rp[2] + 1.55), (rp[0] + 3.6, 3.4, rp[2] + 0.9), e)
+    cam = lerpv((rp[0] - 1.4, rp[1] + 2.5, rp[2] + 1.5), (rp[0] - 2.4, rp[1] + 4.6, rp[2] + 0.6), e)
     tgt = lerpv((rp[0], rp[1], rp[2] + 1.15), (-16, 0, 10.8), up)
-    return S(cam, tgt, lerp(28, 22, e), column(fr, t, rows=10, rio_pose=march(int(t / 0.41), eyes=blink(k, 22), mouth=talk(f, 'smile')), keep=clear_front(rp)))
+    keep = lambda x, y: not (x < rp[0] - 0.3 and y > 0.0 and x > rp[0] - 4.0)
+    return S(cam, tgt, lerp(28, 22, e), column(fr, t, rows=10, rio_pose=march(int(t / 0.41), eyes=blink(k, 22), mouth=talk(f, 'smile')), keep=keep))
 
 
 def s5(u, k, f, t):         # carts and horses: truck along with the cart
@@ -282,12 +283,12 @@ def s7(u, k, f, t):         # left, right, left, right: low ground-level close, 
 
 def s8(u, k, f, t):         # four men wide: crane up over the column
     e = ease(u); fr = -3.8 + 1.0 * (t - 15.08)
-    return S(lerpv((fr - 3.5, 3.0, 7.2), (fr - 5.0, 1.6, 10.5), e), (fr - 6, 0, 3.2), 28, column(fr, t))   # v6: closer, less water
+    return S(lerpv((fr - 2.0, 4.8, 6.4), (fr - 4.5, 4.2, 8.0), e), (fr - 6.5, 0, 3.5), 26, column(fr, t))   # v6: high 3/4, closer, less water
 
 
 def s9(u, k, f, t):         # the bridge starts to bounce: wide side view, pan along
     e = ease(u); d = bounce(t, lerp(0.12, 0.32, u)) * 1.3
-    return S(lerpv((-1, 9.0, 5.0), (3.5, 8.6, 4.9), e), lerpv((-1.5, 0, 4.1), (2.5, 0, 4.1), e), 26, column(4.0 + 1.0 * (t - 17.96), t, d=d), d=d, post=dict(creak=d))   # v6: closer
+    return S(lerpv((-1, 5.6, 4.4), (3.5, 5.4, 4.3), e), lerpv((-1.5, 0, 4.0), (2.5, 0, 4.0), e), 26, column(4.0 + 1.0 * (t - 17.96), t, d=d), d=d, post=dict(creak=d))   # v6: closer
 
 
 def front10(t): return -1.6
