@@ -542,7 +542,8 @@ def S28(sc, M, nol, st):        # they row up the shiny trail, waves roll undern
 def S29(sc, M, nol, st):        # they pull the last fisherman in; crew cheers; storm easing
     lifeboat(M, st, (0, 0, -0.1), (math.radians(4), 0, 0)); wreck(M, st, (6, 14, 0))
     ocean(M, nol, scale=1.6); cam = (2.8, -3.6, 1.9)
-    card('rio_pull', (0.5, 1.4, 0.25), 1.75, cam, nol); card('fisher2', (1.3, 1.7, 0.0), 1.55, cam, nol)
+    card('rio_pull', (0.5, 1.4, 0.25), 1.75, cam, nol); card('fisher2_swim', (1.35, 1.75, -0.05), 0.78, cam, nol)            # in the sea up to his chest, being hauled in
+    for k in range(3): add('torus', M['foam'], nol, major_radius=0.32 + 0.18 * k, minor_radius=0.05 - 0.012 * k, location=(1.35, 1.75, 0.02 - 0.03 * k))
     for nm, P in (('rower_cheer', (-0.4, 0.0, 0.25)), ('fisher1', (0.3, -1.0, 0.25)), ('rower_cheer', (-0.3, -2.0, 0.25))): card(nm, P, 1.65, cam, nol)
     camera(sc, cam, (0.4, 0.6, 1.3), 26, roll=3, focus=4, fstop=4)
     return dict(rain=0.3)
