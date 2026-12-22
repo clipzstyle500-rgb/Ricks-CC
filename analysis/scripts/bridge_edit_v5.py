@@ -120,8 +120,8 @@ def events():
     return E
 
 
-BEDS = [(0.0, 36.13, 'river', 0.16), (39.97, 55.4, 'river', 0.14), (36.13, 39.97, 'dusk_amb', 0.3), (55.4, 59.97, 'town', 0.25),
-        (59.97, 64.0, 'river', 0.14)]
+# Ambience beds (river/dusk/town hiss) removed on review: "Background noise clear". Only voice, music and action SFX stay.
+BEDS = []
 
 
 def audio(total):
@@ -158,5 +158,13 @@ def main():
     p.stdin.close(); p.wait(); print(OUT)
 
 
+def remux():
+    """Rebuild only the sound and put it on the existing video (no frame re-render)."""
+    sh = shots(); total = sh[-1][2] / FPS; wav = audio(total); tmp = os.path.join(SCR, 'remux.mp4')
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', OUT, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
+                    '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', tmp], check=True)
+    os.replace(tmp, OUT); print(OUT)
+
+
 if __name__ == '__main__':
-    main()
+    remux() if '--audio' in sys.argv else main()
