@@ -76,30 +76,69 @@ def stone_tex(s=0.04, Wd=8.0, Hh=10.0, col=(206, 196, 172), arch=None):
 
 
 def plank_tex(s=0.01, L=30.0, Wd=4.0):
-    w, h = int(L / s), int(Wd / s); im = rgba(w, h, (150, 104, 62, 255)); d = ImageDraw.Draw(im); r = np.random.default_rng(2)
-    pw = int(0.3 / s)
-    for x in range(0, w, pw):                                                   # planks laid across the deck
-        k = r.uniform(0.82, 1.1); d.rectangle([x, 0, x + pw - 3, h], fill=(int(150 * k), int(104 * k), int(62 * k), 255))
-        d.line([(x, 0), (x, h)], fill=(70, 46, 26, 255), width=4)
-    for z in (0.1, 0.5, 0.9): d.line([(0, int(h * z)), (w, int(h * z))], fill=(110, 76, 44, 255), width=3)   # nail lines
-    return _t(im, 0.06, 3), s
+    """v2 deck: planks across the deck with grain, knots, gaps, nail heads, a worn walking path and iron edge strips."""
+    w, h = int(L / s), int(Wd / s); r = np.random.default_rng(2)
+    img = np.zeros((h, w, 3), np.float32); pw = int(0.3 / s)
+    for x in range(0, w, pw):
+        k = r.uniform(0.8, 1.12); base = np.array([152, 104, 62]) * k * np.array([1, r.uniform(0.95, 1.05), r.uniform(0.9, 1.08)])
+        img[:, x:x + pw] = base
+        for g in range(7):                                                                  # grain along the plank
+            gx = x + r.uniform(6, pw - 6); amp = r.uniform(2, 6); ph = r.uniform(0, 6.28)
+            ys = np.arange(h); xs = (gx + amp * np.sin(ys / r.uniform(30, 80) + ph)).astype(int).clip(x, x + pw - 1)
+            img[ys, xs] *= 0.82; img[ys, (xs + 1).clip(0, w - 1)] *= 0.9
+        if r.random() < 0.35:                                                               # knot
+            ky, kx = int(r.uniform(40, h - 40)), int(x + r.uniform(8, pw - 8))
+            cv2.ellipse(img, (kx, ky), (6, 11), 0, 0, 360, tuple(float(v) for v in base * 0.55), -1); cv2.ellipse(img, (kx, ky), (10, 17), 0, 0, 360, tuple(float(v) for v in base * 0.75), 2)
+        img[:, x:x + 3] = (62, 40, 24); img[:, x + 3:x + 6] *= 1.12                          # gap + lit edge
+        if r.random() < 0.25: img[int(r.uniform(0, h - 40)):, x + pw - 3:x + pw] = (62, 40, 24)   # plank end butt joint
+    yy = np.arange(h)[:, None]; wear = np.exp(-((yy - h / 2) / (h * 0.22)) ** 2); img *= 1 + 0.12 * wear[..., None]     # worn walking path
+    img *= (0.92 + 0.1 * noise(h, w, 30, 4))[..., None]
+    for z in (0.16, 0.84):                                                                  # nail lines over the stringers
+        y = int(h * z)
+        for x in range(0, w, pw): 
+            for xx in (x + pw // 3, x + 2 * pw // 3): cv2.circle(img, (xx, y), 4, (60, 58, 60), -1); cv2.circle(img, (xx - 1, y - 1), 1, (170, 170, 175), -1)
+    eb = int(0.12 / s)                                                                      # iron edge strips with rivets
+    for y0 in (0, h - eb):
+        img[y0:y0 + eb] = (66, 70, 80); img[y0:y0 + 3] = (110, 116, 128); img[y0 + eb - 3:y0 + eb] = (30, 30, 36)
+        for x in range(20, w, int(0.25 / s)): cv2.circle(img, (x, y0 + eb // 2), 4, (40, 42, 48), -1); cv2.circle(img, (x - 1, y0 + eb // 2 - 1), 2, (140, 146, 156), -1)
+    im = np.dstack([img.clip(0, 255), np.full((h, w), 255.0)]).astype(np.uint8)
+    return _t(Image.fromarray(im), 0.04, 3), s
 
 
 def rail_tex(s=0.01, L=30.0, Hh=1.15):
-    """Iron railing: top + bottom bars, thin uprights; see-through."""
-    w, h = int(L / s), int(Hh / s); im = rgba(w, h); d = ImageDraw.Draw(im); C = (48, 52, 58, 255)
-    d.rectangle([0, 0, w, int(0.07 / s)], fill=C); d.rectangle([0, h - int(0.06 / s), w, h], fill=C); d.rectangle([0, int(0.55 / s), w, int(0.59 / s)], fill=C)
-    for x in range(0, w, int(0.3 / s)): d.rectangle([x, 0, x + int(0.035 / s), h], fill=C)
-    for x in range(0, w, int(3.0 / s)): d.rectangle([x - int(0.05 / s), 0, x + int(0.07 / s), h], fill=C)   # posts
+    """v2 Victorian iron railing: thick top rail with a shine, uprights, an X-brace band, posts with knobs; see-through."""
+    w, h = int(L / s), int(Hh / s); im = rgba(w, h); d = ImageDraw.Draw(im); C = (48, 52, 58, 255); Hi = (112, 118, 130, 255)
+    d.rectangle([0, 0, w, int(0.08 / s)], fill=C); d.line([(0, 3), (w, 3)], fill=Hi, width=3)
+    d.rectangle([0, h - int(0.06 / s), w, h], fill=C)
+    b0, b1 = int(0.72 / s), int(0.76 / s); d.rectangle([0, b0, w, b1], fill=C); d.rectangle([0, int(0.18 / s), w, int(0.21 / s)], fill=C)
+    for x in range(0, w, int(0.15 / s)): d.rectangle([x, 0, x + int(0.025 / s), int(0.2 / s)], fill=C)      # short balusters under the top rail
+    for x in range(0, w, int(0.3 / s)): d.rectangle([x, int(0.2 / s), x + int(0.03 / s), h], fill=C)
+    step = int(0.3 / s)
+    for x in range(0, w, step):                                                                          # X braces in the lower band
+        d.line([(x, b1), (x + step, h - int(0.06 / s))], fill=C, width=5); d.line([(x + step, b1), (x, h - int(0.06 / s))], fill=C, width=5)
+        d.ellipse([x + step // 2 - 9, (b1 + h) // 2 - 9, x + step // 2 + 9, (b1 + h) // 2 + 9], outline=C, width=5)
+    for x in range(0, w, int(0.3 / s)): d.ellipse([x - 7, int(0.4 / s) - 7, x + 7 + 3, int(0.4 / s) + 7], fill=C)   # little knobs mid-height
+    for x in range(0, w, int(3.0 / s)):
+        d.rectangle([x - int(0.06 / s), 0, x + int(0.08 / s), h], fill=C); d.line([(x - int(0.04 / s), 0), (x - int(0.04 / s), h)], fill=Hi, width=3)
     return Tex(np.asarray(im)), s
 
 
 def fascia_tex(s=0.01, L=30.0, Hh=0.5):
-    w, h = int(L / s), int(Hh / s); im = rgba(w, h, (96, 66, 40, 255)); d = ImageDraw.Draw(im)
-    d.rectangle([0, 0, w, int(0.08 / s)], fill=(70, 74, 82, 255))                         # iron edge
-    for x in range(0, w, int(1.5 / s)): d.ellipse([x - 6, h // 2 - 6, x + 6, h // 2 + 6], fill=(60, 60, 64, 255))   # bolts
-    d.rectangle([0, 0, w - 1, h - 1], outline=(30, 22, 16, 255), width=4)
-    return _t(im, 0.04, 6), s
+    """v2 edge girder: riveted iron plate with flanges, stiffeners every 1.5 m and plate seams."""
+    w, h = int(L / s), int(Hh / s); img = np.zeros((h, w, 3), np.float32); img[:] = (74, 78, 90)
+    img *= (0.92 + 0.12 * noise(h, w, 25, 9))[..., None]
+    fl = int(0.07 / s)
+    img[:fl] = (98, 104, 118); img[:3] = (150, 156, 168); img[fl - 3:fl] = (34, 34, 40)
+    img[h - fl:] = (60, 63, 74); img[h - 3:] = (26, 26, 30)
+    def rivet(x, y): cv2.circle(img, (x, y), 5, (40, 42, 50), -1); cv2.circle(img, (x - 1, y - 1), 3, (150, 156, 168), -1)
+    for x in range(10, w, int(0.12 / s)): rivet(x, fl // 2); rivet(x, h - fl // 2)
+    for x in range(0, w, int(1.5 / s)):
+        cv2.rectangle(img, (x - 10, fl), (x + 10, h - fl), (90, 96, 110), -1); cv2.line(img, (x + 10, fl), (x + 10, h - fl), (36, 36, 44), 3)
+        for y in range(fl + 14, h - fl, 22): rivet(x, y)
+    for x in range(int(0.75 / s), w, int(3.0 / s)): cv2.line(img, (x, fl), (x, h - fl), (36, 36, 44), 3)       # plate seams
+    img[:, :] = img; im = np.dstack([img.clip(0, 255), np.full((h, w), 255.0)]).astype(np.uint8); im = Image.fromarray(im)
+    ImageDraw.Draw(im).rectangle([0, 0, w - 1, h - 1], outline=(24, 22, 26, 255), width=4)
+    return _t(im, 0.03, 6), s
 
 
 def chain_tex(n_links=6):
@@ -187,33 +226,77 @@ def droplet():
 
 
 def horse_cart(k=0):
-    """Side view (facing +x): brown horse pulling a two-wheel farm cart. Plain wood, no writing. k = leg frame."""
-    im = rgba(2600, 1300); d = ImageDraw.Draw(im); OL = (34, 24, 20, 255); B = (140, 88, 52, 255); Bd = (104, 64, 38, 255)
-    # cart (left)
-    d.rectangle([80, 520, 1100, 840], fill=(168, 118, 70, 255), outline=OL, width=14)
-    for x in range(180, 1100, 160): d.line([(x, 530), (x, 830)], fill=(120, 80, 46, 255), width=10)
-    d.rectangle([60, 470, 1120, 530], fill=(130, 88, 52, 255), outline=OL, width=12)
-    for cx in (380, 820):
-        d.ellipse([cx - 230, 820 - 230, cx + 230, 820 + 230], fill=(120, 80, 46, 255), outline=OL, width=16); d.ellipse([cx - 175, 645, cx + 175, 995], fill=(0, 0, 0, 0))
-        for q in range(8):
-            a = q * math.pi / 4 + k * 0.4; d.line([(cx, 820), (cx + 190 * math.cos(a), 820 + 190 * math.sin(a))], fill=(96, 62, 36, 255), width=18)
-        d.ellipse([cx - 230, 590, cx + 230, 1050], outline=OL, width=16); d.ellipse([cx - 40, 780, cx + 40, 860], fill=(60, 60, 64, 255), outline=OL, width=8)
-    d.line([(1100, 700), (1560, 690)], fill=(110, 74, 44, 255), width=30)                 # shafts
-    # horse (right)
-    legs = ((1520, 1880), (1700, 2060)) if k == 0 else ((1580, 1960), (1640, 1990))
-    for i, (a_, b_) in enumerate(legs):
-        for x, sw in ((a_, -1), (b_, 1)):
-            off = (40 if k == 0 else -40) * sw * (1 if i == 0 else -1)
-            d.line([(x, 700), (x + off, 1180)], fill=Bd if i == 0 else B, width=70); d.rectangle([x + off - 42, 1170, x + off + 42, 1230], fill=OL)
-    d.ellipse([1430, 480, 2140, 820], fill=B, outline=OL, width=14)
-    d.polygon([(2000, 560), (2120, 520), (2260, 240), (2180, 200), (2060, 360), (1980, 480)], fill=B, outline=OL)
-    d.polygon([(2180, 190), (2420, 300), (2440, 380), (2380, 410), (2200, 330)], fill=B, outline=OL)
-    d.polygon([(2160, 180), (2200, 100), (2230, 190)], fill=B, outline=OL)               # ear
-    d.ellipse([2250, 240, 2290, 280], fill=OL); d.ellipse([2410, 340, 2430, 360], fill=OL)
-    for q in range(6): d.line([(2170 - q * 30, 210 + q * 45), (2120 - q * 30, 250 + q * 45)], fill=(60, 36, 24, 255), width=26)   # mane
-    d.line([(1440, 560), (1360, 760)], fill=(60, 36, 24, 255), width=44)                  # tail
-    d.line([(1560, 690), (1700, 560)], fill=(70, 46, 30, 255), width=16)                  # harness
-    return spr(im)
+    """v2 side view (facing +x): cartoon horse with real legs (knees, hooves), curved neck, big eye, blaze, mane, collar,
+    pulling a farm cart loaded with hay. Thick outlines, flat colour + one shade. No writing. k = walk frame."""
+    Wd, Ht = 2600, 1300; can = np.zeros((Ht, Wd, 4), np.uint8); OLW = 13
+    def part(draw, col, outline=True):
+        m = np.zeros((Ht, Wd), np.uint8); draw(m)
+        if outline:
+            ring = cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * OLW + 1, 2 * OLW + 1))) > 0
+            can[ring] = (30, 22, 20, 255)
+        can[m > 0] = tuple(col) + (255,)
+    def leg(hip, knee, hoof, wdt, col):
+        def dr(m):
+            cv2.line(m, hip, knee, 255, wdt); cv2.line(m, knee, hoof, 255, int(wdt * 0.8)); cv2.circle(m, knee, int(wdt * 0.5), 255, -1)
+        part(dr, col)
+        part(lambda m: cv2.rectangle(m, (hoof[0] - 38, hoof[1] - 10), (hoof[0] + 42, hoof[1] + 48), 255, -1), (54, 40, 34))
+    BR, BRd, BRl, MANE = (150, 92, 52), (112, 66, 36), (186, 128, 80), (64, 38, 24)
+    G = 1235                                                                           # ground line (hoof bottoms)
+    # walk frames: (hip, knee, hoof) for far-front, far-back, near-front, near-back
+    if k == 0: L_ = [((1960, 760), (2010, 980), (1990, G - 48)), ((1560, 760), (1500, 990), (1540, G - 48)),
+                     ((2040, 760), (2110, 960), (2160, G - 48)), ((1640, 760), (1660, 1000), (1600, G - 48))]
+    else:      L_ = [((1960, 760), (2060, 960), (2120, G - 48)), ((1560, 760), (1560, 1000), (1480, G - 48)),
+                     ((2040, 760), (2030, 990), (2020, G - 48)), ((1640, 760), (1590, 990), (1660, G - 48))]
+    # ---- cart (behind the horse)
+    part(lambda m: cv2.line(m, (1080, 760), (1720, 700), 255, 30), (110, 74, 44))                        # shaft
+    hay = lambda m: [cv2.circle(m, (x, 470 + int(30 * math.sin(x / 70))), 120, 255, -1) for x in range(220, 1020, 90)]
+    part(hay, (226, 190, 96))
+    for q in range(40):                                                                                   # straw strokes
+        r_ = np.random.default_rng(q); x0 = int(r_.uniform(180, 1040)); y0 = int(r_.uniform(380, 540))
+        cv2.line(can, (x0, y0), (x0 + int(r_.uniform(-50, 50)), y0 - int(r_.uniform(20, 60))), (176, 140, 60, 255), 6)
+    part(lambda m: cv2.rectangle(m, (80, 520), (1100, 850), 255, -1), (172, 120, 70))
+    for y in (600, 690, 770): cv2.line(can, (95, y), (1085, y), (128, 86, 48, 255), 8)                  # side planks
+    for x in (90, 590, 1090): cv2.rectangle(can, (x - 14, 520), (x + 14, 850), (120, 80, 44, 255), -1)
+    for x in range(110, 1090, 110): cv2.circle(can, (x, 560), 7, (70, 70, 76, 255), -1)
+    part(lambda m: cv2.rectangle(m, (60, 480), (1120, 530), 255, -1), (136, 92, 54))
+    for cx in (360, 840):                                                                                # wheels
+        cy = 900; part(lambda m: cv2.circle(m, (cx, cy), 250, 255, 44), (64, 66, 72))
+        cv2.circle(can, (cx, cy), 222, (124, 82, 46, 255), 26)
+        for q in range(10):
+            a = q * math.pi / 5 + k * 0.3; cv2.line(can, (cx, cy), (int(cx + 205 * math.cos(a)), int(cy + 205 * math.sin(a))), (112, 72, 40, 255), 20)
+        part(lambda m: cv2.circle(m, (cx, cy), 46, 255, -1), (80, 80, 88)); cv2.circle(can, (cx - 10, cy - 12), 12, (170, 170, 178, 255), -1)
+    # ---- horse
+    leg(*L_[0], 70, BRd); leg(*L_[1], 74, BRd)
+    tail = np.array([[1430, 560], [1360, 640], [1330, 780], [1350, 900], [1300, 860], [1290, 720], [1330, 590]], np.int32)
+    part(lambda m: cv2.fillPoly(m, [tail], 255), MANE)
+    def body(m):
+        cv2.ellipse(m, (1790, 640), (370, 175), 0, 0, 360, 255, -1); cv2.circle(m, (2060, 610), 160, 255, -1); cv2.circle(m, (1520, 620), 165, 255, -1)
+    part(body, BR)
+    cv2.ellipse(can, (1800, 740), (300, 55), 0, 0, 360, BRl + (255,), -1)                                  # belly light
+    cv2.ellipse(can, (1760, 520), (320, 40), 0, 0, 360, (172, 112, 66, 255), -1)                           # back shine
+    leg(*L_[2], 74, BR); leg(*L_[3], 78, BR)
+    neck = np.array([[1990, 520], [2110, 300], [2210, 200], [2300, 240], [2250, 420], [2170, 640], [2040, 680]], np.int32)
+    part(lambda m: cv2.fillPoly(m, [neck], 255), BR)
+    def head(m):
+        cv2.ellipse(m, (2280, 250), (110, 95), -20, 0, 360, 255, -1)
+        hp = np.array([[2220, 190], [2420, 290], [2470, 360], [2440, 420], [2340, 400], [2210, 320]], np.int32); cv2.fillPoly(m, [hp], 255)
+    part(head, BR)
+    part(lambda m: cv2.ellipse(m, (2425, 375), (62, 52), 20, 0, 360, 255, -1), (214, 168, 128))           # muzzle
+    blaze = np.array([[2270, 175], [2310, 185], [2420, 330], [2395, 345]], np.int32); cv2.fillPoly(can, [blaze], (246, 240, 230, 255))
+    cv2.circle(can, (2440, 360), 10, (40, 26, 20, 255), -1); cv2.line(can, (2400, 405), (2452, 400), (40, 26, 20, 255), 6)
+    part(lambda m: cv2.circle(m, (2290, 245), 38, 255, -1), (255, 255, 255)); cv2.circle(can, (2302, 250), 19, (20, 16, 16, 255), -1)
+    cv2.circle(can, (2296, 242), 6, (255, 255, 255, 255), -1)
+    for ex_, col in ((2220, BRd), (2250, BR)):                                                             # ears
+        ear = np.array([[ex_ - 30, 175], [ex_ - 5, 70], [ex_ + 30, 170]], np.int32); part(lambda m, ear=ear: cv2.fillPoly(m, [ear], 255), col)
+    for q in range(7):                                                                                     # mane tufts along the neck
+        cx, cy = 2210 - q * 38, 205 + q * 62
+        part(lambda m, cx=cx, cy=cy: cv2.ellipse(m, (cx, cy), (55, 34), -50, 0, 360, 255, -1), MANE)
+    part(lambda m: cv2.ellipse(m, (2265, 150), (40, 26), 30, 0, 360, 255, -1), MANE)                      # forelock
+    part(lambda m: cv2.ellipse(m, (2080, 545), (52, 140), -28, 0, 360, 255, -1), (96, 60, 38))           # leather collar
+    cv2.ellipse(can, (2070, 540), (16, 110), -28, 0, 360, (150, 104, 66, 255), -1)
+    cv2.circle(can, (2120, 600), 16, (220, 180, 80, 255), -1)
+    cv2.line(can, (2050, 640), (1720, 700), (70, 46, 30, 255), 18); cv2.line(can, (1840, 520), (1840, 800), (70, 46, 30, 255), 22)   # traces + girth strap
+    return spr(Image.fromarray(can))
 
 
 def swing_seat():
