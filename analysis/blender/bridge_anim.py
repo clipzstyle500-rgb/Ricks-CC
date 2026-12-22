@@ -519,13 +519,16 @@ def apply_state(sc, s):
 
 
 def main():
-    a = sys.argv[1:]; test = '--test' in a; a = [x for x in a if x != '--test']; which = a[0]; only = set(a[1:])
+    a = sys.argv[1:]; test = '--test' in a; a = [x for x in a if x != '--test']; rng = None
+    if '--frames' in a: i = a.index('--frames'); rng = (int(a[i + 1]), int(a[i + 2])); a = a[:i] + a[i + 3:]
+    which = a[0]; only = set(a[1:])
     sh = shots(); todo = [s for s in sh if set_of(s[0]) == which and (not only or s[0] in only)]
     global FR
     if test:                                                    # 3 stills per shot (start / middle / end)
         FR = FR + '_test'; os.makedirs(FR, exist_ok=True)
         frames = sorted({f for s in todo for f in (s[1] + 2, (s[1] + s[2]) // 2, s[2] - 3)})
     else: frames = [f for s in todo for f in range(s[1], s[2])]
+    if rng: frames = [f for f in frames if rng[0] <= f < rng[1]]
     frames = [f for f in frames if not os.path.exists(os.path.join(FR, f'{f:04d}.png'))]
     if not frames: print('nothing to do'); return
     sc = build_set(which); t0 = time.time(); meta = {}
