@@ -34,7 +34,7 @@ def mats():
         port=flat('port', (1.0, 0.75, 0.35), 0.3, emit=4.0), smoke=flat('smoke', (0.08, 0.08, 0.1), 0.95),
         rock=flat('rock', (0.12, 0.12, 0.15), 0.9), foam=flat('foam', (0.9, 0.93, 1.0), 0.6, emit=0.15),
         wreck=flat('wreck', (0.5, 0.18, 0.12), 0.7), sail=flat('sail', (0.82, 0.78, 0.68), 0.9),
-        slick=flat('slick', (0.35, 0.45, 0.6), 0.02, metal=0.6), moon=flat('moon', (1.0, 0.97, 0.88), 0.5, emit=12.0),
+        slick=flat('slick', (0.55, 0.78, 0.95), 0.02, emit=0.12, metal=0.5), lane=flat('lane', (0.72, 0.84, 1.0), 0.02, emit=0.45, metal=0.8), moon=flat('moon', (1.0, 0.97, 0.88), 0.5, emit=12.0),
         grass=ramp_mat('grass', 'Object', 'X', [(0.0, (0.2, 0.42, 0.08)), (0.5, (0.28, 0.55, 0.1))], scale=0.6, noise=0.5, rough=0.9),
         pond=flat('pond', (0.1, 0.35, 0.5), 0.08), leaf=flat('leaf', (0.16, 0.5, 0.12), 0.8), bark=flat('bark', (0.3, 0.18, 0.08), 0.9),
         path=flat('path', (0.62, 0.52, 0.38), 0.9), can=flat('can', (0.2, 0.42, 0.3), 0.4, metal=0.4), shed=flat('shed', (0.55, 0.32, 0.18), 0.8),
@@ -106,7 +106,7 @@ def lifeboat(M, coll, loc=(0, 0, 0), rot=(0, 0, 0), bags=(True, True), lantern=T
     return parent_all(objs, 'lifeboat_rig', loc, rot)
 
 
-def yacht(M, coll, loc, rot, sink=0.0):
+def yacht(M, coll, loc, rot, sink=0.0, smoke=True):
     objs = hull(M, coll, 26.0, 2.6, 1.6, 2.0, [(-1.6, -0.6, M['black']), (-0.6, 1.25, M['white']), (1.25, 1.45, M['gold']), (1.45, 2.0, M['white'])], 'yacht', deck=1.7)
     d = add('cube', M['varnish'], coll, size=1, location=(0, -1.0, 2.6)); d.scale = (3.0, 9.0, 1.8); objs.append(d)
     for y in range(-5, 4, 1):
@@ -115,7 +115,7 @@ def yacht(M, coll, loc, rot, sink=0.0):
     objs.append(add('cylinder', M['black'], coll, vertices=20, radius=0.78, depth=0.6, location=(0, 0.85, 7.7), rotation=(math.radians(-8), 0, 0)))
     for y in (-9.0, 8.0): objs.append(add('cylinder', M['varnish'], coll, vertices=8, radius=0.12, depth=12, location=(0, y, 7.5)))
     objs.append(rope([(0, -9, 13.4), (0, 8, 13.4)], 0.03, M['rope'])); link(objs[-1], coll)
-    for k in range(9):                                                                  # smoke puffs streaming back
+    for k in range(9 if smoke else 0):                                                  # smoke puffs streaming back
         objs.append(add('ico_sphere', M['smoke'], coll, subdivisions=2, radius=0.9 + 0.35 * k, location=(0.3 * k, 1.5 - 2.2 * k, 8.6 + 0.7 * k)))
     if sink:
         for k in range(10): objs.append(add('ico_sphere', M['foam'], coll, subdivisions=2, radius=0.5 + 0.2 * (k % 3), location=(1.8 * math.cos(k), -6 + 1.4 * k, 0.6)))
@@ -137,7 +137,7 @@ def wreck(M, coll, loc, breaker=0.0):
     return parent_all(objs, 'wreck_rig', loc, (0, 0, 0))
 
 
-def ocean(M, coll, choppy=1.4, scale=2.6, lane=None, z=-0.3, day=False):
+def ocean(M, coll, choppy=1.2, scale=1.5, lane=None, z=-0.9, day=False):
     bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 0, z)); o = bpy.context.object
     oc = o.modifiers.new('ocean', 'OCEAN'); oc.geometry_mode = 'GENERATE'; oc.size = 1; oc.spatial_size = 60; oc.repeat_x = 8; oc.repeat_y = 8
     oc.resolution = 12; oc.wave_scale = scale; oc.choppiness = choppy; oc.wind_velocity = 14; oc.time = 5.0; oc.use_foam = True; oc.foam_layer_name = 'foam'
@@ -147,15 +147,15 @@ def ocean(M, coll, choppy=1.4, scale=2.6, lane=None, z=-0.3, day=False):
     nt.links.new(tc.outputs['Object'], nz.inputs['Vector'])
     r = nt.nodes.new('ShaderNodeValToRGB'); e = r.color_ramp.elements
     if day: e[0].position, e[0].color = 0.4, (0.02, 0.2, 0.45, 1); e[1].position, e[1].color = 0.7, (0.1, 0.45, 0.8, 1)
-    else: e[0].position, e[0].color = 0.4, (0.005, 0.03, 0.12, 1); e[1].position, e[1].color = 0.72, (0.04, 0.2, 0.45, 1)
+    else: e[0].position, e[0].color = 0.35, (0.02, 0.09, 0.42, 1); e[1].position, e[1].color = 0.68, (0.08, 0.3, 0.9, 1)
     e2 = e.new(0.8); e2.color = (0.75, 0.82, 0.95, 1); nt.links.new(nz.outputs['Fac'], r.inputs['Fac'])
     at = nt.nodes.new('ShaderNodeAttribute'); at.attribute_name = 'foam'; mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'
     nt.links.new(at.outputs['Fac'], mx.inputs['Factor']); nt.links.new(r.outputs['Color'], mx.inputs[6]); mx.inputs[7].default_value = (0.85, 0.9, 1.0, 1)
-    nt.links.new(mx.outputs[2], P.inputs['Base Color'])
+    nt.links.new(mx.outputs[2], P.inputs['Base Color']); nt.links.new(mx.outputs[2], P.inputs['Emission Color']); P.inputs['Emission Strength'].default_value = 0.0 if day else 0.35
     if lane:                                                                             # glassy oil lane lying over the waves
         x0, x1, y0, y1 = lane
         bpy.ops.mesh.primitive_plane_add(size=1, location=((x0 + x1) / 2, (y0 + y1) / 2, z + scale * 0.45)); s = bpy.context.object
-        s.scale = (x1 - x0, y1 - y0, 1); s.data.materials.append(M['slick']); link(s, coll)
+        s.scale = (x1 - x0, y1 - y0, 1); s.data.materials.append(M['lane']); link(s, coll)
     return o
 
 
@@ -164,8 +164,8 @@ def world(sc, kind='storm', strength=1.0):
     tc = nt.nodes.new('ShaderNodeTexCoord'); sep = nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(tc.outputs['Generated'], sep.inputs[0])
     r = nt.nodes.new('ShaderNodeValToRGB'); el = r.color_ramp.elements
     if kind == 'storm':
-        el[0].position, el[0].color = 0.0, (0.06, 0.07, 0.16, 1); el[1].position, el[1].color = 0.3, (0.01, 0.015, 0.06, 1)
-        e = el.new(0.05); e.color = (0.18, 0.16, 0.32, 1)
+        el[0].position, el[0].color = 0.0, (0.25, 0.35, 0.85, 1); el[1].position, el[1].color = 0.35, (0.03, 0.07, 0.35, 1)
+        e = el.new(0.06); e.color = (0.12, 0.2, 0.65, 1)
     elif kind == 'day':
         el[0].position, el[0].color = 0.0, (0.75, 0.86, 0.98, 1); el[1].position, el[1].color = 0.35, (0.12, 0.38, 0.85, 1)
     else:                                                                                # dawn
@@ -177,11 +177,17 @@ def world(sc, kind='storm', strength=1.0):
     cr = nt.nodes.new('ShaderNodeValToRGB'); c = cr.color_ramp.elements; c[0].position, c[0].color = 0.52, (0, 0, 0, 1); c[1].position, c[1].color = 0.62, (1, 1, 1, 1)
     nt.links.new(nz.outputs['Fac'], cr.inputs['Fac'])
     mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; nt.links.new(cr.outputs['Color'], mx.inputs['Factor']); nt.links.new(r.outputs['Color'], mx.inputs[6])
-    mx.inputs[7].default_value = {'storm': (0.1, 0.1, 0.17, 1), 'day': (0.95, 0.96, 1.0, 1), 'dawn': (1.0, 0.8, 0.72, 1)}[kind]
+    mx.inputs[7].default_value = {'storm': (0.2, 0.28, 0.6, 1), 'day': (0.95, 0.96, 1.0, 1), 'dawn': (1.0, 0.8, 0.72, 1)}[kind]
     mx.inputs['Factor'].default_value = 0.0
     fac = nt.nodes.new('ShaderNodeMath'); fac.operation = 'MULTIPLY'; fac.inputs[1].default_value = 0.8 if kind != 'storm' else 0.6
     nt.links.new(cr.outputs['Color'], fac.inputs[0]); nt.links.new(fac.outputs[0], mx.inputs['Factor'])
     nt.links.new(mx.outputs[2], bg.inputs['Color']); bg.inputs['Strength'].default_value = strength
+
+
+def on(rig_loc, rig_rot, off):
+    """World position of a point given in a rig's own coordinates."""
+    from mathutils import Euler
+    return tuple(Vector(rig_loc) + Euler(rig_rot).to_matrix() @ Vector(off))
 
 
 def card(name, P, h, cam, coll, flip=False):
@@ -213,7 +219,7 @@ def base(kind='storm', world_strength=1.0):
     set_ = bpy.data.collections.new('set'); sc.collection.children.link(set_)
     world(sc, kind, world_strength); lines(sc, nol)
     if kind == 'storm':
-        bpy.ops.object.light_add(type='SUN', rotation=(math.radians(60), 0, math.radians(150))); s = bpy.context.object.data; s.energy = 1.6; s.color = (0.6, 0.7, 1.0); s.angle = math.radians(3)
+        bpy.ops.object.light_add(type='SUN', rotation=(math.radians(60), 0, math.radians(150))); s = bpy.context.object.data; s.energy = 3.2; s.color = (0.7, 0.8, 1.0); s.angle = math.radians(3)
         add('uv_sphere', M['moon'], nol, radius=14, location=(-120, 420, 150))
     elif kind == 'day':
         bpy.ops.object.light_add(type='SUN', rotation=(math.radians(55), 0, math.radians(-35))); s = bpy.context.object.data; s.energy = 4.5; s.color = (1.0, 0.94, 0.82); s.angle = math.radians(3)
@@ -234,13 +240,13 @@ def S01(sc, M, nol, st):        # hook: lightning flash, Rio's face big, knife +
     return dict(flash=1.0, rain=1.0)
 
 
-def S03(sc, M, nol, st):        # Rio ties the bag over the side, rowers behind (waist-up)
+def S03(sc, M, nol, st):        # Rio ties the bag over the side: high angle down onto the boat (Ricks deck shots look down)
     lifeboat(M, st, (0, 0, -0.1), (math.radians(-3), math.radians(4), 0), bags=(True, False))
-    ocean(M, nol); cam = (2.6, 0.2, 1.9)
+    ocean(M, nol); cam = (2.9, 0.2, 3.6)
     card('rio_tie', (0.55, 2.2, 0.25), 1.75, cam, nol)
     for nm, P in (('rower_row', (-0.5, 0.2, 0.25)), ('rower_row2', (0.45, -0.9, 0.25)), ('rower_row', (-0.4, -2.0, 0.25))): card(nm, P, 1.65, cam, nol)
-    camera(sc, cam, (0.4, 1.6, 1.2), 26, roll=4, focus=1.9, fstop=4)
-    return dict(rain=1.0)
+    camera(sc, cam, (0.5, 1.9, 0.7), 24, roll=4, focus=3.2, fstop=4)
+    return dict(rain=0.7)
 
 
 def S04(sc, M, nol, st):        # wreck on the rocks, six fishermen, breaker crashing
@@ -261,41 +267,42 @@ def S06(sc, M, nol, st):        # lifeboat captain screaming, pointing at the wr
     return dict(rain=1.0)
 
 
-def S09(sc, M, nol, st):        # steam yacht roars past, huge, lifeboat in its wake
-    yacht(M, st, (9, 18, 0.2), (0, 0, math.radians(-12))); lifeboat(M, st, (-1.5, 2, -0.1), (math.radians(-6), math.radians(6), 0))
-    ocean(M, nol); cam = (-4.5, -6.5, 1.6)
-    card('yacht_laugh', (7.6, 14.0, 1.7), 1.8, cam, nol)
-    card('rio_calm', (-1.2, 2.5, 0.15), 1.75, cam, nol); card('rower_scared', (-1.8, 1.2, 0.15), 1.65, cam, nol)
-    camera(sc, cam, (4.0, 14.0, 3.5), 22, roll=-5, focus=12, fstop=8)
-    return dict(rain=1.0)
+def S09(sc, M, nol, st):        # the shiny steam yacht cuts right past: whole ship side-on, lifeboat small in front
+    L, Rr = (6, 34, 0.0), (0, 0, math.radians(-78)); yacht(M, st, L, Rr)
+    lifeboat(M, st, (-1.2, 4, -0.1), (math.radians(-6), math.radians(6), math.radians(20)))
+    ocean(M, nol); cam = (-3.0, -5.0, 2.4)
+    card('yacht_laugh', on(L, Rr, (1.2, 6.0, 1.7)), 1.8, cam, nol)
+    card('rio_calm', (-1.0, 4.6, 0.15), 1.75, cam, nol); card('rower_scared', (-1.5, 3.2, 0.15), 1.65, cam, nol)
+    camera(sc, cam, (3.0, 30.0, 4.5), 24, roll=-4, focus=9, fstop=8)
+    return dict(rain=0.7)
 
 
-def S13(sc, M, nol, st):        # first wave spins the yacht and floods it
-    yacht(M, st, (0, 25, -0.4), (math.radians(-8), math.radians(18), math.radians(40)), sink=1.0); wreck(M, st, (-14, 45, 0), breaker=0.9)
-    for k in range(30): add('ico_sphere', M['foam'], nol, subdivisions=2, radius=1.2 + 0.6 * (k % 3), location=(-8 + 0.6 * k, 20 + 0.3 * k, 1.5 + 4 * math.sin(k / 29 * math.pi)))
-    ocean(M, nol, scale=3.2); cam = (-6, -6, 4)
-    card('yacht_wave', (0.2, 25.0, 2.0), 1.8, cam, nol)
-    camera(sc, cam, (0, 24, 3.0), 30, roll=9, focus=30, fstop=8)
-    return dict(rain=1.0)
+def S13(sc, M, nol, st):        # first wave spins the yacht sideways and fills it; its captain waves for help
+    L, Rr = (0, 30, -0.9), (math.radians(-8), math.radians(22), math.radians(125)); yacht(M, st, L, Rr, sink=1.0, smoke=False)
+    for k in range(18): add('ico_sphere', M['foam'], nol, subdivisions=2, radius=0.6 + 0.3 * (k % 3), location=on(L, Rr, (1.8, -9 + k, 2.2 + 0.4 * math.sin(k))))
+    ocean(M, nol, scale=2.0); cam = (-16, 4, 4.5); cp = on(L, Rr, (0.0, 10.5, 1.7))
+    card('yacht_wave', cp, 1.9, cam, nol)
+    camera(sc, cam, (cp[0] + 1.0, cp[1], cp[2] + 0.8), 36, roll=9, focus=(Vector(cp) - Vector(cam)).length, fstop=8)
+    return dict(rain=0.7)
 
-
-def S16(sc, M, nol, st):        # giant wave rises over the lifeboat, rowers look up
+def S16(sc, M, nol, st):        # a giant wave wall towers over the lifeboat (Ricks: wall of blue with a white crest)
     lifeboat(M, st, (0, 0, -0.1), (math.radians(-10), 0, 0))
-    bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=9, depth=40, location=(0, 14, -2), rotation=(0, math.pi / 2, 0)); w = bpy.context.object
-    w.data.materials.append(flat('wall', (0.03, 0.16, 0.36), 0.15)); link(w, nol)
-    for k in range(30): add('ico_sphere', M['foam'], nol, subdivisions=2, radius=0.9 + 0.4 * (k % 3), location=(-14 + k, 11.5 + 0.5 * math.sin(k), 6.3 + 0.6 * math.cos(k)))
-    ocean(M, nol); cam = (1.6, -4.6, 0.9)
+    wall = flat('wall', (0.05, 0.28, 0.95), 0.2, emit=0.5)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=14, depth=80, location=(0, 22, -3), rotation=(0, math.pi / 2, 0)); w = bpy.context.object; w.data.materials.append(wall); link(w, nol)
+    for k in range(60): add('ico_sphere', M['foam'], nol, subdivisions=2, radius=1.2 + 0.5 * (k % 3), location=(-30 + k, 19.0 + 0.8 * math.sin(k * 1.3), 10.6 + 0.7 * math.cos(k * 0.9)))
+    for k in range(25): add('cube', M['foam'], nol, size=1, location=(-12 + k, 9.6 + 0.4 * math.sin(k), 4 + 3 * math.sin(k * 0.7))).scale = (0.15, 0.1, 2.5)
+    ocean(M, nol); cam = (5.5, -13, 2.0)
     for nm, P in (('rower_scared', (-0.4, -1.4, 0.25)), ('rower_scared', (0.45, -0.2, 0.25)), ('rio_calm', (0.0, 1.0, 0.25))): card(nm, P, 1.65, cam, nol)
-    camera(sc, cam, (0, 6, 4.5), 20, roll=-4, focus=4, fstop=5.6)
-    return dict(rain=1.0, dark=0.25)
+    camera(sc, cam, (0, 6, 6.0), 22, roll=-4, focus=13, fstop=8)
+    return dict(rain=0.7)
 
 
-def S19(sc, M, nol, st):        # high wide: silver oil lane behind the lifeboat
-    lifeboat(M, st, (0, 0, 0.6), (0, 0, 0)); wreck(M, st, (8, 55, 0), breaker=0.4)
-    ocean(M, nol, lane=(-2.2, 2.2, -90, -3.5)); cam = (-9, -40, 26)
-    card('rio_tie', (1.0, 2.0, 0.85), 1.75, cam, nol); card('rower_row', (-0.4, 0.0, 0.85), 1.65, cam, nol); card('rower_row2', (0.4, -1.4, 0.85), 1.65, cam, nol)
-    camera(sc, cam, (0, 6, 0), 28, focus=48, fstop=11)
-    return dict(rain=0.6)
+def S19(sc, M, nol, st):        # high wide: a glowing silver trail of oil behind the lifeboat across the dark sea
+    lifeboat(M, st, (0, 0, -0.1), (0, 0, 0))
+    ocean(M, nol, lane=(-1.6, 1.6, -120, -3.0)); cam = (-6, -26, 13)
+    card('rio_tie', (1.0, 2.0, 0.25), 1.75, cam, nol); card('rower_row', (-0.4, 0.0, 0.25), 1.65, cam, nol); card('rower_row2', (0.4, -1.4, 0.25), 1.65, cam, nol)
+    camera(sc, cam, (0, 0, 0), 30, focus=29, fstop=11)
+    return dict(rain=0.5)
 
 
 def S20(sc, M, nol, st):        # bright day: lifeboat shed, Rio opens the locker of oil cans and bags
@@ -317,7 +324,10 @@ def pond_set(M, st, nol, slick=0.0):
     bpy.ops.mesh.primitive_plane_add(size=200, location=(0, 0, 0)); g = bpy.context.object; g.data.materials.append(M['grass']); link(g, st)
     p = add('cylinder', M['pond'], nol, vertices=64, radius=10, depth=0.1, location=(0, 12, 0.02))
     add('torus', M['stone'], st, major_radius=10.1, minor_radius=0.25, location=(0, 12, 0.05))
-    if slick: add('cylinder', M['slick'], nol, vertices=64, radius=9.6 * slick, depth=0.1, location=(0, 4 + 8 * slick, 0.04))
+    if slick:
+        add('cylinder', M['slick'], nol, vertices=64, radius=9.4 * slick, depth=0.1, location=(0, 12, 0.05))
+        for k, c in enumerate(((1, 0.3, 0.6), (1, 0.85, 0.2), (0.3, 1, 0.5), (0.3, 0.6, 1), (0.8, 0.3, 1))):
+            add('torus', flat('rb%d' % k, c, 0.1, emit=1.5), nol, major_radius=9.4 * slick * (0.35 + 0.15 * k), minor_radius=0.22, location=(0, 12, 0.11))
     for x, y, s in ((-13, 20, 1.2), (12, 24, 1.0), (-8, 34, 1.4), (16, 8, 0.9), (-17, 8, 1.1), (4, 38, 1.3)):
         add('cylinder', M['bark'], st, vertices=8, radius=0.3 * s, depth=4 * s, location=(x, y, 2 * s))
         for k in range(7):
@@ -361,13 +371,15 @@ def S29(sc, M, nol, st):        # they pull the last fisherman in; crew cheers; 
     return dict(rain=0.3)
 
 
-def S33(sc, M, nol, st):        # dawn: soaked yacht captain on the half-sunk yacht asks for a bag of oil
-    yacht(M, st, (0, 16, -2.2), (math.radians(-10), math.radians(12), math.radians(30)))
-    lifeboat(M, st, (-3.5, 1, -0.1), (0, 0, math.radians(10)), lantern=False)
-    ocean(M, nol, scale=1.0, day=True); cam = (-4.2, -4.0, 2.1)
-    card('yacht_ask', (0.6, 13.0, 0.9), 1.8, cam, nol)
-    card('rio_calm', (-3.3, 2.4, 0.15), 1.75, cam, nol)
-    camera(sc, cam, (-1.0, 8.0, 2.0), 26, focus=9, fstop=5.6)
+def S33(sc, M, nol, st):        # dawn: soaked yacht captain on the half-sunk yacht's raised bow asks for a spare bag; Rio deadpan in front
+    from mathutils import Euler
+    X = Vector((2.6, 10.0, 0.9)); Rr = (math.radians(-12), math.radians(8), math.radians(160))
+    L = tuple(X - Euler(Rr).to_matrix() @ Vector((0.0, 10.0, 1.7))); yacht(M, st, L, Rr, smoke=False)
+    lifeboat(M, st, (-1.0, -5.8, -0.1), (0, 0, math.radians(4)), lantern=False)
+    ocean(M, nol, scale=0.8, day=True); cam = (-0.4, -6.0, 1.75)
+    card('yacht_ask', tuple(X), 2.1, cam, nol)
+    card('rio_calm', (-0.75, -3.5, 0.25), 1.75, cam, nol)
+    camera(sc, cam, (0.5, 6.0, 1.5), 28, focus=2.6, fstop=4)
     return dict()
 
 
@@ -375,6 +387,7 @@ SHOTS = {'01_hook': (S01, 'storm', 1.2), '03_tie_bag': (S03, 'storm', 1.0), '04_
          '09_yacht': (S09, 'storm', 1.0), '13_yacht_spins': (S13, 'storm', 1.0), '16_big_wave': (S16, 'storm', 0.8), '19_silver_trail': (S19, 'storm', 1.0),
          '20_locker_day': (S20, 'day', 1.0), '22_pond_spoon': (S22, 'day', 1.0), '23_pond_wide': (S23, 'day', 1.0), '28_row_trail': (S28, 'storm', 1.0),
          '29_rescue': (S29, 'storm', 1.1), '33_end': (S33, 'dawn', 1.0)}
+
 
 
 # ------------------------------------------------------------------ post: rain, lightning, grade
