@@ -39,7 +39,7 @@ def sprite_img(kind, pose):
     if hk in G.get('img', {}): return G['img'][hk]
     _spr_mods(); from PIL import Image
     path = os.path.join(SPR, hk + '.png'); Hm = 2.4 if kind == 'horse' else 1.6 if kind == 'rio' else 1.55
-    if not os.path.exists(path):
+    if not (os.path.exists(path) and os.path.exists(path[:-4] + '.json')):          # json last: a killed run leaves no half sprite
         S = G['S']
         if kind == 'horse': t, anc = G['RB'].horse_cart(pose.get('k', 0))
         else:
