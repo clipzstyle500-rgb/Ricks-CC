@@ -42,6 +42,7 @@ How to use this file:
 ### Sound
 - NEVER background noise or hiss (ambience beds of river, town or wind under the voice). Keep the background clean: voice, soft music and action SFX only.
 - NEVER louder than −14 LUFS.
+- Pitch rule exception: do not pitch-shift a voice the user already liked (oil voice: user preferred the original over +2 st).
 - NEVER a deep or flat voice. Narrator pitch about 195–200 Hz like the picked Rio voice 2 and Ricks (the bridge v5 voice came out at 165 Hz and the user said it was bad). Check the pitch of every new voiceover.
 - NEVER a slow voice. Speed it to about 210–225 words per minute.
 
@@ -80,6 +81,7 @@ How to use this file:
 | Narrator voice 2 (about 197 Hz, lively) | "voice 2 save" |
 | Ship scene look | "Ship ok" |
 | Wave and character improvement | "Good improvement" |
+| Oil Short voice: original `oil_rio_fast.mp3` (~169 Hz), NOT raised +2 st. Overrides the 195–200 Hz pitch rule for this voice | "Previous voice great" (2026-12-22, after hearing the +2 st version in oil v4) |
 | Bridge v5 video: 3D camera travel, action SFX, no ambience, −14 LUFS | "now video ok but normal" (OK, but needs to be better than normal) |
 
 ## 3. Open: next fixes for the bridge video (from `scorecards/bridge_v5_vs_ricks.md`)

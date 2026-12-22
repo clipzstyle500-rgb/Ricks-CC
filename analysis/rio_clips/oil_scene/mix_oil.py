@@ -4,7 +4,7 @@ Times are seconds on the voice timeline (shot_list_v3). Loudness -14 LUFS, hard 
 """
 import json, os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); SFX = os.path.join(HERE, 'sfx')
-VOICE = os.path.join(HERE, '..', 'voice', 'oil_rio_bright.mp3')     # +2 semitones, ~198 Hz (USER_RULES voice pitch)
+VOICE = os.path.join(HERE, '..', 'voice', 'oil_rio_fast.mp3')     # user: 'Previous voice great' (keep the original oil voice, not the +2 st one)
 END = json.load(open(os.path.join(HERE, '..', 'voice', 'oil_rio_fast_words.json')))[-1]['e'] + 0.3
 
 # (file, start, length or None, gain dB, extra filter)
