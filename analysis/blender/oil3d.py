@@ -29,7 +29,7 @@ def mats():
         white=flat('white', (0.92, 0.9, 0.84), 0.45), blue=flat('blue', (0.05, 0.2, 0.6), 0.45), red=flat('red', (0.7, 0.06, 0.04), 0.45),
         wood=ramp_mat('wood', 'Object', 'X', [(0.0, (0.6, 0.36, 0.15)), (0.9, (0.18, 0.09, 0.03)), (0.5, (0.7, 0.44, 0.2))], scale=3.0, noise=0.3),
         oar=flat('oar', (0.75, 0.55, 0.3), 0.5), canvas=flat('canvas', (0.85, 0.72, 0.48), 0.85, emit=0.25), rope=flat('rope', (0.32, 0.22, 0.12), 0.9),
-        oil=flat('oil', (0.95, 0.78, 0.3), 0.1, emit=0.6), iron=flat('iron', (0.04, 0.04, 0.05), 0.4, metal=0.5),
+        oil=flat('oil', (0.7, 0.42, 0.06), 0.05, emit=0.12), iron=flat('iron', (0.04, 0.04, 0.05), 0.4, metal=0.5),
         lamp=flat('lamp', (1.0, 0.8, 0.35), 0.3, emit=6.0), gold=flat('gold', (0.85, 0.6, 0.12), 0.25, metal=0.9),
         varnish=flat('varnish', (0.42, 0.2, 0.07), 0.25), buff=flat('buff', (0.85, 0.66, 0.35), 0.5), black=flat('black', (0.02, 0.02, 0.03), 0.5),
         port=flat('port', (1.0, 0.75, 0.35), 0.3, emit=4.0), smoke=flat('smoke', (0.08, 0.08, 0.1), 0.95),
@@ -39,7 +39,7 @@ def mats():
         grass=ramp_mat('grass', 'Object', 'X', [(0.0, (0.2, 0.42, 0.08)), (0.5, (0.28, 0.55, 0.1))], scale=0.6, noise=0.5, rough=0.9),
         pond=flat('pond', (0.1, 0.35, 0.5), 0.08), leaf=flat('leaf', (0.16, 0.5, 0.12), 0.8), bark=flat('bark', (0.3, 0.18, 0.08), 0.9),
         path=flat('path', (0.62, 0.52, 0.38), 0.9), can=flat('can', (0.2, 0.42, 0.3), 0.4, metal=0.4), shed=flat('shed', (0.55, 0.32, 0.18), 0.8),
-        roof=flat('roof', (0.45, 0.12, 0.1), 0.8), stone=flat('stone', (0.42, 0.4, 0.38), 0.9))
+        roof=flat('roof', (0.45, 0.12, 0.1), 0.8), stone=flat('stone', (0.3, 0.29, 0.28), 0.9))
 
 
 def boat_shape(L, B, n=30, fine=0.7):
@@ -133,9 +133,9 @@ def wreck(M, coll, loc, breaker=0.0):
 
 def ocean(M, coll, choppy=1.2, scale=1.5, lane=None, z=-0.9, day=False):
     bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 0, z)); o = bpy.context.object
-    oc = o.modifiers.new('ocean', 'OCEAN'); oc.geometry_mode = 'GENERATE'; oc.size = 1; oc.spatial_size = 60; oc.repeat_x = 8; oc.repeat_y = 8
-    oc.resolution = 12; oc.wave_scale = scale; oc.choppiness = choppy; oc.wind_velocity = 14; oc.time = 5.0; oc.use_foam = True; oc.foam_layer_name = 'foam'
-    o.location = (-240, -120, z); m = flat('sea', (0.02, 0.12, 0.35), 0.18); o.data.materials.append(m); bpy.ops.object.shade_smooth(); link(o, coll)
+    oc = o.modifiers.new('ocean', 'OCEAN'); oc.geometry_mode = 'GENERATE'; oc.size = 1; oc.spatial_size = 60; oc.repeat_x = 4; oc.repeat_y = 4
+    oc.resolution = 10; oc.wave_scale = scale; oc.choppiness = choppy; oc.wind_velocity = 14; oc.time = 5.0; oc.use_foam = True; oc.foam_layer_name = 'foam'
+    o.location = (-120, -60, z); m = flat('sea', (0.02, 0.12, 0.35), 0.18); o.data.materials.append(m); bpy.ops.object.shade_smooth(); link(o, coll)
     nt = m.node_tree; P = nt.nodes['Principled BSDF']; tc = nt.nodes.new('ShaderNodeTexCoord')
     nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 1.4; nz.inputs['Detail'].default_value = 8
     nt.links.new(tc.outputs['Object'], nz.inputs['Vector'])
@@ -146,6 +146,7 @@ def ocean(M, coll, choppy=1.2, scale=1.5, lane=None, z=-0.9, day=False):
     at = nt.nodes.new('ShaderNodeAttribute'); at.attribute_name = 'foam'; mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'
     nt.links.new(at.outputs['Fac'], mx.inputs['Factor']); nt.links.new(r.outputs['Color'], mx.inputs[6]); mx.inputs[7].default_value = (0.85, 0.9, 1.0, 1)
     nt.links.new(mx.outputs[2], P.inputs['Base Color']); nt.links.new(mx.outputs[2], P.inputs['Emission Color']); P.inputs['Emission Strength'].default_value = 0.0 if day else 0.35
+    bpy.ops.mesh.primitive_plane_add(size=4000, location=(0, 0, z - 0.4)); far = bpy.context.object; far.data.materials.append(m); link(far, coll)   # cheap flat sea out to the horizon
     if lane:                                                                             # oil lane painted INTO the sea: smooth silver strip that follows the waves
         x0, x1, y0, y1 = lane; xc = (x0 + x1) / 2; w0 = (x1 - x0) / 2
         g = nt.nodes.new('ShaderNodeNewGeometry'); sp = nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(g.outputs['Position'], sp.inputs[0])

@@ -23,7 +23,7 @@ def m(name):
             cliff=flat('s_cliff', (0.16, 0.17, 0.24), 0.9), cliff_day=flat('s_cliffd', (0.45, 0.42, 0.38), 0.9), turf=flat('s_turf', (0.12, 0.3, 0.12), 0.9),
             tower=ramp_mat('s_tower', 'Object', 'Z', [(0.0, (0.95, 0.94, 0.9)), (0.5, (0.8, 0.08, 0.06))], scale=0.12, rough=0.5),
             lamp=flat('s_lamp', (1.0, 0.92, 0.6), 0.2, emit=25.0), beam=flat('s_beam', (0.9, 0.9, 0.75), 0.2, emit=0.35), black=flat('s_black', (0.04, 0.04, 0.05), 0.4),
-            gravel=flat('s_gravel', (0.45, 0.38, 0.28), 0.9), bench=flat('s_bench', (0.42, 0.24, 0.1), 0.6), iron=flat('s_iron', (0.08, 0.1, 0.09), 0.4, metal=0.5),
+            gravel=flat('s_gravel', (0.34, 0.29, 0.22), 0.9), bench=flat('s_bench', (0.42, 0.24, 0.1), 0.6), iron=flat('s_iron', (0.08, 0.1, 0.09), 0.4, metal=0.5),
             glass=flat('s_glass', (1.0, 0.95, 0.8), 0.2, emit=0.6), flower_r=flat('s_fr', (0.9, 0.15, 0.2), 0.7), flower_y=flat('s_fy', (1.0, 0.82, 0.15), 0.7),
             flower_w=flat('s_fw', (0.97, 0.95, 0.9), 0.7), hedge=flat('s_hedge', (0.1, 0.38, 0.12), 0.85), duck=flat('s_duck', (0.95, 0.94, 0.88), 0.6),
             beak=flat('s_beak', (1.0, 0.6, 0.1), 0.5), brick=ramp_mat('s_brick', 'Object', 'Z', [(0.0, (0.62, 0.3, 0.2)), (0.9, (0.45, 0.2, 0.14))], scale=3.0, rough=0.8),

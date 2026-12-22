@@ -1,0 +1,57 @@
+"""Mix the oil Short audio: Rio voice + ambience beds per location + sound effects on ACTIONS (never on cuts).
+    python mix_oil.py OUT.wav
+Times are seconds on the voice timeline (shot_list_v3). Loudness -14 LUFS, hard stop 0.3 s after the last word.
+"""
+import json, os, subprocess, sys
+HERE = os.path.dirname(os.path.abspath(__file__)); SFX = os.path.join(HERE, 'sfx')
+VOICE = os.path.join(HERE, '..', 'voice', 'oil_rio_fast.mp3')
+END = json.load(open(os.path.join(HERE, '..', 'voice', 'oil_rio_fast_words.json')))[-1]['e'] + 0.3
+
+# (file, start, length or None, gain dB, extra filter)
+BEDS = [('storm', 0.0, 36.86, -17, 'aloop=loop=-1:size=2e6'), ('birds', 40.0, 5.82, -19, ''),
+        ('storm', 45.82, 7.16, -17, 'aloop=loop=-1:size=2e6'), ('calm', 52.98, END - 52.98, -18, '')]
+HITS = [('thunder', 0.0, 3.0, -9, ''),        # lightning on the hook frame
+        ('stab', 0.58, 1.1, -8, ''),          # knife pokes the bag
+        ('rope', 1.75, 1.3, -11, ''),         # ties the bag on
+        ('slap', 2.45, 1.4, -10, ''),         # wave hits the boat
+        ('crash', 5.4, 2.6, -7, ''),          # breaker smashes the wreck
+        ('thunder', 8.45, 2.2, -10, ''),      # flash on "Row!"
+        ('rope', 9.95, 1.4, -12, ''),         # second knot
+        ('whistle', 12.1, 2.6, -11, ''),      # yacht roars past
+        ('laugh', 14.6, 1.0, -10, ''),        # yacht captain laughs
+        ('whistle', 16.75, 1.6, -13, ''),     # yacht charges
+        ('slam', 18.45, 1.5, -8, ''),         # wave spins it
+        ('gush', 19.8, 1.5, -11, ''),         # it floods
+        ('gust', 21.3, 1.6, -15, ''),         # wind past the wrecks
+        ('thunder', 24.0, 1.5, -12, ''),      # flash while he screams
+        ('oars', 24.8, 2.4, -11, ''),         # turn into the waves
+        ('crash', 27.15, 1.6, -9, 'asetrate=44100*0.62,aresample=44100'),   # the giant wave: deep rumble
+        ('thunder', 30.5, 0.9, -12, ''),      # rowers drop oars
+        ('drip', 31.45, 1.3, -6, ''),         # drip macro
+        ('plop', 32.85, 0.9, -7, ''),         # drop hits the water
+        ('spread', 33.0, 1.6, -13, ''),       # rainbow spreads
+        ('plop', 40.55, 0.9, -7, ''),         # one spoon into the pond
+        ('spread', 41.1, 1.7, -11, ''),       # patch races across
+        ('gust', 43.98, 1.8, -13, ''),        # wind slides over the patch
+        ('slap', 46.6, 1.3, -14, ''),         # wave rolls but can't break
+        ('oars', 49.0, 2.4, -11, ''),         # row up the trail
+        ('cheer', 53.3, 1.5, -12, '')]        # pull the fishermen in
+
+
+def main(out):
+    ins = ['-i', VOICE]; fl = []; labs = []
+    for k, (f, s, ln, g, ex) in enumerate(BEDS + HITS):
+        ins += ['-i', os.path.join(SFX, f + '.mp3')]; i = k + 1
+        chain = (ex + ',' if ex else '') + 'atrim=0:%.3f,asetpts=PTS-STARTPTS,afade=t=in:d=0.03,afade=t=out:st=%.3f:d=%.3f,volume=%ddB,adelay=%d:all=1' % (
+            ln, max(0, ln - min(0.6, ln * 0.4)), min(0.6, ln * 0.4), g, int(s * 1000))
+        fl.append('[%d:a]aresample=44100,aformat=channel_layouts=stereo,%s[s%d]' % (i, chain, i)); labs.append('[s%d]' % i)
+    fl.append('[0:a]aresample=44100,aformat=channel_layouts=stereo,volume=0dB,asplit=2[v][v2]')
+    fl.append('%samix=inputs=%d:normalize=0:duration=longest[sx]' % (''.join(labs), len(labs)))
+    fl.append('[sx][v]sidechaincompress=threshold=0.05:ratio=4:attack=20:release=250[sd]')       # duck effects under the voice
+    fl.append('[sd][v2]amix=inputs=2:normalize=0,atrim=0:%.3f,afade=t=out:st=%.3f:d=0.08,loudnorm=I=-14:TP=-1.0:LRA=11[o]' % (END, END - 0.08))
+    subprocess.run(['ffmpeg', '-y', '-v', 'error'] + ins + ['-filter_complex', ';'.join(fl), '-map', '[o]', '-ar', '48000', out], check=True)
+    print('mixed', out, round(END, 2), 's')
+
+
+if __name__ == '__main__':
+    main(sys.argv[1])
