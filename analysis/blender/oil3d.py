@@ -39,7 +39,7 @@ def mats():
         grass=ramp_mat('grass', 'Object', 'X', [(0.0, (0.2, 0.42, 0.08)), (0.5, (0.28, 0.55, 0.1))], scale=0.6, noise=0.5, rough=0.9),
         pond=flat('pond', (0.1, 0.35, 0.5), 0.08), leaf=flat('leaf', (0.16, 0.5, 0.12), 0.8), bark=flat('bark', (0.3, 0.18, 0.08), 0.9),
         path=flat('path', (0.62, 0.52, 0.38), 0.9), can=flat('can', (0.2, 0.42, 0.3), 0.4, metal=0.4), shed=flat('shed', (0.55, 0.32, 0.18), 0.8),
-        roof=flat('roof', (0.45, 0.12, 0.1), 0.8), stone=flat('stone', (0.3, 0.29, 0.28), 0.9))
+        roof=flat('roof', (0.45, 0.12, 0.1), 0.8), stone=oil_sets.brick_mat('stone', (0.56, 0.55, 0.52), (0.4, 0.39, 0.37), (0.28, 0.27, 0.26), 0.8))
 
 
 def boat_shape(L, B, n=30, fine=0.7):
@@ -441,26 +441,39 @@ def grass_mat():
 
 def grass_tufts(nol, cx, cy, r0, r1, count, mat_lawn):
     """3D grass: thousands of instanced blade tufts on a ring round the pond (no ink lines), plus scattered daisies."""
-    blade = flat('blade', (0.22, 0.5, 0.08), 0.7); dark = flat('blade_d', (0.12, 0.33, 0.05), 0.7)
-    bm = bmesh.new()
-    for k in range(5):                                                       # one tuft = 5 thin bent blades
-        a = k / 5 * 2 * math.pi; ox, oy = 0.03 * math.cos(a), 0.03 * math.sin(a); tx, ty = 0.09 * math.cos(a + 0.6), 0.09 * math.sin(a + 0.6)
-        v = [bm.verts.new((ox - 0.012, oy, 0)), bm.verts.new((ox + 0.012, oy, 0)), bm.verts.new((tx, ty, 0.16 + 0.05 * (k % 2)))]
-        bm.faces.new(v)
-    tuft = obj_from_bm('tuft', bm, blade); link(tuft, nol); tuft.location = (0, 0, -60); tuft.data.materials.append(dark)
-    for i, f in enumerate(tuft.data.polygons): f.material_index = i % 2
     bm = bmesh.new(); n = 64
     for rr in (r0, r1):
         for k in range(n): a = k / n * 2 * math.pi; bm.verts.new((cx + rr * math.cos(a), cy + rr * math.sin(a), 0.01))
     bm.verts.ensure_lookup_table(); V = bm.verts
-    for k in range(n): bm.faces.new((V[k], V[(k + 1) % n], V[n + (k + 1) % n], V[n + k]))
+    for k in range(n):
+        f = bm.faces.new((V[k], V[(k + 1) % n], V[n + (k + 1) % n], V[n + k])); f.normal_update()
+        if f.normal.z < 0: f.normal_flip()
     em = obj_from_bm('grass_em', bm, mat_lawn); link(em, nol)
     def scatter(name, obj, cnt, size, rnd):
         ps = em.modifiers.new(name, 'PARTICLE_SYSTEM').particle_system; st_ = ps.settings
         st_.type = 'HAIR'; st_.count = cnt; st_.hair_length = 1.0; st_.render_type = 'OBJECT'; st_.instance_object = obj
         st_.particle_size = size; st_.size_random = rnd; st_.use_rotations = True; st_.rotation_mode = 'NOR'; st_.phase_factor_random = 2.0
         st_.use_advanced_hair = True; st_.use_emit_random = True; ps.seed = len(name)
-    scatter('grass', tuft, count, 2.4, 0.5)
+    # grass = hair strands: Cycles renders them as thin tapered blades and Freestyle ignores them (mesh tufts blew the memory)
+    gm, nt, P = nodes_mat('grass_hair'); P.inputs['Roughness'].default_value = 0.6
+    hi = nt.nodes.new('ShaderNodeHairInfo'); rr = nt.nodes.new('ShaderNodeValToRGB'); e = rr.color_ramp.elements
+    e[0].position, e[0].color = 0.0, (0.05, 0.16, 0.02, 1); e[1].position, e[1].color = 1.0, (0.55, 0.68, 0.18, 1); x_ = e.new(0.55); x_.color = (0.2, 0.45, 0.07, 1)
+    nt.links.new(hi.outputs['Intercept'], rr.inputs['Fac'])
+    nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 0.15; tc = nt.nodes.new('ShaderNodeTexCoord'); nt.links.new(tc.outputs['Object'], nz.inputs['Vector'])
+    mxx = nt.nodes.new('ShaderNodeMix'); mxx.data_type = 'RGBA'; mxx.blend_type = 'MULTIPLY'; mxx.inputs['Factor'].default_value = 0.4
+    nt.links.new(rr.outputs['Color'], mxx.inputs[6]); nt.links.new(nz.outputs['Color'], mxx.inputs[7]); rnd = nt.nodes.new('ShaderNodeValToRGB'); f_ = rnd.color_ramp.elements                     # per-strand shade: some dark, some sun-bleached
+    f_[0].position, f_[0].color = 0.0, (0.55, 0.6, 0.5, 1); f_[1].position, f_[1].color = 1.0, (1.5, 1.35, 0.9, 1)
+    nt.links.new(hi.outputs['Random'], rnd.inputs['Fac'])
+    m2 = nt.nodes.new('ShaderNodeMix'); m2.data_type = 'RGBA'; m2.blend_type = 'MULTIPLY'; m2.inputs['Factor'].default_value = 1.0
+    nt.links.new(mxx.outputs[2], m2.inputs[6]); nt.links.new(rnd.outputs['Color'], m2.inputs[7]); nt.links.new(m2.outputs[2], P.inputs['Base Color'])
+    em.data.materials.append(gm)
+    ps = em.modifiers.new('grass', 'PARTICLE_SYSTEM').particle_system; g_ = ps.settings
+    g_.type = 'HAIR'; g_.count = count; g_.hair_length = 0.12; g_.render_type = 'PATH'; g_.material_slot = 'grass_hair'
+    g_.use_advanced_hair = True; g_.factor_random = 0.12; g_.normal_factor = 1.0; g_.use_emit_random = True
+    g_.child_type = 'INTERPOLATED'; g_.rendered_child_count = 10; g_.child_percent = 1; g_.child_radius = 0.12; g_.child_length = 1.0; g_.child_length_threshold = 0.4
+    g_.roughness_1 = 0.01; g_.roughness_endpoint = 0.06; g_.roughness_2 = 0.015; g_.render_step = 2; g_.display_step = 1
+    g_.radius_scale = 0.02; g_.root_radius = 1.0; g_.tip_radius = 0.0; g_.use_close_tip = True; ps.seed = 3
+    g_.hair_length = 0.3                                                       # set last: other settings reset it to 4 m
     bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=1, radius=0.05)
     for vv in bm.verts: vv.co.z += 0.12
     dz = obj_from_bm('daisy', bm, flat('daisy', (0.98, 0.97, 0.9), 0.6)); link(dz, nol); dz.location = (0, 0, -60)
@@ -475,7 +488,7 @@ def grass_tufts(nol, cx, cy, r0, r1, count, mat_lawn):
 def pond_set(M, st, nol, slick=0.0):
     lawn = grass_mat()
     bpy.ops.mesh.primitive_plane_add(size=200, location=(0, 0, 0)); g = bpy.context.object; g.data.materials.append(lawn); link(g, st)
-    grass_tufts(nol, 0, 12, 14.0, 27, 20000, lawn)
+    grass_tufts(nol, 0, 12, 13.9, 30, 40000, lawn)
     add('cylinder', ripple_mat('pond_r', (0.05, 0.25, 0.4), strength=0.9, scale=3.0), nol, vertices=96, radius=10, depth=0.1, location=(0, 12, 0.02))
     add('torus', M['stone'], st, major_radius=10.1, minor_radius=0.3, location=(0, 12, 0.05))
     if slick:                                                                # glassy patch with a thin-film rainbow sheen
