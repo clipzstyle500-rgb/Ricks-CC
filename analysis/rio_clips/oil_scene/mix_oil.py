@@ -44,7 +44,23 @@ HITS = [('thunder', 0.0, 3.0, -9, ''),        # lightning on the hook frame
         ('splash', 17.3, 1.2, -15, ''), ('splash', 47.0, 1.2, -15, ''), ('splash', 51.6, 1.2, -14, ''),
         ('splash', 53.5, 1.6, -9, ''), ('gasp', 54.0, 1.3, -11, ''), ('splash', 54.2, 1.4, -11, ''),
         ('wink', 0.35, 0.5, -16, ''), ('wink', 7.83, 0.5, -15, ''), ('wink', 22.1, 0.5, -16, ''), ('wink', 32.06, 0.5, -16, ''),
-        ('wink', 38.43, 0.5, -14, ''), ('wink', 40.64, 0.5, -16, ''), ('wink', 55.22, 0.5, -13, ''), ('wink', 57.46, 0.5, -14, '')]        # pull the fishermen in
+        ('wink', 38.43, 0.5, -14, ''), ('wink', 40.64, 0.5, -16, ''), ('wink', 55.22, 0.5, -13, ''), ('wink', 57.46, 0.5, -14, ''),
+        # pass 4 (user: "Sound effect add"): sounds on every on-screen action and face reaction
+        ('stab', 0.95, 0.9, -10, ''), ('stab', 1.3, 0.9, -11, ''),                    # knife stabs x3
+        ('gasp', 3.6, 1.2, -12, ''), ('gasp', 5.9, 1.2, -12, ''),                       # fishermen scream on the wreck
+        ('popup', 0.75, 0.5, -17, ''), ('popup', 2.32, 0.5, -16, ''), ('popup', 10.94, 0.5, -16, ''),   # rowers' shocked faces
+        ('clang', 11.5, 0.8, -17, ''),                                                  # second bag bumps the hull
+        ('laugh', 16.9, 1.2, -12, ''),                                                  # yacht captain laughs again
+        ('popup', 18.97, 0.5, -14, ''), ('gasp', 19.0, 1.2, -12, ''),                   # yacht captain panics
+        ('gasp', 21.4, 1.0, -14, ''), ('gasp', 23.0, 1.2, -12, ''), ('gasp', 27.3, 1.2, -12, ''),   # skipper shock, help cries, rower terror
+        ('splash', 25.1, 1.0, -16, ''), ('splash', 26.4, 1.0, -16, ''), ('splash', 46.2, 1.0, -16, ''),
+        ('splash', 48.6, 1.0, -16, ''), ('splash', 49.5, 1.0, -16, ''), ('splash', 50.8, 1.0, -16, ''), ('splash', 52.0, 1.0, -16, ''),   # oar strokes
+        ('sparkle', 34.6, 1.4, -14, ''), ('sparkle', 41.5, 1.2, -15, ''), ('sparkle', 43.0, 1.2, -15, ''), ('sparkle', 49.2, 1.2, -16, ''),   # oil sheen glints
+        ('popup', 34.1, 0.5, -15, ''),                                                  # rowers see the trail
+        ('cheer', 50.0, 1.4, -13, ''),                                                  # rowers cheer on the trail
+        ('rope', 53.0, 1.2, -12, ''),                                                   # Rio hauls the fisherman
+        ('popup', 55.22, 0.5, -13, ''),                                                 # Rio's shocked turn
+        ('ding', 58.05, 0.8, -17, '')]                                                  # Rio's deadpan look at the end        # pull the fishermen in
 
 
 def main(out):
