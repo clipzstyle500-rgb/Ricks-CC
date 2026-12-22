@@ -162,7 +162,7 @@ def remux():
     """Rebuild only the sound and put it on the existing video (no frame re-render)."""
     sh = shots(); total = sh[-1][2] / FPS; wav = audio(total); tmp = os.path.join(SCR, 'remux.mp4')
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', OUT, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
-                    '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', tmp], check=True)
+                    '-af', 'loudnorm=I=-14:TP=-1:LRA=11', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', tmp], check=True)
     os.replace(tmp, OUT); print(OUT)
 
 
