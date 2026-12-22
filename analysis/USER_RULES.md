@@ -20,6 +20,12 @@ How to use this file:
 
 ## 1. NEVER (mistakes the user already flagged)
 ### Camera and edit
+- MUST follow the 14-video camera rules (user, 2026-12-22, "Must Ricks Clips 14 video style camera travel"):
+  - travels eased about 18 frames in and 18 frames out, with the switch at peak speed;
+  - camera moving about 58 % of the time; push-ins about 0.5 % per frame (about 20 % a shot);
+  - ZERO shake and NO motion blur. Rolls only on big story moments (up to about 7°/s, about 4 per video);
+  - never more than 4–5 s without a cut or a move; keep the camera still during a dissolve;
+  - face near x 0.50, y 0.44; frame 0 bright and bold; camera moving from frame 1.
 - NEVER a slideshow or 2D zoom on still pictures. Use a real 3D moving camera in every shot ("no Camara moment", "slide show don't add").
 - NEVER bad or obvious transitions. Use camera travel, dissolves and whips, like Ricks.
 - NEVER put sound effects only on transitions. Put SFX on on-screen actions (steps, snap, crash, splash, laugh, whistle…).
@@ -33,6 +39,7 @@ How to use this file:
 ### Sound
 - NEVER background noise or hiss (ambience beds of river, town or wind under the voice). Keep the background clean: voice, soft music and action SFX only.
 - NEVER louder than −14 LUFS.
+- NEVER a deep or flat voice. Narrator pitch about 195–200 Hz like the picked Rio voice 2 and Ricks (the bridge v5 voice came out at 165 Hz and the user said it was bad). Check the pitch of every new voiceover.
 - NEVER a slow voice. Speed it to about 210–225 words per minute.
 
 ### Look, light and colour
@@ -77,4 +84,4 @@ How to use this file:
 - Grade: softer S-curve, lifted blacks, no burnt sky.
 - Less water in the frame. Fix the dusk shot (17).
 - Hold the camera still for about 1 s on 2–3 shots.
-- Voice checked: the raw voice is 172 Hz (inside the hits' 162-206). The 125 Hz was a full-mix error. No change needed.
+- Voice: the user said the voice is bad. The bridge voice was raised 2 semitones (165 -> 198 Hz, formants kept). ElevenLabs refused a new take on 2026-12-22 (server error); make a livelier new take when it works.
