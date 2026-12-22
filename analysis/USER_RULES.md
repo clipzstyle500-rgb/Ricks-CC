@@ -24,6 +24,7 @@ How to use this file:
 - NEVER bad or obvious transitions. Use camera travel, dissolves and whips, like Ricks.
 - NEVER put sound effects only on transitions. Put SFX on on-screen actions (steps, snap, crash, splash, laugh, whistle…).
 - NEVER heads that always face the camera. Heads TURN to look at the speaker or the action: face slides on the head, the hat turns with it, 5–6 eased frames with a blink at the swap (pass 42, cart video).
+- NEVER paper-standing characters that do nothing (user, 2026-12-22). Every character has idle life: blinks on its own rhythm, breathing bob, body sway, arm swing on the march, hand gestures and chatting when standing.
 - NEVER keep characters stiff. Add character turning, blinks, mouth moving and 3D feel.
 - NEVER flicker or blur problems.
 - NEVER too many far-away shots with small characters. Aim for about 40 % medium, 8 % close-up and 10 % insert shots, and keep Rio big (head about 0.40 of frame width) in many shots. (Comparison of 2026-12-22: v5 had 65 % wide.)
@@ -76,4 +77,4 @@ How to use this file:
 - Grade: softer S-curve, lifted blacks, no burnt sky.
 - Less water in the frame. Fix the dusk shot (17).
 - Hold the camera still for about 1 s on 2–3 shots.
-- Check that the voice really is voice 2: v5 measured 125 Hz on the full mix.
+- Voice checked: the raw voice is 172 Hz (inside the hits' 162-206). The 125 Hz was a full-mix error. No change needed.
