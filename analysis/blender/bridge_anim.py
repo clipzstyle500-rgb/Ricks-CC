@@ -30,7 +30,10 @@ def _spr_mods():
     if 'S' not in G:
         import milo_3d_sets as S, rio_3d_cockpit_fx as FX, rio_3d_bridge as RB
         G.update(S=S, FX=FX, RB=RB, img={})
-        G['cost'] = dict(sol=S.COST['Soldier'], rio=S.COST['Rifleman'], off=dict(S.COST['Soldier'], name='Officer', main=(46, 56, 98)))
+        G['cost'] = dict(sol=S.COST['Soldier'], rio=S.COST['Rifleman'], off=dict(S.COST['Soldier'], name='Officer', main=(46, 56, 98)),
+                         vil1=S.COST['Farmer'], vil2=S.COST['Traveller'], vil3=S.COST['Sailor'],
+                         vil4=dict(S.COST['Everyday'], name='Villager', main=(120, 84, 60), hair_col=(70, 46, 30)),
+                         vil5=dict(S.COST['Everyday'], name='Villager2', main=(96, 120, 70), hair_col=(40, 34, 30)))
 
 
 def sprite_img(kind, pose):
@@ -38,13 +41,13 @@ def sprite_img(kind, pose):
     key = kind + json.dumps(pose, sort_keys=True, default=str); hk = hashlib.md5(key.encode()).hexdigest()[:16]
     if hk in G.get('img', {}): return G['img'][hk]
     _spr_mods(); from PIL import Image
-    path = os.path.join(SPR, hk + '.png'); Hm = 2.4 if kind == 'horse' else 1.6 if kind == 'rio' else 1.55
+    path = os.path.join(SPR, hk + '.png'); Hm = 2.4 if kind == 'horse' else 1.6 if kind == 'rio' else 1.45 if kind.startswith('vil') else 1.55
     if not (os.path.exists(path) and os.path.exists(path[:-4] + '.json')):          # json last: a killed run leaves no half sprite
         S = G['S']
         if kind == 'horse': t, anc = G['RB'].horse_cart(pose.get('k', 0))
         else:
             p = dict(pose); fx = tuple(p.pop('fx', ())); p.pop('head', None)
-            c = G['cost'][kind if kind in ('rio', 'off') else 'sol']
+            c = G['cost'][kind if kind in G['cost'] else 'sol']
             if fx: t, anc = G['FX'].fx_sprite(c, p, (1, 1, 1), fx)[:2]
             else: t, anc = S.milo_sprite(c, **p)
         a = t.pyr[0].astype(np.float32); h0 = a.shape[0]; al = a[..., 3:4] / 255
@@ -278,7 +281,8 @@ def s6(u, k, f, t):         # perfect step: side truck with the column, Rio in t
 BEATS = (13.32, 13.72, 14.10, 14.56)
 def s7(u, k, f, t):         # left, right, left, right: low ground-level close, the deck kicks on every word
     kick = max([math.exp(-(t - b) * 14) for b in BEATS if t >= b] + [0]); st = sum(t >= b for b in BEATS); e = ease(u)
-    return S(addv(lerpv((-1.4, 1.7, 3.45), (-2.4, 1.5, 3.42), e), (0, 0, 0.06 * kick)), (-6, -0.3, 3.55), 22,
+    fr = -5.4 + 0.6 * (t - 13.32)                                    # v6: INSERT - plank-level close on the front boots stamping
+    return S(addv(lerpv((fr + 1.1, 0.25, YD + 0.32), (fr + 0.8, 0.15, YD + 0.3), e), (0, 0, 0.04 * kick)), (fr - 1.6, 0.5, YD + 0.42), 24,
              column(-5.4 + 0.6 * (t - 13.32), t, rows=8, pose=march(st), rio_pose=march(st, mouth='smirk')), d=-0.05 * kick)
 
 
@@ -471,7 +475,7 @@ def add_heads(s, name, f):
     t = f / FPS; acts = s['actors']; cam = Vector(s['cam']); fw = (Vector(s['tgt']) - cam).normalized(); right = fw.cross(Vector((0, 0, 1))).normalized()
     rio = next((a for a in acts if a.get('kind') == 'rio'), None)
     for i, a in enumerate(acts):
-        if a.get('kind') not in ('rio', 'sol', 'off') or a.get('lie'): continue
+        if not (a.get('kind') in ('rio', 'sol', 'off') or a.get('kind', '').startswith('vil')) or a.get('lie'): continue
         p = a['pose']
         if not isinstance(p, dict) or p.get('fx') or 'slide' in p: continue
         isr = a['kind'] == 'rio'; P = Vector(a['P'])
@@ -497,7 +501,7 @@ def add_heads(s, name, f):
         if 0 <= fb <= 2 and p.get('eyes', 'open') not in ('closed', 'wide'): np_['eyes'] = ('half', 'closed', 'half')[fb]
         a['pose'] = np_
     for i, a in enumerate(acts):                                                   # idle life on every character: no paper cut-outs standing still
-        if a.get('kind') not in ('rio', 'sol', 'off') or a.get('lie') or not isinstance(a['pose'], dict): continue
+        if not (a.get('kind') in ('rio', 'sol', 'off') or a.get('kind', '').startswith('vil')) or a.get('lie') or not isinstance(a['pose'], dict): continue
         life(a, f'{name}:{i}:{a["kind"]}', t, f)
     return s
 
@@ -523,6 +527,16 @@ def life(a, key, t, f):
     a['pose'] = p
 
 
+DISS = 6                                                       # dissolve length in the editor (frames)
+VIL = [('vil1', -18.4, -3.2), ('vil2', -19.2, -4.0), ('vil3', -18.0, 4.0), ('vil4', 18.4, 3.5), ('vil5', 19.0, -3.6), ('vil2', -23.5, -6.5),
+       ('vil1', 22.6, 6.4), ('vil4', -18.8, -5.5), ('vil5', 19.6, 4.8), ('vil3', 20.2, -2.2), ('vil2', 23.8, -5.4), ('vil5', -24.5, -3.0)]
+
+
+def villagers():
+    """Townspeople on the banks watching the soldiers: real cast cards with head turns and idle life (were flat still pictures)."""
+    return [dict(kind=k, P=(x, y, YD), pose={}) for k, x, y in VIL]
+
+
 TF = 18                                                         # half-length of a camera 'move' between two shots in the same set
 
 
@@ -530,8 +544,13 @@ def state_at(sh, f):
     """Shot content for frame f; on a 'move' cut inside one set, the camera travels from A's end pose to B's start pose."""
     i = max(j for j, s in enumerate(sh) if s[1] <= f); name, f0, f1, _ = sh[i]
     def st(j, ff):
-        nm, a0, a1, _ = sh[j]; n = a1 - a0; k = ff - a0; return SHOT_FN[nm](min(max(k / max(n - 1, 1), 0), 1), k, ff, ff / FPS)
+        nm, a0, a1, _ = sh[j]; n = a1 - a0; k = ff - a0
+        if j > 0 and (sh[j - 1][3] in ('dissolve', 'whip') or set_of(sh[j - 1][0]) != set_of(nm)):   # Ricks: camera still during a dissolve
+            u = min(max((k - DISS) / max(n - 1 - DISS, 1), 0), 1)
+        else: u = min(max(k / max(n - 1, 1), 0), 1)
+        return SHOT_FN[nm](u, k, ff, ff / FPS)
     s = st(i, f)
+    if set_of(name) == 'day': s['actors'] = s['actors'] + villagers()
     for j in range(len(sh) - 1):
         n0 = sh[j + 1][1]; w = f - n0
         if sh[j][3] == 'move' and -TF <= w < TF and set_of(sh[j][0]) == set_of(sh[j + 1][0]):
@@ -571,6 +590,7 @@ def build_set(which):
     elif which == 'london':
         BP.london.__globals__['shoot'] = lambda *a, **k: None; BP.london(); sc = bpy.context.scene
     sc = bpy.context.scene
+    for o in [o for o in bpy.data.objects if o.name.startswith('villager')]: bpy.data.objects.remove(o, do_unlink=True)   # live cast instead
     if 'chars' not in bpy.data.collections:
         ch = bpy.data.collections.new('chars'); sc.collection.children.link(ch)
     fx_setup()

@@ -25,12 +25,14 @@ How to use this file:
   - camera moving about 58 % of the time; push-ins about 0.5 % per frame (about 20 % a shot);
   - ZERO shake and NO motion blur. Rolls only on big story moments (up to about 7°/s, about 4 per video);
   - never more than 4–5 s without a cut or a move; keep the camera still during a dissolve;
+  - about 10 % insert shots (a close-up of an object or action, e.g. boots on planks, the bolt);
   - face near x 0.50, y 0.44; frame 0 bright and bold; camera moving from frame 1.
 - NEVER a slideshow or 2D zoom on still pictures. Use a real 3D moving camera in every shot ("no Camara moment", "slide show don't add").
 - NEVER bad or obvious transitions. Use camera travel, dissolves and whips, like Ricks.
 - NEVER put sound effects only on transitions. Put SFX on on-screen actions (steps, snap, crash, splash, laugh, whistle…).
 - NEVER heads that always face the camera. Heads TURN to look at the speaker or the action: face slides on the head, the hat turns with it, 5–6 eased frames with a blink at the swap (pass 42, cart video).
 - NEVER paper-standing characters that do nothing (user, 2026-12-22). Every character has idle life: blinks on its own rhythm, breathing bob, body sway, arm swing on the march, hand gestures and chatting when standing.
+- NEVER flat still pictures of people in a set (the bridge villagers were PNG planes). Every person is a live cast card with head turns and idle life.
 - NEVER keep characters stiff. Add character turning, blinks, mouth moving and 3D feel.
 - NEVER flicker or blur problems.
 - NEVER too many far-away shots with small characters. Aim for about 40 % medium, 8 % close-up and 10 % insert shots, and keep Rio big (head about 0.40 of frame width) in many shots. (Comparison of 2026-12-22: v5 had 65 % wide.)
@@ -38,7 +40,7 @@ How to use this file:
 
 ### Sound
 - NEVER background noise or hiss (ambience beds of river, town or wind under the voice). Keep the background clean: voice, soft music and action SFX only.
-- NEVER louder than −14 LUFS.
+- NEVER louder than −14 LUFS. Music bed about 20 dB under the voice (hits 17–25 dB), never silent.
 - NEVER a deep or flat voice. Narrator pitch about 195–200 Hz like the picked Rio voice 2 and Ricks (the bridge v5 voice came out at 165 Hz and the user said it was bad). Check the pitch of every new voiceover.
 - NEVER a slow voice. Speed it to about 210–225 words per minute.
 
@@ -85,3 +87,6 @@ How to use this file:
 - Less water in the frame. Fix the dusk shot (17).
 - Hold the camera still for about 1 s on 2–3 shots.
 - Voice: the user said the voice is bad. The bridge voice was raised 2 semitones (165 -> 198 Hz, formants kept). ElevenLabs refused a new take on 2026-12-22 (server error); make a livelier new take when it works.
+
+## 4. Audit after every version
+- Check every request from the session in a table (see `scorecards/bridge_v6_audit.md`) before sending a video.
