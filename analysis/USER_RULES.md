@@ -31,6 +31,9 @@ How to use this file:
 - NEVER put sound effects only on transitions. Put SFX on on-screen actions (steps, snap, crash, splash, laugh, whistle…).
 - NEVER heads that always face the camera. Heads TURN to look at the speaker or the action: face slides on the head, the hat turns with it, 5–6 eased frames with a blink at the swap (pass 42, cart video).
 - NEVER paper-standing characters that do nothing (user, 2026-12-22). Every character has idle life: blinks on its own rhythm, breathing bob, body sway, arm swing on the march, hand gestures and chatting when standing.
+- NEVER one-armed characters (user, 2026-12-22, oil Short v3: "one hand man"). Both arms always show; an arm never swings behind the body (oil_anim clamps it).
+- NEVER the same face all video (user, 2026-12-22: "Every emotion"). Every character in every shot gets the emotion of the moment (scared, panic, angry, smug, happy, strain, plead…), swapped inside a blink.
+- NEVER a character standing on the water. A person in the sea shows only from the chest up, with a splash ring.
 - NEVER keep characters stiff. Add character turning, blinks, mouth moving and 3D feel.
 - NEVER flicker or blur problems.
 - NEVER too many far-away shots with small characters. Aim for about 40 % medium, 8 % close-up and 10 % insert shots, and keep Rio big (head about 0.40 of frame width) in many shots. (Comparison of 2026-12-22: v5 had 65 % wide.)
