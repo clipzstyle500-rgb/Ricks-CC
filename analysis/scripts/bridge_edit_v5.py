@@ -137,7 +137,7 @@ def audio(total):
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', VOICE, '-ac', '1', '-ar', str(SR), vw], check=True)
     _, v = wavfile.read(vw)
     v = v.astype(np.float64) / 32767; v = np.pad(v, (0, max(0, n - len(v))))[:n]
-    bed = PVa.music(total) * 0.045                     # v6: music ~20 dB under the voice (hits 17-25 dB; was 16 dB); fx = np.zeros(n); amb = np.zeros(n)
+    bed = PVa.music(total) * 0.045; fx = np.zeros(n); amb = np.zeros(n)   # v6: music ~20 dB under the voice (hits 17-25 dB; was 16 dB)
     for t0, t1, nm, g in BEDS:
         x = load(nm); s0, s1 = int(t0 * SR), min(n, int(t1 * SR)); L = s1 - s0; seg = np.resize(x, L).copy()
         fd = min(L // 2, int(0.25 * SR)); seg[:fd] *= np.linspace(0, 1, fd); seg[-fd:] *= np.linspace(1, 0, fd); amb[s0:s1] += seg * g
