@@ -50,6 +50,7 @@ def sprite_img(kind, pose):
             c = G['cost'][kind if kind in G['cost'] else 'sol']
             if fx: t, anc = G['FX'].fx_sprite(c, p, (1, 1, 1), fx)[:2]
             else: t, anc = S.milo_sprite(c, **p)
+            if len(S._cache) > 24: S._cache.clear()                          # each cached sprite is ~15 MB: keep memory low (worker OOM)
         a = t.pyr[0].astype(np.float32); h0 = a.shape[0]; al = a[..., 3:4] / 255
         rgb = np.where(al > 0, a[..., :3] / np.maximum(al, 1e-3), 0); a = np.dstack([rgb.clip(0, 255), a[..., 3]]).astype(np.uint8)
         ax, ay = int(round(anc[0])), int(round(anc[1]))
@@ -60,6 +61,16 @@ def sprite_img(kind, pose):
     h0 = json.load(open(path[:-4] + '.json'))['h0']
     im = bpy.data.images.load(path); im.alpha_mode = 'STRAIGHT'; w, h = im.size
     G['img'][hk] = (im, w / h, Hm * h / h0); return G['img'][hk]
+
+
+def free_images(keep_ticks=40):
+    """Head turns + idle life make thousands of sprite poses: drop images not used lately (a worker ran out of memory)."""
+    tick = G.get('tick', 0); used = G.setdefault('used', {})
+    for hk in [h for h, t in used.items() if tick - t > keep_ticks]:
+        e = G['img'].pop(hk, None); used.pop(hk, None)
+        if e is not None:
+            try: bpy.data.images.remove(e[0])
+            except Exception: pass
 
 
 # ------------------------------------------------------------------ actor pool (cards)
@@ -88,8 +99,11 @@ def pool_card(i):
 
 def place_actors(actors, cam_loc):
     """actors: list of dict(kind, P, pose, tint, lie, rot, glow)."""
+    G['tick'] = G.get('tick', 0) + 1
+    if G['tick'] % 25 == 0: free_images()
     for i, a in enumerate(actors):
         o = pool_card(i); im, asp, hm = sprite_img(a['kind'], a['pose']); nt = o.data.materials[0].node_tree
+        G.setdefault('used', {})[hashlib.md5((a['kind'] + json.dumps(a['pose'], sort_keys=True, default=str)).encode()).hexdigest()[:16]] = G['tick']
         if nt.nodes['img'].image is not im: nt.nodes['img'].image = im
         nt.nodes['tint'].inputs[7].default_value = (*a.get('tint', (1, 1, 1)), 1); nt.nodes['em'].inputs['Strength'].default_value = a.get('glow', 1.0)
         P = a['P']; o.location = P; d = Vector(cam_loc) - Vector(P)
