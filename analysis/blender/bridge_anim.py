@@ -527,6 +527,7 @@ def life(a, key, t, f):
     a['pose'] = p
 
 
+LIFT = {'3': 6.0}                                              # travel 3->4 passed through a tree: go over it
 DISS = 6                                                       # dissolve length in the editor (frames)
 VIL = [('vil1', -18.4, -3.2), ('vil2', -19.2, -4.0), ('vil3', -18.0, 4.0), ('vil4', 18.4, 3.5), ('vil5', 19.0, -3.6), ('vil2', -23.5, -6.5),
        ('vil1', 22.6, 6.4), ('vil4', -18.8, -5.5), ('vil5', 19.6, 4.8), ('vil3', 20.2, -2.2), ('vil2', 23.8, -5.4), ('vil5', -24.5, -3.0)]
@@ -555,7 +556,7 @@ def state_at(sh, f):
         n0 = sh[j + 1][1]; w = f - n0
         if sh[j][3] == 'move' and -TF <= w < TF and set_of(sh[j][0]) == set_of(sh[j + 1][0]):
             A_ = st(j, n0 - TF - 1); B_ = st(j + 1, n0 + TF); q = ease((w + TF + 0.5) / (2 * TF)); lift = math.sin(math.pi * q)
-            s['cam'] = addv(lerpv(A_['cam'], B_['cam'], q), (0, 0, 1.6 * lift)); s['tgt'] = lerpv(A_['tgt'], B_['tgt'], q)
+            s['cam'] = addv(lerpv(A_['cam'], B_['cam'], q), (0, 0, LIFT.get(sh[j][0], 1.6) * lift)); s['tgt'] = lerpv(A_['tgt'], B_['tgt'], q)
             s['lens'] = lerp(A_['lens'], B_['lens'], q); s['roll'] = lerp(A_['roll'], B_['roll'], q); s['post']['moveblur'] = lift
     return add_heads(s, name, f), name
 
