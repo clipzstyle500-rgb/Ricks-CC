@@ -19,7 +19,7 @@ YD, X0, X1, ZW = 3.2, -15.0, 15.0, 2.0          # deck height, ends, half width
 TX, TT, TH, TZ = 16.0, 1.0, 11.5, 3.2            # tower centre x, half thickness, top y, half width
 CH_LOW = 4.7                                     # chain lowest point
 T_ = {}
-SUN_L = np.array([0.62, -0.6, 0.5]); SUN_L /= np.linalg.norm(SUN_L)   # direction sunlight travels (from high left-behind): shadows fall to +x / +z
+SUN_L = np.array([0.62, -0.46, 0.56])                                 # v3: lower, warmer sun -> longer shadows; SUN_L /= np.linalg.norm(SUN_L)   # direction sunlight travels (from high left-behind): shadows fall to +x / +z
 SHADOW_DIR = (SUN_L[0], SUN_L[2])
 WARM = np.asarray((1.06, 1.0, 0.9), np.float32)
 
@@ -34,23 +34,35 @@ def _t(im, k=0.04, seed=3):
 
 # ------------------------------------------------------------------ textures
 def water_tex(s=0.1, Wd=31.0, L=260.0):
-    w, h = int(Wd / s), int(L / s); img = np.zeros((h, w, 3), np.float32); img[:] = (0.3, 0.6, 0.66)
+    w, h = int(Wd / s), int(L / s); img = np.zeros((h, w, 3), np.float32); img[:] = (0.2, 0.46, 0.74)      # v3: deeper blue (teal read grey after grading)
     img *= (0.85 + 0.25 * noise(h, w, 60, 2) + 0.1 * noise(h, w, 8, 3))[..., None]
     im = Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8)).convert('RGBA'); d = ImageDraw.Draw(im); r = np.random.default_rng(5)
     for _ in range(700):                                                           # soft ripple glints along the flow (v1: hard dashes read as road lines)
         x, y = r.uniform(0, w), r.uniform(0, h); L_ = r.uniform(6, 22)
-        d.line([(x, y), (x + r.uniform(-1, 1), y + L_)], fill=(120, 190, 205, 255), width=1)
+        d.line([(x, y), (x + r.uniform(-1, 1), y + L_)], fill=(140, 190, 236, 255), width=1)
     for x in (2, w - 3): d.line([(x, 0), (x, h)], fill=(210, 230, 230, 255), width=4)  # foam line at the banks
     a = np.asarray(im).astype(np.float32); a[..., :3] = cv2.GaussianBlur(a[..., :3], (0, 0), 1.2)    # no grit: it made dark dots on the water
     return Tex(a.clip(0, 255).astype(np.uint8)), s
 
 
-def grass_tex(s=0.25, Wd=105.0, L=260.0):
-    w, h = int(Wd / s), int(L / s); img = np.zeros((h, w, 3), np.float32); img[:] = (0.44, 0.6, 0.32)
-    img *= (0.85 + 0.22 * noise(h, w, 20, 6) + 0.1 * noise(h, w, 3, 7))[..., None]
+def grass_tex(s=0.1, Wd=105.0, L=260.0):
+    """v3 meadow: richer green with soft light/dark patches, mown stripes, grass tufts and a few tiny flowers."""
+    w, h = int(Wd / s), int(L / s); r = np.random.default_rng(6)
+    img = np.zeros((h, w, 3), np.float32); img[:] = (0.42, 0.62, 0.28)
+    img *= (0.84 + 0.24 * noise(h, w, 50, 6) + 0.08 * noise(h, w, 6, 7))[..., None]
+    img *= (1 + 0.035 * np.sign(np.sin(np.arange(w) / (2.5 / s) * np.pi)))[None, :, None]       # soft mown stripes
     im = Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8)).convert('RGBA'); d = ImageDraw.Draw(im)
-    d.rectangle([0, 0, int(1.2 / s), h], fill=(150, 130, 96, 255))                  # dirt path along the river edge
-    return _t(im, 0.05, 8), s
+    for _ in range(int(w * h / 400)):
+        x, y = r.uniform(0, w), r.uniform(0, h); k = r.uniform(0.82, 0.95)
+        d.line([(x, y), (x + r.uniform(-2, 2), y - r.uniform(3, 6))], fill=(int(96 * k), int(150 * k), int(66 * k), 255), width=2)
+    for _ in range(int(w * h / 2500)):
+        x, y = r.uniform(0, w), r.uniform(0, h); c = [(250, 250, 240), (250, 220, 90), (240, 180, 200)][int(r.integers(0, 3))]
+        d.ellipse([x - 1.5, y - 1.5, x + 1.5, y + 1.5], fill=c + (255,))
+    d.rectangle([0, 0, int(1.2 / s), h], fill=(156, 132, 96, 255))                    # dirt path along the river edge
+    for _ in range(400):
+        y = r.uniform(0, h); x = r.uniform(0, 1.1 / s); d.ellipse([x, y, x + 3, y + 3], fill=(120, 100, 74, 255))
+    a_ = np.asarray(im).astype(np.float32); a_[..., :3] = cv2.GaussianBlur(a_[..., :3], (0, 0), 0.8); im = Image.fromarray(a_.astype(np.uint8))
+    return _t(im, 0.02, 8), s
 
 
 def stone_tex(s=0.04, Wd=8.0, Hh=10.0, col=(206, 196, 172), arch=None):
@@ -156,35 +168,149 @@ def rod_tex():
     return Tex(np.asarray(im))
 
 
-def far_tex(s=0.1, Wd=420.0, Hh=40.0):
-    """Far bank: soft hills, tree line, brick mills with chimneys (plain, no signs)."""
-    w, h = int(Wd / s), int(Hh / s); im = rgba(w, h); d = ImageDraw.Draw(im); r = np.random.default_rng(11)
-    py = lambda y: int(h - y / s)
-    pts = [(0, h)] + [(x, py(14 + 6 * math.sin(x / w * 9) + 3 * math.sin(x / w * 23))) for x in range(0, w + 1, 40)] + [(w, h)]
-    d.polygon(pts, fill=(86, 128, 96, 255))
-    for _ in range(14):                                                                 # mills: brick blocks + tall chimney
-        x = r.uniform(0.05, 0.95) * w; bw, bh = r.uniform(12, 26) / s, r.uniform(6, 11) / s
-        d.rectangle([x, py(0) - bh, x + bw, py(0)], fill=(168, 104, 84, 255), outline=(110, 70, 58, 255), width=5)
-        for wx in np.arange(x + 1.5 / s, x + bw - 1 / s, 3 / s):
-            for wy in np.arange(py(0) - bh + 1.5 / s, py(0) - 1.5 / s, 3 / s): d.rectangle([wx, wy, wx + 1.2 / s, wy + 1.4 / s], fill=(90, 70, 70, 255))
-        cx = x + bw * r.uniform(0.2, 0.8); d.rectangle([cx, py(0) - bh - r.uniform(8, 16) / s, cx + 1.6 / s, py(0)], fill=(150, 90, 74, 255), outline=(100, 64, 54, 255), width=5)
-    for x in np.arange(0, w, 3.2 / s):                                                  # tree line in front
-        rr = r.uniform(2.2, 4.2) / s; y = py(r.uniform(0.5, 2.5))
-        d.ellipse([x - rr, y - rr * 1.6, x + rr, y + rr * 0.4], fill=(70 + int(r.integers(0, 30)), 128 + int(r.integers(0, 30)), 70, 255))
-    return _t(im, 0.03, 12), s
+def far_tex(s=0.08, Wd=420.0, Hh=50.0, seed=11):
+    """v3 Ricks-style countryside backdrop: hazy far hills, patchwork fields with hedgerows on the mid hills, a small town
+    (cottages, church spire, mills with soft smoke), a dense shaded tree line in front. No signs or writing."""
+    w, h = int(Wd / s), int(Hh / s); r = np.random.default_rng(seed); py = lambda y: int(h - y / s)
+    HAZE = np.array((178, 204, 232), np.float32)
+    can = np.zeros((h, w, 4), np.float32)
+    def put(mask, col, a=1.0):
+        m = (mask.astype(np.float32) / 255 * a)[..., None]; can[..., :3] = can[..., :3] * (1 - m) + np.asarray(col, np.float32) * m; can[..., 3:] = np.maximum(can[..., 3:], m * 255)
+    def ridge(base, amps, freqs, ph):
+        xs = np.arange(w); y = base + sum(a * np.sin(xs / w * f * 2 * np.pi + p) for a, f, p in zip(amps, freqs, ph)); return y
+    def hill(yline, top, bot, haze):
+        m = np.zeros((h, w), np.uint8); pts = np.array([[0, h]] + [[x, py(yline[x])] for x in range(0, w, 8)] + [[w - 1, py(yline[-1])], [w - 1, h]], np.int32)
+        cv2.fillPoly(m, [pts], 255); yy = np.arange(h, dtype=np.float32)[:, None]; ytop = np.array([py(v) for v in yline], np.float32)[None, :]
+        t = np.clip((yy - ytop) / (0.35 * h), 0, 1)[..., None]; col = np.asarray(top, np.float32) * (1 - t) + np.asarray(bot, np.float32) * t
+        col = col * (1 - haze) + HAZE * haze
+        mm = (m > 0)[..., None]; can[..., :3] = np.where(mm, col, can[..., :3]); can[..., 3:] = np.where(mm, 255, can[..., 3:]); return m
+    # 1. far hills (blue haze)
+    hill(ridge(30, (5, 3, 1.5), (2, 5, 11), r.uniform(0, 6, 3)), (150, 186, 170), (124, 162, 150), 0.55)
+    # 2. mid hills with patchwork fields and hedgerows
+    y2 = ridge(21, (5, 2.5, 1.2), (3, 7, 17), r.uniform(0, 6, 3)); m2 = hill(y2, (132, 186, 96), (96, 150, 80), 0.25)
+    FIELD = [(150, 196, 96), (120, 176, 84), (196, 196, 110), (110, 160, 90), (170, 190, 100)]
+    for x0 in np.arange(0, w, 22 / s):
+        for yb in np.arange(2, 24, 6):
+            col = np.asarray(FIELD[int(r.integers(0, len(FIELD)))], np.float32) * 0.8 + HAZE * 0.2
+            fm = np.zeros((h, w), np.uint8); sk = r.uniform(-3, 3) / s
+            q = np.array([[x0, py(yb)], [x0 + 22 / s, py(yb + r.uniform(-1, 1))], [x0 + 22 / s + sk, py(yb + 6)], [x0 + sk, py(yb + 6)]], np.int32)
+            cv2.fillPoly(fm, [q], 255); fm = fm & m2; put(fm, col, 0.85)
+            hm = np.zeros((h, w), np.uint8); cv2.polylines(hm, [q], True, 255, 5); put(hm & m2, (80, 124, 70), 1.0)   # hedgerows (inside the hill only)
+    can[..., 3] = np.where(m2 > 0, 255, can[..., 3])
+    # 3. small town on the mid hills: cottages, church with spire, mills with chimneys + smoke
+    def bldg(x, yb, bw, bh, wall, roof):
+        cv2.rectangle(can, (int(x), py(yb + bh)), (int(x + bw), py(yb)), wall + (255,), -1); cv2.rectangle(can, (int(x), py(yb + bh)), (int(x + bw), py(yb)), (60, 50, 50, 255), 3)
+        rf = np.array([[x - 0.3 / s, py(yb + bh)], [x + bw / 2, py(yb + bh + bw * s * 0.45)], [x + bw + 0.3 / s, py(yb + bh)]], np.int32)
+        cv2.fillPoly(can, [rf], roof + (255,)); cv2.polylines(can, [rf], True, (50, 44, 48, 255), 3)
+        for wx in np.arange(x + 0.8 / s, x + bw - 0.8 / s, 1.6 / s): cv2.rectangle(can, (int(wx), py(yb + bh * 0.7)), (int(wx + 0.6 / s), py(yb + bh * 0.4)), (90, 84, 96, 255), -1)
+    for cx in (0.18, 0.52, 0.81):
+        X = cx * w; base = y2[int(X)] - 4
+        for k in range(int(r.integers(5, 9))):
+            bw = r.uniform(3, 5) / s; x = X + r.uniform(-14, 14) / s; yb = base - r.uniform(0, 3)
+            bldg(x, yb, bw, r.uniform(2.2, 3.2), tuple(int(v) for v in r.choice([(232, 222, 200), (214, 168, 132), (236, 232, 220)])), tuple(int(v) for v in r.choice([(150, 70, 60), (90, 96, 116), (130, 80, 64)])))
+        if cx == 0.52:                                                                    # church: tower + spire, no clock face writing
+            x = X + 4 / s; cv2.rectangle(can, (int(x), py(base + 9)), (int(x + 2.2 / s), py(base)), (206, 196, 176, 255), -1); cv2.rectangle(can, (int(x), py(base + 9)), (int(x + 2.2 / s), py(base)), (70, 60, 56, 255), 3)
+            sp = np.array([[x - 0.2 / s, py(base + 9)], [x + 1.1 / s, py(base + 15)], [x + 2.4 / s, py(base + 9)]], np.int32); cv2.fillPoly(can, [sp], (90, 96, 116, 255)); cv2.polylines(can, [sp], True, (50, 44, 48, 255), 3)
+        else:                                                                             # mill + chimney + smoke
+            x = X - 8 / s; bldg(x, base - 1, 7 / s, 3.5, (176, 110, 88), (110, 70, 60))
+            cx_ = x + 5 / s; cv2.rectangle(can, (int(cx_), py(base + 10)), (int(cx_ + 0.9 / s), py(base)), (160, 96, 78, 255), -1); cv2.rectangle(can, (int(cx_), py(base + 10)), (int(cx_ + 0.9 / s), py(base)), (90, 60, 52, 255), 3)
+            sm = np.zeros((h, w), np.float32)
+            for k in range(7): cv2.circle(sm, (int(cx_ + 0.45 / s + k * 1.4 / s), py(base + 11 + k * 0.9)), int((0.8 + 0.35 * k) / s), 1.0, -1)
+            sm = cv2.GaussianBlur(sm, (0, 0), 6); put((sm * 255).astype(np.uint8), (226, 228, 232), 0.7)
+    # 4. dense tree line in front, two-tone shaded canopies with thin outlines
+    for x in np.arange(-2 / s, w, 2.3 / s):
+        rr = r.uniform(2.0, 3.6) / s; y = py(r.uniform(1.5, 3.5)); g = np.array((70 + r.integers(0, 26), 132 + r.integers(0, 28), 64), np.float32)
+        cv2.ellipse(can, (int(x), y), (int(rr), int(rr * 1.25)), 0, 0, 360, (44, 80, 44, 255), -1)
+        cv2.ellipse(can, (int(x), y), (int(rr - 4), int(rr * 1.25 - 4)), 0, 0, 360, tuple(int(v) for v in g) + (255,), -1)
+        cv2.ellipse(can, (int(x - rr * 0.25), int(y - rr * 0.35)), (int(rr * 0.55), int(rr * 0.6)), 0, 0, 360, tuple(int(min(255, v * 1.2)) for v in g) + (255,), -1)
+    can[py(1.6):, :, :3] = (70, 120, 62); can[py(1.6):, :, 3] = 255                        # base strip under the trees
+    return _t(Image.fromarray(can.clip(0, 255).astype(np.uint8)), 0.02, 12), s
 
 
 def tree_sprite(seed=0):
+    """v3: shaded cartoon tree: trunk with two branches, canopy of round clumps, light top-left, shade bottom-right."""
     r = np.random.default_rng(seed); im = rgba(900, 1300); d = ImageDraw.Draw(im)
-    d.polygon([(410, 1300), (490, 1300), (480, 700), (420, 700)], fill=(110, 76, 48), outline=K)
-    g = (64 + int(r.integers(0, 30)), 140 + int(r.integers(0, 30)), 66)
-    for k in range(9):
-        x, y, rr = 450 + r.uniform(-230, 230), 480 + r.uniform(-260, 200), r.uniform(170, 260)
-        d.ellipse([x - rr, y - rr, x + rr, y + rr], fill=g, outline=K, width=12)
-    for k in range(6):
-        x, y, rr = 450 + r.uniform(-200, 200), 430 + r.uniform(-240, 150), r.uniform(120, 190)
-        d.ellipse([x - rr, y - rr, x + rr, y + rr], fill=tuple(min(255, int(v * 1.12)) for v in g))
+    d.polygon([(405, 1300), (495, 1300), (482, 640), (418, 640)], fill=(112, 78, 50), outline=K)
+    d.line([(450, 820), (330, 640)], fill=(112, 78, 50), width=34); d.line([(455, 780), (590, 620)], fill=(112, 78, 50), width=30)
+    d.polygon([(470, 1300), (495, 1300), (482, 640), (470, 640)], fill=(84, 58, 38))
+    g = np.array((64 + int(r.integers(0, 30)), 140 + int(r.integers(0, 30)), 66), np.float32)
+    blobs = [(450 + r.uniform(-240, 240), 470 + r.uniform(-260, 190), r.uniform(170, 250)) for _ in range(10)]
+    for x, y, rr in blobs: d.ellipse([x - rr - 7, y - rr - 7, x + rr + 7, y + rr + 7], fill=K)
+    for x, y, rr in blobs: d.ellipse([x - rr, y - rr, x + rr, y + rr], fill=tuple(int(v * 0.78) for v in g))
+    for x, y, rr in blobs: d.ellipse([x - rr * 0.92 - rr * 0.12, y - rr * 0.92 - rr * 0.14, x + rr * 0.92 - rr * 0.12, y + rr * 0.92 - rr * 0.14], fill=tuple(int(v) for v in g))
+    for x, y, rr in blobs[:6]: d.ellipse([x - rr * 0.5 - rr * 0.3, y - rr * 0.5 - rr * 0.35, x + rr * 0.5 - rr * 0.3, y + rr * 0.5 - rr * 0.35], fill=tuple(min(255, int(v * 1.18)) for v in g))
     return spr(im)
+
+
+def _ol(d, shape, *a, **k): getattr(d, shape)(*a, **k)
+
+
+def lamp_sprite():
+    im = rgba(300, 1600); d = ImageDraw.Draw(im)
+    d.rectangle([128, 380, 172, 1560], fill=(44, 48, 56), outline=K, width=8); d.rectangle([95, 1500, 205, 1600], fill=(44, 48, 56), outline=K, width=8)
+    d.polygon([(70, 140), (230, 140), (200, 380), (100, 380)], fill=(250, 226, 150), outline=K); d.line([(150, 140), (150, 380)], fill=K, width=8)
+    d.polygon([(50, 150), (150, 40), (250, 150)], fill=(44, 48, 56), outline=K); d.ellipse([130, 10, 170, 50], fill=(44, 48, 56), outline=K, width=6)
+    return spr(im)
+
+
+def barrel_sprite():
+    im = rgba(500, 640); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([20, 20, 480, 620], 120, fill=(150, 98, 56), outline=K, width=12)
+    for x in (140, 250, 360): d.line([(x, 40), (x, 600)], fill=(112, 70, 38), width=8)
+    for y in (130, 510): d.rectangle([24, y - 18, 476, y + 18], fill=(70, 74, 82), outline=K, width=6)
+    d.ellipse([60, 30, 200, 90], fill=(186, 132, 84))
+    return spr(im)
+
+
+def bush_sprite(seed=0):
+    r = np.random.default_rng(seed + 20); im = rgba(900, 560); d = ImageDraw.Draw(im); g = (70 + int(r.integers(0, 25)), 138 + int(r.integers(0, 25)), 64)
+    for k in range(7):
+        x, y, rr = 450 + r.uniform(-300, 300), 330 + r.uniform(-90, 60), r.uniform(150, 220)
+        d.ellipse([x - rr, y - rr, x + rr, min(y + rr, 556)], fill=g, outline=K, width=12)
+    for k in range(4):
+        x, y, rr = 450 + r.uniform(-260, 260), 280 + r.uniform(-60, 40), r.uniform(80, 130)
+        d.ellipse([x - rr, y - rr, x + rr, y + rr], fill=tuple(min(255, int(v * 1.14)) for v in g))
+    return spr(im)
+
+
+def cottage_sprite():
+    """Small whitewashed cottage, dark slate roof, timber beams, two windows, a door. No writing."""
+    im = rgba(1600, 1300); d = ImageDraw.Draw(im)
+    d.rectangle([1080, 120, 1200, 420], fill=(150, 110, 90), outline=K, width=12)                       # chimney
+    d.rectangle([140, 560, 1460, 1290], fill=(238, 232, 214), outline=K, width=14)
+    for x in (140, 560, 1040, 1460): d.rectangle([x - 18, 560, x + 18, 1290], fill=(98, 66, 44))
+    d.polygon([(60, 600), (800, 180), (1540, 600)], fill=(70, 76, 96), outline=K)
+    for y in range(260, 600, 70): d.line([(800 - (y - 180) * 1.76, y), (800 + (y - 180) * 1.76, y)], fill=(54, 58, 76), width=6)
+    for x0 in (260, 1110):
+        d.rectangle([x0, 720, x0 + 230, 930], fill=(250, 220, 140), outline=K, width=12); d.line([(x0 + 115, 720), (x0 + 115, 930)], fill=K, width=10); d.line([(x0, 825), (x0 + 230, 825)], fill=K, width=10)
+    d.rectangle([700, 860, 900, 1290], fill=(120, 60, 46), outline=K, width=12); d.ellipse([855, 1070, 880, 1095], fill=(220, 180, 80))
+    return spr(im)
+
+
+def fence_tex(L=4.0, Hh=1.2, s=0.01):
+    w, h = int(L / s), int(Hh / s); im = rgba(w, h); d = ImageDraw.Draw(im); C = (138, 96, 58, 255)
+    for y in (int(0.25 / s), int(0.65 / s)): d.rectangle([0, y, w, y + int(0.12 / s)], fill=C, outline=K, width=5)
+    for x in range(10, w, int(1.0 / s)): d.rectangle([x, 0, x + int(0.12 / s), h], fill=(124, 86, 52, 255), outline=K, width=5)
+    return Tex(np.asarray(im))
+
+
+PROPS = [('lamp', [-18.3, YD, -2.6], 3.2), ('lamp', [18.3, YD, -2.6], 3.2), ('barrel', [-22.5, YD, -5.5], 1.0), ('barrel', [-23.5, YD, -5.0], 1.0),
+         ('barrel', [24.5, YD, -4.5], 1.0), ('bush', [-20.5, YD, -7.5], 1.4), ('bush', [-26.5, YD, -3.0], 1.6), ('bush', [21.5, YD, -6.5], 1.5),
+         ('bush', [27.5, YD, -3.5], 1.4), ('bush', [-31.0, YD, 5.5], 1.6), ('bush', [30.0, YD, 9.0], 1.5),
+         ('cottage', [-34.0, YD, -15.0], 7.0), ('cottage', [32.0, YD, -17.0], 7.0)]
+
+
+def draw_props(F, add, dist):
+    for i, (nm, P, h) in enumerate(PROPS):
+        sp = T_[nm] if nm != 'bush' else T_['bush%d' % (i % 2)]; fac = nm != 'cottage'
+        def fn(F, sp=sp, P=P, h=h, fac=fac):
+            F.cast_shadow(*sp, list(P), h, sun=SHADOW_DIR, stretch=1.0, strength=0.72); F.billboard(*sp, list(P), h, facing=fac)
+        add(dist(P), fn)
+    ft = T_['fence']
+    for sx in (-1, 1):                                                               # fences along the river edge, away from the bridge
+        for z0 in np.arange(-38, -6, 4.0):                                             # behind the bridge only (cameras live in front)
+            O = np.array([sx * 15.9, YD + 1.2, z0]); U = np.array([0, 0, 4.0 / ft.w]); V = np.array([0, -1.2 / ft.h, 0])
+            add(dist(O + [0, -0.6, 2.0]), lambda F, O=O, U=U, V=V: F.plane(ft, O, U, V))
 
 
 def splash_sprite():
@@ -350,13 +476,17 @@ def pano_bridge(pw=2048, ph=1024):
     """Plain bright day sky: blue gradient + a few soft round clouds (no flat white slabs)."""
     el = (0.5 - (np.arange(ph) + 0.5) / ph) * 180; t = np.clip(el / 60, 0, 1)[:, None, None]
     sky = (np.asarray((0.56, 0.78, 0.98)) * (1 - t) + np.asarray((0.16, 0.42, 0.9)) * t).astype(np.float32) * np.ones((ph, pw, 3), np.float32)
-    r = np.random.default_rng(21); cl = np.zeros((ph, pw), np.float32)
-    for _ in range(0):
-        cx, cy = r.uniform(0, pw), r.uniform(ph * 0.3, ph * 0.46)
-        for k in range(6):
-            rr = r.uniform(6, 14); cv2.circle(cl, (int(cx + r.uniform(-60, 60)), int(cy + r.uniform(-10, 8))), int(rr), 1.0, -1)
-    cl = cv2.GaussianBlur(cl, (0, 0), 3); cl = np.clip(cl, 0, 1)
-    sky = sky * (1 - 0.7 * cl[..., None]) + 0.7 * cl[..., None] * np.asarray((0.98, 0.98, 1.0), np.float32)
+    r = np.random.default_rng(21); cl = np.zeros((ph, pw), np.float32)                # v3: puffy cartoon clouds, white tops, soft blue-grey bellies
+    for _ in range(11):
+        cx, cy = r.uniform(0, pw), r.uniform(ph * 0.28, ph * 0.43); sc = r.uniform(0.8, 1.6)
+        for k in range(8):
+            rr = sc * r.uniform(9, 20); cv2.circle(cl, (int(cx + sc * r.uniform(-55, 55)), int(cy + sc * r.uniform(-12, 4))), int(rr), 1.0, -1)
+        cv2.rectangle(cl, (int(cx - 50 * sc), int(cy)), (int(cx + 50 * sc), int(cy + 10 * sc)), 1.0, -1)
+    cl = np.clip(cv2.GaussianBlur(cl, (0, 0), 1.5), 0, 1)
+    belly = np.clip(cl - np.roll(cv2.GaussianBlur(cl, (0, 0), 4), 6, axis=0), 0, 1)       # lower edge of each cloud
+    shade = np.clip(1 - 2.0 * (cl - np.roll(cl, -8, axis=0)).clip(0, 1), 0, 1) * 0 + belly
+    cc = np.asarray((1.0, 0.99, 0.97), np.float32)[None, None] * (1 - 0.0 * cl[..., None]) - shade[..., None] * np.asarray((0.2, 0.15, 0.06), np.float32)
+    sky = sky * (1 - cl[..., None]) + cl[..., None] * cc
     sky[el < 0] = (0.62, 0.7, 0.66)
     return sky
 
@@ -437,7 +567,7 @@ def person(F, costume, pose, P, cam, angle=0.0):
     else: sp, anc = S.milo_sprite(S.COST[costume], **pose)
     ref, _ = S.milo_sprite(S.COST[costume], hold='rifle', arm_r=(-75, 0.55, 0.25))
     h = STAND * sp.h / ref.h
-    if P[1] > 0.3 and abs(angle) < 8: F.cast_shadow(sp, anc, list(P), h, sun=SHADOW_DIR, stretch=0.9, strength=0.42)   # long soft shadow on the deck
+    if P[1] > 0.3 and abs(angle) < 8: F.cast_shadow(sp, anc, list(P), h, sun=SHADOW_DIR, stretch=1.0, strength=0.8)   # long soft shadow on the deck
     F.billboard(sp, anc, list(P), h, angle=angle)
 
 
@@ -456,12 +586,13 @@ def troop(front=9.0, rows=18, gap=0.85, cols=(-1.35, -0.45, 0.45, 1.35), rio=(0,
 
 # ------------------------------------------------------------------ render
 def render(cam, drop=0.0, step=0, rio_pose=None, troops=None, splash=None, focus=10.0, ap=0.6, bounce=(0.0, 0.0), glow=None,
-           extras=(), pose_fn=None, hide_chain=None, grade=True):
+           extras=(), pose_fn=None, hide_chain=None, grade=True, props=True):
     """bounce = (mode-1, mode-2) deck lift in metres; glow = wave position 0..1 along the deck (resonance glow) or None;
     extras = [(world point, fn(F))] props sorted with everything else; pose_fn(sd) -> (pose, costume) overrides people."""
     BNC[0], BNC[1] = bounce
     RL.CHARS.clear(); F = Frame(cam); F.sky(T_['day'], gain=0.98)
-    t, s = T_['far']; F.plane(t, [-210, 40, -170], [s, 0, 0], [0, -s, 0], gain=0.95)
+    t, s = T_['far']; F.plane(t, [-210, 50, -170], [s, 0, 0], [0, -s, 0])
+    t, s = T_['far2']; F.plane(t, [-170, 50, 210], [0, 0, -s], [0, -s, 0]); F.plane(t, [170, 50, -210], [0, 0, s], [0, -s, 0])
     t, s = T_['water']; F.plane(t, [-15.5, 0, -200], [s, 0, 0], [0, 0, s])
     t, s = T_['grass']; F.plane(t, [-120.5, YD, -200], [s, 0, 0], [0, 0, s]); F.plane(t, [120.5, YD, -200], [-s, 0, 0], [0, 0, s])
     t, s = T_['bank']
@@ -476,7 +607,9 @@ def render(cam, drop=0.0, step=0, rio_pose=None, troops=None, splash=None, focus
         base = np.array([sx * TX - TT, YD + 0.02, -TZ])
         F.plane(T_['tower_sh'], base, np.array([2 * TT, 0, 0]) / T_['tower_sh'].w, (off + np.array([0, 0, 2 * TZ])) / T_['tower_sh'].h)
     for k, (tx, tz) in enumerate(((-24, -9), (-34, -4), (-22, -16), (23, -8), (30, -12), (36, -2), (-40, -2), (26, -20))):
-        P = [tx, YD, tz]; add(dist(P), lambda F, P=P, k=k: F.billboard(*T_['tree%d' % (k % 3)], P, 6.5 + (k % 3)))
+        P = [tx, YD, tz]; add(dist(P), lambda F, P=P, k=k: (F.cast_shadow(*T_['tree%d' % (k % 3)], P, 6.5 + (k % 3), sun=SHADOW_DIR, stretch=0.9, strength=0.7),
+                                                            F.billboard(*T_['tree%d' % (k % 3)], P, 6.5 + (k % 3))))
+    if props: draw_props(F, add, dist)
     deck = lambda x, y, z: deck_pt(x, y, z, drop)
     cuts = [X0, XB, X1] if not any(bounce) else sorted(set([X0, XB, X1] + list(np.linspace(X0, X1, 13))))
     segs = list(zip(cuts[:-1], cuts[1:]))
@@ -549,20 +682,24 @@ def render(cam, drop=0.0, step=0, rio_pose=None, troops=None, splash=None, focus
 
 def build():
     T_['day'] = pano_bridge()
-    T_['water'] = water_tex(); T_['grass'] = grass_tex(); T_['far'] = far_tex()
+    T_['water'] = water_tex(); T_['grass'] = grass_tex(); T_['far'] = far_tex(); T_['far2'] = far_tex(seed=29)
     T_['bank'] = stone_tex(s=0.05, Wd=260.0, Hh=YD, col=(150, 136, 112))
     T_['tower_x'] = stone_tex(Wd=2 * TZ, Hh=TH - YD, arch=(TZ - ZW - 0.1, TZ + ZW + 0.1, 4.6))
     T_['tower_z'] = stone_tex(Wd=2 * TT, Hh=TH - YD)
     T_['cap'] = stone_tex(Wd=2 * TT + 0.4, Hh=2 * TZ + 0.4, col=(176, 156, 120))
     T_['plank'] = plank_tex(); T_['rail'] = rail_tex(); T_['fascia'] = fascia_tex()
     rt = T_['rail'][0]; seg = np.asarray(Image.fromarray(rt.pyr[0]).crop((0, 0, int(rt.w * 3 / 30), rt.h))); T_['rail_seg'] = Tex(seg)
-    rs = np.asarray(T_['rail'][0].pyr[0]).copy(); rs[..., :3] = (20, 14, 40); rs[..., 3] = (rs[..., 3] * 0.32).astype(np.uint8); T_['rail_sh'] = Tex(rs)
-    ts = np.zeros((64, 64, 4), np.uint8); ts[..., :3] = (20, 14, 40); ts[..., 3] = 80; T_['tower_sh'] = Tex(ts)
+    rs = np.asarray(T_['rail'][0].pyr[0]).copy(); rs[..., :3] = (20, 14, 40); rs[..., 3] = (rs[..., 3] * 0.5).astype(np.uint8); T_['rail_sh'] = Tex(rs)
+    ts = np.zeros((64, 64, 4), np.uint8); ts[..., :3] = (20, 14, 40); ts[..., 3] = 120; T_['tower_sh'] = Tex(ts)
+    ds = np.zeros((64, 256, 4), np.uint8); ds[..., :3] = (10, 20, 50); al = np.ones((64, 256), np.float32); al[:6] = al[-6:] = 0.4
+    ds[..., 3] = (cv2.GaussianBlur(al, (0, 0), 2) * 165).astype(np.uint8); T_['deck_sh'] = Tex(ds)
     T_['chain'] = chain_tex(); T_['rod'] = rod_tex(); T_['splash'] = splash_sprite()
     gl = np.zeros((32, 256, 4), np.uint8); gl[..., :3] = (255, 200, 80); gl[..., 3] = (225 * np.sin(np.linspace(0, np.pi, 32)) ** 0.6)[:, None].astype(np.uint8); T_['glow'] = Tex(gl)
     T_['foam'] = foam_ring(); T_['horse'] = [horse_cart(k) for k in range(2)]; T_['seat'] = swing_seat(); T_['sign'] = blank_sign()
     T_['dropl'] = droplet()
     for k in range(3): T_['tree%d' % k] = tree_sprite(k)
+    T_['lamp'] = lamp_sprite(); T_['barrel'] = barrel_sprite(); T_['cottage'] = cottage_sprite(); T_['fence'] = fence_tex()
+    for k in range(2): T_['bush%d' % k] = bush_sprite(k)
 
 
 RIO_SCARED = dict(eyes='wide', mouth='O', arm_l=(165, 0.8, 0.2), arm_r=(15, 0.8, 0.2), legs=(-0.15, 0.15))
