@@ -102,8 +102,74 @@ def ship(M):
     for v in s.data.vertices: v.co.y += 0.6 * math.cos(v.co.x / 3.8 * math.pi / 2)              # belly of the sail
     s.data.materials.append(M['sail']); bpy.ops.object.shade_smooth()
     # our own prop: a wooden bucket on the cap rail
-    bpy.ops.mesh.primitive_cone_add(vertices=24, radius1=0.26, radius2=0.33, depth=0.5, location=(2.35, -2.6, 1.55)); bk = bpy.context.object; bk.data.materials.append(M['bucket'])
-    bpy.ops.mesh.primitive_torus_add(major_radius=0.3, minor_radius=0.025, location=(2.35, -2.6, 1.45)); bpy.context.object.data.materials.append(M['iron'])
+    bpy.ops.mesh.primitive_cone_add(vertices=24, radius1=0.26, radius2=0.33, depth=0.5, location=(2.1, 4.6, 1.55)); bk = bpy.context.object; bk.data.materials.append(M['bucket'])
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.3, minor_radius=0.025, location=(2.1, 4.6, 1.45)); bpy.context.object.data.materials.append(M['iron'])
+
+
+def rope(pts, r, m, name='rope', bevel_res=2):
+    cu = bpy.data.curves.new(name, 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = r; cu.bevel_resolution = bevel_res
+    sp = cu.splines.new('POLY'); sp.points.add(len(pts) - 1)
+    for q, c in zip(sp.points, pts): q.co = (*c, 1)
+    o = bpy.data.objects.new(name, cu); bpy.context.collection.objects.link(o); o.data.materials.append(m); return o
+
+
+def sag(a, b, n=14, dz=0.25):
+    a, b = Vector(a), Vector(b); return [tuple(a.lerp(b, i / n) - Vector((0, 0, dz * math.sin(math.pi * i / n)))) for i in range(n + 1)]
+
+
+def extras(M):
+    O = hull_outline(); rail = lambda y, sg: (sg * ([w for yy, w in O if yy >= y][0] + 0.1), y, 1.25)
+    # curved bow stem curling up and forward
+    pts = [(0, 8.6 + 0.9 * math.sin(t * 1.4), 0.6 + 2.6 * t - 0.25 * t * t) for t in [i / 14 for i in range(15)]]
+    rope(pts, 0.17, M['cap'], 'stem', 3)
+    top = Vector(pts[-1])
+    # lamp hanging on an iron hook arm from the stem
+    rope([tuple(top), tuple(top + Vector((0.9, 0.3, 0.1))), tuple(top + Vector((1.15, 0.35, -0.2)))], 0.035, M['iron'], 'hook')
+    lp = top + Vector((1.15, 0.35, -0.75))
+    rope([tuple(top + Vector((1.15, 0.35, -0.2))), tuple(lp + Vector((0, 0, 0.3)))], 0.012, M['iron'], 'chainlamp')
+    bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=0.17, depth=0.34, location=lp); bpy.context.object.data.materials.append(M['lamp'])
+    bpy.ops.mesh.primitive_cone_add(vertices=12, radius1=0.24, depth=0.22, location=lp + Vector((0, 0, 0.28))); bpy.context.object.data.materials.append(M['iron'])
+    bpy.ops.mesh.primitive_cone_add(vertices=12, radius1=0.24, radius2=0.12, depth=0.12, location=lp - Vector((0, 0, 0.22))); bpy.context.object.data.materials.append(M['iron'])
+    bpy.ops.object.light_add(type='POINT', location=lp); bpy.context.object.data.energy = 25; bpy.context.object.data.color = (1, 0.75, 0.4)
+    # shrouds: mast top down to both rails, plus a few ratlines
+    mt = (0, 2.0, 13.5)
+    for sg in (-1, 1):
+        for y in (-1.0, 0.4, 1.8):
+            rope(sag(mt, rail(y, sg), dz=0.15), 0.028, M['rope'])
+        for k in range(1, 9):                                             # ratlines across the shrouds
+            f = k / 10; a = Vector(mt).lerp(Vector(rail(-1.0, sg)), f); b = Vector(mt).lerp(Vector(rail(1.8, sg)), f)
+            rope([tuple(a), tuple(b)], 0.015, M['rope'])
+    # forestay mast top -> bow stem, backstay off frame
+    rope(sag(mt, tuple(top), dz=0.4), 0.035, M['rope']); rope(sag(mt, (0, -22, 1.3), dz=0.3), 0.035, M['rope'])
+    # jib: a tilted striped triangle on the forestay
+    bm = bmesh.new(); A = Vector(mt).lerp(top, 0.18) + Vector((0.05, 0, 0)); B = Vector(mt).lerp(top, 0.92) + Vector((0.05, 0, 0)); C = Vector((0.9, 5.2, 2.2))
+    n = 10; grid = [[bm.verts.new(tuple(A.lerp(B, j / n).lerp(C, i / n) + Vector((0.35 * math.sin(math.pi * i / n) * math.sin(math.pi * j / n), 0, 0)))) for j in range(n + 1)] for i in range(n + 1)]
+    uv_rows = []
+    for i in range(n):
+        for j in range(n): uv_rows.append((bm.faces.new((grid[i][j], grid[i][j + 1], grid[i + 1][j + 1], grid[i + 1][j])), j / n, i / n))
+    uvl = bm.loops.layers.uv.new()
+    for f, u0, v0 in uv_rows:
+        for l, (du, dv) in zip(f.loops, ((0, 0), (1 / n, 0), (1 / n, 1 / n), (0, 1 / n))): l[uvl].uv = (v0 + dv, u0 + du)
+    o = obj_from_bm('jib', bm, M['sail'], smooth=True)
+    # sheet ropes from the main yard ends down to the rails
+    for sg in (-1, 1):
+        rope(sag((sg * 3.9, 2.25 + sg * 1.4, 12.5), rail(-2.5, sg), dz=0.5), 0.02, M['rope'])
+    # coil of rope and a crate on deck
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.32, minor_radius=0.08, location=(1.7, 3.6, 0.08)); bpy.context.object.data.materials.append(M['rope'])
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.24, minor_radius=0.08, location=(1.7, 3.6, 0.22)); bpy.context.object.data.materials.append(M['rope'])
+    bpy.ops.mesh.primitive_cube_add(size=0.7, location=(-1.4, 4.2, 0.35)); bpy.context.object.data.materials.append(M['crate'])
+
+
+def postgrade(path):
+    """Ricks-style punch: contrast S-curve, richer colour, slight vignette."""
+    import numpy as np
+    from PIL import Image
+    x = np.asarray(Image.open(path).convert('RGB')).astype(np.float32) / 255
+    x = np.clip((x - 0.5) * 1.14 + 0.5, 0, 1); x = x * x * (3 - 2 * x) * 0.35 + x * 0.65
+    g = x.mean(2, keepdims=True); x = np.clip(g + (x - g) * 1.22, 0, 1)
+    h, w = x.shape[:2]; yy, xx = np.mgrid[0:h, 0:w]; r = np.hypot((xx - w / 2) / w, (yy - h / 2) / h)
+    x *= (1 - 0.35 * np.clip(r - 0.3, 0, 1))[..., None]
+    Image.fromarray((x * 255).astype(np.uint8)).save(path)
 
 
 def ocean(M):
@@ -160,7 +226,8 @@ def world(sc):
 
 def build(cam_loc, cam_tgt, lens):
     bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
-    M = dict(deck=ramp_mat('deck', 'Object', 'X', [(0.0, (0.62, 0.38, 0.16)), (0.9, (0.28, 0.15, 0.06)), (0.45, (0.7, 0.45, 0.2))], scale=3.2, rough=0.6, noise=0.25),
+    M = dict(deck=ramp_mat('deck', 'Object', 'X', [(0.0, (0.66, 0.4, 0.17)), (0.93, (0.12, 0.06, 0.02)), (0.5, (0.74, 0.47, 0.21))], scale=3.2, rough=0.55, noise=0.3),
+             rope=flat('rope', (0.32, 0.22, 0.12), 0.9), lamp=flat('lamp', (1.0, 0.8, 0.35), 0.4, emit=3.0), crate=flat('crate', (0.5, 0.3, 0.12), 0.8),
              inner=ramp_mat('inner', 'Object', 'Z', [(0.0, (0.05, 0.32, 0.3)), (0.85, (0.45, 0.26, 0.1))], rough=0.6, wrap=False),
              hull=ramp_mat('hull', 'Object', 'Z', [(0.0, (0.2, 0.09, 0.05)), (0.25, (0.55, 0.03, 0.02)), (0.48, (0.9, 0.86, 0.78)), (0.66, (0.55, 0.03, 0.02)), (0.88, (0.75, 0.45, 0.18))],
                            scale=1 / 3.65, offset=2.6 / 3.65, wrap=False, rough=0.45),
@@ -170,16 +237,17 @@ def build(cam_loc, cam_tgt, lens):
              bucket=ramp_mat('bucket', 'Object', 'Z', [(0.0, (0.55, 0.32, 0.12)), (0.5, (0.4, 0.22, 0.08))], scale=10, rough=0.7),
              sea=flat('sea', (0.01, 0.16, 0.5), 0.3), rock=flat('rock', (0.55, 0.5, 0.45), 0.9), hut=flat('hut', (0.9, 0.86, 0.78), 0.8),
              roof=flat('roof', (0.6, 0.2, 0.15), 0.8), leaf=flat('leaf', (0.15, 0.55, 0.4), 0.8))
-    ship(M); ocean(M); sea_obj = bpy.context.object; island(M); world(sc)
+    ship(M); extras(M); ocean(M); sea_obj = bpy.context.object; island(M); world(sc)
     bpy.ops.object.light_add(type='SUN', rotation=(math.radians(50), 0, math.radians(35))); s = bpy.context.object.data; s.energy = 4.5; s.angle = math.radians(6); s.color = (1.0, 0.93, 0.82)
     bpy.ops.object.light_add(type='SUN', rotation=(math.radians(70), 0, math.radians(200))); s = bpy.context.object.data; s.energy = 0.6; s.color = (0.6, 0.75, 1.0)   # cool fill from the sky
     chars = bpy.data.collections.new('chars'); sc.collection.children.link(chars)
     sc.collection.objects.unlink(sea_obj); chars.objects.link(sea_obj)          # no ink lines on the sea
-    person(os.path.join(HERE, 'rio_sailor.png'), (1.75, -4.3, 0.0), 1.75, cam_loc, chars)
-    person(os.path.join(HERE, 'captain.png'), (0.75, -5.1, 0.0), 1.75, cam_loc, chars)
+    person(os.path.join(HERE, 'rio_sailor.png'), (1.75, -0.6, 0.0), 1.75, cam_loc, chars)
+    person(os.path.join(HERE, 'captain.png'), (1.0, -1.6, 0.0), 1.75, cam_loc, chars)
     bpy.ops.object.camera_add(location=cam_loc); c = bpy.context.object; d = Vector(cam_tgt) - Vector(cam_loc)
-    c.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler(); c.data.lens = lens; sc.camera = c
-    c.data.dof.use_dof = True; c.data.dof.focus_distance = (Vector((1.3, -4.7, 1.0)) - Vector(cam_loc)).length; c.data.dof.aperture_fstop = 4.0
+    from mathutils import Quaternion
+    c.rotation_euler = (d.to_track_quat('-Z', 'Y') @ Quaternion((0, 0, 1), math.radians(-7))).to_euler(); c.data.lens = lens; sc.camera = c
+    c.data.dof.use_dof = True; c.data.dof.focus_distance = (Vector((1.4, -1.1, 1.0)) - Vector(cam_loc)).length; c.data.dof.aperture_fstop = 4.0
     # black cartoon outlines on the 3D set only (characters already have their own lines)
     sc.render.use_freestyle = True; sc.render.line_thickness_mode = 'ABSOLUTE'; sc.render.line_thickness = 2.2
     vl = sc.view_layers[0]; fs = vl.freestyle_settings; ls = fs.linesets[0] if fs.linesets else fs.linesets.new('lines')
@@ -201,5 +269,5 @@ if __name__ == '__main__':
     a = sys.argv[1:]; out = a[0]
     res = tuple(int(v) for v in (a[a.index('--res') + 1] if '--res' in a else '1080x1920').split('x'))
     smp = int(a[a.index('--samples') + 1]) if '--samples' in a else 24
-    t0 = time.time(); sc = build(cam_loc=(4.0, -9.4, 3.1), cam_tgt=(-0.6, 3.0, 2.6), lens=20)
-    print('build', round(time.time() - t0, 1)); print('render', round(render(sc, out, res, smp), 1), 's', res, smp)
+    t0 = time.time(); sc = build(cam_loc=(3.7, -4.9, 2.9), cam_tgt=(-0.2, 8.0, 3.6), lens=18)
+    print('build', round(time.time() - t0, 1)); print('render', round(render(sc, out, res, smp), 1), 's', res, smp); postgrade(out)
