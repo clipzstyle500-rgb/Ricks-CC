@@ -13,6 +13,7 @@ from scenes5 import (tex_mat, box, plane, ball, cyl, real_tree, leaf_mat, tree, 
 HERE = os.path.dirname(os.path.abspath(__file__)); BR = os.path.join(HERE, 'br')
 YD, TX, TH, ZW = 3.2, 16.0, 11.5, 2.0
 R = random.Random(5)
+DECK = []
 
 
 def brick_mat(name, c1, c2, mortar=(0.55, 0.52, 0.47), scale=1.6):
@@ -130,7 +131,7 @@ def build(drop=0.0, dusk=False, night=False, cart=False, near=True):
         if parent is not None:
             for o_ in objs: o_.parent = parent; o_.matrix_parent_inverse = parent.matrix_world.inverted()
         return objs
-    deckpart(-TX + 1.1, 0.0); deckpart(0.0, TX - 1.1, hinge)
+    global DECK; DECK = [deckpart(-TX + 1.1, 0.0), deckpart(0.0, TX - 1.1, hinge)]
     bpy.context.view_layer.update(); hinge.rotation_euler.y = math.radians(drop)
     # banks: trees, cottages, far hills
     LM = leaf_mat(); BK = tex_mat('bark', 'noise', (0.12, 0.08, 0.05), (0.28, 0.2, 0.13), scale=20, bump=0.5)
