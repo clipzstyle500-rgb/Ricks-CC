@@ -219,8 +219,13 @@ def steam_yacht(coll, smoke=True, sink=0.0, lit=True):
         for y in (-3.0, 5.2):
             bpy.ops.object.light_add(type='POINT', location=(0, y, deck_z(y) + 1.0)); L = bpy.context.object; L.data.energy = 300; L.data.color = (1, 0.75, 0.4); O.append(_link(L, coll))
     if smoke:                                                                       # black smoke rolling back off the funnel
-        for k in range(12):
-            O.append(_add('ico_sphere', Y['smoke'], coll, subdivisions=2, radius=0.9 + 0.32 * k, location=(0.25 * k, fy - 1.6 - 2.0 * k, fz + 8.2 + 0.55 * k)))
+        import random; rnd = random.Random(7)
+        greys = [flat('y_smoke%d' % i, (g, g, g * 1.08), 0.95) for i, g in enumerate((0.05, 0.12, 0.22, 0.35))]
+        for k in range(26):                                                            # billowing, loosening and greying as it drifts back
+            f = k / 25; r = 0.7 + 2.4 * f * rnd.uniform(0.7, 1.2)
+            c = (rnd.uniform(-0.8, 0.8) * (0.3 + 2 * f) + 1.2 * f, fy - 1.2 - 15 * f + rnd.uniform(-0.6, 0.6), fz + 8.0 + 4.0 * f + rnd.uniform(-0.8, 0.8) * (0.3 + f))
+            o = _add('ico_sphere', greys[min(3, int(f * 4))], coll, subdivisions=2, radius=r, location=c)
+            o.scale = (rnd.uniform(0.8, 1.2), rnd.uniform(0.9, 1.4), rnd.uniform(0.7, 1.0)); O.append(o)
     if sink:
         for k in range(16):
             O.append(_add('ico_sphere', Y['foam'], coll, subdivisions=2, radius=0.6 + 0.3 * (k % 3), location=(2.6 * math.cos(k * 1.7), -12 + 1.6 * k, 0.4 + 0.3 * math.sin(k))))

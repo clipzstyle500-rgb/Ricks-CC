@@ -39,7 +39,7 @@ def mats():
         grass=ramp_mat('grass', 'Object', 'X', [(0.0, (0.2, 0.42, 0.08)), (0.5, (0.28, 0.55, 0.1))], scale=0.6, noise=0.5, rough=0.9),
         pond=flat('pond', (0.1, 0.35, 0.5), 0.08), leaf=flat('leaf', (0.16, 0.5, 0.12), 0.8), bark=flat('bark', (0.3, 0.18, 0.08), 0.9),
         path=flat('path', (0.62, 0.52, 0.38), 0.9), can=flat('can', (0.2, 0.42, 0.3), 0.4, metal=0.4), shed=flat('shed', (0.55, 0.32, 0.18), 0.8),
-        roof=flat('roof', (0.45, 0.12, 0.1), 0.8), stone=flat('stone', (0.6, 0.58, 0.55), 0.9))
+        roof=flat('roof', (0.45, 0.12, 0.1), 0.8), stone=flat('stone', (0.42, 0.4, 0.38), 0.9))
 
 
 def boat_shape(L, B, n=30, fine=0.7):
@@ -146,10 +146,27 @@ def ocean(M, coll, choppy=1.2, scale=1.5, lane=None, z=-0.9, day=False):
     at = nt.nodes.new('ShaderNodeAttribute'); at.attribute_name = 'foam'; mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'
     nt.links.new(at.outputs['Fac'], mx.inputs['Factor']); nt.links.new(r.outputs['Color'], mx.inputs[6]); mx.inputs[7].default_value = (0.85, 0.9, 1.0, 1)
     nt.links.new(mx.outputs[2], P.inputs['Base Color']); nt.links.new(mx.outputs[2], P.inputs['Emission Color']); P.inputs['Emission Strength'].default_value = 0.0 if day else 0.35
-    if lane:                                                                             # glassy oil lane lying over the waves
-        x0, x1, y0, y1 = lane
-        bpy.ops.mesh.primitive_plane_add(size=1, location=((x0 + x1) / 2, (y0 + y1) / 2, z + scale * 0.45)); s = bpy.context.object
-        s.scale = (x1 - x0, y1 - y0, 1); s.data.materials.append(M['lane']); link(s, coll)
+    if lane:                                                                             # oil lane painted INTO the sea: smooth silver strip that follows the waves
+        x0, x1, y0, y1 = lane; xc = (x0 + x1) / 2; w0 = (x1 - x0) / 2
+        g = nt.nodes.new('ShaderNodeNewGeometry'); sp = nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(g.outputs['Position'], sp.inputs[0])
+        def mth(op, a, b=None, v=None):
+            n = nt.nodes.new('ShaderNodeMath'); n.operation = op
+            nt.links.new(a, n.inputs[0]) if not isinstance(a, (int, float)) else n.inputs.__getitem__(0).__setattr__('default_value', a)
+            if b is not None: nt.links.new(b, n.inputs[1])
+            if v is not None: n.inputs[1].default_value = v
+            return n.outputs[0]
+        dx = mth('ABSOLUTE', mth('SUBTRACT', sp.outputs['X'], v=xc))
+        wy = mth('ADD', mth('MULTIPLY', mth('ABSOLUTE', mth('SUBTRACT', sp.outputs['Y'], v=y1)), v=0.03), v=w0)   # widens away from the boat
+        nzl = nt.nodes.new('ShaderNodeTexNoise'); nzl.inputs['Scale'].default_value = 0.3; nt.links.new(g.outputs['Position'], nzl.inputs['Vector'])
+        edge = mth('SUBTRACT', wy, mth('ADD', dx, mth('MULTIPLY', nzl.outputs['Fac'], v=0.5)))
+        mk = mth('MULTIPLY', mth('MINIMUM', mth('MAXIMUM', mth('MULTIPLY', edge, v=1.5), v=0.0), v=1.0),
+                 mth('MINIMUM', mth('MAXIMUM', mth('MULTIPLY', mth('SUBTRACT', y1, sp.outputs['Y']), v=1.0), v=0.0), v=1.0))
+        mk = mth('MULTIPLY', mk, mth('MINIMUM', mth('MAXIMUM', mth('MULTIPLY', mth('SUBTRACT', sp.outputs['Y'], v=y0), v=0.05), v=0.0), v=1.0))
+        P2 = nt.nodes.new('ShaderNodeBsdfPrincipled'); P2.inputs['Base Color'].default_value = (0.55, 0.62, 0.8, 1); P2.inputs['Metallic'].default_value = 0.85
+        P2.inputs['Roughness'].default_value = 0.04; P2.inputs['Emission Color'].default_value = (0.75, 0.82, 1.0, 1); P2.inputs['Emission Strength'].default_value = 0.45
+        P2.inputs['Thin Film Thickness'].default_value = 500
+        ms = nt.nodes.new('ShaderNodeMixShader'); out = nt.nodes['Material Output']
+        nt.links.new(mk, ms.inputs['Fac']); nt.links.new(P.outputs[0], ms.inputs[1]); nt.links.new(P2.outputs[0], ms.inputs[2]); nt.links.new(ms.outputs[0], out.inputs['Surface'])
     return o
 
 
@@ -281,47 +298,123 @@ def S13(sc, M, nol, st):        # the first wave spins the yacht sideways and fi
 
 
 def S16(sc, M, nol, st):        # a giant wave wall towers over the lifeboat (Ricks: wall of blue with a white crest)
+    for ob in [o for o in bpy.data.objects if (o.type == 'MESH' and o.data.materials and o.data.materials[0].name.startswith('s_')) or (o.type == 'LIGHT' and o.data.energy > 10000)]:
+        bpy.data.objects.remove(ob)                                           # no far coast here: its ink lines show through the wave wall
     lifeboat(M, st, (0, 0, -0.1), (math.radians(-10), 0, 0))
-    wall = flat('wall', (0.05, 0.28, 0.95), 0.2, emit=0.5)
-    bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=14, depth=80, location=(0, 22, -3), rotation=(0, math.pi / 2, 0)); w = bpy.context.object; w.data.materials.append(wall); link(w, nol)
-    for k in range(60): add('ico_sphere', M['foam'], nol, subdivisions=2, radius=1.2 + 0.5 * (k % 3), location=(-30 + k, 19.0 + 0.8 * math.sin(k * 1.3), 10.6 + 0.7 * math.cos(k * 0.9)))
-    ocean(M, nol); cam = (5.5, -13, 2.0)
+    wall, nt, P = nodes_mat('wall'); P.inputs['Roughness'].default_value = 0.15
+    g = nt.nodes.new('ShaderNodeNewGeometry'); sp = nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(g.outputs['Position'], sp.inputs[0])
+    nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 0.25; nz.inputs['Detail'].default_value = 6; nt.links.new(g.outputs['Position'], nz.inputs['Vector'])
+    mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (4.0, 1.0, 0.25); nt.links.new(g.outputs['Position'], mp.inputs['Vector'])
+    st_ = nt.nodes.new('ShaderNodeTexNoise'); st_.inputs['Scale'].default_value = 1.2; nt.links.new(mp.outputs[0], st_.inputs['Vector'])
+    ad = nt.nodes.new('ShaderNodeMath'); ad.operation = 'MULTIPLY_ADD'; nt.links.new(sp.outputs['Z'], ad.inputs[0]); ad.inputs[1].default_value = 0.055; nt.links.new(nz.outputs['Fac'], ad.inputs[2])
+    r = nt.nodes.new('ShaderNodeValToRGB'); e = r.color_ramp.elements
+    e[0].position, e[0].color = 0.3, (0.01, 0.06, 0.3, 1); e[1].position, e[1].color = 1.05, (0.25, 0.7, 1.0, 1); x = e.new(0.75); x.color = (0.05, 0.3, 0.9, 1)
+    nt.links.new(ad.outputs[0], r.inputs['Fac'])
+    r2 = nt.nodes.new('ShaderNodeValToRGB'); f = r2.color_ramp.elements; f[0].position, f[0].color = 0.62, (0, 0, 0, 1); f[1].position, f[1].color = 0.7, (1, 1, 1, 1)
+    nt.links.new(st_.outputs['Fac'], r2.inputs['Fac'])
+    mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; nt.links.new(r2.outputs['Color'], mx.inputs['Factor']); nt.links.new(r.outputs['Color'], mx.inputs[6]); mx.inputs[7].default_value = (0.85, 0.93, 1.0, 1)
+    nt.links.new(mx.outputs[2], P.inputs['Base Color']); nt.links.new(mx.outputs[2], P.inputs['Emission Color']); P.inputs['Emission Strength'].default_value = 0.45
+    bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=16, depth=80, location=(0, 22, 1.5), rotation=(0, math.pi / 2, 0)); w = bpy.context.object; w.data.materials.append(wall); link(w, nol)
+    for k in range(60): add('ico_sphere', M['foam'], nol, subdivisions=2, radius=1.2 + 0.5 * (k % 3), location=(-30 + k, 17.5 + 0.8 * math.sin(k * 1.3), 16.8 + 0.7 * math.cos(k * 0.9)))
+    ocean(M, nol); cam = (4.0, -11, 0.9)
     for nm, P in (('rower_scared', (-0.4, -1.4, 0.25)), ('rower_scared', (0.45, -0.2, 0.25)), ('rio_calm', (0.0, 1.0, 0.25))): card(nm, P, 1.65, cam, nol)
-    camera(sc, cam, (0, 6, 6.0), 22, roll=-4, focus=13, fstop=8)
+    camera(sc, cam, (0, 6, 7.5), 20, roll=-4, focus=11, fstop=8)
     return dict(rain=0.7)
 
 
-def S19(sc, M, nol, st):        # high wide: a glowing silver trail of oil behind the lifeboat across the dark sea
-    lifeboat(M, st, (0, 0, -0.1), (0, 0, 0))
-    ocean(M, nol, lane=(-1.6, 1.6, -120, -3.0)); cam = (-6, -26, 13)
-    card('rio_tie', (1.0, 2.0, 0.25), 1.75, cam, nol); card('rower_row', (-0.4, 0.0, 0.25), 1.65, cam, nol); card('rower_row2', (0.4, -1.4, 0.25), 1.65, cam, nol)
-    camera(sc, cam, (0, 0, 0), 30, focus=29, fstop=11)
-    return dict(rain=0.5)
+def card_pt(name, P, h, cam, u, v):
+    """World point of pixel (u, v) (0..1 from the top-left) on a standing card, e.g. Rio's hand."""
+    from PIL import Image
+    w_, h_ = Image.open(os.path.join(CARDS, name + '.png')).size; asp = w_ / h_
+    d = Vector(cam) - Vector(P); rz = math.atan2(d.y, d.x) - math.pi / 2
+    x, z = (0.5 - u) * h * asp, (1 - v) * h
+    return Vector(P) + Vector((x * math.cos(rz), x * math.sin(rz), z))
 
 
-def S20(sc, M, nol, st):        # bright day inside the lifeboat house: Rio opens the locker of oil cans and bags
+def glass_mat(name, col, rough=0.03, film=0.0, rainbow=0.0, silver=0.0):
+    m, nt, P = nodes_mat(name); P.inputs['Base Color'].default_value = (*col, 1); P.inputs['Roughness'].default_value = rough
+    P.inputs['Metallic'].default_value = 0.0
+    if film:
+        nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 0.35; nz.inputs['Detail'].default_value = 3
+        mr = nt.nodes.new('ShaderNodeMapRange'); mr.inputs['To Min'].default_value = 250; mr.inputs['To Max'].default_value = 900
+        nt.links.new(nz.outputs['Fac'], mr.inputs['Value']); nt.links.new(mr.outputs[0], P.inputs['Thin Film Thickness'])
+        P.inputs['Thin Film IOR'].default_value = 1.5; P.inputs['IOR'].default_value = 1.9
+    if rainbow or silver:                                                    # painted sheen: radial rainbow bands / moonlit silver
+        tc = nt.nodes.new('ShaderNodeTexCoord'); vl = nt.nodes.new('ShaderNodeVectorMath'); vl.operation = 'LENGTH'; nt.links.new(tc.outputs['Object'], vl.inputs[0])
+        mu = nt.nodes.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'; mu.inputs[1].default_value = 0.22; nt.links.new(vl.outputs['Value'], mu.inputs[0])
+        nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 0.6; nt.links.new(tc.outputs['Object'], nz.inputs['Vector'])
+        ad = nt.nodes.new('ShaderNodeMath'); ad.operation = 'ADD'; nt.links.new(mu.outputs[0], ad.inputs[0]); nt.links.new(nz.outputs['Fac'], ad.inputs[1])
+        fr = nt.nodes.new('ShaderNodeMath'); fr.operation = 'FRACT'; nt.links.new(ad.outputs[0], fr.inputs[0])
+        r = nt.nodes.new('ShaderNodeValToRGB'); e = r.color_ramp.elements
+        if rainbow:
+            cols = [(1, 0.35, 0.6), (1, 0.8, 0.3), (0.4, 1, 0.6), (0.35, 0.7, 1), (0.75, 0.4, 1)]
+            e[0].position, e[0].color = 0.0, (*cols[0], 1); e[1].position, e[1].color = 1.0, (*cols[0], 1)
+            for k, c in enumerate(cols[1:]): x = e.new((k + 1) / 5); x.color = (*c, 1)
+        else:
+            e[0].position, e[0].color = 0.0, (0.55, 0.62, 0.8, 1); e[1].position, e[1].color = 0.5, (0.92, 0.95, 1.0, 1); x = e.new(1.0); x.color = (0.55, 0.62, 0.8, 1)
+        nt.links.new(fr.outputs[0], r.inputs['Fac']); nt.links.new(r.outputs['Color'], P.inputs['Emission Color'])
+        P.inputs['Emission Strength'].default_value = rainbow or silver
+    return m
+
+
+def ripple_mat(name, col, strength=0.35, scale=6.0):
+    m, nt, P = nodes_mat(name); P.inputs['Base Color'].default_value = (*col, 1); P.inputs['Roughness'].default_value = 0.08
+    tc = nt.nodes.new('ShaderNodeTexCoord'); w = nt.nodes.new('ShaderNodeTexWave'); w.inputs['Scale'].default_value = scale
+    w.inputs['Distortion'].default_value = 6; w.inputs['Detail'].default_value = 4; nt.links.new(tc.outputs['Object'], w.inputs['Vector'])
+    b = nt.nodes.new('ShaderNodeBump'); b.inputs['Strength'].default_value = strength; nt.links.new(w.outputs['Fac'], b.inputs['Height']); nt.links.new(b.outputs['Normal'], P.inputs['Normal'])
+    return m
+
+
+def S19(sc, M, nol, st):        # the silver trail: low 3/4 from behind, the glassy oil lane leads the eye to the lit lifeboat and the moon beyond
+    lifeboat(M, st, (0, 0, -0.1), (math.radians(-3), 0, math.radians(-4)))
+    o = ocean(M, nol, lane=(-1.6, 1.6, -150, -3.2))
+    for ob in [o for o in bpy.data.objects if o.type == 'MESH' and o.data.materials and o.data.materials[0].name == 'moon']: ob.location = (10, 300, 34); ob.scale = (0.8, 0.8, 0.8)
+    bpy.ops.object.light_add(type='SUN', rotation=(math.radians(80), 0, math.radians(185))); s = bpy.context.object.data; s.energy = 2.0; s.color = (0.85, 0.9, 1.0)
+    cam = (6.5, -14.0, 6.5)
+    for nm, P in (('rio_tie', (0.45, 2.2, 0.25)), ('rower_row', (-0.4, 0.3, 0.25)), ('rower_row2', (0.4, -1.0, 0.25))): card(nm, P, 1.75, cam, nol)
+    camera(sc, cam, (-0.4, -3.0, 0.2), 24, roll=-3, focus=13, fstop=8)
+    return dict(rain=0.35)
+
+
+def S20(sc, M, nol, st):        # warm lifeboat house: Rio waist-up by the locker, an oil can close to the lens, lantern glow, window light
     oil_sets.boathouse(st)
-    lifeboat(M, st, (0, 9, 1.65), (0, 0, 0), bags=(False, False), lantern=False, oars=False)
-    lk = add('cube', M['wood'], st, size=1, location=(1.6, 2.2, 0.6)); lk.scale = (1.8, 0.9, 1.2)
-    lid = add('cube', M['wood'], st, size=1, location=(1.6, 2.68, 1.62)); lid.scale = (1.8, 0.08, 0.9); lid.rotation_euler = (math.radians(-20), 0, 0)
-    for x in (1.0, 1.6, 2.2): add('cylinder', M['can'], st, vertices=16, radius=0.17, depth=0.45, location=(x, 2.1, 1.35))
-    for x in (1.3, 1.9):
-        b = add('uv_sphere', M['canvas'], st, radius=0.2, location=(x, 2.3, 1.5), segments=14, ring_count=10); b.scale = (1, 1, 1.3)
-    bpy.ops.object.light_add(type='AREA', location=(0, -6, 4)); A = bpy.context.object; A.data.energy = 700; A.data.size = 8; A.rotation_euler = (math.radians(70), 0, 0); A.data.color = (1, 0.93, 0.8)
-    cam = (-0.6, -2.8, 1.55); card('rio_point', (0.2, 1.6, 0.0), 1.75, cam, nol)
-    camera(sc, cam, (0.7, 4.0, 1.5), 26, focus=4.5, fstop=4)
+    lifeboat(M, st, (-2.2, 9, 1.65), (0, 0, math.radians(8)), bags=(False, False), lantern=False, oars=False)
+    win = flat('win_day', (1.0, 0.95, 0.8), 0.2, emit=3.0)
+    for x in (-3.0, 3.0):                                                   # two bright windows on the back wall with cross bars
+        w = add('cube', win, nol, size=1, location=(x, 14.85, 3.2)); w.scale = (2.0, 0.05, 2.2)
+        for sx, sz, dx, dz in ((0.08, 2.3, 0, 0), (2.1, 0.08, 0, 0)): add('cube', M['wood'], st, size=1, location=(x + dx, 14.8, 3.2 + dz)).scale = (sx, 0.08, sz)
+        for k in range(3):                                                  # soft light beams from the window
+            b = add('cube', flat('beam%d' % k, (1.0, 0.9, 0.7), 0.5, emit=0.12), nol, size=1, location=(x + 0.3 * k, 10.5, 2.0 - 0.2 * k)); b.scale = (0.5, 9.0, 0.05)
+            b.rotation_euler = (math.radians(-14), 0, 0); b.visible_shadow = False
+    lk = add('cube', M['wood'], st, size=1, location=(1.2, 2.4, 0.55)); lk.scale = (1.8, 0.9, 1.1)
+    lid = add('cube', M['wood'], st, size=1, location=(1.2, 2.88, 1.55)); lid.scale = (1.8, 0.08, 0.9); lid.rotation_euler = (math.radians(-20), 0, 0)
+    for x in (0.6, 1.2, 1.8): add('cylinder', M['can'], st, vertices=20, radius=0.17, depth=0.45, location=(x, 2.3, 1.32))
+    for x in (0.9, 1.5):
+        b = add('uv_sphere', M['canvas'], st, radius=0.2, location=(x, 2.5, 1.45), segments=14, ring_count=10); b.scale = (1, 1, 1.3)
+    c = add('cylinder', M['can'], st, vertices=24, radius=0.16, depth=0.45, location=(0.55, 0.1, 1.0))       # hero can close to the lens
+    add('cylinder', M['iron'], st, vertices=12, radius=0.035, depth=0.22, location=(0.63, 0.1, 1.3), rotation=(0, math.radians(30), 0))
+    add('torus', M['iron'], st, major_radius=0.13, minor_radius=0.018, location=(0.55, 0.1, 1.3), rotation=(math.radians(90), 0, 0))
+    sh = add('cube', M['wood'], st, size=1, location=(0.55, 0.1, 0.39)); sh.scale = (0.6, 0.5, 0.78)
+    bpy.ops.object.light_add(type='AREA', location=(2, -3, 3.2)); A = bpy.context.object; A.data.energy = 220; A.data.size = 4; A.rotation_euler = (math.radians(65), 0, math.radians(20)); A.data.color = (1, 0.9, 0.75)
+    l = add('cylinder', M['lamp'], nol, vertices=12, radius=0.13, depth=0.28, location=(-1.4, 2.0, 2.6))
+    add('cylinder', M['iron'], st, vertices=8, radius=0.012, depth=1.0, location=(-1.4, 2.0, 3.25))
+    bpy.ops.object.light_add(type='POINT', location=(-1.4, 1.8, 2.5)); L = bpy.context.object; L.data.energy = 90; L.data.color = (1, 0.72, 0.4)
+    cam = (-0.75, -1.2, 1.45); card('rio_point', (-0.5, 1.4, 0.0), 1.75, cam, nol)
+    camera(sc, cam, (-0.15, 2.0, 1.3), 30, roll=2, focus=2.6, fstop=2.8)
     return dict()
 
 
 def pond_set(M, st, nol, slick=0.0):
     bpy.ops.mesh.primitive_plane_add(size=200, location=(0, 0, 0)); g = bpy.context.object; g.data.materials.append(M['grass']); link(g, st)
-    p = add('cylinder', M['pond'], nol, vertices=64, radius=10, depth=0.1, location=(0, 12, 0.02))
-    add('torus', M['stone'], st, major_radius=10.1, minor_radius=0.25, location=(0, 12, 0.05))
-    if slick:
-        add('cylinder', M['slick'], nol, vertices=64, radius=9.4 * slick, depth=0.1, location=(0, 12, 0.05))
-        for k, c in enumerate(((1, 0.3, 0.6), (1, 0.85, 0.2), (0.3, 1, 0.5), (0.3, 0.6, 1), (0.8, 0.3, 1))):
-            add('torus', flat('rb%d' % k, c, 0.1, emit=1.5), nol, major_radius=9.4 * slick * (0.35 + 0.15 * k), minor_radius=0.22, location=(0, 12, 0.11))
-    for x, y, s in ((-13, 20, 1.2), (12, 24, 1.0), (-8, 34, 1.4), (16, 8, 0.9), (-17, 8, 1.1), (4, 38, 1.3)):
+    add('cylinder', ripple_mat('pond_r', (0.05, 0.25, 0.4), strength=0.9, scale=3.0), nol, vertices=96, radius=10, depth=0.1, location=(0, 12, 0.02))
+    add('torus', M['stone'], st, major_radius=10.1, minor_radius=0.3, location=(0, 12, 0.05))
+    if slick:                                                                # glassy patch with a thin-film rainbow sheen
+        bm = bmesh.new(); ring = []
+        for k in range(72):
+            a = k / 72 * 2 * math.pi; r = 9.2 * slick * (1 + 0.06 * math.sin(3 * a) + 0.04 * math.cos(5 * a))
+            ring.append(bm.verts.new((r * math.cos(a), 12 - 2.5 + r * math.sin(a) * 0.98 + 2.5 * (1 - slick), 0.08)))
+        bm.faces.new(ring); s = obj_from_bm('slick', bm, glass_mat('slick_film', (0.1, 0.25, 0.32), rough=0.0, film=1.0, rainbow=0.45)); link(s, nol)
+    for x, y, s in ((-13, 22, 1.2), (12, 24, 1.0), (-8, 34, 1.4), (16, 8, 0.9), (-17, 8, 1.1), (4, 38, 1.3)):
         add('cylinder', M['bark'], st, vertices=8, radius=0.3 * s, depth=4 * s, location=(x, y, 2 * s))
         for k in range(7):
             a = k / 7 * 2 * math.pi
@@ -330,19 +423,27 @@ def pond_set(M, st, nol, slick=0.0):
     oil_sets.park(st, 0, 12, 10)
 
 
-def S22(sc, M, nol, st):        # one spoonful on a sunny pond
-    pond_set(M, st, nol); cam = (0.4, -2.8, 1.7)
-    card('rio_spoon', (0.0, 1.4, 0.0), 1.75, cam, nol)
-    sp = add('uv_sphere', M['gold'], st, radius=0.08, location=(0.62, 1.2, 1.15), segments=12, ring_count=8); sp.scale = (1, 1, 0.4)
-    add('cylinder', M['gold'], st, vertices=8, radius=0.012, depth=0.35, location=(0.48, 1.2, 1.2), rotation=(0, math.radians(70), 0))
-    camera(sc, cam, (0.3, 3.0, 1.0), 28, focus=4.3, fstop=4)
+def S22(sc, M, nol, st):        # macro: Rio waist-up at the pond edge tips ONE spoon of oil; the golden drop falls toward the lens-side water
+    pond_set(M, st, nol)
+    cam = (0.55, 0.0, 1.0); P = (0.0, 2.2, 0.05)
+    card('rio_spoon', P, 1.75, cam, nol)
+    hand = card_pt('rio_spoon', P, 1.75, cam, 0.875, 0.545)
+    sp = add('uv_sphere', M['gold'], st, radius=0.12, location=tuple(hand + Vector((0.1, -0.02, -0.02))), segments=16, ring_count=10); sp.scale = (1.25, 1, 0.42)
+    add('cylinder', M['gold'], st, vertices=8, radius=0.025, depth=0.4, location=tuple(hand + Vector((0.0, -0.03, 0.0))), rotation=(0, math.radians(80), 0))
+    for k, dz in enumerate((0.16, 0.38)):
+        add('uv_sphere', M['oil'], nol, radius=0.055 - 0.01 * k, location=tuple(hand + Vector((0.16, -0.03, -dz - 0.05))), segments=12, ring_count=8).scale.z = 1.4
+    for k in range(3):                                                       # ripple rings where the drop lands
+        add('torus', flat('rip%d' % k, (0.9, 0.95, 1.0), 0.2, emit=0.4), nol, major_radius=0.12 + 0.14 * k, minor_radius=0.008, location=(hand.x + 0.16, hand.y, 0.09))
+    for k in range(9):                                                       # reeds close to the lens (foreground layer)
+        add('cone', M['leaf'], nol, vertices=5, radius1=0.02, depth=0.7 + 0.15 * (k % 3), location=(-0.55 + 0.05 * k, 0.9, 0.3), rotation=(math.radians(8 * (k - 4)), math.radians(6 * (k % 3)), 0))
+    camera(sc, cam, (0.25, 2.2, 1.0), 30, roll=-2, focus=2.25, fstop=2.8)
     return dict()
 
 
-def S23(sc, M, nol, st):        # the smooth patch races over the whole pond (very wide, from above)
-    pond_set(M, st, nol, slick=1.0); cam = (0.0, -6.0, 26.0)
-    card('rio_spoon', (0.0, 1.0, 0.0), 1.75, cam, nol)
-    camera(sc, cam, (0, 12, 0), 26, focus=28, fstop=11)
+def S23(sc, M, nol, st):        # the patch races across the whole pond: smooth rainbow film vs. wind-rippled water, ducks bob, Rio small at the edge
+    pond_set(M, st, nol, slick=0.92); cam = (-13.0, -4.0, 8.5)
+    card('rio_spoon', (-6.6, 3.6, 0.0), 1.9, cam, nol)
+    camera(sc, cam, (-1.0, 10.0, 0.0), 28, roll=-3, focus=16, fstop=11)
     return dict()
 
 
@@ -405,6 +506,9 @@ def post(path, fx, kind):
         im = Image.fromarray(np.clip(a * (1 - o) + 225 * o, 0, 255).astype(np.uint8))
     if fx.get('dark'):
         im = Image.fromarray((np.asarray(im).astype(np.float32) * (1 - fx['dark'])).astype(np.uint8))
+    a = np.asarray(im).astype(np.float32) / 255; lum = a.mean(2, keepdims=True)                       # bloom on light sources
+    hi = Image.fromarray((np.clip((lum - 0.82) / 0.18, 0, 1) * a * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(im.size[0] // 45))
+    a = np.clip(a + np.asarray(hi, np.float32) / 255 * 0.55, 0, 1); im = Image.fromarray((a * 255).astype(np.uint8))
     im.save(path); postgrade(path)
 
 
