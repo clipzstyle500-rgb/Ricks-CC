@@ -73,7 +73,8 @@ blink = PV.blink
 
 def build():
     import rio_3d_bridge as B, ricks_match as RM, milo_3d_sets as S
-    B.build(); M.update(B=B, RM=RM, S=S, rms=_rms(), nut=nut_sprite(), bolt=bolt_sprites())
+    import rich_grade as G
+    B.build(); M.update(B=B, RM=RM, S=S, G=G, rms=_rms(), nut=nut_sprite(), bolt=bolt_sprites())
     bl = np.zeros((80, 200, 4), np.uint8); yy, xx = np.mgrid[0:80, 0:200]; e = ((xx - 100) / 96.0) ** 2 + ((yy - 40) / 36.0) ** 2
     bl[..., :3] = (24, 18, 34); bl[..., 3] = (np.clip(1 - e, 0, 1) ** 0.7 * 150).astype(np.uint8); M['blob'] = Tex(bl)
     st, ss = B.stone_tex(s=0.04, Wd=16.0, Hh=5.5, col=(186, 176, 160), arch=(5.0, 11.0, 4.4)); M['arch'] = (st, ss)
@@ -135,13 +136,25 @@ SCARED = dict(eyes='wide', mouth='O', arm_l=(165, 0.8, 0.2), arm_r=(15, 0.8, 0.2
 HAPPY = lambda st: dict(hold='rifle', arm_r=(-75, 0.55, 0.25), eyes='happy', mouth='grin', legs=(-0.12, 0.12) if st % 2 else (0.12, -0.12))
 
 
+GRADE = ['rich', {}]
+
+
 def R(c, dark=0.0, glow2d=None, flash=0.0, mood=None, **kw):
     """render + colour match -> uint8. v2: red coats protected from the purple shadow pull; dark = night/dramatic grade
     (0..1); glow2d = deck position 0..1 of a warm additive glow drawn after the dark grade; flash = red rim flash 0..1."""
-    B = M['B']; x = B.render(c, **kw); x8 = (np.clip(x, 0, 1) * 255).astype(np.uint8) if x.dtype != np.uint8 else x
+    B = M['B']
+    if GRADE[0] == 'rich':                                                           # v3: no haze stack; one clean rich grade
+        x = B.render(c, grade=False, **kw); x8 = (np.clip(x, 0, 1) * 255).astype(np.uint8) if x.dtype != np.uint8 else x
+        y = M['G'].grade(x8, **GRADE[1]).astype(np.float32) / 255
+        return _finish(c, y, dark, glow2d, flash, mood)
+    x = B.render(c, **kw); x8 = (np.clip(x, 0, 1) * 255).astype(np.uint8) if x.dtype != np.uint8 else x
     r, g, b = [x8[..., i].astype(np.float32) for i in range(3)]
     red = np.clip((r - 1.35 * np.maximum(g, b)) / 30, 0, 1); red = cv2.GaussianBlur(red, (0, 0), 1.5)
     y = M['RM'].apply(x8, protect=red).astype(np.float32) / 255
+    return _finish(c, y, dark, glow2d, flash, mood)
+
+
+def _finish(c, y, dark, glow2d, flash, mood):
     if mood == 'gold': y = 1 - (1 - y * np.asarray((1.06, 1.0, 0.86), np.float32)) * (1 - 0.08 * np.asarray((1.0, 0.8, 0.4), np.float32))
     if mood == 'cold': y = y * np.asarray((0.88, 0.96, 1.1), np.float32)
     if dark:

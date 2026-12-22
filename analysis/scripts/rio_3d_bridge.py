@@ -34,12 +34,12 @@ def _t(im, k=0.04, seed=3):
 
 # ------------------------------------------------------------------ textures
 def water_tex(s=0.1, Wd=31.0, L=260.0):
-    w, h = int(Wd / s), int(L / s); img = np.zeros((h, w, 3), np.float32); img[:] = (0.3, 0.6, 0.66)
+    w, h = int(Wd / s), int(L / s); img = np.zeros((h, w, 3), np.float32); img[:] = (0.2, 0.46, 0.74)      # v3: deeper blue (teal read grey after grading)
     img *= (0.85 + 0.25 * noise(h, w, 60, 2) + 0.1 * noise(h, w, 8, 3))[..., None]
     im = Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8)).convert('RGBA'); d = ImageDraw.Draw(im); r = np.random.default_rng(5)
     for _ in range(700):                                                           # soft ripple glints along the flow (v1: hard dashes read as road lines)
         x, y = r.uniform(0, w), r.uniform(0, h); L_ = r.uniform(6, 22)
-        d.line([(x, y), (x + r.uniform(-1, 1), y + L_)], fill=(120, 190, 205, 255), width=1)
+        d.line([(x, y), (x + r.uniform(-1, 1), y + L_)], fill=(140, 190, 236, 255), width=1)
     for x in (2, w - 3): d.line([(x, 0), (x, h)], fill=(210, 230, 230, 255), width=4)  # foam line at the banks
     a = np.asarray(im).astype(np.float32); a[..., :3] = cv2.GaussianBlur(a[..., :3], (0, 0), 1.2)    # no grit: it made dark dots on the water
     return Tex(a.clip(0, 255).astype(np.uint8)), s
