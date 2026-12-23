@@ -48,7 +48,19 @@ def img_mat(name, path, emit=0.0):
 def mats():
     return dict(
         grass=tex_mat('grass', 'noise', (0.08, 0.22, 0.04), (0.2, 0.38, 0.09), scale=0.3, bump=0.4, lo=0.3, hi=0.7),
-        court=floor_mat('court', (0.62, 0.55, 0.46), (0.5, 0.44, 0.37), (0.22, 0.2, 0.18), scale=0.45),
+        court=crazy_mat('court', [(0.55, 0.42, 0.32), (0.66, 0.56, 0.44), (0.47, 0.4, 0.36), (0.6, 0.47, 0.35), (0.42, 0.33, 0.27), (0.7, 0.6, 0.5)]),
+        stucco=tex_mat('stucco', 'noise', (0.78, 0.48, 0.32), (0.86, 0.56, 0.38), scale=3, bump=0.08),
+        stucco2=tex_mat('stucco2', 'noise', (0.86, 0.64, 0.44), (0.92, 0.72, 0.52), scale=3, bump=0.08),
+        trim=flat('trim', (0.86, 0.82, 0.74), 0.6), tiles=tex_mat('tiles', 'wave', (0.5, 0.17, 0.08), (0.72, 0.3, 0.14), scale=14, mapscale=(0.02, 0.02, 1), bump=0.6),
+        shutter=flat('shutter', (0.05, 0.42, 0.45), 0.5), shutterdk=flat('shutterdk', (0.03, 0.28, 0.3), 0.5), iron=flat('iron', (0.05, 0.05, 0.06), 0.4, metal=0.6),
+        doorwood=tex_mat('doorwood', 'wave', (0.25, 0.12, 0.05), (0.38, 0.2, 0.09), scale=5, mapscale=(1, 0.05, 0.05), bump=0.3),
+        bougain=tex_mat('bougain', 'noise', (0.55, 0.03, 0.3), (0.82, 0.12, 0.48), scale=12, bump=0.6), leaf=tex_mat('leafy', 'noise', (0.07, 0.24, 0.05), (0.15, 0.38, 0.08), scale=10, bump=0.5),
+        lavender=tex_mat('lavender', 'noise', (0.36, 0.22, 0.62), (0.55, 0.4, 0.8), scale=14, bump=0.6), cypress=tex_mat('cypress', 'noise', (0.04, 0.15, 0.06), (0.1, 0.26, 0.1), scale=6, bump=0.7),
+        soil=tex_mat('soil', 'noise', (0.16, 0.1, 0.06), (0.24, 0.16, 0.1), scale=8, bump=0.3),
+        terra=tex_mat('terra', 'noise', (0.62, 0.26, 0.16), (0.7, 0.32, 0.2), scale=3, bump=0.08), mint=tex_mat('mint', 'noise', (0.5, 0.74, 0.62), (0.58, 0.8, 0.68), scale=3, bump=0.08),
+        sky=tex_mat('skyblue', 'noise', (0.45, 0.62, 0.8), (0.52, 0.7, 0.86), scale=3, bump=0.08), sand=tex_mat('sand', 'noise', (0.85, 0.72, 0.45), (0.9, 0.78, 0.52), scale=3, bump=0.08),
+        neon=flat('neon', (0.0, 0.6, 1.0), 0.3, emit=8.0), yellow=flat('yellowline', (0.95, 0.75, 0.05), 0.6),
+        flower_r=flat('flower_r', (0.85, 0.06, 0.1), 0.6), flower_p=flat('flower_p', (0.95, 0.35, 0.65), 0.6), flower_y=flat('flower_y', (1.0, 0.8, 0.1), 0.6),
         road=tex_mat('road', 'noise', (0.13, 0.13, 0.14), (0.22, 0.22, 0.23), scale=3, bump=0.2),
         walk=floor_mat('walk', (0.55, 0.54, 0.52), (0.48, 0.47, 0.45), (0.3, 0.3, 0.3), scale=0.9),
         line=flat('roadline', (0.9, 0.88, 0.8), 0.6),
@@ -56,7 +68,7 @@ def mats():
         cream=tex_mat('cream', 'noise', (0.8, 0.72, 0.6), (0.88, 0.8, 0.68), scale=2, bump=0.05),
         wood=tex_mat('cladding', 'wave', (0.3, 0.16, 0.08), (0.5, 0.29, 0.14), scale=3.0, mapscale=(1, 0.05, 1), bump=0.2),
         stone=brick_mat('stonewall', (0.62, 0.56, 0.48), (0.52, 0.46, 0.39), mortar=(0.3, 0.28, 0.25), scale=1.6),
-        glass=flat('glass', (0.06, 0.1, 0.15), 0.04, metal=0.5), glasslit=flat('glasslit', (1.0, 0.72, 0.4), 0.3, emit=1.6),
+        glass=flat('glass', (0.06, 0.1, 0.15), 0.04, metal=0.5), glasslit=flat('glasslit', (1.0, 0.66, 0.34), 0.3, emit=0.8),
         frame=flat('frame', (0.07, 0.07, 0.08), 0.4, metal=0.6), gold=flat('gold', (0.85, 0.62, 0.2), 0.25, metal=1.0),
         hedge=tex_mat('hedge', 'noise', (0.05, 0.18, 0.04), (0.14, 0.32, 0.07), scale=4, bump=0.6),
         pot=tex_mat('pot', 'noise', (0.24, 0.22, 0.2), (0.32, 0.3, 0.27), scale=5, bump=0.2),
@@ -81,7 +93,7 @@ def mats():
 
 def rbox(c, size, m, bevel=0.15, rot=0.0, segs=4):
     """Box with rounded edges (bevel modifier)."""
-    o = box(c, size, m, rot); bpy.ops.object.transform_apply(scale=True)
+    o = box(c, size, m, rot); bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
     b = o.modifiers.new('bev', 'BEVEL'); b.width = bevel; b.segments = segs; b.limit_method = 'ANGLE'
     bpy.ops.object.shade_smooth(); return o
 
@@ -92,41 +104,17 @@ def group(name, parts, loc, rot):
     root.location = loc; root.rotation_euler.z = rot; return root
 
 
-# ---------------- the car (blue two-tone hypercar, no badge) ----------------
-def wheel(x, y, s, M):
-    out = [cyl((x, y, 0.4), 0.42, 0.34, M['tyre'], rot=(0, math.pi / 2, 0), v=40)]
-    hx = x + s * 0.17
-    out.append(cyl((hx, y, 0.4), 0.3, 0.03, M['grille'], rot=(0, math.pi / 2, 0), v=32))                    # dark rim well
-    bpy.ops.mesh.primitive_torus_add(major_radius=0.285, minor_radius=0.025, location=(hx + s * 0.01, y, 0.4), rotation=(0, math.pi / 2, 0))
-    o = bpy.context.object; o.data.materials.append(M['rim']); bpy.ops.object.shade_smooth(); out.append(o)              # rim lip ring
-    for k in range(6):                                                                                     # 6 silver spokes
-        a = k * math.pi / 3; o = box((hx + s * 0.035, y + math.cos(a) * 0.14, 0.4 + math.sin(a) * 0.14), (0.04, 0.08, 0.28), M['rim'])
-        o.rotation_euler = (a + math.pi / 2, 0, 0); out.append(o)
-    out.append(cyl((hx + s * 0.03, y, 0.4), 0.06, 0.03, M['rim'], rot=(0, math.pi / 2, 0), v=16))
-    out.append(box((hx - s * 0.02, y + 0.16, 0.48), (0.03, 0.12, 0.2), M['caliper']))                      # blue brake caliper
-    return out
-
-
+# ---------------- the car: see bugatti_car.py (user's photo look: grey + cyan hypercar, no badge) ----------------
 def car(x, y, M, rot=0.0, lights=False, envelope=False):
-    p = []
-    p.append(rbox((0, 0, 0.42), (2.0, 4.4, 0.4), M['paint'], bevel=0.18, segs=6))                          # low skirt
-    p.append(ball((0, 0, 0.62), 1.0, M['paint'], sub=4, sq=(1.03, 2.3, 0.37)))                               # sleek body
-    for s in (-1, 1):
-        p.append(ball((s * 0.94, 0.2, 0.62), 1.0, M['paint2'], sub=4, sq=(0.1, 1.0, 0.29)))                  # light-blue side curve
-        p.append(ball((s * 0.96, 0.7, 0.62), 1.0, M['grille'], sub=3, sq=(0.08, 0.35, 0.15)))                # side air intake
-        p.append(ball((s * 0.86, -0.75, 1.0), 1.0, M['paint'], sub=3, sq=(0.14, 0.08, 0.06)))                # mirror
-        p.append(rbox((s * 0.66, -2.13, 0.64), (0.46, 0.1, 0.11), M['headl'] if lights else M['headoff'], bevel=0.04))   # headlights
-        p.append(rbox((s * 0.55, 2.22, 0.64), (0.7, 0.08, 0.06), M['tail'], bevel=0.02))                     # tail light bar
-        for wy in (-1.42, 1.42): p += wheel(s * 0.98, wy, s, M)
-    p.append(ball((0, 0.2, 0.9), 1.0, M['carglass'], sub=4, sq=(0.7, 1.25, 0.34)))                          # glass bubble cabin
-    p.append(rbox((0, 0.3, 1.22), (0.07, 1.7, 0.05), M['paint2'], bevel=0.02))                               # roof fin
-    p.append(rbox((0, -2.22, 0.5), (0.44, 0.1, 0.32), M['grille'], bevel=0.13, segs=6))                    # horseshoe grille, plain
-    p.append(rbox((0, -2.25, 0.5), (0.36, 0.06, 0.25), M['rim'], bevel=0.11, segs=6))                      # its chrome surround
-    p.append(rbox((0, -2.29, 0.5), (0.3, 0.06, 0.2), M['grille'], bevel=0.09, segs=6))
-    if envelope:                                                                                           # envelope on the windshield
-        e = box((0.25, -0.9, 1.06), (0.62, 0.42, 0.02), M['paper']); e.rotation_euler = (math.radians(-28), 0, math.radians(8)); p.append(e)
-        f = ball((0.25, -0.93, 1.085), 0.07, M['seal'], sub=2, sq=(1, 1, 0.35)); f.rotation_euler = (math.radians(-28), 0, 0); p.append(f)
-    return group('car', p, (x, y, 0), rot)
+    import bugatti_car as BCAR
+    extras = []
+    if envelope:                                                                       # envelope resting at the windshield base
+        e = box((0.25, -1.25, 0.83), (0.46, 0.3, 0.015), M['paper']); e.rotation_euler = (math.radians(-8), 0, math.radians(10)); extras.append(e)
+        f = ball((0.25, -1.26, 0.845), 0.05, M['seal'], sub=2, sq=(1, 1, 0.35)); extras.append(f)
+        for sx in (-1, 1): ln = box((0.25 + sx * 0.11, -1.2, 0.84), (0.25, 0.012, 0.004), M['seal']); ln.rotation_euler = (0, 0, math.radians(10 + sx * 34)); extras.append(ln)
+    root, _ = BCAR.hypercar((x, y), rot, lights=lights, extras=extras)
+    return root
+
 
 
 # ---------------- plants ----------------
@@ -153,64 +141,155 @@ def planter(x, y, M, tall=True):
 
 
 # ---------------- hero villa + courtyard ----------------
+def crazy_mat(name, stones, joint=(0.16, 0.13, 0.11), scale=2.0):
+    """Crazy paving: random-shaped flat stones in several warm colours with dark joints (the hits' courtyard look)."""
+    m, nt, P = nodes_mat(name); P.inputs['Roughness'].default_value = 0.7
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    v1 = nt.nodes.new('ShaderNodeTexVoronoi'); v1.inputs['Scale'].default_value = scale; nt.links.new(tc.outputs['Object'], v1.inputs['Vector'])
+    v2 = nt.nodes.new('ShaderNodeTexVoronoi'); v2.feature = 'DISTANCE_TO_EDGE'; v2.inputs['Scale'].default_value = scale; nt.links.new(tc.outputs['Object'], v2.inputs['Vector'])
+    sep = nt.nodes.new('ShaderNodeSeparateColor'); nt.links.new(v1.outputs['Color'], sep.inputs[0])
+    ramp = nt.nodes.new('ShaderNodeValToRGB'); ramp.color_ramp.interpolation = 'CONSTANT'; e = ramp.color_ramp.elements
+    e[0].position, e[0].color = 0.0, (*stones[0], 1); e[1].position, e[1].color = 1.0 / len(stones), (*stones[1], 1)
+    for i, c in enumerate(stones[2:], 2): x = e.new(i / len(stones)); x.color = (*c, 1)
+    nt.links.new(sep.outputs[0], ramp.inputs['Fac'])
+    n = nt.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = 9; nt.links.new(tc.outputs['Object'], n.inputs['Vector'])
+    mul = nt.nodes.new('ShaderNodeMix'); mul.data_type = 'RGBA'; mul.blend_type = 'MULTIPLY'; mul.inputs['Factor'].default_value = 0.3
+    nt.links.new(ramp.outputs['Color'], mul.inputs[6]); nt.links.new(n.outputs['Color'], mul.inputs[7])
+    jr = nt.nodes.new('ShaderNodeMath'); jr.operation = 'LESS_THAN'; jr.inputs[1].default_value = 0.035; nt.links.new(v2.outputs['Distance'], jr.inputs[0])
+    mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.inputs[7].default_value = (*joint, 1)
+    nt.links.new(jr.outputs[0], mx.inputs['Factor']); nt.links.new(mul.outputs[2], mx.inputs[6]); nt.links.new(mx.outputs[2], P.inputs['Base Color'])
+    bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.5; nt.links.new(jr.outputs[0], bp.inputs['Height']); bp.invert = True
+    nt.links.new(bp.outputs['Normal'], P.inputs['Normal'])
+    return m
+
+
+def hip_roof(cx, cy, W, D, z, h, m, over=0.6):
+    """Hip roof (4 slopes to a ridge) with an overhang - terracotta tiles."""
+    import bmesh
+    W2, D2 = W / 2 + over, D / 2 + over; r = max(W2 - D2, 0.05)
+    me = bpy.data.meshes.new('roof'); bm = bmesh.new()
+    a = [bm.verts.new(p) for p in ((-W2, -D2, 0), (W2, -D2, 0), (W2, D2, 0), (-W2, D2, 0))]; t = [bm.verts.new((-r, 0, h)), bm.verts.new((r, 0, h))]
+    for f in ((a[0], a[1], t[1], t[0]), (a[1], a[2], t[1]), (a[2], a[3], t[0], t[1]), (a[3], a[0], t[0]), (a[3], a[2], a[1], a[0])): bm.faces.new(f)
+    bm.to_mesh(me); bm.free(); o = bpy.data.objects.new('roof', me); bpy.context.collection.objects.link(o); o.location = (cx, cy, z); o.data.materials.append(m)
+    sol = o.modifiers.new('thick', 'SOLIDIFY'); sol.thickness = 0.18
+    box((cx, cy, z - 0.12), (W + 2 * over - 0.1, D + 2 * over - 0.1, 0.25), bpy.data.materials['trim'])     # white eave band under the tiles
+    return o
+
+
+def arch_shape(x, y, z0, w, h, m, n=20):
+    """Flat arch (rectangle + half circle on top) facing -y, as one face."""
+    import bmesh
+    pts = [(x - w / 2, z0), (x + w / 2, z0)] + [(x + w / 2 * math.cos(math.pi * k / n), z0 + h + w / 2 * math.sin(math.pi * k / n)) for k in range(n + 1)]
+    me = bpy.data.meshes.new('arch'); bm = bmesh.new(); vs = [bm.verts.new((px, y, pz)) for (px, pz) in pts]; f = bm.faces.new(vs)
+    f.normal_update()
+    if f.normal.y > 0: f.normal_flip()
+    bm.to_mesh(me); bm.free(); o = bpy.data.objects.new('arch', me); bpy.context.collection.objects.link(o); o.data.materials.append(m); return o
+
+
+def arch_window(x, y, z0, w, h, M, lit=False, shutters=True, door=False):
+    """Arched window facing -y: white stone surround, dark glass (warm when lit), thin glazing bars, teal shutters."""
+    g = (M['glasslit'] if lit else M['doorwood']) if door else (M['glasslit'] if lit else M['glass'])
+    arch_shape(x, y - 0.03, z0 - 0.0, w + 0.34, h, M['trim'])                      # one-piece arch outlines: no coplanar overlaps
+    arch_shape(x, y - 0.07, z0, w, h, g)
+    box((x, y - 0.05, z0 - 0.08), (w + 0.5, 0.25, 0.12), M['trim'])                                  # sill
+    if not door:
+        box((x, y - 0.11, z0 + h / 2 + 0.2), (0.04, 0.03, h + w / 2 - 0.1), M['frame'])
+        box((x, y - 0.11, z0 + h * 0.62), (w, 0.03, 0.04), M['frame'])
+    else:
+        box((x, y - 0.11, z0 + h / 2 + 0.2), (0.03, 0.03, h + w / 2 - 0.1), M['frame']); box((x + 0.12, y - 0.13, z0 + h * 0.45), (0.04, 0.04, 0.3), M['gold']); box((x - 0.12, y - 0.13, z0 + h * 0.45), (0.04, 0.04, 0.3), M['gold'])
+    if shutters:
+        for s in (-1, 1):
+            o = box((x + s * (w / 2 + 0.42), y - 0.06, z0 + h / 2), (0.5 * w / 1.3, 0.06, h), M['shutter'])
+            for k in range(6): box((x + s * (w / 2 + 0.42), y - 0.1, z0 + 0.2 + k * h / 6.5), (0.5 * w / 1.3 - 0.06, 0.02, 0.04), M['shutterdk'])
+
+
+def balcony(x, y, z, w, M, flowers=True):
+    box((x, y - 0.45, z), (w, 0.9, 0.15), M['trim'])
+    for k in range(int(w / 0.18) + 1): box((x - w / 2 + k * 0.18, y - 0.88, z + 0.45), (0.025, 0.025, 0.8), M['iron'])
+    box((x, y - 0.88, z + 0.86), (w, 0.06, 0.05), M['iron'])
+    if flowers:
+        box((x, y - 0.95, z + 0.9), (w * 0.9, 0.22, 0.16), M['pot'])
+        for k in range(int(w * 6)): ball((x - w * 0.43 + k * w * 0.86 / max(int(w * 6) - 1, 1), y - 0.95 + R.uniform(-0.05, 0.05), z + 1.02 + R.uniform(0, 0.06)), R.uniform(0.07, 0.11), M[R.choice(('flower_r', 'flower_p', 'flower_y', 'leaf'))], sub=1)
+
+
+def bougain(x, y, z, sx, sz, M, n=40, seed=0):
+    """Bougainvillea: a magenta flower cloud climbing the wall, with leaves showing through."""
+    rr = random.Random(seed)
+    for k in range(n):
+        ball((x + rr.uniform(-sx, sx), y - rr.uniform(0.05, 0.3), z + rr.uniform(-sz, sz)), rr.uniform(0.11, 0.2), M['bougain'] if rr.random() < 0.55 else M['leaf'], sub=2)
+
+
+def cypress(x, y, h, M):
+    cyl((x, y, 0.4), 0.12, 0.8, M['palm'])
+    ball((x, y, h * 0.5 + 0.3), 1.0, M['cypress'], sub=3, sq=(0.55, 0.55, h * 0.5))
+
+
 def villa(M, lit=False):
-    g = M['glasslit'] if lit else M['glass']
-    box((0, 3.0, 2.1), (26, 6.0, 4.2), M['white'])                                   # ground floor
-    box((0, 3.4, 6.2), (22, 5.2, 4.0), M['white'])                                   # upper floor (set back)
-    box((0, 2.7, 8.35), (24.5, 7.0, 0.3), M['white']); box((0, 2.7, 8.18), (24.3, 6.8, 0.06), M['wood'])   # roof slab + wood soffit
-    box((0, 0.2, 4.35), (27, 1.6, 0.3), M['white']); box((0, 0.2, 4.19), (26.8, 1.5, 0.04), M['wood'])     # first-floor slab / canopy
-    # centre entrance tower: wood cladding, tall glass double door, gold bars
-    box((0, -0.35, 3.0), (5.4, 0.7, 6.0), M['wood'])
-    box((0, -0.72, 1.6), (2.6, 0.06, 3.2), g)
-    for xx in (-1.3, 0, 1.3): box((xx, -0.76, 1.6), (0.08, 0.06, 3.2), M['frame'])
-    for xx in (-0.15, 0.15): box((xx, -0.8, 1.5), (0.05, 0.05, 1.2), M['gold'])
-    box((0, -0.76, 3.25), (2.7, 0.06, 0.1), M['frame'])
-    for k in range(3): box((0, -1.3 - k * 0.45, 0.06 + (2 - k) * 0.12), (9.0, 0.45, 0.12 + (2 - k) * 0.24), M['white'])   # wide steps
-    # wings: big glass walls with mullions (ground) + glass band (upper) + glass balcony rail
+    """Warm Riviera villa: peach stucco, terracotta hip roofs, white stone trim, arched windows with teal shutters,
+    a centre loggia (3 arches on columns) with a flower balcony above, bougainvillea, lanterns."""
+    box((0, 4.0, 3.9), (26, 8, 7.8), M['stucco'])                                   # main block, 2 floors
+    hip_roof(0, 4.0, 26, 8, 7.8, 2.4, M['tiles'])
+    box((0, -0.04, 4.1), (26.1, 0.14, 0.22), M['trim']); box((0, -0.05, 0.25), (26.1, 0.12, 0.5), M['trim'])     # cornice + plinth
     for s in (-1, 1):
-        cx = s * 7.6
-        box((cx, -0.02, 1.95), (9.0, 0.08, 3.5), g)
-        for k in range(6): box((cx - 4.5 + k * 1.8, -0.07, 1.95), (0.08, 0.06, 3.5), M['frame'])
-        box((s * 6.5, 0.78, 6.1), (7.6, 0.08, 3.0), g)
-        for k in range(5): box((s * 6.5 - 3.8 + k * 1.9, 0.73, 6.1), (0.08, 0.06, 3.0), M['frame'])
-        box((s * 6.5, -0.5, 5.0), (8.6, 0.05, 1.0), M['glass'])                       # balcony glass rail
-        box((s * 6.5, -0.5, 5.52), (8.6, 0.08, 0.06), M['frame'])
-        box((s * 12.6, 3.0, 2.1), (0.8, 6.2, 4.2), M['stone'])                        # stone end walls
-        for xx in (s * 3.2, s * 12.0):                                                # wall lamps
-            box((xx, -0.15, 3.0), (0.2, 0.15, 0.5), M['lamp'])
-            if lit: bpy.ops.object.light_add(type='POINT', location=(xx, -0.8, 3.0)); bpy.context.object.data.energy = 150; bpy.context.object.data.color = (1, 0.78, 0.5)
-        planter(s * 3.6, -1.6, M); planter(s * 5.0, -1.6, M, tall=False)
+        for xx in (5.6, 8.9, 12.0):
+            arch_window(s * xx, 0.0, 1.0, 1.4, 2.0, M, lit)
+            arch_window(s * xx, 0.0, 4.8, 1.3, 1.7, M, lit)
+        balcony(s * 8.9, 0.0, 4.55, 2.6, M)
+        box((s * 13.0, 4.0, 3.9), (0.4, 8.2, 7.9), M['trim'])                     # corner quoins band
+    # centre pavilion: loggia + balcony + its own taller roof
+    box((0, -0.9, 4.6), (8.2, 2.0, 9.2), M['stucco2'])
+    hip_roof(0, -0.9, 8.2, 2.0, 9.2, 1.4, M['tiles'], over=0.5)
+    box((0, -1.95, 4.4), (8.3, 0.12, 0.22), M['trim'])
+    for xx in (-2.6, 0.0, 2.6):                                                    # 3 arches: dark loggia, warm door in the middle
+        arch_window(xx, -1.9, 0.5, 1.9, 2.6, M, lit=lit, shutters=False, door=(xx == 0.0))
+    for xx in (-3.9, -1.3, 1.3, 3.9):
+        cyl((xx, -2.1, 2.0), 0.2, 4.0, M['trim'], v=20); box((xx, -2.1, 4.05), (0.5, 0.5, 0.12), M['trim']); box((xx, -2.1, 0.06), (0.5, 0.5, 0.12), M['trim'])
+    balcony(0, -1.9, 4.5, 7.6, M)
+    for xx in (-2.4, 0.0, 2.4): arch_window(xx, -1.9, 5.3, 1.3, 2.0, M, lit, shutters=False)
+    for k in range(3): box((0, -2.3 - k * 0.4, 0.07 + (2 - k) * 0.13), (8.6 - k * 0.0, 0.4, 0.14 + (2 - k) * 0.26), M['trim'])   # steps
+    for s in (-1, 1):                                                              # lanterns + bougainvillea + lemon trees in big pots
+        box((s * 4.4, -2.2, 3.0), (0.3, 0.3, 0.5), M['lamp']); box((s * 4.4, -2.2, 3.3), (0.38, 0.38, 0.08), M['iron']); box((s * 4.4, -2.2, 2.72), (0.38, 0.38, 0.06), M['iron'])
+        if lit: bpy.ops.object.light_add(type='POINT', location=(s * 4.4, -2.8, 3.0)); bpy.context.object.data.energy = 70; bpy.context.object.data.color = (1, 0.72, 0.4)
+        bougain(s * 4.5, -1.9, 6.2, 0.45, 2.4, M, n=140, seed=3 + s)
+        bougain(s * 12.5, 0.0, 4.4, 0.5, 3.2, M, n=150, seed=7 + s)
+        rbox((s * 5.4, -3.2, 0.45), (0.9, 0.9, 0.9), M['pot'], bevel=0.12)
+        cyl((s * 5.4, -3.2, 1.2), 0.06, 0.8, M['palm']); ball((s * 5.4, -3.2, 2.0), 0.7, M['hedge'], sub=3)
+        for k in range(7): ball((s * 5.4 + R.uniform(-0.5, 0.5), -3.2 + R.uniform(-0.5, 0.2), 2.0 + R.uniform(-0.4, 0.5)), 0.08, M['flower_y'], sub=1)
     if lit:
-        for xx in (-7.6, 7.6, -6.5, 6.5):                                             # warm room light spilling out
-            bpy.ops.object.light_add(type='AREA', location=(xx, 0.6, 2.0 if abs(xx) > 7 else 6.0)); o = bpy.context.object
-            o.data.energy = 300; o.data.size = 6; o.data.color = (1, 0.72, 0.42); o.rotation_euler = (math.radians(-90), 0, 0)
+        for xx in (-8.9, 8.9):
+            bpy.ops.object.light_add(type='AREA', location=(xx, -0.8, 2.4)); o = bpy.context.object
+            o.data.energy = 120; o.data.size = 5; o.data.color = (1, 0.7, 0.4); o.rotation_euler = (math.radians(-90), 0, 0)
 
 
 def courtyard(M, lit=False):
     plane((0, -10, 0), 200, 200, M['grass'], apply=True)
-    plane((0, -9.5, 0.01), 30, 19, M['court'], apply=True)                          # paved courtyard (one plane: no overlaps!)
+    plane((0, -11.0, 0.01), 30, 22, M['court'], apply=True)                          # crazy paving courtyard (one plane: no overlaps!)
     for s in (-1, 1):
-        box((s * 15.4, -9.5, 0.6), (0.6, 19, 1.2), M['stone']); box((s * 15.4, -9.5, 1.45), (0.9, 19, 0.6), M['hedge'])
-        for k in range(4): palm(s * 13.6, -16 + k * 4.2, R.uniform(6.0, 7.5), M, seed=k + (10 if s > 0 else 0))
-        palm(s * 14.5, 5.0, 9.0, M, seed=30 + s)
-        for k in range(3):                                                             # ground uplights along the side walls
-            box((s * 14.6, -15 + k * 5, 0.1), (0.25, 0.25, 0.2), M['lamp'])
-            if lit: bpy.ops.object.light_add(type='SPOT', location=(s * 14.6, -15 + k * 5, 0.3), rotation=(0, 0, 0)); o = bpy.context.object; o.data.energy = 120; o.data.color = (1, 0.8, 0.55); o.data.spot_size = 1.2
-    LM = leaf_mat(); BK = tex_mat('bark', 'noise', (0.12, 0.08, 0.05), (0.28, 0.2, 0.13), scale=20, bump=0.5)
-    for (x, y, sc_, sd) in ((-22, 8, 2.0, 1), (22, 9, 2.1, 2), (-28, -2, 1.7, 3), (28, -4, 1.8, 4)): real_tree(x, y, 0, sc_, LM, BK, seed=sd)
+        box((s * 15.4, -11.0, 0.55), (0.7, 22, 1.1), M['stone']); box((s * 15.4, -11.0, 1.15), (0.9, 22.2, 0.12), M['trim'])
+        plane((s * 13.6, -11.0, 0.03), 2.6, 21.5, M['soil'], apply=True)             # flower beds along the side walls
+        for k in range(30):
+            yy = -21.4 + k * 0.7; ball((s * 13.6 + R.uniform(-0.8, 0.8), yy, 0.3), R.uniform(0.32, 0.45), M['lavender'] if k % 4 else M['hedge'], sub=2, sq=(1, 1, 0.8))
+            if k % 3 == 0: ball((s * 12.6, yy + 0.3, 0.45), 0.12, M[R.choice(('flower_r', 'flower_p', 'flower_y'))], sub=1)
+        for k in range(5): cypress(s * 14.3, -20.0 + k * 4.2, 6.5, M)
+        palm(s * 14.8, 4.5, 10.0, M, seed=30 + s); palm(s * 17.5, -2.0, 8.5, M, seed=40 + s)
+        for k in range(2):                                                         # iron lamp posts on the side walls
+            yy = -14 + k * 7; cyl((s * 15.4, yy, 2.0), 0.06, 1.8, M['iron']); box((s * 15.4, yy, 3.05), (0.32, 0.32, 0.45), M['lamp']); box((s * 15.4, yy, 3.32), (0.42, 0.42, 0.08), M['iron'])
+            if lit: bpy.ops.object.light_add(type='POINT', location=(s * 15.0, yy, 3.0)); o = bpy.context.object; o.data.energy = 160; o.data.color = (1, 0.75, 0.45)
+    for (x, y) in ((-24, 10), (24, 12), (-30, 0), (30, 2), (-20, 20), (20, 22)): cypress(x, y, 9, M); palm(x + 3, y - 2, 11, M, seed=int(x))
     gate(M)
+
 
 
 def gate(M, open_=0.0):
     for s in (-1, 1):
-        rbox((s * 4.2, -19.2, 1.5), (1.0, 1.0, 3.0), M['stone'], bevel=0.05); box((s * 4.2, -19.2, 3.1), (1.2, 1.2, 0.2), M['white'])
-        box((s * 9.8, -19.2, 0.9), (10.2, 0.6, 1.8), M['stone'])
-        h = bpy.data.objects.new('gate%d' % s, None); bpy.context.collection.objects.link(h); h.location = (s * 3.7, -19.2, 0)
-        bars = [box((s * 3.7 - s * (0.2 + k * 0.45), -19.2, 1.3), (0.07, 0.07, 2.4), M['gold']) for k in range(8)]
-        bars += [box((s * 3.7 - s * 1.85, -19.2, z), (3.7, 0.08, 0.08), M['gold']) for z in (0.25, 1.35, 2.45)]
+        rbox((s * 4.2, -22.2, 1.5), (1.0, 1.0, 3.0), M['stone'], bevel=0.05); box((s * 4.2, -22.2, 3.1), (1.2, 1.2, 0.2), M['white'])
+        box((s * 9.8, -22.2, 0.9), (10.2, 0.6, 1.8), M['stone'])
+        h = bpy.data.objects.new('gate%d' % s, None); bpy.context.collection.objects.link(h); h.location = (s * 3.7, -22.2, 0)
+        bars = [box((s * 3.7 - s * (0.2 + k * 0.45), -22.2, 1.3), (0.07, 0.07, 2.4), M['gold']) for k in range(8)]
+        bars += [box((s * 3.7 - s * 1.85, -22.2, z), (3.7, 0.08, 0.08), M['gold']) for z in (0.25, 1.35, 2.45)]
         for b in bars: b.parent = h; b.matrix_parent_inverse = h.matrix_world.inverted()
         h.rotation_euler.z = s * math.radians(-95 * open_)
-    plane((0, -24, 0.012), 200, 8, M['road'], apply=True)
+    plane((0, -27, 0.012), 200, 8, M['road'], apply=True)
 
 
 def lighting(sc, tod):
@@ -275,10 +354,12 @@ def icon_png(kind):
 
 def shopfront(x, kind, M):
     """3-storey modern block: glass grid upstairs, shop window + door + awning + icon sign at street level."""
-    wall = M['cream'] if kind in ('fork', 'bag') else M['white']
-    box((x, 6, 6), (13.6, 12, 12), wall)
-    for fy in (5.2, 8.4, 11.2):                                                        # upper window rows
-        for k in range(5): box((x - 5.2 + k * 2.6, -0.02, fy), (1.9, 0.08, 2.0), M['glass'])
+    wall = dict(bed=M['stucco'], fork=M['terra'], plane=M['mint'], tooth=M['sky'], bag=M['sand'])[kind]
+    box((x, 6, 6), (13.6, 12, 12), wall); hip_roof(x, 6, 13.6, 12, 12, 2.2, M['tiles'], over=0.4)
+    box((x, -0.05, 4.95), (13.7, 0.16, 0.22), M['trim']); box((x, -0.05, 11.85), (13.7, 0.2, 0.3), M['trim'])
+    for fy in (5.6, 8.9):                                                              # upper floors: arched windows + shutters
+        for k in range(4): arch_window(x - 4.8 + k * 3.2, 0.0, fy, 1.1, 1.6, M, lit=False)
+    if kind in ('bed', 'tooth'): bougain(x - 6.2, 0.0, 6.5, 0.45, 3.5, M, n=120, seed=len(kind))
     box((x - 2.5, -0.02, 1.7), (6.5, 0.08, 3.0), M['glasslit'] if kind != 'tooth' else M['glass'])  # shop window
     box((x + 3.6, -0.02, 1.5), (2.0, 0.1, 2.9), M['frame']); box((x + 3.6, -0.08, 1.5), (1.6, 0.06, 2.5), M['glass'])
     aw = flat('awning_' + kind, tuple(c / 255 * 0.9 for c in SIGN_COL[kind]), 0.6)
@@ -296,7 +377,7 @@ def street(kind='bed', tod='day', car_here=True):
     plane((0, -23, 0.15), 120, 8, M['walk'], apply=True); box((0, -19.0, 0.075), (120, 0.25, 0.15), M['white'])
     for k in range(-6, 7): box((k * 6, -12, 0.02), (2.5, 0.15, 0.01), M['line'])
     for i, kd in enumerate(ICONS):                                                     # the whole row exists; the camera picks one shop
-        shopfront((i - ICONS.index(kind)) * 14 + x0, kd, M)
+        shopfront((i - ICONS.index(kind)) * 14.2 + x0, kd, M)
     for s in (-1, 1):                                                                  # street lamps + trees in pots on the pavement
         cyl((s * 6.9, -4.4, 2.5), 0.07, 5.0, M['frame']); box((s * 6.9, -4.0, 5.0), (0.3, 0.9, 0.12), M['frame']); box((s * 6.9, -3.7, 4.92), (0.24, 0.3, 0.04), M['lamp'])
         planter(s * 5.0, -4.2, M, tall=False)
@@ -313,7 +394,9 @@ def garage():
     box((0, 7, 3), (14, 0.3, 6), M['darkwall']); box((-7, 0, 3), (0.3, 14, 6), M['darkwall']); box((7, 0, 3), (0.3, 14, 6), M['darkwall']); box((0, 0, 6.1), (14, 14, 0.2), M['darkwall'])
     box((0, 6.84, 2.4), (6, 0.04, 2.0), M['steel'])                                    # tool board
     for k in range(8): box((-2.6 + k * 0.75, 6.8, 2.4 + (k % 2) * 0.3), (0.08, 0.06, 0.7 + (k % 3) * 0.2), M['red'] if k % 3 == 0 else M['frame'])
-    rbox((-5.2, 6.2, 0.6), (2.4, 1.0, 1.2), M['red'], bevel=0.04)                     # red tool chest
+    rbox((-5.2, 6.2, 0.6), (2.4, 1.0, 1.2), M['red'], bevel=0.04)
+    box((0, 6.82, 4.2), (12, 0.05, 0.08), M['neon']); box((-6.82, 0, 4.2), (0.05, 12, 0.08), M['neon'])
+    for xx in (-3.2, 3.6): box((xx, 0.5, 0.012), (0.15, 9.0, 0.01), M['yellow'])                     # red tool chest
     for j, (tx, ty) in enumerate(((-4.6, 2.0), (-4.0, 3.4))):                         # tyre stacks
         for k in range(4 - j):
             bpy.ops.mesh.primitive_torus_add(major_radius=0.36, minor_radius=0.15, location=(tx, ty, 0.16 + k * 0.3)); o = bpy.context.object; o.data.materials.append(M['tyre']); bpy.ops.object.shade_smooth()
@@ -367,7 +450,7 @@ def actor(kind, P, cam, h=1.7, **pose):
 
 
 # ---------------- test shots (one per set) ----------------
-HERO_CAM = ((0.0, -15.8, 1.4), (0.0, -3.0, 4.3), 24)
+HERO_CAM = ((0.0, -19.6, 1.7), (0.0, -3.0, 3.9), 27)
 
 
 def s_hero_day():
@@ -405,7 +488,7 @@ def s_envelope():
     sc, M = hero('morning', envelope=True)
     import mathutils
     car_o = bpy.data.objects['car']; bpy.context.view_layer.update()
-    tgt = car_o.matrix_world @ Vector((0.25, -0.9, 1.02)); cam = car_o.matrix_world @ Vector((0.5, -2.3, 2.3))
+    tgt = car_o.matrix_world @ Vector((0.25, -1.25, 0.83)); cam = car_o.matrix_world @ Vector((0.55, -2.55, 1.75))
     camera(sc, tuple(cam), tuple(tgt), 38, focus=tuple(tgt), fstop=2.0); return sc
 
 
@@ -436,7 +519,7 @@ def s_garage():
 
 SHOTS = dict(hero_day=s_hero_day, hero_night=s_hero_night, girl_mcu=s_girl_mcu, wheel=s_wheel, freshener=s_freshener, gps=s_gps,
              envelope=s_envelope, guards=s_guards, street_hotel=s_street_hotel, street_dentist=s_street_dentist, garage=s_garage)
-EXPO = dict(hero_night=0.0, garage=-0.5, freshener=-0.3, gps=-0.2)
+EXPO = dict(hero_day=-0.75, girl_mcu=-0.7, wheel=-0.7, guards=-0.7, envelope=-0.6, hero_night=-0.2, garage=-0.5, freshener=-0.3, gps=-0.2)
 
 
 def render(sc, out, res, samples, expo):

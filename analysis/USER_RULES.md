@@ -19,6 +19,8 @@ How to use this file:
 - Brand: **Rio Clips** (never "Milo").
 
 ## 1. NEVER (mistakes the user already flagged)
+- NEVER plain white/empty backgrounds: build sets rich and detailed like Ricks Clips, with eye-catching colour (warm walls, roof tiles, flowers, plants, patterned stone, lamps), not white only ("Background look bad more detailed add like ricks clips and color add eye catching not white only", Bugatti v1).
+- NEVER a toy/blob car: a named car must look like that car (Bugatti = low wide hypercar, matte grey + bright cyan accents, horseshoe grille, sharp LED headlights, big dark multi-spoke wheels with cyan rims, rear wing) but with NO badge or logo ("car look bad Bugatti look this", user photo, Bugatti v1).
 - NEVER random camera angles for a story set: build every scene like the user's reference video (one fixed hero angle with the car centred, the same angle for day/night, car close-up inserts, a shop row with only the sign changing), in Rio Clips style ("All scene build like I send video but my style", Bugatti).
 - (tech) NEVER overlap two flat ground planes at the same height in Cycles: the overlap renders pure black (Bugatti set, 2026-12-23).
 ### Camera and edit
