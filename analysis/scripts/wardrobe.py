@@ -107,6 +107,12 @@ def detail(d, X, ty0, hip, D, c):
             d.rectangle([px0, py0, px0 + D * 0.15, py0 + D * 0.035], fill=dk(main, 0.82), outline=dk(main, 0.6), width=lw)
             for s in (-1, 1):                                                                                          # cloth folds at the waist
                 d.arc([X + s * D * 0.26 - D * 0.1, belt - D * 0.16, X + s * D * 0.26 + D * 0.1, belt - D * 0.02], 200 if s < 0 else 250, 290 if s < 0 else 340, fill=dk(main, 0.72), width=lw)
+    if kind == 'plaintop':                   # Bugatti girl v3: plain modern top like the hits' women (one colour, soft round neck), jeans or short skirt
+        lw = max(2, int(D * 0.012)); belt = ty0 + h * 0.66; low = c.get('bottom', (70, 110, 180))
+        d.rectangle([0, belt, 99999, hip + D], fill=low)
+        if c.get('jeans'): d.line([(X, belt + D * 0.06), (X, hip + D)], fill=dk(low, 0.7), width=lw)
+        d.line([(0, belt), (99999, belt)], fill=dk(low, 0.6), width=lw)
+        d.arc([X - D * 0.14, ty0 - D * 0.1, X + D * 0.14, ty0 + D * 0.1], 0, 180, fill=dk(main, 0.7), width=lw)      # round neckline
     if kind == 'trendy':                      # Bugatti girl v2: modern young outfit. Short open jacket over a white top, short skirt or jeans below (no logo)
         lw = max(2, int(D * 0.012)); belt = ty0 + h * 0.6; low = c.get('bottom', (30, 30, 36)); top_c = c.get('top', (250, 250, 248))
         d.rectangle([0, belt, 99999, hip + D], fill=low)                                                                      # skirt / jeans
@@ -288,6 +294,26 @@ def hat(d, X, top, D, kind, c):
         d.line([(X + 0.12 * D, cy - 0.24 * D), (X + 0.02 * D, cy - 0.4 * D)], fill=dk(hc, 0.7), width=max(2, ol // 2))   # parting
         d.rounded_rectangle([X - 0.24 * D, top - 0.12 * D, X + 0.14 * D, top + 0.08 * D], 0.05 * D, fill=col, outline=K, width=ol)
         d.rectangle([X - 0.24 * D, top + 0.0 * D, X + 0.14 * D, top + 0.05 * D], fill=c.get('scarf', (190, 40, 48)))
+    if kind in ('capbun', 'capponytail', 'capbob'):   # Bugatti girl v3, Ricks hits' young-woman style: thin hair cap on the top of the head only, small bun/tail
+        hc = c.get('hair', (226, 120, 56)); cy = top + DOME[2] * D
+        pts = hs.outline(X, cy, D, DOME); hl = lambda x: cy - 0.34 * D + 0.22 * D * min(1.0, abs(x - X) / (0.46 * D)) ** 2   # hairline: high, curved
+        up = [(x, y) for x, y in pts if y < hl(x)]; up.sort(key=lambda p: math.atan2(p[1] - cy, p[0] - X))
+        if kind == 'capponytail':
+            tail = [(X + 0.32 * D, cy - 0.46 * D), (X + 0.58 * D, cy - 0.5 * D), (X + 0.7 * D, cy - 0.28 * D), (X + 0.66 * D, cy + 0.05 * D),
+                    (X + 0.56 * D, cy + 0.16 * D), (X + 0.58 * D, cy - 0.08 * D), (X + 0.5 * D, cy - 0.3 * D), (X + 0.36 * D, cy - 0.33 * D)]
+            d.polygon(tail, fill=hc); d.line(tail + [tail[0]], fill=K, width=ol, joint='curve')
+        if kind == 'capbun':
+            r = 0.16 * D; bx, by = X + 0.04 * D, top - 0.02 * D
+            d.ellipse([bx - r, by - r * 1.6, bx + r, by + r * 0.4], fill=hc, outline=K, width=ol)
+            d.line([(bx - r * 1.3, by - r * 0.9), (bx + r * 1.2, by - r * 0.3)], fill=c.get('accent', (250, 214, 90)), width=max(3, ol))   # hair stick
+        xl, xr = up[0][0], up[-1][0]; fr = []
+        for k in range(13):
+            x = xr + (xl - xr) * k / 12; fr.append((x, hl(x)))
+        if kind == 'capbob':                                                   # short side locks to the ear line
+            up = [(xl - 0.03 * D, cy + 0.08 * D)] + up + [(xr + 0.03 * D, cy + 0.08 * D), (xr - 0.05 * D, cy + 0.06 * D)]
+            fr = fr + [(xl + 0.05 * D, cy + 0.06 * D)]
+        poly = up + fr; d.polygon(poly, fill=hc); d.line(poly + [poly[0]], fill=K, width=ol, joint='curve')
+        d.arc([X - 0.3 * D, cy - 0.5 * D, X + 0.2 * D, cy - 0.2 * D], 200, 300, fill=dk(hc, 0.78), width=max(2, ol // 2))   # one soft strand line
     if kind in ('ponytail', 'bun', 'shortbob'):   # Bugatti girl v2: young hair. Smooth crown + side-swept fringe; a high ponytail / top bun / chin bob
         hc = c.get('hair', (236, 196, 110)); cy = top + DOME[2] * D
         pts = hs.outline(X, cy, D, DOME); up = [(x, y) for x, y in pts if y < cy - 0.02 * D]

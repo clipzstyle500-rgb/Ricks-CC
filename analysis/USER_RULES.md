@@ -76,6 +76,7 @@ How to use this file:
 | Sit and crouch poses like Ricks | asked for and added |
 | Bridge soldier: red coat (4), white X straps, hat 7 (black shako) | "4", "7" |
 | Fast voice (pauses cut, sped up) | "Fast ok" |
+| Thief look 1 (striped shirt, black beanie, black eye mask, green hair showing) | "Theif one ok" (2026-12-23) |
 | Rio Narrator voice 2 (G38Bs…), fast recipe, NO pitch change: Bugatti test voice | "Yes" (2026-12-23) |
 | Narrator voice 2 (about 197 Hz, lively) | "voice 2 save" |
 | Ship scene look | "Ship ok" |

@@ -109,6 +109,7 @@ def glasses(d, X, ey, D, slide, kind):
         if kind == 'sun':
             d.rounded_rectangle(box, D * 0.05, fill=(28, 26, 34), outline=K, width=lw)
             d.line([(ex - w * 0.5, ey - h * 0.45), (ex - w * 0.1, ey - h * 0.7)], fill=(150, 150, 170), width=max(2, lw // 2))   # shine
+        elif kind == 'thin': w2, h2 = w * 0.85, h * 0.78; d.rounded_rectangle([ex - w2, ey - h2, ex + w2, ey + h2], D * 0.03, outline=K, width=max(2, lw // 2))
         else: d.ellipse(box, outline=K, width=lw)
     if kind == 'mask':                                          # thief: black eye mask band with two eye holes (eyes drawn again on top)
         y0, y1 = ey - D * 0.13, ey + D * 0.12; xl, xr = fx - sp - D * 0.24 * sq, fx + sp + D * 0.24 * sq
@@ -118,6 +119,7 @@ def glasses(d, X, ey, D, slide, kind):
             d.ellipse([ex - w, ey - h, ex + w, ey + h], fill=(255, 255, 255))
             d.ellipse([ex - w * 0.45, ey - h * 0.7, ex + w * 0.45, ey + h * 0.7], fill=(30, 20, 18))
         return
+    if kind == 'thin': d.line([(fx - sp + D * 0.11, ey - D * 0.03), (fx + sp - D * 0.11, ey - D * 0.03)], fill=K, width=max(2, lw // 2)); return
     d.line([(fx - sp + D * 0.13 * (1 - (abs(slide) * 1.5 if slide > 0 else 0)), ey - D * 0.02), (fx + sp - D * 0.13 * (1 - (abs(slide) * 1.5 if slide < 0 else 0)), ey - D * 0.02)], fill=K, width=lw)
 
 
