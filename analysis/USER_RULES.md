@@ -41,7 +41,7 @@ How to use this file:
 ### Sound
 - NEVER background noise or hiss (ambience beds of river, town or wind under the voice). Keep the background clean: voice, soft music and action SFX only.
 - NEVER louder than −14 LUFS. Music bed about 20 dB under the voice (hits 17–25 dB), never silent.
-- NEVER a deep or flat voice. Narrator pitch about 195–200 Hz like the picked Rio voice 2 and Ricks (the bridge v5 voice came out at 165 Hz and the user said it was bad). Check the pitch of every new voiceover.
+- NEVER pitch-shift or change the user's picked voice (bridge v6: raising it 2 semitones to 198 Hz was called "voice bad, replace my previous voice"). Use the original Rio voice as recorded (`bridge_rio_fast.mp3` style: fast, no pitch change). Make a new voice only if the user asks, and get a yes on a sample first.
 - NEVER a slow voice. Speed it to about 210–225 words per minute.
 
 ### Look, light and colour
@@ -86,7 +86,7 @@ How to use this file:
 - Grade: softer S-curve, lifted blacks, no burnt sky.
 - Less water in the frame. Fix the dusk shot (17).
 - Hold the camera still for about 1 s on 2–3 shots.
-- Voice: the user said the voice is bad. The bridge voice was raised 2 semitones (165 -> 198 Hz, formants kept). ElevenLabs refused a new take on 2026-12-22 (server error); make a livelier new take when it works.
+- Voice: DONE 2026-12-23. The pitched voice was rejected; the bridge uses the user's previous voice (bridge_rio_fast.mp3) again.
 
 ## 4. Audit after every version
 - Check every request from the session in a table (see `scorecards/bridge_v6_audit.md`) before sending a video.

@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FR = '/tmp/claude-0/s/543218172822/scratchpad/anim'; SCR = '/tmp/claude-0/s/543218172822/scratchpad/edit_v5'
 OUT = os.path.join(A, 'rio_clips/bridge_scene/video/bridge_rio_v6.mp4')
-VOICE = os.path.join(A, 'rio_clips/voice/bridge_rio_bright.mp3')
+VOICE = os.path.join(A, 'rio_clips/voice/bridge_rio_fast.mp3')   # user: 'voice bad, replace my previous voice' -> back to the original fast Rio voice, no pitch shift
 SFXD = os.path.join(A, 'rio_clips/sfx'); FPS, SR, W, H = 30, 44100, 1080, 1920
 DISS = 6
 
@@ -132,7 +132,7 @@ BEDS = []
 def audio(total):
     import bridge_video_3d as BV, pilots_video as PVa
     from scipy.io import wavfile
-    n = int(total * SR); vw = os.path.join(SCR, '_voice_bright.wav'); os.makedirs(SCR, exist_ok=True)
+    n = int(total * SR); vw = os.path.join(SCR, '_voice_fast.wav'); os.makedirs(SCR, exist_ok=True)
     if not os.path.exists(vw):   # v6: voice raised 2 semitones (165 -> ~196 Hz, the picked Rio voice 2 / Ricks ~200 Hz), formants kept, a bit brighter
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', VOICE, '-ac', '1', '-ar', str(SR), vw], check=True)
     _, v = wavfile.read(vw)
