@@ -19,6 +19,7 @@ How to use this file:
 - Brand: **Rio Clips** (never "Milo").
 
 ## 1. NEVER (mistakes the user already flagged)
+- (tech) NEVER overlap two flat ground planes at the same height in Cycles: the overlap renders pure black (Bugatti set, 2026-12-23).
 ### Camera and edit
 - MUST follow the 14-video camera rules (user, 2026-12-22, "Must Ricks Clips 14 video style camera travel"):
   - travels eased about 18 frames in and 18 frames out, with the switch at peak speed;
@@ -77,7 +78,7 @@ How to use this file:
 | Bridge soldier: red coat (4), white X straps, hat 7 (black shako) | "4", "7" |
 | Fast voice (pauses cut, sped up) | "Fast ok" |
 | Bugatti girl 1: long red silk dress (user photo style: mandarin collar, frog buttons, flower print, slit), black bun + pin (`bugatti_cast.GIRL`) | "Girl one ok" (2026-12-23) |
-| Thief look 1 (striped shirt, black beanie, black eye mask, green hair showing) | "Theif one ok" (2026-12-23) |
+| Thief look 1 (striped shirt, black beanie, black eye mask, green hair showing), in EVERY scene (no suit change) | "Theif one ok", "Every scene" (2026-12-23) |
 | Rio Narrator voice 2 (G38Bs…), fast recipe, NO pitch change: Bugatti test voice | "Yes" (2026-12-23) |
 | Narrator voice 2 (about 197 Hz, lively) | "voice 2 save" |
 | Ship scene look | "Ship ok" |

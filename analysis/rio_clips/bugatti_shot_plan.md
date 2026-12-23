@@ -22,7 +22,7 @@ Rules applied (USER_RULES):
 | 13 | 27.8–31.2 | 45 minutes outside a dentist | Car parked outside a dentist (big tooth sign, no letters); Rio with a toothbrush grin | medium | dissolve |
 | 14 | 31.2–34.2 | two guards day and night | Two guards stand beside the car; the girl points | medium | travel |
 | 15 | 34.2–38.5 | gone… coffee and croissants | Morning: empty spot; the guards sip coffee and eat croissants | medium | travel |
-| 16 | 38.5–41.9 | he was the driver, suit, keys | Rio tips his head and jingles the car keys; the guards nod | close-up | travel |
+| 16 | 38.5–41.9 | he was the driver, suit, keys | Rio (Thief 1 look, as in every scene) tips his head and jingles the car keys; the guards nod | close-up | travel |
 | 17 | 41.9–44.8 | tyres, brakes, fresh oil | Rio in a garage swapping a tyre; oil pour | medium + insert | dissolve |
 | 18 | 44.8–48.0 | day 365, didn't disappear | Morning: the car is still there; the girl blinks, surprised | medium | travel |
 | 19 | 48.0–53.5 | envelope… card, chocolates, cheque | Envelope on the windshield, then she opens it: card, chocolate box, cheque | insert → close-up | travel |
