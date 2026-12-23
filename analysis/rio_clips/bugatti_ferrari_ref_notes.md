@@ -40,3 +40,17 @@ We copy **techniques only**. We do not copy their house, characters, cards or wo
   Our first tests were plain white and washed out.
 - Make the **car more detailed and glossy**: real wheel spokes, side curve, glass.
 - Plan **car macro inserts** and a **pop-up card system** (paper cards with icons only).
+
+## Set dressing lessons from all 15 Ricks videos (user: "look up ricks clips all video and get idea and use it")
+Sources: 6 frames from each of the 15 uploads plus `analysis/scene_inventory.csv` (380 shots).
+- **Every frame is full.** About 90% of shots have props.
+  - Interiors always have a rug with a bold pattern (spiral or star), pictures on the walls, a hanging lamp, plants, and shelves of colourful items.
+- **Strong colour mood per scene:** pink cell, blue night, orange sunset, neon street. The colour is never plain white.
+- **A foreground object near the lens in about 44% of shots:** a post, a counter, a shoulder, a plant.
+- **Depth layers outdoors:** grass and props, then the building, then hills or mountains, then clouds.
+- **Characters are often big in frame, with furniture around them.**
+- **Used in the Bugatti sets (bugatti_props.py):**
+  - Courtyard: lounge chairs with striped parasols, flower pots, lamp posts, security cameras, benches, hills with villas behind.
+  - Living room (new): teal velvet sofa, ring-pattern rug, glass and gold table, chandelier, bookshelf, art, plants, curtains, desk with laptop.
+  - Street: red carpet with gold rope posts, luggage cart, café tables, flower pots, lamps, bin, hydrant.
+  - Garage: red lift posts, shelves of coloured cans, workbench, drums, posters, hanging lamp, neon strip.

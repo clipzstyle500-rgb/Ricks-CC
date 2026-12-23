@@ -18,7 +18,7 @@ from bridge_real import brick_mat
 
 HERE = os.path.dirname(os.path.abspath(__file__)); SPR = os.path.join(HERE, 'bg_spr'); os.makedirs(SPR, exist_ok=True)
 R = random.Random(11)
-CAR = (0.0, -8.0)                  # hero parking spot, centre of the courtyard
+CAR = (0.0, -10.0)                  # hero parking spot, centre of the courtyard
 STREET_Y = -400.0                  # street set origin (far from the villa so they never see each other)
 
 
@@ -80,7 +80,7 @@ def mats():
         headl=flat('headl', (1.0, 0.98, 0.9), 0.2, emit=5.0), headoff=flat('headoff', (0.85, 0.88, 0.92), 0.05, metal=0.8),
         tail=flat('tail', (1.0, 0.08, 0.06), 0.3, emit=3.0),
         carglass=flat('carglass', (0.03, 0.04, 0.06), 0.03, metal=0.6), grille=flat('grille', (0.05, 0.05, 0.06), 0.4, metal=0.8),
-        leather=tex_mat('leather', 'noise', (0.16, 0.07, 0.04), (0.24, 0.11, 0.06), scale=80, bump=0.15),
+        leather=tex_mat('leather', 'noise', (0.0, 0.32, 0.55), (0.02, 0.4, 0.65), scale=80, bump=0.15),
         dash=flat('dash', (0.06, 0.06, 0.07), 0.6), fresh=flat('freshener', (0.15, 0.55, 0.2), 0.7),
         paper=flat('paper', (0.95, 0.93, 0.86), 0.7), seal=flat('seal', (0.75, 0.05, 0.06), 0.3),
         gps=flat('gps', (0.05, 0.05, 0.06), 0.4), led=flat('led', (0.1, 1.0, 0.3), 0.3, emit=8.0),
@@ -277,6 +277,14 @@ def courtyard(M, lit=False):
             if lit: bpy.ops.object.light_add(type='POINT', location=(s * 15.0, yy, 3.0)); o = bpy.context.object; o.data.energy = 160; o.data.color = (1, 0.75, 0.45)
     for (x, y) in ((-24, 10), (24, 12), (-30, 0), (30, 2), (-20, 20), (20, 22)): cypress(x, y, 9, M); palm(x + 3, y - 2, 11, M, seed=int(x))
     gate(M)
+    import bugatti_props as BP
+    BP.hills()
+    BP.lounge_set(-6.4, -6.2, math.radians(20)); BP.lounge_set(6.6, -5.6, math.radians(-20))
+    for s in (-1, 1):
+        BP.flower_pot(s * 5.0, -2.9, 0.9); BP.flower_pot(s * 6.3, -2.6, 1.1)
+        BP.lamp_post(s * 5.6, -14.0, 3.2, lit=lit); BP.sec_camera(s * 6.8, -0.12, 3.75)
+        BP.bench(s * 11.6, -12.5, math.radians(90 * s))
+        BP.flower_pot(s * 4.6, -15.6, 1.4); BP.flower_pot(s * 2.3, -17.4, 1.2)      # foreground pots near the lens
 
 
 
@@ -378,6 +386,8 @@ def street(kind='bed', tod='day', car_here=True):
     for k in range(-6, 7): box((k * 6, -12, 0.02), (2.5, 0.15, 0.01), M['line'])
     for i, kd in enumerate(ICONS):                                                     # the whole row exists; the camera picks one shop
         shopfront((i - ICONS.index(kind)) * 14.2 + x0, kd, M)
+    import bugatti_props as BP
+    BP.street_props(kind, M)
     for s in (-1, 1):                                                                  # street lamps + trees in pots on the pavement
         cyl((s * 6.9, -4.4, 2.5), 0.07, 5.0, M['frame']); box((s * 6.9, -4.0, 5.0), (0.3, 0.9, 0.12), M['frame']); box((s * 6.9, -3.7, 4.92), (0.24, 0.3, 0.04), M['lamp'])
         planter(s * 5.0, -4.2, M, tall=False)
@@ -405,6 +415,8 @@ def garage():
         box((xx, 1, 5.95), (0.2, 5, 0.06), M['lamp'])
         bpy.ops.object.light_add(type='AREA', location=(xx, 1, 5.8)); o = bpy.context.object; o.data.energy = 380; o.data.size = 4; o.data.color = (1, 0.95, 0.85)
     sky(sc, [(0.5, (0.02, 0.02, 0.03)), (0.9, (0.01, 0.01, 0.02))], 0.5)
+    import bugatti_props as BP
+    BP.garage_props(M)
     car(0.3, 1.5, M, rot=math.radians(-30))
     return sc, M
 
@@ -424,7 +436,11 @@ def interior(tod='day', gps=False):
     box((ox, oy - 0.9, 1.6), (2.0, 1.4, 0.06), M['dash'])                                  # roof lining
     for s in (-1, 1):                                                                  # A-pillars framing the windshield
         o = box((ox + s * 0.9, oy - 1.25, 1.2), (0.12, 0.1, 0.9), M['paint']); o.rotation_euler.x = math.radians(-35)
-    box((ox, oy - 1.65, 0.98), (2.0, 0.5, 0.04), M['paint'])                            # bonnet seen through the glass                                 # string
+    box((ox, oy - 1.65, 0.98), (2.0, 0.5, 0.04), M['paint'])                            # bonnet seen through the glass
+    scr = flat('dashscreen', (0.1, 0.6, 1.0), 0.2, emit=3.0)
+    for sx in (-0.45, 0.15): o = box((ox + sx, oy - 1.0, 1.06), (0.32, 0.02, 0.14), scr); o.rotation_euler.x = math.radians(-20)
+    box((ox, oy - 0.6, 0.62), (0.22, 1.0, 0.2), M['dash'])                                # centre console
+    for k in range(4): box((ox - 0.06 + k * 0.04, oy - 0.85, 0.73), (0.025, 0.025, 0.01), flat('btn%d' % k, (0.0, 0.7, 1.0), 0.3, emit=4.0))                                 # string
     o = cyl((ox, oy - 1.0, 1.21), 0.07, 0.17, M['fresh'], v=3, r2=0.005); o.rotation_euler.x = math.radians(90); o.rotation_euler.z = math.radians(30)   # tree freshener
     if gps:
         box((ox + 0.45, oy - 0.05, 0.4), (0.14, 0.09, 0.04), M['gps']); box((ox + 0.45, oy + 0.2, 0.36), (0.04, 0.7, 0.03), M['steel']); box((ox + 0.49, oy - 0.1, 0.425), (0.02, 0.02, 0.01), M['led'])
@@ -450,7 +466,7 @@ def actor(kind, P, cam, h=1.7, **pose):
 
 
 # ---------------- test shots (one per set) ----------------
-HERO_CAM = ((0.0, -19.6, 1.7), (0.0, -3.0, 3.9), 27)
+HERO_CAM = ((0.0, -19.6, 1.7), (0.0, -3.0, 3.7), 23)
 
 
 def s_hero_day():
@@ -517,9 +533,23 @@ def s_garage():
     camera(sc, cam, (-0.2, 1.8, 1.0), 24); return sc
 
 
-SHOTS = dict(hero_day=s_hero_day, hero_night=s_hero_night, girl_mcu=s_girl_mcu, wheel=s_wheel, freshener=s_freshener, gps=s_gps,
+def s_girl_phone():                    # her living room: on the phone to the police
+    sc, _ = new_scene(); import bugatti_props as BP; BP.living_room(None)
+    cam = (-0.9, -3.6, 1.3)
+    actor('girl', (-1.1, -0.9, 0.0), cam, h=1.6, eyes='open', mouth='O', arm_r=(-160, 0.55))
+    camera(sc, cam, (-0.4, 0.6, 1.25), 24); return sc
+
+
+def s_laptop():                        # she checks the company page on her laptop
+    sc, _ = new_scene(); import bugatti_props as BP; BP.living_room(None)
+    cam = (1.3, -3.7, 1.35)
+    actor('girl', (2.3, -1.9, 0.0), cam, h=1.6, eyes='look_r', mouth='O', arm_r=(-120, 0.6))
+    camera(sc, cam, (3.0, -1.4, 1.0), 26); return sc
+
+
+SHOTS = dict(girl_phone=s_girl_phone, laptop=s_laptop, hero_day=s_hero_day, hero_night=s_hero_night, girl_mcu=s_girl_mcu, wheel=s_wheel, freshener=s_freshener, gps=s_gps,
              envelope=s_envelope, guards=s_guards, street_hotel=s_street_hotel, street_dentist=s_street_dentist, garage=s_garage)
-EXPO = dict(hero_day=-0.75, girl_mcu=-0.7, wheel=-0.7, guards=-0.7, envelope=-0.6, hero_night=-0.2, garage=-0.5, freshener=-0.3, gps=-0.2)
+EXPO = dict(girl_phone=-0.9, laptop=-0.9, hero_day=-0.75, girl_mcu=-0.7, wheel=-0.7, guards=-0.7, envelope=-0.6, hero_night=-0.2, garage=-0.5, freshener=-0.3, gps=-0.2)
 
 
 def render(sc, out, res, samples, expo):
