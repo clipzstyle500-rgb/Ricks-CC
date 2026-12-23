@@ -19,6 +19,7 @@ How to use this file:
 - Brand: **Rio Clips** (never "Milo").
 
 ## 1. NEVER (mistakes the user already flagged)
+- NEVER random camera angles for a story set: build every scene like the user's reference video (one fixed hero angle with the car centred, the same angle for day/night, car close-up inserts, a shop row with only the sign changing), in Rio Clips style ("All scene build like I send video but my style", Bugatti).
 - (tech) NEVER overlap two flat ground planes at the same height in Cycles: the overlap renders pure black (Bugatti set, 2026-12-23).
 ### Camera and edit
 - MUST follow the 14-video camera rules (user, 2026-12-22, "Must Ricks Clips 14 video style camera travel"):
