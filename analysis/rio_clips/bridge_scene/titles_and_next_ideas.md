@@ -34,3 +34,24 @@ Each idea has a strange true fact, a surprising "but" turn and a loop ending.
 | 12 | Why Every Old Ship Carried a Cat | No cat on board? Many sailors refused to sail. |
 
 Best next: **#2 Castle stairs** (simple visual, one set, good camera travel), **#10 The Soldier** (strong emotion, reuses our soldier costumes) and **#4 Pirate earrings** (fun, colourful, ship set already built).
+
+## New ideas, round 2 (2026-12-23)
+| # | Title | Hook | Why it works |
+|---|---|---|---|
+| 13 | The Job of Waking Up a Whole Town | Before alarm clocks, one man shot peas at your window. | odd job (like "The Job Nobody Wants") |
+| 14 | The Trick That Fooled Every Bank Robber | Banks hid a fake stack of money… that exploded red. | clever trick, danger |
+| 15 | Why Old Doors Were So Short | Not because people were small. It was a weapon. | myth flip |
+| 16 | The Smell That Saves Your Life Every Day | Gas has no smell, so they added one on purpose. | everyday secret |
+| 17 | The Village That Paid Taxes in Eggs | No coins? The king took chickens instead. | strange rule |
+| 18 | Why Planes Dim the Lights Before Landing | It's not for sleep, it's for escape. | ties to the pilots video |
+| 19 | The Lie Detector Older Than Electricity | Ancient judges used one handful of rice. | weird history test |
+| 20 | Why Supermarkets Put Milk at the Back | You walk past everything else to get it. | psychology, "you" |
+| 21 | The Fake Town Built to Fool Bombers | A whole city of cloth and paint, and it worked. | big visual |
+| 22 | Why Racing Cars Have No Tread on Their Tyres | Less grip on the road means more speed? | engineering, "Perfect Railroads" style |
+| 23 | The Ice That Kept a Whole Kingdom Cold | They cut lakes into blocks and sailed them across oceans. | odd trade |
+| 24 | Why You Can't Tickle Yourself | Your brain is always one step ahead of your fingers. | brain (like "Secret Idea Zone") |
+| 25 | The Prison With No Walls | Nobody escaped, because escaping was worse. | mystery |
+| 26 | The Coin That Was Too Heavy to Steal | One island used giant stone money that never moved. | strange money |
+| 27 | Why Elevators Have Mirrors | Not for your hair: they made the wait feel shorter. | everyday psychology |
+
+Top picks: **#13 Waking up a town** (funny, simple), **#21 Fake town** (huge camera travels, a reveal) and **#26 Stone money** (strange, easy visual loop).
