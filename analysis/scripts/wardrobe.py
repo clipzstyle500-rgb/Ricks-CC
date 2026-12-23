@@ -107,6 +107,12 @@ def detail(d, X, ty0, hip, D, c):
             d.rectangle([px0, py0, px0 + D * 0.15, py0 + D * 0.035], fill=dk(main, 0.82), outline=dk(main, 0.6), width=lw)
             for s in (-1, 1):                                                                                          # cloth folds at the waist
                 d.arc([X + s * D * 0.26 - D * 0.1, belt - D * 0.16, X + s * D * 0.26 + D * 0.1, belt - D * 0.02], 200 if s < 0 else 250, 290 if s < 0 else 340, fill=dk(main, 0.72), width=lw)
+    if kind == 'dress':                       # Bugatti video: billionaire girl's dress. One colour top to hem, V neck with a thin gold chain, gold belt (no logo)
+        lw = max(2, int(D * 0.012)); belt = ty0 + h * 0.62; gold = (226, 186, 90)
+        d.polygon([(X - D * 0.16, ty0), (X, ty0 + h * 0.26), (X + D * 0.16, ty0)], fill=FACE_SKIN, outline=K)                    # V neck
+        d.arc([X - D * 0.15, ty0 - D * 0.1, X + D * 0.15, ty0 + h * 0.2], 30, 150, fill=gold, width=lw)                            # necklace
+        d.rectangle([0, belt - D * 0.03, 99999, belt + D * 0.03], fill=gold)
+        for s in (-1, 1): d.line([(X + s * D * 0.1, belt + D * 0.05), (X + s * D * 0.2, hip + D * 0.3)], fill=dk(main, 0.72), width=lw)   # skirt folds
     if kind == 'beach':                       # pass 38: beach = open short-sleeve print shirt over a white tee, khaki shorts (role read in one look)
         import random as _r
         rnd = _r.Random(7); lw = max(2, int(D * 0.012)); belt = ty0 + h * 0.7; trou = c.get('trousers', (176, 150, 112))
@@ -272,6 +278,17 @@ def hat(d, X, top, D, kind, c):
         d.line([(X + 0.12 * D, cy - 0.24 * D), (X + 0.02 * D, cy - 0.4 * D)], fill=dk(hc, 0.7), width=max(2, ol // 2))   # parting
         d.rounded_rectangle([X - 0.24 * D, top - 0.12 * D, X + 0.14 * D, top + 0.08 * D], 0.05 * D, fill=col, outline=K, width=ol)
         d.rectangle([X - 0.24 * D, top + 0.0 * D, X + 0.14 * D, top + 0.05 * D], fill=c.get('scarf', (190, 40, 48)))
+    if kind == 'longhair':                    # Bugatti video: billionaire girl. Long hair: smooth crown, side-swept fringe, sides falling past the jaw to the shoulders
+        hc = c.get('hair', (236, 196, 110)); cy = top + DOME[2] * D
+        pts = hs.outline(X, cy, D, DOME); up = [(x, y) for x, y in pts if y < cy - 0.02 * D]
+        up.sort(key=lambda p: math.atan2(p[1] - cy, p[0] - X))
+        xl, xr = min(p[0] for p in up), max(p[0] for p in up); lo = cy + 0.78 * D
+        hair = ([(xl - 0.1 * D, lo), (xl - 0.06 * D, cy + 0.3 * D)] + up + [(xr + 0.06 * D, cy + 0.3 * D), (xr + 0.1 * D, lo),
+                (X + 0.38 * D, lo - 0.06 * D), (X + 0.34 * D, cy + 0.1 * D), (X + 0.3 * D, cy - 0.16 * D),
+                (X + 0.05 * D, cy - 0.27 * D), (X - 0.22 * D, cy - 0.1 * D), (X - 0.34 * D, cy + 0.05 * D), (X - 0.36 * D, cy + 0.3 * D), (X - 0.38 * D, lo - 0.06 * D)])
+        d.polygon(hair, fill=hc); d.line(hair + [hair[0]], fill=K, width=ol, joint='curve')
+        for k in (-1, 1): d.line([(X + k * 0.42 * D, cy + 0.2 * D), (X + k * 0.44 * D, lo - 0.1 * D)], fill=dk(hc, 0.78), width=max(2, ol // 2))   # strands
+        d.line([(X + 0.18 * D, cy - 0.5 * D), (X + 0.02 * D, cy - 0.27 * D)], fill=dk(hc, 0.75), width=max(2, ol // 2))                        # side parting
     if kind == 'shako':                       # 1830s shako: short black drum, a little wider at the top, black peak, green cord + green tuft (no badge)
         blk = c.get('hat_col', (26, 28, 28)); grn = c.get('ball', (60, 140, 80)); b0, t0 = top + D * 0.2, top - D * 0.16
         drum = [(X - D * 0.3, b0), (X + D * 0.3, b0), (X + D * 0.34, t0), (X - D * 0.34, t0)]
@@ -457,6 +474,7 @@ def milo(im, X, Fy, D, c, expr='deadpan', **pose):
     hat(d, X, cy - DOME[2] * D, D, c['hat'], c)
 
 
+FACE_SKIN = (252, 252, 250)
 COSTUMES = [  # story role, main, secondary, detail, hat
     dict(name='Builder', main=(240, 120, 30), sec=(120, 130, 140), detail='hivis', hat='hardhat', hat_col=(244, 200, 40), story='construction, bridges, buildings'),
     dict(name='Inventor', main=(70, 150, 80), sec=(236, 190, 70), detail='overalls', hat='goggles', story='inventions, machines, experiments'),
