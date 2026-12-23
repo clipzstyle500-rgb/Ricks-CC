@@ -107,6 +107,28 @@ def detail(d, X, ty0, hip, D, c):
             d.rectangle([px0, py0, px0 + D * 0.15, py0 + D * 0.035], fill=dk(main, 0.82), outline=dk(main, 0.6), width=lw)
             for s in (-1, 1):                                                                                          # cloth folds at the waist
                 d.arc([X + s * D * 0.26 - D * 0.1, belt - D * 0.16, X + s * D * 0.26 + D * 0.1, belt - D * 0.02], 200 if s < 0 else 250, 290 if s < 0 else 340, fill=dk(main, 0.72), width=lw)
+    if kind == 'qipao':                       # Bugatti girl v4 (user's photo): long fitted silk dress, mandarin collar, frog buttons, flower print, side slit
+        import random; rnd = random.Random(c.get('seed', 7)); lw = max(2, int(D * 0.014)); yb = c.get('_yb', hip + D * 0.6)
+        trim = c.get('trim', (24, 70, 60)); ty0 = ty0 + D * 0.1   # collar below the chin so it shows
+        fl = c.get('flowers', [(232, 96, 110), (246, 170, 150), (196, 40, 52), (70, 90, 170)])
+        for _ in range(int(c.get('n_fl', 16))):                                                    # flower print: petals + dark centre + leaves
+            fx_, fy_ = X + rnd.uniform(-0.45, 0.45) * D, rnd.uniform(ty0 + D * 0.05, yb); r = rnd.uniform(0.06, 0.1) * D; col_ = rnd.choice(fl)
+            for k in range(2):
+                ang = rnd.uniform(0, 6.28); lx, ly = fx_ + math.cos(ang) * r * 1.4, fy_ + math.sin(ang) * r * 1.4
+                d.ellipse([lx - r * 0.7, ly - r * 0.35, lx + r * 0.7, ly + r * 0.35], fill=(40, 96, 66))
+            for k in range(5):
+                ang = k * 1.2566; px, py = fx_ + math.cos(ang) * r * 0.55, fy_ + math.sin(ang) * r * 0.55
+                d.ellipse([px - r * 0.55, py - r * 0.55, px + r * 0.55, py + r * 0.55], fill=col_, outline=dk(col_, 0.7))
+            d.ellipse([fx_ - r * 0.25, fy_ - r * 0.25, fx_ + r * 0.25, fy_ + r * 0.25], fill=(250, 210, 120))
+        d.rectangle([X - D * 0.17, ty0 - D * 0.02, X + D * 0.17, ty0 + D * 0.07], fill=trim)                                  # mandarin collar
+        d.line([(X - D * 0.17, ty0 + D * 0.07), (X + D * 0.17, ty0 + D * 0.07)], fill=(250, 236, 200), width=lw)
+        op = [(X, ty0 + D * 0.07), (X + D * 0.12, ty0 + D * 0.16), (X + D * 0.26, ty0 + D * 0.2), (X + D * 0.33, ty0 + h * 0.4)]   # diagonal opening
+        d.line(op, fill=trim, width=lw * 4, joint='curve'); d.line(op, fill=(250, 236, 200), width=lw, joint='curve'); d.line([(X + D * 0.33, ty0 + h * 0.4), (X + D * 0.36, yb)], fill=trim, width=lw * 2)
+        for bx_, by_ in op[1:] + [(X + D * 0.34, ty0 + h * 0.62), (X + D * 0.35, ty0 + h * 0.84)]:             # frog buttons
+            d.line([(bx_ - D * 0.05, by_), (bx_ + D * 0.05, by_)], fill=(250, 236, 200), width=lw * 2)
+            d.ellipse([bx_ - D * 0.022, by_ - D * 0.022, bx_ + D * 0.022, by_ + D * 0.022], fill=(250, 246, 236), outline=dk(trim, 0.8))
+        d.rectangle([0, yb - D * 0.05, 99999, yb + D * 0.1], fill=trim)                                                       # hem band
+        d.line([(X - D * 0.2, yb), (X - D * 0.2, yb - D * 0.32)], fill=trim, width=lw * 2)                                  # side slit
     if kind == 'plaintop':                   # Bugatti girl v3: plain modern top like the hits' women (one colour, soft round neck), jeans or short skirt
         lw = max(2, int(D * 0.012)); belt = ty0 + h * 0.66; low = c.get('bottom', (70, 110, 180))
         d.rectangle([0, belt, 99999, hip + D], fill=low)
