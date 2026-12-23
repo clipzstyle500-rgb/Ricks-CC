@@ -99,6 +99,28 @@ def face(d, X, cy, D, eyes='half', look=0.0, brow=0.0, brow_tilt=0.0, mouth='lin
         d.arc([mx - Dm * 0.02, my - Dm * 0.06, mx + Dm * 0.09 * mw, my + Dm * 0.02], 20, 140, fill=K, width=sw + 1)
 
 
+def glasses(d, X, ey, D, slide, kind):
+    """Bugatti girl: 'round' clear glasses or 'sun' dark sunglasses, sliding with the face on a head turn."""
+    fx = X + slide * D; sq = 1 - abs(slide) * 0.9; sp = D * 0.145 * sq; lw = max(3, int(D * 0.035))
+    for s in (-1, 1):
+        far = (s * slide) < 0; k = 1 - (abs(slide) * 1.5 if far else 0); ex = fx + s * sp; w, h = D * 0.13 * k, D * 0.11
+        box = [ex - w, ey - h, ex + w, ey + h]
+        if kind == 'mask': continue
+        if kind == 'sun':
+            d.rounded_rectangle(box, D * 0.05, fill=(28, 26, 34), outline=K, width=lw)
+            d.line([(ex - w * 0.5, ey - h * 0.45), (ex - w * 0.1, ey - h * 0.7)], fill=(150, 150, 170), width=max(2, lw // 2))   # shine
+        else: d.ellipse(box, outline=K, width=lw)
+    if kind == 'mask':                                          # thief: black eye mask band with two eye holes (eyes drawn again on top)
+        y0, y1 = ey - D * 0.13, ey + D * 0.12; xl, xr = fx - sp - D * 0.24 * sq, fx + sp + D * 0.24 * sq
+        d.rounded_rectangle([xl, y0, xr, y1], D * 0.08, fill=(22, 22, 26), outline=K, width=lw)
+        for s in (-1, 1):
+            far = (s * slide) < 0; k = 1 - (abs(slide) * 1.5 if far else 0); ex = fx + s * sp; w, h = D * 0.11 * k, D * 0.09
+            d.ellipse([ex - w, ey - h, ex + w, ey + h], fill=(255, 255, 255))
+            d.ellipse([ex - w * 0.45, ey - h * 0.7, ex + w * 0.45, ey + h * 0.7], fill=(30, 20, 18))
+        return
+    d.line([(fx - sp + D * 0.13 * (1 - (abs(slide) * 1.5 if slide > 0 else 0)), ey - D * 0.02), (fx + sp - D * 0.13 * (1 - (abs(slide) * 1.5 if slide < 0 else 0)), ey - D * 0.02)], fill=K, width=lw)
+
+
 def head_layer(D, pose, c=COST, fill=None):
     """Head + hat on its own RGBA layer, rotated about the neck. Returns (layer, neck point inside layer)."""
     S = int(D * 2.6); X = S / 2; cy = S * 0.55
@@ -106,6 +128,7 @@ def head_layer(D, pose, c=COST, fill=None):
     hs.draw_head(d, X, cy, D, DOME, face=False, **({'fill': fill} if fill else {}))
     face(d, X, cy + D * 0.03, D * 0.95, **{k: v for k, v in pose.items() if k not in ('tilt', 'arm_l', 'arm_r')})
     wd.hat(d, X, cy - DOME[2] * D, D, c['hat'], c)
+    if c.get('glasses'): glasses(d, X, cy + D * 0.03, D * 0.95, pose.get('slide', 0.0), c['glasses'])
     neck = (X, cy + DOME[3] * D)
     L = L.rotate(pose.get('tilt', 0.0), resample=Image.BICUBIC, center=neck)
     return L, neck

@@ -107,6 +107,16 @@ def detail(d, X, ty0, hip, D, c):
             d.rectangle([px0, py0, px0 + D * 0.15, py0 + D * 0.035], fill=dk(main, 0.82), outline=dk(main, 0.6), width=lw)
             for s in (-1, 1):                                                                                          # cloth folds at the waist
                 d.arc([X + s * D * 0.26 - D * 0.1, belt - D * 0.16, X + s * D * 0.26 + D * 0.1, belt - D * 0.02], 200 if s < 0 else 250, 290 if s < 0 else 340, fill=dk(main, 0.72), width=lw)
+    if kind == 'trendy':                      # Bugatti girl v2: modern young outfit. Short open jacket over a white top, short skirt or jeans below (no logo)
+        lw = max(2, int(D * 0.012)); belt = ty0 + h * 0.6; low = c.get('bottom', (30, 30, 36)); top_c = c.get('top', (250, 250, 248))
+        d.rectangle([0, belt, 99999, hip + D], fill=low)                                                                      # skirt / jeans
+        if c.get('jeans'): d.line([(X, belt + D * 0.06), (X, hip + D)], fill=dk(low, 0.7), width=lw)
+        else:
+            for s_ in (-1, 1): d.line([(X + s_ * D * 0.12, belt + D * 0.04), (X + s_ * D * 0.2, hip + D * 0.3)], fill=dk(low, 0.7), width=lw)   # pleats
+        d.rectangle([X - D * 0.16, ty0, X + D * 0.16, belt], fill=top_c)                                                     # white top in the open jacket
+        d.line([(X - D * 0.16, ty0), (X - D * 0.16, belt)], fill=dk(main, 0.6), width=lw); d.line([(X + D * 0.16, ty0), (X + D * 0.16, belt)], fill=dk(main, 0.6), width=lw)
+        for s_ in (-1, 1): d.polygon([(X + s_ * D * 0.16, ty0), (X + s_ * D * 0.28, ty0), (X + s_ * D * 0.17, ty0 + h * 0.22)], fill=dk(main, 0.8), outline=K)   # lapels
+        d.arc([X - D * 0.1, ty0 - D * 0.06, X + D * 0.1, ty0 + h * 0.14], 30, 150, fill=(226, 186, 90), width=lw)        # thin necklace
     if kind == 'dress':                       # Bugatti video: billionaire girl's dress. One colour top to hem, V neck with a thin gold chain, gold belt (no logo)
         lw = max(2, int(D * 0.012)); belt = ty0 + h * 0.62; gold = (226, 186, 90)
         d.polygon([(X - D * 0.16, ty0), (X, ty0 + h * 0.26), (X + D * 0.16, ty0)], fill=FACE_SKIN, outline=K)                    # V neck
@@ -278,6 +288,27 @@ def hat(d, X, top, D, kind, c):
         d.line([(X + 0.12 * D, cy - 0.24 * D), (X + 0.02 * D, cy - 0.4 * D)], fill=dk(hc, 0.7), width=max(2, ol // 2))   # parting
         d.rounded_rectangle([X - 0.24 * D, top - 0.12 * D, X + 0.14 * D, top + 0.08 * D], 0.05 * D, fill=col, outline=K, width=ol)
         d.rectangle([X - 0.24 * D, top + 0.0 * D, X + 0.14 * D, top + 0.05 * D], fill=c.get('scarf', (190, 40, 48)))
+    if kind in ('ponytail', 'bun', 'shortbob'):   # Bugatti girl v2: young hair. Smooth crown + side-swept fringe; a high ponytail / top bun / chin bob
+        hc = c.get('hair', (236, 196, 110)); cy = top + DOME[2] * D
+        pts = hs.outline(X, cy, D, DOME); up = [(x, y) for x, y in pts if y < cy - 0.02 * D]
+        up.sort(key=lambda p: math.atan2(p[1] - cy, p[0] - X))
+        xl, xr = min(p[0] for p in up), max(p[0] for p in up)
+        if kind == 'ponytail':                                                         # tail out to the side-back, scrunchie at the root
+            tail = [(X + 0.3 * D, cy - 0.5 * D), (X + 0.62 * D, cy - 0.55 * D), (X + 0.76 * D, cy - 0.3 * D), (X + 0.72 * D, cy + 0.12 * D),
+                    (X + 0.6 * D, cy + 0.3 * D), (X + 0.62 * D, cy - 0.05 * D), (X + 0.52 * D, cy - 0.34 * D), (X + 0.36 * D, cy - 0.36 * D)]
+            d.polygon(tail, fill=hc); d.line(tail + [tail[0]], fill=K, width=ol, joint='curve')
+            d.line([(X + 0.66 * D, cy - 0.4 * D), (X + 0.68 * D, cy + 0.05 * D)], fill=dk(hc, 0.78), width=max(2, ol // 2))
+        if kind == 'bun':
+            r = 0.2 * D; d.ellipse([X - r, top - 0.48 * D, X + r, top - 0.48 * D + 2 * r], fill=hc, outline=K, width=ol)
+            d.arc([X - r * 0.6, top - 0.4 * D, X + r * 0.6, top - 0.4 * D + r], 200, 340, fill=dk(hc, 0.75), width=max(2, ol // 2))
+        lo = cy + (0.42 * D if kind == 'shortbob' else 0.08 * D)
+        hair = ([(xl - 0.05 * D, lo), (xl - 0.02 * D, cy - 0.05 * D)] + up + [(xr + 0.02 * D, cy - 0.05 * D), (xr + 0.05 * D, lo),
+                (X + 0.38 * D, lo - 0.04 * D), (X + 0.35 * D, cy - 0.06 * D), (X + 0.28 * D, cy - 0.2 * D),
+                (X + 0.02 * D, cy - 0.26 * D), (X - 0.24 * D, cy - 0.14 * D), (X - 0.36 * D, cy - 0.02 * D), (X - 0.38 * D, lo - 0.04 * D)])
+        d.polygon(hair, fill=hc); d.line(hair + [hair[0]], fill=K, width=ol, joint='curve')
+        if kind == 'ponytail': d.ellipse([X + 0.26 * D, cy - 0.56 * D, X + 0.42 * D, cy - 0.4 * D], fill=c.get('accent', (240, 90, 140)), outline=K, width=max(2, ol // 2))   # scrunchie
+        if kind == 'shortbob': d.rounded_rectangle([X - 0.36 * D, cy - 0.22 * D, X - 0.2 * D, cy - 0.16 * D], 4, fill=c.get('accent', (240, 90, 140)), outline=K)      # hair clip
+        d.line([(X + 0.16 * D, cy - 0.5 * D), (X + 0.02 * D, cy - 0.26 * D)], fill=dk(hc, 0.75), width=max(2, ol // 2))
     if kind == 'longhair':                    # Bugatti video: billionaire girl. Long hair: smooth crown, side-swept fringe, sides falling past the jaw to the shoulders
         hc = c.get('hair', (236, 196, 110)); cy = top + DOME[2] * D
         pts = hs.outline(X, cy, D, DOME); up = [(x, y) for x, y in pts if y < cy - 0.02 * D]
