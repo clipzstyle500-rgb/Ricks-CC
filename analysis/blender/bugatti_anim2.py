@@ -67,20 +67,21 @@ def s_wheel(u, t):          # "This thief stole": low macro glide along the fron
 
 
 THIEF_SEAT = None
-def s_driver(u, t, f):      # "the exact same Bugatti 365 times": the thief at the wheel, push in on his face, he talks
-    ox, oy = CAR; P = (ox - 0.45, oy + 0.25, 0.42); h = 1.2
-    face = Vector((ox - 0.45, oy + 0.25, P[2] + 0.80 * h)); dirv = Vector((0.62, -0.78, -0.05)).normalized()
-    d = lerp(1.45, 1.15, ease(u)); cam = face + dirv * d
-    return dict(cam=tuple(cam), tgt=tuple(face - Vector((0, 0, 0.06 * d))), lens=24, car=None,
-                actors=[A('thief', P, h=h, legs='sit', eyes='happy' if 2.2 < t < 2.5 else 'open', mouth=talk(f, 'smirk'),
-                          arm_l=(-60, 0.5), arm_r=(-120, 0.5), brows='one_up' if t > 2.0 else 'flat')])
+def s_driver(u, t, f):      # "the exact same Bugatti 365 times": thief leans on his real car by the driver door, push in on his face, he talks
+    P = (1.25, CAR[1] - 0.6, 0); hd, D = head_of(P, 1.7)                     # by the right door (car rot -24)
+    cam, tgt = face_cam(hd, D, lerp(0.40, 0.48, ease(u)), 22, az=lerp(22, 16, u), el=-7, fy=0.45)
+    return dict(cam=cam, tgt=tgt, lens=22, car=car_park(),
+                actors=[A('thief', P, eyes='happy' if 2.2 < t < 2.5 else 'open', mouth=talk(f, 'smirk'),
+                          arm_l=(-35, 0.6), arm_r=(70 + 15 * math.sin(t * 9), 0.6), brows='one_up' if t > 2.0 else 'flat')])
 
 
-def s_counter(u, t, f):     # "times": hero wide; the car is there / gone / there with each day number; the thief by the car, camera pushes
+def s_counter(u, t, f):     # "times": the car is there / gone / there; the thief beside it, medium-wide, camera pushes (no small far thief)
     on = int(t * 4.2) % 2 == 0
-    P = (1.5, CAR[1] - 1.3, 0)
-    return dict(cam=lerpv((-0.6, -16.8, 1.2), (0.1, -15.2, 1.15), u), tgt=lerpv((0.2, -2.0, 3.4), (0.6, -4.0, 2.6), u), lens=20,
-                car=car_park() if on else None, actors=[A('thief', P, eyes='happy', mouth=talk(f, 'smirk'), arm_r=(60 + 30 * math.sin(t * 12), 0.6))])
+    P = (1.9, CAR[1] - 1.7, 0); hd, D = head_of(P, 1.7)
+    cam, tgt = face_cam(hd, D, lerp(0.26, 0.31, ease(u)), 20, az=-8, el=-6, fy=0.40)
+    tgt = (tgt[0] - 0.55, tgt[1], tgt[2])                                       # thief right third, the flickering car left/centre
+    return dict(cam=cam, tgt=tgt, lens=20, car=car_park() if on else None,
+                actors=[A('thief', P, eyes='happy', mouth=talk(f, 'smirk'), arm_r=(60 + 30 * math.sin(t * 12), 0.6))])
 
 
 def s_night_thief(u, t, f):  # "every single night he brought it back": night, travel from the hero wide into the thief (medium), car behind
@@ -108,7 +109,7 @@ def s_police(u, t, f):       # "the young billionaire called the police": her me
 
 SHOTS = [  # name, fn, set, t0, t1, transition-out
     ('wheel', lambda u, t, f: s_wheel(u, t), 'day', 0.0, 1.4, 'cut'),
-    ('driver', s_driver, 'interior', 1.4, 2.9, 'cut'),
+    ('driver', s_driver, 'day', 1.4, 2.9, 'cut'),
     ('counter', s_counter, 'day', 2.9, 4.1, 'dissolve'),
     ('nightthief', s_night_thief, 'night', 4.1, 5.6, 'cut'),
     ('gauge', s_gauge, 'gauge', 5.6, 6.9, 'cut'),

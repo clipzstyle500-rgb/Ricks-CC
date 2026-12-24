@@ -82,11 +82,11 @@ def villa_med(M, lit=False):
     for s in (-1, 1):                                                                 # wall lanterns
         box((s * 1.9, -0.25, 2.9), (0.26, 0.26, 0.42), M['lamp'] if lit else M['wglass']); box((s * 1.9, -0.25, 3.15), (0.34, 0.34, 0.07), M['iron'])
         if lit:
-            bpy.ops.object.light_add(type='POINT', location=(s * 1.9, -0.7, 2.9)); o = bpy.context.object; o.data.energy = 90; o.data.color = (1, 0.7, 0.4)
+            bpy.ops.object.light_add(type='POINT', location=(s * 1.9, -0.7, 2.9)); o = bpy.context.object; o.data.energy = 50; o.data.color = (1, 0.7, 0.4)
     if lit:
         for xx in (-7.3, 0.0, 7.3):
             bpy.ops.object.light_add(type='AREA', location=(xx, -2.0, 2.6)); o = bpy.context.object
-            o.data.energy = 30; o.data.size = 6; o.data.color = (1, 0.68, 0.38); o.rotation_euler = (math.radians(-80), 0, 0)
+            o.data.energy = 13; o.data.size = 6; o.data.color = (1, 0.68, 0.38); o.rotation_euler = (math.radians(-80), 0, 0)
     # plants on the steps and along the front, bench
     for (x, y, sc, k) in ((-4.4, -3.6, 2.3, 'potted_plant_01'), (4.4, -3.6, 2.3, 'potted_plant_01'), (-8.0, -0.9, 2.0, 'potted_plant_04'),
                           (8.0, -0.9, 2.0, 'potted_plant_04'), (-5.6, -1.0, 1.8, 'potted_plant_02'), (5.6, -1.0, 1.8, 'potted_plant_02')):
