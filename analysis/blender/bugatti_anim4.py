@@ -146,17 +146,17 @@ def villa_props(which):
     bpy.ops.mesh.primitive_uv_sphere_add(radius=0.022, location=(0, 0, 0)); led = bpy.context.object; led.parent = tr
     led.location = (0.07, 0.0, 0.085); G['ledm'] = flat('trk_led', (0.1, 1.0, 0.3), 0.3, emit=6.0); led.data.materials.append(G['ledm'])
     cb = glb('clipboard', 0.42); set_mat(cb, lambda m: flat('paper_blank', (0.93, 0.93, 0.9), 0.7) if m and m.name.startswith('Paper') else None)
-    e = glb('envelope', 0.46, pick=['envelope_low']); set_mat(e, lambda m: flat('env_paper', (0.92, 0.86, 0.72), 0.6) if m and m.name.startswith('pict') else None)
+    e = glb('envelope', 0.46, pick=['envelope_low']); set_mat(e, lambda m: flat('env_paper', (0.8, 0.68, 0.5), 0.7) if m and m.name.startswith('pict') else None)
     ch = glb('choc', 0.50)
     # heart card (held) + cheque + card on the bonnet
-    root = bpy.data.objects.new('card', None); bpy.context.collection.objects.link(root); o = img_plane('heartcard_p', hp, 0.40, 0.30, emit=0.25)
+    root = bpy.data.objects.new('card', None); bpy.context.collection.objects.link(root); o = img_plane('heartcard_p', hp, 0.40, 0.30, emit=0.0)
     o.parent = root; o.rotation_euler.x = math.radians(90); o.location = (0, 0, 0.15); G['props']['card'] = root
     root = bpy.data.objects.new('cheque', None); bpy.context.collection.objects.link(root)
     o = box((0, 0, 0.003), (0.55, 0.24, 0.005), flat('cheque', (0.78, 0.9, 0.8), 0.6)); o.parent = root
     for j in range(3):
         o = box((-0.1 + j * 0.04, -0.06 + j * 0.05, 0.007), (0.3 - j * 0.07, 0.008, 0.002), flat('chqline', (0.4, 0.55, 0.45), 0.6)); o.parent = root
     G['props']['cheque'] = root
-    root = bpy.data.objects.new('cardflat', None); bpy.context.collection.objects.link(root); o = img_plane('heartcard_f', hp, 0.40, 0.30, emit=0.2); o.parent = root; o.location.z = 0.004
+    root = bpy.data.objects.new('cardflat', None); bpy.context.collection.objects.link(root); o = img_plane('heartcard_f', hp, 0.40, 0.30, emit=0.0); o.parent = root; o.location.z = 0.004
     G['props']['cardflat'] = root
     # pine freshener hanging from a small mirror stalk (car-local, set per shot)
     root = bpy.data.objects.new('fresh', None); bpy.context.collection.objects.link(root)
@@ -293,7 +293,7 @@ def build_garage():
     ti2 = glb('tires', 1.25, axis=2, static=True); ti2.location = (-3.9, 0.4, 0)
     oc = glb('oilcan', 0.45, axis=2)
     for x in range(-2, 3):                                                       # cool work lights in the ceiling
-        bpy.ops.object.light_add(type='AREA', location=(x * 3.0, 0, 3.4)); o = bpy.context.object; o.data.energy = 900; o.data.size = 1.6; o.data.color = (0.92, 0.96, 1.0)
+        bpy.ops.object.light_add(type='AREA', location=(x * 3.0, 0, 3.4)); o = bpy.context.object; o.data.energy = 500; o.data.size = 1.6; o.data.color = (0.92, 0.96, 1.0)
     bpy.ops.object.light_add(type='AREA', location=(4, -6, 2.5), rotation=(math.radians(60), 0, math.radians(30))); o = bpy.context.object; o.data.energy = 600; o.data.size = 3
     BS.car(CAR[0], CAR[1], M, rot=CROT)
     return sc
@@ -378,7 +378,7 @@ def build_living():
     return sc
 
 
-EXPO = dict(places=-0.6, garage=-0.4, living=-0.15)
+EXPO = dict(places=-0.6, garage=-0.9, living=-0.15)
 
 
 def build(which):
@@ -540,8 +540,8 @@ def s_guards(u, t, f):       # "So the billionaire hired two guards to watch the
 
 def s_gone(u, t, f):         # "Next morning, the Bugatti was gone,": high swoop down onto the EMPTY spot
     a = lerp(-10, -60, ease(u))
-    cam = orbit(CAR, lerp(5.5, 7.0, u), a, lerp(6.0, 2.2, ease(u)))
-    return dict(cam=cam, tgt=(CAR[0], CAR[1], 0.2), lens=20, roll=lerp(7, 1, ease(u)), car=None, actors=[])
+    cam = orbit(CAR, lerp(5.5, 7.0, u), a, lerp(6.0, 2.6, ease(u)))
+    return dict(cam=cam, tgt=(CAR[0], CAR[1] + lerp(0.0, 3.0, ease(u)), lerp(0.2, 1.6, ease(u))), lens=20, roll=lerp(7, 1, ease(u)), car=None, actors=[])
 
 
 BENCH = (3.9, -5.9)
@@ -567,10 +567,10 @@ def s_suit(u, t, f):         # "The thief had told them he was the driver. He wo
 def s_service(u, t, f):      # "Meanwhile, the car got new tires, new brakes, and fresh oil.": the car up on a REAL lift, tyres, oil can
     lift = lerp(0.0, 1.0, ease(min(1, (t - 41.95) / 1.2)))
     car = dict(P=(0.0, 0.0), rot=math.radians(90))
-    P = (-1.4, -4.4, 0)
+    P = (-2.6, -4.1, 0)
     cam = (lerp(-2.9, -2.4, u), lerp(-7.1, -6.4, u), lerp(1.3, 1.05, u))
-    return dict(cam=cam, tgt=(lerp(-0.9, -1.2, u), lerp(-2.6, -3.3, u), lerp(1.35, 1.2, u)), lens=22, roll=lerp(-4, 2, u), car=car, lift=lift,
-                props={'oilcan': ((-0.8, -4.6, 0.0), 20)},
+    return dict(cam=cam, tgt=(lerp(-1.6, -1.9, u), lerp(-2.6, -3.3, u), lerp(1.35, 1.2, u)), lens=22, roll=lerp(-4, 2, u), car=car, lift=lift,
+                props={'oilcan': ((-2.0, -4.5, 0.0), 20)},
                 actors=[A('thief', P, eyes='happy', mouth='smile', arm_r=(140 if int(t * 4) % 2 else 100, 0.6), arm_l=(-40, 0.55), motion='bounce')])
 
 
@@ -611,7 +611,7 @@ def s_card(u, t, f):         # "It said, thank you for an incredible first year.
                 actors=[A('girl', Pg, h=1.75, eyes='happy', mouth='smile', brow=0.03, hold='phone', prop='card', arm_r=(115, 0.6), arm_l=(-40, 0.55), motion='sway')])
 
 
-GIRL_LV = (0.55, 0.1, 0)
+GIRL_LV = (0.45, 0.62, 0)
 def s_laptop(u, t, f):       # "The name on the card led to a luxury chauffeur company with ... five-star reviews.": REAL laptop, rows of stars
     hd, D = head_of(GIRL_LV, 1.75); scr = Vector((-0.23, 0.0, 0.5))
     if t < 58.6:
@@ -796,6 +796,13 @@ def apply(sc, s):
         r = G['props'].get(key)
         if r is None: continue
         r.location = val[0]; r.rotation_euler = (math.radians(val[2]) if len(val) > 2 and key != 'fresh' else 0, math.radians(val[2]) if key == 'fresh' else 0, math.radians(val[1]))
+        if key in ('envelope', 'cardflat', 'choc', 'cheque'):              # gifts rest ON the car body, never float over a gap
+            x0, y0, z0 = val[0]; r.location = (x0, y0, -50); bpy.context.view_layer.update()
+            dg = bpy.context.evaluated_depsgraph_get(); hz = []
+            for dx, dy in ((0, 0), (0.08, 0.05), (-0.08, -0.05), (0.08, -0.05), (-0.08, 0.05)):
+                hit, loc, *_ = bpy.context.scene.ray_cast(dg, Vector((x0 + dx, y0 + dy, z0 + 1.0)), Vector((0, 0, -1)))
+                if hit: hz.append(loc.z)
+            r.location = (x0, y0, (max(hz) + 0.006) if hz else z0)
         show(key, True)
     place_held(s['actors'])
     if G.get('ledm') is not None and 'led' in s: G['ledm'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 8 * s['led']
