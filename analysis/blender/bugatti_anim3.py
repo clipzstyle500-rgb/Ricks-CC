@@ -36,7 +36,7 @@ def to_world(P, rot, lx, ly, lz=0.0):
 
 def car_in(t, t0, t1):
     """Drives in from the gate and stops on the spot, nose to the villa (headlights toward the villa)."""
-    u = ease((t - t0) / (t1 - t0)); p0 = (3.0, -24.0)
+    u = ease((t - t0) / (t1 - t0)); p0 = (2.2, -19.5)
     x = lerp(p0[0], CAR[0], u); y = lerp(p0[1], CAR[1], 1 - (1 - u) ** 1.7)
     return dict(P=(x, y), rot=math.radians(lerp(178, 156, u)))
 
@@ -69,7 +69,7 @@ def s_back(u, t, f):         # "and every single night he brought it back": car 
     P = (-2.3, CAR[1] - 2.6, 0); hd, D = head_of(P, 1.7)
     cr = car_in(t, 4.1, 5.3)
     k = ease(min(1, max(0, (t - 4.75) / 0.6)))
-    c0 = (-3.4, -17.5, 0.45); t0_ = (cr['P'][0], cr['P'][1], 0.6)
+    c0 = (-2.9, -15.6, 0.5); t0_ = (cr['P'][0], cr['P'][1], 0.6)
     c1, t1_ = face_cam(hd, D, 0.42, 22, az=-26, el=-8, fy=0.45)
     return dict(cam=lerpv(c0, c1, k), tgt=lerpv(t0_, t1_, k), lens=lerp(24, 22, k), roll=lerp(-4, 0, k), car=cr,
                 actors=[A('thief', P, eyes='look_r' if t < 5.0 else 'open', mouth=talk(f, 'smirk'), arm_r=(60, 0.6) if t > 5.1 else (20, 0.5),
@@ -88,7 +88,7 @@ def s_fuel(u, t, f):         # "with a full tank of gas": macro on the REAL nozz
     P = to_world(CAR, rot, -1.75, 2.05); hd, D = head_of(P, 1.7); hd = Vector(hd)
     k = ease(min(1, max(0, (t - 5.95) / 0.8)))
     c0 = n + out * 0.75 + nose * 0.45 + Vector((0, 0, 0.08)); g0 = n
-    mid = n.lerp(hd, 0.72); c1 = mid + out * 2.6 + nose * 0.7 + Vector((0, 0, -0.5)); g1 = mid + Vector((0, 0, 0.05))
+    mid = n.lerp(hd, 0.8); c1 = mid + out * 1.9 + nose * 0.55 + Vector((0, 0, -0.5)); g1 = mid + Vector((0, 0, 0.05))
     return dict(cam=tuple(c0.lerp(c1, k)), tgt=tuple(g0.lerp(g1, k)), lens=lerp(28, 22, k), roll=lerp(4, 0, k),
                 car=dict(P=CAR, rot=rot), nozzle=True,
                 actors=[A('thief', P, eyes='happy', mouth=talk(f, 'smirk'), arm_l=(-70, 0.6), arm_r=(60, 0.6), hold='thumb')])
@@ -176,8 +176,12 @@ def make_nozzle():
 def place_nozzle(on):
     if G.get('nozzle') is None: return
     for o in G['nozzle_parts'] + [G['hose']]: o.hide_render = not on
+    if G.get('fuel_lamp') is not None: G['fuel_lamp'].hide_render = not on
     if not on: return
     rot = ARRIVE_ROT; n = Vector(to_world(CAR, rot, *FILL)); out, nose = car_axes(rot)
+    if G.get('fuel_lamp') is None:
+        bpy.ops.object.light_add(type='POINT', location=(0, 0, 0)); G['fuel_lamp'] = bpy.context.object; G['fuel_lamp'].data.color = (1, 0.75, 0.5); G['fuel_lamp'].data.shadow_soft_size = 0.4
+    G['fuel_lamp'].location = n + out * 1.3 + nose * 0.6 + Vector((0, 0, 0.9)); G['fuel_lamp'].data.energy = 60
     r = G['nozzle']; sc_ = 0.085; r.scale = (sc_,) * 3                            # model ~5.1 m long -> ~0.43 m (Ricks props read big)
     r.location = n + out * (2.2 * sc_) + Vector((0, 0, 0.02)); r.rotation_euler = (0, 0, math.atan2(out.y, out.x))   # spout (model -x) into the filler
     bpy.context.view_layer.update()

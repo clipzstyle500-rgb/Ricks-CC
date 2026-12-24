@@ -126,6 +126,7 @@ def compose(f):
             nb = [frame(g) for g in (f - 1, f + 1) if 0 <= g < N]; y = (y * 2 + sum(nb)) / (2 + len(nb))
     if i + 1 < len(SHOTS) and SHOTS[i][4] == 'travel' and 0 < f_(SHOTS[i + 1][2]) - f <= 3:
         nb = [frame(g) for g in (f - 1, f + 1) if 0 <= g < N]; y = (y * 2 + sum(nb)) / (2 + len(nb))
+    if V3: y = np.where(y > 0.86, 0.86 + (y - 0.86) * 0.45, y)         # soft highlight knee: no clipped windows (<2%)
     y = add_pops(np.array(y, copy=True), f)
     return (np.clip(y, 0, 1) * 255).astype(np.uint8)
 
