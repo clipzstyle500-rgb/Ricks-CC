@@ -79,6 +79,7 @@ def frame(f):
     if im is None: im = cv2.imread(os.path.join(FR, f'{f:04d}.jpg'))                 # frames from helper sessions
     if im is None: im = np.zeros((960, 540, 3), np.uint8)
     if FULL and f >= 1663: im = (im.astype(np.float32) * 0.78).astype(np.uint8)        # living room: bright warm room, keep it from washing out white
+    if FULL and 1258 <= f < 1343: im = (im.astype(np.float32) * 0.8).astype(np.uint8)        # new bright workshop: match the other sets, no white floor
     y = cv2.resize(grade(cv2.cvtColor(im, cv2.COLOR_BGR2RGB)), (W, H), interpolation=cv2.INTER_CUBIC)
     y = np.clip(y * 1.3 - cv2.GaussianBlur(y, (0, 0), 1.6) * 0.3, 0, 1)
     c[f] = y

@@ -581,7 +581,7 @@ def s_guards(u, t, f):       # "So the billionaire hired two guards to watch the
 def s_gone(u, t, f):         # "Next morning, the Bugatti was gone,": high swoop down onto the EMPTY spot
     a = lerp(-10, -60, ease(u))
     cam = orbit(CAR, lerp(5.5, 7.0, u), a, lerp(6.0, 2.6, ease(u)))
-    return dict(cam=cam, tgt=(CAR[0], CAR[1] + lerp(0.0, 3.0, ease(u)), lerp(0.2, 1.6, ease(u))), lens=20, roll=lerp(7, 1, ease(u)), car=None, actors=[])
+    return dict(cam=cam, tgt=(CAR[0], CAR[1] + lerp(1.5, 3.0, ease(u)), lerp(0.9, 1.6, ease(u))), lens=20, roll=lerp(7, 1, ease(u)), car=None, actors=[])
 
 
 BENCH = (3.9, -5.9)
