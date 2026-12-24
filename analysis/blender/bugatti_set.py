@@ -601,7 +601,7 @@ def s_laptop():                        # she checks the company page on her lapt
 
 SHOTS = dict(girl_phone=s_girl_phone, laptop=s_laptop, hero_day=s_hero_day, hero_night=s_hero_night, girl_mcu=s_girl_mcu, wheel=s_wheel, freshener=s_freshener, gps=s_gps,
              envelope=s_envelope, guards=s_guards, street_hotel=s_street_hotel, street_dentist=s_street_dentist, garage=s_garage)
-EXPO = dict(girl_phone=-1.2, laptop=-0.9, street_hotel=-0.7, street_dentist=-0.7, hero_night=-0.25, hero_day=-0.75, girl_mcu=-0.7, wheel=-0.7, guards=-0.7, envelope=-0.3, garage=-0.5, freshener=-0.5, gps=0.0)
+EXPO = dict(girl_phone=-1.2, laptop=-0.9, street_hotel=-0.7, street_dentist=-0.7, hero_night=-0.25, hero_day=-0.75, girl_mcu=-0.7, wheel=-0.7, guards=-0.7, envelope=-0.3, garage=-0.5, freshener=-0.5, gps=-0.8)
 
 
 def render(sc, out, res, samples, expo):
