@@ -166,8 +166,8 @@ def build_gauge(M):
     """Dark carbon dashboard with two round dials (cyan rings, white ticks, red needle). No letters; green 'full' zone."""
     ox, oy, z = 0.0, 0.0, 1.0
     carbon = flat('gcarbon', (0.03, 0.03, 0.035), 0.35); face = flat('gface', (0.015, 0.015, 0.02), 0.5)
-    tick = flat('gtick', (0.95, 0.95, 0.95), 0.4, emit=1.5); cyan = flat('gcyan', (0.0, 0.6, 1.0), 0.3, emit=3.0)
-    red = flat('gred', (1.0, 0.08, 0.05), 0.3, emit=3.0); green = flat('ggreen', (0.1, 1.0, 0.3), 0.3, emit=2.5); chrome = flat('gchrome', (0.8, 0.8, 0.82), 0.1, metal=1.0)
+    tick = flat('gtick', (0.95, 0.95, 0.95), 0.4, emit=0.6); cyan = flat('gcyan', (0.0, 0.6, 1.0), 0.3, emit=1.0)
+    red = flat('gred', (1.0, 0.08, 0.05), 0.3, emit=1.4); green = flat('ggreen', (0.1, 1.0, 0.3), 0.3, emit=2.5); chrome = flat('gchrome', (0.8, 0.8, 0.82), 0.1, metal=1.0)
     box((ox, oy + 0.05, z), (1.4, 0.06, 0.7), carbon)
     for k, cx in enumerate((-0.2, 0.2)):
         c = (ox + cx, oy, z)

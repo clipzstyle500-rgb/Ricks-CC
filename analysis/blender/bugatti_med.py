@@ -84,7 +84,7 @@ def villa_med(M, lit=False):
     if lit:
         for xx in (-7.3, 0.0, 7.3):
             bpy.ops.object.light_add(type='AREA', location=(xx, -2.0, 2.6)); o = bpy.context.object
-            o.data.energy = 70; o.data.size = 6; o.data.color = (1, 0.68, 0.38); o.rotation_euler = (math.radians(-80), 0, 0)
+            o.data.energy = 30; o.data.size = 6; o.data.color = (1, 0.68, 0.38); o.rotation_euler = (math.radians(-80), 0, 0)
     # plants on the steps and along the front, bench
     for (x, y, sc, k) in ((-4.4, -3.6, 2.3, 'potted_plant_01'), (4.4, -3.6, 2.3, 'potted_plant_01'), (-8.0, -0.9, 2.0, 'potted_plant_04'),
                           (8.0, -0.9, 2.0, 'potted_plant_04'), (-5.6, -1.0, 1.8, 'potted_plant_02'), (5.6, -1.0, 1.8, 'potted_plant_02')):
@@ -110,7 +110,7 @@ def lighting_med(sc, tod):
         BS.sky(sc, [(0.5, (0.16, 0.22, 0.45)), (0.58, (0.07, 0.12, 0.34)), (0.85, (0.02, 0.04, 0.14))], 1.0); BS.stars(sc)
         bpy.ops.object.light_add(type='SUN', rotation=(math.radians(50), 0, math.radians(200))); o = bpy.context.object; o.data.energy = 1.1; o.data.color = (0.6, 0.72, 1)
         P = bpy.data.materials['glasslit'].node_tree.nodes.get('Principled BSDF')
-        if P: P.inputs['Emission Strength'].default_value = 1.1
+        if P: P.inputs['Emission Strength'].default_value = 0.6
         return
     w = sc.world or bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; nt = w.node_tree; nt.nodes.clear()
     import os
