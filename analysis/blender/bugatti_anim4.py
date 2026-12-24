@@ -140,8 +140,8 @@ def villa_props(which):
         BR.load_gltf('Lantern_01', (2.2 + sx * 3.05, GATE_Y, 3.96), 2.2)
     G['gate_x0'] = 2.2
     BR.load_gltf('outdoor_table_chair_set_01', (5.9, -6.4, 0), 1.1, rot=math.radians(-30))     # colourful cafe corner by the guards' coffee spot
-    inst('flower_gazania', [(2.4 + 0.35 * j, -4.6 + 0.2 * (j % 2), 40 * j, 3.0) for j in range(10)])
-    BR.load_gltf('planter_pot_clay', (2.6, -5.4, 0), 3.0); BR.load_gltf('planter_pot_clay', (5.2, -5.0, 0), 3.0)
+    inst('flower_gazania', [(2.4 + 0.3 * j, -4.4 + 0.15 * (j % 2), 40 * j, 1.3) for j in range(12)])
+    BR.load_gltf('planter_pot_clay', (2.4, -4.5, 0), 3.0); BR.load_gltf('planter_pot_clay', (5.2, -5.0, 0), 3.0)
     b = glb('bucket', 0.42); s = glb('sponge', 0.28); v = glb('vacuum', 1.05); cup = glb('cup', 0.30, axis=2)
     cro = glb('croissant', 0.30); cro2 = glb('croissant', 0.30) if False else None
     k = glb('keyfob', 0.28, axis=2); set_mat(k, lambda m: flat('fob', (0.03, 0.03, 0.035), 0.3))
@@ -588,7 +588,7 @@ BENCH = (3.9, -5.9)
 def s_coffee(u, t, f):       # "both guards were outside sipping free coffee and eating croissants.": REAL cups + croissants on the bench
     G1 = (BENCH[0] - 0.55, BENCH[1] - 0.25, 0.0); G2 = (BENCH[0] + 0.55, BENCH[1] - 0.15, 0.0); hd, D = head_of(G1, 1.7)
     c = Vector(((G1[0] + G2[0]) / 2, (G1[1] + G2[1]) / 2, hd[2]))
-    cam, tgt = face_cam(tuple(c), D, lerp(0.22, 0.32, u), 22, az=lerp(-30, -8, u), el=-5, fy=0.45)
+    cam, tgt = face_cam(tuple(c), D, lerp(0.17, 0.24, u), 22, az=lerp(-30, -8, u), el=-5, fy=0.45)
     return dict(cam=cam, tgt=tgt, lens=22, roll=lerp(2, -2, u), car=None,
                 actors=[A('guard', G1, eyes='happy', mouth='smile', hold='phone', prop='cup', arm_r=(110, 0.55), motion='sip'),
                         A('guard', G2, h=1.78, eyes='happy', mouth='smile', hold='phone', prop='croissant2', arm_r=(110, 0.55), motion='munch')])
