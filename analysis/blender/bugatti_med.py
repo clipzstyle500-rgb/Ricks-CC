@@ -98,6 +98,7 @@ def courtyard_med(M, lit=False):
     plane((0, -11.0, 0.01), 40, 26, M['court'], apply=True)
     for s in (-1, 1):
         for k, (x, y, h) in enumerate(((11.6, -4.2, 8.5), (12.6, -6.0, 7.5), (14.8, -4.8, 9.5), (17.0, -8.0, 8.0))): cypress_real(s * x, y, h, M)
+    furniture_med(M, lit)
     BS.gate(M)
     import bugatti_props as BP
     BP.hills()
@@ -159,3 +160,22 @@ def cypress_real(x, y, h, M):
             if o.type == 'MESH':
                 rel = root.matrix_world.inverted() @ o.matrix_world; c = o.copy(); bpy.context.collection.objects.link(c); c.parent = src; c.matrix_parent_inverse.identity(); c.matrix_basis = rel
     k = h / 5.31; src.scale = (k * 0.95, k * 0.95, k); src.location = (x, y, 0); src.rotation_euler.z = random.Random(int(x * 7 + y * 13)).uniform(0, 6.28)
+
+
+def furniture_med(M, lit=False):
+    """More real props (Poly Haven CC0): garden table set, benches, horse statues on plinths, urns, clay pots, shrubs, lanterns."""
+    L = BR.load_gltf
+    L('outdoor_table_chair_set_01', (-3.9, -6.9, 0), 1.1, rot=math.radians(70))       # in the tall frame, left of the car
+    L('painted_wooden_bench', (3.9, -5.9, 0), 1.15, rot=math.radians(-12))
+    for s in (-1, 1):
+        px, py = s * 5.4, -5.3                                                      # horse statues guard the steps
+        box((px, py, 0.6), (1.0, 1.0, 1.2), M['cream']); box((px, py, 1.25), (1.2, 1.2, 0.1), M['cream']); box((px, py, 0.06), (1.25, 1.25, 0.12), M['cream'])
+        L('horse_statue_01', (px, py, 1.3), 7.5, rot=math.radians(90 - s * 70))
+        L('antique_ceramic_vase_01', (s * 3.4, -2.9, H_TER), 3.4)
+        for k in range(3): L('planter_pot_clay', (s * (9.2 + k * 0.9), -1.0, 0), 3.0, rot=k)
+        L('shrub_02', (s * 12.0, -1.6, 0), 0.55, rot=math.radians(90 + s * 90))
+        L('Lantern_01', (s * 4.35, -4.75, 0.08), 2.4, rot=s)
+        if lit:
+            bpy.ops.object.light_add(type='POINT', location=(s * 4.35, -4.75, 0.42)); o = bpy.context.object; o.data.energy = 25; o.data.color = (1, 0.65, 0.35); o.data.shadow_soft_size = 0.05
+
+H_TER = 8.4 / 2 + 0.17
