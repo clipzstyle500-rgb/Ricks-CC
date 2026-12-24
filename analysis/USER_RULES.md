@@ -19,6 +19,7 @@ How to use this file:
 - Brand: **Rio Clips** (never "Milo").
 
 ## 1. NEVER (mistakes the user already flagged)
+- NEVER ask the user to find mistakes. Check every frame yourself against the Ricks reference; when you see a mistake, fix it before sending ("Don't make mistakes if you think mistakes fix it don't ask me", "I need exactly ricks clips so carefully handled every scene making", 2026-12-24).
 - NEVER read "make it like that video and improve ok" as approval. It means "do what I asked first: match the reference look". Only "good"/"ok" about a shown result counts as approval, and ask if unsure (Bugatti v3 look, "No no scene bad").
 - NEVER the v3 look sets: peach toy villa with teal shutters and flat-lit courtyard were still "scene bad" even with photo textures. Scenes must look like the user's Ferrari reference: realistic 3D villa (warm brown/ochre plaster, cream stone arches all along both floors, black iron railings, dark wood doors, red tile roof edge), dark irregular flagstone ground, cypress trees, warm low sun with long soft shadows, rich depth (Bugatti v3, 2026-12-24).
 - NEVER small characters far from the camera in character shots. Ricks frames (Ferrari ref 9.5 s, 31 s, 41 s) put the camera very close and a little LOW, wide lens: the head fills about 0.50-0.65 of the frame width, top of head near the top edge, body cut at the knees or shins, background villa big and behind. v2 test had head ~0.25 of frame with lots of floor ("Sill bad", Bugatti v2 test, deleted).
