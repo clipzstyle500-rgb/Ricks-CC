@@ -105,6 +105,9 @@ def group(name, parts, loc, rot):
 
 
 # ---------------- the car: see bugatti_car.py (user's photo look: grey + cyan hypercar, no badge) ----------------
+REAL_CAR = True      # v5: real CC-BY car model, logos hidden
+
+
 def car(x, y, M, rot=0.0, lights=False, envelope=False):
     import bugatti_car as BCAR
     extras = []
@@ -112,7 +115,8 @@ def car(x, y, M, rot=0.0, lights=False, envelope=False):
         e = box((0.25, -1.25, 0.83), (0.46, 0.3, 0.015), M['paper']); e.rotation_euler = (math.radians(-8), 0, math.radians(10)); extras.append(e)
         f = ball((0.25, -1.26, 0.845), 0.05, M['seal'], sub=2, sq=(1, 1, 0.35)); extras.append(f)
         for sx in (-1, 1): ln = box((0.25 + sx * 0.11, -1.2, 0.84), (0.25, 0.012, 0.004), M['seal']); ln.rotation_euler = (0, 0, math.radians(10 + sx * 34)); extras.append(ln)
-    root, _ = BCAR.hypercar((x, y), rot, lights=lights, extras=extras)
+    if REAL_CAR and os.path.exists(BCAR.BOLIDE_GLB): root, _ = BCAR.bolide_car((x, y), rot, lights=lights, extras=extras)
+    else: root, _ = BCAR.hypercar((x, y), rot, lights=lights, extras=extras)
     return root
 
 

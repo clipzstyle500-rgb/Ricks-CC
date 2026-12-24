@@ -3,7 +3,7 @@ headlights, big dark multi-spoke wheels with cyan rims, rear wing). NO badge, lo
 Body = one lofted shell (cross-sections along the length), smoothed with subdivision; wheel arches cut with booleans;
 paint zones (glass, carbon stripe, black intakes) set per face.  Front points to -y, ground z=0, length ~4.6 m.
 """
-import bpy, bmesh, math
+import bpy, bmesh, math, os
 from mathutils import Vector
 
 
@@ -187,3 +187,78 @@ if __name__ == '__main__':          # studio test: python bugatti_car.py OUT.png
     camera(sc, (3.6, -6.2, 1.5) if view == 'side' else (4.2, -5.0, 1.25), (0, 0, 0.6), 35)
     sc.render.resolution_x, sc.render.resolution_y = 800, 600; sc.render.engine = 'CYCLES'; sc.cycles.samples = 24; sc.cycles.use_denoising = True
     sc.view_settings.view_transform = 'Standard'; sc.view_settings.exposure = -0.4; sc.render.filepath = out; bpy.ops.render.render(write_still=True)
+
+
+# ---------------- v5: real CC-BY car model (Sketchfab "Bugatti chiron", uid b28585c3e5bc4fc78db39d80fcd6b604) ----------------
+# Credit (CC Attribution): Sketchfab model "Bugatti chiron" - put the author credit in the video description.
+# Logos removed (USER_RULES: no badge/letters): Badge_Material + emblem meshes hidden. Paint set to the user's photo look:
+# grey body, dark lower body, cyan accents.
+REAL_GLB = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sf', 'b28585c3e5bc4fc78db39d80fcd6b604', 'model.glb')
+
+
+def real_car(loc=(0, 0), rot=0.0, lights=False, extras=None, scale=0.9):
+    before = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=REAL_GLB)
+    new = [o for o in bpy.data.objects if o not in before]
+    root = bpy.data.objects.new('car', None); bpy.context.collection.objects.link(root)
+    for o in new:
+        if o.parent is None or o.parent not in new: o.parent = root
+        if o.type == 'MESH' and any(s.material and s.material.name.split('.')[0] in ('Badge_Material', 'emblem') for s in o.material_slots):
+            o.hide_render = True; o['logo'] = 1
+    def setc(name, col, rough=None, metal=None, coat=None, emit=None):
+        m = bpy.data.materials.get(name)
+        if not m or not m.use_nodes: return
+        P = m.node_tree.nodes.get('Principled BSDF')
+        if not P: return
+        for l in list(P.inputs['Base Color'].links): m.node_tree.links.remove(l)
+        P.inputs['Base Color'].default_value = (*col, 1)
+        if rough is not None: P.inputs['Roughness'].default_value = rough
+        if metal is not None: P.inputs['Metallic'].default_value = metal
+        if coat is not None: P.inputs['Coat Weight'].default_value = coat
+        if emit is not None: P.inputs['Emission Color'].default_value = (*col, 1); P.inputs['Emission Strength'].default_value = emit
+    setc('body', (0.2, 0.215, 0.235), 0.22, 0.6, 1.0)
+    setc('body2', (0.03, 0.035, 0.045), 0.25, 0.5, 1.0)
+    setc('EXT_Caliper', (0.0, 0.55, 1.0), 0.3)
+    setc('bump_plastic5_cp', (0.0, 0.55, 1.0), 0.3)
+    if lights: setc('light_niz_rear', (1.0, 0.05, 0.03), emit=6.0)
+    root.scale = (scale,) * 3; root.location = (loc[0], loc[1], 0); root.rotation_euler.z = rot
+    for e in extras or []:
+        e.parent = root; e.matrix_parent_inverse = root.matrix_world.inverted()
+    if lights:                                                                       # headlight glow
+        for s in (-1, 1):
+            bpy.ops.object.light_add(type='SPOT', location=(s * 0.7, -2.4, 0.7)); l = bpy.context.object
+            l.data.energy = 300; l.data.spot_size = math.radians(60); l.rotation_euler = (math.radians(95), 0, 0); l.parent = root
+    return root, new
+
+
+# ---------------- v6: the user's pick (2026-12-24): Sketchfab "Buggati Bolide [FREE]. Hypersport Car" by sudhakar2378, CC Attribution,
+# uid 125f15f9025140078ac01b67351959ac. Credit the author in the video description. Small side-wing text painted out (base_clean.png).
+BOLIDE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sf', '125f15f9025140078ac01b67351959ac')
+BOLIDE_GLB = os.path.join(BOLIDE_DIR, 'model.glb')
+
+
+def bolide_car(loc=(0, 0), rot=0.0, lights=False, extras=None, scale=0.94):
+    before = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=BOLIDE_GLB)
+    new = [o for o in bpy.data.objects if o not in before]
+    clean = os.path.join(BOLIDE_DIR, 'base_clean.png')
+    if os.path.exists(clean):
+        mats = {sl.material for o in new if o.type == 'MESH' for sl in o.material_slots if sl.material}   # ONLY the car's own materials
+        for m in mats:
+            if not m.use_nodes: continue
+            P = m.node_tree.nodes.get('Principled BSDF')
+            if not P or not P.inputs['Base Color'].links: continue
+            n = P.inputs['Base Color'].links[0].from_node
+            if n.type == 'TEX_IMAGE': n.image = bpy.data.images.load(clean, check_existing=True)
+            P.inputs['Coat Weight'].default_value = 1.0; P.inputs['Coat Roughness'].default_value = 0.05   # glossy paint like the ref car
+    inner = bpy.data.objects.new('car_model', None); bpy.context.collection.objects.link(inner); inner.rotation_euler.z = math.radians(-90)   # model nose +x -> local -y
+    for o in new:
+        if o.parent is None or o.parent not in new: o.parent = inner
+    root = bpy.data.objects.new('car', None); bpy.context.collection.objects.link(root); inner.parent = root
+    root.scale = (scale,) * 3; root.location = (loc[0], loc[1], 0); root.rotation_euler.z = rot
+    for e in extras or []:
+        e.parent = root; e.matrix_parent_inverse = root.matrix_world.inverted()
+    if lights:
+        for sx in (-1, 1):
+            bpy.ops.object.light_add(type='SPOT', location=(sx * 0.75, -2.45, 0.62)); l = bpy.context.object
+            l.data.energy = 300; l.data.spot_size = math.radians(60); l.rotation_euler = (math.radians(95), 0, 0); l.parent = root
+            bpy.ops.object.light_add(type='POINT', location=(sx * 0.75, -2.5, 0.62)); l = bpy.context.object; l.data.energy = 8; l.data.shadow_soft_size = 0.05; l.parent = root
+    return root, new

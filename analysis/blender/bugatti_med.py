@@ -6,7 +6,7 @@ a realistic Mediterranean villa. The style copies the technique only, not their 
 - a dark irregular flagstone court with tan joints and a soft sheen;
 - cypress trees, real potted plants and a warm low sun.
 """
-import bpy, math, random
+import bpy, math, random, os
 import bugatti_set as BS, bugatti_real as BR
 from bugatti_set import box, cyl, rbox, arch_shape, flat, crazy_mat, cypress, plane
 R = random.Random(11)
@@ -97,7 +97,7 @@ def courtyard_med(M, lit=False):
     plane((0, -10, 0), 200, 200, M['grass'], apply=True)
     plane((0, -11.0, 0.01), 40, 26, M['court'], apply=True)
     for s in (-1, 1):
-        for k, (x, y, h) in enumerate(((11.6, -4.2, 8.5), (12.6, -6.0, 7.5), (14.8, -4.8, 9.5), (17.0, -8.0, 8.0))): cypress(s * x, y, h, M)
+        for k, (x, y, h) in enumerate(((11.6, -4.2, 8.5), (12.6, -6.0, 7.5), (14.8, -4.8, 9.5), (17.0, -8.0, 8.0))): cypress_real(s * x, y, h, M)
     BS.gate(M)
     import bugatti_props as BP
     BP.hills()
@@ -135,3 +135,27 @@ def fill_mats(M):
     """Older shots use keys of the v1 villa (stucco, trim...): point them at the v4 materials."""
     for old, new in (('stucco', 'brown'), ('stucco2', 'brown'), ('trim', 'cream'), ('tiles', 'redtile'), ('doorwood', 'dwood')):
         M[old] = M[new]
+
+
+# Real cypress: Sketchfab "Cypress tree" by ElectroNick, CC Attribution (uid 249d8cb553a8469e9d645713f8e96ed1). Credit in description.
+CYP_GLB = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sf', '249d8cb553a8469e9d645713f8e96ed1', 'model.glb')
+_CYP = []
+
+
+def cypress_real(x, y, h, M):
+    if not os.path.exists(CYP_GLB): return cypress(x, y, h, M)
+    import random
+    if not _CYP:
+        before = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=CYP_GLB)
+        new = [o for o in bpy.data.objects if o not in before]
+        root = bpy.data.objects.new('cyp_src', None); bpy.context.collection.objects.link(root)
+        for o in new:
+            if o.parent is None or o.parent not in new: o.parent = root
+        _CYP.extend([root] + new)
+        src = root
+    else:
+        root = _CYP[0]; src = bpy.data.objects.new('cyp', None); bpy.context.collection.objects.link(src)
+        for o in _CYP[1:]:
+            if o.type == 'MESH':
+                rel = root.matrix_world.inverted() @ o.matrix_world; c = o.copy(); bpy.context.collection.objects.link(c); c.parent = src; c.matrix_parent_inverse.identity(); c.matrix_basis = rel
+    k = h / 5.31; src.scale = (k * 0.95, k * 0.95, k); src.location = (x, y, 0); src.rotation_euler.z = random.Random(int(x * 7 + y * 13)).uniform(0, 6.28)

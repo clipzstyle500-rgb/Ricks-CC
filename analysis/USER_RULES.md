@@ -113,3 +113,5 @@ How to use this file:
 
 ## 4. Audit after every version
 - Check every request from the session in a table (see `scorecards/bridge_v6_audit.md`) before sending a video.
+
+| NEVER use a Sketchfab model unless its licence is CC Attribution or CC0 (no NonCommercial, NoDerivs or Editorial). Credit every CC-BY author in the description. The user's picks: car = Bugatti Bolide (2026-12-24). |

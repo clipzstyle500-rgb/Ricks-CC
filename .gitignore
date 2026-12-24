@@ -2,3 +2,4 @@ __pycache__/
 analysis/teardowns/*/work/
 analysis/blender/bg_spr/
 analysis/blender/ph/
+analysis/blender/sf/
