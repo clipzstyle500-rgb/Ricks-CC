@@ -348,15 +348,19 @@ def build_living():
         o.rotation_euler.x = math.radians(90 - 3); o.location = (0, ext[1] * 0.44, ext[2] * 0.52); G[nm] = o
     room_mats()
     wm = bpy.data.materials['lv_floor']                                                   # the model is open at a corner (tree + sky showed behind her): close it with walls
-    for c, sz in (((0, 2.58, 1.3), (12.0, 0.08, 3.2)), ((5.98, -0.4, 1.3), (0.08, 6.0, 3.2)), ((-5.98, -0.4, 1.3), (0.08, 6.0, 3.2))):
+    for c, sz in (((0, 2.58, 2.0), (12.0, 0.08, 6.0)), ((5.98, -0.4, 2.0), (0.08, 6.0, 6.0)), ((-5.98, -0.4, 2.0), (0.08, 6.0, 6.0))):
         box(c, sz, wm)
+    wd = BR.pbr(bpy.data.materials.new('lv_panel'), 'wood_planks', 0.8, tint=(0.55, 0.33, 0.2), bump=0.3)   # dark wood panel low on the new walls: a darker band, like the model's own walls
+    box((0, 2.53, 0.25), (12.0, 0.04, 0.95), wd); box((5.93, -0.4, 0.25), (0.04, 6.0, 0.95), wd)
+    art = box((5.9, -0.6, 1.55), (0.03, 1.5, 0.95), art_mat()); fr = flat('lv_frame', (0.85, 0.65, 0.25), 0.4)
+    box((5.92, -0.6, 1.55), (0.02, 1.62, 1.07), fr)
     L = BR.load_gltf
     rug = ground(1, flat('rug', (0.62, 0.12, 0.14), 0.9)); rug.scale = (3.6, 2.6, 1); rug.location = (-0.2, 0.0, -0.19)
     rb = ground(1, flat('rug_border', (0.95, 0.78, 0.35), 0.8)); rb.scale = (3.9, 2.9, 1); rb.location = (-0.2, 0.0, -0.195)
     inst('modern_arm_chair_01', [(1.9, 1.5, 230, 1.0)])
     inst('wooden_bookshelf_worn', [(2.8, 2.3, 180, 1.0), (-3.6, 2.3, 180, 1.0)])
     inst('decorative_book_set_01', [(2.8, 2.25, 180, 1.0)])
-    inst('potted_plant_04', [(3.6, 1.9, 0, 1.6), (-2.4, -2.2, 60, 1.6), (4.6, -2.3, 30, 1.8)])
+    inst('potted_plant_04', [(5.4, 1.6, 0, 1.8), (5.4, -2.6, 0, 1.8), (3.6, 1.9, 0, 1.6), (-2.4, -2.2, 60, 1.6), (4.6, -2.3, 30, 1.8)])
     inst('potted_plant_01', [(1.0, 2.2, 0, 1.4), (-1.0, 2.2, 90, 1.4)])
     inst('side_table_01', [(1.6, 0.6, 0, 1.0)]); inst('brass_vase_02', [(1.6, 0.6, 0, 1.4)])
     inst('ceramic_vase_03', [(0.9, 2.35, 0, 2.0)])
@@ -369,8 +373,6 @@ def build_living():
     ring(0, -2.6, 6, 22, 30, 11, ['island_tree_02', 'tree_small_02'], arc=(200, 340))
     inst('jacaranda_tree', [(-4.0, -7.5, 30, 0.6), (4.5, -8.5, 200, 0.6)])
     inst('island_tree_02', [(x, -5.5 - (i % 2) * 1.5, 50 * i, 1.5) for i, x in enumerate((-3.5, -1.2, 1.2, 3.5))])
-    inst('jacaranda_tree', [(7.0, -1.0, 100, 0.7), (7.5, 3.5, 10, 0.7)])
-    inst('island_tree_02', [(7.5, x, 40 * i, 1.0) for i, x in enumerate((-4.0, 1.0, 6.0))] + [(9.0, -9.0, 0, 1.2)])
     inst('shrub_02', [(x, -3.6, 30 * i, 0.45) for i, x in enumerate((-3.0, -1.0, 1.0, 3.0))])
     cur = flat('curtain', (0.75, 0.15, 0.18), 0.9)
     for x in (-2.35, 2.35): box((x, -2.45, 1.3), (0.45, 0.08, 2.7), cur)

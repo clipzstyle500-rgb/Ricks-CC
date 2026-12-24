@@ -129,5 +129,6 @@ How to use this file:
 | NEVER let a car or prop poke into a close-up as a big blob at the frame edge (dentist close-up, 2026-12-24). NEVER show an empty sky or sea through a window: put a garden, trees or a street outside. NEVER leave plain white wall panels: paint them with colour. |
 | NEVER fly the camera through a character (living-room push went through her head) or let paper props glow like lamps or float over a gap; gifts rest on the car surface (ray-cast drop). NEVER let a garage floor blow out white, or let a character overlap a machine behind them (self-check 2026-12-24). |
 
+| NEVER leave a room model open at a corner (tree trunk and sky showed behind her in the living room, 2026-12-24): close every room with walls up past the ceiling, a dark wood band low, art on the wall; the wall behind a head is calm. NEVER put a whoosh on a cut or camera move (tips video: Ricks has none). |
 | KEEP the v3 test style (user: "Good", 2026-12-24): action hook with car launch + swooping camera, camera travels between shots, real nozzle, loud SFX, Bolide villa at night. |
 | KEEP the v4 test (user: "Great all", 2026-12-24): real Sketchfab phone in the hand, characters always moving (walk-in, hop, bounce, pace), expressions only during narration, camera moving every frame. Build every other scene the same way, with real Sketchfab props for realism. |

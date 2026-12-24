@@ -13,7 +13,7 @@ FR = '/tmp/claude-0/s/543218172822/scratchpad/bug_anim'; SCR = '/tmp/claude-0/s/
 OUT = os.path.join(A, 'rio_clips/bugatti_scene/video/bugatti_rio_v1.mp4')
 VOICE = os.path.join(A, 'rio_clips/voice/bugatti_rio_fast.mp3')
 SFXD = os.path.join(A, 'rio_clips/sfx'); FPS, SR, W, H = 30, 44100, 1080, 1920
-DISS = 6; G = {}
+DISS = 8; G = {}
 
 # same list as bugatti_anim.SHOTS (name, set, t0, t1, transition-out)
 SHOTS = [('hook', 'night', 0.0, 2.9, 'cut'), ('times', 'garage', 2.9, 4.1, 'cut'), ('back', 'night', 4.1, 6.9, 'cut'), ('police', 'living', 6.9, 9.1, 'cut'),
@@ -49,8 +49,8 @@ if FULL:                                                 # full 63 s in the appr
            ('fuel', 'night', 5.6, 6.9, 'dissolve'), ('police', 'day', 6.9, 9.1, 'dissolve'), ('report', 'day', 9.1, 10.4, 'travel'), ('washed', 'day', 10.4, 12.85, 'travel'),
            ('fresh', 'day', 12.85, 13.95, 'travel'), ('vanish', 'morning', 13.95, 16.3, 'dissolve'), ('nightback', 'night', 16.3, 18.25, 'dissolve'),
            ('gate', 'day', 18.25, 21.1, 'dissolve'), ('remote', 'morning', 21.1, 22.75, 'dissolve'), ('gps', 'day', 22.75, 24.75, 'dissolve'),
-           ('warehouse', 'places', 24.75, 25.8, 'dissolve'), ('hotel', 'places', 25.8, 26.8, 'whip'), ('cafe', 'places', 26.8, 27.5, 'whip'),
-           ('airport', 'places', 27.5, 28.3, 'whip'), ('dentist', 'places', 28.3, 31.2, 'whip'), ('guards', 'day', 31.2, 34.1, 'dissolve'),
+           ('warehouse', 'places', 24.75, 25.8, 'dissolve'), ('hotel', 'places', 25.8, 26.8, 'dissolve'), ('cafe', 'places', 26.8, 27.5, 'dissolve'),
+           ('airport', 'places', 27.5, 28.3, 'dissolve'), ('dentist', 'places', 28.3, 31.2, 'dissolve'), ('guards', 'day', 31.2, 34.1, 'dissolve'),
            ('gone', 'morning', 34.1, 35.55, 'dissolve'), ('coffee', 'morning', 35.55, 38.6, 'travel'), ('suit', 'morning', 38.6, 41.95, 'travel'),
            ('service', 'garage', 41.95, 44.75, 'dissolve'), ('day365', 'morning', 44.75, 47.95, 'dissolve'), ('envelope', 'day', 47.95, 53.45, 'dissolve'),
            ('card', 'day', 53.45, 55.45, 'travel'), ('laptop', 'living', 55.45, 59.8, 'dissolve'), ('photo', 'living', 59.8, 62.2, 'travel'), ('shock', 'living', 62.2, 63.1, 'travel')]
@@ -208,7 +208,7 @@ def events_full():                                       # every key action audi
         (48.9, 'envelope', 0.8, 1.2), (50.0, 'popup', 0.5, 0.4), (50.7, 'popup', 0.5, 0.4), (51.6, 'popup', 0.5, 0.4), (52.3, 'sparkle', 0.6, 1.0),
         (54.0, 'sparkle', 0.5, 1.0),
         (57.0, 'click', 0.5, 0.3), (58.8, 'ding', 0.45, 0.6), (60.4, 'click', 0.9, 0.4), (61.4, 'popup', 0.6, 0.5), (62.2, 'boom', 0.7, 1.2), (62.25, 'gasp', 0.9, 1.0)]
-if FULL: events = events_full
+if FULL: events = lambda: [e for e in events_full() if e[1] != 'whoosh']   # tips video: Ricks has no whoosh on cuts or camera moves
 
 
 def audio(total):

@@ -194,3 +194,9 @@ This file merges all 15 analysis passes, the outside research report and every c
 - The head is a 3D ball with a painted face. On a turn, the features slide around it (about 0.15–0.2 head widths at 3/4), the hat or helmet turns and tilts with it (about 10°), and the turn takes about 5–6 eased frames. A blink at the end hides the swap to a new expression. ★★
 - Characters look at each other or at the action, not at the camera. On shock: head back, round eyes, body lifts. ★★
 - Correction to pass 20: the turn is not always 1 smeared frame. Here it is a 5–6 frame eased rotation.
+
+## Six keys tips video (pass 43; ricks_six_keys_video_tips.md) ★ (outside creator's claims, not yet checked by us)
+- Soft joins: about 3 in 4 shot changes are a ~0.25 s dissolve while the camera keeps moving. No whoosh on cuts or camera moves.
+- Behind the head: calm wall, one dark corner, one bright patch; hand props about 2x real size; 3 depth levels in about 4 of 5 shots.
+- Characters: outline about 2x thicker on the shadow side, soft lilac crescent on the face's shadow side, clothes in 3 tones, rim glint with back light.
+- Applied to Bugatti: whooshes removed, whips turned into dissolves (8 frames), open living-room corner closed with walls.
