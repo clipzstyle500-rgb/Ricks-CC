@@ -206,9 +206,11 @@ def build_places():
     asph = BR.pbr(bpy.data.materials.new('pl_asph'), 'clean_asphalt', 3.0, tint=(0.55, 0.55, 0.58), bump=0.3)
     yel = flat('tarmac_line', (0.98, 0.78, 0.1), 0.6); wht = flat('road_line', (0.95, 0.95, 0.95), 0.6)
     # ---- warehouse: a yard with crates, barrels, a covered car, a red brick shed and a ring of trees
-    a = ground(1, asph); a.scale = (60, 44, 1); a.location = (WARE[0], WARE[1] + 4, 0.01)
+    a = ground(1, pav); a.scale = (60, 44, 1); a.location = (WARE[0], WARE[1] + 4, 0.01)
+    inst('planter_box_02', [(WARE[0] + x, WARE[1] - 6.5, 0, 1.6) for x in (-5.5, 5.5)])
+    inst('flower_gazania', [(WARE[0] + x + 0.4 * j, WARE[1] - 6.5, 30 * j, 3.0) for x in (-5.5, 5.5) for j in range(-2, 3)])
     w = glb('warehouse', 46.0, static=True); w.location = (WARE[0], WARE[1] + 23, 0); w.rotation_euler.z = 0
-    set_mat(w, lambda m: BR.pbr(bpy.data.materials.new('ware_metal'), 'beige_wall_001', 3.0, tint=(0.55, 0.68, 0.85), bump=0.4))
+    set_mat(w, lambda m: BR.pbr(bpy.data.materials.new('ware_metal'), 'beige_wall_001', 3.0, tint=(0.3, 0.5, 0.9), bump=0.4))
     w2 = glb('warehouse', 30.0, static=True); w2.location = (WARE[0] + 38, WARE[1] + 18, 0); w2.rotation_euler.z = math.radians(-25)
     set_mat(w2, lambda m: BR.pbr(bpy.data.materials.new('ware_red'), 'beige_wall_001', 3.0, tint=(0.85, 0.42, 0.32), bump=0.4))
     inst('wooden_crate_01', [(WARE[0] - 6, WARE[1] - 1, 10, 2.2), (WARE[0] - 4.6, WARE[1] - 0.6, 40, 2.2), (WARE[0] - 5.3, WARE[1] - 0.8, 0, 2.2)])
@@ -216,10 +218,20 @@ def build_places():
     inst('plastic_crate_01', [(WARE[0] + 3.5, WARE[1] - 4, 20, 2.0), (WARE[0] + 4.2, WARE[1] - 4.6, 70, 2.0)])
     inst('covered_car', [(WARE[0] - 11, WARE[1] - 3, 75)])
     inst('hand_truck', [(WARE[0] + 2.5, WARE[1] - 1.0, 30, 1.2)])
+    inst('wooden_crate_01', [(WARE[0] - 6.8, WARE[1] - 3.5, 15, 2.4), (WARE[0] - 5.8, WARE[1] - 4.2, 50, 2.4), (WARE[0] - 6.4, WARE[1] - 3.8, 30, 2.4)])
+    inst('barrel_03', [(WARE[0] + 5.0, WARE[1] - 3.5, 0, 1.7), (WARE[0] + 5.8, WARE[1] - 3.0, 40, 1.7)])
+    inst('cardboard_box_01', [(WARE[0] + 3.0, WARE[1] - 1.5, 20, 3.0), (WARE[0] + 3.5, WARE[1] - 2.1, 70, 3.0)])
+    inst('island_tree_02', [(WARE[0] + x, WARE[1] + 52 + 6 * (i % 2), 37 * i, 2.2) for i, x in enumerate(range(-36, 40, 8))])
+    inst('street_lamp_02', [(WARE[0] + x, WARE[1] - 3.5, 0, 1.3) for x in (-14, 14)])
+    inst('island_tree_02', [(WARE[0] - 9.5, WARE[1] + 1.0, 20, 2.0), (WARE[0] + 10.0, WARE[1] + 2.0, 140, 2.1), (WARE[0] - 13, WARE[1] + 6.0, 80, 2.3), (WARE[0] + 14, WARE[1] + 7.0, 260, 2.3)])
+    inst('tree_small_02', [(WARE[0] + x, WARE[1] + 30, 45 * i, 3.2) for i, x in enumerate((-14, -4, 6, 16))])
+    inst('shrub_02', [(WARE[0] + x, WARE[1] - 0.5, 20 * i, 0.6) for i, x in enumerate((-8, -6.5, 6.5, 8))])
+    stripe = flat('ware_stripe', (0.95, 0.75, 0.1), 0.5)
+    for k in range(-5, 6): box((WARE[0] + k * 3.0, WARE[1] - 1.2, 0.02), (0.18, 5.0, 0.01), stripe)
     ring(WARE[0], WARE[1] + 10, 34, 55, 40, 1, ['island_tree_02', 'tree_small_02'])
     inst('island_tree_02', [(WARE[0] - 27 - 4 * i, WARE[1] + 2 + 6 * i, 50 * i, 1.3) for i in range(4)])
     inst('tree_small_02', [(WARE[0] - 21, WARE[1] - 2, 0, 1.2), (WARE[0] + 24, WARE[1] - 1, 90, 1.2)])
-    inst('wooden_crate_01', [(WARE[0] - 1.5, WARE[1] - 6, 25, 2.2), (WARE[0] - 0.6, WARE[1] - 6.4, 5, 2.2)])
+    inst('wooden_crate_01', [(WARE[0] - 4.5, WARE[1] - 2.0, 25, 2.2), (WARE[0] - 3.6, WARE[1] - 2.4, 5, 2.2)])
     # ---- hotel street: brick pavement, a road with white lines, lamps, jacaranda trees, flowers, a twin hotel on each side
     a = ground(1, pav); a.scale = (70, 14, 1); a.location = (HOTEL[0] + 6, HOTEL[1] - 4.0, 0.012)
     r = ground(1, asph); r.scale = (80, 7, 1); r.location = (HOTEL[0] + 6, HOTEL[1] - 14.5, 0.012)
@@ -287,6 +299,19 @@ def build_garage():
     return sc
 
 
+def art_mat():
+    """A bright abstract painting (colour blocks and waves, no text) in place of the plain white wall panels."""
+    m = bpy.data.materials.get('lv_art')
+    if m: return m
+    m = bpy.data.materials.new('lv_art'); m.use_nodes = True; nt = m.node_tree; bs = nt.nodes['Principled BSDF']
+    tc = nt.nodes.new('ShaderNodeTexCoord'); wv = nt.nodes.new('ShaderNodeTexWave'); wv.inputs['Scale'].default_value = 1.6; wv.inputs['Distortion'].default_value = 6.0
+    nt.links.new(tc.outputs['Object'], wv.inputs['Vector'])
+    cr = nt.nodes.new('ShaderNodeValToRGB'); e = cr.color_ramp.elements; e[0].color = (0.05, 0.35, 0.6, 1); e[1].color = (0.98, 0.75, 0.2, 1)
+    e.new(0.35).color = (0.9, 0.25, 0.2, 1); e.new(0.65).color = (0.2, 0.65, 0.45, 1); cr.color_ramp.interpolation = 'CONSTANT'
+    nt.links.new(wv.outputs['Fac'], cr.inputs['Fac']); nt.links.new(cr.outputs['Color'], bs.inputs['Base Color']); bs.inputs['Roughness'].default_value = 0.6
+    return m
+
+
 def room_mats():
     """Ricks-style warm room: peach walls, real wood parquet floor, coloured sofa, no plain white."""
     for o in bpy.data.objects:
@@ -305,6 +330,7 @@ def room_mats():
                 both = nt.nodes.new('ShaderNodeMath'); both.operation = 'MULTIPLY'; nt.links.new(up.outputs[0], both.inputs[0]); nt.links.new(low.outputs[0], both.inputs[1])
                 mix = nt.nodes.new('ShaderNodeMixShader'); nt.links.new(both.outputs[0], mix.inputs[0]); nt.links.new(wall.outputs[0], mix.inputs[1]); nt.links.new(bs.outputs[0], mix.inputs[2])
                 nt.links.new(mix.outputs[0], out.inputs['Surface']); sl.material = fl
+            elif m.name.startswith('AbstractArt'): sl.material = art_mat()
             elif m.name.startswith('Sofa'): sl.material = flat('lv_sofa', (0.12, 0.42, 0.5), 0.8)
             elif m.name.startswith('Pillows'): sl.material = flat('lv_pill', (0.98, 0.75, 0.25), 0.8)
             elif m.name.startswith('TVStand') or m.name.startswith('CoffeeTable'): sl.material = BR.pbr(bpy.data.materials.new('lv_wood'), 'wood_planks', 0.8, tint=(0.8, 0.55, 0.35), bump=0.3)
@@ -336,6 +362,13 @@ def build_living():
     for o in [o for o in bpy.data.objects if o.name.startswith('modern_ceiling_lamp_01_i')]: o.location.z = 2.0
     inst('hanging_picture_frame_02', [(2.0, 2.42, 180, 1.4), (4.0, 2.42, 180, 1.4)])
     for o in [o for o in bpy.data.objects if o.name.startswith('hanging_picture_frame_02_i')]: o.location.z = 1.5
+    lawn = ground(1, BR.pbr(bpy.data.materials.new('lv_lawn'), 'leafy_grass', 2.5, tint=(0.62, 0.85, 0.42), bump=0.5)); lawn.scale = (80, 60, 1); lawn.location = (0, -33.0, -0.25)
+    ring(0, -2.6, 6, 22, 30, 11, ['island_tree_02', 'tree_small_02'], arc=(200, 340))
+    inst('jacaranda_tree', [(-4.0, -7.5, 30, 0.6), (4.5, -8.5, 200, 0.6)])
+    inst('island_tree_02', [(x, -5.5 - (i % 2) * 1.5, 50 * i, 1.5) for i, x in enumerate((-3.5, -1.2, 1.2, 3.5))])
+    inst('jacaranda_tree', [(7.0, -1.0, 100, 0.7), (7.5, 3.5, 10, 0.7)])
+    inst('island_tree_02', [(7.5, x, 40 * i, 1.0) for i, x in enumerate((-4.0, 1.0, 6.0))] + [(9.0, -9.0, 0, 1.2)])
+    inst('shrub_02', [(x, -3.6, 30 * i, 0.45) for i, x in enumerate((-3.0, -1.0, 1.0, 3.0))])
     cur = flat('curtain', (0.75, 0.15, 0.18), 0.9)
     for x in (-2.35, 2.35): box((x, -2.45, 1.3), (0.45, 0.08, 2.7), cur)
     bpy.ops.object.light_add(type='SUN', rotation=(math.radians(55), 0, math.radians(200))); o = bpy.context.object; o.data.energy = 3.2; o.data.color = (1, 0.86, 0.66); o.data.angle = 0.05
@@ -458,8 +491,8 @@ def s_gps(u, t, f):          # "so she hid a GPS tracker in the car.": macro on 
 
 
 def s_warehouse(u, t, f):    # "No secret warehouse,": an empty warehouse, doors shut, nobody: fast push
-    c = (WARE[0], WARE[1]); cam = (c[0] + lerp(-7, -4, u), c[1] - lerp(16, 11, u), lerp(1.2, 2.0, u))
-    return dict(cam=cam, tgt=(c[0] + 1.0, c[1] + 2.0, 2.2), lens=20, roll=lerp(-6, 0, u), car=None, actors=[])
+    c = (WARE[0], WARE[1]); cam = (c[0] + lerp(-4.5, -2.5, u), c[1] - lerp(11.5, 8.5, u), lerp(1.6, 2.3, u))
+    return dict(cam=cam, tgt=(c[0] + 0.5, c[1] + 6.0, 2.6), lens=18, roll=lerp(-6, 0, u), car=None, actors=[])
 
 
 def s_hotel(u, t, f):        # "fancy hotels,": the car under the hotel awning, the thief strolls to the door
@@ -484,7 +517,7 @@ def s_airport(u, t, f):      # "the airport.": the car parked on the apron by a 
 
 
 def s_dentist(u, t, f):      # "One Tuesday, he spent 45 minutes outside a dentist.": the car under the tooth sign, he waits, bored
-    car = dict(P=(DENT[0] + 1.2, DENT[1] - 4.5), rot=math.radians(-80)); P = (DENT[0] + 3.6, DENT[1] - 4.0, 0); hd, D = head_of(P, 1.7)
+    car = dict(P=(DENT[0] - 0.6, DENT[1] - 4.3), rot=math.radians(-80)); P = (DENT[0] + 3.6, DENT[1] - 4.0, 0); hd, D = head_of(P, 1.7)
     if t < 29.6:
         cam = (DENT[0] + lerp(-6.0, -4.0, u * 2.2), DENT[1] - lerp(15.0, 12.5, u * 2.2), lerp(1.0, 1.6, u)); tgt = (DENT[0] + 2.0, DENT[1] - 2.5, 2.4)
     else:
