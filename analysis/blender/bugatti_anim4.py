@@ -139,6 +139,9 @@ def villa_props(which):
         box((2.2 + sx * 3.05, GATE_Y, 1.9), (0.8, 0.8, 3.8), cream); box((2.2 + sx * 3.05, GATE_Y, 3.88), (0.95, 0.95, 0.16), cream)
         BR.load_gltf('Lantern_01', (2.2 + sx * 3.05, GATE_Y, 3.96), 2.2)
     G['gate_x0'] = 2.2
+    BR.load_gltf('outdoor_table_chair_set_01', (5.9, -6.4, 0), 1.1, rot=math.radians(-30))     # colourful cafe corner by the guards' coffee spot
+    inst('flower_gazania', [(2.4 + 0.35 * j, -4.6 + 0.2 * (j % 2), 40 * j, 3.0) for j in range(10)])
+    BR.load_gltf('planter_pot_clay', (2.6, -5.4, 0), 3.0); BR.load_gltf('planter_pot_clay', (5.2, -5.0, 0), 3.0)
     b = glb('bucket', 0.42); s = glb('sponge', 0.28); v = glb('vacuum', 1.05); cup = glb('cup', 0.30, axis=2)
     cro = glb('croissant', 0.30); cro2 = glb('croissant', 0.30) if False else None
     k = glb('keyfob', 0.28, axis=2); set_mat(k, lambda m: flat('fob', (0.03, 0.03, 0.035), 0.3))
@@ -287,7 +290,23 @@ def build_places():
 def build_garage():
     sc, M = BS.new_scene()
     w = sc.world or bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (0.5, 0.55, 0.6, 1); w.node_tree.nodes['Background'].inputs[1].default_value = 0.25
-    gr = glb('garage', 36.0, axis=1, static=True); gr.location = (0, 0, 0)
+    # own clean, bright workshop (the Sketchfab car park was dirty, grey and had graffiti letters): tiled floor, blue + cream walls, roller door
+    fl = ground(1, flat('g_floor', (0.16, 0.18, 0.21), 0.6)); fl.scale = (16, 16, 1)            # smooth epoxy floor, soft reflections
+    wb = flat('g_wall_lo', (0.08, 0.32, 0.62), 0.6); wc = flat('g_wall_hi', (0.92, 0.85, 0.72), 0.8); ceil = flat('g_ceil', (0.85, 0.82, 0.78), 0.9)
+    for c, sz in (((0, 4.0, 0), (16, 0.15, 1)), ((-7.5, -2, 0), (0.15, 14, 1)), ((7.5, -2, 0), (0.15, 14, 1))):
+        box((c[0], c[1], 0.6), (sz[0], sz[1], 1.2), wb); box((c[0], c[1], 2.7), (sz[0], sz[1], 3.0), wc)
+    box((0, -2, 3.8), (16, 14, 0.15), ceil)
+    beam = flat('g_beam', (0.1, 0.18, 0.35), 0.4, metal=0.6)
+    for y in (-5.0, -2.0, 1.0): box((0, y, 3.55), (16, 0.25, 0.35), beam)               # dark steel beams break up the ceiling
+    cyl((-4.5, -2, 3.45), 0.25, 14, flat('g_duct', (0.75, 0.75, 0.78), 0.3, metal=1.0), rot=(math.pi / 2, 0, 0), v=24)
+    art = box((-5.5, 3.9, 2.5), (2.4, 0.04, 1.2), art_mat()); box((-5.5, 3.92, 2.5), (2.55, 0.03, 1.35), flat('g_frame', (0.1, 0.1, 0.1), 0.4))
+    door = flat('g_door', (0.95, 0.95, 0.93), 0.5)
+    box((4.5, 3.9, 1.5), (3.0, 0.08, 3.0), door)
+    for k in range(10): box((4.5, 3.85, 0.15 + k * 0.3), (3.0, 0.02, 0.03), flat('g_groove', (0.7, 0.7, 0.7), 0.5))
+    peg = flat('g_peg', (0.85, 0.55, 0.25), 0.7); box((3.5, 3.9, 2.2), (2.6, 0.04, 1.2), peg)
+    for k in range(7): box((2.4 + k * 0.36, 3.86, 2.2 + (k % 3) * 0.15 - 0.15), (0.06, 0.02, 0.4 + (k % 2) * 0.15), flat('g_tool', (0.15, 0.15, 0.17), 0.3, metal=1.0))
+    for x in (-5.0, 0.0, 5.0):                                                    # ceiling lamp tubes
+        box((x, -3.5, 3.7), (0.2, 3.0, 0.05), flat('g_tube', (1, 1, 1), 0.5, emit=6.0))
     lf = glb('lift', 5.2, static=True); lf.location = (0, 0, 0); G['lift'] = lf
     ti = glb('tires', 1.25, axis=2, static=True); ti.location = (-3.0, 1.6, 0)
     ti2 = glb('tires', 1.25, axis=2, static=True); ti2.location = (-3.9, 0.4, 0)
@@ -296,6 +315,22 @@ def build_garage():
         bpy.ops.object.light_add(type='AREA', location=(x * 3.0, 0, 3.4)); o = bpy.context.object; o.data.energy = 500; o.data.size = 1.6; o.data.color = (0.92, 0.96, 1.0)
     bpy.ops.object.light_add(type='AREA', location=(4, -6, 2.5), rotation=(math.radians(60), 0, math.radians(30))); o = bpy.context.object; o.data.energy = 600; o.data.size = 3
     BS.car(CAR[0], CAR[1], M, rot=CROT)
+    # user: "garage look not perfect ... some color": warm light + coloured workshop kit (rounded, bevelled, Ricks tips)
+    for o in [o for o in bpy.data.objects if o.type == 'LIGHT' and o.data.type == 'AREA']: o.data.color = (1.0, 0.88, 0.72)
+    bpy.ops.object.light_add(type='AREA', location=(-1.0, 3.5, 2.6), rotation=(math.radians(-70), 0, 0)); o = bpy.context.object; o.data.energy = 450; o.data.size = 3; o.data.color = (1, 0.7, 0.45)   # warm back light: bright edges
+    red = flat('g_red', (0.75, 0.06, 0.05), 0.35); blue = flat('g_blue', (0.05, 0.25, 0.65), 0.4); yel = flat('g_yel', (0.95, 0.72, 0.05), 0.5)
+    stl = flat('g_steel', (0.7, 0.7, 0.72), 0.25, metal=1.0); blk = flat('g_blk', (0.03, 0.03, 0.03), 0.5)
+    for x, col in ((-6.4, red), (-5.5, red), (-4.6, red)):                      # tool chests along the back wall
+        BS.rbox((x, 3.5, 0.55), (0.85, 0.55, 1.1), col, bevel=0.04)
+        for k in range(5): box((x, 3.22, 0.2 + k * 0.2), (0.72, 0.01, 0.015), stl)  # drawer handles
+    BS.rbox((-5.5, 3.5, 1.17), (2.8, 0.6, 0.06), stl, bevel=0.02)
+    BS.rbox((6.6, 1.0, 1.0), (1.2, 0.5, 2.0), blue, bevel=0.04)                   # tall blue cabinet
+    for y in (-2.5, 2.5): box((0, y, 0.01), (5.0, 0.14, 0.02), yel)            # yellow floor lines round the lift (car on it at 0,0)
+    for x in (-2.5, 2.5): box((x, 0, 0.01), (0.14, 5.0, 0.02), yel)
+    box((-1.5, -3.4, 0.012), (8.0, 0.16, 0.024), yel); box((-1.5, -3.15, 0.012), (8.0, 0.05, 0.024), blk)   # safety line in front of the lift
+    ti3 = glb('tires', 1.0, axis=2, static=True); ti3.location = (-4.4, -5.6, 0)
+    box((-2.6, -4.1, 0.006), (1.6, 1.0, 0.012), flat('g_mat', (0.06, 0.06, 0.07), 0.9))   # dark rubber mat under him
+    BR.load_gltf('plastic_crate_01', (-5.4, -1.2, 0), 1.0, rot=0.4); BR.load_gltf('barrel_03', (5.6, 3.2, 0), 1.0); BR.load_gltf('barrel_03', (6.3, 2.9, 0), 1.0)
     return sc
 
 

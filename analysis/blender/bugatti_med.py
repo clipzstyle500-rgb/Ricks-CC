@@ -166,7 +166,7 @@ def furniture_med(M, lit=False):
     """More real props (Poly Haven CC0): garden table set, benches, horse statues on plinths, urns, clay pots, shrubs, lanterns."""
     L = BR.load_gltf
     L('outdoor_table_chair_set_01', (-3.9, -6.9, 0), 1.1, rot=math.radians(70))       # in the tall frame, left of the car
-    L('painted_wooden_bench', (3.9, -5.9, 0), 1.15, rot=math.radians(-12))
+    L('painted_wooden_bench', (3.9, -4.9, 0), 1.15, rot=math.radians(-6))      # behind the guards (it hid their legs like a bare shelf)
     for s in (-1, 1):
         px, py = s * 5.4, -5.3                                                      # horse statues guard the steps
         box((px, py, 0.6), (1.0, 1.0, 1.2), M['cream']); box((px, py, 1.25), (1.2, 1.2, 0.1), M['cream']); box((px, py, 0.06), (1.25, 1.25, 0.12), M['cream'])
