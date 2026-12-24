@@ -79,7 +79,7 @@ def s_counter(u, t, f):     # "times": the car is there / gone / there; the thie
     on = int(t * 4.2) % 2 == 0
     P = (1.9, CAR[1] - 1.7, 0); hd, D = head_of(P, 1.7)
     cam, tgt = face_cam(hd, D, lerp(0.26, 0.31, ease(u)), 20, az=-8, el=-6, fy=0.40)
-    tgt = (tgt[0] - 0.55, tgt[1], tgt[2])                                       # thief right third, the flickering car left/centre
+    tgt = (tgt[0] - 0.3, tgt[1], tgt[2])                                       # thief right third, the flickering car left/centre
     return dict(cam=cam, tgt=tgt, lens=20, car=car_park() if on else None,
                 actors=[A('thief', P, eyes='happy', mouth=talk(f, 'smirk'), arm_r=(60 + 30 * math.sin(t * 12), 0.6))])
 
