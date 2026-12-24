@@ -427,15 +427,20 @@ PROP_MASK = {}                       # sprite key -> white Tex of the held prop 
 FACE_WHITE = (255, 255, 254)   # pass 29: user asked for a white face like the hits (their face L 86-97, near white)
 
 
+HEAD_SCALE = 1.0      # Bugatti v3: Ricks heads are ~1.25x the torso width; set per video
+TOR_SCALE = 1.0
+LEG_LEN = 0.78
+
+
 def milo_sprite(costume, eyes='open', mouth='line', look=0.0, slide=0.0, tilt=0.0, brow=0.0, brows='flat',
                 arm_l=(-115, 0.75), arm_r=(-65, 0.75), light=(1, 1, 1), hold=None, side=1, legs=(0.0, 0.0)):
-    key = (costume['name'], eyes, mouth, round(look, 2), round(slide, 2), round(tilt, 1), brow, brows, arm_l, arm_r, light, hold, side, legs)
+    key = (HEAD_SCALE, TOR_SCALE, LEG_LEN, costume['name'], eyes, mouth, round(look, 2), round(slide, 2), round(tilt, 1), brow, brows, arm_l, arm_r, light, hold, side, legs)
     LAST_KEY[0] = key
     if key in _cache: return _cache[key]
     D = MILO_D; Wc, Hc = int(D * 3.4), int(D * 5.6); X, Fy = Wc / 2, Hc - 10
     ck.LIMB, ck.HAND, ck.FOOT = LIMB_W, HAND_R, 0.068        # pass 27: user asked for thicker limbs than 0.03 (hits 0.045)
     ma.RICKS_EYES = True
-    ck.LEG = 0.78; ck.KNEE_BEND = 0.035
+    ck.LEG = LEG_LEN; ck.KNEE_BEND = 0.035; _tw = ck.TOR_W; ck.TOR_W = _tw * TOR_SCALE
     ck.ARM_BEND = 0.14                                   # pass 39: soft elbows
     ck.OUTLINE = 0.034                                   # pass 33: hits' outlines ~0.03 head widths (ours were 0.05-0.07)
     im = rgba(Wc, Hc)
@@ -444,14 +449,15 @@ def milo_sprite(costume, eyes='open', mouth='line', look=0.0, slide=0.0, tilt=0.
     try: wd.milo(im, X, Fy, D, costume, arm_l=arm_l, arm_r=arm_r, legs=legs)
     finally: hs.draw_head, wd.hat = keep_h, keep_hat; ck.ARM_BEND = 0.0
     _, _, _, head_bot = wd.torso_pts(X, Fy, D, legs if isinstance(legs, str) else None)
-    L, neck = ma.head_layer(D, dict(eyes=eyes, mouth=mouth, look=look, slide=slide, tilt=tilt, brow=brow, brows=brows), c=costume, fill=FACE_WHITE)
-    L = sphere_shade(L, D, side)
+    HD = D * HEAD_SCALE
+    L, neck = ma.head_layer(HD, dict(eyes=eyes, mouth=mouth, look=look, slide=slide, tilt=tilt, brow=brow, brows=brows), c=costume, fill=FACE_WHITE)
+    L = sphere_shade(L, HD, side)
     im.alpha_composite(L, (int(X - neck[0]), int(head_bot - neck[1] + D * 0.04)))
     fl = None
     if hold:                                                               # props on their own layer: its alpha = 'food' mask kept out of the grade
         fl = rgba(*im.size); hands = draw_hold(fl, wd.LAST['hands'], D, hold); im.alpha_composite(fl); dh = ImageDraw.Draw(im)
         for x, y in hands: dh.ellipse([x - D * 0.065, y - D * 0.065, x + D * 0.065, y + D * 0.065], fill=K)
-    ck.OUTLINE = 0.05; ck.LEG = 0.9; ck.KNEE_BEND = 0.0
+    ck.OUTLINE = 0.05; ck.LEG = 0.9; ck.KNEE_BEND = 0.0; ck.TOR_W = _tw
     a = np.asarray(im).astype(np.float32)
     # soft 3D shading as on the hits' faces/clothes: darker toward the edges and on the shadow side, never flat
     al = (a[..., 3] > 128).astype(np.uint8)

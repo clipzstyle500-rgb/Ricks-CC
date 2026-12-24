@@ -1,6 +1,8 @@
 """Bugatti thief Short: approved cast (user picks, 2026-12-23)."""
 import milo_3d_sets as S
 W = (250, 250, 248)
+# v3 (user: 'Character look' bad vs Ricks): bigger head, narrower torso, longer legs like the Ferrari ref
+S.HEAD_SCALE, S.TOR_SCALE, S.LEG_LEN = 1.3, 0.8, 1.05
 # "Girl one ok": long red silk dress like the user's photo, black hair bun with a white pin
 GIRL = dict(name='BugattiGirl', main=(170, 30, 40), sec=W, detail='qipao', coat_len=0.62, flare=0.92, hat='capbun', hair=(34, 26, 26), accent=(214, 166, 60))   # gold hair stick (white one looked like a floating bar)
 # "Theif one ok": Rio as the thief: striped shirt, black beanie, black eye mask, green hair showing
