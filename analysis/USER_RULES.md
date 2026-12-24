@@ -19,6 +19,8 @@ How to use this file:
 - Brand: **Rio Clips** (never "Milo").
 
 ## 1. NEVER (mistakes the user already flagged)
+- NEVER read "make it like that video and improve ok" as approval. It means "do what I asked first: match the reference look". Only "good"/"ok" about a shown result counts as approval, and ask if unsure (Bugatti v3 look, "No no scene bad").
+- NEVER the v3 look sets: peach toy villa with teal shutters and flat-lit courtyard were still "scene bad" even with photo textures. Scenes must look like the user's Ferrari reference: realistic 3D villa (warm brown/ochre plaster, cream stone arches all along both floors, black iron railings, dark wood doors, red tile roof edge), dark irregular flagstone ground, cypress trees, warm low sun with long soft shadows, rich depth (Bugatti v3, 2026-12-24).
 - NEVER small characters far from the camera in character shots. Ricks frames (Ferrari ref 9.5 s, 31 s, 41 s) put the camera very close and a little LOW, wide lens: the head fills about 0.50-0.65 of the frame width, top of head near the top edge, body cut at the knees or shins, background villa big and behind. v2 test had head ~0.25 of frame with lots of floor ("Sill bad", Bugatti v2 test, deleted).
 - NEVER toy-like plastic sets next to Ricks: Ricks sets use realistic textures (real stone, brick, wood, real-looking plants and warm sun) with the flat cartoon characters on top. Match that contrast (Bugatti v2 test).
 - NEVER render a whole video before a short test is approved. First render a ~10 s test of 3-4 shots with the real camera + character animation, check it against Ricks frames side by side, send it, get "ok", THEN render the rest ("you waste lot of tym", Bugatti v1, deleted).
@@ -93,7 +95,6 @@ How to use this file:
 | Bridge soldier: red coat (4), white X straps, hat 7 (black shako) | "4", "7" |
 | Fast voice (pauses cut, sped up) | "Fast ok" |
 | Bugatti girl 1: long red silk dress (user photo style: mandarin collar, frog buttons, flower print, slit), black bun + pin (`bugatti_cast.GIRL`) | "Girl one ok" (2026-12-23) |
-| Bugatti v3 look direction: real CC0 textures (stone ground, plaster walls, marble trim, clay roof, wood doors, real potted plants, no toy flower balls), close-low Ricks camera (head ~0.5 of frame), bigger heads / thinner bodies / longer legs (HEAD_SCALE 1.3, TOR 0.8, LEG 1.05). Keep pushing it closer to the Ferrari ref style | "First I tell look like that video style make and improve ok" (2026-12-24) |
 | Thief look 1 (striped shirt, black beanie, black eye mask, green hair showing), in EVERY scene (no suit change) | "Theif one ok", "Every scene" (2026-12-23) |
 | Rio Narrator voice 2 (G38Bs…), fast recipe, NO pitch change: Bugatti test voice | "Yes" (2026-12-23) |
 | Narrator voice 2 (about 197 Hz, lively) | "voice 2 save" |
