@@ -31,7 +31,7 @@ def mesh_mat(name):
 
 def car_mats(lights=False):
     return dict(
-        grey=pmat('cg_grey', (0.2, 0.215, 0.235), rough=0.42, metal=0.55, coat=0.25),
+        grey=pmat('cg_grey', (0.2, 0.215, 0.235), rough=0.2, metal=0.6, coat=1.0),
         dark=pmat('cg_dark', (0.11, 0.115, 0.125), rough=0.45, metal=0.5),
         carbon=pmat('cg_carbon', (0.025, 0.027, 0.03), rough=0.3, metal=0.3, coat=0.6),
         cyan=pmat('cg_cyan', (0.0, 0.45, 0.85), rough=0.25, metal=0.1, coat=0.5),
@@ -148,7 +148,7 @@ def hypercar(loc=(0, 0), rot=0.0, lights=False, extras=None):
     parts.append(curve('horseshoe', hs, 0.022, M['chrome']))
     o = rbox((0, -2.31, 0.48), (0.36, 0.04, 0.34), M['mesh'], 0.12); parts.append(o)
     # cyan front splitter (wide blade), side sills, rear diffuser
-    parts.append(rbox((0, -2.2, 0.15), (1.95, 0.42, 0.05), M['cyan'], 0.02, 'splitter'))
+    parts.append(rbox((0, -2.2, 0.15), (1.95, 0.42, 0.05), M['carbon'], 0.02, 'splitter'))   # v4: cyan plate read as a toy glow
     for s in (-1, 1):
         parts.append(rbox((s * 1.0, 0.0, 0.24), (0.07, 2.05, 0.1), M['cyan'], 0.03, 'sill'))
         # LED headlight: thin bright slash at the front corner + 4 small light bars

@@ -19,6 +19,7 @@ How to use this file:
 - Brand: **Rio Clips** (never "Milo").
 
 ## 1. NEVER (mistakes the user already flagged)
+- NEVER numbers in scenes or pop-ups (no 365, 7:00, $10,000, day counters): no words, letters, names, logos OR numbers on screen ("Don't add number in scene", 2026-12-24; this replaces the earlier yes to numbers).
 - NEVER the v4 test look (Bugatti, "Still bad look lik le ricks clips style"). Gaps vs the Ferrari ref, checked side by side: (1) villa too plain and flat, cream too yellow, few depth layers; ref has rusticated quoins, deep window recesses, fan bars, thick cornices; (2) sky too saturated blue, ref is pale hazy; (3) car looks like a toy with a glowing cyan plate under it, ref car is glossy and real; (4) colours too saturated (Standard view), ref is soft filmic; (5) characters: ref draws thin stick limbs, tall bean body, costume detail lines.
 - NEVER ask the user to find mistakes. Check every frame yourself against the Ricks reference; when you see a mistake, fix it before sending ("Don't make mistakes if you think mistakes fix it don't ask me", "I need exactly ricks clips so carefully handled every scene making", 2026-12-24).
 - NEVER read "make it like that video and improve ok" as approval. It means "do what I asked first: match the reference look". Only "good"/"ok" about a shown result counts as approval, and ask if unsure (Bugatti v3 look, "No no scene bad").
@@ -83,7 +84,6 @@ How to use this file:
 - NEVER spend vidIQ credits without a quote and a "yes". The user said "No thanks".
 
 ## 2. KEEP (user said good or ok)
-- Numbers ARE allowed in scenes and pop-ups ("Yes", Bugatti): 365, 7:00, $50,000, $10,000, 4,000 and stars. Still NO words, names, letters or logos.
 - Bugatti sets v5 ("Good"): car close-ups as their own macro sets: pine-tree freshener on red string under mirror, black GPS tracker with green LED under cyan seat, envelope with red wax seal on grey bonnet under wiper, villa blurred behind.
 - Bugatti sets v4 ("Great"): toned-down lighting (<2% clipped), unmirrored character cards, girl phone at ear, gold hair stick, guards with coffee + croissant, natural arm poses (point 20 / 160, wave 60, phone 80), characters fully in frame.
 - Bugatti sets v3 ("Ok"): Riviera villa courtyard with furniture, living room, shop street, garage, car inserts, grey+cyan hypercar (bugatti_set.py, bugatti_props.py, bugatti_car.py).

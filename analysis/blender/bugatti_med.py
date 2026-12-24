@@ -13,8 +13,8 @@ R = random.Random(11)
 
 
 def mats_med(M):
-    M['brown'] = BR.pbr(bpy.data.materials.new('brownwall'), 'beige_wall_001', 2.2, tint=(0.5, 0.3, 0.18), bump=0.6)
-    M['cream'] = BR.pbr(bpy.data.materials.new('creamstone'), 'marble_01', 1.2, tint=(1.0, 0.92, 0.78), bump=0.3)
+    M['brown'] = BR.pbr(bpy.data.materials.new('brownwall'), 'beige_wall_001', 2.2, tint=(0.42, 0.25, 0.15), bump=0.6)
+    M['cream'] = BR.pbr(bpy.data.materials.new('creamstone'), 'marble_01', 1.2, tint=(1.0, 0.96, 0.9), bump=0.3)
     M['redtile'] = BR.pbr(bpy.data.materials.new('redtile'), 'clay_roof_tiles_02', 0.8, tint=(0.9, 0.35, 0.25), bump=0.8)
     M['dwood'] = BR.pbr(bpy.data.materials.new('dwood'), 'wood_planks', 1.0, tint=(0.42, 0.26, 0.16), bump=0.6)
     M['wglass'] = flat('wglass', (0.03, 0.04, 0.06), 0.08, metal=0.3)
@@ -26,14 +26,15 @@ def mats_med(M):
 
 def window(x, y, z0, w, h, M, lit, balcony=False, door=False):
     g = (M['glasslit'] if lit else (M['dwood'] if door else M['wglass']))
-    arch_shape(x, y - 0.04, z0, w + 0.5, h, M['cream'])                               # cream stone surround
-    arch_shape(x, y - 0.08, z0, w, h, g)
-    box((x, y - 0.12, z0 + h + w / 2 + 0.1), (0.3, 0.1, 0.34), M['cream'])             # keystone
+    o = arch_shape(x, y - 0.18, z0, w + 0.5, h, M['cream'])                           # cream stone surround, deep (solidified)
+    sm = o.modifiers.new('sol', 'SOLIDIFY'); sm.thickness = 0.16
+    arch_shape(x, y + 0.04, z0, w, h, g)                                              # glass set back in a recess
+    box((x, y - 0.24, z0 + h + w / 2 + 0.1), (0.34, 0.14, 0.4), M['cream'])             # keystone
     box((x, y - 0.08, z0 - 0.1), (w + 0.7, 0.3, 0.16), M['cream'])                     # sill
     if not door:                                                                      # black glazing bars + fan bars
-        box((x, y - 0.1, z0 + h / 2), (0.04, 0.02, h), M['iron']); box((x, y - 0.1, z0 + h * 0.55), (w, 0.02, 0.04), M['iron'])
+        box((x, y + 0.02, z0 + h / 2), (0.04, 0.02, h), M['iron']); box((x, y + 0.02, z0 + h * 0.55), (w, 0.02, 0.04), M['iron'])
         for k in range(5):
-            a = math.pi * (k + 1) / 6; o = box((x + math.cos(a) * w * 0.25, y - 0.1, z0 + h + math.sin(a) * w * 0.25), (0.03, 0.02, w * 0.5), M['iron']); o.rotation_euler.y = -a + math.pi / 2
+            a = math.pi * (k + 1) / 6; o = box((x + math.cos(a) * w * 0.25, y + 0.02, z0 + h + math.sin(a) * w * 0.25), (0.03, 0.02, w * 0.5), M['iron']); o.rotation_euler.y = -a + math.pi / 2
     else:
         box((x, y - 0.1, z0 + h / 2 + 0.3), (0.04, 0.03, h + w / 2), M['iron'])
         for s in (-1, 1): box((x + s * 0.18, y - 0.13, z0 + h * 0.48), (0.05, 0.05, 0.32), M['gold'])
@@ -52,10 +53,12 @@ def block(cx, cy, W, D, H, M, lit, bays, face_y=None):
     box((cx, fy - 0.15, H - 0.2), (W + 0.4, 0.34, 0.4), M['cream'])                   # cornice
     box((cx, cy - 0.2, H + 0.12), (W + 0.8, D + 0.4, 0.24), M['redtile'])              # red tile roof edge
     box((cx, cy, H + 0.3), (W + 0.2, D - 0.2, 0.2), M['redtile'])
-    for k in (0, bays):                                                               # rusticated cream quoins at the corners only (ref)
-        x = cx - W / 2 + k * W / bays
-        box((x, fy - 0.1, H / 2), (0.55, 0.2, H), M['cream'])
-        for j in range(int(H / 0.55)): box((x, fy - 0.2, 0.3 + j * 0.55), (0.62, 0.06, 0.06), M['iron'] if False else M['cream'])
+    for k in range(bays + 1):                                                         # rusticated cream quoins (ref): alternating long/short blocks
+        x = cx - W / 2 + k * W / bays; wq = 0.75 if k in (0, bays) else 0.5
+        for j in range(int(H / 0.5)):
+            box((x, fy - 0.12, 0.27 + j * 0.5), (wq if j % 2 else wq * 0.7, 0.24, 0.44), M['cream'])
+    for k in range(int(W / 0.35)):                                                    # dentils under the cornice
+        box((cx - W / 2 + 0.17 + k * 0.35, fy - 0.12, H - 0.47), (0.16, 0.24, 0.14), M['cream'])
     for k in range(bays):
         x = cx - W / 2 + (k + 0.5) * W / bays
         window(x, fy, 0.8, 1.75, 1.9, M, lit)
@@ -115,8 +118,9 @@ def lighting_med(sc, tod):
     w = sc.world or bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; nt = w.node_tree; nt.nodes.clear()
     import os
     env = nt.nodes.new('ShaderNodeTexEnvironment'); env.image = bpy.data.images.load(os.path.join(BR.PH, 'sky.hdr'))
-    bg = nt.nodes.new('ShaderNodeBackground'); bg.inputs['Strength'].default_value = 0.9 if tod == 'day' else 0.6
-    out = nt.nodes.new('ShaderNodeOutputWorld'); nt.links.new(env.outputs['Color'], bg.inputs['Color']); nt.links.new(bg.outputs['Background'], out.inputs['Surface'])
+    bg = nt.nodes.new('ShaderNodeBackground'); bg.inputs['Strength'].default_value = 1.0 if tod == 'day' else 0.7
+    hs = nt.nodes.new('ShaderNodeHueSaturation'); hs.inputs['Saturation'].default_value = 0.55; hs.inputs['Value'].default_value = 1.15   # ref sky: pale, hazy
+    out = nt.nodes.new('ShaderNodeOutputWorld'); nt.links.new(env.outputs['Color'], hs.inputs['Color']); nt.links.new(hs.outputs['Color'], bg.inputs['Color']); nt.links.new(bg.outputs['Background'], out.inputs['Surface'])
     bpy.ops.object.light_add(type='SUN', rotation=(math.radians(62 if tod == 'day' else 72), 0, math.radians(-35)))
     s = bpy.context.object; s.data.energy = 3.6 if tod == 'day' else 3.0; s.data.angle = math.radians(3); s.data.color = (1, 0.86, 0.68) if tod == 'day' else (1, 0.72, 0.5)
 

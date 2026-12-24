@@ -39,7 +39,7 @@ def grade(x):
     """Same look as the approved stills: ship3d.postgrade + scenes5.bloom."""
     x = x.astype(np.float32) / 255
     x = np.clip((x - 0.5) * 1.14 + 0.5, 0, 1); x = x * x * (3 - 2 * x) * 0.35 + x * 0.65
-    g = x.mean(2, keepdims=True); x = np.clip(g + (x - g) * 1.22, 0, 1)
+    g = x.mean(2, keepdims=True); x = np.clip(g + (x - g) * 1.05, 0, 1)
     if 'vig' not in G:
         h, w = x.shape[:2]; yy, xx = np.mgrid[0:h, 0:w]; r = np.hypot((xx - w / 2) / w, (yy - h / 2) / h); G['vig'] = (1 - 0.35 * np.clip(r - 0.3, 0, 1))[..., None]
     x *= G['vig']
@@ -68,6 +68,7 @@ POPS = [('365', 1.9, 2.9, 0.18, (255, 255, 255)), ('7:00', 14.6, 16.0, 0.16, (25
 if V2:
     POPS = [('1', 2.95, 3.2, 0.16, (255, 255, 255)), ('30', 3.2, 3.45, 0.16, (255, 255, 255)), ('100', 3.45, 3.7, 0.16, (255, 255, 255)),
             ('200', 3.7, 3.9, 0.16, (255, 255, 255)), ('365', 3.9, 4.1, 0.16, (255, 214, 90))]
+POPS = []  # user 2026-12-24: "Don't add number in scene"
 FONT = '/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf'
 
 
