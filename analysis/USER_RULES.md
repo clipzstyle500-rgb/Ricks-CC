@@ -73,6 +73,7 @@ How to use this file:
 - NEVER spend vidIQ credits without a quote and a "yes". The user said "No thanks".
 
 ## 2. KEEP (user said good or ok)
+- Bugatti sets v4 ("Great"): toned-down lighting (<2% clipped), unmirrored character cards, girl phone at ear, gold hair stick, guards with coffee + croissant, natural arm poses (point 20 / 160, wave 60, phone 80), characters fully in frame.
 - Bugatti sets v3 ("Ok"): Riviera villa courtyard with furniture, living room, shop street, garage, car inserts, grey+cyan hypercar (bugatti_set.py, bugatti_props.py, bugatti_car.py).
 | What | User said |
 |---|---|

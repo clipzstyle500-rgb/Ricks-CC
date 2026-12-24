@@ -492,22 +492,72 @@ def s_wheel():
     camera(sc, tuple(cam), tuple(tgt), 42, focus=tuple(tgt), fstop=2.2); return sc
 
 
+def tree_fresh(x, y, z, M, s=1.0):
+    """Flat pine-tree air freshener on a string: 3 stacked triangles + trunk tab (clear silhouette)."""
+    import bmesh
+    me = bpy.data.meshes.new('fresh'); bm = bmesh.new()
+    pts = [(0, 0.30), (0.10, 0.18), (0.05, 0.18), (0.14, 0.05), (0.07, 0.05), (0.17, -0.10), (0.03, -0.10), (0.03, -0.17),
+           (-0.03, -0.17), (-0.03, -0.10), (-0.17, -0.10), (-0.07, 0.05), (-0.14, 0.05), (-0.05, 0.18), (-0.10, 0.18)]
+    vs = [bm.verts.new((px * s, 0, pz * s)) for px, pz in pts]; f = bm.faces.new(vs)
+    bmesh.ops.solidify(bm, geom=[f], thickness=0.008); bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new('fresh', me); bpy.context.collection.objects.link(o); o.location = (x, y, z); o.data.materials.append(M['fresh'])
+    o.rotation_euler.z = math.radians(18)
+    cyl((x, y, z + 0.30 * s + 0.09), 0.0025, 0.18, M['red'])                            # red string to the mirror
+    return o
+
+
 def s_freshener():
-    sc, M = interior('day'); cam = (CAR[0] + 0.12, CAR[1] - 0.25, 1.25)
-    camera(sc, cam, (CAR[0], CAR[1] - 1.0, 1.3), 30, focus=(CAR[0], CAR[1] - 1.0, 1.25), fstop=2.4); return sc
+    """Macro: mirror + pine air freshener in front of the sunny windshield (villa blurred behind)."""
+    sc, M = hero('day', car_here=False); ox, oy = CAR[0], CAR[1]
+    box((ox, oy - 0.2, 1.47), (0.34, 0.05, 0.1), M['dash']); cyl((ox, oy - 0.2, 1.56), 0.014, 0.1, M['dash'])          # rear-view mirror
+    box((ox, oy - 0.225, 1.47), (0.3, 0.005, 0.075), flat('mirrorglass', (0.5, 0.62, 0.75), 0.05, metal=1.0))
+    tree_fresh(ox, oy - 0.2, 1.05, M, s=0.75)
+    box((ox, oy + 0.1, 1.64), (2.2, 1.2, 0.05), M['dash'])                                                              # roof lining
+    for sx in (-1, 1): o = box((ox + sx * 0.75, oy - 0.3, 1.2), (0.1, 0.1, 1.2), M['paint']); o.rotation_euler.x = math.radians(-30)   # A-pillars
+    o = box((ox, oy - 0.55, 0.78), (2.0, 0.7, 0.12), M['dash']); o.rotation_euler.x = math.radians(-8)                 # dash top
+    box((ox, oy - 0.25, 0.86), (1.9, 0.03, 0.02), flat('dashled', (0.0, 0.6, 1.0), 0.3, emit=2.0))                      # cyan ambient strip
+    cam = (ox + 0.05, oy + 0.55, 1.3)
+    camera(sc, cam, (ox, oy - 0.2, 1.22), 40, focus=(ox, oy - 0.2, 1.2), fstop=2.0); return sc
 
 
 def s_gps():
-    sc, M = interior('day', gps=True); cam = (CAR[0] + 0.25, CAR[1] - 0.6, 0.8)
-    camera(sc, cam, (CAR[0] + 0.47, CAR[1] - 0.08, 0.4), 32, focus=(CAR[0] + 0.47, CAR[1] - 0.08, 0.4), fstop=2.0); return sc
+    """Macro: tiny black tracker with green LED stuck under the cyan seat, on dark carpet."""
+    sc, M = hero('day', car_here=False); ox, oy = CAR[0], CAR[1]
+    carpet = flat('carpet', (0.05, 0.05, 0.06), 0.95)
+    box((ox, oy, 0.02), (3.0, 3.0, 0.04), carpet)                                                                       # floor
+    rbox((ox, oy + 0.3, 0.5), (0.9, 0.85, 0.22), M['leather'], bevel=0.08)                                              # seat cushion
+    for sx in (-1, 1): box((ox + sx * 0.38, oy + 0.3, 0.2), (0.05, 0.75, 0.38), M['steel'])                            # seat rails
+    for sx in (-1, 1): box((ox + sx * 0.38, oy + 0.3, 0.05), (0.08, 0.9, 0.03), M['steel'])
+    box((ox - 0.75, oy, 0.25), (0.08, 3.0, 0.5), M['paint'])                                                            # door sill
+    box((ox - 0.71, oy, 0.5), (0.02, 3.0, 0.015), flat('sillled', (0.0, 0.6, 1.0), 0.3, emit=3.0))
+    g = rbox((ox + 0.05, oy - 0.02, 0.36), (0.16, 0.1, 0.045), M['gps'], bevel=0.012)                                  # tracker under seat front
+    ball((ox + 0.1, oy - 0.073, 0.36), 0.009, M['led'], sub=2)
+    box((ox + 0.0, oy - 0.072, 0.36), (0.05, 0.002, 0.012), flat('gpsline', (0.3, 0.3, 0.32), 0.4))
+    cyl((ox + 0.05, oy + 0.03, 0.38), 0.01, 0.05, M['frame'])                                                          # stub antenna
+    o = box((ox + 0.3, oy - 0.9, 0.06), (0.3, 0.12, 0.08), flat('shoe', (0.85, 0.85, 0.85), 0.6))                     # sneaker toe for scale
+    cam = (ox + 0.25, oy - 0.75, 0.18)
+    camera(sc, cam, (ox + 0.07, oy - 0.02, 0.35), 30, focus=(ox + 0.07, oy - 0.05, 0.36), fstop=1.8); return sc
 
 
 def s_envelope():
-    sc, M = hero('morning', envelope=True)
-    import mathutils
-    car_o = bpy.data.objects['car']; bpy.context.view_layer.update()
-    tgt = car_o.matrix_world @ Vector((0.25, -1.25, 0.83)); cam = car_o.matrix_world @ Vector((0.55, -2.55, 1.75))
-    camera(sc, tuple(cam), tuple(tgt), 38, focus=tuple(tgt), fstop=2.0); return sc
+    """Macro: envelope with red wax seal lying on the grey bonnet, tucked under the wiper, windshield behind."""
+    sc, M = hero('morning', car_here=False); ox, oy = CAR[0], CAR[1]
+    grey = flat('bonnetgrey', (0.2, 0.215, 0.235), 0.25, metal=0.7); cyan = flat('bonnetcyan', (0.0, 0.45, 0.85), 0.3, metal=0.5)
+    t = math.tan(math.radians(9))
+    o = box((ox, oy - 0.9, 0.95), (2.2, 1.6, 0.04), grey); o.rotation_euler.x = math.radians(9)                        # bonnet
+    o = box((ox, oy - 0.9, 0.975 + 0.0), (0.12, 1.6, 0.01), cyan); o.rotation_euler.x = math.radians(9)                # cyan centre stripe
+    o = box((ox, oy + 0.12, 1.2), (2.0, 0.5, 0.02), flat('wsglass', (0.1, 0.16, 0.24), 0.02, metal=1.0)); o.rotation_euler.x = math.radians(58)            # windshield (steep: reflects villa + sky)
+    box((ox, oy - 0.08, 1.06), (2.1, 0.1, 0.05), M['dash'])                                                             # cowl
+    def on_bonnet(y, lift): return 0.97 + (y - (oy - 0.9)) * t + lift
+    ye = oy - 0.42
+    e = box((ox + 0.05, ye, on_bonnet(ye, 0.012)), (0.48, 0.32, 0.012), M['paper']); e.rotation_euler = (math.radians(9), 0, math.radians(-10))
+    for sx in (-1, 1):
+        ln = box((ox + 0.05 + sx * 0.11, ye + 0.05, on_bonnet(ye, 0.03)), (0.27, 0.008, 0.004), flat('fold', (0.75, 0.7, 0.62), 0.7))
+        ln.rotation_euler = (math.radians(9), 0, math.radians(-10 + sx * 33))
+    ball((ox + 0.05, ye, on_bonnet(ye, 0.025)), 0.045, M['seal'], sub=2, sq=(1, 1, 0.35))
+    o = box((ox - 0.2, ye + 0.12, on_bonnet(ye + 0.12, 0.035)), (1.3, 0.03, 0.02), M['dash']); o.rotation_euler = (math.radians(9), 0, math.radians(-12))   # wiper over it
+    cam = (ox + 0.15, oy - 1.35, 1.38)
+    camera(sc, cam, (ox + 0.05, ye + 0.35, on_bonnet(ye, 0.12)), 34, focus=(ox + 0.05, ye, on_bonnet(ye, 0.0)), fstop=2.4); return sc
 
 
 def s_guards():
@@ -551,7 +601,7 @@ def s_laptop():                        # she checks the company page on her lapt
 
 SHOTS = dict(girl_phone=s_girl_phone, laptop=s_laptop, hero_day=s_hero_day, hero_night=s_hero_night, girl_mcu=s_girl_mcu, wheel=s_wheel, freshener=s_freshener, gps=s_gps,
              envelope=s_envelope, guards=s_guards, street_hotel=s_street_hotel, street_dentist=s_street_dentist, garage=s_garage)
-EXPO = dict(girl_phone=-1.2, laptop=-0.9, street_hotel=-0.7, street_dentist=-0.7, hero_night=-0.25, hero_day=-0.75, girl_mcu=-0.7, wheel=-0.7, guards=-0.7, envelope=0.2, garage=-0.5, freshener=-0.9, gps=-0.8)
+EXPO = dict(girl_phone=-1.2, laptop=-0.9, street_hotel=-0.7, street_dentist=-0.7, hero_night=-0.25, hero_day=-0.75, girl_mcu=-0.7, wheel=-0.7, guards=-0.7, envelope=-0.3, garage=-0.5, freshener=-0.5, gps=0.0)
 
 
 def render(sc, out, res, samples, expo):
