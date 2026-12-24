@@ -258,7 +258,7 @@ def build_places():
     box((AIR[0] + 8, AIR[1] + 34, 8.3), (72, 11, 0.6), flat('term_roof', (0.9, 0.35, 0.2), 0.5))
     cyl((AIR[0] - 30, AIR[1] + 30, 10), 1.6, 20, wall, v=24); cyl((AIR[0] - 30, AIR[1] + 30, 21.5), 3.2, 3, glass, v=24)
     cyl((AIR[0] - 30, AIR[1] + 30, 23.3), 3.5, 0.6, flat('tow_roof', (0.9, 0.35, 0.2), 0.5), v=24)
-    inst('street_lamp_02', [(AIR[0] + x, AIR[1] - 14, 0, 1.4) for x in (-30, -10, 10, 30)])
+    inst('street_lamp_02', [(AIR[0] + x, AIR[1] - 12, 0, 1.4) for x in (-34, 14, 30)])
     ring(AIR[0], AIR[1], 55, 90, 40, 3, ['island_tree_02', 'tree_small_02'])
     inst('island_tree_02', [(AIR[0] + x, AIR[1] + 44 + (i % 2) * 5, 40 * i, 1.4) for i, x in enumerate(range(-40, 56, 9))])
     inst('shrub_02', [(AIR[0] + x, AIR[1] - 11.5, 30 * i, 0.5) for i, x in enumerate((-22, -17, 8, 14, 20))])
@@ -276,7 +276,7 @@ def build_places():
     t.location = (DENT[0] + 4.8, DENT[1] - 2.06, 2.75)
     inst('shrub_02', [(DENT[0] + x, DENT[1] - 6.2, 15 * i, 0.55) for i, x in enumerate((-14, -11, -8, 9, 12, 15))])
     inst('flower_gazania', [(DENT[0] + x + 0.35 * j, DENT[1] - 5.8, 40 * j, 3.0) for x in (-11, -6, 9, 13) for j in range(-3, 4)])
-    inst('street_lamp_02', [(DENT[0] + x, DENT[1] - 6.8, 0) for x in (-16, -2, 14)])
+    inst('street_lamp_02', [(DENT[0] + x, DENT[1] - 6.8, 0) for x in (-16, 14)])
     inst('jacaranda_tree', [(DENT[0] - 9, DENT[1] + 2, 20, 0.8), (DENT[0] + 13, DENT[1] + 1, 200, 0.8)])
     ring(DENT[0], DENT[1], 30, 55, 34, 4, ['island_tree_02', 'tree_small_02'])
     glb('croissant', 0.30)
@@ -511,7 +511,7 @@ def s_cafe(u, t, f):         # "restaurants,": the car by the cafe tables, the t
 
 def s_airport(u, t, f):      # "the airport.": the car parked on the apron by a plane
     car = dict(P=(AIR[0] - 3.5, AIR[1] - 4.0), rot=math.radians(60)); P = (AIR[0] - 1.0, AIR[1] - 5.5, 0)
-    cam = (AIR[0] + lerp(-12, -9, u), AIR[1] - lerp(16, 13, u), lerp(0.6, 1.4, u))
+    cam = (AIR[0] + lerp(-8.5, -6.5, u), AIR[1] - lerp(11.5, 9.5, u), lerp(0.8, 1.4, u))
     return dict(cam=cam, tgt=(AIR[0] - 1.0, AIR[1] - 2.0, 1.6), lens=22, roll=lerp(5, -2, u), car=car,
                 actors=[A('thief', P, eyes='happy', mouth='smile', arm_r=(150, 0.6), arm_l=(-40, 0.55), motion='wave')])
 
