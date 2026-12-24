@@ -32,6 +32,14 @@ if V2:                                                   # v2: face-tracking cam
     SHOTS = [('wheel', 'day', 0.0, 1.4, 'cut'), ('driver', 'day', 1.4, 2.9, 'cut'), ('counter', 'day', 2.9, 4.1, 'dissolve'),
              ('nightthief', 'night', 4.1, 5.6, 'cut'), ('gauge', 'gauge', 5.6, 6.9, 'cut'), ('police', 'day', 6.9, 9.1, 'cut')]
     N = int(END * FPS)
+V3 = '--v3' in sys.argv
+if V3:                                                   # v3: camera travels, real nozzle and phone, loud SFX (blender/bugatti_anim3.py)
+    END = float(sys.argv[sys.argv.index('--v3') + 1])
+    FR = '/tmp/claude-0/s/543218172822/scratchpad/bug3'; SCR = '/tmp/claude-0/s/543218172822/scratchpad/bug3_edit'
+    OUT = os.path.join(A, 'rio_clips/bugatti_scene/video/bugatti_rio_v3_test.mp4')
+    SHOTS = [('hook', 'night', 0.0, 1.25, 'travel'), ('driver', 'night', 1.25, 2.9, 'travel'), ('counter', 'night', 2.9, 4.1, 'travel'),
+             ('back', 'night', 4.1, 5.6, 'dissolve'), ('fuel', 'night', 5.6, 6.9, 'dissolve'), ('police', 'day', 6.9, 9.1, 'end')]
+    N = int(END * FPS)
 def f_(t): return int(round(t * FPS))
 
 
@@ -114,6 +122,10 @@ def compose(f):
             if ptr == 'whip':
                 kk = int(60 * (1 - w)) * 2 + 1; a = cv2.blur(a, (kk, 1)); y = cv2.blur(y, (int(60 * (1 - w)) + 1, 1))
             y = a * (1 - w) + y * w
+        if ptr == 'travel' and abs(k + 0.5) < 4:                 # smear at peak travel speed (Ricks: blurred in-between frames)
+            nb = [frame(g) for g in (f - 1, f + 1) if 0 <= g < N]; y = (y * 2 + sum(nb)) / (2 + len(nb))
+    if i + 1 < len(SHOTS) and SHOTS[i][4] == 'travel' and 0 < f_(SHOTS[i + 1][2]) - f <= 3:
+        nb = [frame(g) for g in (f - 1, f + 1) if 0 <= g < N]; y = (y * 2 + sum(nb)) / (2 + len(nb))
     y = add_pops(np.array(y, copy=True), f)
     return (np.clip(y, 0, 1) * 255).astype(np.uint8)
 
@@ -154,6 +166,12 @@ def events_v2():
     return [(0.05, 'car_in', 0.7, 1.4), (1.5, 'wink', 0.45, 0.5), (2.95, 'popup', 0.35, 0.3), (3.45, 'popup', 0.35, 0.3), (3.9, 'ding', 0.4, 0.6),
             (4.2, 'car_in', 0.6, 1.4), (5.0, 'wink', 0.5, 0.5), (5.9, 'click', 0.5, 0.4), (6.3, 'ding', 0.4, 0.6), (7.0, 'phone_ring', 0.6, 1.4)]
 if V2: events = events_v2
+def events_v3():                                         # user: "sound effects add" -> every key action audible
+    return [(0.0, 'boom', 1.0, 1.5), (0.05, 'car_launch', 1.0, 3.0), (1.0, 'whoosh', 0.6, 0.8), (2.75, 'whoosh', 0.55, 0.8),
+            (2.95, 'popup', 0.8, 0.3), (3.35, 'popup', 0.8, 0.3), (3.75, 'popup', 0.8, 0.3),
+            (4.1, 'car_arrive', 1.0, 2.0), (5.15, 'wink', 0.7, 0.5), (5.6, 'fuel_fill', 1.0, 1.3), (6.7, 'ding', 0.6, 0.6),
+            (7.0, 'phone_ring', 0.9, 1.6)]
+if V3: events = events_v3
 
 
 def audio(total):
@@ -166,9 +184,9 @@ def audio(total):
     for at, nm, g, ln in events():
         x = load(nm)[:int(ln * SR)].copy(); fd = min(len(x), int(0.06 * SR)); x[-fd:] *= np.linspace(1, 0, fd)
         s0 = int(at * SR); e = min(n, s0 + len(x))
-        if s0 < n: fx[s0:e] += x[:e - s0] * g * 0.42
+        if s0 < n: fx[s0:e] += x[:e - s0] * g * (0.85 if V3 else 0.42)
     duck = np.convolve(np.abs(v), np.ones(2205) / 2205, 'same'); duck = 1 - 0.45 * np.clip(duck / 0.08, 0, 1)
-    mix = v + bed * duck + fx * duck; mix /= np.abs(mix).max() * 1.05
+    mix = v + bed * duck + fx * (np.sqrt(duck) if V3 else duck); mix /= np.abs(mix).max() * 1.05
     wav = os.path.join(SCR, '_audio.wav')
     wavfile.write(wav, SR, (np.stack([mix, np.roll(mix, int(0.008 * SR))], 1) * 32767).astype(np.int16)); return wav
 

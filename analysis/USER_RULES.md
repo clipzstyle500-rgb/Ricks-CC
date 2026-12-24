@@ -114,4 +114,9 @@ How to use this file:
 ## 4. Audit after every version
 - Check every request from the session in a table (see `scorecards/bridge_v6_audit.md`) before sending a video.
 
+| NEVER use mostly hard cuts. Ricks: camera TRAVELS ~60% (eased fly from shot to shot, switch at peak speed), dissolves ~30%, cuts under 10%; high angles + low angles + small rolls; camera moves every frame. User 2026-12-24: "Camara angle and camara travel ricks clips style more need". |
+| NEVER make a plain fake 3D gauge/dial for a story beat (fuel gauge test was "bad look"). Show the real action with real objects instead. |
+| NEVER give a character a fake or flat phone. Use a real 3D phone model in the hand. |
+| NEVER leave sound effects too quiet to hear. Every key action gets an audible SFX (engine, screech, fuel, phone), still not a whoosh on every travel. |
+| NEVER open with a slow or plain hook shot (a parked wheel close-up). The first 1-2 s must grab: action from frame 1, high-angle fast camera, the story object doing something strange. |
 | NEVER use a Sketchfab model unless its licence is CC Attribution or CC0 (no NonCommercial, NoDerivs or Editorial). Credit every CC-BY author in the description. The user's picks: car = Bugatti Bolide (2026-12-24). |

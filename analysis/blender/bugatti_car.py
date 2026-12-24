@@ -259,6 +259,14 @@ def bolide_car(loc=(0, 0), rot=0.0, lights=False, extras=None, scale=0.94):
     if lights:
         for sx in (-1, 1):
             bpy.ops.object.light_add(type='SPOT', location=(sx * 0.75, -2.45, 0.62)); l = bpy.context.object
-            l.data.energy = 110; l.data.spot_size = math.radians(60); l.rotation_euler = (math.radians(95), 0, 0); l.parent = root
-            bpy.ops.object.light_add(type='POINT', location=(sx * 0.75, -2.5, 0.62)); l = bpy.context.object; l.data.energy = 2.5; l.data.shadow_soft_size = 0.05; l.parent = root
+            l.data.energy = 110; l.data.spot_size = math.radians(60); l.rotation_euler = (math.radians(-95), 0, 0); l.parent = root
+            bpy.ops.object.light_add(type='POINT', location=(sx * 0.75, -2.5, 0.62)); l = bpy.context.object; l.data.energy = 6; l.data.shadow_soft_size = 0.05; l.parent = root
     return root, new
+
+
+def BS_glow():
+    m = bpy.data.materials.get('headglow')
+    if m: return m
+    m = bpy.data.materials.new('headglow'); m.use_nodes = True; P = m.node_tree.nodes['Principled BSDF']
+    P.inputs['Base Color'].default_value = (0.85, 0.92, 1, 1); P.inputs['Emission Color'].default_value = (0.85, 0.92, 1, 1); P.inputs['Emission Strength'].default_value = 5.0
+    return m
