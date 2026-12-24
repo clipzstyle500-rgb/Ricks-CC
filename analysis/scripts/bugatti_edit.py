@@ -24,6 +24,14 @@ SHOTS = [('hook', 'night', 0.0, 2.9, 'cut'), ('times', 'garage', 2.9, 4.1, 'cut'
          ('service', 'garage', 42.0, 44.8, 'dissolve'), ('day365', 'morning', 44.8, 48.0, 'cut'), ('envelope', 'env', 48.0, 53.5, 'move'), ('card', 'env', 53.5, 55.5, 'cut'),
          ('laptop', 'living', 55.5, 59.8, 'move'), ('photo', 'living', 59.8, 62.0, 'cut'), ('shock', 'living', 62.0, 63.1, 'end')]
 N = int(63.1 * FPS)
+V2 = '--v2' in sys.argv
+if V2:                                                   # v2: face-tracking camera test (blender/bugatti_anim2.py)
+    END = float(sys.argv[sys.argv.index('--v2') + 1])
+    FR = '/tmp/claude-0/s/543218172822/scratchpad/bug2'; SCR = '/tmp/claude-0/s/543218172822/scratchpad/bug2_edit'
+    OUT = os.path.join(A, 'rio_clips/bugatti_scene/video/bugatti_rio_v2_test.mp4')
+    SHOTS = [('wheel', 'day', 0.0, 1.4, 'cut'), ('driver', 'interior', 1.4, 2.9, 'cut'), ('counter', 'day', 2.9, 4.1, 'dissolve'),
+             ('nightthief', 'night', 4.1, 5.6, 'cut'), ('gauge', 'gauge', 5.6, 6.9, 'cut'), ('police', 'living', 6.9, 9.1, 'cut')]
+    N = int(END * FPS)
 def f_(t): return int(round(t * FPS))
 
 
@@ -57,6 +65,9 @@ def frame(f):
 POPS = [('365', 1.9, 2.9, 0.18, (255, 255, 255)), ('7:00', 14.6, 16.0, 0.16, (255, 255, 255)), ('8:00', 16.5, 17.9, 0.16, (255, 214, 90)),
         ('$50,000', 19.3, 20.8, 0.16, (255, 214, 90)), ('45', 29.1, 30.6, 0.16, (255, 255, 255)), ('365', 45.3, 46.7, 0.18, (255, 255, 255)),
         ('$10,000', 52.2, 53.4, 0.18, (120, 230, 140)), ('4,000 ★★★★★', 57.9, 59.6, 0.16, (255, 214, 90))]
+if V2:
+    POPS = [('1', 2.95, 3.2, 0.16, (255, 255, 255)), ('30', 3.2, 3.45, 0.16, (255, 255, 255)), ('100', 3.45, 3.7, 0.16, (255, 255, 255)),
+            ('200', 3.7, 3.9, 0.16, (255, 255, 255)), ('365', 3.9, 4.1, 0.16, (255, 214, 90))]
 FONT = '/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf'
 
 
@@ -82,7 +93,7 @@ def add_pops(y, f):
         if not (t0 <= t < t1): continue
         a = pop_img(text, col); k = (t - t0) * FPS; ko = (t1 - t) * FPS
         sc = 1.0 + 0.35 * np.exp(-k / 2.5) * np.cos(k * 0.9) if k < 10 else 1.0                         # pop in with a small overshoot
-        if ko < 4: sc *= ko / 4                                                                          # shrink out
+        if ko < 4 and t1 - t0 > 0.5: sc *= ko / 4                                                                          # shrink out
         if sc <= 0.05: continue
         h0, w0 = a.shape[:2]; img = cv2.resize(a, (max(1, int(w0 * sc)), max(1, int(h0 * sc))), interpolation=cv2.INTER_LINEAR)
         h1, w1 = img.shape[:2]; cx, cy = W // 2, int(yy * H)
@@ -136,6 +147,12 @@ def events():
         (46.9, 'gasp', 0.5, 1.2), (48.9, 'envelope', 0.6, 1.2), (50.2, 'sparkle', 0.45, 1.2),
         (54.0, 'sparkle', 0.4, 1.0), (60.4, 'click', 0.8, 0.6), (61.6, 'popup', 0.45, 0.8), (62.1, 'gasp', 0.7, 1.0),
     ]
+
+
+def events_v2():
+    return [(0.05, 'car_in', 0.7, 1.4), (1.5, 'wink', 0.45, 0.5), (2.95, 'popup', 0.35, 0.3), (3.45, 'popup', 0.35, 0.3), (3.9, 'ding', 0.4, 0.6),
+            (4.2, 'car_in', 0.6, 1.4), (5.0, 'wink', 0.5, 0.5), (5.9, 'click', 0.5, 0.4), (6.3, 'ding', 0.4, 0.6), (7.0, 'phone_ring', 0.6, 1.4)]
+if V2: events = events_v2
 
 
 def audio(total):

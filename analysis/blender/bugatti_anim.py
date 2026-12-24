@@ -354,7 +354,7 @@ def apply(sc, s):
     else: c.data.dof.use_dof = False
     if G.get('car') is not None:
         cr = s.get('car'); car = G['car']; hide = cr is None
-        for o in car.children_recursive: o.hide_render = hide
+        for o in car.children_recursive: o.hide_render = hide or o.name.startswith('arch_cut') or o.display_type in ('WIRE', 'BOUNDS')
         if cr: car.location = (cr['P'][0], cr['P'][1], 0); car.rotation_euler.z = cr['rot']
     for o in G.get('bench', []): o.hide_render = not s.get('bench')
     for o in G.get('gifts', []): o.hide_render = not s.get('gifts')
