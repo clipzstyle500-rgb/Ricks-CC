@@ -141,7 +141,7 @@ def planter(x, y, M, tall=True):
 
 
 # ---------------- hero villa + courtyard ----------------
-def crazy_mat(name, stones, joint=(0.16, 0.13, 0.11), scale=2.0):
+def crazy_mat(name, stones, joint=(0.16, 0.13, 0.11), scale=2.0, joint_w=0.035, bump=0.0):
     """Crazy paving: random-shaped flat stones in several warm colours with dark joints (the hits' courtyard look)."""
     m, nt, P = nodes_mat(name); P.inputs['Roughness'].default_value = 0.7
     tc = nt.nodes.new('ShaderNodeTexCoord')
@@ -155,9 +155,16 @@ def crazy_mat(name, stones, joint=(0.16, 0.13, 0.11), scale=2.0):
     n = nt.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = 9; nt.links.new(tc.outputs['Object'], n.inputs['Vector'])
     mul = nt.nodes.new('ShaderNodeMix'); mul.data_type = 'RGBA'; mul.blend_type = 'MULTIPLY'; mul.inputs['Factor'].default_value = 0.3
     nt.links.new(ramp.outputs['Color'], mul.inputs[6]); nt.links.new(n.outputs['Color'], mul.inputs[7])
-    jr = nt.nodes.new('ShaderNodeMath'); jr.operation = 'LESS_THAN'; jr.inputs[1].default_value = 0.035; nt.links.new(v2.outputs['Distance'], jr.inputs[0])
+    jr = nt.nodes.new('ShaderNodeMath'); jr.operation = 'LESS_THAN'; jr.inputs[1].default_value = joint_w; nt.links.new(v2.outputs['Distance'], jr.inputs[0])
     mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.inputs[7].default_value = (*joint, 1)
     nt.links.new(jr.outputs[0], mx.inputs['Factor']); nt.links.new(mul.outputs[2], mx.inputs[6]); nt.links.new(mx.outputs[2], P.inputs['Base Color'])
+    if bump > 0:                                                        # raised stones, sunk joints, rough surface
+        cl = nt.nodes.new('ShaderNodeMath'); cl.operation = 'MINIMUM'; cl.inputs[1].default_value = joint_w * 2.5; nt.links.new(v2.outputs['Distance'], cl.inputs[0])
+        ad = nt.nodes.new('ShaderNodeMath'); ad.operation = 'MULTIPLY_ADD'; ad.inputs[1].default_value = 1.0; nt.links.new(cl.outputs[0], ad.inputs[0])
+        n2 = nt.nodes.new('ShaderNodeTexNoise'); n2.inputs['Scale'].default_value = 40; nt.links.new(tc.outputs['Object'], n2.inputs['Vector'])
+        sc2 = nt.nodes.new('ShaderNodeMath'); sc2.operation = 'MULTIPLY'; sc2.inputs[1].default_value = 0.01; nt.links.new(n2.outputs['Fac'], sc2.inputs[0]); nt.links.new(sc2.outputs[0], ad.inputs[2])
+        bn = nt.nodes.new('ShaderNodeBump'); bn.inputs['Strength'].default_value = bump; bn.inputs['Distance'].default_value = 0.3
+        nt.links.new(ad.outputs[0], bn.inputs['Height']); nt.links.new(bn.outputs['Normal'], P.inputs['Normal'])
     bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.5; nt.links.new(jr.outputs[0], bp.inputs['Height']); bp.invert = True
     nt.links.new(bp.outputs['Normal'], P.inputs['Normal'])
     return m
@@ -320,7 +327,12 @@ def new_scene():
 REAL = True          # v3 look ('ok'): real photo textures + real plants
 
 
+STYLE = 'med'        # v4: Mediterranean villa built to the user's Ferrari reference (bugatti_med.py)
+
+
 def hero(tod='day', car_here=True, lights=False, envelope=False):
+    if STYLE == 'med':
+        import bugatti_med as BM; sc, M = BM.hero_med(tod, car_here, lights, envelope); BM.fill_mats(M); return sc, M
     sc, M = new_scene(); lit = tod == 'night'
     villa(M, lit); courtyard(M, lit); lighting(sc, tod)
     if car_here: car(CAR[0], CAR[1], M, rot=math.radians(-24), lights=lights, envelope=envelope)

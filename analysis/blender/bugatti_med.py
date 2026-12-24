@@ -13,15 +13,15 @@ R = random.Random(11)
 
 
 def mats_med(M):
-    M['brown'] = BR.pbr(bpy.data.materials.new('brownwall'), 'beige_wall_001', 2.2, tint=(0.62, 0.4, 0.26), bump=0.6)
+    M['brown'] = BR.pbr(bpy.data.materials.new('brownwall'), 'beige_wall_001', 2.2, tint=(0.5, 0.3, 0.18), bump=0.6)
     M['cream'] = BR.pbr(bpy.data.materials.new('creamstone'), 'marble_01', 1.2, tint=(1.0, 0.92, 0.78), bump=0.3)
     M['redtile'] = BR.pbr(bpy.data.materials.new('redtile'), 'clay_roof_tiles_02', 0.8, tint=(0.9, 0.35, 0.25), bump=0.8)
     M['dwood'] = BR.pbr(bpy.data.materials.new('dwood'), 'wood_planks', 1.0, tint=(0.42, 0.26, 0.16), bump=0.6)
     M['wglass'] = flat('wglass', (0.03, 0.04, 0.06), 0.08, metal=0.3)
-    M['court'] = crazy_mat('courtdark', [(0.17, 0.15, 0.14), (0.22, 0.2, 0.18), (0.14, 0.13, 0.13), (0.26, 0.22, 0.19), (0.19, 0.17, 0.17), (0.12, 0.11, 0.11)],
-                           joint=(0.52, 0.34, 0.2), scale=0.55)
-    P = M['court'].node_tree.nodes.get('Principled BSDF')
-    if P: P.inputs['Roughness'].default_value = 0.42
+    M['court'] = BR.pbr(bpy.data.materials.new('courtflag'), 'monastery_stone_floor', 3.2, tint=(0.5, 0.47, 0.45), bump=1.0)
+    M['_old'] = crazy_mat('courtdark', [(0.17, 0.15, 0.14), (0.22, 0.2, 0.18), (0.14, 0.13, 0.13), (0.26, 0.22, 0.19), (0.19, 0.17, 0.17), (0.12, 0.11, 0.11)],
+                           joint=(0.36, 0.22, 0.13), scale=1.15, joint_w=0.014, bump=0.7)
+
 
 
 def window(x, y, z0, w, h, M, lit, balcony=False, door=False):
@@ -52,14 +52,14 @@ def block(cx, cy, W, D, H, M, lit, bays, face_y=None):
     box((cx, fy - 0.15, H - 0.2), (W + 0.4, 0.34, 0.4), M['cream'])                   # cornice
     box((cx, cy - 0.2, H + 0.12), (W + 0.8, D + 0.4, 0.24), M['redtile'])              # red tile roof edge
     box((cx, cy, H + 0.3), (W + 0.2, D - 0.2, 0.2), M['redtile'])
-    for k in range(bays + 1):                                                         # rusticated cream pilasters
+    for k in (0, bays):                                                               # rusticated cream quoins at the corners only (ref)
         x = cx - W / 2 + k * W / bays
         box((x, fy - 0.1, H / 2), (0.55, 0.2, H), M['cream'])
         for j in range(int(H / 0.55)): box((x, fy - 0.2, 0.3 + j * 0.55), (0.62, 0.06, 0.06), M['iron'] if False else M['cream'])
     for k in range(bays):
         x = cx - W / 2 + (k + 0.5) * W / bays
-        window(x, fy, 0.9, 1.3, 1.7, M, lit)
-        window(x, fy, H / 2 + 0.6, 1.2, 1.5, M, lit, balcony=True)
+        window(x, fy, 0.8, 1.75, 1.9, M, lit)
+        window(x, fy, H / 2 + 0.5, 1.6, 1.6, M, lit, balcony=True)
 
 
 def villa_med(M, lit=False):
@@ -78,13 +78,13 @@ def villa_med(M, lit=False):
     for xx in (-2.3, 2.3): window(xx, -0.02, 0.9, 1.1, 1.6, M, lit)
     for k in range(3): box((0, -3.4 - k * 0.45, 0.08 + (2 - k) * 0.15), (8.4, 0.45, 0.16 + (2 - k) * 0.3), M['cream'])
     for s in (-1, 1):                                                                 # wall lanterns
-        box((s * 1.9, -0.25, 2.9), (0.26, 0.26, 0.42), M['lamp']); box((s * 1.9, -0.25, 3.15), (0.34, 0.34, 0.07), M['iron'])
+        box((s * 1.9, -0.25, 2.9), (0.26, 0.26, 0.42), M['lamp'] if lit else M['wglass']); box((s * 1.9, -0.25, 3.15), (0.34, 0.34, 0.07), M['iron'])
         if lit:
             bpy.ops.object.light_add(type='POINT', location=(s * 1.9, -0.7, 2.9)); o = bpy.context.object; o.data.energy = 90; o.data.color = (1, 0.7, 0.4)
     if lit:
         for xx in (-7.3, 0.0, 7.3):
             bpy.ops.object.light_add(type='AREA', location=(xx, -2.0, 2.6)); o = bpy.context.object
-            o.data.energy = 160; o.data.size = 6; o.data.color = (1, 0.68, 0.38); o.rotation_euler = (math.radians(-80), 0, 0)
+            o.data.energy = 70; o.data.size = 6; o.data.color = (1, 0.68, 0.38); o.rotation_euler = (math.radians(-80), 0, 0)
     # plants on the steps and along the front, bench
     for (x, y, sc, k) in ((-4.4, -3.6, 2.3, 'potted_plant_01'), (4.4, -3.6, 2.3, 'potted_plant_01'), (-8.0, -0.9, 2.0, 'potted_plant_04'),
                           (8.0, -0.9, 2.0, 'potted_plant_04'), (-5.6, -1.0, 1.8, 'potted_plant_02'), (5.6, -1.0, 1.8, 'potted_plant_02')):
@@ -95,17 +95,23 @@ def courtyard_med(M, lit=False):
     plane((0, -10, 0), 200, 200, M['grass'], apply=True)
     plane((0, -11.0, 0.01), 40, 26, M['court'], apply=True)
     for s in (-1, 1):
-        for k in range(4): cypress(s * (17.5 + (k % 2) * 1.2), -3 - k * 4.5, 8.5, M)
-        cypress(s * 16.2, 3.0, 10, M)
+        for k, (x, y, h) in enumerate(((11.6, -4.2, 8.5), (12.6, -6.0, 7.5), (14.8, -4.8, 9.5), (17.0, -8.0, 8.0))): cypress(s * x, y, h, M)
     BS.gate(M)
     import bugatti_props as BP
     BP.hills()
-    for s in (-1, 1): BP.lamp_post(s * 6.0, -14.0, 3.2, lit=lit)
+    if lit:                                                                           # warm spill on the court, like the ref night
+        for x, y in ((-5, -6), (5, -6), (0, -9)):
+            bpy.ops.object.light_add(type='AREA', location=(x, y, 5.0)); o = bpy.context.object; o.data.energy = 260; o.data.size = 6; o.data.color = (1, 0.62, 0.34)
 
 
 def lighting_med(sc, tod):
     """Warm low sun from the front-left with long soft shadows, real sky (HDRI) for day."""
-    if tod == 'night': BS.lighting(sc, 'night'); return
+    if tod == 'night':                                                                # ref night: rich blue sky with stars, moonlight, warm windows
+        BS.sky(sc, [(0.5, (0.16, 0.22, 0.45)), (0.58, (0.07, 0.12, 0.34)), (0.85, (0.02, 0.04, 0.14))], 1.0); BS.stars(sc)
+        bpy.ops.object.light_add(type='SUN', rotation=(math.radians(50), 0, math.radians(200))); o = bpy.context.object; o.data.energy = 1.1; o.data.color = (0.6, 0.72, 1)
+        P = bpy.data.materials['glasslit'].node_tree.nodes.get('Principled BSDF')
+        if P: P.inputs['Emission Strength'].default_value = 1.1
+        return
     w = sc.world or bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; nt = w.node_tree; nt.nodes.clear()
     import os
     env = nt.nodes.new('ShaderNodeTexEnvironment'); env.image = bpy.data.images.load(os.path.join(BR.PH, 'sky.hdr'))
@@ -120,3 +126,9 @@ def hero_med(tod='day', car_here=True, lights=False, envelope=False):
     villa_med(M, lit); courtyard_med(M, lit); lighting_med(sc, tod)
     if car_here: BS.car(BS.CAR[0], BS.CAR[1], M, rot=math.radians(-24), lights=lights, envelope=envelope)
     return sc, M
+
+
+def fill_mats(M):
+    """Older shots use keys of the v1 villa (stucco, trim...): point them at the v4 materials."""
+    for old, new in (('stucco', 'brown'), ('stucco2', 'brown'), ('trim', 'cream'), ('tiles', 'redtile'), ('doorwood', 'dwood')):
+        M[old] = M[new]

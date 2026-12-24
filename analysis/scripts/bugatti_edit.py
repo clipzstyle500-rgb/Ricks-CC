@@ -30,7 +30,7 @@ if V2:                                                   # v2: face-tracking cam
     FR = '/tmp/claude-0/s/543218172822/scratchpad/bug2'; SCR = '/tmp/claude-0/s/543218172822/scratchpad/bug2_edit'
     OUT = os.path.join(A, 'rio_clips/bugatti_scene/video/bugatti_rio_v2_test.mp4')
     SHOTS = [('wheel', 'day', 0.0, 1.4, 'cut'), ('driver', 'interior', 1.4, 2.9, 'cut'), ('counter', 'day', 2.9, 4.1, 'dissolve'),
-             ('nightthief', 'night', 4.1, 5.6, 'cut'), ('gauge', 'gauge', 5.6, 6.9, 'cut'), ('police', 'living', 6.9, 9.1, 'cut')]
+             ('nightthief', 'night', 4.1, 5.6, 'cut'), ('gauge', 'gauge', 5.6, 6.9, 'cut'), ('police', 'day', 6.9, 9.1, 'cut')]
     N = int(END * FPS)
 def f_(t): return int(round(t * FPS))
 

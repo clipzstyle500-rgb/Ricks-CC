@@ -78,17 +78,17 @@ def s_driver(u, t, f):      # "the exact same Bugatti 365 times": the thief at t
 
 def s_counter(u, t, f):     # "times": hero wide; the car is there / gone / there with each day number; the thief by the car, camera pushes
     on = int(t * 4.2) % 2 == 0
-    P = (2.0, CAR[1] - 1.9, 0)
-    return dict(cam=lerpv((0.0, -19.6, 1.7), (0.2, -17.2, 1.6), u), tgt=lerpv((0.0, -3.0, 3.7), (0.6, -8.0, 2.2), u), lens=23,
+    P = (1.5, CAR[1] - 1.3, 0)
+    return dict(cam=lerpv((-0.6, -16.8, 1.2), (0.1, -15.2, 1.15), u), tgt=lerpv((0.2, -2.0, 3.4), (0.6, -4.0, 2.6), u), lens=20,
                 car=car_park() if on else None, actors=[A('thief', P, eyes='happy', mouth=talk(f, 'smirk'), arm_r=(60 + 30 * math.sin(t * 12), 0.6))])
 
 
 def s_night_thief(u, t, f):  # "every single night he brought it back": night, travel from the hero wide into the thief (medium), car behind
     P = (1.7, CAR[1] - 2.2, 0); hd, D = head_of(P, 1.7)
     c1, t1 = face_cam(hd, D, 0.46, 22, az=-14, el=-7, fy=0.46)
-    k = ease(min(1, u / 0.55)); c0, t0 = (0.0, -19.6, 1.7), (0.0, -3.0, 3.4)
+    k = ease(min(1, u / 0.55)); c0, t0 = (-0.6, -16.8, 1.2), (0.2, -2.0, 3.4)
     look = 'look_l' if t < 5.0 else 'open'
-    return dict(cam=lerpv(c0, c1, k), tgt=lerpv(t0, t1, k), lens=lerp(23, 22, k), car=car_park(),
+    return dict(cam=lerpv(c0, c1, k), tgt=lerpv(t0, t1, k), lens=lerp(20, 22, k), car=car_park(),
                 actors=[A('thief', P, eyes=look, mouth=talk(f, 'smirk'), arm_r=(60, 0.6) if t > 5.0 else (20, 0.5), hold='thumb' if t > 5.0 else None)])
 
 
@@ -99,9 +99,9 @@ def s_gauge(u, t, f):        # "with a full tank of gas": fuel gauge macro, need
 
 
 def s_police(u, t, f):       # "the young billionaire called the police": her medium close-up on the phone, push in, she talks
-    P = (-1.1, -0.9, 0.0); h = 1.6; hd, D = head_of(P, h)
-    cam, tgt = face_cam(hd, D, lerp(0.42, 0.49, ease(u)), 22, az=lerp(12, 6, u), el=-7, fy=0.47)
-    return dict(cam=cam, tgt=tgt, lens=22, car=None,
+    P = (1.6, -11.8, 0.0); h = 1.75; hd, D = head_of(P, h)            # ref: owner big in front of the villa, car at the frame edge
+    cam, tgt = face_cam(hd, D, lerp(0.42, 0.49, ease(u)), 22, az=lerp(-4, -10, u), el=-7, fy=0.47)
+    return dict(cam=cam, tgt=tgt, lens=22, car=car_park(),
                 actors=[A('girl', P, h=h, eyes='open', mouth=talk(f, 'flat'), brow=0.04 if t > 8.3 else 0.0, arm_r=(35, 0.6), hold='phone',
                           arm_l=(-100 + 25 * math.sin(t * 5), 0.6))])
 
@@ -112,7 +112,7 @@ SHOTS = [  # name, fn, set, t0, t1, transition-out
     ('counter', s_counter, 'day', 2.9, 4.1, 'dissolve'),
     ('nightthief', s_night_thief, 'night', 4.1, 5.6, 'cut'),
     ('gauge', s_gauge, 'gauge', 5.6, 6.9, 'cut'),
-    ('police', s_police, 'living', 6.9, 9.1, 'cut'),
+    ('police', s_police, 'day', 6.9, 9.1, 'cut'),
 ]
 EXPO = dict(BA.EXPO, interior=-0.7, gauge=-0.4)
 
