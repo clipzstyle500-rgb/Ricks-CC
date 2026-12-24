@@ -44,6 +44,7 @@ def frame(f):
     c = G.setdefault('cache', {})
     if f in c: return c[f]
     im = cv2.imread(os.path.join(FR, f'{f:04d}.png'))
+    if im is None: im = cv2.imread(os.path.join(FR, f'{f:04d}.jpg'))                 # frames from helper sessions
     if im is None: im = np.zeros((960, 540, 3), np.uint8)
     y = cv2.resize(grade(cv2.cvtColor(im, cv2.COLOR_BGR2RGB)), (W, H), interpolation=cv2.INTER_CUBIC)
     y = np.clip(y * 1.3 - cv2.GaussianBlur(y, (0, 0), 1.6) * 0.3, 0, 1)
@@ -115,7 +116,7 @@ def audio(total):
 
 def main():
     os.makedirs(os.path.dirname(OUT), exist_ok=True); os.makedirs(SCR, exist_ok=True)
-    miss = [f for f in range(N) if not os.path.exists(os.path.join(FR, f'{f:04d}.png'))]
+    miss = [f for f in range(N) if not any(os.path.exists(os.path.join(FR, f'{f:04d}.{e}')) for e in ('png', 'jpg'))]
     if miss: print('missing frames:', len(miss), miss[:10])
     wav = audio(N / FPS); tmp = os.path.join(SCR, 'video.mp4')
     p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
