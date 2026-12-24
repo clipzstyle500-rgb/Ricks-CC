@@ -26,15 +26,14 @@ def mats_med(M):
 
 def window(x, y, z0, w, h, M, lit, balcony=False, door=False):
     g = (M['glasslit'] if lit else (M['dwood'] if door else M['wglass']))
-    o = arch_shape(x, y - 0.18, z0, w + 0.5, h, M['cream'])                           # cream stone surround, deep (solidified)
-    sm = o.modifiers.new('sol', 'SOLIDIFY'); sm.thickness = 0.16
-    arch_shape(x, y + 0.04, z0, w, h, g)                                              # glass set back in a recess
+    arch_shape(x, y - 0.06, z0, w + 0.5, h, M['cream'])                               # cream stone surround
+    arch_shape(x, y - 0.1, z0, w, h, g)                                               # glass in front of it (no coplanar overlap)
     box((x, y - 0.24, z0 + h + w / 2 + 0.1), (0.34, 0.14, 0.4), M['cream'])             # keystone
     box((x, y - 0.08, z0 - 0.1), (w + 0.7, 0.3, 0.16), M['cream'])                     # sill
     if not door:                                                                      # black glazing bars + fan bars
-        box((x, y + 0.02, z0 + h / 2), (0.04, 0.02, h), M['iron']); box((x, y + 0.02, z0 + h * 0.55), (w, 0.02, 0.04), M['iron'])
+        box((x, y - 0.13, z0 + h / 2), (0.04, 0.02, h), M['iron']); box((x, y - 0.13, z0 + h * 0.55), (w, 0.02, 0.04), M['iron'])
         for k in range(5):
-            a = math.pi * (k + 1) / 6; o = box((x + math.cos(a) * w * 0.25, y + 0.02, z0 + h + math.sin(a) * w * 0.25), (0.03, 0.02, w * 0.5), M['iron']); o.rotation_euler.y = -a + math.pi / 2
+            a = math.pi * (k + 1) / 6; o = box((x + math.cos(a) * w * 0.25, y - 0.13, z0 + h + math.sin(a) * w * 0.25), (0.03, 0.02, w * 0.5), M['iron']); o.rotation_euler.y = -a + math.pi / 2
     else:
         box((x, y - 0.1, z0 + h / 2 + 0.3), (0.04, 0.03, h + w / 2), M['iron'])
         for s in (-1, 1): box((x + s * 0.18, y - 0.13, z0 + h * 0.48), (0.05, 0.05, 0.32), M['gold'])
@@ -119,7 +118,7 @@ def lighting_med(sc, tod):
     import os
     env = nt.nodes.new('ShaderNodeTexEnvironment'); env.image = bpy.data.images.load(os.path.join(BR.PH, 'sky.hdr'))
     bg = nt.nodes.new('ShaderNodeBackground'); bg.inputs['Strength'].default_value = 1.0 if tod == 'day' else 0.7
-    hs = nt.nodes.new('ShaderNodeHueSaturation'); hs.inputs['Saturation'].default_value = 0.55; hs.inputs['Value'].default_value = 1.15   # ref sky: pale, hazy
+    hs = nt.nodes.new('ShaderNodeHueSaturation'); hs.inputs['Saturation'].default_value = 0.75; hs.inputs['Value'].default_value = 1.1   # ref sky: pale, hazy
     out = nt.nodes.new('ShaderNodeOutputWorld'); nt.links.new(env.outputs['Color'], hs.inputs['Color']); nt.links.new(hs.outputs['Color'], bg.inputs['Color']); nt.links.new(bg.outputs['Background'], out.inputs['Surface'])
     bpy.ops.object.light_add(type='SUN', rotation=(math.radians(62 if tod == 'day' else 72), 0, math.radians(-35)))
     s = bpy.context.object; s.data.energy = 3.6 if tod == 'day' else 3.0; s.data.angle = math.radians(3); s.data.color = (1, 0.86, 0.68) if tod == 'day' else (1, 0.72, 0.5)
