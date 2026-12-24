@@ -347,6 +347,9 @@ def build_living():
         o = img_plane(nm, path, ext[0] * 0.86, ext[2] * 0.8, emit=1.2); o.parent = lp
         o.rotation_euler.x = math.radians(90 - 3); o.location = (0, ext[1] * 0.44, ext[2] * 0.52); G[nm] = o
     room_mats()
+    wm = bpy.data.materials['lv_floor']                                                   # the model is open at a corner (tree + sky showed behind her): close it with walls
+    for c, sz in (((0, 2.58, 1.3), (12.0, 0.08, 3.2)), ((5.98, -0.4, 1.3), (0.08, 6.0, 3.2)), ((-5.98, -0.4, 1.3), (0.08, 6.0, 3.2))):
+        box(c, sz, wm)
     L = BR.load_gltf
     rug = ground(1, flat('rug', (0.62, 0.12, 0.14), 0.9)); rug.scale = (3.6, 2.6, 1); rug.location = (-0.2, 0.0, -0.19)
     rb = ground(1, flat('rug_border', (0.95, 0.78, 0.35), 0.8)); rb.scale = (3.9, 2.9, 1); rb.location = (-0.2, 0.0, -0.195)
