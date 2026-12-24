@@ -36,7 +36,7 @@ V3 = '--v3' in sys.argv
 if V3:                                                   # v3: camera travels, real nozzle and phone, loud SFX (blender/bugatti_anim3.py)
     END = float(sys.argv[sys.argv.index('--v3') + 1])
     FR = '/tmp/claude-0/s/543218172822/scratchpad/bug3'; SCR = '/tmp/claude-0/s/543218172822/scratchpad/bug3_edit'
-    OUT = os.path.join(A, 'rio_clips/bugatti_scene/video/bugatti_rio_v3_test.mp4')
+    OUT = os.path.join(A, 'rio_clips/bugatti_scene/video/bugatti_rio_v4_test.mp4')
     SHOTS = [('hook', 'night', 0.0, 1.25, 'travel'), ('driver', 'night', 1.25, 2.9, 'travel'), ('counter', 'night', 2.9, 4.1, 'travel'),
              ('back', 'night', 4.1, 5.6, 'dissolve'), ('fuel', 'night', 5.6, 6.9, 'dissolve'), ('police', 'day', 6.9, 9.1, 'end')]
     N = int(END * FPS)
