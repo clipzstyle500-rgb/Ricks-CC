@@ -93,6 +93,7 @@ How to use this file:
 | Bridge soldier: red coat (4), white X straps, hat 7 (black shako) | "4", "7" |
 | Fast voice (pauses cut, sped up) | "Fast ok" |
 | Bugatti girl 1: long red silk dress (user photo style: mandarin collar, frog buttons, flower print, slit), black bun + pin (`bugatti_cast.GIRL`) | "Girl one ok" (2026-12-23) |
+| Bugatti v3 look direction: real CC0 textures (stone ground, plaster walls, marble trim, clay roof, wood doors, real potted plants, no toy flower balls), close-low Ricks camera (head ~0.5 of frame), bigger heads / thinner bodies / longer legs (HEAD_SCALE 1.3, TOR 0.8, LEG 1.05). Keep pushing it closer to the Ferrari ref style | "First I tell look like that video style make and improve ok" (2026-12-24) |
 | Thief look 1 (striped shirt, black beanie, black eye mask, green hair showing), in EVERY scene (no suit change) | "Theif one ok", "Every scene" (2026-12-23) |
 | Rio Narrator voice 2 (G38Bs…), fast recipe, NO pitch change: Bugatti test voice | "Yes" (2026-12-23) |
 | Narrator voice 2 (about 197 Hz, lively) | "voice 2 save" |

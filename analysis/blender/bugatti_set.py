@@ -317,10 +317,14 @@ def new_scene():
     ch = bpy.data.collections.new('chars'); sc.collection.children.link(ch); return sc, mats()
 
 
+REAL = True          # v3 look ('ok'): real photo textures + real plants
+
+
 def hero(tod='day', car_here=True, lights=False, envelope=False):
     sc, M = new_scene(); lit = tod == 'night'
     villa(M, lit); courtyard(M, lit); lighting(sc, tod)
     if car_here: car(CAR[0], CAR[1], M, rot=math.radians(-24), lights=lights, envelope=envelope)
+    if REAL: import bugatti_real as BR; BR.realify(M, tod)
     return sc, M
 
 

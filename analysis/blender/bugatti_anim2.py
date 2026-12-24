@@ -53,7 +53,7 @@ def face_cam(head, D, frac, lens, az=0.0, el=4.0, fy=0.44):
 
 def head_of(P, h):
     """Head centre and width for a standing cast card of height h at feet P (measured on the sprites: head D ~ 0.36 h, centre 0.80 h)."""
-    return (P[0], P[1], P[2] + 0.80 * h), 0.36 * h
+    return (P[0], P[1], P[2] + 0.79 * h), 0.30 * h          # v3 proportions (bigger head, longer legs)
 
 
 def car_world(loc):
@@ -85,10 +85,10 @@ def s_counter(u, t, f):     # "times": hero wide; the car is there / gone / ther
 
 def s_night_thief(u, t, f):  # "every single night he brought it back": night, travel from the hero wide into the thief (medium), car behind
     P = (1.7, CAR[1] - 2.2, 0); hd, D = head_of(P, 1.7)
-    c1, t1 = face_cam(hd, D, 0.40, 28, az=-14, el=5)
+    c1, t1 = face_cam(hd, D, 0.46, 22, az=-14, el=-7, fy=0.46)
     k = ease(min(1, u / 0.55)); c0, t0 = (0.0, -19.6, 1.7), (0.0, -3.0, 3.4)
     look = 'look_l' if t < 5.0 else 'open'
-    return dict(cam=lerpv(c0, c1, k), tgt=lerpv(t0, t1, k), lens=lerp(23, 28, k), car=car_park(),
+    return dict(cam=lerpv(c0, c1, k), tgt=lerpv(t0, t1, k), lens=lerp(23, 22, k), car=car_park(),
                 actors=[A('thief', P, eyes=look, mouth=talk(f, 'smirk'), arm_r=(60, 0.6) if t > 5.0 else (20, 0.5), hold='thumb' if t > 5.0 else None)])
 
 
@@ -100,9 +100,9 @@ def s_gauge(u, t, f):        # "with a full tank of gas": fuel gauge macro, need
 
 def s_police(u, t, f):       # "the young billionaire called the police": her medium close-up on the phone, push in, she talks
     P = (-1.1, -0.9, 0.0); h = 1.6; hd, D = head_of(P, h)
-    cam, tgt = face_cam(hd, D, lerp(0.40, 0.47, ease(u)), 28, az=lerp(12, 6, u), el=3)
-    return dict(cam=cam, tgt=tgt, lens=28, car=None,
-                actors=[A('girl', P, h=h, eyes='open', mouth=talk(f, 'flat'), brow=0.04 if t > 8.3 else 0.0, arm_r=(80, 0.42), hold='phone',
+    cam, tgt = face_cam(hd, D, lerp(0.42, 0.49, ease(u)), 22, az=lerp(12, 6, u), el=-7, fy=0.47)
+    return dict(cam=cam, tgt=tgt, lens=22, car=None,
+                actors=[A('girl', P, h=h, eyes='open', mouth=talk(f, 'flat'), brow=0.04 if t > 8.3 else 0.0, arm_r=(35, 0.6), hold='phone',
                           arm_l=(-100 + 25 * math.sin(t * 5), 0.6))])
 
 
