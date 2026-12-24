@@ -53,6 +53,46 @@ def frame(f):
     return y
 
 
+# number pop-ups (user: numbers OK, still no words/names): (text, t_in, t_out, y as fraction of height, colour)
+POPS = [('365', 1.9, 2.9, 0.18, (255, 255, 255)), ('7:00', 14.6, 16.0, 0.16, (255, 255, 255)), ('8:00', 16.5, 17.9, 0.16, (255, 214, 90)),
+        ('$50,000', 19.3, 20.8, 0.16, (255, 214, 90)), ('45', 29.1, 30.6, 0.16, (255, 255, 255)), ('365', 45.3, 46.7, 0.18, (255, 255, 255)),
+        ('$10,000', 52.2, 53.4, 0.18, (120, 230, 140)), ('4,000 ★★★★★', 57.9, 59.6, 0.16, (255, 214, 90))]
+FONT = '/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf'
+
+
+def pop_img(text, col):
+    key = ('pop', text)
+    if key in G: return G[key]
+    from PIL import Image, ImageDraw, ImageFont
+    fs = 300 if len(text) <= 4 else 210
+    ft = ImageFont.truetype(FONT, fs); star = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', int(fs * 0.8))
+    parts = text.split(' ', 1); im = Image.new('RGBA', (W, 520), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    widths = [d.textlength(parts[0], font=ft)] + ([d.textlength(' ' + parts[1], font=star)] if len(parts) > 1 else [])
+    x = (W - sum(widths)) / 2; y = 260
+    for k, (txt, fnt) in enumerate(((parts[0], ft),) + (((' ' + parts[1], star),) if len(parts) > 1 else ())):
+        d.text((x + 8, y + 10), txt, font=fnt, fill=(0, 0, 0, 120), anchor='lm')                       # soft drop shadow
+        d.text((x, y), txt, font=fnt, fill=col + (255,), anchor='lm', stroke_width=20, stroke_fill=(20, 20, 24, 255))
+        x += widths[k]
+    a = np.asarray(im).astype(np.float32) / 255; G[key] = a; return a
+
+
+def add_pops(y, f):
+    t = f / FPS
+    for text, t0, t1, yy, col in POPS:
+        if not (t0 <= t < t1): continue
+        a = pop_img(text, col); k = (t - t0) * FPS; ko = (t1 - t) * FPS
+        sc = 1.0 + 0.35 * np.exp(-k / 2.5) * np.cos(k * 0.9) if k < 10 else 1.0                         # pop in with a small overshoot
+        if ko < 4: sc *= ko / 4                                                                          # shrink out
+        if sc <= 0.05: continue
+        h0, w0 = a.shape[:2]; img = cv2.resize(a, (max(1, int(w0 * sc)), max(1, int(h0 * sc))), interpolation=cv2.INTER_LINEAR)
+        h1, w1 = img.shape[:2]; cx, cy = W // 2, int(yy * H)
+        x0, y0 = cx - w1 // 2, cy - h1 // 2; xa, ya = max(0, x0), max(0, y0); xb, yb = min(W, x0 + w1), min(H, y0 + h1)
+        if xb <= xa or yb <= ya: continue
+        src = img[ya - y0:yb - y0, xa - x0:xb - x0]; al = src[..., 3:4]
+        y[ya:yb, xa:xb] = y[ya:yb, xa:xb] * (1 - al) + src[..., :3] * al
+    return y
+
+
 def compose(f):
     y = frame(f); i = max(j for j, s in enumerate(SHOTS) if f_(s[2]) <= f)
     if i > 0:
@@ -62,6 +102,7 @@ def compose(f):
             if ptr == 'whip':
                 kk = int(60 * (1 - w)) * 2 + 1; a = cv2.blur(a, (kk, 1)); y = cv2.blur(y, (int(60 * (1 - w)) + 1, 1))
             y = a * (1 - w) + y * w
+    y = add_pops(np.array(y, copy=True), f)
     return (np.clip(y, 0, 1) * 255).astype(np.uint8)
 
 
