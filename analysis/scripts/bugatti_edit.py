@@ -40,6 +40,22 @@ if V3:                                                   # v3: camera travels, r
     SHOTS = [('hook', 'night', 0.0, 1.25, 'travel'), ('driver', 'night', 1.25, 2.9, 'travel'), ('counter', 'night', 2.9, 4.1, 'travel'),
              ('back', 'night', 4.1, 5.6, 'dissolve'), ('fuel', 'night', 5.6, 6.9, 'dissolve'), ('police', 'day', 6.9, 9.1, 'end')]
     N = int(END * FPS)
+FULL = '--full' in sys.argv
+if FULL:                                                 # full 63 s in the approved v4 style (blender/bugatti_anim4.py); same frame folder as the test
+    V3 = True
+    FR = '/tmp/claude-0/s/543218172822/scratchpad/bug3'; SCR = '/tmp/claude-0/s/543218172822/scratchpad/bug4_edit'
+    OUT = os.path.join(A, 'rio_clips/bugatti_scene/video/bugatti_rio_full.mp4')
+    _IN = [('hook', 'night', 0.0, 1.25, None), ('driver', 'night', 1.25, 2.9, 'travel'), ('counter', 'night', 2.9, 4.1, 'travel'), ('back', 'night', 4.1, 5.6, 'travel'),
+           ('fuel', 'night', 5.6, 6.9, 'dissolve'), ('police', 'day', 6.9, 9.1, 'dissolve'), ('report', 'day', 9.1, 10.4, 'travel'), ('washed', 'day', 10.4, 12.85, 'travel'),
+           ('fresh', 'day', 12.85, 13.95, 'travel'), ('vanish', 'morning', 13.95, 16.3, 'dissolve'), ('nightback', 'night', 16.3, 18.25, 'dissolve'),
+           ('gate', 'day', 18.25, 21.1, 'dissolve'), ('remote', 'morning', 21.1, 22.75, 'dissolve'), ('gps', 'day', 22.75, 24.75, 'dissolve'),
+           ('warehouse', 'places', 24.75, 25.8, 'dissolve'), ('hotel', 'places', 25.8, 26.8, 'whip'), ('cafe', 'places', 26.8, 27.5, 'whip'),
+           ('airport', 'places', 27.5, 28.3, 'whip'), ('dentist', 'places', 28.3, 31.2, 'whip'), ('guards', 'day', 31.2, 34.1, 'dissolve'),
+           ('gone', 'morning', 34.1, 35.55, 'dissolve'), ('coffee', 'morning', 35.55, 38.6, 'travel'), ('suit', 'morning', 38.6, 41.95, 'travel'),
+           ('service', 'garage', 41.95, 44.75, 'dissolve'), ('day365', 'morning', 44.75, 47.95, 'dissolve'), ('envelope', 'day', 47.95, 53.45, 'dissolve'),
+           ('card', 'day', 53.45, 55.45, 'travel'), ('laptop', 'living', 55.45, 59.8, 'dissolve'), ('photo', 'living', 59.8, 62.2, 'travel'), ('shock', 'living', 62.2, 63.1, 'travel')]
+    SHOTS = [(n, st, a, b, (_IN[k + 1][4] if k + 1 < len(_IN) else 'end')) for k, (n, st, a, b, _) in enumerate(_IN)]
+    N = int(63.1 * FPS)
 def f_(t): return int(round(t * FPS))
 
 
@@ -173,6 +189,25 @@ def events_v3():                                         # user: "sound effects 
             (4.1, 'car_arrive', 1.0, 2.0), (5.15, 'wink', 0.7, 0.5), (5.6, 'fuel_fill', 1.0, 1.3), (6.7, 'ding', 0.6, 0.6),
             (7.0, 'phone_ring', 0.9, 1.6)]
 if V3: events = events_v3
+def events_full():                                       # every key action audible, sparse (Ricks): v3 hook block + one sound per story beat
+    return events_v3() + [
+        (10.3, 'car_arrive', 0.9, 1.6), (11.2, 'sparkle', 0.8, 1.2), (11.75, 'whoosh', 0.45, 0.6), (13.0, 'sparkle', 0.6, 1.0),
+        (13.95, 'whoosh', 0.4, 0.6), (15.6, 'car_launch', 1.0, 1.6), (15.75, 'gasp', 0.6, 1.0),
+        (16.35, 'car_arrive', 1.0, 1.8), (17.45, 'wink', 0.6, 0.5),
+        (18.4, 'clang', 0.7, 1.2), (19.7, 'ding', 0.5, 0.7),
+        (21.95, 'click', 0.9, 0.4), (22.05, 'remote_gate', 0.9, 1.4),
+        (23.0, 'ding', 0.35, 0.5), (23.5, 'ding', 0.3, 0.5),
+        (24.75, 'whoosh', 0.6, 0.7), (25.8, 'whoosh', 0.6, 0.6), (26.8, 'whoosh', 0.6, 0.6), (27.5, 'airport', 0.7, 0.8), (28.3, 'whoosh', 0.6, 0.6),
+        (29.6, 'ding', 0.4, 0.6),
+        (32.3, 'boots', 0.7, 0.8), (34.1, 'whoosh', 0.5, 0.7), (35.0, 'popup', 0.6, 0.5),
+        (36.8, 'slurp', 0.8, 0.9), (37.9, 'bite', 0.8, 0.7),
+        (40.3, 'wink', 0.6, 0.5), (41.1, 'click', 0.7, 0.4),
+        (42.0, 'whoosh', 0.45, 0.6), (42.9, 'clang', 0.5, 0.6), (43.6, 'tray_clack', 0.5, 0.5), (44.2, 'drip', 0.6, 0.6),
+        (47.0, 'gasp', 0.8, 1.2),
+        (48.9, 'envelope', 0.8, 1.2), (50.0, 'popup', 0.5, 0.4), (50.7, 'popup', 0.5, 0.4), (51.6, 'popup', 0.5, 0.4), (52.3, 'sparkle', 0.6, 1.0),
+        (54.0, 'sparkle', 0.5, 1.0),
+        (57.0, 'click', 0.5, 0.3), (58.8, 'ding', 0.45, 0.6), (60.4, 'click', 0.9, 0.4), (61.4, 'popup', 0.6, 0.5), (62.2, 'boom', 0.7, 1.2), (62.25, 'gasp', 0.9, 1.0)]
+if FULL: events = events_full
 
 
 def audio(total):

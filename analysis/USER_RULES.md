@@ -124,5 +124,7 @@ How to use this file:
 | NEVER leave sound effects too quiet to hear. Every key action gets an audible SFX (engine, screech, fuel, phone), still not a whoosh on every travel. |
 | NEVER open with a slow or plain hook shot (a parked wheel close-up). The first 1-2 s must grab: action from frame 1, high-angle fast camera, the story object doing something strange. |
 | NEVER use a Sketchfab model unless its licence is CC Attribution or CC0 (no NonCommercial, NoDerivs or Editorial). Credit every CC-BY author in the description. The user's picks: car = Bugatti Bolide (2026-12-24). |
+| NEVER let a held prop (cup, card, key, croissant) cover a face. The prop sits in the drawn hand; arms are written as raise angles (0 hang, 90 out, 180 up) and converted for the sprite kit. Check one frame per held prop before the full render. |
 
 | KEEP the v3 test style (user: "Good", 2026-12-24): action hook with car launch + swooping camera, camera travels between shots, real nozzle, loud SFX, Bolide villa at night. |
+| KEEP the v4 test (user: "Great all", 2026-12-24): real Sketchfab phone in the hand, characters always moving (walk-in, hop, bounce, pace), expressions only during narration, camera moving every frame. Build every other scene the same way, with real Sketchfab props for realism. |

@@ -473,11 +473,13 @@ def sprite_png(kind, **pose):
     from PIL import Image
     import bugatti_cast as BC, milo_3d_sets as S
     key = hashlib.md5((kind + json.dumps(pose, sort_keys=True, default=str) + str((S.HEAD_SCALE, S.TOR_SCALE, S.LEG_LEN))).encode()).hexdigest()[:12]; path = os.path.join(SPR, f'{kind}_{key}.png')
-    if not os.path.exists(path):
-        c = dict(girl=BC.GIRL, thief=BC.THIEF, guard=BC.GUARD, cop=BC.COP)[kind]
+    if not os.path.exists(path) or not os.path.exists(path + '.box'):
+        c = dict(girl=BC.GIRL, thief=BC.THIEF, thiefsuit=BC.THIEF_SUIT, guard=BC.GUARD, cop=BC.COP)[kind]
         t, _ = S.milo_sprite(c, **pose)
         pm = t.pyr[0].astype(np.float32); a = pm[..., 3:4] / 255; rgb = np.where(a > 0, pm[..., :3] / np.maximum(a, 1e-3), 0)
-        im = Image.fromarray(np.concatenate([rgb.clip(0, 255), pm[..., 3:4]], 2).astype(np.uint8), 'RGBA'); im.crop(im.getbbox()).save(path)
+        im = Image.fromarray(np.concatenate([rgb.clip(0, 255), pm[..., 3:4]], 2).astype(np.uint8), 'RGBA'); bb = im.getbbox()
+        if not os.path.exists(path): im.crop(bb).save(path)
+        open(path + '.box', 'w').write(' '.join(map(str, bb)))          # crop box on the full canvas: lines up sprites of different poses
     return path
 
 
