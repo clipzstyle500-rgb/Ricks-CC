@@ -68,7 +68,7 @@ def mats():
         cream=tex_mat('cream', 'noise', (0.8, 0.72, 0.6), (0.88, 0.8, 0.68), scale=2, bump=0.05),
         wood=tex_mat('cladding', 'wave', (0.3, 0.16, 0.08), (0.5, 0.29, 0.14), scale=3.0, mapscale=(1, 0.05, 1), bump=0.2),
         stone=brick_mat('stonewall', (0.62, 0.56, 0.48), (0.52, 0.46, 0.39), mortar=(0.3, 0.28, 0.25), scale=1.6),
-        glass=flat('glass', (0.06, 0.1, 0.15), 0.04, metal=0.5), glasslit=flat('glasslit', (1.0, 0.66, 0.34), 0.3, emit=0.8),
+        glass=flat('glass', (0.06, 0.1, 0.15), 0.04, metal=0.5), glasslit=flat('glasslit', (1.0, 0.66, 0.34), 0.3, emit=0.5), shopwin=flat('shopwin', (0.55, 0.4, 0.25), 0.2, emit=0.25),
         frame=flat('frame', (0.07, 0.07, 0.08), 0.4, metal=0.6), gold=flat('gold', (0.85, 0.62, 0.2), 0.25, metal=1.0),
         hedge=tex_mat('hedge', 'noise', (0.05, 0.18, 0.04), (0.14, 0.32, 0.07), scale=4, bump=0.6),
         pot=tex_mat('pot', 'noise', (0.24, 0.22, 0.2), (0.32, 0.3, 0.27), scale=5, bump=0.2),
@@ -368,7 +368,7 @@ def shopfront(x, kind, M):
     for fy in (5.6, 8.9):                                                              # upper floors: arched windows + shutters
         for k in range(4): arch_window(x - 4.8 + k * 3.2, 0.0, fy, 1.1, 1.6, M, lit=False)
     if kind in ('bed', 'tooth'): bougain(x - 6.2, 0.0, 6.5, 0.45, 3.5, M, n=120, seed=len(kind))
-    box((x - 2.5, -0.02, 1.7), (6.5, 0.08, 3.0), M['glasslit'] if kind != 'tooth' else M['glass'])  # shop window
+    box((x - 2.5, -0.02, 1.7), (6.5, 0.08, 3.0), M['shopwin'])  # shop window (dim warm glow, not blown white)
     box((x + 3.6, -0.02, 1.5), (2.0, 0.1, 2.9), M['frame']); box((x + 3.6, -0.08, 1.5), (1.6, 0.06, 2.5), M['glass'])
     aw = flat('awning_' + kind, tuple(c / 255 * 0.9 for c in SIGN_COL[kind]), 0.6)
     o = box((x, -1.0, 3.4), (13.0, 2.0, 0.08), aw); o.rotation_euler.x = math.radians(-14)
@@ -462,7 +462,9 @@ def sprite_png(kind, **pose):
 
 
 def actor(kind, P, cam, h=1.7, **pose):
-    return person(sprite_png(kind, **pose), P, h, cam, bpy.data.collections['chars'])
+    o = person(sprite_png(kind, **pose), P, h, cam, bpy.data.collections['chars'])
+    o.scale.x = -1                     # person() shows the card mirrored: flip back so arm_r / look_r / props sit where the sprite draws them
+    return o
 
 
 # ---------------- test shots (one per set) ----------------
@@ -475,12 +477,12 @@ def s_hero_day():
 
 def s_hero_night():
     sc, M = hero('night', lights=True); cam = HERO_CAM[0]
-    actor('thief', (2.6, CAR[1] - 0.6, 0), cam, eyes='open', mouth='smirk', arm_l=(-150, 0.62)); camera(sc, *HERO_CAM); return sc
+    actor('thief', (2.3, CAR[1] - 1.8, 0), cam, eyes='open', mouth='smirk', arm_r=(60, 0.6)); camera(sc, *HERO_CAM); return sc
 
 
 def s_girl_mcu():
     sc, M = hero('day'); cam = (0.9, CAR[1] - 4.6, 1.55)
-    actor('girl', (0.9, CAR[1] - 2.6, 0), cam, eyes='open', mouth='O', arm_r=(-150, 0.5))
+    actor('girl', (0.9, CAR[1] - 2.6, 0), cam, eyes='look_l', mouth='O', arm_l=(160, 0.55))
     camera(sc, cam, (0.9, CAR[1] - 2.6, 1.45), 30, focus=(0.9, CAR[1] - 2.6, 1.4), fstop=2.8); return sc
 
 
@@ -512,8 +514,8 @@ def s_guards():
     sc, M = hero('morning', car_here=False); cam = (1.0, -9.0, 1.2)
     box((1.0, -2.6, 0.45), (2.8, 0.6, 0.08), M['bench']); box((1.0, -2.35, 0.75), (2.8, 0.08, 0.5), M['bench'])
     for xx in (-0.2, 2.2): box((xx, -2.6, 0.22), (0.08, 0.5, 0.44), M['frame'])
-    for xx, kind in ((0.1, 'smile'), (1.9, 'smile')):
-        actor('guard', (xx, -2.75, 0.1), cam, h=1.7, legs='sit', eyes='closed', mouth=kind, arm_r=(-150, 0.5))
+    for xx, hold, ar in ((0.1, 'cup', (20, 0.45)), (1.9, 'croissant', (10, 0.5))):
+        actor('guard', (xx, -2.75, 0.1), cam, h=1.7, legs='sit', eyes='closed', mouth='smile', arm_r=ar, hold=hold)
     cyl((1.0, -2.6, 0.55), 0.05, 0.12, M['cup'], v=16); cyl((1.0, -2.6, 0.62), 0.052, 0.02, M['lid'], v=16)
     o = ball((0.75, -2.62, 0.53), 0.12, M['croissant'], sub=3, sq=(1.3, 0.6, 0.45)); o.rotation_euler.z = 0.3
     camera(sc, cam, (1.0, -2.6, 1.1), 30); return sc
@@ -529,27 +531,27 @@ def s_street_dentist():
 
 def s_garage():
     sc, M = garage(); cam = (2.8, -5.8, 1.6)
-    actor('thief', (-1.9, -0.6, 0), cam, eyes='open', mouth='smile', arm_r=(-140, 0.6))
+    actor('thief', (1.9, -2.6, 0), cam, eyes='look_l', mouth='smile', arm_l=(140, 0.55))
     camera(sc, cam, (-0.2, 1.8, 1.0), 24); return sc
 
 
 def s_girl_phone():                    # her living room: on the phone to the police
     sc, _ = new_scene(); import bugatti_props as BP; BP.living_room(None)
     cam = (-0.9, -3.6, 1.3)
-    actor('girl', (-1.1, -0.9, 0.0), cam, h=1.6, eyes='open', mouth='O', arm_r=(-160, 0.55))
+    actor('girl', (-1.1, -0.9, 0.0), cam, h=1.6, eyes='open', mouth='O', arm_r=(80, 0.42), hold='phone')
     camera(sc, cam, (-0.4, 0.6, 1.25), 24); return sc
 
 
 def s_laptop():                        # she checks the company page on her laptop
     sc, _ = new_scene(); import bugatti_props as BP; BP.living_room(None)
     cam = (1.3, -3.7, 1.35)
-    actor('girl', (2.3, -1.9, 0.0), cam, h=1.6, eyes='look_r', mouth='O', arm_r=(-120, 0.6))
+    actor('girl', (2.3, -1.9, 0.0), cam, h=1.6, eyes='look_r', mouth='O', arm_r=(20, 0.55))
     camera(sc, cam, (3.0, -1.4, 1.0), 26); return sc
 
 
 SHOTS = dict(girl_phone=s_girl_phone, laptop=s_laptop, hero_day=s_hero_day, hero_night=s_hero_night, girl_mcu=s_girl_mcu, wheel=s_wheel, freshener=s_freshener, gps=s_gps,
              envelope=s_envelope, guards=s_guards, street_hotel=s_street_hotel, street_dentist=s_street_dentist, garage=s_garage)
-EXPO = dict(girl_phone=-0.9, laptop=-0.9, hero_day=-0.75, girl_mcu=-0.7, wheel=-0.7, guards=-0.7, envelope=-0.6, hero_night=-0.2, garage=-0.5, freshener=-0.3, gps=-0.2)
+EXPO = dict(girl_phone=-1.2, laptop=-0.9, street_hotel=-0.7, street_dentist=-0.7, hero_night=-0.25, hero_day=-0.75, girl_mcu=-0.7, wheel=-0.7, guards=-0.7, envelope=0.2, garage=-0.5, freshener=-0.9, gps=-0.8)
 
 
 def render(sc, out, res, samples, expo):

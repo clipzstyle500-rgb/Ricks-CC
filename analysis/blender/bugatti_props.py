@@ -173,10 +173,10 @@ def living_room(M_set, lit_lamps=True):
     import bugatti_set as BS
     for xx in (-2.6, 2.6):
         BS.arch_shape(xx, D / 2 - 0.1, 1.0, 1.9, 2.2, M['white'])
-        BS.arch_shape(xx, D / 2 - 0.14, 1.05, 1.7, 2.15, flat('pp_window', (0.45, 0.72, 0.98), 0.1, emit=0.7))
+        BS.arch_shape(xx, D / 2 - 0.14, 1.05, 1.7, 2.15, flat('pp_window', (0.42, 0.68, 0.95), 0.1, emit=0.35))
         box((xx, D / 2 - 0.17, 2.3), (0.04, 0.02, 2.6), M['white']); box((xx, D / 2 - 0.17, 2.4), (1.7, 0.02, 0.04), M['white'])
         for sx in (-1, 1): rb((xx + sx * 1.15, D / 2 - 0.3, 2.0), (0.35, 0.12, 3.6), M['coral'], 0.05)                # curtains
-    bpy.ops.object.light_add(type='AREA', location=(0, D / 2 - 0.6, 2.5)); o = bpy.context.object; o.data.energy = 220; o.data.size = 7; o.data.color = (1, 0.95, 0.88)
+    bpy.ops.object.light_add(type='AREA', location=(0, D / 2 - 0.6, 2.5)); o = bpy.context.object; o.data.energy = 110; o.data.size = 7; o.data.color = (1, 0.95, 0.88)
     o.rotation_euler = (math.radians(90), 0, 0)
     # rug + sofa + coffee table
     cyl((0, 0.3, 0.01), 2.2, 0.01, M['rug'], v=64)
@@ -239,7 +239,7 @@ def garage_props(M_set):
         cyl((x, y, 5.2), 0.01, 1.6, M['black'], v=6); cyl((x, y, 4.35), 0.5, 0.3, M['black'], v=24, r2=0.08)
         bpy.ops.object.light_add(type='SPOT', location=(x, y, 4.2), rotation=(0, 0, 0)); o = bpy.context.object; o.data.energy = 600; o.data.spot_size = 1.6; o.data.color = (1, 0.9, 0.7)
     torus((-5.6, 3.0, 0.15), 0.36, 0.15, M['rubber']); torus((-5.6, 3.0, 0.45), 0.36, 0.15, M['rubber'])
-    rb((1.0, -2.0, 0.08), (0.5, 1.0, 0.08), M['red'], 0.02)                                                        # creeper board
+    rb((-1.4, -1.0, 0.08), (0.5, 1.0, 0.08), M['red'], 0.02)                                                        # creeper board
 
 
 # ---------------- street dressing ----------------

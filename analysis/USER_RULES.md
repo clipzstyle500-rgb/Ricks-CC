@@ -19,6 +19,8 @@ How to use this file:
 - Brand: **Rio Clips** (never "Milo").
 
 ## 1. NEVER (mistakes the user already flagged)
+- NEVER over-lit scenes: no blown white windows, walls or shop fronts. Check every still: under 2% of pixels clipped (>250), except the white faces ("some scene over lighting check", Bugatti v3).
+- NEVER an arm pose that folds the hand onto the chest or across the dress (arm angle -140 to -160 in milo_sprite). Use natural poses: rest, point (20), wave (60), phone at the ear (80, 0.42, hold='phone'). Give a character the prop the story says (phone for a call, coffee and croissant for the guards). Never cut a character in half at the frame edge ("some scene mistake character check", Bugatti v3).
 - NEVER plain white/empty backgrounds: build sets rich and detailed like Ricks Clips, with eye-catching colour (warm walls, roof tiles, flowers, plants, patterned stone, lamps), not white only ("Background look bad more detailed add like ricks clips and color add eye catching not white only", Bugatti v1).
 - NEVER a toy/blob car: a named car must look like that car (Bugatti = low wide hypercar, matte grey + bright cyan accents, horseshoe grille, sharp LED headlights, big dark multi-spoke wheels with cyan rims, rear wing) but with NO badge or logo ("car look bad Bugatti look this", user photo, Bugatti v1).
 - NEVER random camera angles for a story set: build every scene like the user's reference video (one fixed hero angle with the car centred, the same angle for day/night, car close-up inserts, a shop row with only the sign changing), in Rio Clips style ("All scene build like I send video but my style", Bugatti).
@@ -71,6 +73,7 @@ How to use this file:
 - NEVER spend vidIQ credits without a quote and a "yes". The user said "No thanks".
 
 ## 2. KEEP (user said good or ok)
+- Bugatti sets v3 ("Ok"): Riviera villa courtyard with furniture, living room, shop street, garage, car inserts, grey+cyan hypercar (bugatti_set.py, bugatti_props.py, bugatti_car.py).
 | What | User said |
 |---|---|
 | Head shape 6: tall dome, flat jaw | "6 great" |

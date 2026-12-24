@@ -504,6 +504,20 @@ def draw_hold(im, hands, D, hold):
         d.polygon([(bx - D * 0.08, ry + D * 0.3), (bx + D * 0.1, ry + D * 0.3), (bx + D * 0.05, ry - D * 0.55), (bx - D * 0.03, ry - D * 0.55)], fill=(150, 92, 48), outline=K)   # wooden stock
         d.line([(bx + D * 0.01, ry - D * 0.5), (bx + D * 0.01, top_y)], fill=K, width=int(D * 0.075)); d.line([(bx + D * 0.01, ry - D * 0.5), (bx + D * 0.01, top_y)], fill=(96, 100, 110), width=int(D * 0.04))   # barrel
         d.line([(bx - D * 0.01, ry - D * 0.3), (bx - D * 0.01, top_y + D * 0.2)], fill=(120, 74, 40), width=int(D * 0.022))   # wood under the barrel
+    if hold == 'phone':                                                                                             # Bugatti: phone at the ear (plain black, lit screen edge)
+        w, h = D * 0.13, D * 0.24
+        d.rounded_rectangle([rx - w / 2, ry - h * 0.85, rx + w / 2, ry + h * 0.15], radius=int(w * 0.25), fill=(24, 24, 28), outline=K, width=ol)
+        d.rounded_rectangle([rx - w * 0.32, ry - h * 0.75, rx + w * 0.32, ry + h * 0.05], radius=int(w * 0.15), fill=(70, 150, 230))
+    if hold == 'cup':                                                                                               # Bugatti guards: takeaway coffee cup
+        w, h = D * 0.16, D * 0.22
+        d.polygon([(rx - w / 2, ry - h * 0.7), (rx + w / 2, ry - h * 0.7), (rx + w * 0.38, ry + h * 0.3), (rx - w * 0.38, ry + h * 0.3)], fill=(246, 244, 238), outline=K)
+        d.rectangle([rx - w * 0.56, ry - h * 0.85, rx + w * 0.56, ry - h * 0.68], fill=(120, 70, 36), outline=K, width=ol)
+        d.rectangle([rx - w * 0.44, ry - h * 0.35, rx + w * 0.42, ry - h * 0.05], fill=(160, 100, 50))
+    if hold == 'croissant':                                                                                         # Bugatti guards: golden croissant
+        r = D * 0.12
+        for k, dx in enumerate((-1.4, -0.7, 0.0, 0.7, 1.4)):
+            rr = r * (0.55 if abs(dx) > 1 else 0.8 if abs(dx) > 0.5 else 1.0)
+            d.ellipse([rx + dx * r * 0.8 - rr, ry - r * 0.6 - rr * 0.7 + abs(dx) * r * 0.25, rx + dx * r * 0.8 + rr, ry - r * 0.6 + rr * 0.7 + abs(dx) * r * 0.25], fill=(222, 146, 52), outline=K, width=max(2, ol - 1))
     if hold in ('tray_chicken', 'tray_pasta'):                                                                    # food.py tray: real meal on a plate
         w = int(max(abs(rx - lx) + D * 0.5, D * 1.15)); img = food.plate_img('chicken' if hold == 'tray_chicken' else 'pasta', w)
         cx, cy = (lx + rx) / 2, (ly + ry) / 2; im.alpha_composite(img, (int(cx - w / 2), int(cy - img.size[1] * 0.85)))

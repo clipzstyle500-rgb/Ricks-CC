@@ -2,7 +2,7 @@
 import milo_3d_sets as S
 W = (250, 250, 248)
 # "Girl one ok": long red silk dress like the user's photo, black hair bun with a white pin
-GIRL = dict(name='BugattiGirl', main=(170, 30, 40), sec=W, detail='qipao', coat_len=0.62, flare=0.92, hat='capbun', hair=(34, 26, 26), accent=(250, 246, 236))
+GIRL = dict(name='BugattiGirl', main=(170, 30, 40), sec=W, detail='qipao', coat_len=0.62, flare=0.92, hat='capbun', hair=(34, 26, 26), accent=(214, 166, 60))   # gold hair stick (white one looked like a floating bar)
 # "Theif one ok": Rio as the thief: striped shirt, black beanie, black eye mask, green hair showing
 THIEF = dict(S.COST['Sailor'], name='Thief', main=(30, 30, 34), sec=(240, 240, 236), hat='beanie', hat_col=(30, 30, 34), hair_col=(96, 168, 92), glasses='mask')
 GUARD = dict(S.COST['Office worker'], name='Guard', main=(62, 66, 74), sec=(220, 222, 226), tie=(30, 30, 34), detail='jacket', trousers=(48, 50, 56), hat='h_cap', hat_col=(40, 42, 48))

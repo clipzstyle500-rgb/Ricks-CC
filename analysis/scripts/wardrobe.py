@@ -327,6 +327,7 @@ def hat(d, X, top, D, kind, c):
         if kind == 'capbun':
             r = 0.16 * D; bx, by = X + 0.04 * D, top - 0.02 * D
             d.ellipse([bx - r, by - r * 1.6, bx + r, by + r * 0.4], fill=hc, outline=K, width=ol)
+            d.line([(bx - r * 1.3, by - r * 0.9), (bx + r * 1.2, by - r * 0.3)], fill=K, width=max(3, ol) + 4)                            # outline so the stick reads as through the bun
             d.line([(bx - r * 1.3, by - r * 0.9), (bx + r * 1.2, by - r * 0.3)], fill=c.get('accent', (250, 214, 90)), width=max(3, ol))   # hair stick
         xl, xr = up[0][0], up[-1][0]; fr = []
         for k in range(13):
