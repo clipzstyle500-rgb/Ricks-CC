@@ -129,6 +129,11 @@ def villa_props(which):
     g = glb('gate', 5.2, pick=['gate 11_'], axis=0, static=True)                       # one ornate gate leaf pair, ~5.2 m wide
     set_mat(g, lambda m: gold); G['gate_obj'] = g
     g.location = (2.2, GATE_Y, 0)
+    gr = ground(1, BR.pbr(bpy.data.materials.new('out_grass'), 'leafy_grass', 2.5, tint=(0.62, 0.85, 0.42), bump=0.5))
+    gr.scale = (240, 110, 1); gr.location = (0, GATE_Y - 56.0, 0.004)                     # outside the gate: a green lawn, not grey ground
+    rd = ground(1, BR.pbr(bpy.data.materials.new('out_road'), 'clean_asphalt', 3.0, tint=(0.55, 0.55, 0.58), bump=0.3))
+    rd.scale = (240, 6, 1); rd.location = (0, GATE_Y - 7.0, 0.006)
+    ring(2.2, GATE_Y, 14, 48, 46, 7, ['island_tree_02', 'tree_small_02'], arc=(195, 345))
     cream = bpy.data.materials.get('creamstone') or flat('pil', (0.85, 0.8, 0.7), 0.6)
     for sx in (-1, 1):                                                     # stone pillars each side
         box((2.2 + sx * 3.05, GATE_Y, 1.9), (0.8, 0.8, 3.8), cream); box((2.2 + sx * 3.05, GATE_Y, 3.88), (0.95, 0.95, 0.16), cream)
@@ -166,30 +171,102 @@ def ground(size, mat):
     bpy.ops.mesh.primitive_plane_add(size=size, location=(0, 0, 0)); o = bpy.context.object; o.data.materials.append(mat); return o
 
 
+_INST = {}
+def inst(name, pts, scale=1.0):
+    """Poly Haven model placed at many spots; the mesh data is loaded once and shared (light on memory). pts = (x, y, rotz_deg[, scale])."""
+    from mathutils import Matrix
+    if name not in _INST:
+        new = BR.load_gltf(name, (0, 0, -1000), 1.0)
+        bpy.context.view_layer.update()
+        _INST[name] = [(o, o.matrix_world.copy()) for o in new if o.type == 'MESH']
+    for p in pts:
+        x, y, rz = p[:3]; k = scale * (p[3] if len(p) > 3 else 1.0)
+        root = bpy.data.objects.new(name + '_i', None); bpy.context.collection.objects.link(root)
+        for o, mw in _INST[name]:
+            c = bpy.data.objects.new(o.name + '_c', o.data); bpy.context.collection.objects.link(c); c.parent = root
+            c.matrix_basis = Matrix.Translation((0, 0, 1000)) @ mw
+        root.location = (x, y, 0); root.rotation_euler.z = math.radians(rz); root.scale = (k, k, k)
+
+
+def ring(cx, cy, r0, r1, n, seed, kinds, arc=(0, 360)):
+    """n trees/shrubs scattered on a ring around (cx, cy), between radius r0 and r1, inside the arc (deg)."""
+    import random
+    R = random.Random(seed); by = {}
+    for i in range(n):
+        a = math.radians(R.uniform(*arc)); r = R.uniform(r0, r1)
+        by.setdefault(R.choice(kinds), []).append((cx + r * math.cos(a), cy + r * math.sin(a), R.uniform(0, 360), R.uniform(0.8, 1.25)))
+    for k, pts in by.items(): inst(k, pts)
+
+
 def build_places():
     sc, M = BS.new_scene(); import bugatti_med as BM; BM.mats_med(M); BM.lighting_med(sc, 'day')
-    pav = BR.pbr(bpy.data.materials.new('pl_pav'), 'patterned_paving', 2.0, tint=(0.75, 0.72, 0.68), bump=0.6)
-    g = ground(1, pav); g.scale = (900, 300, 1); g.location = (450, -40, 0)
-    asphalt = BR.pbr(bpy.data.materials.new('pl_asph'), 'stone_floor', 3.0, tint=(0.22, 0.22, 0.23), bump=0.4)
-    a = ground(1, asphalt); a.scale = (120, 80, 1); a.location = (AIR[0], AIR[1] - 10, 0.01)
-    yel = flat('tarmac_line', (0.95, 0.75, 0.1), 0.6)
-    for k in range(-6, 7): box((AIR[0] + k * 4.0, AIR[1] - 9.0, 0.02), (2.2, 0.18, 0.01), yel)
+    grass = BR.pbr(bpy.data.materials.new('pl_grass'), 'leafy_grass', 2.5, tint=(0.62, 0.85, 0.42), bump=0.5)
+    g = ground(1, grass); g.scale = (900, 400, 1); g.location = (450, 0, 0)
+    pav = BR.pbr(bpy.data.materials.new('pl_pav'), 'red_brick_pavers', 1.6, tint=(1.0, 0.86, 0.78), bump=0.6)
+    asph = BR.pbr(bpy.data.materials.new('pl_asph'), 'clean_asphalt', 3.0, tint=(0.55, 0.55, 0.58), bump=0.3)
+    yel = flat('tarmac_line', (0.98, 0.78, 0.1), 0.6); wht = flat('road_line', (0.95, 0.95, 0.95), 0.6)
+    # ---- warehouse: a yard with crates, barrels, a covered car, a red brick shed and a ring of trees
+    a = ground(1, asph); a.scale = (60, 44, 1); a.location = (WARE[0], WARE[1] + 4, 0.01)
     w = glb('warehouse', 46.0, static=True); w.location = (WARE[0], WARE[1] + 23, 0); w.rotation_euler.z = 0
-    set_mat(w, lambda m: BR.pbr(bpy.data.materials.new('ware_metal'), 'beige_wall_001', 3.0, tint=(0.38, 0.4, 0.42), bump=0.4))
+    set_mat(w, lambda m: BR.pbr(bpy.data.materials.new('ware_metal'), 'beige_wall_001', 3.0, tint=(0.55, 0.68, 0.85), bump=0.4))
+    w2 = glb('warehouse', 30.0, static=True); w2.location = (WARE[0] + 38, WARE[1] + 18, 0); w2.rotation_euler.z = math.radians(-25)
+    set_mat(w2, lambda m: BR.pbr(bpy.data.materials.new('ware_red'), 'beige_wall_001', 3.0, tint=(0.85, 0.42, 0.32), bump=0.4))
+    inst('wooden_crate_01', [(WARE[0] - 6, WARE[1] - 1, 10, 2.2), (WARE[0] - 4.6, WARE[1] - 0.6, 40, 2.2), (WARE[0] - 5.3, WARE[1] - 0.8, 0, 2.2)])
+    inst('barrel_03', [(WARE[0] + 6, WARE[1] - 2, 0, 1.6), (WARE[0] + 6.9, WARE[1] - 1.6, 50, 1.6), (WARE[0] + 6.4, WARE[1] - 3.0, 90, 1.6)])
+    inst('plastic_crate_01', [(WARE[0] + 3.5, WARE[1] - 4, 20, 2.0), (WARE[0] + 4.2, WARE[1] - 4.6, 70, 2.0)])
+    inst('covered_car', [(WARE[0] - 11, WARE[1] - 3, 75)])
+    inst('hand_truck', [(WARE[0] + 2.5, WARE[1] - 1.0, 30, 1.2)])
+    ring(WARE[0], WARE[1] + 10, 34, 55, 40, 1, ['island_tree_02', 'tree_small_02'])
+    inst('island_tree_02', [(WARE[0] - 27 - 4 * i, WARE[1] + 2 + 6 * i, 50 * i, 1.3) for i in range(4)])
+    inst('tree_small_02', [(WARE[0] - 21, WARE[1] - 2, 0, 1.2), (WARE[0] + 24, WARE[1] - 1, 90, 1.2)])
+    inst('wooden_crate_01', [(WARE[0] - 1.5, WARE[1] - 6, 25, 2.2), (WARE[0] - 0.6, WARE[1] - 6.4, 5, 2.2)])
+    # ---- hotel street: brick pavement, a road with white lines, lamps, jacaranda trees, flowers, a twin hotel on each side
+    a = ground(1, pav); a.scale = (70, 14, 1); a.location = (HOTEL[0] + 6, HOTEL[1] - 4.0, 0.012)
+    r = ground(1, asph); r.scale = (80, 7, 1); r.location = (HOTEL[0] + 6, HOTEL[1] - 14.5, 0.012)
+    for k in range(-8, 10): box((HOTEL[0] + k * 4.0, HOTEL[1] - 14.5, 0.02), (2.0, 0.15, 0.01), wht)
     h = glb('hotel', 18.4, axis=0, static=True); h.location = (HOTEL[0] + 2, HOTEL[1] + 4.5, 0)
+    for dx, tint in ((-19.5, (1.0, 0.82, 0.8)), (23.5, (0.8, 0.9, 1.0))):
+        hh = glb('hotel', 18.4, axis=0, static=True); hh.location = (HOTEL[0] + dx, HOTEL[1] + 5.0, 0)
     for k, dx in enumerate((-3.0, 0.0, 3.0)):
         BR.load_gltf('outdoor_table_chair_set_01', (CAFE[0] + dx, CAFE[1] - 1.5, 0), 1.1, rot=math.radians(20 * k))
     for dx in (-4.0, 4.0): BR.load_gltf('potted_plant_02', (CAFE[0] + dx, CAFE[1] - 0.2, 0), 1.6)
+    inst('street_lamp_02', [(HOTEL[0] + x, HOTEL[1] - 4.8, 0) for x in (-12, -6, 12, 20)])
+    inst('planter_box_02', [(HOTEL[0] + x, HOTEL[1] - 0.6, 0, 1.6) for x in (-9, -5, 7, 16)])
+    inst('flower_gazania', [(HOTEL[0] + x + 0.4 * j, HOTEL[1] - 0.6 + 0.2 * (j % 2), 30 * j, 3.0) for x in (-9, -5, 7, 16) for j in range(-2, 3)])
+    inst('jacaranda_tree', [(HOTEL[0] + x, HOTEL[1] - 1.0, 40 * i, 0.7) for i, x in enumerate((-13, 13))])
+    inst('fire_hydrant', [(HOTEL[0] + 5.0, HOTEL[1] - 4.6, 0)])
+    ring(HOTEL[0] + 6, HOTEL[1], 22, 45, 30, 2, ['island_tree_02', 'tree_small_02'], arc=(190, 350))
+    # ---- airport: grass between taxiways, a terminal, a second plane, lamps and trees far away
+    a = ground(1, asph); a.scale = (120, 36, 1); a.location = (AIR[0], AIR[1] + 8, 0.01)
+    for k in range(-14, 15): box((AIR[0] + k * 4.0, AIR[1] - 7.0, 0.02), (2.2, 0.18, 0.01), yel)
     pl = glb('plane', 11.0, axis=0, static=True); pl.location = (AIR[0] + 2.0, AIR[1] + 4.0, 0); pl.rotation_euler.z = math.radians(-30)
+    pl2 = glb('plane', 11.0, axis=0, static=True); pl2.location = (AIR[0] + 22.0, AIR[1] + 14.0, 0); pl2.rotation_euler.z = math.radians(-60)
+    glass = flat('term_glass', (0.35, 0.62, 0.85), 0.08, metal=0.6); wall = flat('term_wall', (0.93, 0.93, 0.95), 0.4)
+    box((AIR[0] + 8, AIR[1] + 34, 4.0), (70, 10, 8.0), wall); box((AIR[0] + 8, AIR[1] + 28.9, 4.2), (66, 0.2, 5.0), glass)
+    box((AIR[0] + 8, AIR[1] + 34, 8.3), (72, 11, 0.6), flat('term_roof', (0.9, 0.35, 0.2), 0.5))
+    cyl((AIR[0] - 30, AIR[1] + 30, 10), 1.6, 20, wall, v=24); cyl((AIR[0] - 30, AIR[1] + 30, 21.5), 3.2, 3, glass, v=24)
+    cyl((AIR[0] - 30, AIR[1] + 30, 23.3), 3.5, 0.6, flat('tow_roof', (0.9, 0.35, 0.2), 0.5), v=24)
+    inst('street_lamp_02', [(AIR[0] + x, AIR[1] - 14, 0, 1.4) for x in (-30, -10, 10, 30)])
+    ring(AIR[0], AIR[1], 55, 90, 40, 3, ['island_tree_02', 'tree_small_02'])
+    inst('island_tree_02', [(AIR[0] + x, AIR[1] + 44 + (i % 2) * 5, 40 * i, 1.4) for i, x in enumerate(range(-40, 56, 9))])
+    inst('shrub_02', [(AIR[0] + x, AIR[1] - 11.5, 30 * i, 0.5) for i, x in enumerate((-22, -17, 8, 14, 20))])
+    # ---- dentist street: a row of houses, a road with a white line, a lawn, hedges, flowers, trees, lamps
+    r = ground(1, asph); r.scale = (120, 7, 1); r.location = (DENT[0], DENT[1] - 9.5, 0.012)
+    for k in range(-14, 15): box((DENT[0] + k * 4.0, DENT[1] - 9.5, 0.02), (2.0, 0.15, 0.01), wht)
+    dr = ground(1, pav); dr.scale = (8, 9, 1); dr.location = (DENT[0] + 1.5, DENT[1] - 3.5, 0.013)
     ho = glb('house', 19.5, axis=0, static=True); ho.location = (DENT[0], DENT[1] + 8.0, 0)
+    for dx, rz in ((-24.0, 0), (25.0, 0), (-4.0, 180), (22.0, 180)):
+        hh = glb('house', 17.0, axis=0, static=True); hh.location = (DENT[0] + dx, DENT[1] + (8.0 if rz == 0 else -30.0), 0); hh.rotation_euler.z = math.radians(rz)
     t = glb('tooth', 1.3, pick=['polySurface39', 'polySurface44', 'polySurface53'], axis=0, static=True)
     set_mat(t, lambda m: flat('tooth_white', (0.95, 0.95, 0.92), 0.25))
-    t.location = (DENT[0] + 4.8, DENT[1] - 2.0, 2.6)
     cyl((DENT[0] + 4.8, DENT[1] - 2.0, 1.3), 0.05, 2.6, flat('pole', (0.85, 0.85, 0.88), 0.3, metal=1.0), v=16)
     box((DENT[0] + 4.8, DENT[1] - 2.0, 3.25), (1.7, 0.08, 1.6), flat('signbg', (0.1, 0.55, 0.65), 0.4))
     t.location = (DENT[0] + 4.8, DENT[1] - 2.06, 2.75)
-    for x0 in (DENT[0] - 12, DENT[0] + 12):
-        BR.load_gltf('shrub_02', (x0, DENT[1] - 2, 0), 0.5)
+    inst('shrub_02', [(DENT[0] + x, DENT[1] - 6.2, 15 * i, 0.55) for i, x in enumerate((-14, -11, -8, 9, 12, 15))])
+    inst('flower_gazania', [(DENT[0] + x + 0.35 * j, DENT[1] - 5.8, 40 * j, 3.0) for x in (-11, -6, 9, 13) for j in range(-3, 4)])
+    inst('street_lamp_02', [(DENT[0] + x, DENT[1] - 6.8, 0) for x in (-16, -2, 14)])
+    inst('jacaranda_tree', [(DENT[0] - 9, DENT[1] + 2, 20, 0.8), (DENT[0] + 13, DENT[1] + 1, 200, 0.8)])
+    ring(DENT[0], DENT[1], 30, 55, 34, 4, ['island_tree_02', 'tree_small_02'])
     glb('croissant', 0.30)
     BS.car(CAR[0], CAR[1], M, rot=CROT)
     return sc
@@ -210,6 +287,29 @@ def build_garage():
     return sc
 
 
+def room_mats():
+    """Ricks-style warm room: peach walls, real wood parquet floor, coloured sofa, no plain white."""
+    for o in bpy.data.objects:
+        if o.type != 'MESH': continue
+        for sl in o.material_slots:
+            m = sl.material
+            if not m: continue
+            if m.name.startswith('Structure'):
+                fl = BR.pbr(bpy.data.materials.new('lv_floor'), 'herringbone_parquet', 1.2, tint=(1.0, 0.85, 0.7), bump=0.4)
+                nt = fl.node_tree; out = [n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL'][0]; bs = [n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'][0]
+                wall = nt.nodes.new('ShaderNodeBsdfPrincipled'); wall.inputs['Base Color'].default_value = (0.93, 0.62, 0.45, 1); wall.inputs['Roughness'].default_value = 0.85
+                geo = nt.nodes.new('ShaderNodeNewGeometry'); sep = nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(geo.outputs['Normal'], sep.inputs[0])
+                pos = nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(geo.outputs['Position'], pos.inputs[0])
+                up = nt.nodes.new('ShaderNodeMath'); up.operation = 'GREATER_THAN'; up.inputs[1].default_value = 0.7; nt.links.new(sep.outputs[2], up.inputs[0])
+                low = nt.nodes.new('ShaderNodeMath'); low.operation = 'LESS_THAN'; low.inputs[1].default_value = 0.3; nt.links.new(pos.outputs[2], low.inputs[0])
+                both = nt.nodes.new('ShaderNodeMath'); both.operation = 'MULTIPLY'; nt.links.new(up.outputs[0], both.inputs[0]); nt.links.new(low.outputs[0], both.inputs[1])
+                mix = nt.nodes.new('ShaderNodeMixShader'); nt.links.new(both.outputs[0], mix.inputs[0]); nt.links.new(wall.outputs[0], mix.inputs[1]); nt.links.new(bs.outputs[0], mix.inputs[2])
+                nt.links.new(mix.outputs[0], out.inputs['Surface']); sl.material = fl
+            elif m.name.startswith('Sofa'): sl.material = flat('lv_sofa', (0.12, 0.42, 0.5), 0.8)
+            elif m.name.startswith('Pillows'): sl.material = flat('lv_pill', (0.98, 0.75, 0.25), 0.8)
+            elif m.name.startswith('TVStand') or m.name.startswith('CoffeeTable'): sl.material = BR.pbr(bpy.data.materials.new('lv_wood'), 'wood_planks', 0.8, tint=(0.8, 0.55, 0.35), bump=0.3)
+
+
 def build_living():
     sc, M = BS.new_scene(); hp, tp, sp, pp = pics()
     import bugatti_med as BM; BM.lighting_med(sc, 'day')
@@ -220,12 +320,32 @@ def build_living():
     for nm, path in (('scr_stars', sp), ('scr_photo', pp)):
         o = img_plane(nm, path, ext[0] * 0.86, ext[2] * 0.8, emit=1.2); o.parent = lp
         o.rotation_euler.x = math.radians(90 - 3); o.location = (0, ext[1] * 0.44, ext[2] * 0.52); G[nm] = o
-    for x in (-1.5, 1.5):
-        bpy.ops.object.light_add(type='AREA', location=(x, -1.0, 3.6)); o = bpy.context.object; o.data.energy = 500; o.data.size = 2.0; o.data.color = (1, 0.88, 0.72)
+    room_mats()
+    L = BR.load_gltf
+    rug = ground(1, flat('rug', (0.62, 0.12, 0.14), 0.9)); rug.scale = (3.6, 2.6, 1); rug.location = (-0.2, 0.0, -0.19)
+    rb = ground(1, flat('rug_border', (0.95, 0.78, 0.35), 0.8)); rb.scale = (3.9, 2.9, 1); rb.location = (-0.2, 0.0, -0.195)
+    inst('modern_arm_chair_01', [(1.9, 1.5, 230, 1.0)])
+    inst('wooden_bookshelf_worn', [(2.8, 2.3, 180, 1.0), (-3.6, 2.3, 180, 1.0)])
+    inst('decorative_book_set_01', [(2.8, 2.25, 180, 1.0)])
+    inst('potted_plant_04', [(3.6, 1.9, 0, 1.6), (-2.4, -2.2, 60, 1.6), (4.6, -2.3, 30, 1.8)])
+    inst('potted_plant_01', [(1.0, 2.2, 0, 1.4), (-1.0, 2.2, 90, 1.4)])
+    inst('side_table_01', [(1.6, 0.6, 0, 1.0)]); inst('brass_vase_02', [(1.6, 0.6, 0, 1.4)])
+    inst('ceramic_vase_03', [(0.9, 2.35, 0, 2.0)])
+    inst('throw_pillows_01', [(-1.6, 0.0, 90, 1.1)])
+    inst('modern_ceiling_lamp_01', [(-0.2, 0.0, 0, 1.0)])
+    for o in [o for o in bpy.data.objects if o.name.startswith('modern_ceiling_lamp_01_i')]: o.location.z = 2.0
+    inst('hanging_picture_frame_02', [(2.0, 2.42, 180, 1.4), (4.0, 2.42, 180, 1.4)])
+    for o in [o for o in bpy.data.objects if o.name.startswith('hanging_picture_frame_02_i')]: o.location.z = 1.5
+    cur = flat('curtain', (0.75, 0.15, 0.18), 0.9)
+    for x in (-2.35, 2.35): box((x, -2.45, 1.3), (0.45, 0.08, 2.7), cur)
+    bpy.ops.object.light_add(type='SUN', rotation=(math.radians(55), 0, math.radians(200))); o = bpy.context.object; o.data.energy = 3.2; o.data.color = (1, 0.86, 0.66); o.data.angle = 0.05
+    for x, y in ((-1.5, -1.0), (1.5, -1.0), (2.5, 1.5)):
+        bpy.ops.object.light_add(type='AREA', location=(x, y, 3.0)); o = bpy.context.object; o.data.energy = 380; o.data.size = 2.0; o.data.color = (1, 0.84, 0.66)
+    bpy.ops.object.light_add(type='POINT', location=(-1.8, 1.95, 1.7)); o = bpy.context.object; o.data.energy = 60; o.data.color = (1, 0.7, 0.4)
     return sc
 
 
-EXPO = dict(places=-0.75, garage=-0.4, living=-0.35)
+EXPO = dict(places=-0.6, garage=-0.4, living=-0.15)
 
 
 def build(which):
