@@ -200,3 +200,7 @@ This file merges all 15 analysis passes, the outside research report and every c
 - Behind the head: calm wall, one dark corner, one bright patch; hand props about 2x real size; 3 depth levels in about 4 of 5 shots.
 - Characters: outline about 2x thicker on the shadow side, soft lilac crescent on the face's shadow side, clothes in 3 tones, rim glint with back light.
 - Applied to Bugatti: whooshes removed, whips turned into dissolves (8 frames), open living-room corner closed with walls.
+
+## STYLE.md (pass 44): colour, line weight, light, camera, shot length for all 14 hits ★★
+- Outline about 3.5% of head width; set lines about 4 px at 1080. About 1% clipped, about 3% deep shadow, highlights warmer than shadows in every measurable video.
+- Camera moving about 82% of frames, push-in about 54%. Median shot 1.8 s, about 28 shots per minute, 5 s+ shots about 3%.
