@@ -15,6 +15,11 @@ SKIN = (250, 248, 246)
 LILAC = (196, 186, 222)
 
 
+def tk(view):
+    """Turn amount: 'front' 0, '34' 1, or any number 0..1 for in-between frames of a head/body turn."""
+    return 0.0 if view == 'front' else 1.0 if view == '34' else float(view)
+
+
 class F255:
     """ImageDraw proxy for masks: every shape call fills with 255 unless told otherwise."""
     def __init__(s, d): s.d = d
@@ -37,25 +42,28 @@ class Canvas:
     def mask(s): return Image.new('L', (s.W, s.H), 0)
 
     def fill(s, m, col, shade=0.22, light=-1, hi=0.06, outline=True, ol=None, x0=None, x1=None):
-        """Fill mask with a soft side gradient (light side brighter, far side darker), then a painted outline from the mask edge."""
+        """Fill mask with a soft side gradient (light side brighter, far side darker), then a painted outline from the mask edge.
+        Works only inside the mask's bounding box (fast)."""
         bb = m.getbbox()
         if not bb: return
-        a = np.array(m, dtype=np.float32) / 255
-        xs = np.linspace(0, 1, s.W, dtype=np.float32)
+        a = np.array(m.crop(bb), dtype=np.float32) / 255
         lo, hi_ = (bb[0] if x0 is None else x0), (bb[2] if x1 is None else x1)
-        t = np.clip((np.arange(s.W) - lo) / max(1, hi_ - lo), 0, 1)
+        t = np.clip((np.arange(bb[0], bb[2]) - lo) / max(1, hi_ - lo), 0, 1)
         if light > 0: t = 1 - t
         f = (1 + hi) - (shade + hi) * t ** 1.4
         rgb = np.array(col[:3], np.float32)[None, None, :] * f[None, :, None]
-        layer = np.zeros((s.H, s.W, 4), np.float32); layer[..., :3] = np.clip(rgb, 0, 255); layer[..., 3] = a * 255
-        s.im.alpha_composite(Image.fromarray(layer.astype(np.uint8), 'RGBA'))
+        layer = np.zeros((bb[3] - bb[1], bb[2] - bb[0], 4), np.float32); layer[..., :3] = np.clip(rgb, 0, 255); layer[..., 3] = a * 255
+        s.im.alpha_composite(Image.fromarray(layer.astype(np.uint8), 'RGBA'), dest=(bb[0], bb[1]))
         if outline: s.edge(m, ol)
 
     def edge(s, m, ol=None):
         ol = int(ol or s.ol)
-        big = m.filter(ImageFilter.MaxFilter(2 * (ol // 2) + 1))
-        e = np.clip(np.array(big, np.int16) - np.array(m, np.int16), 0, 255).astype(np.uint8)
-        lay = Image.new('RGBA', (s.W, s.H), K + (0,)); lay.putalpha(Image.fromarray(e)); s.im.alpha_composite(lay)
+        bb = m.getbbox()
+        if not bb: return
+        pad = ol + 2; bx = (max(0, bb[0] - pad), max(0, bb[1] - pad), min(s.W, bb[2] + pad), min(s.H, bb[3] + pad))
+        mc = m.crop(bx); big = mc.filter(ImageFilter.MaxFilter(2 * (ol // 2) + 1))
+        e = np.clip(np.array(big, np.int16) - np.array(mc, np.int16), 0, 255).astype(np.uint8)
+        lay = Image.new('RGBA', mc.size, K + (0,)); lay.putalpha(Image.fromarray(e)); s.im.alpha_composite(lay, dest=(bx[0], bx[1]))
 
     def d(s): return ImageDraw.Draw(s.im)
 
@@ -110,7 +118,7 @@ def limb(dr, pts, w):
 # ---------------- clothes ----------------
 def clothes(cv, m, sp, cx, y0, w, h, view):
     D = cv.D; ol = cv.ol; main = sp['main']; sec = sp.get('sec', (240, 238, 232)); acc = sp.get('accent', (230, 190, 60))
-    top = sp.get('top', 'plain'); dr = cv.d(); sx = 0.1 * D if view == '34' else 0      # 3/4: front details shift toward the turn side
+    top = sp.get('top', 'plain'); dr = cv.d(); sx = 0.1 * D * tk(view)      # 3/4: front details shift toward the turn side
     bb = m.getbbox(); lw = max(2, int(ol * 0.55))
 
     def sub(fn, col, shade=0.2, outline=True):
@@ -301,13 +309,13 @@ NULL = _Null()
 
 def face(cv, sp, X, Y, D, view, expr):
     e = dict(EXPR.get(expr, EXPR['deadpan'])); e.update(sp.get('face', {}).get(expr, {}))
-    real = cv.d(); dr = real; ol = cv.ol; fx = 0.16 * D if view == '34' else 0
+    real = cv.d(); dr = real; ol = cv.ol; fx = 0.16 * D * tk(view)
     P = sp.get('_parts', ('eyes', 'brows', 'mouth'))
-    ey = Y + 0.52 * D - D / 2 + (sp.get('eye_drop', 0) * D); gap = 0.15 * D; sq = 0.85 if view == '34' else 1.0
+    ey = Y + 0.52 * D - D / 2 + (sp.get('eye_drop', 0) * D); gap = 0.15 * D; sq = 1.0 - 0.15 * tk(view)
     eyecol = sp.get('eye_col', (36, 28, 36))
     look = e.get('look', 0) * 0.02 * D
     for s_ in (-1, 1):
-        ex = X + fx + s_ * gap * (sq if s_ < 0 else 1) ; ew, eh = 0.075 * D * (sq if s_ < 0 and view == '34' else 1), 0.06 * D
+        ex = X + fx + s_ * gap * (sq if s_ < 0 else 1) ; ew, eh = 0.075 * D * (sq if s_ < 0 else 1), 0.06 * D
         kind = e['eyes']; dr = real if 'eyes' in P else NULL
         if sp.get('sunglasses'):
             dr.rounded_rectangle([ex - 0.1 * D, ey - 0.06 * D, ex + 0.1 * D, ey + 0.06 * D], int(0.04 * D), fill=(20, 20, 26, 255), outline=K + (255,), width=ol // 2)
@@ -453,7 +461,7 @@ def face(cv, sp, X, Y, D, view, expr):
 
 # ---------------- hair + hats ----------------
 def hair(cv, sp, X, Y, D, view):
-    kind = sp.get('hair'); col = sp.get('hair_col', (110, 72, 44)); dr = cv.d(); ol = cv.ol; top = Y - D / 2; fx = 0.08 * D if view == '34' else 0
+    kind = sp.get('hair'); col = sp.get('hair_col', (110, 72, 44)); dr = cv.d(); ol = cv.ol; top = Y - D / 2; fx = 0.08 * D * tk(view)
     if not kind or kind == 'bald': return
     hm = cv.mask(); h = ImageDraw.Draw(hm); R = D / 2 * 1.03
     if kind in ('cap', 'cowlick', 'side', 'quiff', 'bun', 'bowl', 'tufts'):
@@ -471,7 +479,7 @@ def hair(cv, sp, X, Y, D, view):
         if kind == 'tufts':
             for s_ in (-1, 1):
                 h2 = ImageDraw.Draw(hm); tx = X + s_ * 0.44 * D; tr = 0.1 * D
-                if view == '34' and s_ == 1: tx = X + 0.5 * D; tr = 0.07 * D          # far tuft tucks behind the head edge
+                if s_ == 1: tx = X + (0.44 + 0.06 * tk(view)) * D; tr = (0.1 - 0.03 * tk(view)) * D          # far tuft tucks behind the head edge
                 h2.ellipse([tx - tr, top + 0.15 * D, tx + tr, top + 0.42 * D], fill=255)
         if kind == 'quiff':
             ImageDraw.Draw(hm).ellipse([X - 0.3 * D + fx, top - 0.16 * D, X + 0.22 * D + fx, top + 0.18 * D], fill=255)
@@ -517,7 +525,7 @@ def hair(cv, sp, X, Y, D, view):
 def hat(cv, sp, X, Y, D, view):
     kind = sp.get('hat'); col = sp.get('hat_col', (40, 40, 46)); dr = cv.d(); ol = cv.ol; top = Y - D / 2
     if not kind: return
-    tl = sp.get('hat_tilt', 0) + (-4 if view == '34' else 0)
+    tl = sp.get('hat_tilt', 0) + (-4 * tk(view))
     lay = Canvas(cv.W // SS, cv.H // SS); lay.ol = ol; lay.D = D
 
     def shp(fn, c, shade=0.25):
@@ -627,7 +635,7 @@ def draw(sp, view='front', expr='deadpan', size=(600, 1000), pose=None, vol=Fals
         sh = sh.filter(ImageFilter.GaussianBlur(0.04 * D)); lay = Image.new('RGBA', (cv.W, cv.H), (40, 30, 50, 0)); lay.putalpha(sh); cv.im.alpha_composite(lay)
     # legs + shoes
     for s_ in (-1, 1):
-        x0 = X + s_ * 0.16 * D + (0.04 * D if view == '34' else 0); x1 = x0 + s_ * (0.02 + (POSE[pose][2] if pose in POSE else 0)) * D
+        x0 = X + s_ * 0.16 * D + 0.04 * D * tk(view); x1 = x0 + s_ * (0.02 + (POSE[pose][2] if pose in POSE else 0)) * D
         limb(dr, [(x0, by - 0.1 * D), (x1, by + legL)], lw)
         dr.ellipse([x1 - 0.09 * D + s_ * 0.04 * D, by + legL - 0.03 * D, x1 + 0.09 * D + s_ * 0.04 * D, by + legL + 0.06 * D], fill=K + (255,))
         shine.append(('limb', [(x0, by + 0.03 * D), (x1, by + legL - 0.04 * D)])); shine.append(('shoe', (x1 + s_ * 0.04 * D, by + legL + 0.01 * D)))
@@ -637,37 +645,37 @@ def draw(sp, view='front', expr='deadpan', size=(600, 1000), pose=None, vol=Fals
         x0 = X + s_ * tw * 0.36; e = (X + s_ * tw * 0.62, sh_y + 0.38 * D); h_ = (X + s_ * tw * 0.66, sh_y + 0.78 * D)
         if pose in POSE:
             (ex_, ey_), (hx_, hy_), _ = POSE[pose]; e = (x0 + s_ * ex_ * D, sh_y + ey_ * D); h_ = (x0 + s_ * hx_ * D, sh_y + hy_ * D)
-        if behind: e = (e[0] - s_ * 0.08 * D, e[1]); h_ = (h_[0] - s_ * 0.12 * D, h_[1] - 0.04 * D)
+        if behind: b_ = float(behind); e = (e[0] - s_ * 0.08 * D * b_, e[1]); h_ = (h_[0] - s_ * 0.12 * D * b_, h_[1] - 0.04 * D * b_)
         limb(dr, [(x0, sh_y), e, h_], lw * 0.9); r = 0.065 * D; dr.ellipse([h_[0] - r, h_[1] - r, h_[0] + r, h_[1] + r], fill=K + (255,))
         if not behind: shine.append(('limb', [(x0, sh_y), e, h_])); shine.append(('hand', h_))
-    if view == '34': arm(-1, True)
-    m = bean(cv, X + (0.03 * D if view == '34' else 0), ty0, tw * (0.94 if view == '34' else 1), th, wt=sp.get('top_w', 0.72))
+    if tk(view) > 0.5: arm(-1, tk(view))
+    m = bean(cv, X + 0.03 * D * tk(view), ty0, tw * (1 - 0.06 * tk(view)), th, wt=sp.get('top_w', 0.72))
     cv.fill(m, sp['main'], shade=0.28, light=-1)
-    clothes(cv, m, sp, X + (0.03 * D if view == '34' else 0), ty0, tw, th, view)
+    clothes(cv, m, sp, X + 0.03 * D * tk(view), ty0, tw, th, view)
     if vol:
-        tcx = X + (0.03 * D if view == '34' else 0)
+        tcx = X + 0.03 * D * tk(view)
         volume(cv, m, tcx, ty0 + th * 0.55, tw * 0.55, th * 0.62, core=0.42, hi=0.24, rim=0.38)
         cs = Image.new('L', (cv.W, cv.H), 0); ImageDraw.Draw(cs).ellipse([X - 0.42 * D, ty0 - 0.12 * D, X + 0.42 * D, ty0 + 0.14 * D], fill=120)
         cs = cs.filter(ImageFilter.GaussianBlur(0.035 * D)); cs = Image.fromarray((np.array(cs, np.float32) * np.array(m, np.float32) / 255).astype(np.uint8))
         lay = Image.new('RGBA', (cv.W, cv.H), (30, 20, 50, 0)); lay.putalpha(cs); cv.im.alpha_composite(lay)   # head casts shadow on chest
     cv.edge(m)
     dr = cv.d()
-    if view == '34': arm(1)
+    if tk(view) > 0.5: arm(1)
     else: arm(-1); arm(1)
     # head
     if sp.get('balaclava'):
         hm = cv.mask(); ImageDraw.Draw(hm).ellipse([X - D / 2 * 1.03, Y - D / 2, X + D / 2 * 1.03, Y + D / 2], fill=255); cv.fill(hm, (32, 32, 44), shade=0.3)
-        fx = 0.14 * D if view == '34' else 0
+        fx = 0.14 * D * tk(view)
         sm = cv.mask(); ImageDraw.Draw(sm).rounded_rectangle([X + fx - 0.34 * D, Y - 0.08 * D, X + fx + 0.34 * D, Y + 0.12 * D], int(0.08 * D), fill=255); cv.fill(sm, SKIN, shade=0.15)
         sp2 = dict(sp, eye_drop=0.02); face(cv, sp2, X, Y, D, view, expr)
         return finish(cv, W, H)
     hm = cv.mask(); ImageDraw.Draw(hm).ellipse([X - D / 2 * 1.03, Y - D / 2, X + D / 2 * 1.03, Y + D / 2], fill=255)
     skin = sp.get('skin', SKIN); cv.fill(hm, skin, shade=0.0, outline=False)
-    a = np.array(hm, np.float32) / 255; yy, xx = np.mgrid[0:cv.H, 0:cv.W].astype(np.float32)
+    hb = hm.getbbox(); a = np.array(hm.crop(hb), np.float32) / 255; yy, xx = np.mgrid[hb[1]:hb[3], hb[0]:hb[2]].astype(np.float32)
     dshift = np.sqrt(((xx - (X - 0.12 * D)) / (D * 0.52)) ** 2 + ((yy - (Y - 0.1 * D)) / (D * 0.55)) ** 2)
     t = np.clip((dshift - 0.72) / 0.45, 0, 1) * a * 0.85
     lil = np.array(LILAC if 'skin' not in sp else dk(skin, 0.78), np.float32)
-    base = np.array(cv.im, np.float32); base[..., :3] = base[..., :3] * (1 - t[..., None]) + lil * t[..., None]; cv.im = Image.fromarray(base.astype(np.uint8), 'RGBA')
+    base = np.array(cv.im.crop(hb), np.float32); base[..., :3] = base[..., :3] * (1 - t[..., None]) + lil * t[..., None]; cv.im.paste(Image.fromarray(base.astype(np.uint8), 'RGBA'), hb)
     if vol: volume(cv, hm, X, Y, D * 0.52, D * 0.5, core=0.1, hi=0.0, rim=0.45, keep_light=True)
     cv.edge(hm)
     hair(cv, sp, X, Y, D, view)
@@ -708,9 +716,9 @@ def head_only(sp, expr, size=(600, 1000), view='front'):
     return im.crop((int(X - r * 1.5), int(Y - r * 1.6), int(X + r * 1.5), int(Y + r * 0.95)))
 
 
-def draw_uncropped(sp, view='front', expr='deadpan', size=(600, 1000)):
+def draw_uncropped(sp, view='front', expr='deadpan', size=(600, 1000), **kw):
     global finish
     keep = finish
     finish = lambda cv, W, H: cv.im.resize((W, H), Image.LANCZOS)
-    try: return draw(sp, view, expr, size)
+    try: return draw(sp, view, expr, size, **kw)
     finally: finish = keep

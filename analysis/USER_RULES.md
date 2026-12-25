@@ -141,3 +141,5 @@ How to use this file:
 | NEVER put a new voice take into a video without the user's pick: every take of the same voice sounds different. Send 5-second samples first (user 2026-12-25: "give 5 second voice check") and use only the take they pick. |
 | KEEP the v3 test style (user: "Good", 2026-12-24): action hook with car launch + swooping camera, camera travels between shots, real nozzle, loud SFX, Bolide villa at night. |
 | KEEP the v4 test (user: "Great all", 2026-12-24): real Sketchfab phone in the hand, characters always moving (walk-in, hop, bounce, pace), expressions only during narration, camera moving every frame. Build every other scene the same way, with real Sketchfab props for realism. |
+
+- NOTE (turn test, 2026-12-25): a blink keeps the OLD mouth and pose; the new expression and pose arrive together right after the blink. The first test showed a one-frame smile inside the blink (fixed). Character close shots use head = 0.50 of frame width (rule 27); the first turn test at 0.10 was too far (redone).
