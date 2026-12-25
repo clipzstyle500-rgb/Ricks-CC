@@ -90,7 +90,7 @@ How to use this file:
 | What | User said |
 |---|---|
 | Head shape 6: tall dome, flat jaw | "6 great" |
-| Rio: white face, green spiky hair | brand |
+| Rio: white face, green hair, now MESSY hair (E); outfit = Ricks-style one-colour pullover (colour pick pending). Trendy jacket (5) dropped: user said "No no ricks clips outfit" | user pick "E" (2026-12-25) |
 | Face brightness (bridge stills) | "This brightness face good" |
 | Arms and hands 2B (asked for thicker, then settled on 2B) | pass 41 |
 | Sit and crouch poses like Ricks | asked for and added |

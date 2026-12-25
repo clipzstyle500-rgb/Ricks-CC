@@ -129,6 +129,15 @@ def detail(d, X, ty0, hip, D, c):
             d.ellipse([bx_ - D * 0.022, by_ - D * 0.022, bx_ + D * 0.022, by_ + D * 0.022], fill=(250, 246, 236), outline=dk(trim, 0.8))
         d.rectangle([0, yb - D * 0.05, 99999, yb + D * 0.1], fill=trim)                                                       # hem band
         d.line([(X - D * 0.2, yb), (X - D * 0.2, yb - D * 0.32)], fill=trim, width=lw * 2)                                  # side slit
+    if kind == 'pullover':                   # Rio, Ricks-style clothes (2026-12-25): one bold colour pullover, ribbed collar + hem band, a few stitch marks; dark trousers
+        lw = max(2, int(D * 0.012)); hem = ty0 + h * 0.78; low = c.get('trousers', (40, 38, 46))
+        d.rectangle([0, hem + D * 0.06, 99999, hip + D], fill=low)
+        d.rectangle([0, hem - D * 0.01, 99999, hem + D * 0.06], fill=dk(main, 0.82)); d.line([(0, hem - D * 0.01), (99999, hem - D * 0.01)], fill=dk(main, 0.6), width=lw)
+        for k in range(-12, 13): d.line([(X + k * D * 0.05, hem + D * 0.005), (X + k * D * 0.05, hem + D * 0.05)], fill=dk(main, 0.7), width=max(1, lw // 2))   # rib
+        d.chord([X - D * 0.17, ty0 - D * 0.12, X + D * 0.17, ty0 + D * 0.1], 0, 180, fill=dk(main, 0.8)); d.arc([X - D * 0.17, ty0 - D * 0.12, X + D * 0.17, ty0 + D * 0.1], 0, 180, fill=dk(main, 0.55), width=lw)
+        st = c.get('stitch', (240, 232, 214))
+        for s_ in (-1, 1):                                             # short stitch dashes down each side of the chest
+            for k in range(4): y = ty0 + h * (0.22 + 0.11 * k); d.line([(X + s_ * D * 0.27, y), (X + s_ * D * 0.27, y + h * 0.05)], fill=st, width=lw)
     if kind == 'plaintop':                   # Bugatti girl v3: plain modern top like the hits' women (one colour, soft round neck), jeans or short skirt
         lw = max(2, int(D * 0.012)); belt = ty0 + h * 0.66; low = c.get('bottom', (70, 110, 180))
         d.rectangle([0, belt, 99999, hip + D], fill=low)
@@ -630,6 +639,7 @@ COSTUMES = [  # story role, main, secondary, detail, hat
     dict(name='Attendant', main=(14, 44, 82), sec=(244, 244, 240), trousers=(30, 36, 62), scarf=(190, 40, 48), detail='attendant', hat='crew', hat_col=(14, 44, 82), hair=(58, 38, 30), story='cabin crew (extra)'),
     dict(name='Rifleman', main=(150, 54, 50), sec=(24, 24, 24), collar=(232, 226, 210), strap=(232, 226, 210), strap2=(232, 226, 210), waist=(232, 226, 210), btn_col=(220, 190, 110), detail='longcoat', coat_len=0.42, hat='h_shako', hat_col=(30, 30, 32), ball=(196, 48, 44), hat_sx=1.75, hat_sy=1.75, hair_col=(96, 168, 92), story='soldiers, marching, old wars (user pick: coat 4 + hat 7)'),
     dict(name='Soldier', main=(150, 54, 50), sec=(24, 24, 24), collar=(232, 226, 210), strap=(232, 226, 210), strap2=(232, 226, 210), waist=(232, 226, 210), btn_col=(220, 190, 110), detail='longcoat', coat_len=0.42, hat='h_shako', hat_col=(30, 30, 32), ball=(196, 48, 44), hat_sx=1.75, hat_sy=1.75, story='marching soldier (extra)'),
+    dict(name='Rio', main=(150, 62, 58), sec=(236, 230, 214), trousers=(46, 50, 66), detail='trendy', hat='messy', hair_col=(96, 168, 92), story='MAIN Rio look (user pick E 5, 2026-12-25)'),
     dict(name='Everyday', main=(70, 104, 148), sec=(232, 228, 218), trousers=(72, 68, 80), detail='casual', hat=None, hair_col=(96, 168, 92), story='daily-life facts'),
 ]
 
