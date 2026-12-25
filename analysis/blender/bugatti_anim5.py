@@ -299,7 +299,7 @@ def s4(u, t, f):
     else:
         k = E_(f, 244, 262); az = math.radians(lerp(-4, 18, k)); d = lerp(2.6, 1.6, k)
         cam = hd + V((d * math.sin(az), -d * math.cos(az), -0.25)); tgt = hd + V((0, 0, -0.12)); roll = 0
-        if f >= 267: q = E_(f, 267, 280); tgt = tgt + V((-1.6 * q, -0.6 * q, -0.1 * q)); roll = -3 * q       # pan toward the sound (+3 after her eyes)
+        if f >= 267: q = E_(f, 267, 280); tgt = tgt + V((-0.55 * q, -0.2 * q, -0.05 * q)); roll = -2 * q       # pan toward the sound (+3 after her eyes)
     return look(cam, tgt, 22, roll, car=None, actors=a, props=props)
 
 
@@ -327,7 +327,7 @@ def s5(u, t, f):
         props['clipboard'] = ((hp.x + 0.2, hp.y + 0.1, max(0.01, hp.z * (1 - k * k))), 40, 85 * k)
     actors = [R('girl', tuple(PG5), yg, Pg, eg, h=1.75), R('cop', tuple(PC5), yc, Pc, ec, h=1.75, prop=cprop)]
     c = ((PG5.x + PC5.x) / 2, (PG5.y + PC5.y) / 2)
-    k = E_(f, 313, 332); a = lerp(100, 268, k); Rr = lerp(4.3, 6.2, k) - 1.3 * math.sin(math.pi * k); z = lerp(1.45, 2.2, k) + 1.9 * math.sin(math.pi * k)
+    k = E_(f, 313, 332); a = lerp(100, 268, k); Rr = lerp(4.9, 6.2, k) - 1.3 * math.sin(math.pi * k); z = lerp(1.45, 2.2, k) + 1.9 * math.sin(math.pi * k)
     cam = V(orbit(c, Rr, a, z)); tgt = V((c[0], c[1], 1.2))
     sp = []
     if f >= 330:                                                       # "washed": push in over the car; sparkles run along the flank
