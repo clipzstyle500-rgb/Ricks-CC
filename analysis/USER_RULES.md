@@ -35,6 +35,7 @@ Read `library/animation/DIRECTION_actions.md` as the example. Write a DIRECTION 
 
 ### Shot list (user, 2026-12-25: "Split the script into six shots. Aim for 2-3 seconds each. List the action, expression and camera move." + "Rules this")
 - Before every render, split the script into shots of **2–3 s each** (NEVER under 2 s or over 3 s). Cut in a pause between words, slightly before the key word (the picture leads).
+- Mark the start and end of every word in seconds (and frames) under the shot list (user: "Mark the start and end of each word in seconds"). NEVER cut inside a word (mistake seen: 4 cuts landed inside "he", "time", "the" and "vacuumed").
 - For every shot, list: time, words, **action** (with A/X/O/S), **expression** (and the blink where it changes), and **camera move** (push, pull, orbit, travel, with start and end framing).
 - Put the list at the top of the DIRECTION file. The test video = the first six shots.
 
