@@ -132,7 +132,7 @@ def outx(rot): return Vector((math.cos(rot), math.sin(rot), 0))   # car local +x
 def s1(u, t, f):
     st = dict(P=CAR, rot=CROT); ox = outx(CROT); nz = nose_of(CROT)
     door = 0.0; pitch = 0.0
-    p_start, p_door = V(car_at(st, 2.4, 3.0)), V(car_at(st, 1.32, -0.25)); seat = V(car_at(st, 0.4, -0.15))
+    p_start, p_door = V(car_at(st, 2.4, 3.2)), V(car_at(st, 1.3, 0.62)); seat = V(car_at(st, 0.4, -0.15))   # stands behind the door's back edge: the rising door never covers him
     k = E_(f, 0, 14); P = p_start.lerp(p_door, k); P.z = 0
     yaw = deg(p_door - p_start) if f < 14 else deg(ox) + 45      # at the door: 3/4 to us (Ricks cheats the reach)
     expr = 'sus_l' if 2 <= f < 7 else 'sus_r' if 7 <= f < 12 else 'suspicious'
@@ -152,24 +152,24 @@ def s1(u, t, f):
         expr = 'sly' if f < 40 else blink(f, 40, 'sly', 'confident')
         if f >= 36: Pr['arms'] = WHEEL
         if 46 <= f < 57: Pr['lean'] = 4 * math.sin((f - 46) / 10 * 2 * math.pi)        # shoulder shimmy on "Bugatti"
-    if f >= 52: door = 1.0 - RR.aoxs(f - 52, 2, 4, 1, 3, -0.08, 0.05)                 # door swings down: A lift, X close, bounce
-    if 57 <= f < 61: pitch = -1.8 * math.sin(math.pi * seg(f, 57, 61))               # car rocks after the slam (+2)
+    if f >= 51: door = 1.0 - RR.aoxs(f - 51, 2, 3, 1, 2, -0.08, 0.05)                 # door swings down: A lift, X close, bounce
+    if 56 <= f < 58: pitch = -1.8 * math.sin(math.pi * seg(f, 55, 58))               # car rocks after the slam (+2)
     car = st
-    if f >= 60:                                                                        # squat 60-62 then launch
-        car = car_leave((f - 60) / 30.0, 0.0, 1.25); pitch = 2.5 * (1 - E_(f, 62, 75)) if f > 62 else -2.5 * E_(f, 60, 62)
-        P = V(car_at(car, 0.4, -0.15)); P.z = SEAT_Z; yaw = math.degrees(car['rot']) - 90
-    actors = [R('thief', tuple(P), yaw, Pr, expr, h=hh)] if f < 56 else []          # door shut: he is inside (opaque canopy)
+    if f >= 58:                                                                        # squat 58-60 then a hard launch
+        car = car_leave((f - 58) / 30.0, 0.0, 0.75); pitch = 3.0 * (1 - E_(f, 60, 72)) if f > 60 else -2.5 * E_(f, 58, 60)
+        P = V(car_at(car, 0.4, -0.15)); P.z = SEAT_Z
+    actors = [R('thief', tuple(P), yaw, Pr, expr, h=hh)] if f < 55 else []          # door shut: he is inside (opaque canopy)
     hd = V(head(P, hh)); sh = V(head((seat.x, seat.y, SEAT_Z), SEAT_H))
     if f < 25:
         c = hd + ox * lerp(2.5, 2.0, E_(f, 14, 24)) + nz * 0.7; c.z = 0.8
         cam, tgt, roll = c, hd + V((0, 0, -0.15)), lerp(-3, 0, seg(f, 0, 24))
-    elif f < 60:
+    elif f < 58:
         c0 = V(head(p_door)) + ox * 2.0 + nz * 0.7; c0.z = 0.8
         c1 = sh + ox * 2.7 - nz * 1.5 + V((0, 0, 0.25)); c2 = sh + ox * 2.2 - nz * 1.15 + V((0, 0, 0.2))      # rear quarter: the door rises away from us
         kk = E_(f, 25, 40); cam = c0.lerp(c1, kk).lerp(c2, E_(f, 40, 57)); tgt = (V(head(p_door)) + V((0, 0, -0.15))).lerp(sh, kk); roll = 0
     else:
         c2 = sh + ox * 2.2 - nz * 1.15 + V((0, 0, 0.2)); c3 = V(car_at(st, 3.6, -3.4)); c3.z = 1.2
-        cam = c2.lerp(c3, E_(f, 60, 80)); cp = V((car['P'][0], car['P'][1], 0.6)); tgt = sh.lerp(cp, E_(f, 60, 72)); roll = 3 * math.sin(math.pi * seg(f, 60, 87))
+        cam = c2.lerp(c3, E_(f, 58, 74)); cp = V((car['P'][0], car['P'][1], 0.6)); tgt = sh.lerp(cp, E_(f, 58, 66)); roll = 3 * math.sin(math.pi * seg(f, 58, 87))
     return look(cam, tgt, 22, roll, car=car, actors=actors, doors=dict(r=door), pitch=pitch)
 
 
