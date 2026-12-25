@@ -67,11 +67,11 @@ def draw_rig(sp, ang=0.0, P=None, expr='deadpan', size=(600, 1000), vol=True):
         x0, _ = _proj(X, D, ca, sa, su, 0); ex, _ = _proj(X, D, ca, sa, su + el[0], el[2]); hx, _ = _proj(X, D, ca, sa, su + hd[0], hd[2])
         pts = [(x0, sh_y), (ex, sh_y + el[1] * D), (hx, sh_y + hd[1] * D)]
         RD.limb(up.d(), pts, lw * 0.9); r = 0.065 * D
-        if P.get('hold') == 'phone' and s == P.get('hold_side', 1):        # phone at the ear, behind the hand (a real 3D phone is laid over it in Blender)
-            pw, ph_ = 0.075 * D, 0.16 * D; cx_, cy_ = hx + s * 0.02 * D, pts[2][1] - 0.06 * D
+        up.d().ellipse([hx - r, pts[2][1] - r, hx + r, pts[2][1] + r], fill=K + (255,))
+        if P.get('hold') == 'phone' and s == P.get('hold_side', 1):        # marker phone over the hand (Blender reads it, puts the REAL prop there)
+            pw, ph_ = 0.075 * D, 0.16 * D; cx_, cy_ = hx, pts[2][1] - 0.11 * D   # detector grip = centre + 0.35 x height/0.8 = the hand
             up.d().rounded_rectangle([cx_ - pw, cy_ - ph_, cx_ + pw, cy_ + ph_], int(0.025 * D), fill=(24, 24, 28, 255), outline=K + (255,), width=max(2, int(up.ol // 2)))
             up.d().rectangle([cx_ - pw * 0.72, cy_ - ph_ * 0.82, cx_ + pw * 0.72, cy_ + ph_ * 0.82], fill=(70, 150, 230, 255))
-        up.d().ellipse([hx - r, pts[2][1] - r, hx + r, pts[2][1] + r], fill=K + (255,))
         return pts
 
     def arm_depth(s):

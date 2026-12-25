@@ -116,11 +116,11 @@ WHEEL = {s: [(s * 0.22, 0.32, 0.28), (s * 0.12, 0.42, 0.58)] for s in (1, -1)}
 SALUTE = [(0.46, -0.04, 0.12), (0.18, -0.52, 0.16)]
 FGUN = [(0.34, 0.12, 0.3), (0.3, 0.02, 0.66)]
 HOLD_LOW = [(0.3, 0.3, 0.3), (0.34, 0.42, 0.62)]
-CUP_UP = [(0.34, 0.2, 0.32), (0.12, -0.18, 0.4)]
+CUP_UP = [(0.36, 0.2, 0.32), (0.36, -0.14, 0.4)]      # beside the chin, never behind the head
 FINGER = [(0.3, 0.36, 0.28), (0.36, 0.5, 0.6)]
 FINGER_UP = [(0.3, 0.16, 0.3), (0.16, -0.22, 0.42)]
 SEAT_LEGS = {s: [(s * 0.03, 0.12, 0.5), (s * 0.04, 0.42, 0.8)] for s in (1, -1)}
-SEAT_Z = -0.27                                              # card ground for a seated 1.7 m thief (hip on the seat)
+SEAT_H = 1.35; SEAT_Z = 0.6 - 0.814 * SEAT_H                 # seated thief: head centre at 0.6 m, inside the door hole (not through the roof)
 
 
 def car_at(st, lx, ly, lz=0.0): return to_world(st['P'], st['rot'], lx, ly, lz)
@@ -134,7 +134,7 @@ def s1(u, t, f):
     door = 0.0; pitch = 0.0
     p_start, p_door = V(car_at(st, 2.4, 3.0)), V(car_at(st, 1.32, -0.25)); seat = V(car_at(st, 0.4, -0.15))
     k = E_(f, 0, 14); P = p_start.lerp(p_door, k); P.z = 0
-    yaw = deg(p_door - p_start) if f < 14 else deg(-ox)
+    yaw = deg(p_door - p_start) if f < 14 else deg(ox) + 45      # at the door: 3/4 to us (Ricks cheats the reach)
     expr = 'sus_l' if 2 <= f < 7 else 'sus_r' if 7 <= f < 12 else 'suspicious'
     Pr = RR.sneak((f % 16) / 16) if f < 14 else RR.idle((f % 48) / 48)
     if 2 <= f < 12: yaw += 30 if f < 7 else -30
@@ -143,10 +143,11 @@ def s1(u, t, f):
         kk = RR.aoxs(f - 13, 3, 3, 2, 4, -0.25, 0.08); Pr['arms'] = arms(r=mix(max(0, kk), RR.default_arm(1), REACH))
         expr = blink(f, 13, 'suspicious', 'sly')
     if f >= 18: door = RR.aoxs(f - 18, 0, 6, 2, 4, 0, 0.1)          # door +2 after the yank, overshoots, settles
+    hh = 1.7
     if f >= 25:                                                    # slide in: A crouch 3, X 6, O 2, S 4 -> seated
         kk = RR.aoxs(f - 25, 3, 6, 2, 4, -0.08, 0.06); m = max(0.0, min(1.0, kk))
         P = p_door.lerp(seat, m); P.z = SEAT_Z * m + 0.12 * math.sin(math.pi * m)
-        yaw = deg(-ox) * (1 - m) + deg(nz) * m
+        yaw = (deg(ox) + 45) * (1 - m) + (deg(nz) + 60) * m; hh = 1.7 + (SEAT_H - 1.7) * m
         Pr = dict(RR.idle((f % 48) / 48), squash=1 - 0.24 * max(0, -kk), legs=SEAT_LEGS if m > 0.5 else {})
         expr = 'sly' if f < 40 else blink(f, 40, 'sly', 'confident')
         if f >= 36: Pr['arms'] = WHEEL
@@ -157,38 +158,38 @@ def s1(u, t, f):
     if f >= 60:                                                                        # squat 60-62 then launch
         car = car_leave((f - 60) / 30.0, 0.0, 1.25); pitch = 2.5 * (1 - E_(f, 62, 75)) if f > 62 else -2.5 * E_(f, 60, 62)
         P = V(car_at(car, 0.4, -0.15)); P.z = SEAT_Z; yaw = math.degrees(car['rot']) - 90
-    actors = [R('thief', tuple(P), yaw, Pr, expr if f < 60 else 'happy')]
-    hd = V(head(P)); sh = V(head((seat.x, seat.y, SEAT_Z)))
+    actors = [R('thief', tuple(P), yaw, Pr, expr, h=hh)] if f < 56 else []          # door shut: he is inside (opaque canopy)
+    hd = V(head(P, hh)); sh = V(head((seat.x, seat.y, SEAT_Z), SEAT_H))
     if f < 25:
         c = hd + ox * lerp(2.5, 2.0, E_(f, 14, 24)) + nz * 0.7; c.z = 0.8
         cam, tgt, roll = c, hd + V((0, 0, -0.15)), lerp(-3, 0, seg(f, 0, 24))
     elif f < 60:
         c0 = V(head(p_door)) + ox * 2.0 + nz * 0.7; c0.z = 0.8
-        c1 = sh + ox * 1.55 + nz * 1.0 + V((0, 0, -0.1)); c2 = sh + ox * 1.25 + nz * 0.78 + V((0, 0, -0.1))
+        c1 = sh + ox * 2.7 - nz * 1.5 + V((0, 0, 0.25)); c2 = sh + ox * 2.2 - nz * 1.15 + V((0, 0, 0.2))      # rear quarter: the door rises away from us
         kk = E_(f, 25, 40); cam = c0.lerp(c1, kk).lerp(c2, E_(f, 40, 57)); tgt = (V(head(p_door)) + V((0, 0, -0.15))).lerp(sh, kk); roll = 0
     else:
-        c2 = sh + ox * 1.25 + nz * 0.78 + V((0, 0, -0.1)); c3 = V(car_at(st, 3.6, -3.4)); c3.z = 1.2
+        c2 = sh + ox * 2.2 - nz * 1.15 + V((0, 0, 0.2)); c3 = V(car_at(st, 3.6, -3.4)); c3.z = 1.2
         cam = c2.lerp(c3, E_(f, 60, 80)); cp = V((car['P'][0], car['P'][1], 0.6)); tgt = sh.lerp(cp, E_(f, 60, 72)); roll = 3 * math.sin(math.pi * seg(f, 60, 87))
     return look(cam, tgt, 22, roll, car=car, actors=actors, doors=dict(r=door), pitch=pitch)
 
 
 # ------------------------------------------------------------------ SHOT 2: the car pops in/out ("times"), then 3 window gags
 def s2(u, t, f):
-    st = dict(P=CAR, rot=CROT); ox = outx(CROT); seat = V(car_at(st, 0.42, -0.15))
+    st = dict(P=CAR, rot=CROT); ox = outx(CROT); seat = V(car_at(st, 0.62, -0.15))     # leans out toward the open door
     on = ((f - 88) // 6) % 2 == 0 if f < 115 else True
     door = RR.aoxs(f - 115, 0, 5, 2, 3, 0, 0.1) if f >= 115 else 0.0
     actors = []
     if f >= 115:
-        P = (seat.x, seat.y, SEAT_Z + 0.1 * min(1, door)); Pr = dict(RR.idle((f % 48) / 48), legs=SEAT_LEGS)
+        P = (seat.x, seat.y, SEAT_Z - 0.03 * min(1, door)); Pr = dict(RR.idle((f % 48) / 48), legs=SEAT_LEGS)
         g = 0 if f < 127 else 1 if f < 138 else 2
         i = f - (117, 127, 138)[g]; kk = max(0.0, RR.aoxs(i, 2, 4, 2, 3, -0.2, 0.12))
         Pr['arms'] = arms(r=mix(kk, RR.default_arm(1), (FGUN, SALUTE, RR.THUMB_ARM)[g]))
         if f < 127: e = 'winky'
         elif f < 138: e = blink(f, 126, 'winky', 'confident')
         else: e = blink(f, 137, 'confident', 'happy')
-        actors = [R('thief', P, deg(ox) + 25, Pr, e)]
-    c = (CAR[0], CAR[1]); a = lerp(30, 72, E_(f, 88, 148)); Rr = lerp(6.2, 3.6, E_(f, 95, 148)); z = lerp(4.6, 2.0, E_(f, 88, 148))
-    cam = orbit(c, Rr, a, z); tgt = V((c[0], c[1], 0.5)).lerp(V(head((seat.x, seat.y, SEAT_Z))), E_(f, 117, 148) * 0.8)
+        actors = [R('thief', P, deg(ox) + 25, Pr, e, h=SEAT_H)] if door > 0.35 else []
+    c = (CAR[0], CAR[1]); a = lerp(30, 100, E_(f, 88, 148)); Rr = lerp(6.2, 2.9, E_(f, 100, 140)); z = lerp(4.6, 1.05, E_(f, 100, 140))   # high, then down to eye level at the door
+    cam = orbit(c, Rr, a, z); tgt = V((c[0], c[1], 0.5)).lerp(V(head((seat.x, seat.y, SEAT_Z), SEAT_H)), E_(f, 117, 148) * 0.8)
     return look(cam, tgt, 22, lerp(4, -2, seg(f, 88, 148)), car=st if on else None, actors=actors, doors=dict(r=door))
 
 
@@ -206,10 +207,10 @@ def s3(u, t, f):
     door = RR.aoxs(f - 163, 1, 5, 2, 3, -0.05, 0.1) if f >= 163 else 0.0
     if f >= 203: door = max(0.0, 1 - RR.aoxs(f - 203, 1, 4, 1, 3, -0.05, 0.05))             # shut again behind him
     seat = V(car_at(arr, -0.42, -0.15)); outp = V(car_at(arr, -1.4, 0.1)); fillp = V(car_at(arr, -1.62, 0.9))
-    actors = []; noz = 'filler'; spin = 0.0
+    actors = []; noz = 'filler'; spin = 0.0; hh = 1.7
     if f >= 166:
         if f < 172:                                                    # hops out: arc, lands with a squash
-            m = E_(f, 166, 171); P = seat.lerp(outp, m); P.z = SEAT_Z * (1 - m) + 0.25 * math.sin(math.pi * m)
+            m = E_(f, 166, 171); P = seat.lerp(outp, m); P.z = SEAT_Z * (1 - m) + 0.25 * math.sin(math.pi * m); hh = SEAT_H + (1.7 - SEAT_H) * m
             Pr = dict(RR.idle(0), legs=SEAT_LEGS if m < 0.4 else {}); e = 'confident'; yaw = deg(out)
         elif f < 178:                                                  # stretch: A sink 2, X arms up 3, S
             P = outp; kk = RR.aoxs(f - 172, 2, 3, 1, 2, -0.2, 0.08); Pr = dict(RR.idle(0), arms=RR._arms_up(max(0, min(1.1, kk))), squash=1 - 0.05 * (f < 174))
@@ -217,7 +218,7 @@ def s3(u, t, f):
         elif f < 183:                                                  # two quick steps back to the filler
             m = E_(f, 178, 183); P = outp.lerp(fillp, m); Pr = RR.walk(((f - 178) % 10) / 10); e = 'confident'; yaw = deg(-nose)
         else:
-            P = fillp; Pr = RR.idle((f % 48) / 48); yaw = deg(out) + 70
+            P = fillp; Pr = RR.idle((f % 48) / 48); yaw = deg(-nose) + 35        # faces the tail / the camera, 3/4
             e = 'smug' if f < 192 else 'winky' if f < 196 else 'confident'
             if f < 193:                                                # holds the gun in the filler, squeezes on "tank"
                 Pr['arms'] = arms(r=HOLD_LOW); Pr['squash'] = 1 - 0.02 * (f in (186, 187, 190, 191))
@@ -229,12 +230,12 @@ def s3(u, t, f):
             m = E_(f, 210, 224); P = fillp.lerp(fillp + out * 1.6 - nose * 1.2, m); P.z = 0
             Pr = RR.sneak(((f - 210) % 16) / 16); yaw = deg(out - nose * 0.7); e = 'sly'
             if f >= 216: yaw += 140
-        actors = [R('thief', tuple(P), yaw, Pr, e, prop='nozzle' if noz == 'hand' else None, pin=tuple(noz_handle()) if 183 <= f < 193 else None)]
+        actors = [R('thief', tuple(P), yaw, Pr, e, h=hh, prop='nozzle' if noz == 'hand' else None, pin=tuple(noz_handle()) if 183 <= f < 193 else None)]
     cp = V((car['P'][0], car['P'][1], 0.6)); fp = V(head(tuple(fillp)))
-    c0 = V(lerpv((-3.3, -15.9, 0.45), (-2.4, -15.0, 0.8), seg(f, 149, 163))); g0 = cp
+    c0 = V(lerpv((-3.6, -16.4, 1.25), (-2.4, -15.0, 0.85), E_(f, 149, 163))); g0 = cp + V((0, 0, 0.35)) * (1 - seg(f, 149, 163))   # level start: no ground-only frames in the travel
     c1 = outp + out * 2.4 + nose * 1.2 + V((0, 0, 1.0)); g1 = V(head(tuple(outp))) + V((0, 0, -0.3))
-    hz = noz_handle(); c2 = hz + out * 0.8 + nose * 0.55 + V((0, 0, 0.1)); g2 = hz
-    c3 = fp + out * 1.9 + nose * 0.9 + V((0, 0, -0.35)); g3 = fp.lerp(hz, 0.35)
+    hz = noz_handle(); c2 = hz + out * 1.05 - nose * 0.8 + V((0, 0, 0.12)); g2 = hz.lerp(fp, 0.6)        # tail side: gun, hand and his face
+    c3 = fp + out * 2.0 - nose * 1.1 + V((0, 0, -0.35)); g3 = fp.lerp(hz, 0.35)
     c4 = c3 + out * 2.2 + V((0, 0, 1.6)); g4 = V(head(tuple(fillp + out * 1.0 - nose * 0.7)))
     if f < 165: cam, tgt = c0, g0
     elif f < 183: k = E_(f, 165, 172); cam, tgt = c0.lerp(c1, k), g0.lerp(g1, k)
@@ -242,7 +243,7 @@ def s3(u, t, f):
     elif f < 210: k = E_(f, 189, 195); cam, tgt = c2.lerp(c3, k), g2.lerp(g3, k)
     else: k = E_(f, 210, 217); cam, tgt = c3.lerp(c4, k), g3.lerp(g4, k)      # still from 217 (dissolve)
     if 186 <= f < 189: cam, tgt = c2, g2
-    lens = 30 if 186 <= f < 190 else 22
+    lens = 26 if 186 <= f < 190 else 22
     return look(cam, tgt, lens, 0.0, car=car, actors=actors, doors=dict(l=door), pitch=pitch, nozzle=True, spin=spin)
 
 
@@ -268,6 +269,7 @@ def s4(u, t, f):
         kk = RR.aoxs(f - 244, 2, 3, 1, 2, -0.15, 0.06); Pr['arms'] = arms(r=mix(max(0, min(1, kk)), HOLD_LOW, RR.PHONE_ARM)); hold = 'phone' if kk > 0.6 else None
         e = 'shocked' if f < 247 else blink(f, 247, 'shocked', 'angry')
         if f > 248: P = P + V((0.12 * math.sin((f - 248) / 14 * math.pi), 0, 0))
+        k4 = E_(f, 244, 262); yaw = yaw + ((lerp(-4, 18, k4) - 90 + 30) - yaw) * E_(f, 246, 250)      # turns 3/4 to us: phone hand on the near side
         if f >= 252: Pr['arms'][-1] = mix(max(0, RR.aoxs(f - 252, 3, 3, 2, 4, -0.2, 0.1)), RR.default_arm(-1), [(-0.3, 0.18, 0.3), (-0.36, 0.1, 0.7)])
     if f >= 263:                                                       # engine sound: freeze. A squash 3, X up 4, O 2, S
         kk = RR.aoxs(f - 263, 3, 4, 2, 6, -0.3, 0.12); Pr['squash'] = 1 + 0.06 * kk; Pr['air'] = 0.03 * max(0, kk)
@@ -284,14 +286,18 @@ def s4(u, t, f):
 
 
 # ------------------------------------------------------------------ SHOT 5 (day): report -> they turn (cop +7) -> the car is back, shining
-PG5, PC5 = V((2.4, -8.6, 0)), V((3.7, -9.5, 0))
-SPARKS = [(-0.95, 1.6, 0.85), (-1.0, 0.6, 0.75), (-0.98, -0.5, 0.8), (-0.9, -1.6, 0.7), (-0.5, -2.1, 0.75)]
+PG5, PC5 = V((2.6, -8.1, 0)), V((3.0, -9.9, 0))
+SPARKS = [(0.98, 1.6, 0.85), (1.02, 0.6, 0.75), (1.0, -0.5, 0.8), (0.92, -1.6, 0.7), (0.5, -2.1, 0.75)]   # car +x flank (faces the end camera)
 def s5(u, t, f):
-    face_g = deg(PC5 - PG5); face_c = deg(PG5 - PC5); carp = V((CAR[0], CAR[1], 0))
-    yg = face_g + (deg(carp - PG5) - face_g) * E_(f, 311, 316)
-    yc = face_c + (deg(carp - PC5) - face_c) * E_(f, 318, 323)
+    """The car drives in BEHIND them (they don't see it, we do); she turns first, the cop 7 frames later, the clipboard drops;
+    the camera cranes up and over the car to their shocked faces; sparkles run along the washed flank."""
+    car = car_in(t, 9.75, 10.38) if f < 311 else dict(P=CAR, rot=AROT)
+    pitch = -1.4 * math.sin(math.pi * seg(f, 313, 319)) if f >= 313 else 0.0
+    carp = V((CAR[0], CAR[1], 0)); face_g = deg(PC5 - PG5); face_c = deg(PG5 - PC5)
+    yg = face_g + (deg(carp - PG5) + 35 - face_g) * E_(f, 311, 316)
+    yc = face_c + (deg(carp - PC5) - 35 - face_c) * E_(f, 318, 323)
     Pg = RR.idle((f % 48) / 48); Pc = RR.idle(((f + 20) % 48) / 48)
-    Pg['arms'] = arms(l=[(-0.3, 0.2, 0.3), (-0.4, 0.15, 0.68)]) if f < 311 else arms()
+    Pg['arms'] = arms(l=[(-0.3, 0.2, 0.3), (-0.4, 0.15, 0.68)]) if f < 311 else arms()          # points: "it was right there"
     Pc['arms'] = arms(r=HOLD_LOW, l=[(-0.26, 0.3, 0.3), (-0.12, 0.4 + 0.03 * ((f // 2) % 2), 0.6)])  # writes, pen on twos
     eg = 'angry' if f < 311 else 'shocked' if f < 333 else blink(f, 333, 'shocked', 'suspicious')
     ec = 'deadpan' if f < 318 else 'shocked'
@@ -300,20 +306,18 @@ def s5(u, t, f):
     props = {}; cprop = 'clipboard'
     if f >= 324:                                                       # the clipboard drops (+3 after his turn)
         cprop = None; k = seg(f, 324, 331); hp = V(head(tuple(PC5), 1.75)) + V((0, 0, -0.8))
-        props['clipboard'] = ((hp.x - 0.2, hp.y - 0.1, max(0.01, hp.z * (1 - k * k))), 40, 85 * k)
+        props['clipboard'] = ((hp.x + 0.2, hp.y + 0.1, max(0.01, hp.z * (1 - k * k))), 40, 85 * k)
     actors = [R('girl', tuple(PG5), yg, Pg, eg, h=1.75), R('cop', tuple(PC5), yc, Pc, ec, h=1.75, prop=cprop)]
-    car = dict(P=CAR, rot=AROT) if f >= 311 else None
     c = ((PG5.x + PC5.x) / 2, (PG5.y + PC5.y) / 2)
-    a = lerp(-95, -25, E_(f, 312, 330)); Rr = lerp(1.9, 5.4, E_(f, 312, 326)); z = lerp(1.35, 1.9, E_(f, 312, 330))
-    cam = V(orbit(c, Rr, a, z)); tgt = V((c[0], c[1], 1.15)).lerp(V((CAR[0], CAR[1], 0.6)), 0.45 * E_(f, 314, 330))
+    k = E_(f, 313, 332); a = lerp(100, 268, k); Rr = lerp(4.3, 6.2, k) - 1.3 * math.sin(math.pi * k); z = lerp(1.45, 2.2, k) + 1.9 * math.sin(math.pi * k)
+    cam = V(orbit(c, Rr, a, z)); tgt = V((c[0], c[1], 1.2))
     sp = []
-    if f >= 330:                                                       # "washed": sparkles run along the flank, the camera slides with them
-        k = E_(f, 330, 350); cam = cam.lerp(V(to_world(CAR, AROT, -3.2, 0.2, 1.1)), 0.5 * k)
-        tgt = tgt.lerp(V(to_world(CAR, AROT, -1.0, 0.0, 0.7)), 0.6 * k)
-        for i, p in enumerate(SPARKS):
-            q = (f - 332 - 3 * i) / 6.0
-            if 0 <= q <= 1: sp.append((to_world(CAR, AROT, *p), 0.16 * math.sin(math.pi * q)))
-    return look(cam, tgt, 22, lerp(-2, 2, seg(f, 292, 350)), car=car, actors=actors, props=props, sparks=sp)
+    if f >= 330:                                                       # "washed": push in over the car; sparkles run along the flank
+        cam = cam.lerp(V((c[0], c[1], 1.2)), 0.38 * E_(f, 332, 350))
+        for i, q0 in enumerate(SPARKS):
+            q = (f - 333 - 3 * i) / 6.0
+            if 0 <= q <= 1: sp.append((to_world(CAR, AROT, *q0), 0.18 * math.sin(math.pi * q)))
+    return look(cam, tgt, 22, lerp(-2, 2, seg(f, 292, 350)), car=car, actors=actors, props=props, sparks=sp, pitch=pitch)
 
 
 # ------------------------------------------------------------------ SHOT 6 (day): white-glove finger -> freshener macro, sniffs -> flick -> annoyed
@@ -344,8 +348,8 @@ def s6(u, t, f):
         cam = P + out * 1.7 - nose * 1.4 + V((0, 0, 0.85)); tgt = P + V((0, 0, 0.95)) - nose * 0.3; dof = None; lens = 22
         if f >= 366: tgt = tgt.lerp(hd, E_(f, 366, 370) * 0.6)
     else:
-        mm = V(m); cam = mm + nose * lerp(0.8, 0.7, seg(f, 373, 418)) + out * 0.18 + V((0, 0, -0.18)); lens = 32
-        tgt = (mm + V((0, 0, -0.25))).lerp(hd, 0.42); dof = tuple(mm + V((0, 0, -0.28))) if f < 388 else tuple(hd)
+        mm = V(m); cam = mm + nose * lerp(0.85, 0.72, seg(f, 373, 418)) + out * 0.22 + V((0, 0, -0.3)); lens = 32
+        tgt = (mm + V((0, 0, -0.3))).lerp(hd, 0.25); dof = tuple(mm + V((0, 0, -0.28))) if f < 388 else tuple(hd)
         if f >= 405: cam = cam.lerp(hd + nose * 0.95 + out * 0.1, 0.15 * E_(f, 405, 418))
     return look(cam, tgt, lens, lerp(2, -1, seg(f, 352, 418)), car=arr, actors=a, dof=dof,
                 props={'fresh': (tuple(m), math.degrees(math.atan2(out.y, out.x)) + 90, swing)})
@@ -364,6 +368,27 @@ def raw(i, t):                                             # shot functions get 
     nm, fn, st, t0, t1, tr = B3.SHOTS[i]
     return fn(min(max((t - t0) / (t1 - t0), 0), 1), t, int(round(t * FPS)))
 B3.raw = raw
+
+
+def state_at(f):
+    """B3.state_at, but a travel blends the LOOK DIRECTION (not the target point), so the camera never tips onto the ground
+    when its path crosses the target; eased ~12 frames in / out, switch at peak speed, small arc up and roll."""
+    t = f / FPS; i = max(j for j, sh in enumerate(B3.SHOTS) if int(round(sh[3] * FPS)) <= f)
+    s = B3.raw(i, t); b = None; TW = B3.TW
+    if B3.SHOTS[i][5] == 'travel' and t < B3.SHOTS[i][3] + TW: b = i
+    elif i + 1 < len(B3.SHOTS) and B3.SHOTS[i + 1][5] == 'travel' and t >= B3.SHOTS[i + 1][3] - TW: b = i + 1
+    if b is not None:
+        tb = B3.SHOTS[b][3]; A_ = B3.raw(b - 1, min(t, tb)); Z_ = B3.raw(b, max(t, tb)); k = ease((t - (tb - TW)) / (2 * TW))
+        cam = Vector(lerpv(A_['cam'], Z_['cam'], k)); cam.z += math.sin(math.pi * k) * 0.5
+        da = (Vector(A_['tgt']) - Vector(A_['cam'])).normalized(); dz = (Vector(Z_['tgt']) - Vector(Z_['cam'])).normalized()
+        d = da.slerp(dz, k) if da.dot(dz) > -0.99 else da.lerp(dz, k).normalized()
+        dist = lerp((Vector(A_['tgt']) - Vector(A_['cam'])).length, (Vector(Z_['tgt']) - Vector(Z_['cam'])).length, k)
+        s['cam'] = tuple(cam); s['tgt'] = tuple(cam + d * dist); s['lens'] = lerp(A_['lens'], Z_['lens'], k)
+        s['roll'] = lerp(A_.get('roll', 0), Z_.get('roll', 0), k) + 4 * math.sin(math.pi * k)
+    BA.life(s, B3.SHOTS[i][0], t)
+    for a in s['actors']: B3.move(a, t)
+    return s, B3.SHOTS[i][0]
+B3.state_at = state_at
 
 
 # ------------------------------------------------------------------ build: doors, sparkles, all cores
