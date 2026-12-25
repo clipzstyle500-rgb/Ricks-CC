@@ -10,6 +10,20 @@ How to use this file:
 - When the user says "good" or "ok", move that thing to KEEP.
 - When the user says something is bad, delete that output (or replace it) and add the reason to NEVER.
 
+## 00. STRICT STYLE NUMBERS: every video, every test (user, 2026-12-25: "This rules so strict ... every single I asked")
+All numbers come from STYLE.md (the 14 Ricks hits, every frame). Before sending ANY test or final video:
+1. Run `python analysis/tool/style_check.py VIDEO.mp4 --out <video>_style.md` (`--short` for a test clip under 20 s skips section 05).
+2. Run `python analysis/tool/outline_check.py <character ids>` for every character in the video.
+3. Every FAIL gets fixed before sending. If one can't be fixed, say which one and why, in the reply.
+
+| Section | Must be (Ricks median, OK range) |
+|---|---|
+| 01 Colour | frame L 47 (40–63), saturation 46 (35–58), warmth +3 (−4 to +12), colourfulness 33 (24–40), 1–2 signature colours per video |
+| 02 Line weight | character outline 3.6 % of head width (2.8–4.2); set lines about 4 px at 1080 (2–6), always thinner than character lines |
+| 03 Light | contrast 19 (15–23), clipped ≤ 3 % (aim 1.2), deep shadow about 3.4 % (0.1–10), highlights warmer than shadows by about 10 b (3–30) |
+| 04 Camera move | moving 82 % of frames (70–97), push-in 54 % (36–77), pull-out 22 % (8–34), pan-only ≤ 8 % (3); drift about 14 px/s, roll about 1.1°/s |
+| 05 Shot length | 28 shots per minute (20–39), median shot 1.8 s (1.3–2.8), shots of 5 s or more ≤ 15 % (about 1 per video) |
+
 ## 0. Format: every video
 - Ricks Clips format: vertical 1080x1920, 30 fps, about 55–65 s, narrator starts at 0.0 s, about 210–235 words at about 3.7 words/s.
 - Hook in the first 3 s, with a picture of the end result.
@@ -144,3 +158,4 @@ How to use this file:
 
 - NOTE (turn test, 2026-12-25): a blink keeps the OLD mouth and pose; the new expression and pose arrive together right after the blink. The first test showed a one-frame smile inside the blink (fixed). Character close shots use head = 0.50 of frame width (rule 27); the first turn test at 0.10 was too far (redone).
 - NOTE (turn test 25/100): user wants FULL 360 turn incl. back of head, plus breathing, walk, run, jump, swim, other actions. Rig = analysis/library/ricks_rig.py. Hair must wrap the head smoothly by angle (no sudden block). Swim: head + shoulders above water, never only the hat.
+- NEVER thin outlines (user "Measure outline miss", 2026-12-25). Character outline = 3.6 % of head width (Ricks median 3.57, range 2.8-4.2, STYLE.md 02). The old drawer drew only HALF the set width (1.9 %). Set/background lines stay thin, about 4 px at 1080 (2-3 px at 720), always thinner than character lines. Measure the outline on every new render.

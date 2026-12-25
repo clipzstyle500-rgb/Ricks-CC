@@ -26,7 +26,7 @@ def draw_rig(sp, ang=0.0, P=None, expr='deadpan', size=(600, 1000), vol=True):
     P = P or {}
     ang = ang % 360; flip = ang > 180; a = 360 - ang if flip else ang
     ar = math.radians(a); ca, sa = math.cos(ar), math.sin(ar)
-    W, H = size; cv = RD.Canvas(W, H); D = 0.42 * W * SS * 0.62 * sp.get('head_k', 1.0); cv.D = D; cv.ol = max(3, int(0.035 * D))
+    W, H = size; cv = RD.Canvas(W, H); D = 0.42 * W * SS * 0.62 * sp.get('head_k', 1.0); cv.D = D; cv.ol = max(3, int(0.034 * D))
     X = cv.W / 2 + P.get('dx', 0) * D; G = cv.H * GROUND
     tw = 0.8 * D * sp.get('build', 1.0); th = 0.95 * D * sp.get('tall', 1.0) * (1 + 0.025 * P.get('breathe', 0))
     legL = 1.0 * sp.get('legs_k', 1.0)

@@ -15,25 +15,39 @@ def rig(ang, P, expr, key):
         if len(cache) % 20 == 0: print('draws', len(cache), 'frames', len(frames), flush=True)
     return cache[k]
 
-def room(seed_shift=0, length=W):          # warm wall with panels + window, plank floor; long strip so it can scroll
+def room(seed_shift=0, length=W):          # Ricks colour numbers: frame L ~47, warmth ~+3, cool shadows, many THIN set lines (STYLE.md)
     im = Image.new('RGB', (length, H)); d = ImageDraw.Draw(im); fl = int(H * 0.8)
     for y in range(H):
         f = y / H
-        c = (int(226 - 50 * f), int(184 - 50 * f), int(136 - 36 * f)) if y < fl else (int(140 - 40 * (f - 0.8)), int(96 - 30 * (f - 0.8)), int(70 - 20 * (f - 0.8)))
+        c = (int(166 - 50 * f), int(140 - 42 * f), int(138 - 30 * f)) if y < fl else (int(104 - 40 * (f - 0.8)), int(74 - 30 * (f - 0.8)), int(62 - 18 * (f - 0.8)))
         d.line([(0, y), (length, y)], fill=c)
-    for x in range(0, length, 240):                                    # wall panels
-        d.rectangle([x + 20, int(H * 0.42), x + 220, fl - 30], outline=(176, 128, 92), width=5)
-        d.line([(x, fl - 6), (x + 240, fl - 6)], fill=(110, 70, 50), width=12)
-    for x in range(120, length, 720):                                  # windows with soft glow
-        d.rectangle([x, int(H * 0.16), x + 200, int(H * 0.36)], fill=(250, 232, 190), outline=(120, 80, 60), width=8)
-        d.line([(x + 100, int(H * 0.16)), (x + 100, int(H * 0.36))], fill=(120, 80, 60), width=6)
-    for x in range(0, length, 90): d.line([(x, fl), (x - 160, H)], fill=(118, 80, 58), width=3)   # floor planks, perspective
-    g = Image.new('L', (length, H), 0); ImageDraw.Draw(g).ellipse([length * 0.0 - 200, -200, length + 200, H * 0.7], fill=40); g = g.filter(ImageFilter.GaussianBlur(120))
-    return Image.composite(Image.new('RGB', (length, H), (255, 240, 205)), im, g)
+    for x in range(0, length, 26): d.line([(x, 0), (x, fl)], fill=(150, 118, 110), width=2)          # thin wallpaper stripes
+    for x in range(0, length, 240):                                    # wall panels + dado rail, thin lines
+        d.rectangle([x + 20, int(H * 0.5), x + 220, fl - 30], fill=(128, 98, 92), outline=(84, 60, 58), width=3)
+        d.rectangle([x + 34, int(H * 0.52), x + 206, fl - 44], outline=(150, 116, 108), width=2)
+    d.line([(0, int(H * 0.48)), (length, int(H * 0.48))], fill=(84, 60, 58), width=3)
+    d.rectangle([0, fl - 14, length, fl], fill=(70, 48, 44)); d.line([(0, fl - 14), (length, fl - 14)], fill=(40, 28, 30), width=2)
+    for x in range(120, length, 720):                                  # window with warm sun, picture frame, wall lamp
+        d.rectangle([x, int(H * 0.14), x + 200, int(H * 0.36)], fill=(246, 214, 160), outline=(70, 48, 44), width=4)
+        d.line([(x + 100, int(H * 0.14)), (x + 100, int(H * 0.36))], fill=(70, 48, 44), width=3)
+        d.line([(x, int(H * 0.25)), (x + 200, int(H * 0.25))], fill=(70, 48, 44), width=3)
+        px = x + 380; d.rectangle([px, int(H * 0.2), px + 130, int(H * 0.32)], fill=(70, 96, 110), outline=(60, 40, 36), width=4)
+        d.polygon([(px + 10, int(H * 0.31)), (px + 60, int(H * 0.24)), (px + 120, int(H * 0.31))], fill=(96, 120, 90))
+        lx = x + 570; d.line([(lx, int(H * 0.30)), (lx, int(H * 0.36))], fill=(50, 36, 34), width=3); d.polygon([(lx - 26, int(H * 0.30)), (lx + 26, int(H * 0.30)), (lx + 16, int(H * 0.26)), (lx - 16, int(H * 0.26))], fill=(232, 200, 140), outline=(60, 40, 36))
+    for x in range(0, length, 70): d.line([(x, fl), (x - 160, H)], fill=(76, 52, 44), width=2)   # floor planks, perspective
+    for y in (int(H * 0.86), int(H * 0.93)): d.line([(0, y), (length, y)], fill=(80, 56, 48), width=2)
+    g = Image.new('L', (length, H), 0); ImageDraw.Draw(g).ellipse([length * 0.15, int(H * 0.05), length * 0.85, H * 0.6], fill=70); g = g.filter(ImageFilter.GaussianBlur(140))
+    im = Image.composite(Image.new('RGB', (length, H), (255, 226, 176)), im, g)              # warm sun pool
+    v = Image.new('L', (length, H), 0); vd = ImageDraw.Draw(v); vd.rectangle([0, 0, length, H], fill=150); vd.ellipse([-length * 0.1, -H * 0.1, length * 1.1, H * 1.05], fill=0)
+    v = v.filter(ImageFilter.GaussianBlur(90))
+    return Image.composite(Image.new('RGB', (length, H), (22, 20, 40)), im, v)                 # cool dark corners (blue-violet shadows)
 
 BG = room(); STRIP = room(length=W * 6)
 
-def cam(fr, z, cy=0.5):                                                # push-in crop around the character
+def cam(fr, z, cy=0.5):                                                # shots every ~1.8 s: wide/close alternate, push-in inside each shot
+    n = len(frames); sh, k = n // 54, (n % 54) / 54
+    if sh % 2: z, cy = z * 1.45, cy - 0.07
+    z *= 1 + 0.14 * k
     cw, ch = W / z, H / z; x0 = W / 2 - cw / 2; y0 = H * cy - ch * cy
     return fr.crop((int(x0), int(y0), int(x0 + cw), int(y0 + ch))).resize((W, H), Image.LANCZOS)
 

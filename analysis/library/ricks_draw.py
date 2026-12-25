@@ -62,7 +62,7 @@ class Canvas:
         bb = m.getbbox()
         if not bb: return
         pad = ol + 2; bx = (max(0, bb[0] - pad), max(0, bb[1] - pad), min(s.W, bb[2] + pad), min(s.H, bb[3] + pad))
-        mc = m.crop(bx); k_ = 2 * (ol // 2) + 1
+        mc = m.crop(bx); k_ = 2 * ol + 1          # full line width outside the shape (was half: 1.9% of head vs Ricks 3.6%)
         big = Image.fromarray(cv2.dilate(np.array(mc), np.ones((k_, k_), np.uint8)))
         e = np.clip(np.array(big, np.int16) - np.array(mc, np.int16), 0, 255).astype(np.uint8)
         lay = Image.new('RGBA', mc.size, K + (0,)); lay.putalpha(Image.fromarray(e)); s.im.alpha_composite(lay, dest=(bx[0], bx[1]))
@@ -641,7 +641,7 @@ POSE = dict(   # (elbow dx, dy, hand dx, dy) from the shoulder in head widths, m
 
 
 def draw(sp, view='front', expr='deadpan', size=(600, 1000), pose=None, vol=False):
-    W, H = size; cv = Canvas(W, H); D = 0.42 * W * SS * sp.get('head_k', 1.0); cv.D = D; cv.ol = max(3, int(0.035 * D))
+    W, H = size; cv = Canvas(W, H); D = 0.42 * W * SS * sp.get('head_k', 1.0); cv.D = D; cv.ol = max(3, int(0.034 * D))
     X = cv.W / 2; Y = cv.H * 0.26
     tw = 0.8 * D * sp.get('build', 1.0); th = (0.95 + (0.75 if sp.get('top') == 'dress' else 0)) * D * sp.get('tall', 1.0)
     ty0 = Y + 0.34 * D; legL = (1.0 * D) * sp.get('legs_k', 1.0) - (0.75 * D if sp.get('top') == 'dress' else 0)
@@ -719,7 +719,7 @@ def finish(cv, W, H):
 def face_piece(sp, expr, parts, size=(600, 1000), view='front'):
     """Only the chosen face parts ('eyes', 'brows', 'mouth') on a transparent canvas, at the same place as on the full head.
     Returns the crop box of the head too, so all pieces line up when stacked."""
-    W, H = size; cv = Canvas(W, H); D = 0.42 * W * SS * sp.get('head_k', 1.0); cv.D = D; cv.ol = max(3, int(0.035 * D))
+    W, H = size; cv = Canvas(W, H); D = 0.42 * W * SS * sp.get('head_k', 1.0); cv.D = D; cv.ol = max(3, int(0.034 * D))
     X = cv.W / 2; Y = cv.H * 0.26
     face(cv, dict(sp, _parts=tuple(parts)), X, Y, D, view, expr)
     im = cv.im.resize((W, H), Image.LANCZOS); r = D / SS * 0.62
