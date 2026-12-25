@@ -156,7 +156,7 @@ def s1(u, t, f):
     if 56 <= f < 58: pitch = -1.8 * math.sin(math.pi * seg(f, 55, 58))               # car rocks after the slam (+2)
     car = st
     if f >= 58:                                                                        # squat 58-60 then a hard launch
-        car = car_leave((f - 58) / 30.0, 0.0, 0.75); pitch = 3.0 * (1 - E_(f, 60, 72)) if f > 60 else -2.5 * E_(f, 58, 60)
+        car = leave_gate((f - 58) / 30.0, 0.75); pitch = 3.0 * (1 - E_(f, 60, 72)) if f > 60 else -2.5 * E_(f, 58, 60)
         P = V(car_at(car, 0.4, -0.15)); P.z = SEAT_Z + 0.1
     actors = [R('thief', tuple(P), yaw, Pr, expr, h=hh)] if f < 55 else []          # door shut: he is inside (opaque canopy)
     hd = V(head(P, hh)); sh = V(head((seat.x, seat.y, SEAT_Z), SEAT_H))
@@ -168,12 +168,22 @@ def s1(u, t, f):
         c1 = sh + ox * 2.7 - nz * 1.5 + V((0, 0, 0.25)); c2 = sh + ox * 2.2 - nz * 1.15 + V((0, 0, 0.2))      # rear quarter: the door rises away from us
         kk = E_(f, 25, 40); cam = c0.lerp(c1, kk).lerp(c2, E_(f, 40, 57)); tgt = (V(head(p_door)) + V((0, 0, -0.15))).lerp(sh, kk); roll = 0
     else:
-        c2 = sh + ox * 2.2 - nz * 1.15 + V((0, 0, 0.2)); c3 = V(car_at(st, 3.6, -3.4)); c3.z = 1.2
-        cam = c2.lerp(c3, E_(f, 58, 74)); cp = V((car['P'][0], car['P'][1], 0.6)); tgt = sh.lerp(cp, E_(f, 58, 66)); roll = 3 * math.sin(math.pi * seg(f, 58, 87))
+        c2 = sh + ox * 2.2 - nz * 1.15 + V((0, 0, 0.2)); c3 = V((1.6, -6.4, 2.4))                       # rises behind it, villa side: the car shoots out the open gate
+        cam = c2.lerp(c3, E_(f, 58, 76)); cp = V((car['P'][0], car['P'][1], 0.6)); tgt = sh.lerp(cp, E_(f, 58, 66)); roll = 3 * math.sin(math.pi * seg(f, 58, 87))
     return look(cam, tgt, 22, roll, car=car, actors=actors, doors=dict(r=door), pitch=pitch)
 
 
 # ------------------------------------------------------------------ SHOT 2: the car pops in/out ("times"), then 3 window gags
+GATE_C = V((2.2, -24.0, 0))
+def leave_gate(t, t1):
+    """Pulls away nose-first and steers out through the middle of the open gate (not into the wall), fast."""
+    u = max(0.0, t / t1); d = 14 * u * u; P0 = V((CAR[0], CAR[1], 0)); new = (GATE_C - P0).normalized(); fr = V((BA.FRONT[0], BA.FRONT[1], 0))
+    k = min(1.0, d / 3.0); dirv = fr.lerp(new, ease(k)).normalized()
+    P = P0 + new * d + (fr - new) * (1.5 * min(d, 3.0) / 3.0) * (1 - 0.5 * ease(k))
+    rot = CROT + (math.atan2(dirv.y, dirv.x) - math.atan2(fr.y, fr.x))
+    return dict(P=(P.x, P.y), rot=rot)
+
+
 def s2(u, t, f):
     st = dict(P=CAR, rot=CROT); ox = outx(CROT); seat = V(car_at(st, 0.34, -0.15))     # inside the cabin: the sill hides his lower body
     on = ((f - 88) // 6) % 2 == 0 if f < 115 else True
