@@ -166,10 +166,10 @@ def s1(u, t, f):
         cam, tgt, roll = c, hd + V((0, 0, -0.15)), lerp(-3, 0, seg(f, 0, 24))
     elif f < 58:
         c0 = V(head(p_door)) + ox * 2.0 + nz * 0.7; c0.z = 0.8
-        c1 = sh + ox * 2.7 - nz * 1.5 + V((0, 0, 0.25)); c2 = sh + ox * 2.2 - nz * 1.15 + V((0, 0, 0.2))      # rear quarter: the door rises away from us
+        c1 = sh + ox * 2.0 - nz * 1.1 + V((0, 0, 0.2)); c2 = sh + ox * 1.6 - nz * 0.85 + V((0, 0, 0.15))      # rear quarter: the door rises away from us
         kk = E_(f, 25, 40); cam = c0.lerp(c1, kk).lerp(c2, E_(f, 40, 57)); tgt = (V(head(p_door)) + V((0, 0, -0.15))).lerp(sh, kk); roll = 0
     else:
-        c2 = sh + ox * 2.2 - nz * 1.15 + V((0, 0, 0.2)); c3 = V((1.6, -6.4, 2.4))                       # rises behind it, villa side: the car shoots out the open gate
+        c2 = sh + ox * 1.6 - nz * 0.85 + V((0, 0, 0.15)); c3 = V((1.6, -6.4, 2.4))                       # rises behind it, villa side: the car shoots out the open gate
         cam = c2.lerp(c3, E_(f, 58, 76)); cp = V((car['P'][0], car['P'][1], 0.6)); tgt = sh.lerp(cp, E_(f, 58, 66)); roll = 3 * math.sin(math.pi * seg(f, 58, 87))
     return look(cam, tgt, 22, roll, car=car, actors=actors, doors=dict(r=door), pitch=pitch)
 
@@ -199,11 +199,10 @@ def s2(u, t, f):
         elif f < 138: e = blink(f, 126, 'winky', 'confident')
         else: e = blink(f, 137, 'confident', 'happy')
         actors = [R('thief', P, deg(ox) + 25, Pr, e, h=SEAT_H)] if door > 0.35 else []
-    c = (CAR[0], CAR[1]); a = lerp(150, 92, E_(f, 88, 120)); Rr = lerp(6.2, 2.4, E_(f, 100, 124)); z = lerp(4.6, 1.1, E_(f, 100, 124))   # high, then down to eye level at the door (gestures read big)
-    cam = orbit(c, Rr, a, z); tgt = V((c[0], c[1], 0.5)).lerp(V(head((seat.x, seat.y, SEAT_Z), SEAT_H)), E_(f, 117, 148) * 0.8)
-    tgt = tgt.lerp(V((2.7, -18.6, 0.8)), E_(f, 141, 148))
+    fc = min(f, FC[2] - DISS)                                                  # camera still during the dissolve into shot 3
+    c = (CAR[0], CAR[1]); a = lerp(150, 92, E_(fc, 88, 120)); Rr = lerp(6.2, 2.4, E_(fc, 100, 124)); z = lerp(4.6, 1.1, E_(fc, 100, 124))   # high, then down to eye level at the door (gestures read big)
+    cam = orbit(c, Rr, a, z); tgt = V((c[0], c[1], 0.5)).lerp(V(head((seat.x, seat.y, SEAT_Z), SEAT_H)), E_(fc, 117, 141) * 0.8)
     carv = st if on else None
-    if f >= 144: carv = B3.car_in(t, 4.8, 5.45); actors = []; door = 0.0          # the camera has left him: next night's car already rolls in at the gate
     return look(cam, tgt, lerp(22, 30, E_(f, 113, 124)), lerp(4, -2, seg(f, 88, 148)), car=carv, actors=actors, doors=dict(r=door))
 
 
@@ -249,7 +248,7 @@ def s3(u, t, f):
         if f >= 210:                                                   # sneaks off into the dark, glancing back
             m = E_(f, 210, 224); P = fillp.lerp(fillp + out * 1.6 - nose * 1.2, m); P.z = 0
             Pr = RR.sneak(((f - 210) % 16) / 16); yaw = deg(out - nose * 0.7); e = 'sly'
-            yaw = deg(V(head(tuple(fillp))) + out * 4.2 - nose * 1.1 - P) - 40 if f >= 216 else yaw                   # glances back: 3/4 to camera
+            yaw = deg(V(head(tuple(fillp))) + out * 3.2 - nose * 1.1 - P) - 40 if f >= 216 else yaw                   # glances back: 3/4 to camera
         actors = [R('thief', tuple(P), yaw, Pr, e, h=hh, prop='nozzle' if noz == 'hand' else None, pin=tuple(noz_handle()) if 186 <= f < 193 else None)]
     cp = V((car['P'][0], car['P'][1], 0.6)); fp = V(head(tuple(fillp)))
     c0 = V(lerpv((4.3, -13.4, 1.0), (3.4, -12.1, 0.8), E_(f, 149, 163))); g0 = cp + V((0, 0, 0.35)) * (1 - seg(f, 149, 163))   # level start: no ground-only frames in the travel
@@ -257,11 +256,11 @@ def s3(u, t, f):
     # c0 starts east of the drive: clear of the pillar at (-0.85, -16.5)
     hz = noz_handle(); c2 = hz + out * 1.75 - nose * 1.2 + V((0, 0, 0.3)); g2 = hz.lerp(fp, 0.5) + V((0, 0, -0.15))        # tail side: gun, hand and his face
     c3 = fp + out * 2.0 - nose * 1.1 + V((0, 0, -0.35)); g3 = fp.lerp(hz, 0.35)
-    c4 = c3 + out * 2.2 + V((0, 0, 1.6)); g4 = V(head(tuple(fillp + out * 1.0 - nose * 0.7)))
+    c4 = c3 + out * 1.2 + V((0, 0, 0.9)); g4 = V(head(tuple(fillp + out * 1.0 - nose * 0.7)))
     if f < 165: cam, tgt = c0, g0
     elif f < 183: k = E_(f, 165, 172); cam, tgt = c0.lerp(c1, k), g0.lerp(g1, k)
-    elif f < 196: k = E_(f, 178, 188); cam, tgt = c1.lerp(c2, k), g1.lerp(g2, k)              # eased 10-frame push (no pops)
-    elif f < 210: k = E_(f, 192, 202); cam, tgt = c2.lerp(c3, k), g2.lerp(g3, k)
+    elif f < 196: k = E_(f, 183, 194); cam, tgt = c1.lerp(c2, k), g1.lerp(g2, k)              # eased 10-frame push (no pops)
+    elif f < 210: k = E_(f, 196, 208); cam, tgt = c2.lerp(c3, k), g2.lerp(g3, k)
     else: k = E_(f, 210, 217); cam, tgt = c3.lerp(c4, k), g3.lerp(g4, k)      # still from 217 (dissolve)
     lens = 22
     return look(cam, tgt, lens, 0.0, car=car, actors=actors, doors=dict(l=door), pitch=pitch, nozzle=noz, spin=spin)
@@ -329,15 +328,18 @@ def s5(u, t, f):
         props['clipboard'] = ((hp.x + 0.2, hp.y + 0.1, max(0.01, hp.z * (1 - k * k))), 40, 85 * k)
     actors = [R('girl', tuple(PG5), yg, Pg, eg, h=1.75), R('cop', tuple(PC5), yc, Pc, ec, h=1.75, prop=cprop)]
     c = ((PG5.x + PC5.x) / 2, (PG5.y + PC5.y) / 2)
-    k = E_(f, 313, 332); a = lerp(100, 268, k); Rr = lerp(5.6, 6.2, k) - 1.3 * math.sin(math.pi * k); z = lerp(1.45, 2.2, k) + 1.9 * math.sin(math.pi * k)
+    k = E_(f, 311, 338); a = lerp(100, 268, k); Rr = lerp(5.6, 6.2, k) - 1.3 * math.sin(math.pi * k); z = lerp(1.45, 2.2, k) + 1.9 * math.sin(math.pi * k)
     cam = V(orbit(c, Rr, a, z)); tgt = V((c[0], c[1], 1.2))
+    if f >= 316:                                                       # as the camera cranes over, she stays 3/4 to it (face reads, never the back of the head)
+        ycam = deg(V((cam.x, cam.y, 0)) - PG5) + 30; yg2 = yg + (ycam - yg) * E_(f, 316, 322)
+        actors[0] = R('girl', tuple(PG5), yg2, Pg, eg, h=1.75)
     sp = []
     if f >= 330:                                                       # "washed": push in over the car; sparkles run along the flank
-        cam = cam.lerp(V((c[0], c[1], 1.2)), 0.38 * E_(f, 332, 350))
+        cam = cam.lerp(V((c[0], c[1], 1.2)), 0.38 * E_(f, 337, 351))
         for i, q0 in enumerate(SPARKS):
-            q = (f - 333 - 3 * i) / 6.0
-            if 0 <= q <= 1: sp.append((to_world(CAR, AROT, *q0), 0.18 * math.sin(math.pi * q)))
-    return look(cam, tgt, 22, lerp(-2, 2, seg(f, 292, 350)), car=car, actors=actors, props=props, sparks=sp, pitch=pitch)
+            q = (f - 337 - 2 * i) / 10.0
+            if 0 <= q <= 1: sp.append((to_world(CAR, AROT, *q0), 0.42 * math.sin(math.pi * q)))
+    return look(cam, tgt, lerp(27, 22, E_(f, 306, 320)), lerp(-2, 2, seg(f, 292, 350)), car=car, actors=actors, props=props, sparks=sp, pitch=pitch)
 
 
 # ------------------------------------------------------------------ SHOT 6 (day): white-glove finger -> freshener macro, sniffs -> flick -> annoyed
@@ -352,7 +354,7 @@ def s6(u, t, f):
     if 366 <= f < 373:                                                 # inspects the finger: clean
         Pr['arms'] = arms(r=FINGER_UP); e = 'squint'; yaw = deg(out * 1.6 + nose * 1.5) - 15
     if f >= 373:
-        P = V(m) - nose * 0.62 + out * 0.42; P.z = 0; yaw = deg(V(m) - P) + 15
+        P = V(m) - nose * 0.45 + out * 0.32; P.z = 0; yaw = deg(V(m) - P) + 15
         Pr = dict(RR.idle((f % 48) / 48), lean=14, hip_dy=0.06)
         e = 'sniff' if (379 <= f < 383 or 391 <= f < 395) else 'deadpan'
         if 379 <= f < 383 or 391 <= f < 395: Pr['squash'] = 0.96
@@ -378,7 +380,7 @@ def s6(u, t, f):
 B3.SHOTS = B4.SHOTS = [
     ('s1_steal', s1, 'night', CUTS[0], CUTS[1], None),
     ('s2_times', s2, 'night', CUTS[1], CUTS[2], 'travel'),
-    ('s3_gas', s3, 'night', CUTS[2], CUTS[3], 'travel'),
+    ('s3_gas', s3, 'night', CUTS[2], CUTS[3], 'dissolve'),
     ('s4_police', s4, 'day', CUTS[3], CUTS[4], 'dissolve'),
     ('s5_back', s5, 'day', CUTS[4], CUTS[5], 'travel'),
     ('s6_fresh', s6, 'day', CUTS[5], CUTS[6], 'cut'),
@@ -476,6 +478,8 @@ def make_cabin(car):
     for sx in (-1, 1):
         piece((sx * 0.36, 0.32, 0.62), (0.46, 0.14, 0.7), lea, -12)      # seat back (behind the driver card at y -0.15)
         piece((sx * 0.36, 0.14, 0.28), (0.46, 0.26, 0.12), lea)          # cushion (behind the card plane, never in front of him)
+    L = bpy.data.lights.new('cab_lamp', 'POINT'); L.energy = 25; L.color = (1.0, 0.85, 0.65); L.shadow_soft_size = 0.3
+    lo = bpy.data.objects.new('cab_lamp', L); bpy.context.collection.objects.link(lo); lo.parent = car; lo.location = (0, -0.5, 0.85)   # warm dome light: the cabin + the seated thief read at night
     piece((0, -0.1, 0.22), (1.3, 1.3, 0.1), tub); piece((0, 0.52, 0.55), (1.3, 0.06, 0.6), tub)   # floor tub + rear bulkhead
 
 
@@ -585,13 +589,14 @@ def apply(sc, s):
 
 def main():
     import time
-    a = sys.argv[1:]; rng = None; pre = '--pre' in a
-    a = [x for x in a if x != '--pre']
+    a = sys.argv[1:]; rng = None; pre = '--pre' in a; pre2 = '--pre2' in a
+    a = [x for x in a if x not in ('--pre', '--pre2')]
     if '--range' in a: i = a.index('--range'); rng = (int(a[i + 1]), int(a[i + 2])); a = a[:i] + a[i + 3:]
     if '--frames' in a: i = a.index('--frames'); only = [int(x) for x in a[i + 1].split(',')]; a = a[:i] + a[i + 2:]
     else: only = None
-    which = a[0]; out_dir = os.path.join(B3.FR, 'pre') if pre else B3.FR; os.makedirs(out_dir, exist_ok=True)
+    which = a[0]; out_dir = os.path.join(B3.FR, 'pre') if pre else os.path.join(B3.FR, 'pre2') if pre2 else B3.FR; os.makedirs(out_dir, exist_ok=True)
     if pre: frames = list(range(FC[3] - DISS, FC[3]))
+    elif pre2: frames = list(range(FC[2] - DISS, FC[2]))
     else: frames = [f for (nm, fn, st, t0, t1, tr) in B3.SHOTS if st == which for f in range(int(round(t0 * FPS)), int(round(t1 * FPS)))]
     if rng: frames = [f for f in frames if rng[0] <= f < rng[1]]
     if only: frames = [f for f in frames if f in only]
@@ -601,6 +606,8 @@ def main():
     for n, f in enumerate(frames):
         if pre:                                                 # shot 4 held on its first frame (camera still in the dissolve)
             s = s4(0, CUTS[3], FC[3]); nm = 'pre'; BA.life(s, 's4_police', CUTS[3])
+        elif pre2:                                              # shot 3 held on its first frame
+            s = s3(0, CUTS[2], FC[2]); nm = 'pre2'; BA.life(s, 's3_gas', CUTS[2])
         else:
             s, nm = B3.state_at(f)
         s['_t'] = f / 30.0; apply(sc, s)

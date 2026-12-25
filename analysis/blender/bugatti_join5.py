@@ -1,5 +1,5 @@
-"""Join the Bugatti v5 test frames: one mp4 per shot + the joined test with the voice, an 8-frame dissolve at the night -> day cut
-(shot 3's last frames blended with the day pre-roll), and contact sheets of EVERY frame (10 per row) for the frame-by-frame check.
+"""Join the Bugatti v5 test frames: one mp4 per shot + the joined test with the voice, 8-frame dissolves at 2->3 and 3->4
+(last frames blended with the next shot's held first frame), and contact sheets of EVERY frame (10 per row) for the frame-by-frame check.
 Usage: python bugatti_join5.py [FRAMES_DIR] [OUT_DIR]"""
 import os, sys, subprocess, glob
 from PIL import Image, ImageDraw
@@ -14,9 +14,10 @@ missing = [f for f in range(FC[-1]) if not os.path.exists(os.path.join(FR, f'{f:
 if missing: sys.exit(f'missing frames: {missing[:20]} ... ({len(missing)})')
 for f in range(FC[-1]):                                    # final frames (dissolve blended in), as 1080x1920 jpg
     im = Image.open(os.path.join(FR, f'{f:04d}.png')).convert('RGB')
-    if FC[3] - DISS <= f < FC[3]:
-        pre = Image.open(os.path.join(FR, 'pre', f'{f:04d}.png')).convert('RGB'); k = (f - (FC[3] - DISS) + 1) / (DISS + 1)
-        im = Image.blend(im, pre, k)
+    for cut, sub in ((FC[2], 'pre2'), (FC[3], 'pre')):          # dissolves: night -> next night (2->3), night -> day (3->4)
+        if cut - DISS <= f < cut:
+            pre = Image.open(os.path.join(FR, sub, f'{f:04d}.png')).convert('RGB'); k = (f - (cut - DISS) + 1) / (DISS + 1)
+            im = Image.blend(im, pre, k)
     im.resize((1080, 1920), Image.LANCZOS).save(os.path.join(tmp, f'{f:04d}.jpg'), quality=95)
 
 
