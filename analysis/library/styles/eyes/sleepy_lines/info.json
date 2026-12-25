@@ -1,0 +1,12 @@
+{
+ "type": "sleepy_lines",
+ "category": "eyes",
+ "look": "Two flat dashes = =. Calm, sleeping or zoned out.",
+ "refs": [
+  "ref_1_Brain_000.0.jpg",
+  "ref_2_Brain_001.0.jpg",
+  "ref_3_Brain_024.0.jpg",
+  "ref_4_Brain_027.0.jpg"
+ ],
+ "study_only": true
+}

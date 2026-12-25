@@ -1,0 +1,11 @@
+{
+ "type": "onion_cowlick",
+ "category": "hair",
+ "look": "Smooth cap of hair rising to a curled point on top.",
+ "refs": [
+  "ref_1_Cashiers_001.3.jpg",
+  "ref_2_Cashiers_003.7.jpg",
+  "ref_3_Cashiers_017.0.jpg"
+ ],
+ "study_only": true
+}

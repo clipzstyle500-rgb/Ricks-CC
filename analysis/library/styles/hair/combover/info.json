@@ -1,0 +1,10 @@
+{
+ "type": "combover",
+ "category": "hair",
+ "look": "Grey hair with side stripes. Older boss.",
+ "refs": [
+  "ref_1_Job_003.0.jpg",
+  "ref_2_Job_054.7.jpg"
+ ],
+ "study_only": true
+}

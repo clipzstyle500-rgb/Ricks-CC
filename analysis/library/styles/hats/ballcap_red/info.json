@@ -1,0 +1,10 @@
+{
+ "type": "ballcap_red",
+ "category": "hats",
+ "look": "Red ball cap.",
+ "refs": [
+  "ref_1_Coaster_005.7.jpg",
+  "ref_2_Coaster_006.7.jpg"
+ ],
+ "study_only": true
+}

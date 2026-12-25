@@ -1,0 +1,10 @@
+{
+ "type": "held_item",
+ "category": "mouths",
+ "look": "Straw, toothpick or cigar in the mouth.",
+ "refs": [
+  "ref_1_Draw_011.0.jpg",
+  "ref_2_Draw_054.3.jpg"
+ ],
+ "study_only": true
+}

@@ -1,0 +1,10 @@
+{
+ "type": "nightcap_striped",
+ "category": "hats",
+ "look": "Red and white striped nightcap.",
+ "refs": [
+  "ref_1_Grave_014.0.jpg",
+  "ref_2_Grave_015.0.jpg"
+ ],
+ "study_only": true
+}

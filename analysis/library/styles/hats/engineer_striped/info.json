@@ -1,0 +1,10 @@
+{
+ "type": "engineer_striped",
+ "category": "hats",
+ "look": "Blue and white striped engineer cap.",
+ "refs": [
+  "ref_1_Rail_001.0.jpg",
+  "ref_2_Rail_037.0.jpg"
+ ],
+ "study_only": true
+}

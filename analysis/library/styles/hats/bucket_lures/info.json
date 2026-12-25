@@ -1,0 +1,10 @@
+{
+ "type": "bucket_lures",
+ "category": "hats",
+ "look": "Green bucket hat with fishing lures.",
+ "refs": [
+  "ref_1_Cashiers_006.7.jpg",
+  "ref_2_Cashiers_007.7.jpg"
+ ],
+ "study_only": true
+}

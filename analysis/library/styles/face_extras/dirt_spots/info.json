@@ -1,0 +1,10 @@
+{
+ "type": "dirt_spots",
+ "category": "face_extras",
+ "look": "Brown smudges on the face. Dirty or after a blast.",
+ "refs": [
+  "ref_1_Draw_031.3.jpg",
+  "ref_2_Draw_035.0.jpg"
+ ],
+ "study_only": true
+}

@@ -1,0 +1,11 @@
+{
+ "type": "beard_big",
+ "category": "face_extras",
+ "look": "Big dark beard over the lower face.",
+ "refs": [
+  "ref_1_Burglar_051.0.jpg",
+  "ref_2_Cart_009.7.jpg",
+  "ref_3_Cart_012.7.jpg"
+ ],
+ "study_only": true
+}

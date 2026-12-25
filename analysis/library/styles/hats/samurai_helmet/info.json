@@ -1,0 +1,9 @@
+{
+ "type": "samurai_helmet",
+ "category": "hats",
+ "look": "Dark helmet with gold horns.",
+ "refs": [
+  "ref_1_Cart_004.0.jpg"
+ ],
+ "study_only": true
+}

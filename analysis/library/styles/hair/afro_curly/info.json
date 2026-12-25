@@ -1,0 +1,11 @@
+{
+ "type": "afro_curly",
+ "category": "hair",
+ "look": "Big curly cloud. Ginger or brown.",
+ "refs": [
+  "ref_1_Cashiers_028.3.jpg",
+  "ref_2_Pink_047.3.jpg",
+  "ref_3_Pink_049.0.jpg"
+ ],
+ "study_only": true
+}

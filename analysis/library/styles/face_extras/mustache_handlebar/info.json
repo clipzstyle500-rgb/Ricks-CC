@@ -1,0 +1,9 @@
+{
+ "type": "mustache_handlebar",
+ "category": "face_extras",
+ "look": "Curled thin mustache.",
+ "refs": [
+  "ref_1_Grave_021.3.jpg"
+ ],
+ "study_only": true
+}

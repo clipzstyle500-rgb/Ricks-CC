@@ -1,0 +1,10 @@
+{
+ "type": "tophat",
+ "category": "hats",
+ "look": "Tall black top hat.",
+ "refs": [
+  "ref_1_Rail_027.7.jpg",
+  "ref_2_Rail_053.3.jpg"
+ ],
+ "study_only": true
+}

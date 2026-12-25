@@ -1,0 +1,14 @@
+{
+ "type": "sweat_drop",
+ "category": "face_extras",
+ "look": "Blue drop at the side of the head. Nervous.",
+ "refs": [
+  "ref_1_Brain_034.7.jpg",
+  "ref_2_Burglar_029.7.jpg",
+  "ref_3_Draw_035.0.jpg",
+  "ref_4_Draw_038.3.jpg",
+  "ref_5_Draw_055.7.jpg",
+  "ref_6_Rail_054.3.jpg"
+ ],
+ "study_only": true
+}

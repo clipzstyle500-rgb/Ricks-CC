@@ -259,8 +259,15 @@ EYE_SET = dict(          # every eye type seen in the 13 hits, with the brow tha
     happy=dict(brow=0.03, tilt=-0.3), closed=dict(brow=0.0, tilt=-0.2), sleepy=dict(brow=-0.01, tilt=-0.2), squint=dict(brow=-0.01, tilt=0.5),
     wink=dict(brow=0.0, tilt=0.0, one_up=True), sad=dict(brow=0.03, tilt=-1.2), angry=dict(brow=-0.02, tilt=1.0),
     look_l=dict(brow=0.0, tilt=0.0), look_r=dict(brow=0.0, tilt=0.0), glow=dict(brow=-0.02, tilt=1.0), glow_blue=dict(brow=0.02, tilt=0.0),
-    spiral=dict(brow=0.04, tilt=-0.5), dizzy=dict(brow=0.03, tilt=-0.6))
+    spiral=dict(brow=0.04, tilt=-0.5), dizzy=dict(brow=0.03, tilt=-0.6),
+    dot=dict(brow=0.02, tilt=0.0), googly=dict(brow=0.05, tilt=-0.6), pain=dict(brow=-0.01, tilt=1.2), side_glance=dict(brow=0.0, tilt=0.3),
+    electric=dict(brow=0.06, tilt=-0.8), eyepatch=dict(brow=0.0, tilt=0.4))
+MOUTH_SET = ['line', 'smirk', 'smile', 'o', 'grin', 'teeth', 'wavy', 'frown', 'tongue', 'laugh', 'grin_open', 'sneer']
 for _k, _v in EYE_SET.items(): EXPR.setdefault('eye_' + _k, dict(_v, eyes=_k, mouth='line'))
+for _m in MOUTH_SET: EXPR.setdefault('mouth_' + _m, dict(eyes='half', brow=0.0, tilt=0.0, mouth=_m))
+EXPR.update(scared=dict(eyes='wide', brow=0.06, tilt=-0.9, mouth='wavy', sweat=True), crazy=dict(eyes='googly', brow=0.05, tilt=-0.6, mouth='tongue'),
+            pain=dict(eyes='pain', brow=-0.01, tilt=1.2, mouth='teeth', sweat=True), laughing=dict(eyes='happy', brow=0.04, tilt=-0.4, mouth='laugh'),
+            villain=dict(eyes='glow', brow=-0.02, tilt=1.1, mouth='sneer'), suspicious=dict(eyes='side_glance', brow=0.0, tilt=0.4, mouth='frown'))
 
 
 class _Null:
@@ -310,6 +317,32 @@ def face(cv, sp, X, Y, D, view, expr):
             dr.ellipse([ex - ew * 0.75 + sh, ey - eh * 1.2, ex + ew * 0.75 + sh, ey + eh * 1.2], fill=eyecol + (255,))
         elif kind == 'blank':
             r = 0.085 * D; dr.ellipse([ex - r, ey - r, ex + r, ey + r], fill=(255, 255, 255, 255), outline=K + (255,), width=int(ol * 0.8))
+        elif kind == 'dot':
+            r = 0.04 * D; dr.ellipse([ex - r, ey - r * 1.15, ex + r, ey + r * 1.15], fill=eyecol + (255,))
+        elif kind == 'googly':
+            r = 0.085 * D; dr.ellipse([ex - r, ey - r, ex + r, ey + r], fill=(255, 255, 255, 255), outline=K + (255,), width=int(ol * 0.8))
+            ox, oy = (0.035 * D, -0.03 * D) if s_ < 0 else (-0.02 * D, 0.035 * D); q = 0.03 * D
+            dr.ellipse([ex + ox - q, ey + oy - q, ex + ox + q, ey + oy + q], fill=K + (255,))
+        elif kind == 'pain':
+            a_ = 0.06 * D; w_ = int(ol)
+            pts = [(ex + s_ * a_, ey - a_ * 0.8), (ex - s_ * a_ * 0.6, ey), (ex + s_ * a_, ey + a_ * 0.8)]
+            dr.line(pts, fill=K + (255,), width=w_, joint='curve')
+        elif kind == 'side_glance':
+            sh = 0.04 * D; lid = ey - eh * 0.15
+            pts = [(ex + sh + ew * 0.8 * math.cos(2 * math.pi * i / 48), max(ey + eh * 1.1 * math.sin(2 * math.pi * i / 48), lid)) for i in range(49)]
+            dr.polygon(pts, fill=eyecol + (255,)); dr.line([(ex - ew * 1.2, lid), (ex + ew * 1.2, lid)], fill=K + (255,), width=int(ol * 0.9))
+        elif kind == 'electric':
+            r = 0.085 * D; dr.ellipse([ex - r * 1.4, ey - r * 1.4, ex + r * 1.4, ey + r * 1.4], fill=(255, 236, 120, 120))
+            dr.ellipse([ex - r, ey - r, ex + r, ey + r], fill=(255, 226, 60, 255), outline=K + (255,), width=ol // 2)
+            dr.ellipse([ex - r * 0.3, ey - r * 0.3, ex + r * 0.3, ey + r * 0.3], fill=(255, 255, 240, 255))
+            for a_ in (-60, -20, 200, 240):
+                c_, s2 = math.cos(math.radians(a_)), math.sin(math.radians(a_))
+                dr.line([(ex + c_ * r * 1.3, ey + s2 * r * 1.3), (ex + c_ * r * 1.6 + 0.01 * D, ey + s2 * r * 1.6), (ex + c_ * r * 1.9, ey + s2 * r * 1.9)], fill=(250, 200, 40, 255), width=max(2, ol // 2))
+        elif kind == 'eyepatch':
+            if s_ < 0:
+                r = 0.1 * D; dr.ellipse([ex - r, ey - r * 0.85, ex + r, ey + r * 0.85], fill=K + (255,))
+                dr.line([(ex - r * 0.8, ey - r * 0.4), (X - 0.47 * D, ey - 0.1 * D)], fill=K + (255,), width=int(ol * 0.8)); dr.line([(ex + r * 0.8, ey - r * 0.4), (X + 0.47 * D, ey - 0.2 * D)], fill=K + (255,), width=int(ol * 0.8))
+            else: dr.ellipse([ex - ew * 0.75, ey - eh * 1.2, ex + ew * 0.75, ey + eh * 1.2], fill=eyecol + (255,))
         elif kind == 'dizzy':
             r = 0.06 * D
             dr.line([(ex - r, ey - r), (ex + r, ey + r)], fill=K + (255,), width=int(ol)); dr.line([(ex - r, ey + r), (ex + r, ey - r)], fill=K + (255,), width=int(ol))
@@ -368,6 +401,30 @@ def face(cv, sp, X, Y, D, view, expr):
             dr.rounded_rectangle([mx - w_, my - h_ / 2, mx + w_, my + h_ / 2], int(0.015 * D), fill=(255, 255, 255, 255), outline=K + (255,), width=int(ol * 0.7))
             dr.line([(mx - w_, my), (mx + w_, my)], fill=K + (255,), width=max(2, ol // 3))
         for k_ in range(-2, 3): dr.line([(mx + k_ * w_ / 3, my - h_ / 2 + (0.012 * D if m == 'grin' else 0)), (mx + k_ * w_ / 3, my + h_ / 2 + (0.02 * D if m == 'grin' else 0))], fill=K + (255,), width=max(2, ol // 3))
+    elif m == 'wavy':
+        pts = [(mx - mw * 1.3 + i * mw * 2.6 / 24, my + 0.012 * D * math.sin(i / 24 * 4 * math.pi)) for i in range(25)]
+        dr.line(pts, fill=K + (255,), width=int(ol * 0.7), joint='curve')
+    elif m == 'frown': dr.arc([mx - mw * 1.3, my, mx + mw * 1.3, my + mw * 1.6], 200, 340, fill=K + (255,), width=int(ol * 0.8))
+    elif m == 'tongue':
+        dr.arc([mx - mw * 1.3, my - mw * 1.2, mx + mw * 1.3, my + mw * 0.6], 20, 160, fill=K + (255,), width=int(ol * 0.8))
+        dr.chord([mx - mw * 0.55, my - mw * 0.2, mx + mw * 0.55, my + mw * 1.5], 0, 180, fill=(232, 96, 110, 255), outline=K + (255,), width=max(2, ol // 2))
+        dr.line([(mx, my + mw * 0.4), (mx, my + mw * 1.0)], fill=(170, 50, 70, 255), width=max(2, ol // 3))
+    elif m == 'laugh':
+        dr.chord([mx - mw * 1.7, my - mw * 1.0, mx + mw * 1.7, my + mw * 2.2], 0, 180, fill=(70, 26, 34, 255), outline=K + (255,), width=int(ol * 0.7))
+        dr.ellipse([mx - mw * 0.8, my + mw * 0.75, mx + mw * 0.8, my + mw * 1.55], fill=(226, 100, 112, 255))
+    elif m == 'grin_open':
+        dr.chord([mx - mw * 2.0, my - mw * 1.3, mx + mw * 2.0, my + mw * 1.9], 0, 180, fill=(70, 26, 34, 255), outline=K + (255,), width=int(ol * 0.7))
+        dr.rectangle([mx - mw * 1.7, my + mw * 0.3, mx + mw * 1.7, my + mw * 0.75], fill=(255, 255, 255, 255))
+    elif m == 'sneer':
+        w_ = 0.11 * D
+        dr.chord([mx - w_, my - w_ * 0.5, mx + w_, my + w_ * 0.7], 0, 180, fill=(255, 255, 255, 255), outline=K + (255,), width=int(ol * 0.7))
+        zz = [(mx - w_ * 0.85 + i * w_ * 1.7 / 6, my + (0.0 if i % 2 == 0 else 0.035 * D)) for i in range(7)]
+        dr.line(zz, fill=K + (255,), width=max(2, ol // 3))
+    if e.get('sweat') and 'mouth' in P:
+        sx, sy = X + fx + 0.36 * D, Y - 0.08 * D; q = 0.06 * D
+        real.polygon([(sx, sy - q * 1.9), (sx - q * 0.9, sy + 0.1 * q), (sx + q * 0.9, sy + 0.1 * q)], fill=(120, 190, 240, 255))
+        real.ellipse([sx - q, sy - q * 0.6, sx + q, sy + q * 1.2], fill=(120, 190, 240, 255))
+        real.line([(sx - q * 0.9, sy), (sx, sy - q * 1.9), (sx + q * 0.9, sy)], fill=K + (255,), width=max(2, ol // 2)); real.arc([sx - q, sy - q * 0.6, sx + q, sy + q * 1.2], -10, 190, fill=K + (255,), width=max(2, ol // 2))
     if sp.get('straw'): dr.line([(mx + 0.03 * D, my), (mx + 0.22 * D, my - 0.06 * D)], fill=(220, 190, 90, 255), width=int(0.02 * D))
     if sp.get('cigar'): dr.line([(mx + 0.03 * D, my), (mx + 0.2 * D, my + 0.02 * D)], fill=(120, 76, 40, 255), width=int(0.035 * D))
 
@@ -396,6 +453,8 @@ def hair(cv, sp, X, Y, D, view):
         if kind == 'bun':
             ImageDraw.Draw(hm).ellipse([X - 0.15 * D, top - 0.26 * D, X + 0.15 * D, top + 0.04 * D], fill=255)
         cv.fill(hm, col, shade=0.3, hi=0.08)
+        if kind == 'bun' and sp.get('bun_sticks', True):
+            for dx_ in (-0.02, 0.03): dr.line([(X + dx_ * D - 0.2 * D, top - 0.2 * D), (X + dx_ * D + 0.2 * D, top - 0.02 * D)], fill=(214, 170, 70, 255), width=int(0.022 * D))
         sl = Image.new('RGBA', (cv.W, cv.H), (0, 0, 0, 0)); sd = ImageDraw.Draw(sl)
         for k_ in range(5):                  # strand lines (kept inside the hair)
             x = X - 0.3 * D + k_ * 0.15 * D + fx
@@ -416,10 +475,18 @@ def hair(cv, sp, X, Y, D, view):
             x = X - 0.3 * D + i * 0.1 * D; y = top + 0.12 * D + (i % 2) * 0.05 * D; r = 0.08 * D
             m = cv.mask(); ImageDraw.Draw(m).ellipse([x - r, y - r, x + r, y + r], fill=255); cv.fill(m, col, shade=0.2, ol=ol * 0.6)
     if kind == 'spiky':
-        pts = [(X - 0.48 * D, top + 0.3 * D)]
-        for i in range(9): pts += [(X - 0.42 * D + i * 0.105 * D, top - 0.08 * D - (i % 2) * 0.0), (X - 0.37 * D + i * 0.105 * D, top + 0.12 * D)]
-        pts += [(X + 0.48 * D, top + 0.3 * D)]
-        m = cv.mask(); ImageDraw.Draw(m).polygon(pts, fill=255); cv.fill(m, col, shade=0.3)
+        R_ = D / 2 * 1.04; cyc = Y; pts = []
+        tips = [(-168, 0.08), (-150, 0.14), (-128, 0.1), (-110, 0.17), (-92, 0.12), (-72, 0.18), (-52, 0.11), (-32, 0.15), (-14, 0.07)]
+        pts.append((X + R_ * math.cos(math.radians(-180)), cyc - 0.05 * D))
+        for a_, L_ in tips:
+            for da, rr in ((-9, 1.0), (0, 1.0 + L_ * 2.2), (9, 1.0)):
+                ang = math.radians(a_ + da + (4 if L_ > 0.12 else -3) * (da == 0)); pts.append((X + R_ * rr * math.cos(ang), cyc + R_ * rr * math.sin(ang) * 1.0))
+        pts.append((X + R_ * math.cos(0), cyc - 0.05 * D))
+        for a_ in range(-10, -175, -12):                      # fringe edge, a little wavy
+            ang = math.radians(a_); pts.append((X + R_ * 0.98 * math.cos(ang), Y - 0.12 * D + (0.025 * D if (a_ // 12) % 2 else 0)))
+        m = cv.mask(); ImageDraw.Draw(m).polygon(pts, fill=255)
+        hd = cv.mask(); ImageDraw.Draw(hd).ellipse([X - R_ * 3, Y - R_ * 3, X + R_ * 3, Y + R_ * 3], fill=255)
+        cv.fill(m, col, shade=0.3)
 
 
 def hat(cv, sp, X, Y, D, view):

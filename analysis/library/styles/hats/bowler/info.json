@@ -1,0 +1,10 @@
+{
+ "type": "bowler",
+ "category": "hats",
+ "look": "Black bowler hat.",
+ "refs": [
+  "ref_1_Rail_015.3.jpg",
+  "ref_2_Rail_020.3.jpg"
+ ],
+ "study_only": true
+}

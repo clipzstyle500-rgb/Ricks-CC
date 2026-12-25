@@ -1,0 +1,9 @@
+{
+ "type": "bob_back",
+ "category": "hair",
+ "look": "Black bob seen from behind.",
+ "refs": [
+  "ref_1_Window_029.7.jpg"
+ ],
+ "study_only": true
+}

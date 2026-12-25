@@ -1,0 +1,10 @@
+{
+ "type": "chef",
+ "category": "hats",
+ "look": "Tall white chef hat.",
+ "refs": [
+  "ref_1_Oil_017.0.jpg",
+  "ref_2_Oil_044.3.jpg"
+ ],
+ "study_only": true
+}

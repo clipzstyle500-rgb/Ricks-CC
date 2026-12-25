@@ -1,0 +1,11 @@
+{
+ "type": "cowboy",
+ "category": "hats",
+ "look": "Tan or black cowboy hat with a curved brim.",
+ "refs": [
+  "ref_1_Draw_000.0.jpg",
+  "ref_2_Draw_012.0.jpg",
+  "ref_3_Draw_022.3.jpg"
+ ],
+ "study_only": true
+}

@@ -18,3 +18,5 @@
 - **Emotions** (`emotions.py`): for each character, `emotions/` holds 6 emotions (deadpan, happy, smug, angry, shocked, eyes closed). Each one is saved as the full head plus separate transparent pieces: eyes, brows, mouth, and the three together. The pieces line up when stacked. `emotions_sheet.png` shows them all.
 - **Eyes** (`eyes.py`): for each character, `eyes/` holds all 17 eye types from the hits. Each type is saved as eyes only and as eyes + brows. `eyes_sheet.png` shows them all.
   - The 17 types: half, open, wide, blank, happy, closed, sleepy, squint, wink, sad, angry, look left, look right, red glow, blue glow, spiral, dizzy.
+- **Style catalog** (`styles/`): 18 eye, 11 mouth, 7 face-extra, 12 hair and 21 hat types from the hits. Each type has real crops (study only) and a description. `drawn_*.png` boards show our drawn version of each. See `styles/README.md`.
+- The drawer now has 23 eye types, 12 mouths, a sweat drop and 6 more emotions: scared, crazy, pain, laughing, villain, suspicious.

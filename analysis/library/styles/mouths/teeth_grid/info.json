@@ -1,0 +1,15 @@
+{
+ "type": "teeth_grid",
+ "category": "mouths",
+ "look": "Rounded box of teeth in a grid. Nervous or awkward grin.",
+ "refs": [
+  "ref_1_Burglar_037.3.jpg",
+  "ref_2_Cart_012.7.jpg",
+  "ref_3_Cashiers_022.3.jpg",
+  "ref_4_Job_003.0.jpg",
+  "ref_5_Job_014.3.jpg",
+  "ref_6_Job_054.7.jpg",
+  "ref_7_Rail_020.3.jpg"
+ ],
+ "study_only": true
+}
