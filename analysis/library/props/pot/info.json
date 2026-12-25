@@ -1,0 +1,173 @@
+{
+ "name": "pot",
+ "videos": [
+  "Storm Oil"
+ ],
+ "n_shots": 6,
+ "uses": [
+  {
+   "shot": 7,
+   "start_s": 11.5,
+   "dur_s": 1.23,
+   "on_screen": "captain and cook pouring oil",
+   "setting": "ship deck high",
+   "light": "stormy grey",
+   "props": [
+    "pot",
+    "mast",
+    "striped sail"
+   ],
+   "effects": [
+    "oil stream"
+   ],
+   "foreground": "-",
+   "camera": "pull-out 60%, pan left, tilt down",
+   "colours": "#24336a #784025 #1b54c7",
+   "narration": "points at the black clouds.",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 12.07,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 12.3,
+     "kind": "hit/pop",
+     "sounds_like": "a short beep",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Storm Oil"
+  },
+  {
+   "shot": 8,
+   "start_s": 12.73,
+   "dur_s": 3.77,
+   "on_screen": "captain yelling; cook calm",
+   "setting": "ship deck",
+   "light": "day",
+   "props": [
+    "pot"
+   ],
+   "effects": [],
+   "foreground": "pot close",
+   "camera": "push-in 16%",
+   "colours": "#373b62 #cd6127 #f1f0f3",
+   "narration": "Steer into the storm. The captain yells that they'll never survive it. And",
+   "expression": "angry/determined",
+   "sfx": [],
+   "video": "Storm Oil"
+  },
+  {
+   "shot": 10,
+   "start_s": 18.4,
+   "dur_s": 0.43,
+   "on_screen": "cook",
+   "setting": "ship side",
+   "light": "day",
+   "props": [
+    "pot",
+    "life ring"
+   ],
+   "effects": [
+    "oil stream"
+   ],
+   "foreground": "-",
+   "camera": "pull-out 23%, pan left, tilt up",
+   "colours": "#146be0 #0f67e1 #0c67e2",
+   "narration": "oil. But then,",
+   "expression": "smug/side-eye",
+   "sfx": [],
+   "video": "Storm Oil"
+  },
+  {
+   "shot": 21,
+   "start_s": 32.3,
+   "dur_s": 2.2,
+   "on_screen": "cook pouring oil",
+   "setting": "ship side storm",
+   "light": "storm",
+   "props": [
+    "pot"
+   ],
+   "effects": [
+    "oil stream"
+   ],
+   "foreground": "pot close",
+   "camera": "pull-out 11%, pan left",
+   "colours": "#361d26 #1d2e98 #dcd0c5",
+   "narration": "he's still pouring. A little at a time.",
+   "expression": "neutral/deadpan",
+   "sfx": [],
+   "video": "Storm Oil"
+  },
+  {
+   "shot": 26,
+   "start_s": 42.8,
+   "dur_s": 2.83,
+   "on_screen": "cook stirring",
+   "setting": "ship galley",
+   "light": "warm lantern",
+   "props": [
+    "pot",
+    "bowl",
+    "lantern"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 60%, pan left, tilt up",
+   "colours": "#612917 #b46a46 #edc69d",
+   "narration": "You see, really carried oil just for this.",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 43.02,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 43.37,
+     "kind": "hit/pop",
+     "sounds_like": "a musical note from background music",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 45.35,
+     "kind": "hit/pop",
+     "sounds_like": "a bubble pop",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Storm Oil"
+  },
+  {
+   "shot": 27,
+   "start_s": 45.63,
+   "dur_s": 4.2,
+   "on_screen": "cook smug",
+   "setting": "ship galley",
+   "light": "warm",
+   "props": [
+    "pot",
+    "soup bowl",
+    "STORM OIL tin"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 90%, tilt down",
+   "colours": "#f1be7e #df9f6e #f9f4dd",
+   "narration": "They called it storm oil. Ever blown on a bowl of soup? The broth ripples. But",
+   "expression": "smug/side-eye",
+   "sfx": [],
+   "video": "Storm Oil"
+  }
+ ]
+}

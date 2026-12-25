@@ -1,0 +1,36 @@
+{
+ "name": "cocktail glasses with umbrellas",
+ "videos": [
+  "Job Japan"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 25,
+   "start_s": 41.4,
+   "dur_s": 1.2,
+   "on_screen": "two workers laughing with cocktails",
+   "setting": "small room close",
+   "light": "flat",
+   "props": [
+    "cocktail glasses with umbrellas"
+   ],
+   "effects": [],
+   "foreground": "feet foreground",
+   "camera": "push-in 20%",
+   "colours": "#7b8e89 #35293f #d9c2ca",
+   "narration": "up right next to him. Then,",
+   "expression": "happy/grin",
+   "sfx": [
+    {
+     "t": 41.62,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Job Japan"
+  }
+ ]
+}

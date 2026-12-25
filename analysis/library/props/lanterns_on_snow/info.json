@@ -1,0 +1,30 @@
+{
+ "name": "lanterns on snow",
+ "videos": [
+  "Grave Bell"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 13,
+   "start_s": 23.8,
+   "dur_s": 3.5,
+   "on_screen": "risen man in pyjamas sitting; neighbours",
+   "setting": "porch",
+   "light": "warm + blue",
+   "props": [
+    "lanterns on snow"
+   ],
+   "effects": [
+    "lantern glow"
+   ],
+   "foreground": "-",
+   "camera": "push-in 14%, pan left",
+   "colours": "#dca886 #53415c #576ddb",
+   "narration": "goes, body's twitch. He's dead. I signed the paper myself. But his",
+   "expression": "neutral/deadpan",
+   "sfx": [],
+   "video": "Grave Bell"
+  }
+ ]
+}

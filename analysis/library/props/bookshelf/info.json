@@ -1,0 +1,82 @@
+{
+ "name": "bookshelf",
+ "videos": [
+  "Burglar",
+  "Job Japan"
+ ],
+ "n_shots": 2,
+ "uses": [
+  {
+   "shot": 20,
+   "start_s": 45.93,
+   "dur_s": 2.27,
+   "on_screen": "man holding moving box; woman by boxes",
+   "setting": "living room high",
+   "light": "day",
+   "props": [
+    "moving boxes",
+    "bookshelf",
+    "floor lamp"
+   ],
+   "effects": [],
+   "foreground": "man's head close",
+   "camera": "pan left, tilt down",
+   "colours": "#d6ccd8 #dfa65e #765f59",
+   "narration": "room, and the family can't take it anymore. They sell",
+   "expression": "shocked/worried",
+   "sfx": [
+    {
+     "t": 47.31,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 47.7,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Burglar"
+  },
+  {
+   "shot": 6,
+   "start_s": 4.63,
+   "dur_s": 1.6,
+   "on_screen": "boss walking worker",
+   "setting": "office floor",
+   "light": "bright office",
+   "props": [
+    "desks",
+    "bookshelf",
+    "cork board"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 31%, pan right, tilt up",
+   "colours": "#e8e8eb #2247a1 #114ede",
+   "narration": "Imagine your boss walks you past desk",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 4.74,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": true
+    },
+    {
+     "t": 5.85,
+     "kind": "hit/pop",
+     "sounds_like": "a record scratch",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Job Japan"
+  }
+ ]
+}

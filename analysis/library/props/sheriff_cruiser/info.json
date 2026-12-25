@@ -1,0 +1,28 @@
+{
+ "name": "sheriff cruiser",
+ "videos": [
+  "Instinct"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 14,
+   "start_s": 22.0,
+   "dur_s": 0.8,
+   "on_screen": "sheriff (hat, sunglasses, mustache) in cruiser",
+   "setting": "town street",
+   "light": "day",
+   "props": [
+    "sheriff cruiser"
+   ],
+   "effects": [],
+   "foreground": "cruiser close",
+   "camera": "push-in 11%",
+   "colours": "#324740 #6c9fd5 #b0915f",
+   "narration": "Eventually, the sheriff",
+   "expression": "angry/determined",
+   "sfx": [],
+   "video": "Instinct"
+  }
+ ]
+}

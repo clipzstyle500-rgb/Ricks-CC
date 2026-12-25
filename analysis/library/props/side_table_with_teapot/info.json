@@ -1,0 +1,32 @@
+{
+ "name": "side table with teapot",
+ "videos": [
+  "Grave Bell"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 24,
+   "start_s": 47.0,
+   "dur_s": 0.9,
+   "on_screen": "woman in rocking chair",
+   "setting": "parlour night",
+   "light": "blue night + window",
+   "props": [
+    "rocking chair",
+    "side table with teapot",
+    "shovel"
+   ],
+   "effects": [
+    "light streak across face"
+   ],
+   "foreground": "-",
+   "camera": "pull-out 17%, pan right",
+   "colours": "#351c41 #41389b #a992c9",
+   "narration": "sits there all night,",
+   "expression": "neutral/deadpan",
+   "sfx": [],
+   "video": "Grave Bell"
+  }
+ ]
+}

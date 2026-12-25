@@ -1,0 +1,70 @@
+{
+ "name": "fuse",
+ "videos": [
+  "Cart"
+ ],
+ "n_shots": 2,
+ "uses": [
+  {
+   "shot": 2,
+   "start_s": 1.3,
+   "dur_s": 0.83,
+   "on_screen": "-",
+   "setting": "cart macro",
+   "light": "day",
+   "props": [
+    "cart box with dozens of arrow holes",
+    "fuse"
+   ],
+   "effects": [
+    "depth blur"
+   ],
+   "foreground": "cart side close",
+   "camera": "push-in 8%, tilt down",
+   "colours": "#c9ae83 #918466 #262b3a",
+   "narration": "holes into the wood,",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 1.48,
+     "kind": "click/tick",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Cart"
+  },
+  {
+   "shot": 29,
+   "start_s": 51.93,
+   "dur_s": 1.8,
+   "on_screen": "-",
+   "setting": "cart macro",
+   "light": "golden",
+   "props": [
+    "82 arrows fanning out",
+    "fuse"
+   ],
+   "effects": [
+    "golden glow",
+    "light rays"
+   ],
+   "foreground": "arrows toward lens",
+   "camera": "push-in 19%, pan left, tilt down",
+   "colours": "#ddb96e #70543c #4773c8",
+   "narration": "it and splits into 82 tiny",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 52.81,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Cart"
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "name": "grappling hook",
+ "videos": [
+  "Storm Oil"
+ ],
+ "n_shots": 2,
+ "uses": [
+  {
+   "shot": 11,
+   "start_s": 18.83,
+   "dur_s": 0.97,
+   "on_screen": "pirate ship with grappling hook line",
+   "setting": "sea",
+   "light": "day",
+   "props": [
+    "grappling hook",
+    "pirate ship"
+   ],
+   "effects": [],
+   "foreground": "hook rope",
+   "camera": "push-in 130%, pan left, tilt up",
+   "colours": "#161839 #1c3c7c #1a7bea",
+   "narration": "then, a grappling hook",
+   "expression": "-",
+   "sfx": [
+    {
+     "t": 19.34,
+     "kind": "click/tick",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Storm Oil"
+  },
+  {
+   "shot": 12,
+   "start_s": 19.8,
+   "dur_s": 0.8,
+   "on_screen": "cook; grappling hook lands",
+   "setting": "ship deck",
+   "light": "day",
+   "props": [
+    "grappling hook"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 14%, pan right",
+   "colours": "#a1d1f7 #bd8542 #3e4435",
+   "narration": "hook clangs off the",
+   "expression": "neutral/deadpan",
+   "sfx": [],
+   "video": "Storm Oil"
+  }
+ ]
+}

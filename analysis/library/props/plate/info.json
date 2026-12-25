@@ -1,0 +1,62 @@
+{
+ "name": "plate",
+ "videos": [
+  "Brain"
+ ],
+ "n_shots": 2,
+ "uses": [
+  {
+   "shot": 6,
+   "start_s": 12.43,
+   "dur_s": 5.27,
+   "on_screen": "x-ray see-through sleeper with pink brain",
+   "setting": "dark lab room",
+   "light": "bare bulb",
+   "props": [
+    "chair",
+    "plate"
+   ],
+   "effects": [
+    "x-ray blue glow",
+    "nerve line"
+   ],
+   "foreground": "-",
+   "camera": "push-in 6%",
+   "colours": "#140c0d #89654c #5e92b4",
+   "narration": "the weird part. The second you fall asleep, your hands go limp, balls smash into plates, and noise",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 16.17,
+     "kind": "hit/pop",
+     "sounds_like": "a guitar note",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Brain"
+  },
+  {
+   "shot": 7,
+   "start_s": 17.7,
+   "dur_s": 0.9,
+   "on_screen": "x-ray sleeper, signal hand->brain",
+   "setting": "dark lab room",
+   "light": "bare bulb",
+   "props": [
+    "chair",
+    "plate"
+   ],
+   "effects": [
+    "glowing yellow signal path"
+   ],
+   "foreground": "-",
+   "camera": "push-in 14%, tilt down",
+   "colours": "#1a1412 #705c4c #6392b2",
+   "narration": "noise jolts you awake.",
+   "expression": "neutral/deadpan",
+   "sfx": [],
+   "video": "Brain"
+  }
+ ]
+}

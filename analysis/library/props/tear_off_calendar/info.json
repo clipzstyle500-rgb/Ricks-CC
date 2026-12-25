@@ -1,0 +1,28 @@
+{
+ "name": "tear-off calendar",
+ "videos": [
+  "Job Japan"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 20,
+   "start_s": 28.7,
+   "dur_s": 1.0,
+   "on_screen": "-",
+   "setting": "wall calendar macro",
+   "light": "flat",
+   "props": [
+    "tear-off calendar"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 30%, pan left",
+   "colours": "#8c9847 #f7dcc8 #f74322",
+   "narration": "Every Friday, your boss",
+   "expression": "-",
+   "sfx": [],
+   "video": "Job Japan"
+  }
+ ]
+}

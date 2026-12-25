@@ -1,0 +1,214 @@
+{
+ "name": "stopwatch",
+ "videos": [
+  "Pink Prison"
+ ],
+ "n_shots": 7,
+ "uses": [
+  {
+   "shot": 9,
+   "start_s": 15.1,
+   "dur_s": 4.03,
+   "on_screen": "man with stopwatch; prisoner (red hair)",
+   "setting": "cell block",
+   "light": "cool",
+   "props": [
+    "stopwatch"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 40%",
+   "colours": "#c3bfc4 #5a7b92 #34475c",
+   "narration": "them one strange rule. Every prisoner who goes in comes out after exactly",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 18.04,
+     "kind": "click/tick",
+     "sounds_like": "a video game coin sound",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Pink Prison"
+  },
+  {
+   "shot": 10,
+   "start_s": 19.13,
+   "dur_s": 1.27,
+   "on_screen": "man's head",
+   "setting": "cell block close",
+   "light": "cool",
+   "props": [
+    "stopwatch"
+   ],
+   "effects": [],
+   "foreground": "head close",
+   "camera": "push-in 224%, pan left, tilt down",
+   "colours": "#48647a #68b0cc #2f2f3f",
+   "narration": "exactly 15 minutes, and he",
+   "expression": "neutral/deadpan",
+   "sfx": [],
+   "video": "Pink Prison"
+  },
+  {
+   "shot": 11,
+   "start_s": 20.4,
+   "dur_s": 1.6,
+   "on_screen": "man with stopwatch",
+   "setting": "cell block",
+   "light": "cool",
+   "props": [
+    "stopwatch"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 24%",
+   "colours": "#2f465e #bccbd2 #5b7e94",
+   "narration": "he waits at the door with a stopwatch.",
+   "expression": "smug/side-eye",
+   "sfx": [],
+   "video": "Pink Prison"
+  },
+  {
+   "shot": 15,
+   "start_s": 28.7,
+   "dur_s": 1.8,
+   "on_screen": "scientist with stopwatch; calm prisoner",
+   "setting": "cell block",
+   "light": "cool",
+   "props": [
+    "stopwatch"
+   ],
+   "effects": [
+    "cracks"
+   ],
+   "foreground": "-",
+   "camera": "pull-out 14%",
+   "colours": "#c2c5c6 #5c788e #32465d",
+   "narration": "when they pull him out 15 minutes later,",
+   "expression": "neutral/deadpan",
+   "sfx": [],
+   "video": "Pink Prison"
+  },
+  {
+   "shot": 20,
+   "start_s": 45.03,
+   "dur_s": 1.27,
+   "on_screen": "guard smirking",
+   "setting": "guard booth",
+   "light": "cool",
+   "props": [
+    "microwave",
+    "stopwatch",
+    "mug"
+   ],
+   "effects": [
+    "microwave glow"
+   ],
+   "foreground": "-",
+   "camera": "push-in 69%, pan left, tilt down",
+   "colours": "#cebfbe #ac7f71 #1f2e49",
+   "narration": "in the pink cell. At 15",
+   "expression": "smug/side-eye",
+   "sfx": [
+    {
+     "t": 45.2,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 46.14,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Pink Prison"
+  },
+  {
+   "shot": 25,
+   "start_s": 57.3,
+   "dur_s": 7.23,
+   "on_screen": "big prisoner knitting a scarf, happy",
+   "setting": "pink cell",
+   "light": "pink",
+   "props": [
+    "stopwatch",
+    "knitting needles",
+    "pink striped scarf"
+   ],
+   "effects": [],
+   "foreground": "stopwatch",
+   "camera": "push-in 75%, pan left, tilt down",
+   "colours": "#f09dbb #d25e88 #948e97",
+   "narration": "So jails used it to calm their most violent prisoners. But only works for 15 minutes. Leave someone in any longer, and does the exact",
+   "expression": "eyes closed",
+   "sfx": [
+    {
+     "t": 60.38,
+     "kind": "hit/pop",
+     "sounds_like": "a sparkle chime",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 61.2,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 64.33,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Pink Prison"
+  },
+  {
+   "shot": 26,
+   "start_s": 64.53,
+   "dur_s": 0.7,
+   "on_screen": "big prisoner raging, red eyes",
+   "setting": "pink cell",
+   "light": "dark pink",
+   "props": [
+    "stopwatch",
+    "scarf"
+   ],
+   "effects": [
+    "red veins/cracks",
+    "red eyes"
+   ],
+   "foreground": "stopwatch",
+   "camera": "pull-out 43%",
+   "colours": "#a95774 #e688a8 #513341",
+   "narration": "exact opposite.",
+   "expression": "angry/determined",
+   "sfx": [
+    {
+     "t": 64.62,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 64.82,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Pink Prison"
+  }
+ ]
+}

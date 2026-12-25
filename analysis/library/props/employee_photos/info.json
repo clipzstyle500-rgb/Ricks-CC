@@ -1,0 +1,46 @@
+{
+ "name": "employee photos",
+ "videos": [
+  "Cashiers"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 15,
+   "start_s": 25.63,
+   "dur_s": 2.37,
+   "on_screen": "clerk woman (curly hair, glasses) behind glass",
+   "setting": "lottery office",
+   "light": "cool office",
+   "props": [
+    "computer",
+    "form clipboard",
+    "bell",
+    "employee photos"
+   ],
+   "effects": [],
+   "foreground": "Kyle's head (back) foreground",
+   "camera": "push-in 48%",
+   "colours": "#79b6cb #114f7a #7f5b2c",
+   "narration": "office, slides the ticket under glass, and lady at",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 26.59,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 27.81,
+     "kind": "hit/pop",
+     "sounds_like": "a short beep",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Cashiers"
+  }
+ ]
+}

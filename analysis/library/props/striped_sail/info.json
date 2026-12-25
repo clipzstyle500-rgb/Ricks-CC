@@ -1,0 +1,47 @@
+{
+ "name": "striped sail",
+ "videos": [
+  "Storm Oil"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 7,
+   "start_s": 11.5,
+   "dur_s": 1.23,
+   "on_screen": "captain and cook pouring oil",
+   "setting": "ship deck high",
+   "light": "stormy grey",
+   "props": [
+    "pot",
+    "mast",
+    "striped sail"
+   ],
+   "effects": [
+    "oil stream"
+   ],
+   "foreground": "-",
+   "camera": "pull-out 60%, pan left, tilt down",
+   "colours": "#24336a #784025 #1b54c7",
+   "narration": "points at the black clouds.",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 12.07,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 12.3,
+     "kind": "hit/pop",
+     "sounds_like": "a short beep",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Storm Oil"
+  }
+ ]
+}

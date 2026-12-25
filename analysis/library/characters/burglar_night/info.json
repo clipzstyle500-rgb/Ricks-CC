@@ -1,0 +1,304 @@
+{
+ "id": "burglar_night",
+ "video": "Burglar",
+ "role": "burglar at night (lead)",
+ "hair": "none: black balaclava covers the head, face shows in a white slot only",
+ "head": "standard under the mask",
+ "eyes": "wide white with dots when caught, deadpan half-lid",
+ "brows": "thick",
+ "mouth": "small line / O",
+ "extras": "black mask",
+ "dress": "all-black long-sleeve suit, small zip pocket, dark bag",
+ "colours": [
+  "#1c1c2a black suit"
+ ],
+ "body": "standard, crouched, tiptoe legs",
+ "expr": [
+  "deadpan",
+  "wide-eyed",
+  "smug"
+ ],
+ "actions": [
+  "tiptoes",
+  "lifts an armchair",
+  "slides the sofa a few cm",
+  "sits on sofa with cat"
+ ],
+ "fx": [
+  "blue night light from window",
+  "moonlight rim"
+ ],
+ "video_title": "The Burglar Who Only Moved Furniture",
+ "head_shared": "white ball head, wider than tall (about 1.1:1), thick dark outline (~3.5% of head width), soft lilac shade on the side away from the light, no nose, no ears",
+ "eyes_shared": "two small solid black ovals, set at mid-head, close together; half-lid (flat top line) for deadpan/smug; big white circles with a black dot for shock; upturned arcs for happy; flat lines for closed",
+ "mouth_shared": "small short line by default; smirk = one-side curve; grin = wide white teeth grid with black lines; shock = small black O; anger = teeth grid with brows down",
+ "body_shared": "soft bean/pill torso (narrow at shoulders, wider at hip), clothes painted on the torso, thin black stick arms with an elbow bend, black ball hands, thin black legs, small black oval shoes",
+ "n_shots": 6,
+ "screen_time_s": 8.9,
+ "shots": [
+  {
+   "shot": 1,
+   "start_s": 0.0,
+   "dur_s": 1.8,
+   "on_screen": "burglar (black mask suit)",
+   "setting": "house exterior at night",
+   "light": "moonlight blue + warm window",
+   "props": [
+    "AC unit"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 14%, pan right",
+   "colours": "#0a1d44 #091d45 #6a9fe2",
+   "narration": "A man snuck into a family's house every",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 0.17,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 1.22,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 2,
+   "start_s": 1.8,
+   "dur_s": 0.9,
+   "on_screen": "burglar wide-eyed",
+   "setting": "living room at night",
+   "light": "blue moonlight",
+   "props": [
+    "radiator"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 11%, tilt up",
+   "colours": "#5362d8 #23255c #795f74",
+   "narration": "every night and moved",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 2.26,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 2.53,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 3,
+   "start_s": 2.7,
+   "dur_s": 1.93,
+   "on_screen": "burglar lifting armchair",
+   "setting": "living room",
+   "light": "warm lamp + blue night",
+   "props": [
+    "orange armchair",
+    "floor lamp"
+   ],
+   "effects": [
+    "headlamp glow"
+   ],
+   "foreground": "-",
+   "camera": "push-in 44%, tilt up",
+   "colours": "#4952ba #181f58 #c87f64",
+   "narration": "moved every single thing one inch",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 3.03,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 3.33,
+     "kind": "hit/pop",
+     "sounds_like": "a bubble pop",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 3.82,
+     "kind": "hit/pop",
+     "sounds_like": "a cinematic hit",
+     "sure": false,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 4,
+   "start_s": 4.63,
+   "dur_s": 1.07,
+   "on_screen": "burglar arm",
+   "setting": "floor macro",
+   "light": "pool of light",
+   "props": [
+    "measuring tape on carpet",
+    "chair leg"
+   ],
+   "effects": [
+    "depth blur"
+   ],
+   "foreground": "chair leg close to lens",
+   "camera": "push-in 22%",
+   "colours": "#5f2c46 #4851a7 #c9a085",
+   "narration": "inch to the left. The first",
+   "expression": "-",
+   "sfx": []
+  },
+  {
+   "shot": 26,
+   "start_s": 55.13,
+   "dur_s": 1.67,
+   "on_screen": "burglar pushing sofa",
+   "setting": "living room",
+   "light": "blue night + warm lamp",
+   "props": [
+    "sofa",
+    "table lamp",
+    "side table"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 45%, pan left, tilt up",
+   "colours": "#4555c2 #251e49 #cebfe7",
+   "narration": "took was a month of sliding furniture to",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 55.5,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 55.8,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 56.09,
+     "kind": "hit/pop",
+     "sounds_like": "a bass note",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 56.26,
+     "kind": "low hit/boom",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 27,
+   "start_s": 56.8,
+   "dur_s": 1.57,
+   "on_screen": "burglar and cat on sofa",
+   "setting": "living room",
+   "light": "day",
+   "props": [
+    "sofa",
+    "SOLD/FOR SALE sign",
+    "pumpkin"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 16%, pan left",
+   "colours": "#251b41 #907cb0 #9b5b46",
+   "narration": "buy it back at half the price.",
+   "expression": "neutral/deadpan",
+   "sfx": []
+  }
+ ],
+ "props_seen": [
+  "AC unit",
+  "SOLD/FOR SALE sign",
+  "chair leg",
+  "floor lamp",
+  "measuring tape on carpet",
+  "orange armchair",
+  "pumpkin",
+  "radiator",
+  "side table",
+  "sofa",
+  "table lamp"
+ ],
+ "effects_seen": [
+  "depth blur",
+  "headlamp glow"
+ ],
+ "camera_moves": [
+  "shot 1: pull-out 14%, pan right",
+  "shot 2: push-in 11%, tilt up",
+  "shot 3: push-in 44%, tilt up",
+  "shot 4: push-in 22%",
+  "shot 26: pull-out 45%, pan left, tilt up",
+  "shot 27: push-in 16%, pan left"
+ ],
+ "sounds": [
+  "1@0.17s hit/pop (a notification chime)",
+  "1@1.22s hit/pop (a notification chime)",
+  "2@2.26s hit/pop (a video game coin sound)",
+  "2@2.53s hit/pop (a video game coin sound)",
+  "3@3.03s hit/pop (a notification chime)",
+  "3@3.33s hit/pop (a bubble pop)",
+  "3@3.82s hit/pop (a cinematic hit)",
+  "26@55.5s hit/pop (a notification chime)",
+  "26@55.8s hit/pop (a notification chime)",
+  "26@56.09s hit/pop (a bass note)",
+  "26@56.26s low hit/boom (a notification chime)"
+ ],
+ "music": {
+  "present_pct": 94.7,
+  "style": [
+   "tense suspense music",
+   "phonk"
+  ],
+  "mood": [
+   "tense music",
+   "inspiring music"
+  ],
+  "plays": [
+   [
+    0.0,
+    18.0
+   ],
+   [
+    20.0,
+    58.0
+   ]
+  ],
+  "stops": [
+   [
+    18.0,
+    20.0
+   ]
+  ]
+ }
+}

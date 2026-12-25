@@ -1,0 +1,72 @@
+{
+ "name": "banners",
+ "videos": [
+  "Cart"
+ ],
+ "n_shots": 2,
+ "uses": [
+  {
+   "shot": 4,
+   "start_s": 3.2,
+   "dur_s": 1.6,
+   "on_screen": "general (samurai helmet) on palanquin under parasol; army rows",
+   "setting": "road through valley",
+   "light": "bright day",
+   "props": [
+    "parasol",
+    "palanquin",
+    "banners"
+   ],
+   "effects": [
+    "dust haze"
+   ],
+   "foreground": "soldier close",
+   "camera": "push-in 16%, pan right",
+   "colours": "#7d7b4b #776f46 #7199d9",
+   "narration": "hill, an army is marching straight",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 3.63,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Cart"
+  },
+  {
+   "shot": 22,
+   "start_s": 39.1,
+   "dur_s": 1.33,
+   "on_screen": "general with parasol; army with shields",
+   "setting": "field",
+   "light": "bright day",
+   "props": [
+    "parasol",
+    "yellow shields",
+    "banners"
+   ],
+   "effects": [
+    "dust",
+    "sun flare"
+   ],
+   "foreground": "-",
+   "camera": "push-in 53%",
+   "colours": "#3b442b #28351d #dfcabf",
+   "narration": "the army charges. Everyone",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 40.08,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Cart"
+  }
+ ]
+}

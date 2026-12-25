@@ -1,0 +1,148 @@
+{
+ "id": "grave_undertaker",
+ "video": "Grave Bell",
+ "role": "undertaker / townsman",
+ "hair": "black, under bowler or bare",
+ "head": "standard",
+ "eyes": "half-lid",
+ "brows": "thick",
+ "mouth": "black mustache",
+ "extras": "mustache, bowler hat, cigarette",
+ "dress": "red shirt or long coat",
+ "colours": [
+  "#c8323a red shirt",
+  "#3a5a6a coat"
+ ],
+ "body": "standard",
+ "expr": [
+  "deadpan",
+  "arguing",
+  "sweat"
+ ],
+ "actions": [
+  "stands by grave",
+  "argues on porch"
+ ],
+ "fx": [
+  "sweat drop"
+ ],
+ "video_title": "What the Grave Bell Really Meant",
+ "head_shared": "white ball head, wider than tall (about 1.1:1), thick dark outline (~3.5% of head width), soft lilac shade on the side away from the light, no nose, no ears",
+ "eyes_shared": "two small solid black ovals, set at mid-head, close together; half-lid (flat top line) for deadpan/smug; big white circles with a black dot for shock; upturned arcs for happy; flat lines for closed",
+ "mouth_shared": "small short line by default; smirk = one-side curve; grin = wide white teeth grid with black lines; shock = small black O; anger = teeth grid with brows down",
+ "body_shared": "soft bean/pill torso (narrow at shoulders, wider at hip), clothes painted on the torso, thin black stick arms with an elbow bend, black ball hands, thin black legs, small black oval shoes",
+ "n_shots": 2,
+ "screen_time_s": 3.6,
+ "shots": [
+  {
+   "shot": 1,
+   "start_s": 0.0,
+   "dur_s": 0.6,
+   "on_screen": "undertaker (mustache) in grave; man in coat watching",
+   "setting": "graveyard field dusk",
+   "light": "dusk orange",
+   "props": [
+    "grave hole",
+    "dirt pile",
+    "cross"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 68%, pan right, tilt up",
+   "colours": "#875b37 #f6afcd #6b3f28",
+   "narration": "They buried",
+   "expression": "happy/grin",
+   "sfx": []
+  },
+  {
+   "shot": 11,
+   "start_s": 19.0,
+   "dur_s": 3.0,
+   "on_screen": "man (mustache) arguing with woman; kid",
+   "setting": "porch night",
+   "light": "warm lanterns + blue",
+   "props": [
+    "lantern",
+    "shovel"
+   ],
+   "effects": [
+    "sweat drop",
+    "lantern glow"
+   ],
+   "foreground": "woman close",
+   "camera": "push-in 21%",
+   "colours": "#757a93 #753c3e #e0a484",
+   "narration": "going, you go check. No, check! Somebody",
+   "expression": "angry/determined",
+   "sfx": [
+    {
+     "t": 20.27,
+     "kind": "hit/pop",
+     "sounds_like": "a short beep",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 20.94,
+     "kind": "hit/pop",
+     "sounds_like": "a bubble pop",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 21.26,
+     "kind": "hit/pop",
+     "sounds_like": "a bass note",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 21.54,
+     "kind": "hit/pop",
+     "sounds_like": "a bass note",
+     "sure": false,
+     "on_cut": false
+    }
+   ]
+  }
+ ],
+ "props_seen": [
+  "cross",
+  "dirt pile",
+  "grave hole",
+  "lantern",
+  "shovel"
+ ],
+ "effects_seen": [
+  "lantern glow",
+  "sweat drop"
+ ],
+ "camera_moves": [
+  "shot 1: push-in 68%, pan right, tilt up",
+  "shot 11: push-in 21%"
+ ],
+ "sounds": [
+  "11@20.27s hit/pop (a short beep)",
+  "11@20.94s hit/pop (a bubble pop)",
+  "11@21.26s hit/pop (a bass note)",
+  "11@21.54s hit/pop (a bass note)"
+ ],
+ "music": {
+  "present_pct": 100.0,
+  "style": [
+   "tense suspense music",
+   "a cinematic orchestral score"
+  ],
+  "mood": [
+   "tense music",
+   "dreamy music"
+  ],
+  "plays": [
+   [
+    0.0,
+    59.0
+   ]
+  ],
+  "stops": []
+ }
+}

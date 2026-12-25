@@ -1,0 +1,78 @@
+{
+ "name": "bottles",
+ "videos": [
+  "Brain",
+  "Window"
+ ],
+ "n_shots": 2,
+ "uses": [
+  {
+   "shot": 9,
+   "start_s": 21.2,
+   "dur_s": 2.8,
+   "on_screen": "inventor (bow tie, black suit) winks",
+   "setting": "Menlo Park lab (shelves, organ pipes)",
+   "light": "hanging lamps",
+   "props": [
+    "phonograph horn",
+    "bottles",
+    "stools with balls+plates"
+   ],
+   "effects": [
+    "warm haze"
+   ],
+   "foreground": "-",
+   "camera": "pull-out 28%",
+   "colours": "#251006 #613619 #e2b079",
+   "narration": "Thomas Edison was rumored to do it on purpose. That's because right before",
+   "expression": "smug/side-eye",
+   "sfx": [
+    {
+     "t": 23.79,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": true
+    }
+   ],
+   "video": "Brain"
+  },
+  {
+   "shot": 1,
+   "start_s": 0.0,
+   "dur_s": 1.93,
+   "on_screen": "man in suit with shopkeeper at tiny window",
+   "setting": "back alley night",
+   "light": "night + warm window",
+   "props": [
+    "crates",
+    "bottles"
+   ],
+   "effects": [
+    "window glow"
+   ],
+   "foreground": "-",
+   "camera": "push-in 104%",
+   "colours": "#222248 #836874 #decab7",
+   "narration": "Gambling is illegal in Japan, yet",
+   "expression": "shocked/worried",
+   "sfx": [
+    {
+     "t": 0.29,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 0.72,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Window"
+  }
+ ]
+}

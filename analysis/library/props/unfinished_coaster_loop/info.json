@@ -1,0 +1,50 @@
+{
+ "name": "unfinished coaster loop",
+ "videos": [
+  "Roller Coasters"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 1,
+   "start_s": 0.0,
+   "dur_s": 3.73,
+   "on_screen": "-",
+   "setting": "amusement park",
+   "light": "day",
+   "props": [
+    "unfinished coaster loop"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 75%, pan right, tilt down",
+   "colours": "#437bcf #4e682b #5890dc",
+   "narration": "He bent the rollercoaster's loop out of shape. You see, it's first ride ever",
+   "expression": "-",
+   "sfx": [
+    {
+     "t": 0.58,
+     "kind": "hit/pop",
+     "sounds_like": "a cash register ka-ching",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 0.91,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 2.06,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Roller Coasters"
+  }
+ ]
+}

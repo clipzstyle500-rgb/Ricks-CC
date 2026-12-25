@@ -1,0 +1,32 @@
+{
+ "name": "poker chips",
+ "videos": [
+  "Second Draw"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 18,
+   "start_s": 37.5,
+   "dur_s": 1.63,
+   "on_screen": "two card players (purple, yellow)",
+   "setting": "saloon table",
+   "light": "warm interior",
+   "props": [
+    "phone falling",
+    "poker chips",
+    "cards",
+    "beans",
+    "mug"
+   ],
+   "effects": [],
+   "foreground": "chips close",
+   "camera": "pull-out 20%, pan right",
+   "colours": "#321625 #813c2f #f5d1b8",
+   "narration": "last time your phone slid off a table.",
+   "expression": "",
+   "sfx": [],
+   "video": "Second Draw"
+  }
+ ]
+}

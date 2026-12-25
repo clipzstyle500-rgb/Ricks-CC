@@ -1,0 +1,30 @@
+{
+ "name": "red button",
+ "videos": [
+  "Job Japan"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 4,
+   "start_s": 2.43,
+   "dur_s": 0.6,
+   "on_screen": "boss torso (red tie)",
+   "setting": "boss office",
+   "light": "warm",
+   "props": [
+    "red button"
+   ],
+   "effects": [
+    "depth blur"
+   ],
+   "foreground": "button close",
+   "camera": "pull-out 31%, tilt down",
+   "colours": "#3d2e44 #8e4335 #8c7f9b",
+   "narration": "companies found",
+   "expression": "neutral/deadpan",
+   "sfx": [],
+   "video": "Job Japan"
+  }
+ ]
+}

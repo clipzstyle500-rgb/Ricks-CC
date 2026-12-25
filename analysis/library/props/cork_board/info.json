@@ -1,0 +1,45 @@
+{
+ "name": "cork board",
+ "videos": [
+  "Job Japan"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 6,
+   "start_s": 4.63,
+   "dur_s": 1.6,
+   "on_screen": "boss walking worker",
+   "setting": "office floor",
+   "light": "bright office",
+   "props": [
+    "desks",
+    "bookshelf",
+    "cork board"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 31%, pan right, tilt up",
+   "colours": "#e8e8eb #2247a1 #114ede",
+   "narration": "Imagine your boss walks you past desk",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 4.74,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": true
+    },
+    {
+     "t": 5.85,
+     "kind": "hit/pop",
+     "sounds_like": "a record scratch",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Job Japan"
+  }
+ ]
+}

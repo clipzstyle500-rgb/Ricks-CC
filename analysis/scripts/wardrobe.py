@@ -499,6 +499,12 @@ def hat(d, X, top, D, kind, c):
             d.arc([X - D * 0.3, top - D * 0.1, X + D * 0.05, top + D * 0.3], 200, 250, fill=tuple(min(255, int(v * 1.6 + 30)) for v in col), width=max(3, ol))
             d.chord([X - D * 0.34, top + D * 0.06, X + D * 0.34, top + D * 0.3], 0, 180, fill=(14, 14, 16), outline=K, width=ol)
     if kind == 'spiky': spiky_hair(d, X, top, D, c)
+    if kind == 'chef':                       # Ricks-style chef toque (library 2026-12-25): band + tall puffy top of 3 lobes
+        d.rounded_rectangle([X - D * 0.36, top + D * 0.02, X + D * 0.36, top + D * 0.22], 6, fill=col, outline=K, width=ol)
+        for dx in (-0.2, 0.2, 0.0):
+            d.ellipse([X + (dx - 0.2) * D, top - D * 0.5 - (0.06 if dx == 0 else 0) * D, X + (dx + 0.2) * D, top - D * 0.08], fill=col, outline=K, width=ol)
+        d.rectangle([X - D * 0.33, top - D * 0.12, X + D * 0.33, top + D * 0.04], fill=col)
+        for dx in (-0.16, 0.0, 0.16): d.line([(X + dx * D, top - D * 0.1), (X + dx * D, top + D * 0.02)], fill=dk(col, 0.82), width=max(2, ol // 2))
     if kind == 'beanie':
         d.chord([X - D * 0.42, top - D * 0.04, X + D * 0.42, top + D * 0.5], 180, 360, fill=col, outline=K, width=ol)
         d.rounded_rectangle([X - D * 0.43, top + D * 0.14, X + D * 0.43, top + D * 0.25], 8, fill=dk(col, 0.82), outline=K, width=ol)

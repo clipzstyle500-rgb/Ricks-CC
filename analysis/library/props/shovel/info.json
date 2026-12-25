@@ -1,0 +1,195 @@
+{
+ "name": "shovel",
+ "videos": [
+  "Grave Bell"
+ ],
+ "n_shots": 7,
+ "uses": [
+  {
+   "shot": 11,
+   "start_s": 19.0,
+   "dur_s": 3.0,
+   "on_screen": "man (mustache) arguing with woman; kid",
+   "setting": "porch night",
+   "light": "warm lanterns + blue",
+   "props": [
+    "lantern",
+    "shovel"
+   ],
+   "effects": [
+    "sweat drop",
+    "lantern glow"
+   ],
+   "foreground": "woman close",
+   "camera": "push-in 21%",
+   "colours": "#757a93 #753c3e #e0a484",
+   "narration": "going, you go check. No, check! Somebody",
+   "expression": "angry/determined",
+   "sfx": [
+    {
+     "t": 20.27,
+     "kind": "hit/pop",
+     "sounds_like": "a short beep",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 20.94,
+     "kind": "hit/pop",
+     "sounds_like": "a bubble pop",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 21.26,
+     "kind": "hit/pop",
+     "sounds_like": "a bass note",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 21.54,
+     "kind": "hit/pop",
+     "sounds_like": "a bass note",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Grave Bell"
+  },
+  {
+   "shot": 15,
+   "start_s": 28.73,
+   "dur_s": 3.2,
+   "on_screen": "woman in rocking chair (back)",
+   "setting": "house interior night",
+   "light": "dark blue",
+   "props": [
+    "shovel",
+    "coat"
+   ],
+   "effects": [
+    "window light beam"
+   ],
+   "foreground": "-",
+   "camera": "push-in 297%, pan right, tilt down",
+   "colours": "#1e143b #383398 #9298e9",
+   "narration": "She's sitting in the dark with a shovel by door, because she knows",
+   "expression": "neutral/deadpan",
+   "sfx": [],
+   "video": "Grave Bell"
+  },
+  {
+   "shot": 21,
+   "start_s": 41.2,
+   "dur_s": 4.2,
+   "on_screen": "woman (bun, purple dress) with shovel; head popping out of dirt",
+   "setting": "garden day",
+   "light": "bright day",
+   "props": [
+    "shovel",
+    "cabbages",
+    "carriage"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 49%, pan right, tilt down",
+   "colours": "#704d3b #b3bbbf #2f92f0",
+   "narration": "And the second that bell rang, she was supposed to grab shovel, dig him up, and skip town",
+   "expression": "neutral/deadpan",
+   "sfx": [],
+   "video": "Grave Bell"
+  },
+  {
+   "shot": 24,
+   "start_s": 47.0,
+   "dur_s": 0.9,
+   "on_screen": "woman in rocking chair",
+   "setting": "parlour night",
+   "light": "blue night + window",
+   "props": [
+    "rocking chair",
+    "side table with teapot",
+    "shovel"
+   ],
+   "effects": [
+    "light streak across face"
+   ],
+   "foreground": "-",
+   "camera": "pull-out 17%, pan right",
+   "colours": "#351c41 #41389b #a992c9",
+   "narration": "sits there all night,",
+   "expression": "neutral/deadpan",
+   "sfx": [],
+   "video": "Grave Bell"
+  },
+  {
+   "shot": 28,
+   "start_s": 53.9,
+   "dur_s": 1.4,
+   "on_screen": "woman with shovel; crow on post",
+   "setting": "graveyard dawn",
+   "light": "pink dawn",
+   "props": [
+    "bell post",
+    "shovel",
+    "book"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 35%, pan left",
+   "colours": "#e4b2bd #687ff2 #87564f",
+   "narration": "You see, with him in the ground,",
+   "expression": "neutral/deadpan",
+   "sfx": [],
+   "video": "Grave Bell"
+  },
+  {
+   "shot": 29,
+   "start_s": 55.3,
+   "dur_s": 3.23,
+   "on_screen": "woman shovelling snow on grave",
+   "setting": "graveyard",
+   "light": "pink dawn",
+   "props": [
+    "shovel"
+   ],
+   "effects": [],
+   "foreground": "snow mound",
+   "camera": "push-in 24%, tilt down",
+   "colours": "#edbbb3 #f3cfbd #5b2b39",
+   "narration": "ground, every debt got buried right along with him, and the house was",
+   "expression": "eyes closed",
+   "sfx": [
+    {
+     "t": 57.72,
+     "kind": "hit/pop",
+     "sounds_like": "a short beep",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Grave Bell"
+  },
+  {
+   "shot": 30,
+   "start_s": 58.53,
+   "dur_s": 0.97,
+   "on_screen": "woman smug",
+   "setting": "graveyard",
+   "light": "pink dawn",
+   "props": [
+    "shovel",
+    "bell"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 6%, tilt down",
+   "colours": "#e3afb6 #6c80f1 #7a4449",
+   "narration": "was all hers.",
+   "expression": "smug/side-eye",
+   "sfx": [],
+   "video": "Grave Bell"
+  }
+ ]
+}

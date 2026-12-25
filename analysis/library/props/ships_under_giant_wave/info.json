@@ -1,0 +1,53 @@
+{
+ "name": "ships under giant wave",
+ "videos": [
+  "Storm Oil"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 31,
+   "start_s": 60.7,
+   "dur_s": 3.87,
+   "on_screen": "-",
+   "setting": "stormy sea",
+   "light": "dark storm",
+   "props": [
+    "ships under giant wave"
+   ],
+   "effects": [
+    "searchlight beam",
+    "rain"
+   ],
+   "foreground": "-",
+   "camera": "pull-out 37%, pan right, tilt down",
+   "colours": "#0f1e9d #1222a1 #7d96f5",
+   "narration": "50 yards behind, it curls over and drops straight onto the pirate's deck.",
+   "expression": "-",
+   "sfx": [
+    {
+     "t": 62.61,
+     "kind": "hit/pop",
+     "sounds_like": "a sparkle chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 63.2,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 63.51,
+     "kind": "whoosh/riser",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Storm Oil"
+  }
+ ]
+}

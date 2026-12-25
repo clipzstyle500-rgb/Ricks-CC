@@ -1,0 +1,86 @@
+{
+ "name": "desks",
+ "videos": [
+  "Job Japan"
+ ],
+ "n_shots": 2,
+ "uses": [
+  {
+   "shot": 6,
+   "start_s": 4.63,
+   "dur_s": 1.6,
+   "on_screen": "boss walking worker",
+   "setting": "office floor",
+   "light": "bright office",
+   "props": [
+    "desks",
+    "bookshelf",
+    "cork board"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 31%, pan right, tilt up",
+   "colours": "#e8e8eb #2247a1 #114ede",
+   "narration": "Imagine your boss walks you past desk",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 4.74,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": true
+    },
+    {
+     "t": 5.85,
+     "kind": "hit/pop",
+     "sounds_like": "a record scratch",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Job Japan"
+  },
+  {
+   "shot": 21,
+   "start_s": 29.7,
+   "dur_s": 3.7,
+   "on_screen": "boss laughing",
+   "setting": "office close",
+   "light": "bright",
+   "props": [
+    "desks"
+   ],
+   "effects": [],
+   "foreground": "boss close",
+   "camera": "push-in 52%, pan left",
+   "colours": "#e5c3b0 #e5c3b0 #17276b",
+   "narration": "pops his head in with a big smile to ask how you're enjoying your new role. Still,",
+   "expression": "happy/grin",
+   "sfx": [
+    {
+     "t": 29.7,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 29.96,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 32.39,
+     "kind": "hit/pop",
+     "sounds_like": "a ding bell",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Job Japan"
+  }
+ ]
+}

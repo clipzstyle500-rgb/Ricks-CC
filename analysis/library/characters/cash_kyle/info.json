@@ -1,0 +1,490 @@
+{
+ "id": "cash_kyle",
+ "video": "Cashiers",
+ "role": "cashier Kyle (lead)",
+ "hair": "brown, smooth cap with a curled cowlick spike on top",
+ "head": "standard",
+ "eyes": "half-lid deadpan; white empty circles when shocked; happy arcs",
+ "brows": "thick",
+ "mouth": "line, grin with teeth",
+ "extras": "name tag (shown as plain), fish logo",
+ "dress": "red polo shirt; later brown suit + tie; captain cap on yacht",
+ "colours": [
+  "#d22a2a red polo",
+  "#7a5232 brown hair"
+ ],
+ "body": "standard",
+ "expr": [
+  "deadpan",
+  "shock + sweat",
+  "grin",
+  "happy eyes closed",
+  "scared"
+ ],
+ "actions": [
+  "scans tickets at register",
+  "digs arm in trash can",
+  "steers yacht",
+  "sleeps",
+  "drives car",
+  "cheers in chair"
+ ],
+ "fx": [
+  "sweat drop",
+  "dream bubble (vignette)",
+  "purple night yacht",
+  "spotlight on face"
+ ],
+ "video_title": "Why Cashiers Keep Winning The Lottery",
+ "head_shared": "white ball head, wider than tall (about 1.1:1), thick dark outline (~3.5% of head width), soft lilac shade on the side away from the light, no nose, no ears",
+ "eyes_shared": "two small solid black ovals, set at mid-head, close together; half-lid (flat top line) for deadpan/smug; big white circles with a black dot for shock; upturned arcs for happy; flat lines for closed",
+ "mouth_shared": "small short line by default; smirk = one-side curve; grin = wide white teeth grid with black lines; shock = small black O; anger = teeth grid with brows down",
+ "body_shared": "soft bean/pill torso (narrow at shoulders, wider at hip), clothes painted on the torso, thin black stick arms with an elbow bend, black ball hands, thin black legs, small black oval shoes",
+ "n_shots": 13,
+ "screen_time_s": 31.4,
+ "shots": [
+  {
+   "shot": 1,
+   "start_s": 0.0,
+   "dur_s": 1.63,
+   "on_screen": "cashier Kyle (red polo) at register",
+   "setting": "lottery shop counter",
+   "light": "warm interior",
+   "props": [
+    "cash register",
+    "scanner",
+    "card reader"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 168%, tilt up",
+   "colours": "#a3864f #5b3d1e #cdb08e",
+   "narration": "He scanned a customer's lottery ticket,",
+   "expression": "smug/side-eye",
+   "sfx": [
+    {
+     "t": 1.21,
+     "kind": "click/tick",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 3,
+   "start_s": 2.4,
+   "dur_s": 1.7,
+   "on_screen": "Kyle shocked, sweat drop",
+   "setting": "counter",
+   "light": "warm",
+   "props": [
+    "card reader screen $1,000,000"
+   ],
+   "effects": [
+    "sweat drop"
+   ],
+   "foreground": "reader close",
+   "camera": "pull-out 64%, pan right, tilt down",
+   "colours": "#71725c #ded2d0 #f0e9e8",
+   "narration": "won a million dollars, and said,",
+   "expression": "shocked/worried",
+   "sfx": [
+    {
+     "t": 2.86,
+     "kind": "hit/pop",
+     "sounds_like": "a bubble pop",
+     "sure": false,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 4,
+   "start_s": 4.1,
+   "dur_s": 1.9,
+   "on_screen": "Kyle talking, holding ticket",
+   "setting": "counter",
+   "light": "warm",
+   "props": [
+    "ticket"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 21%, tilt down",
+   "colours": "#958d5e #d3c8c6 #f5f0ee",
+   "narration": "said, sorry man, not a winner. The guy",
+   "expression": "neutral/deadpan",
+   "sfx": []
+  },
+  {
+   "shot": 6,
+   "start_s": 10.6,
+   "dur_s": 1.8,
+   "on_screen": "Kyle's arm in trash can",
+   "setting": "shop back",
+   "light": "warm",
+   "props": [
+    "trash can",
+    "ticket"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 44%, tilt up",
+   "colours": "#97793f #292229 #271f27",
+   "narration": "the cashier is elbow deep in",
+   "expression": "-",
+   "sfx": []
+  },
+  {
+   "shot": 7,
+   "start_s": 12.4,
+   "dur_s": 2.0,
+   "on_screen": "Kyle grin",
+   "setting": "vignette",
+   "light": "dark spotlight",
+   "props": [
+    "ticket"
+   ],
+   "effects": [
+    "radial dark vignette",
+    "speed lines"
+   ],
+   "foreground": "ticket",
+   "camera": "push-in 57%",
+   "colours": "#161420 #eae2dc #533c4b",
+   "narration": "trash can, fishing the ticket back out and",
+   "expression": "happy/grin",
+   "sfx": [
+    {
+     "t": 14.05,
+     "kind": "click/tick",
+     "sounds_like": "a punch impact",
+     "sure": true,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 8,
+   "start_s": 14.4,
+   "dur_s": 2.03,
+   "on_screen": "Kyle's hands",
+   "setting": "counter top-down",
+   "light": "warm",
+   "props": [
+    "wallet",
+    "driver license",
+    "ticket"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 14%, tilt down",
+   "colours": "#969398 #bf5021 #2f2031",
+   "narration": "and tucking it into his wallet like it's been all",
+   "expression": "neutral/deadpan",
+   "sfx": []
+  },
+  {
+   "shot": 9,
+   "start_s": 16.43,
+   "dur_s": 0.67,
+   "on_screen": "Kyle happy eyes closed",
+   "setting": "counter",
+   "light": "warm",
+   "props": [
+    "ticket",
+    "trash bin"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "tilt down",
+   "colours": "#978f50 #5a362f #ead5c3",
+   "narration": "all along.",
+   "expression": "eyes closed",
+   "sfx": []
+  },
+  {
+   "shot": 10,
+   "start_s": 17.1,
+   "dur_s": 4.93,
+   "on_screen": "Kyle as captain at wheel",
+   "setting": "dream: yacht at sea",
+   "light": "dream magenta night",
+   "props": [
+    "yacht with lights"
+   ],
+   "effects": [
+    "glow",
+    "dream pink"
+   ],
+   "foreground": "-",
+   "camera": "pull-out 59%, pan left, tilt up",
+   "colours": "#404aad #8147cb #f5d0de",
+   "narration": "By midnight, he's already bought a boat, mansion, and whole new set of friends, at least in",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 19.36,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 19.51,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 20.22,
+     "kind": "hit/pop",
+     "sounds_like": "a bubble pop",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 20.58,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 21.01,
+     "kind": "hit/pop",
+     "sounds_like": "silence",
+     "sure": false,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 11,
+   "start_s": 22.03,
+   "dur_s": 1.07,
+   "on_screen": "Kyle in bed grinning",
+   "setting": "small apartment top-down night",
+   "light": "blue night + warm bulb",
+   "props": [
+    "mattress",
+    "fishbowl",
+    "pizza box",
+    "bucket",
+    "pull-cord bulb"
+   ],
+   "effects": [
+    "bulb glow"
+   ],
+   "foreground": "-",
+   "camera": "pull-out 36%, pan left",
+   "colours": "#3447dc #323ba2 #aa91b3",
+   "narration": "in his head. So, the",
+   "expression": "eyes closed",
+   "sfx": [
+    {
+     "t": 22.99,
+     "kind": "hit/pop",
+     "sounds_like": "a cartoon boing",
+     "sure": false,
+     "on_cut": true
+    }
+   ]
+  },
+  {
+   "shot": 12,
+   "start_s": 23.1,
+   "dur_s": 0.63,
+   "on_screen": "Kyle sleeping",
+   "setting": "apartment morning top-down",
+   "light": "pink morning",
+   "props": [
+    "mattress",
+    "sock"
+   ],
+   "effects": [
+    "window light bloom"
+   ],
+   "foreground": "-",
+   "camera": "push-in 83%, pan left, tilt down",
+   "colours": "#9a72b9 #e7ccbd #624155",
+   "narration": "next morning, he",
+   "expression": "happy/grin",
+   "sfx": []
+  },
+  {
+   "shot": 13,
+   "start_s": 23.73,
+   "dur_s": 0.57,
+   "on_screen": "Kyle driving",
+   "setting": "road at sunset",
+   "light": "sunset pink",
+   "props": [
+    "red pickup truck",
+    "license plate"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 77%, tilt up",
+   "colours": "#f3acdf #5d3248 #5b324b",
+   "narration": "he drives two",
+   "expression": "neutral/deadpan",
+   "sfx": []
+  },
+  {
+   "shot": 14,
+   "start_s": 24.3,
+   "dur_s": 1.33,
+   "on_screen": "Kyle driving, scared",
+   "setting": "road close",
+   "light": "sunset",
+   "props": [
+    "red pickup"
+   ],
+   "effects": [],
+   "foreground": "truck front close",
+   "camera": "push-in 62%",
+   "colours": "#cbdaea #422e42 #342d40",
+   "narration": "two hours to the lottery office,",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 25.07,
+     "kind": "hit/pop",
+     "sounds_like": "a fast swoosh transition",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 25.39,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 17,
+   "start_s": 32.6,
+   "dur_s": 11.13,
+   "on_screen": "Kyle in brown suit cheering in chair; customer in hat at door",
+   "setting": "winners wall",
+   "light": "bright yellow",
+   "props": [
+    "waiting chairs"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 15%, tilt down",
+   "colours": "#d2d3db #deb929 #53555d",
+   "narration": "So, he waits. Five minutes go by, then ten, until finally, a door opens behind him. In walks the guy from store, except now he's wearing suit with badge on his belt, followed by two police officers.",
+   "expression": "happy/grin",
+   "sfx": [
+    {
+     "t": 32.62,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 34.81,
+     "kind": "click/tick",
+     "sounds_like": "a punch impact",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 38.69,
+     "kind": "hit/pop",
+     "sounds_like": "a short beep",
+     "sure": true,
+     "on_cut": false
+    }
+   ]
+  }
+ ],
+ "props_seen": [
+  "bucket",
+  "card reader",
+  "card reader screen $1,000,000",
+  "cash register",
+  "driver license",
+  "fishbowl",
+  "license plate",
+  "mattress",
+  "pizza box",
+  "pull-cord bulb",
+  "red pickup",
+  "red pickup truck",
+  "scanner",
+  "sock",
+  "ticket",
+  "trash bin",
+  "trash can",
+  "waiting chairs",
+  "wallet",
+  "yacht with lights"
+ ],
+ "effects_seen": [
+  "bulb glow",
+  "dream pink",
+  "glow",
+  "radial dark vignette",
+  "speed lines",
+  "sweat drop",
+  "window light bloom"
+ ],
+ "camera_moves": [
+  "shot 1: push-in 168%, tilt up",
+  "shot 3: pull-out 64%, pan right, tilt down",
+  "shot 4: push-in 21%, tilt down",
+  "shot 6: push-in 44%, tilt up",
+  "shot 7: push-in 57%",
+  "shot 8: pull-out 14%, tilt down",
+  "shot 9: tilt down",
+  "shot 10: pull-out 59%, pan left, tilt up",
+  "shot 11: pull-out 36%, pan left",
+  "shot 12: push-in 83%, pan left, tilt down",
+  "shot 13: push-in 77%, tilt up",
+  "shot 14: push-in 62%",
+  "shot 17: pull-out 15%, tilt down"
+ ],
+ "sounds": [
+  "1@1.21s click/tick (a notification chime)",
+  "3@2.86s hit/pop (a bubble pop)",
+  "7@14.05s click/tick (a punch impact)",
+  "10@19.36s hit/pop (a punch impact)",
+  "10@19.51s hit/pop (a notification chime)",
+  "10@20.22s hit/pop (a bubble pop)",
+  "10@20.58s hit/pop (a punch impact)",
+  "10@21.01s hit/pop (silence)",
+  "11@22.99s hit/pop (a cartoon boing)",
+  "14@25.07s hit/pop (a fast swoosh transition)",
+  "14@25.39s hit/pop (a notification chime)",
+  "17@32.62s hit/pop (a notification chime)",
+  "17@34.81s click/tick (a punch impact)",
+  "17@38.69s hit/pop (a short beep)"
+ ],
+ "music": {
+  "present_pct": 96.4,
+  "style": [
+   "tense suspense music",
+   "phonk"
+  ],
+  "mood": [
+   "tense music",
+   "aggressive music"
+  ],
+  "plays": [
+   [
+    0.0,
+    57.0
+   ]
+  ],
+  "stops": []
+ }
+}

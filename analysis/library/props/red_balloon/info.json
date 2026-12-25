@@ -1,0 +1,29 @@
+{
+ "name": "red balloon",
+ "videos": [
+  "Roller Coasters"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 13,
+   "start_s": 30.1,
+   "dur_s": 1.5,
+   "on_screen": "people on red carpet",
+   "setting": "fairground entrance",
+   "light": "bright day",
+   "props": [
+    "red balloon",
+    "Ferris wheel"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 15%",
+   "colours": "#1d63c7 #a2aaaf #524a49",
+   "narration": "at the rival's perfect circle,",
+   "expression": "-",
+   "sfx": [],
+   "video": "Roller Coasters"
+  }
+ ]
+}

@@ -1,0 +1,231 @@
+{
+ "name": "rope",
+ "videos": [
+  "Cart",
+  "Grave Bell"
+ ],
+ "n_shots": 7,
+ "uses": [
+  {
+   "shot": 12,
+   "start_s": 20.83,
+   "dur_s": 1.37,
+   "on_screen": "soldier pulling strings",
+   "setting": "courtyard gate",
+   "light": "day",
+   "props": [
+    "cart",
+    "rope"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 52%, pan left, tilt up",
+   "colours": "#393932 #95764d #f2edec",
+   "narration": "twists all the strings into one",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 21.07,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 21.27,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 21.6,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Cart"
+  },
+  {
+   "shot": 15,
+   "start_s": 25.1,
+   "dur_s": 1.2,
+   "on_screen": "soldier slaps ground; soldiers react",
+   "setting": "castle field",
+   "light": "dusk",
+   "props": [
+    "rope"
+   ],
+   "effects": [
+    "red impact burst",
+    "motion smear"
+   ],
+   "foreground": "grass close",
+   "camera": "pull-out 12%",
+   "colours": "#343224 #b6a2b6 #6d5e5f",
+   "narration": "for it, and he slaps his",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 25.16,
+     "kind": "hit/pop",
+     "sounds_like": "a whoosh sound effect",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 25.34,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 25.72,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Cart"
+  },
+  {
+   "shot": 16,
+   "start_s": 26.3,
+   "dur_s": 0.53,
+   "on_screen": "soldiers around crater",
+   "setting": "castle field",
+   "light": "dusk",
+   "props": [
+    "rope"
+   ],
+   "effects": [],
+   "foreground": "grass",
+   "camera": "pull-out 7%, pan right",
+   "colours": "#465538 #797482 #394832",
+   "narration": "his hand so",
+   "expression": "",
+   "sfx": [],
+   "video": "Cart"
+  },
+  {
+   "shot": 3,
+   "start_s": 2.3,
+   "dur_s": 2.2,
+   "on_screen": "-",
+   "setting": "grave top-down",
+   "light": "dusk",
+   "props": [
+    "bell on post",
+    "rope",
+    "name plate"
+   ],
+   "effects": [],
+   "foreground": "post close",
+   "camera": "pull-out 60%, pan left, tilt down",
+   "colours": "#473442 #382a3d #33273b",
+   "narration": "tied to his finger. You see, were so scared",
+   "expression": "-",
+   "sfx": [
+    {
+     "t": 2.77,
+     "kind": "click/tick",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Grave Bell"
+  },
+  {
+   "shot": 4,
+   "start_s": 4.5,
+   "dur_s": 4.3,
+   "on_screen": "man in coffin pulling string; neighbour in nightcap at window",
+   "setting": "cutaway underground",
+   "light": "dusk / underground",
+   "props": [
+    "row of bell posts",
+    "rope"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 32%, pan right, tilt up",
+   "colours": "#2a2d4a #976839 #8174bc",
+   "narration": "scared of waking up in a coffin that graves came with little bell on top, tied by string",
+   "expression": "shocked/worried",
+   "sfx": [],
+   "video": "Grave Bell"
+  },
+  {
+   "shot": 6,
+   "start_s": 10.73,
+   "dur_s": 2.57,
+   "on_screen": "-",
+   "setting": "snowy graveyard night",
+   "light": "blue night",
+   "props": [
+    "bell on post",
+    "rope",
+    "gravestone"
+   ],
+   "effects": [
+    "snowfall",
+    "frosty breath clouds"
+   ],
+   "foreground": "post close",
+   "camera": "pull-out 40%, pan left, tilt down",
+   "colours": "#102682 #4064e3 #9795b3",
+   "narration": "his bell starts ringing at 2 in the morning, guy next",
+   "expression": "-",
+   "sfx": [
+    {
+     "t": 10.74,
+     "kind": "click/tick",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 11.55,
+     "kind": "click/tick",
+     "sounds_like": "a sparkle chime",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 11.84,
+     "kind": "click/tick",
+     "sounds_like": "a sparkle chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Grave Bell"
+  },
+  {
+   "shot": 27,
+   "start_s": 52.7,
+   "dur_s": 1.2,
+   "on_screen": "-",
+   "setting": "snowy graveyard dawn",
+   "light": "pink dawn",
+   "props": [
+    "bell on post",
+    "rope",
+    "name plate"
+   ],
+   "effects": [],
+   "foreground": "post close",
+   "camera": "pull-out 50%, pan left",
+   "colours": "#d8afc6 #b97c56 #4c2d35",
+   "narration": "when it finally stops.",
+   "expression": "-",
+   "sfx": [],
+   "video": "Grave Bell"
+  }
+ ]
+}

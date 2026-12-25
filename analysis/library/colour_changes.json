@@ -1,0 +1,212 @@
+[
+ {
+  "video": "Brain",
+  "shot": 6,
+  "what": "x-ray see-through sleeper with pink brain | x-ray blue glow; nerve line"
+ },
+ {
+  "video": "Brain",
+  "shot": 7,
+  "what": "x-ray sleeper, signal hand->brain | glowing yellow signal path"
+ },
+ {
+  "video": "Brain",
+  "shot": 10,
+  "what": "tiny sleeper sinking | particles; glowing wave line"
+ },
+ {
+  "video": "Brain",
+  "shot": 11,
+  "what": "sleeper face, glowing blue eyes | water caustics overlay; eye glow"
+ },
+ {
+  "video": "Burglar",
+  "shot": 12,
+  "what": "man worried, woman smiling in bed | sweat drop; blind stripes"
+ },
+ {
+  "video": "Burglar",
+  "shot": 25,
+  "what": "burglar with key | depth blur; cool tint"
+ },
+ {
+  "video": "Cashiers",
+  "shot": 3,
+  "what": "Kyle shocked, sweat drop | sweat drop"
+ },
+ {
+  "video": "Grave Bell",
+  "shot": 11,
+  "what": "man (mustache) arguing with woman; kid | sweat drop; lantern glow"
+ },
+ {
+  "video": "Grave Bell",
+  "shot": 21,
+  "what": "woman (bun, purple dress) with shovel; head popping out of dirt | -"
+ },
+ {
+  "video": "Instinct",
+  "shot": 19,
+  "what": "sheriff angry with red glowing eyes, axe | red eye glow; flying debris"
+ },
+ {
+  "video": "Instinct",
+  "shot": 30,
+  "what": "sheriff with spiral hypnotised eyes | spiral eyes"
+ },
+ {
+  "video": "Job Japan",
+  "shot": 3,
+  "what": "worker (glasses) sweating in chair | sweat drop"
+ },
+ {
+  "video": "Job Japan",
+  "shot": 17,
+  "what": "workers at desks; colleague (glasses, purple) | -"
+ },
+ {
+  "video": "Job Japan",
+  "shot": 33,
+  "what": "boss grinning | blush"
+ },
+ {
+  "video": "Pink Prison",
+  "shot": 16,
+  "what": "calm prisoner hugging guard; guards | blush; anchor tattoo"
+ },
+ {
+  "video": "Pink Prison",
+  "shot": 26,
+  "what": "big prisoner raging, red eyes | red veins/cracks; red eyes"
+ },
+ {
+  "video": "Railroads",
+  "shot": 11,
+  "what": "boss turned purple with rage, steam from ears | steam puffs; purple face"
+ },
+ {
+  "video": "Railroads",
+  "shot": 12,
+  "what": "engineer shaking hands with purple boss | -"
+ },
+ {
+  "video": "Railroads",
+  "shot": 18,
+  "what": "man with glasses reading newspaper, sweating | sweat drop"
+ },
+ {
+  "video": "Railroads",
+  "shot": 22,
+  "what": "engineer sleepy and boss smug | glowing hot rail"
+ },
+ {
+  "video": "Second Draw",
+  "shot": 5,
+  "what": "gunslinger sweating; man far | sweat drop"
+ },
+ {
+  "video": "Second Draw",
+  "shot": 9,
+  "what": "gunslinger dizzy with bandage, hit | flame streaks; dust"
+ },
+ {
+  "video": "Second Draw",
+  "shot": 16,
+  "what": "two cowboys hands near holsters | sweat drop"
+ },
+ {
+  "video": "Second Draw",
+  "shot": 18,
+  "what": "two card players (purple, yellow) | -"
+ },
+ {
+  "video": "Brain",
+  "character": "brain_sleeper",
+  "what": "x-ray see-through body with pink brain"
+ },
+ {
+  "video": "Brain",
+  "character": "brain_sleeper",
+  "what": "glowing blue eyes + water caustic overlay"
+ },
+ {
+  "video": "Burglar",
+  "character": "burglar_dad",
+  "what": "sweat drop"
+ },
+ {
+  "video": "Burglar",
+  "character": "burglar_mom",
+  "what": "night blue tint"
+ },
+ {
+  "video": "Cashiers",
+  "character": "cash_kyle",
+  "what": "sweat drop"
+ },
+ {
+  "video": "Cashiers",
+  "character": "cash_kyle",
+  "what": "purple night yacht"
+ },
+ {
+  "video": "Cashiers",
+  "character": "cash_clerk",
+  "what": "blue glass tint"
+ },
+ {
+  "video": "Grave Bell",
+  "character": "grave_undertaker",
+  "what": "sweat drop"
+ },
+ {
+  "video": "Instinct",
+  "character": "inst_sheriff",
+  "what": "red glowing eyes"
+ },
+ {
+  "video": "Instinct",
+  "character": "inst_sheriff",
+  "what": "spiral eyes"
+ },
+ {
+  "video": "Job Japan",
+  "character": "job_worker",
+  "what": "sweat drop"
+ },
+ {
+  "video": "Job Japan",
+  "character": "job_boss",
+  "what": "blush on cheek"
+ },
+ {
+  "video": "Pink Prison",
+  "character": "pink_big",
+  "what": "red glowing eyes"
+ },
+ {
+  "video": "Pink Prison",
+  "character": "pink_curly",
+  "what": "shake lines"
+ },
+ {
+  "video": "Railroads",
+  "character": "rail_boss",
+  "what": "face turns purple"
+ },
+ {
+  "video": "Railroads",
+  "character": "rail_boss",
+  "what": "steam puffs from ears"
+ },
+ {
+  "video": "Railroads",
+  "character": "rail_reader",
+  "what": "sweat drop"
+ },
+ {
+  "video": "Second Draw",
+  "character": "draw_gunslinger",
+  "what": "bandage + bruise"
+ }
+]

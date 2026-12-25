@@ -1,0 +1,36 @@
+{
+ "name": "open cell door with pink interior",
+ "videos": [
+  "Pink Prison"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 8,
+   "start_s": 14.0,
+   "dur_s": 1.1,
+   "on_screen": "-",
+   "setting": "cell block",
+   "light": "cool + pink",
+   "props": [
+    "open cell door with pink interior"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 99%, pan left, tilt down",
+   "colours": "#8ea7c2 #577392 #546f8d",
+   "narration": "here. Then, he gives them",
+   "expression": "-",
+   "sfx": [
+    {
+     "t": 14.21,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Pink Prison"
+  }
+ ]
+}

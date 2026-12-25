@@ -1,0 +1,30 @@
+{
+ "name": "carriage",
+ "videos": [
+  "Grave Bell"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 21,
+   "start_s": 41.2,
+   "dur_s": 4.2,
+   "on_screen": "woman (bun, purple dress) with shovel; head popping out of dirt",
+   "setting": "garden day",
+   "light": "bright day",
+   "props": [
+    "shovel",
+    "cabbages",
+    "carriage"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 49%, pan right, tilt down",
+   "colours": "#704d3b #b3bbbf #2f92f0",
+   "narration": "And the second that bell rang, she was supposed to grab shovel, dig him up, and skip town",
+   "expression": "neutral/deadpan",
+   "sfx": [],
+   "video": "Grave Bell"
+  }
+ ]
+}

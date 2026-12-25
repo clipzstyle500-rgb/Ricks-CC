@@ -1,0 +1,178 @@
+{
+ "name": "chair",
+ "videos": [
+  "Brain",
+  "Burglar",
+  "Job Japan"
+ ],
+ "n_shots": 5,
+ "uses": [
+  {
+   "shot": 3,
+   "start_s": 3.9,
+   "dur_s": 6.8,
+   "on_screen": "sleeper smug, eyes open",
+   "setting": "dark lab room",
+   "light": "bare bulb",
+   "props": [
+    "chair",
+    "plates",
+    "stools"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 68%, tilt down",
+   "colours": "#271f1a #735b4d #e2c2ab",
+   "narration": "You see, first, you put two metal plates on the floor, sit down right above them, and hold a steel ball in each hand. Then, just let",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 4.61,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 4.97,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 6.54,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Brain"
+  },
+  {
+   "shot": 6,
+   "start_s": 12.43,
+   "dur_s": 5.27,
+   "on_screen": "x-ray see-through sleeper with pink brain",
+   "setting": "dark lab room",
+   "light": "bare bulb",
+   "props": [
+    "chair",
+    "plate"
+   ],
+   "effects": [
+    "x-ray blue glow",
+    "nerve line"
+   ],
+   "foreground": "-",
+   "camera": "push-in 6%",
+   "colours": "#140c0d #89654c #5e92b4",
+   "narration": "the weird part. The second you fall asleep, your hands go limp, balls smash into plates, and noise",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 16.17,
+     "kind": "hit/pop",
+     "sounds_like": "a guitar note",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Brain"
+  },
+  {
+   "shot": 7,
+   "start_s": 17.7,
+   "dur_s": 0.9,
+   "on_screen": "x-ray sleeper, signal hand->brain",
+   "setting": "dark lab room",
+   "light": "bare bulb",
+   "props": [
+    "chair",
+    "plate"
+   ],
+   "effects": [
+    "glowing yellow signal path"
+   ],
+   "foreground": "-",
+   "camera": "push-in 14%, tilt down",
+   "colours": "#1a1412 #705c4c #6392b2",
+   "narration": "noise jolts you awake.",
+   "expression": "neutral/deadpan",
+   "sfx": [],
+   "video": "Brain"
+  },
+  {
+   "shot": 10,
+   "start_s": 23.4,
+   "dur_s": 2.3,
+   "on_screen": "woman (pink) with broom; man",
+   "setting": "living room",
+   "light": "warm evening",
+   "props": [
+    "broom",
+    "sofa",
+    "floor lamp",
+    "chair"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "near still (slow drift)",
+   "colours": "#e0af8b #232659 #626dbd",
+   "narration": "start locking every door and window at night, but",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 23.94,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 24.27,
+     "kind": "low hit/boom",
+     "sounds_like": "a bubble pop",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 24.67,
+     "kind": "hit/pop",
+     "sounds_like": "a bubble pop",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 25.26,
+     "kind": "hit/pop",
+     "sounds_like": "a bubble pop",
+     "sure": true,
+     "on_cut": true
+    }
+   ],
+   "video": "Burglar"
+  },
+  {
+   "shot": 27,
+   "start_s": 44.43,
+   "dur_s": 0.8,
+   "on_screen": "-",
+   "setting": "small room",
+   "light": "cool flat",
+   "props": [
+    "empty desk",
+    "chair"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 13%, pan left",
+   "colours": "#4d948b #4974c2 #22365b",
+   "narration": "and he's gone. His",
+   "expression": "-",
+   "sfx": [],
+   "video": "Job Japan"
+  }
+ ]
+}

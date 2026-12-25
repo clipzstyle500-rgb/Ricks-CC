@@ -1,0 +1,30 @@
+{
+ "name": "REEL BIG CASH scratch ticket",
+ "videos": [
+  "Cashiers"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 2,
+   "start_s": 1.63,
+   "dur_s": 0.77,
+   "on_screen": "-",
+   "setting": "counter top-down macro",
+   "light": "warm",
+   "props": [
+    "REEL BIG CASH scratch ticket"
+   ],
+   "effects": [
+    "sheen on ticket"
+   ],
+   "foreground": "ticket close",
+   "camera": "push-in 26%",
+   "colours": "#c3bbb9 #727685 #2e71a5",
+   "narration": "ticket, saw it had",
+   "expression": "-",
+   "sfx": [],
+   "video": "Cashiers"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "name": "printer",
+ "videos": [
+  "Job Japan"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 15,
+   "start_s": 19.3,
+   "dur_s": 0.83,
+   "on_screen": "worker grinning holding phone",
+   "setting": "small room close",
+   "light": "flat + beam",
+   "props": [
+    "phone",
+    "printer"
+   ],
+   "effects": [
+    "sunlight beam"
+   ],
+   "foreground": "phone close",
+   "camera": "push-in 11%",
+   "colours": "#7da68b #31303f #e0dfe3",
+   "narration": "for this? At first,",
+   "expression": "happy/grin",
+   "sfx": [],
+   "video": "Job Japan"
+  }
+ ]
+}

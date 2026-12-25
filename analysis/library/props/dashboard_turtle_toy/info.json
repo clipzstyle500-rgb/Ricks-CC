@@ -1,0 +1,29 @@
+{
+ "name": "dashboard turtle toy",
+ "videos": [
+  "Instinct"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 17,
+   "start_s": 25.73,
+   "dur_s": 1.27,
+   "on_screen": "sheriff at wheel",
+   "setting": "in car close",
+   "light": "day",
+   "props": [
+    "steering wheel",
+    "dashboard turtle toy"
+   ],
+   "effects": [],
+   "foreground": "car door star close",
+   "camera": "push-in 74%",
+   "colours": "#3e4037 #3e4036 #867a69",
+   "narration": "hour with both hands on the wheel",
+   "expression": "shocked/worried",
+   "sfx": [],
+   "video": "Instinct"
+  }
+ ]
+}

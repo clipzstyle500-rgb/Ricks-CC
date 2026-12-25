@@ -1,0 +1,176 @@
+{
+ "id": "cart_enemy",
+ "video": "Cart",
+ "role": "enemy army soldier (crowd)",
+ "hair": "hidden by spiked steel helmet; some with beards",
+ "head": "standard",
+ "eyes": "half-lid / wide",
+ "brows": "angry",
+ "mouth": "grin with teeth",
+ "extras": "round yellow shield with black chevrons",
+ "dress": "yellow tunic with black chevrons",
+ "colours": [
+  "#e8b828 yellow",
+  "#1e1e1e black chevron"
+ ],
+ "body": "standard, hundreds in rows",
+ "expr": [
+  "grin",
+  "angry"
+ ],
+ "actions": [
+  "marches in rows",
+  "charges"
+ ],
+ "fx": [
+  "crowd of hundreds, yellow banners"
+ ],
+ "video_title": "How One Cart Stopped an Entire Army",
+ "head_shared": "white ball head, wider than tall (about 1.1:1), thick dark outline (~3.5% of head width), soft lilac shade on the side away from the light, no nose, no ears",
+ "eyes_shared": "two small solid black ovals, set at mid-head, close together; half-lid (flat top line) for deadpan/smug; big white circles with a black dot for shock; upturned arcs for happy; flat lines for closed",
+ "mouth_shared": "small short line by default; smirk = one-side curve; grin = wide white teeth grid with black lines; shock = small black O; anger = teeth grid with brows down",
+ "body_shared": "soft bean/pill torso (narrow at shoulders, wider at hip), clothes painted on the torso, thin black stick arms with an elbow bend, black ball hands, thin black legs, small black oval shoes",
+ "n_shots": 3,
+ "screen_time_s": 4.5,
+ "shots": [
+  {
+   "shot": 24,
+   "start_s": 43.43,
+   "dur_s": 1.67,
+   "on_screen": "enemy army (hundreds); soldier close",
+   "setting": "fort view of army",
+   "light": "day",
+   "props": [
+    "yellow banners"
+   ],
+   "effects": [],
+   "foreground": "soldier head close",
+   "camera": "push-in 14%",
+   "colours": "#718b49 #456748 #b8a177",
+   "narration": "get closer and closer, until they're",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 43.78,
+     "kind": "hit/pop",
+     "sounds_like": "a bubble pop",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 44.31,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 44.84,
+     "kind": "hit/pop",
+     "sounds_like": "a fast swoosh transition",
+     "sure": true,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 26,
+   "start_s": 46.93,
+   "dur_s": 1.4,
+   "on_screen": "enemy soldiers close, grinning",
+   "setting": "field",
+   "light": "day",
+   "props": [
+    "yellow shields with chevron"
+   ],
+   "effects": [],
+   "foreground": "soldiers close",
+   "camera": "push-in 53%, pan left",
+   "colours": "#2f4633 #698ec8 #678dc6",
+   "narration": "enough to see their teeth. That's",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 46.96,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 47.22,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 47.57,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": true,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 34,
+   "start_s": 61.2,
+   "dur_s": 1.4,
+   "on_screen": "enemy army below",
+   "setting": "sky over army",
+   "light": "day",
+   "props": [
+    "82 arrows in air"
+   ],
+   "effects": [
+    "white smoke trails"
+   ],
+   "foreground": "-",
+   "camera": "push-in 134%, pan right, tilt down",
+   "colours": "#d4d0d5 #597046 #5a87d5",
+   "narration": "the cart at once, flying every",
+   "expression": "",
+   "sfx": []
+  }
+ ],
+ "props_seen": [
+  "82 arrows in air",
+  "yellow banners",
+  "yellow shields with chevron"
+ ],
+ "effects_seen": [
+  "white smoke trails"
+ ],
+ "camera_moves": [
+  "shot 24: push-in 14%",
+  "shot 26: push-in 53%, pan left",
+  "shot 34: push-in 134%, pan right, tilt down"
+ ],
+ "sounds": [
+  "24@43.78s hit/pop (a bubble pop)",
+  "24@44.31s hit/pop (a notification chime)",
+  "24@44.84s hit/pop (a fast swoosh transition)",
+  "26@46.96s hit/pop (a punch impact)",
+  "26@47.22s hit/pop (a punch impact)",
+  "26@47.57s hit/pop (a punch impact)"
+ ],
+ "music": {
+  "present_pct": 100.0,
+  "style": [
+   "tense suspense music",
+   "corporate upbeat background music"
+  ],
+  "mood": [
+   "tense music",
+   "dreamy music"
+  ],
+  "plays": [
+   [
+    0.0,
+    66.0
+   ]
+  ],
+  "stops": []
+ }
+}

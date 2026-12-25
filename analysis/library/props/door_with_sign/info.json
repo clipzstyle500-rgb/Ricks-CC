@@ -1,0 +1,62 @@
+{
+ "name": "door with sign",
+ "videos": [
+  "Job Japan"
+ ],
+ "n_shots": 2,
+ "uses": [
+  {
+   "shot": 7,
+   "start_s": 6.23,
+   "dur_s": 0.97,
+   "on_screen": "worker and boss by door",
+   "setting": "corridor",
+   "light": "bright",
+   "props": [
+    "door with sign"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 80%, pan right, tilt down",
+   "colours": "#ebebee #1250df #1e4cc2",
+   "narration": "desk to a tiny room",
+   "expression": "shocked/worried",
+   "sfx": [],
+   "video": "Job Japan"
+  },
+  {
+   "shot": 30,
+   "start_s": 48.53,
+   "dur_s": 1.07,
+   "on_screen": "-",
+   "setting": "door close",
+   "light": "bright",
+   "props": [
+    "door with sign"
+   ],
+   "effects": [],
+   "foreground": "door",
+   "camera": "pull-out 23%, pan left",
+   "colours": "#a3bcd5 #e5e5e9 #1440bb",
+   "narration": "you where he went. You see,",
+   "expression": "-",
+   "sfx": [
+    {
+     "t": 49.17,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 49.41,
+     "kind": "hit/pop",
+     "sounds_like": "a bubble pop",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Job Japan"
+  }
+ ]
+}

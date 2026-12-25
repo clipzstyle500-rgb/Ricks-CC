@@ -1,0 +1,66 @@
+{
+ "name": "cookies",
+ "videos": [
+  "Window"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 7,
+   "start_s": 16.43,
+   "dur_s": 7.57,
+   "on_screen": "player (orange) and clerk",
+   "setting": "prize counter",
+   "light": "warm",
+   "props": [
+    "cookies",
+    "chips",
+    "snacks on shelves"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 228%, pan left",
+   "colours": "#dbc0a9 #683724 #ad7f5f",
+   "narration": "but the counter won't give you a single yen. Instead, can pick cookies, chocolate, bottle of shampoo, or few tiny plastic tokens. The",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 16.94,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 19.82,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 20.39,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 21.5,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 23.9,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Window"
+  }
+ ]
+}

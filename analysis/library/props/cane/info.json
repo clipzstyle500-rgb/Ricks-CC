@@ -1,0 +1,120 @@
+{
+ "name": "cane",
+ "videos": [
+  "Railroads"
+ ],
+ "n_shots": 5,
+ "uses": [
+  {
+   "shot": 8,
+   "start_s": 13.6,
+   "dur_s": 0.9,
+   "on_screen": "boss (bowler hat, yellow vest, cane) inspecting",
+   "setting": "railway",
+   "light": "day",
+   "props": [
+    "cane"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 54%, pan right, tilt up",
+   "colours": "#654d57 #7c6570 #372b3c",
+   "narration": "when his boss sees a finger",
+   "expression": "neutral/deadpan",
+   "sfx": [],
+   "video": "Railroads"
+  },
+  {
+   "shot": 9,
+   "start_s": 14.5,
+   "dur_s": 1.1,
+   "on_screen": "boss squinting at gap",
+   "setting": "railway close",
+   "light": "day",
+   "props": [
+    "cane"
+   ],
+   "effects": [],
+   "foreground": "boss close",
+   "camera": "push-in 32%, pan left, tilt down",
+   "colours": "#9bb2e2 #d2d4e8 #638dd9",
+   "narration": "finger -wide gap between",
+   "expression": "angry/determined",
+   "sfx": [],
+   "video": "Railroads"
+  },
+  {
+   "shot": 10,
+   "start_s": 15.6,
+   "dur_s": 1.33,
+   "on_screen": "boss with cane, sun behind",
+   "setting": "railway",
+   "light": "day",
+   "props": [
+    "cane"
+   ],
+   "effects": [
+    "sun flare"
+   ],
+   "foreground": "-",
+   "camera": "push-in 7%, pan left, tilt down",
+   "colours": "#b0bee6 #d0d5ee #2f2539",
+   "narration": "every single rail, his",
+   "expression": "angry/determined",
+   "sfx": [],
+   "video": "Railroads"
+  },
+  {
+   "shot": 11,
+   "start_s": 16.93,
+   "dur_s": 1.87,
+   "on_screen": "boss turned purple with rage, steam from ears",
+   "setting": "canyon railway",
+   "light": "warm",
+   "props": [
+    "cane"
+   ],
+   "effects": [
+    "steam puffs",
+    "purple face"
+   ],
+   "foreground": "-",
+   "camera": "pull-out 10%, pan right, tilt up",
+   "colours": "#e45c23 #63353d #8090d2",
+   "narration": "his face goes purple. You're wrecking my",
+   "expression": "angry/determined",
+   "sfx": [],
+   "video": "Railroads"
+  },
+  {
+   "shot": 22,
+   "start_s": 44.2,
+   "dur_s": 3.8,
+   "on_screen": "engineer sleepy and boss smug",
+   "setting": "railway",
+   "light": "hot orange",
+   "props": [
+    "cane",
+    "thermometer box"
+   ],
+   "effects": [
+    "glowing hot rail"
+   ],
+   "foreground": "rail close",
+   "camera": "pull-out 54%, tilt down",
+   "colours": "#c96231 #d2baaf #ede6e7",
+   "narration": "his boss is thrilled. See? Even your gaps know you were wrong. Meanwhile,",
+   "expression": "eyes closed",
+   "sfx": [
+    {
+     "t": 46.63,
+     "kind": "hit/pop",
+     "sounds_like": "a sparkle chime",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Railroads"
+  }
+ ]
+}

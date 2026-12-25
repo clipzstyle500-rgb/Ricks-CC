@@ -1,0 +1,31 @@
+{
+ "name": "big red FIRE button",
+ "videos": [
+  "Job Japan"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 1,
+   "start_s": 0.0,
+   "dur_s": 0.23,
+   "on_screen": "worker (blue shirt) blurred behind button",
+   "setting": "office close",
+   "light": "blue office",
+   "props": [
+    "big red FIRE button"
+   ],
+   "effects": [
+    "depth blur",
+    "button glow"
+   ],
+   "foreground": "button close",
+   "camera": "push-in 48%",
+   "colours": "#193573 #6c82d7 #647dd4",
+   "narration": "It's",
+   "expression": "neutral/deadpan",
+   "sfx": [],
+   "video": "Job Japan"
+  }
+ ]
+}

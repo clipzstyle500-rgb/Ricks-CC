@@ -1,0 +1,38 @@
+{
+ "name": "oil stream hitting sea",
+ "videos": [
+  "Storm Oil"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 2,
+   "start_s": 1.0,
+   "dur_s": 1.23,
+   "on_screen": "-",
+   "setting": "ship side",
+   "light": "day",
+   "props": [
+    "oil stream hitting sea"
+   ],
+   "effects": [
+    "splash"
+   ],
+   "foreground": "hull close",
+   "camera": "pull-out 18%, pan right, tilt up",
+   "colours": "#89331a #bb481f #351c1a",
+   "narration": "oil into the sea. With a pirate",
+   "expression": "-",
+   "sfx": [
+    {
+     "t": 1.49,
+     "kind": "hit/pop",
+     "sounds_like": "a heartbeat",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Storm Oil"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "name": "arrows landing",
+ "videos": [
+  "Cart"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 36,
+   "start_s": 63.7,
+   "dur_s": 0.63,
+   "on_screen": "-",
+   "setting": "field below",
+   "light": "day",
+   "props": [
+    "arrows landing"
+   ],
+   "effects": [
+    "fire explosions",
+    "sparks"
+   ],
+   "foreground": "rampart edge",
+   "camera": "push-in 9%",
+   "colours": "#526a43 #49643f #3c583c",
+   "narration": "the army packed",
+   "expression": "",
+   "sfx": [],
+   "video": "Cart"
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "name": "13 pinned idea cards (fish, key, kite, umbrella, teacup, boot, gear, duck, magnet, truck, bicycle, wheel, teapot)",
+ "videos": [
+  "Brain"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 12,
+   "start_s": 28.33,
+   "dur_s": 3.17,
+   "on_screen": "-",
+   "setting": "cork board",
+   "light": "flat warm",
+   "props": [
+    "13 pinned idea cards (fish, key, kite, umbrella, teacup, boot, gear, duck, magnet, truck, bicycle, wheel, teapot)"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 37%, pan left, tilt up",
+   "colours": "#a76937 #7b4522 #eac79a",
+   "narration": "it starts connecting ideas never would while you're awake.",
+   "expression": "-",
+   "sfx": [],
+   "video": "Brain"
+  }
+ ]
+}

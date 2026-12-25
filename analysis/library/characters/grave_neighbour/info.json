@@ -1,0 +1,176 @@
+{
+ "id": "grave_neighbour",
+ "video": "Grave Bell",
+ "role": "neighbour in nightcap",
+ "hair": "red/white striped nightcap with pompom",
+ "head": "standard",
+ "eyes": "half-lid sleepy",
+ "brows": "thick",
+ "mouth": "line",
+ "extras": "nightcap",
+ "dress": "white striped nightshirt, patchwork quilt",
+ "colours": [
+  "#f0ece4 white",
+  "#c8323a red stripe"
+ ],
+ "body": "standard, in bed",
+ "expr": [
+  "sleepy",
+  "annoyed"
+ ],
+ "actions": [
+  "sits up in bed",
+  "sleeps"
+ ],
+ "fx": [
+  "candle light"
+ ],
+ "video_title": "What the Grave Bell Really Meant",
+ "head_shared": "white ball head, wider than tall (about 1.1:1), thick dark outline (~3.5% of head width), soft lilac shade on the side away from the light, no nose, no ears",
+ "eyes_shared": "two small solid black ovals, set at mid-head, close together; half-lid (flat top line) for deadpan/smug; big white circles with a black dot for shock; upturned arcs for happy; flat lines for closed",
+ "mouth_shared": "small short line by default; smirk = one-side curve; grin = wide white teeth grid with black lines; shock = small black O; anger = teeth grid with brows down",
+ "body_shared": "soft bean/pill torso (narrow at shoulders, wider at hip), clothes painted on the torso, thin black stick arms with an elbow bend, black ball hands, thin black legs, small black oval shoes",
+ "n_shots": 5,
+ "screen_time_s": 11.8,
+ "shots": [
+  {
+   "shot": 4,
+   "start_s": 4.5,
+   "dur_s": 4.3,
+   "on_screen": "man in coffin pulling string; neighbour in nightcap at window",
+   "setting": "cutaway underground",
+   "light": "dusk / underground",
+   "props": [
+    "row of bell posts",
+    "rope"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 32%, pan right, tilt up",
+   "colours": "#2a2d4a #976839 #8174bc",
+   "narration": "scared of waking up in a coffin that graves came with little bell on top, tied by string",
+   "expression": "shocked/worried",
+   "sfx": []
+  },
+  {
+   "shot": 7,
+   "start_s": 13.3,
+   "dur_s": 2.1,
+   "on_screen": "neighbour in nightcap sitting up in bed",
+   "setting": "attic bedroom night",
+   "light": "warm candle",
+   "props": [
+    "candle",
+    "glass",
+    "quilt"
+   ],
+   "effects": [
+    "candle glow"
+   ],
+   "foreground": "-",
+   "camera": "push-in 81%, pan right",
+   "colours": "#331f31 #a9644a #e0c3b8",
+   "narration": "next door decides it's probably the wind.",
+   "expression": "angry/determined",
+   "sfx": []
+  },
+  {
+   "shot": 8,
+   "start_s": 15.4,
+   "dur_s": 1.33,
+   "on_screen": "neighbour sleeping in bed",
+   "setting": "attic bedroom",
+   "light": "warm + blue window",
+   "props": [
+    "candle",
+    "quilt"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 122%, pan left, tilt down",
+   "colours": "#442a45 #b47349 #2e1e35",
+   "narration": "Then it rings faster,",
+   "expression": "eyes closed",
+   "sfx": []
+  },
+  {
+   "shot": 9,
+   "start_s": 16.73,
+   "dur_s": 0.6,
+   "on_screen": "neighbour's nightcap from behind",
+   "setting": "window close",
+   "light": "blue night",
+   "props": [],
+   "effects": [
+    "frost",
+    "snow"
+   ],
+   "foreground": "nightcap foreground",
+   "camera": "push-in 101%, pan left",
+   "colours": "#583f63 #54426d #3c2d4e",
+   "narration": "and now the whole",
+   "expression": "neutral/deadpan",
+   "sfx": []
+  },
+  {
+   "shot": 13,
+   "start_s": 23.8,
+   "dur_s": 3.5,
+   "on_screen": "risen man in pyjamas sitting; neighbours",
+   "setting": "porch",
+   "light": "warm + blue",
+   "props": [
+    "lanterns on snow"
+   ],
+   "effects": [
+    "lantern glow"
+   ],
+   "foreground": "-",
+   "camera": "push-in 14%, pan left",
+   "colours": "#dca886 #53415c #576ddb",
+   "narration": "goes, body's twitch. He's dead. I signed the paper myself. But his",
+   "expression": "neutral/deadpan",
+   "sfx": []
+  }
+ ],
+ "props_seen": [
+  "candle",
+  "glass",
+  "lanterns on snow",
+  "quilt",
+  "rope",
+  "row of bell posts"
+ ],
+ "effects_seen": [
+  "candle glow",
+  "frost",
+  "lantern glow",
+  "snow"
+ ],
+ "camera_moves": [
+  "shot 4: push-in 32%, pan right, tilt up",
+  "shot 7: push-in 81%, pan right",
+  "shot 8: push-in 122%, pan left, tilt down",
+  "shot 9: push-in 101%, pan left",
+  "shot 13: push-in 14%, pan left"
+ ],
+ "sounds": [],
+ "music": {
+  "present_pct": 100.0,
+  "style": [
+   "tense suspense music",
+   "a cinematic orchestral score"
+  ],
+  "mood": [
+   "tense music",
+   "dreamy music"
+  ],
+  "plays": [
+   [
+    0.0,
+    59.0
+   ]
+  ],
+  "stops": []
+ }
+}

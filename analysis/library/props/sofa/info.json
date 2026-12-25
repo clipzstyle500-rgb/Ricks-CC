@@ -1,0 +1,188 @@
+{
+ "name": "sofa",
+ "videos": [
+  "Burglar"
+ ],
+ "n_shots": 4,
+ "uses": [
+  {
+   "shot": 10,
+   "start_s": 23.4,
+   "dur_s": 2.3,
+   "on_screen": "woman (pink) with broom; man",
+   "setting": "living room",
+   "light": "warm evening",
+   "props": [
+    "broom",
+    "sofa",
+    "floor lamp",
+    "chair"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "near still (slow drift)",
+   "colours": "#e0af8b #232659 #626dbd",
+   "narration": "start locking every door and window at night, but",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 23.94,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 24.27,
+     "kind": "low hit/boom",
+     "sounds_like": "a bubble pop",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 24.67,
+     "kind": "hit/pop",
+     "sounds_like": "a bubble pop",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 25.26,
+     "kind": "hit/pop",
+     "sounds_like": "a bubble pop",
+     "sure": true,
+     "on_cut": true
+    }
+   ],
+   "video": "Burglar"
+  },
+  {
+   "shot": 19,
+   "start_s": 43.8,
+   "dur_s": 2.13,
+   "on_screen": "man on sofa",
+   "setting": "living room high wide",
+   "light": "day",
+   "props": [
+    "sofa",
+    "boxes",
+    "potted plant"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 47%, tilt down",
+   "colours": "#dcd4ca #836353 #e19e4b",
+   "narration": "month, the couch is halfway across living room,",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 43.77,
+     "kind": "hit/pop",
+     "sounds_like": "a heartbeat",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 44.03,
+     "kind": "hit/pop",
+     "sounds_like": "a bubble pop",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 44.3,
+     "kind": "hit/pop",
+     "sounds_like": "a bubble pop",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 44.5,
+     "kind": "hit/pop",
+     "sounds_like": "a bubble pop",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 44.72,
+     "kind": "low hit/boom",
+     "sounds_like": "a punch impact",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Burglar"
+  },
+  {
+   "shot": 26,
+   "start_s": 55.13,
+   "dur_s": 1.67,
+   "on_screen": "burglar pushing sofa",
+   "setting": "living room",
+   "light": "blue night + warm lamp",
+   "props": [
+    "sofa",
+    "table lamp",
+    "side table"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 45%, pan left, tilt up",
+   "colours": "#4555c2 #251e49 #cebfe7",
+   "narration": "took was a month of sliding furniture to",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 55.5,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 55.8,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 56.09,
+     "kind": "hit/pop",
+     "sounds_like": "a bass note",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 56.26,
+     "kind": "low hit/boom",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Burglar"
+  },
+  {
+   "shot": 27,
+   "start_s": 56.8,
+   "dur_s": 1.57,
+   "on_screen": "burglar and cat on sofa",
+   "setting": "living room",
+   "light": "day",
+   "props": [
+    "sofa",
+    "SOLD/FOR SALE sign",
+    "pumpkin"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 16%, pan left",
+   "colours": "#251b41 #907cb0 #9b5b46",
+   "narration": "buy it back at half the price.",
+   "expression": "neutral/deadpan",
+   "sfx": [],
+   "video": "Burglar"
+  }
+ ]
+}

@@ -1,0 +1,163 @@
+{
+ "name": "desk",
+ "videos": [
+  "Job Japan",
+  "Second Draw"
+ ],
+ "n_shots": 5,
+ "uses": [
+  {
+   "shot": 11,
+   "start_s": 10.03,
+   "dur_s": 3.77,
+   "on_screen": "worker sitting on desk with phone",
+   "setting": "small room",
+   "light": "flat + beam",
+   "props": [
+    "desk",
+    "clock"
+   ],
+   "effects": [
+    "sunlight beam"
+   ],
+   "foreground": "-",
+   "camera": "pull-out 76%, pan left, tilt up",
+   "colours": "#719e91 #d4c144 #d5c345",
+   "narration": "clock and a guy with his feet up, scrolling on phone like he's vacation. Your new",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 11.63,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 12.8,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Job Japan"
+  },
+  {
+   "shot": 19,
+   "start_s": 25.6,
+   "dur_s": 3.1,
+   "on_screen": "worker standing; colleagues at desks",
+   "setting": "open office",
+   "light": "bright",
+   "props": [
+    "desk",
+    "plant",
+    "tablet"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 86%, pan right, tilt down",
+   "colours": "#e2e4ea #1552df #805c5b",
+   "narration": "your old desk already has someone else's family photos on it. Every",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 26.62,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Job Japan"
+  },
+  {
+   "shot": 22,
+   "start_s": 33.4,
+   "dur_s": 3.1,
+   "on_screen": "worker in office chair, feet up",
+   "setting": "small room",
+   "light": "flat",
+   "props": [
+    "desk",
+    "office chair"
+   ],
+   "effects": [
+    "sunbeam"
+   ],
+   "foreground": "desk close",
+   "camera": "pull-out 39%, pan right, tilt up",
+   "colours": "#9b9b43 #72656f #2d423e",
+   "narration": "Still, the guy in corner has been doing this for three years and looks happier",
+   "expression": "happy/grin",
+   "sfx": [
+    {
+     "t": 35.68,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 36.44,
+     "kind": "hit/pop",
+     "sounds_like": "a whoosh sound effect",
+     "sure": false,
+     "on_cut": true
+    }
+   ],
+   "video": "Job Japan"
+  },
+  {
+   "shot": 26,
+   "start_s": 42.6,
+   "dur_s": 1.83,
+   "on_screen": "worker in doorway",
+   "setting": "small room",
+   "light": "flat",
+   "props": [
+    "desk",
+    "boxes"
+   ],
+   "effects": [],
+   "foreground": "desk close",
+   "camera": "push-in 22%, pan left, tilt up",
+   "colours": "#90b0e4 #9cb8e7 #4669af",
+   "narration": "Then, one Monday, you walk in, and",
+   "expression": "neutral/deadpan",
+   "sfx": [],
+   "video": "Job Japan"
+  },
+  {
+   "shot": 27,
+   "start_s": 51.5,
+   "dur_s": 1.8,
+   "on_screen": "-",
+   "setting": "telegraph office night",
+   "light": "dark blue",
+   "props": [
+    "desk",
+    "telegraph"
+   ],
+   "effects": [
+    "moonlight"
+   ],
+   "foreground": "-",
+   "camera": "push-in 7%",
+   "colours": "#0a1240 #132b84 #7984ba",
+   "narration": "decides anything, he just waits for",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 53.19,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Second Draw"
+  }
+ ]
+}

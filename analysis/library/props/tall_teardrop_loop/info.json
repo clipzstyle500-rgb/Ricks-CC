@@ -1,0 +1,28 @@
+{
+ "name": "tall teardrop loop",
+ "videos": [
+  "Roller Coasters"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 25,
+   "start_s": 52.4,
+   "dur_s": 4.33,
+   "on_screen": "-",
+   "setting": "coaster",
+   "light": "day",
+   "props": [
+    "tall teardrop loop"
+   ],
+   "effects": [],
+   "foreground": "track close",
+   "camera": "push-in 118%, pan left, tilt down",
+   "colours": "#3874d1 #436553 #393a3d",
+   "narration": "hammer made the bottom gentle, and rival's squeeze moved hairpin up top, where cart",
+   "expression": "-",
+   "sfx": [],
+   "video": "Roller Coasters"
+  }
+ ]
+}

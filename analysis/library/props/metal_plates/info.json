@@ -1,0 +1,32 @@
+{
+ "name": "metal plates",
+ "videos": [
+  "Brain"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 4,
+   "start_s": 10.7,
+   "dur_s": 1.03,
+   "on_screen": "hands holding steel balls",
+   "setting": "top-down macro over spiral rug",
+   "light": "top light",
+   "props": [
+    "steel balls",
+    "metal plates"
+   ],
+   "effects": [
+    "depth blur",
+    "dark edges"
+   ],
+   "foreground": "hand/arm close to lens",
+   "camera": "near still (slow drift)",
+   "colours": "#11090d #c49d6e #c5a073",
+   "narration": "let yourself drift off.",
+   "expression": "neutral/deadpan",
+   "sfx": [],
+   "video": "Brain"
+  }
+ ]
+}

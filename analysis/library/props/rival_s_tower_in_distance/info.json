@@ -1,0 +1,57 @@
+{
+ "name": "rival's tower in distance",
+ "videos": [
+  "Roller Coasters"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 27,
+   "start_s": 58.93,
+   "dur_s": 2.77,
+   "on_screen": "-",
+   "setting": "countryside",
+   "light": "day haze",
+   "props": [
+    "rival's tower in distance"
+   ],
+   "effects": [],
+   "foreground": "grass",
+   "camera": "push-in 147%, pan right, tilt up",
+   "colours": "#b9c8e5 #97a9ac #607c64",
+   "narration": "without a scratch, just as the rival's cart hits bottom",
+   "expression": "-",
+   "sfx": [
+    {
+     "t": 59.55,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 59.99,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 61.24,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 61.44,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Roller Coasters"
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "name": "coffee mug",
+ "videos": [
+  "Job Japan"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 17,
+   "start_s": 21.43,
+   "dur_s": 3.07,
+   "on_screen": "workers at desks; colleague (glasses, purple)",
+   "setting": "open office",
+   "light": "bright office",
+   "props": [
+    "coffee mug"
+   ],
+   "effects": [],
+   "foreground": "mug foreground",
+   "camera": "push-in 374%, pan left",
+   "colours": "#dee0e8 #164fdc #1a55e0",
+   "narration": "Then, your co -workers start staring when you walk past.",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 23.16,
+     "kind": "hit/pop",
+     "sounds_like": "a short beep",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Job Japan"
+  }
+ ]
+}

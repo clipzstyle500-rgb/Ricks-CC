@@ -1,0 +1,100 @@
+{
+ "id": "brain_inventor",
+ "video": "Brain",
+ "role": "old inventor (1800s)",
+ "hair": "grey, combed back cap",
+ "head": "standard",
+ "eyes": "one closed wink",
+ "brows": "thick dark",
+ "mouth": "smirk",
+ "extras": "none",
+ "dress": "black suit jacket with lapels, white shirt, black bow tie",
+ "colours": [
+  "#1e1e24 black suit",
+  "#f0f0ec white shirt",
+  "#a8a8a4 grey hair"
+ ],
+ "body": "standard, sits on stool in a lab",
+ "expr": [
+  "wink",
+  "smug"
+ ],
+ "actions": [
+  "sits",
+  "winks to camera"
+ ],
+ "fx": [
+  "warm lab light, gramophone in background"
+ ],
+ "video_title": "Your Brain's Secret Idea Zone",
+ "head_shared": "white ball head, wider than tall (about 1.1:1), thick dark outline (~3.5% of head width), soft lilac shade on the side away from the light, no nose, no ears",
+ "eyes_shared": "two small solid black ovals, set at mid-head, close together; half-lid (flat top line) for deadpan/smug; big white circles with a black dot for shock; upturned arcs for happy; flat lines for closed",
+ "mouth_shared": "small short line by default; smirk = one-side curve; grin = wide white teeth grid with black lines; shock = small black O; anger = teeth grid with brows down",
+ "body_shared": "soft bean/pill torso (narrow at shoulders, wider at hip), clothes painted on the torso, thin black stick arms with an elbow bend, black ball hands, thin black legs, small black oval shoes",
+ "n_shots": 1,
+ "screen_time_s": 2.8,
+ "shots": [
+  {
+   "shot": 9,
+   "start_s": 21.2,
+   "dur_s": 2.8,
+   "on_screen": "inventor (bow tie, black suit) winks",
+   "setting": "Menlo Park lab (shelves, organ pipes)",
+   "light": "hanging lamps",
+   "props": [
+    "phonograph horn",
+    "bottles",
+    "stools with balls+plates"
+   ],
+   "effects": [
+    "warm haze"
+   ],
+   "foreground": "-",
+   "camera": "pull-out 28%",
+   "colours": "#251006 #613619 #e2b079",
+   "narration": "Thomas Edison was rumored to do it on purpose. That's because right before",
+   "expression": "smug/side-eye",
+   "sfx": [
+    {
+     "t": 23.79,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": true
+    }
+   ]
+  }
+ ],
+ "props_seen": [
+  "bottles",
+  "phonograph horn",
+  "stools with balls+plates"
+ ],
+ "effects_seen": [
+  "warm haze"
+ ],
+ "camera_moves": [
+  "shot 9: pull-out 28%"
+ ],
+ "sounds": [
+  "9@23.79s hit/pop (a notification chime)"
+ ],
+ "music": {
+  "present_pct": 100.0,
+  "style": [
+   "tense suspense music",
+   "chillhop"
+  ],
+  "mood": [
+   "tense music",
+   "dreamy music"
+  ],
+  "plays": [
+   [
+    0.0,
+    39.0
+   ]
+  ],
+  "stops": []
+ }
+}

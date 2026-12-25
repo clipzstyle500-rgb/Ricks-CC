@@ -1,0 +1,71 @@
+{
+ "name": "telegraph key",
+ "videos": [
+  "Second Draw"
+ ],
+ "n_shots": 3,
+ "uses": [
+  {
+   "shot": 23,
+   "start_s": 44.6,
+   "dur_s": 2.83,
+   "on_screen": "telegraph operator (green visor); men seen in round windows",
+   "setting": "telegraph office",
+   "light": "warm",
+   "props": [
+    "telegraph key",
+    "lamp",
+    "kettle"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 47%, pan left, tilt up",
+   "colours": "#382c34 #7d6985 #dec0a4",
+   "narration": "But when you went for your gun, had to decide the exact",
+   "expression": "",
+   "sfx": [],
+   "video": "Second Draw"
+  },
+  {
+   "shot": 24,
+   "start_s": 47.43,
+   "dur_s": 1.07,
+   "on_screen": "operator smug tapping",
+   "setting": "telegraph office",
+   "light": "warm",
+   "props": [
+    "telegraph key",
+    "telegram paper"
+   ],
+   "effects": [
+    "spark from key"
+   ],
+   "foreground": "desk close",
+   "camera": "push-in 6%",
+   "colours": "#343234 #8e675e #cdc6c2",
+   "narration": "exact moment to draw, and",
+   "expression": "",
+   "sfx": [],
+   "video": "Second Draw"
+  },
+  {
+   "shot": 28,
+   "start_s": 53.3,
+   "dur_s": 0.8,
+   "on_screen": "-",
+   "setting": "telegraph office night",
+   "light": "dark blue",
+   "props": [
+    "telegraph key"
+   ],
+   "effects": [],
+   "foreground": "desk",
+   "camera": "push-in 30%",
+   "colours": "#121e50 #4960a6 #9896c1",
+   "narration": "for your hand to twitch",
+   "expression": "",
+   "sfx": [],
+   "video": "Second Draw"
+  }
+ ]
+}

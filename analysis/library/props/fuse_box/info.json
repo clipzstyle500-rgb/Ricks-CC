@@ -1,0 +1,88 @@
+{
+ "name": "fuse box",
+ "videos": [
+  "Job Japan"
+ ],
+ "n_shots": 2,
+ "uses": [
+  {
+   "shot": 31,
+   "start_s": 49.6,
+   "dur_s": 0.8,
+   "on_screen": "-",
+   "setting": "corridor night",
+   "light": "blue night + warm lamp",
+   "props": [
+    "fire alarm",
+    "fuse box",
+    "bench"
+   ],
+   "effects": [
+    "lamp glow"
+   ],
+   "foreground": "-",
+   "camera": "push-in 19%, pan left",
+   "colours": "#0c25a7 #5a5ca3 #b7959e",
+   "narration": "law",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 49.66,
+     "kind": "hit/pop",
+     "sounds_like": "a bass note",
+     "sure": false,
+     "on_cut": true
+    },
+    {
+     "t": 49.88,
+     "kind": "hit/pop",
+     "sounds_like": "a sparkle chime",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Job Japan"
+  },
+  {
+   "shot": 34,
+   "start_s": 52.1,
+   "dur_s": 1.8,
+   "on_screen": "boss grinning",
+   "setting": "corridor",
+   "light": "blue + warm lamp",
+   "props": [
+    "fuse box"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 54%, pan left",
+   "colours": "#c39b93 #0e1876 #6563af",
+   "narration": "fire someone, but there's no law against making",
+   "expression": "happy/grin",
+   "sfx": [
+    {
+     "t": 52.07,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 52.39,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 53.17,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Job Japan"
+  }
+ ]
+}

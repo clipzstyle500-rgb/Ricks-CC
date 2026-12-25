@@ -1,0 +1,44 @@
+{
+ "name": "DAYS SINCE LAST CRASH sign (7)",
+ "videos": [
+  "Instinct"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 6,
+   "start_s": 9.5,
+   "dur_s": 1.73,
+   "on_screen": "-",
+   "setting": "tree by road",
+   "light": "day",
+   "props": [
+    "car",
+    "DAYS SINCE LAST CRASH sign (7)"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 47%, pan left, tilt down",
+   "colours": "#2b3625 #899f3e #8a98a4",
+   "narration": "somehow, somebody hits it every",
+   "expression": "-",
+   "sfx": [
+    {
+     "t": 10.53,
+     "kind": "hit/pop",
+     "sounds_like": "a cartoon boing",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 10.93,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Instinct"
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "name": "wooden cart box with handle",
+ "videos": [
+  "Cart"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 1,
+   "start_s": 0.0,
+   "dur_s": 1.3,
+   "on_screen": "soldier (headband, red tunic)",
+   "setting": "castle courtyard grass",
+   "light": "sunny day",
+   "props": [
+    "wooden cart box with handle"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 21%",
+   "colours": "#b0aa9d #b1ab9e #554d4c",
+   "narration": "He drilled 82 holes",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 0.16,
+     "kind": "click/tick",
+     "sounds_like": "a swipe sound",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 0.46,
+     "kind": "click/tick",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Cart"
+  }
+ ]
+}

@@ -1,0 +1,200 @@
+{
+ "id": "cash_customer",
+ "video": "Cashiers",
+ "role": "fisherman customer",
+ "hair": "hidden by green bucket hat with fishing lures",
+ "head": "standard",
+ "eyes": "half-lid",
+ "brows": "thick",
+ "mouth": "big brown mustache, open",
+ "extras": "mustache, bucket hat with lures, tackle box",
+ "dress": "yellow rain jacket",
+ "colours": [
+  "#e8c020 yellow",
+  "#5a6a30 olive hat",
+  "#6a4a30 mustache"
+ ],
+ "body": "standard",
+ "expr": [
+  "deadpan",
+  "talking"
+ ],
+ "actions": [
+  "buys tickets",
+  "walks in with tackle box"
+ ],
+ "fx": [],
+ "video_title": "Why Cashiers Keep Winning The Lottery",
+ "head_shared": "white ball head, wider than tall (about 1.1:1), thick dark outline (~3.5% of head width), soft lilac shade on the side away from the light, no nose, no ears",
+ "eyes_shared": "two small solid black ovals, set at mid-head, close together; half-lid (flat top line) for deadpan/smug; big white circles with a black dot for shock; upturned arcs for happy; flat lines for closed",
+ "mouth_shared": "small short line by default; smirk = one-side curve; grin = wide white teeth grid with black lines; shock = small black O; anger = teeth grid with brows down",
+ "body_shared": "soft bean/pill torso (narrow at shoulders, wider at hip), clothes painted on the torso, thin black stick arms with an elbow bend, black ball hands, thin black legs, small black oval shoes",
+ "n_shots": 4,
+ "screen_time_s": 17.9,
+ "shots": [
+  {
+   "shot": 5,
+   "start_s": 6.0,
+   "dur_s": 4.6,
+   "on_screen": "customer (bucket hat with lures, mustache)",
+   "setting": "counter",
+   "light": "warm",
+   "props": [
+    "card reader"
+   ],
+   "effects": [
+    "depth blur"
+   ],
+   "foreground": "Kyle shoulder foreground",
+   "camera": "push-in 15%",
+   "colours": "#dac4a7 #878366 #492923",
+   "narration": "guy just shrugs, says, story of my life, and walks out. The second the door closes,",
+   "expression": "angry/determined",
+   "sfx": [
+    {
+     "t": 6.14,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 10.24,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 10.48,
+     "kind": "whoosh/riser",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 17,
+   "start_s": 32.6,
+   "dur_s": 11.13,
+   "on_screen": "Kyle in brown suit cheering in chair; customer in hat at door",
+   "setting": "winners wall",
+   "light": "bright yellow",
+   "props": [
+    "waiting chairs"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 15%, tilt down",
+   "colours": "#d2d3db #deb929 #53555d",
+   "narration": "So, he waits. Five minutes go by, then ten, until finally, a door opens behind him. In walks the guy from store, except now he's wearing suit with badge on his belt, followed by two police officers.",
+   "expression": "happy/grin",
+   "sfx": [
+    {
+     "t": 32.62,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 34.81,
+     "kind": "click/tick",
+     "sounds_like": "a punch impact",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 38.69,
+     "kind": "hit/pop",
+     "sounds_like": "a short beep",
+     "sure": true,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 24,
+   "start_s": 54.9,
+   "dur_s": 0.9,
+   "on_screen": "customer in hat with tackle box",
+   "setting": "shop exterior night",
+   "light": "blue night",
+   "props": [
+    "tackle box"
+   ],
+   "effects": [
+    "neon glow"
+   ],
+   "foreground": "-",
+   "camera": "pull-out 39%, pan left",
+   "colours": "#101e71 #2d5eae #d5ccc2",
+   "narration": "agents into stores",
+   "expression": "neutral/deadpan",
+   "sfx": []
+  },
+  {
+   "shot": 25,
+   "start_s": 55.8,
+   "dur_s": 1.3,
+   "on_screen": "trainee clerk (red polo); customer back",
+   "setting": "lottery shop counter",
+   "light": "warm",
+   "props": [
+    "register",
+    "scanner"
+   ],
+   "effects": [],
+   "foreground": "customer hat foreground",
+   "camera": "pull-out 7%",
+   "colours": "#9c7a2e #dcba8d #d8b68f",
+   "narration": "pretending to be regular customers.",
+   "expression": "happy/grin",
+   "sfx": []
+  }
+ ],
+ "props_seen": [
+  "card reader",
+  "register",
+  "scanner",
+  "tackle box",
+  "waiting chairs"
+ ],
+ "effects_seen": [
+  "depth blur",
+  "neon glow"
+ ],
+ "camera_moves": [
+  "shot 5: push-in 15%",
+  "shot 17: pull-out 15%, tilt down",
+  "shot 24: pull-out 39%, pan left",
+  "shot 25: pull-out 7%"
+ ],
+ "sounds": [
+  "5@6.14s hit/pop (a notification chime)",
+  "5@10.24s hit/pop (a video game coin sound)",
+  "5@10.48s whoosh/riser (a video game coin sound)",
+  "17@32.62s hit/pop (a notification chime)",
+  "17@34.81s click/tick (a punch impact)",
+  "17@38.69s hit/pop (a short beep)"
+ ],
+ "music": {
+  "present_pct": 96.4,
+  "style": [
+   "tense suspense music",
+   "phonk"
+  ],
+  "mood": [
+   "tense music",
+   "aggressive music"
+  ],
+  "plays": [
+   [
+    0.0,
+    57.0
+   ]
+  ],
+  "stops": []
+ }
+}

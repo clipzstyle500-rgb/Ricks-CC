@@ -1,0 +1,58 @@
+{
+ "name": "crane",
+ "videos": [
+  "Railroads",
+  "Roller Coasters"
+ ],
+ "n_shots": 2,
+ "uses": [
+  {
+   "shot": 14,
+   "start_s": 24.2,
+   "dur_s": 2.4,
+   "on_screen": "tycoon; crane; workers",
+   "setting": "trestle",
+   "light": "day",
+   "props": [
+    "crane",
+    "bunting flags"
+   ],
+   "effects": [],
+   "foreground": "rails",
+   "camera": "pull-out 11%, pan left",
+   "colours": "#4581da #684443 #32283f",
+   "narration": "perfectly smooth, and finishes first. Their trains glide",
+   "expression": "neutral/deadpan",
+   "sfx": [],
+   "video": "Railroads"
+  },
+  {
+   "shot": 4,
+   "start_s": 7.0,
+   "dur_s": 3.0,
+   "on_screen": "rival engineer (beige jacket) with blueprint easel",
+   "setting": "park",
+   "light": "day",
+   "props": [
+    "easel blueprint",
+    "crane"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 57%, tilt up",
+   "colours": "#386fce #826443 #bfc3d0",
+   "narration": "So of course his rival copies it bolt for bolt. But the",
+   "expression": "smug/side-eye",
+   "sfx": [
+    {
+     "t": 8.76,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Roller Coasters"
+  }
+ ]
+}

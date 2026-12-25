@@ -1,0 +1,87 @@
+{
+ "name": "coaster car",
+ "videos": [
+  "Roller Coasters"
+ ],
+ "n_shots": 2,
+ "uses": [
+  {
+   "shot": 5,
+   "start_s": 10.0,
+   "dur_s": 3.6,
+   "on_screen": "engineer far; train car",
+   "setting": "coaster platform",
+   "light": "night",
+   "props": [
+    "coaster car",
+    "sledgehammer"
+   ],
+   "effects": [],
+   "foreground": "railing",
+   "camera": "push-in 82%",
+   "colours": "#171927 #10101b #7c788b",
+   "narration": "the night before opening, his test dummy comes back crushed like a soda can.",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 12.03,
+     "kind": "click/tick",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 12.48,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 13.15,
+     "kind": "click/tick",
+     "sounds_like": "a punch impact",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Roller Coasters"
+  },
+  {
+   "shot": 28,
+   "start_s": 61.7,
+   "dur_s": 1.47,
+   "on_screen": "engineer's head (back) in car",
+   "setting": "field",
+   "light": "day",
+   "props": [
+    "coaster car"
+   ],
+   "effects": [
+    "explosion cloud"
+   ],
+   "foreground": "engineer head and car foreground",
+   "camera": "pull-out 30%",
+   "colours": "#a8b3d6 #708cca #d5c9ce",
+   "narration": "bottom of that perfect circle.",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 62.03,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 62.23,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Roller Coasters"
+  }
+ ]
+}

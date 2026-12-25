@@ -1,0 +1,70 @@
+{
+ "name": "holster",
+ "videos": [
+  "Second Draw"
+ ],
+ "n_shots": 3,
+ "uses": [
+  {
+   "shot": 6,
+   "start_s": 8.43,
+   "dur_s": 1.2,
+   "on_screen": "cowboy waist with holster",
+   "setting": "street close",
+   "light": "day",
+   "props": [
+    "holster",
+    "belt buckle"
+   ],
+   "effects": [],
+   "foreground": "holster close",
+   "camera": "pull-out 24%, tilt down",
+   "colours": "#5f4b54 #c5a990 #3ba4ce",
+   "narration": "His hands are at his sides,",
+   "expression": "",
+   "sfx": [],
+   "video": "Second Draw"
+  },
+  {
+   "shot": 7,
+   "start_s": 9.63,
+   "dur_s": 4.87,
+   "on_screen": "sheriff-like cowboy (white hat, mustache, straw in mouth)",
+   "setting": "street",
+   "light": "day",
+   "props": [
+    "holster"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 31%, pan left, tilt down",
+   "colours": "#2889f8 #cbaf96 #5f4452",
+   "narration": "he hasn't even looked at his gun, and just nods you says, you. So grab for your gun",
+   "expression": "",
+   "sfx": [],
+   "video": "Second Draw"
+  },
+  {
+   "shot": 8,
+   "start_s": 14.5,
+   "dur_s": 0.5,
+   "on_screen": "gunslinger's hand drawing",
+   "setting": "street",
+   "light": "day",
+   "props": [
+    "holster",
+    "gun"
+   ],
+   "effects": [
+    "flame streaks"
+   ],
+   "foreground": "hand close",
+   "camera": "near still (slow drift)",
+   "colours": "#bea991 #473740 #e64741",
+   "narration": "gun faster than",
+   "expression": "",
+   "sfx": [],
+   "video": "Second Draw"
+  }
+ ]
+}

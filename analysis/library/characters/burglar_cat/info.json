@@ -1,0 +1,147 @@
+{
+ "id": "burglar_cat",
+ "video": "Burglar",
+ "role": "orange cat (pet)",
+ "hair": "orange tabby stripes",
+ "head": "round cat head, big green eyes",
+ "eyes": "big round green with pupils; half-closed smug",
+ "brows": "none",
+ "mouth": "small w",
+ "extras": "none",
+ "dress": "none",
+ "colours": [
+  "#e8913a orange",
+  "#ffffff white chest"
+ ],
+ "body": "sitting cat",
+ "expr": [
+  "curious",
+  "smug eyes closed"
+ ],
+ "actions": [
+  "sits on sofa next to burglar"
+ ],
+ "fx": [],
+ "video_title": "The Burglar Who Only Moved Furniture",
+ "head_shared": "white ball head, wider than tall (about 1.1:1), thick dark outline (~3.5% of head width), soft lilac shade on the side away from the light, no nose, no ears",
+ "eyes_shared": "two small solid black ovals, set at mid-head, close together; half-lid (flat top line) for deadpan/smug; big white circles with a black dot for shock; upturned arcs for happy; flat lines for closed",
+ "mouth_shared": "small short line by default; smirk = one-side curve; grin = wide white teeth grid with black lines; shock = small black O; anger = teeth grid with brows down",
+ "body_shared": "soft bean/pill torso (narrow at shoulders, wider at hip), clothes painted on the torso, thin black stick arms with an elbow bend, black ball hands, thin black legs, small black oval shoes",
+ "n_shots": 3,
+ "screen_time_s": 5.8,
+ "shots": [
+  {
+   "shot": 5,
+   "start_s": 5.7,
+   "dur_s": 3.3,
+   "on_screen": "homeowner man (glasses, teal) on sofa; orange cat",
+   "setting": "living room day",
+   "light": "warm day",
+   "props": [
+    "red sofa",
+    "table lamp",
+    "side table",
+    "framed photo"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 88%, pan right, tilt up",
+   "colours": "#c5b7c1 #613336 #dd902d",
+   "narration": "first night, nobody notices, because who measures their couch? But by the",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 6.33,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": true,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 22,
+   "start_s": 52.03,
+   "dur_s": 0.97,
+   "on_screen": "burglar, man, woman with cat",
+   "setting": "front lawn",
+   "light": "day",
+   "props": [
+    "SOLD sign"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 184%, pan right",
+   "colours": "#c0d5da #7eb43a #ebe1e0",
+   "narration": "them that house a year earlier",
+   "expression": "happy/grin",
+   "sfx": []
+  },
+  {
+   "shot": 27,
+   "start_s": 56.8,
+   "dur_s": 1.57,
+   "on_screen": "burglar and cat on sofa",
+   "setting": "living room",
+   "light": "day",
+   "props": [
+    "sofa",
+    "SOLD/FOR SALE sign",
+    "pumpkin"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 16%, pan left",
+   "colours": "#251b41 #907cb0 #9b5b46",
+   "narration": "buy it back at half the price.",
+   "expression": "neutral/deadpan",
+   "sfx": []
+  }
+ ],
+ "props_seen": [
+  "SOLD sign",
+  "SOLD/FOR SALE sign",
+  "framed photo",
+  "pumpkin",
+  "red sofa",
+  "side table",
+  "sofa",
+  "table lamp"
+ ],
+ "effects_seen": [],
+ "camera_moves": [
+  "shot 5: push-in 88%, pan right, tilt up",
+  "shot 22: push-in 184%, pan right",
+  "shot 27: push-in 16%, pan left"
+ ],
+ "sounds": [
+  "5@6.33s hit/pop (a video game coin sound)"
+ ],
+ "music": {
+  "present_pct": 94.7,
+  "style": [
+   "tense suspense music",
+   "phonk"
+  ],
+  "mood": [
+   "tense music",
+   "inspiring music"
+  ],
+  "plays": [
+   [
+    0.0,
+    18.0
+   ],
+   [
+    20.0,
+    58.0
+   ]
+  ],
+  "stops": [
+   [
+    18.0,
+    20.0
+   ]
+  ]
+ }
+}
