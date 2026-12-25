@@ -143,3 +143,4 @@ How to use this file:
 | KEEP the v4 test (user: "Great all", 2026-12-24): real Sketchfab phone in the hand, characters always moving (walk-in, hop, bounce, pace), expressions only during narration, camera moving every frame. Build every other scene the same way, with real Sketchfab props for realism. |
 
 - NOTE (turn test, 2026-12-25): a blink keeps the OLD mouth and pose; the new expression and pose arrive together right after the blink. The first test showed a one-frame smile inside the blink (fixed). Character close shots use head = 0.50 of frame width (rule 27); the first turn test at 0.10 was too far (redone).
+- NOTE (turn test 25/100): user wants FULL 360 turn incl. back of head, plus breathing, walk, run, jump, swim, other actions. Rig = analysis/library/ricks_rig.py. Hair must wrap the head smoothly by angle (no sudden block). Swim: head + shoulders above water, never only the hat.

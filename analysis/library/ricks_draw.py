@@ -7,6 +7,7 @@ draw(spec, view='front'|'34', expr='deadpan'|...) -> RGBA image.   Own character
 """
 import math
 import numpy as np
+import cv2
 from PIL import Image, ImageDraw, ImageFilter
 
 SS = 3                     # supersample
@@ -61,7 +62,8 @@ class Canvas:
         bb = m.getbbox()
         if not bb: return
         pad = ol + 2; bx = (max(0, bb[0] - pad), max(0, bb[1] - pad), min(s.W, bb[2] + pad), min(s.H, bb[3] + pad))
-        mc = m.crop(bx); big = mc.filter(ImageFilter.MaxFilter(2 * (ol // 2) + 1))
+        mc = m.crop(bx); k_ = 2 * (ol // 2) + 1
+        big = Image.fromarray(cv2.dilate(np.array(mc), np.ones((k_, k_), np.uint8)))
         e = np.clip(np.array(big, np.int16) - np.array(mc, np.int16), 0, 255).astype(np.uint8)
         lay = Image.new('RGBA', mc.size, K + (0,)); lay.putalpha(Image.fromarray(e)); s.im.alpha_composite(lay, dest=(bx[0], bx[1]))
 
@@ -118,7 +120,7 @@ def limb(dr, pts, w):
 # ---------------- clothes ----------------
 def clothes(cv, m, sp, cx, y0, w, h, view):
     D = cv.D; ol = cv.ol; main = sp['main']; sec = sp.get('sec', (240, 238, 232)); acc = sp.get('accent', (230, 190, 60))
-    top = sp.get('top', 'plain'); dr = cv.d(); sx = 0.1 * D * tk(view)      # 3/4: front details shift toward the turn side
+    top = sp.get('top', 'plain'); dr = cv.d(); sx = sp.get('_sx', 0.1 * D * tk(view))      # 3/4: front details shift toward the turn side
     bb = m.getbbox(); lw = max(2, int(ol * 0.55))
 
     def sub(fn, col, shade=0.2, outline=True):
@@ -316,7 +318,11 @@ def face(cv, sp, X, Y, D, view, expr):
     look = e.get('look', 0) * 0.02 * D
     for s_ in (-1, 1):
         ex = X + fx + s_ * gap * (sq if s_ < 0 else 1) ; ew, eh = 0.075 * D * (sq if s_ < 0 else 1), 0.06 * D
-        kind = e['eyes']; dr = real if 'eyes' in P else NULL
+        hid = False
+        if '_ang' in sp:                                   # rig: features sit on the ball, slide round it and hide past the edge
+            lon = math.radians(sp['_ang'] + s_ * 19); ex = X + 0.47 * D * math.sin(lon); c_l = math.cos(lon)
+            hid = c_l < 0.12; ew = ew * max(0.35, c_l) ** 0.6
+        kind = e['eyes']; dr = real if ('eyes' in P and not hid) else NULL
         if sp.get('sunglasses'):
             dr.rounded_rectangle([ex - 0.1 * D, ey - 0.06 * D, ex + 0.1 * D, ey + 0.06 * D], int(0.04 * D), fill=(20, 20, 26, 255), outline=K + (255,), width=ol // 2)
             dr.line([(ex - 0.05 * D, ey - 0.03 * D), (ex - 0.0 * D, ey - 0.04 * D)], fill=(120, 120, 140, 255), width=ol // 3)
@@ -398,7 +404,7 @@ def face(cv, sp, X, Y, D, view, expr):
             r = 0.1 * D; dr.ellipse([ex - r, ey - r, ex + r, ey + r], outline=K + (255,), width=int(ol * 0.6))
             if s_ < 0: dr.line([(ex + r, ey), (ex + 2 * gap - r, ey)], fill=K + (255,), width=int(ol * 0.5))
         # brows: thick tapered stroke, inner ends down when angry
-        dr = real if 'brows' in P else NULL
+        dr = real if ('brows' in P and not hid) else NULL
         by = ey - 0.13 * D - e.get('brow', 0) * D - (0.04 * D if (e.get('one_up') and s_ > 0) else 0)
         inner = e.get('tilt', 0) * 0.04 * D; bw = 0.085 * D
         x_in, x_out = ex - s_ * bw, ex + s_ * bw
@@ -407,6 +413,9 @@ def face(cv, sp, X, Y, D, view, expr):
         for p in (pts[0], pts[-1]): r_ = 0.02 * D; dr.ellipse([p[0] - r_, p[1] - r_, p[0] + r_, p[1] + r_], fill=sp.get('brow_col', K) + (255,))
     dr = real if 'mouth' in P else NULL
     my = Y + 0.76 * D - D / 2; mx = X + fx * 1.1
+    if '_ang' in sp:
+        mx = X + 0.43 * D * math.sin(math.radians(sp['_ang']))
+        if math.cos(math.radians(sp['_ang'])) < 0.2: dr = NULL
     if sp.get('mustache'):
         mc = sp.get('must_col', (60, 40, 30)); my_ = my - 0.03 * D
         for s_ in (-1, 1):
@@ -485,6 +494,15 @@ def hair(cv, sp, X, Y, D, view):
             ImageDraw.Draw(hm).ellipse([X - 0.3 * D + fx, top - 0.16 * D, X + 0.22 * D + fx, top + 0.18 * D], fill=255)
         if kind == 'bun':
             ImageDraw.Draw(hm).ellipse([X - 0.15 * D, top - 0.26 * D, X + 0.15 * D, top + 0.04 * D], fill=255)
+        if sp.get('_ang', 0) > 15:                         # rig: hair covers the part of the ball more than ~105 deg from the face direction
+            hb_ = (int(X - R), int(top - 0.03 * D), int(X + R) + 1, int(Y + 0.3 * D))
+            yy_, xx_ = np.mgrid[hb_[1]:hb_[3], hb_[0]:hb_[2]].astype(np.float32)
+            ys = np.clip((yy_ - Y) / R, -0.999, 0.999); rr = np.sqrt(1 - ys ** 2); xs = (xx_ - X) / R
+            inside = np.abs(xs) <= rr; lon = np.degrees(np.arcsin(np.clip(xs / rr, -1, 1)))
+            dist = np.abs(lon - sp['_ang'])
+            thr = 100 + 45 * np.clip(ys / 0.6, 0, 1) ** 1.5           # hairline curves back toward the nape
+            m_ = np.where(inside & (dist > thr), 255, 0).astype(np.uint8)
+            arr = np.array(hm); arr[hb_[1]:hb_[3], hb_[0]:hb_[2]] = np.maximum(arr[hb_[1]:hb_[3], hb_[0]:hb_[2]], m_); hm = Image.fromarray(arr)
         cv.fill(hm, col, shade=0.3, hi=0.08)
         if kind == 'bun' and sp.get('bun_sticks', True):
             for dx_ in (-0.02, 0.03): dr.line([(X + dx_ * D - 0.2 * D, top - 0.2 * D), (X + dx_ * D + 0.2 * D, top - 0.02 * D)], fill=(214, 170, 70, 255), width=int(0.022 * D))
@@ -493,7 +511,7 @@ def hair(cv, sp, X, Y, D, view):
             x = X - 0.3 * D + k_ * 0.15 * D + fx
             sd.arc([x - 0.2 * D, top + 0.04 * D, x + 0.2 * D, top + 0.5 * D], 200, 250, fill=dk(col, 0.7) + (255,), width=max(2, ol // 3))
         sd.arc([X - 0.3 * D, top + 0.06 * D, X + 0.1 * D, top + 0.34 * D], 200, 260, fill=mix(col, (255, 255, 255), 0.45) + (255,), width=max(2, ol // 2))   # gloss
-        inner = hm.filter(ImageFilter.MinFilter(2 * (ol // 2) + 1))
+        k_ = 2 * (ol // 2) + 1; inner = Image.fromarray(cv2.erode(np.array(hm), np.ones((k_, k_), np.uint8)))
         sl.putalpha(Image.fromarray(np.minimum(np.array(sl.getchannel('A')), np.array(inner)))); cv.im.alpha_composite(sl); dr = cv.d()
         if kind == 'cowlick':
             dr.arc([X + 0.0 * D + fx, top - 0.18 * D, X + 0.2 * D + fx, top + 0.06 * D], 150, 360, fill=K + (255,), width=int(0.07 * D))
