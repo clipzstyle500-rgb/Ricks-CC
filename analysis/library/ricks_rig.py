@@ -8,6 +8,7 @@ draw_rig(spec, ang, pose_dict, expr) -> RGBA image of fixed size, ground at 0.93
 """
 import math
 import numpy as np
+import cv2
 from PIL import Image, ImageDraw, ImageFilter
 import ricks_draw as RD
 from ricks_draw import K, SS
@@ -19,6 +20,8 @@ def _proj(X, D, ca, sa, u, f): return X + (u * ca + f * sa) * D, -u * sa + f * c
 
 
 def default_arm(s):  return [(s * 0.21, 0.38, 0.0), (s * 0.24, 0.78, 0.0)]          # elbow, hand (from shoulder)
+PHONE_ARM = [(0.42, -0.02, 0.06), (0.36, -0.5, 0.12)]                                 # hand at the ear (right side)
+THUMB_ARM = [(0.32, 0.12, 0.1), (0.36, -0.28, 0.14)]                                # fist raised by the shoulder
 def default_leg(s):  return [(s * 0.01, 0.5, 0.0), (s * 0.02, 1.0, 0.0)]             # knee, foot (from hip)
 
 
@@ -63,7 +66,12 @@ def draw_rig(sp, ang=0.0, P=None, expr='deadpan', size=(600, 1000), vol=True):
         el, hd = arms.get(s, default_arm(s)); su = s * tw / D * 0.36
         x0, _ = _proj(X, D, ca, sa, su, 0); ex, _ = _proj(X, D, ca, sa, su + el[0], el[2]); hx, _ = _proj(X, D, ca, sa, su + hd[0], hd[2])
         pts = [(x0, sh_y), (ex, sh_y + el[1] * D), (hx, sh_y + hd[1] * D)]
-        RD.limb(up.d(), pts, lw * 0.9); r = 0.065 * D; up.d().ellipse([hx - r, pts[2][1] - r, hx + r, pts[2][1] + r], fill=K + (255,))
+        RD.limb(up.d(), pts, lw * 0.9); r = 0.065 * D
+        if P.get('hold') == 'phone' and s == P.get('hold_side', 1):        # phone at the ear, behind the hand (a real 3D phone is laid over it in Blender)
+            pw, ph_ = 0.075 * D, 0.16 * D; cx_, cy_ = hx + s * 0.02 * D, pts[2][1] - 0.06 * D
+            up.d().rounded_rectangle([cx_ - pw, cy_ - ph_, cx_ + pw, cy_ + ph_], int(0.025 * D), fill=(24, 24, 28, 255), outline=K + (255,), width=max(2, int(up.ol // 2)))
+            up.d().rectangle([cx_ - pw * 0.72, cy_ - ph_ * 0.82, cx_ + pw * 0.72, cy_ + ph_ * 0.82], fill=(70, 150, 230, 255))
+        up.d().ellipse([hx - r, pts[2][1] - r, hx + r, pts[2][1] + r], fill=K + (255,))
         return pts
 
     def arm_depth(s):
@@ -75,12 +83,26 @@ def draw_rig(sp, ang=0.0, P=None, expr='deadpan', size=(600, 1000), vol=True):
     m = RD.bean(up, X, ty0, tws, th, wt=sp.get('top_w', 0.72))
     up.fill(m, sp['main'], shade=0.28, light=-1)
     if ca > 0.45: RD.clothes(up, m, dict(sp, _sx=0.3 * tw * sa), X, ty0, tws, th, 'front')
+    elif sp.get('top') == 'qipao': RD.flower_print(up, m, D)
     if vol:
         RD.volume(up, m, X, ty0 + th * 0.55, tws * 0.55, th * 0.62, core=0.42, hi=0.24, rim=0.38)
         cs = Image.new('L', (up.W, up.H), 0); ImageDraw.Draw(cs).ellipse([X - 0.42 * D, ty0 - 0.12 * D, X + 0.42 * D, ty0 + 0.14 * D], fill=120)
         cs = cs.filter(ImageFilter.GaussianBlur(0.035 * D)); cs = Image.fromarray((np.array(cs, np.float32) * np.array(m, np.float32) / 255).astype(np.uint8))
         lay = Image.new('RGBA', (up.W, up.H), (30, 20, 50, 0)); lay.putalpha(cs); up.im.alpha_composite(lay)
     up.edge(m)
+    # ---- long dress skirt over the legs and the torso bottom (one-piece qipao) (A-line, sways with the steps), side slit, flower print
+    if sp.get('skirt'):
+        tws0 = tw * math.sqrt(ca * ca + (0.78 * sa) ** 2); hem = hipY + sp['skirt'] * legL * D
+        fwd = sum(legs.get(s_, default_leg(s_))[1][2] for s_ in (-1, 1)) / 2; sway, _ = _proj(X, D, ca, sa, 0, fwd * 0.5); sway -= X
+        sm_ = up.mask(); ImageDraw.Draw(sm_).polygon([(X - tws0 * 0.42, by - 0.15 * D), (X + tws0 * 0.42, by - 0.15 * D), (X + tws0 * 0.6 + sway, hem), (X - tws0 * 0.6 + sway, hem)], fill=255)
+        up.fill(sm_, sp['main'], shade=0.28, light=-1, outline=False); RD.flower_print(up, sm_, D, seed=5)
+        if vol: RD.volume(up, sm_, X, (by + hem) / 2, tws0 * 0.55, (hem - by) * 0.6, core=0.4, hi=0.18, rim=0.35)
+        up.edge(sm_)
+        mi = cv2.erode(np.array(m), np.ones((2 * up.ol + 1, 2 * up.ol + 1), np.uint8))       # hide the waist seam inside the torso: one-piece dress
+        sd_ = cv2.dilate(np.array(sm_), np.ones((2 * up.ol + 5, 2 * up.ol + 5), np.uint8)); jm = Image.fromarray(np.minimum(sd_, mi).astype(np.uint8))
+        if jm.getbbox(): up.fill(jm, sp['main'], shade=0.28, light=-1, outline=False, x0=m.getbbox()[0], x1=m.getbbox()[2]); RD.flower_print(up, jm, D, seed=5)
+        sx_ = X + tws0 * 0.38 + sway * 0.8
+        up.d().line([(sx_, hem), (sx_ - 0.02 * D, hem - (hem - by) * 0.45)], fill=K + (255,), width=max(2, int(up.ol * 0.6)))
     for s in sorted(front_arms, key=arm_depth):
         pts = arm(s); shine.append(('limb', pts)); shine.append(('hand', pts[2]))
     # head
@@ -102,7 +124,7 @@ def draw_rig(sp, ang=0.0, P=None, expr='deadpan', size=(600, 1000), vol=True):
     if vol:
         d_ = cv.d(); g = (112, 100, 116, 255); o = -0.011 * D
         for k_, v_ in shine:
-            if k_ == 'limb' and abs(lean) <= 0.1: d_.line([(x + o, y + o * 0.3) for x, y in v_], fill=g, width=max(2, int(lw * 0.22)), joint='curve')
+            if k_ == 'limb' and abs(lean) <= 0.1 and not sp.get('skirt'): d_.line([(x + o, y + o * 0.3) for x, y in v_], fill=g, width=max(2, int(lw * 0.22)), joint='curve')
             elif k_ == 'hand' and abs(lean) <= 0.1: r = 0.022 * D; d_.ellipse([v_[0] - 0.03 * D - r, v_[1] - 0.03 * D - r, v_[0] - 0.03 * D + r, v_[1] - 0.03 * D + r], fill=(150, 140, 156, 255))
             elif k_ == 'shoe': d_.ellipse([v_[0] - 0.06 * D, v_[1] - 0.025 * D, v_[0], v_[1]], fill=(110, 100, 116, 255))
     im = cv.im

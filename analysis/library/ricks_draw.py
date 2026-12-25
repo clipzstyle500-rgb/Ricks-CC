@@ -117,6 +117,25 @@ def limb(dr, pts, w):
     for p in (pts[0], pts[-1]): dr.ellipse([p[0] - w / 2, p[1] - w / 2, p[0] + w / 2, p[1] + w / 2], fill=K + (255,))
 
 
+
+def flower_print(cv, m, D, cols=((236, 196, 92), (250, 214, 220)), step=0.26, r=0.024, seed=3):
+    """Small 5-petal flowers scattered inside mask m (silk dress print)."""
+    bb = m.getbbox()
+    if not bb: return
+    lay = Image.new('RGBA', (cv.W, cv.H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay); rnd = np.random.RandomState(seed); k = 0
+    y = bb[1] + step * D * 0.4
+    while y < bb[3]:
+        x = bb[0] + (step * D * 0.5 if k % 2 else 0) + rnd.uniform(0, step * D * 0.3)
+        while x < bb[2]:
+            c = cols[(k + int(x)) % len(cols)]; rr = r * D * rnd.uniform(0.8, 1.15)
+            for i in range(5):
+                a = 2 * math.pi * i / 5 + k; px, py = x + rr * 0.9 * math.cos(a), y + rr * 0.9 * math.sin(a)
+                d.ellipse([px - rr * 0.6, py - rr * 0.6, px + rr * 0.6, py + rr * 0.6], fill=c + (235,))
+            d.ellipse([x - rr * 0.35, y - rr * 0.35, x + rr * 0.35, y + rr * 0.35], fill=(170, 40, 40, 255))
+            x += step * D
+        y += step * D * 0.85; k += 1
+    a = np.minimum(np.array(lay.getchannel('A')), np.array(m)); lay.putalpha(Image.fromarray(a)); cv.im.alpha_composite(lay)
+
 # ---------------- clothes ----------------
 def clothes(cv, m, sp, cx, y0, w, h, view):
     D = cv.D; ol = cv.ol; main = sp['main']; sec = sp.get('sec', (240, 238, 232)); acc = sp.get('accent', (230, 190, 60))
@@ -238,6 +257,13 @@ def clothes(cv, m, sp, cx, y0, w, h, view):
     if top == 'dress':
         seam((cx2, ch - 0.05 * D), (cx2, y0 + h)); buttons(cx2, [ch + i * 0.1 * D for i in range(7)], dk(main, 0.55), 0.016)
         sub(lambda d_: d_.rectangle([cx2 - 0.12 * D, y0 - 0.2 * D, cx2 + 0.12 * D, ch + 0.02 * D]), dk(main, 0.85))
+    if top == 'qipao':                    # silk qipao: flower print, mandarin collar, diagonal opening with gold frog buttons
+        flower_print(cv, m, D)
+        sub(lambda d_: d_.rounded_rectangle([cx2 - 0.15 * D, y0 - 0.06 * D, cx2 + 0.15 * D, y0 + 0.07 * D], int(0.03 * D)), dk(main, 0.8))
+        op = [(cx2 - 0.02 * D, y0 + 0.07 * D), (cx2 + 0.08 * D, y0 + 0.16 * D), (cx2 + 0.3 * D, y0 + 0.26 * D)]
+        dr.line(op, fill=acc + (255,), width=lw, joint='curve')
+        for (bx_, by_) in ((cx2 + 0.03 * D, y0 + 0.11 * D), (cx2 + 0.14 * D, y0 + 0.19 * D), (cx2 + 0.25 * D, y0 + 0.24 * D)):
+            dr.line([(bx_ - 0.045 * D, by_), (bx_ + 0.045 * D, by_)], fill=acc + (255,), width=int(lw * 1.3)); dr.ellipse([bx_ - 0.018 * D, by_ - 0.018 * D, bx_ + 0.018 * D, by_ + 0.018 * D], fill=acc + (255,), outline=K + (255,))
     if top == 'hivis':
         sub(lambda d_: d_.polygon([(cx2 - 0.5 * D, y0), (cx2 - 0.08 * D, ch + 0.1 * D), (cx2 - 0.08 * D, y0 + h), (cx2 - 0.6 * D, y0 + h)]), sec)
         sub(lambda d_: d_.polygon([(cx2 + 0.5 * D, y0), (cx2 + 0.08 * D, ch + 0.1 * D), (cx2 + 0.08 * D, y0 + h), (cx2 + 0.6 * D, y0 + h)]), sec)
@@ -316,6 +342,16 @@ def face(cv, sp, X, Y, D, view, expr):
     ey = Y + 0.52 * D - D / 2 + (sp.get('eye_drop', 0) * D); gap = 0.15 * D; sq = 1.0 - 0.15 * tk(view)
     eyecol = sp.get('eye_col', (36, 28, 36))
     look = e.get('look', 0) * 0.02 * D
+    if sp.get('eye_mask') and 'eyes' in P:           # thief eye mask: black band across the eyes, white holes, knot tails at the back
+        mb = cv.mask(); md = ImageDraw.Draw(mb); md.rectangle([X - 0.6 * D, ey - 0.1 * D, X + 0.6 * D, ey + 0.095 * D], fill=255)
+        hd_ = cv.mask(); ImageDraw.Draw(hd_).ellipse([X - D / 2 * 1.03, Y - D / 2, X + D / 2 * 1.03, Y + D / 2], fill=255)
+        mb = Image.fromarray(np.minimum(np.array(mb), np.array(hd_))); md = ImageDraw.Draw(mb)
+        for s_ in (-1, 1):
+            ex_ = X + fx + s_ * gap * (sq if s_ < 0 else 1); vis = True
+            if '_ang' in sp:
+                lon = math.radians(sp['_ang'] + s_ * 19); ex_ = X + 0.47 * D * math.sin(lon); vis = math.cos(lon) > 0.12
+            if vis: md.ellipse([ex_ - 0.115 * D, ey - 0.078 * D, ex_ + 0.115 * D, ey + 0.074 * D], fill=0)
+        cv.fill(mb, (26, 26, 32), shade=0.2, hi=0.1)
     for s_ in (-1, 1):
         ex = X + fx + s_ * gap * (sq if s_ < 0 else 1) ; ew, eh = 0.075 * D * (sq if s_ < 0 else 1), 0.06 * D
         hid = False

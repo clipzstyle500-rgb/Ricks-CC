@@ -52,3 +52,9 @@ S = {
  'win_shady': dict(main=(90, 58, 154), top='jacket_zip', hat='ballcap', hat_col=(30, 30, 34), sunglasses=True),
  'win_police': dict(main=(42, 74, 154), top='uniform', badge=True, accent=(232, 196, 64), hat='peaked', hat_col=(42, 64, 140)),
 }
+
+# ---- Bugatti thief Short cast (approved looks redrawn in the Ricks rig style, 2026-12-25)
+S['bug_girl'] = dict(main=(176, 28, 40), top='qipao', skirt=0.86, hair='bun', hair_col=(30, 24, 26), accent=(222, 176, 70))        # "Girl one ok": red silk qipao, flower print, black bun + gold stick
+S['bug_thief'] = dict(main=(240, 240, 236), sec=(30, 30, 36), top='stripes', hat='beanie', hat_col=(30, 30, 34), hair='tufts', hair_col=(52, 36, 30), eye_mask=True)   # "Theif one ok": striped shirt, black beanie, eye mask
+S['bug_cop'] = dict(main=(34, 52, 104), top='uniform', hat='peaked', hat_col=(26, 36, 76), accent=(222, 186, 80))
+S['bug_guard'] = dict(main=(58, 62, 72), sec=(222, 224, 228), top='suit', hat='ballcap', hat_col=(36, 38, 44), sunglasses=True)
