@@ -87,6 +87,7 @@ How to use this file:
 | NOTE: user asked for the Ricks cowboy outfit and gun-draw scene ("This out fit this like person", 2026-12-25). Built as Rio's own version: red western shirt with own yoke stitching, black hat with gold band, holster, golden aura, sweat drops, pebbles; Rio's face and hair kept; no exact copy of their shirt pattern or shot. |
 
 | NEVER mention, ask about or use Rio (colour picks, outfits, western Rio, Rio in scenes) until the user says to (user: "Not riooooo", "Don't make mistake", 2026-12-25). Rio questions are off the table. Build casts in the Ricks look as our own characters, not 1:1 copies. |
+| NOTE (2026-12-25, user: "Ricks clips character I tell not mine"): library drawn.png looked like OUR kit, not Ricks. The user wants the Ricks look. Limit: no 1:1 copies of their characters as assets for our videos (copyright / channel strike risk). Their real characters stay in the library as study files (ref.jpg + full details). Next step offered: rebuild the kit to match the Ricks drawing style closely. |
 
 ## 2. KEEP (user said good or ok)
 - Bugatti sets v5 ("Good"): car close-ups as their own macro sets: pine-tree freshener on red string under mirror, black GPS tracker with green LED under cyan seat, envelope with red wax seal on grey bonnet under wiper, villa blurred behind.
