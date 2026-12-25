@@ -44,6 +44,22 @@ def detail(d, X, ty0, hip, D, c):
         d.polygon([(X - D * 0.12, ty0), (X, ty0 + D * 0.1), (X + D * 0.12, ty0)], fill=(250, 250, 246), outline=K)
         d.polygon([(X - D * 0.05, ty0 + D * 0.08), (X + D * 0.05, ty0 + D * 0.08), (X + D * 0.07, ty0 + h * 0.62), (X, ty0 + h * 0.72), (X - D * 0.07, ty0 + h * 0.62)], fill=sec, outline=K)
         d.rounded_rectangle([X + D * 0.17, ty0 + h * 0.3, X + D * 0.3, ty0 + h * 0.45], 4, fill=(250, 250, 246), outline=K, width=2)
+    if kind == 'cowboy':                     # Rio western look (own design): teal shirt, open brown leather vest, mustard bandana, belt + buckle
+        lw = max(2, int(D * 0.012)); vest = c.get('vest', (112, 72, 44)); belt = ty0 + h * 0.74
+        if c.get('vest'):
+            for s_ in (-1, 1):
+                d.polygon([(X + s_ * D * 0.08, ty0), (X + s_ * D * 0.6, ty0), (X + s_ * D * 0.6, belt), (X + s_ * D * 0.12, belt)], fill=vest)
+                d.line([(X + s_ * D * 0.08, ty0), (X + s_ * D * 0.12, belt)], fill=dk(vest, 0.6), width=lw)
+                d.ellipse([X + s_ * D * 0.2 - D * 0.02, ty0 + h * 0.42, X + s_ * D * 0.2 + D * 0.02, ty0 + h * 0.46], fill=(230, 200, 120))    # vest snap
+        if c.get('yoke'):                                                  # western shirt yoke: a darker band with a dashed cream stitch line + snap buttons
+            yk = ty0 + h * 0.2; d.rectangle([0, ty0, 99999, yk], fill=dk(main, 0.85))
+            for k in range(-14, 15, 2): d.line([(X + k * D * 0.04, yk - D * 0.01), (X + (k + 1) * D * 0.04, yk - D * 0.01)], fill=c['yoke'], width=lw * 2)
+            for t in (0.32, 0.47, 0.62): d.ellipse([X - D * 0.025, ty0 + h * t - D * 0.025, X + D * 0.025, ty0 + h * t + D * 0.025], fill=c['yoke'], outline=K)
+            d.line([(X, ty0 + h * 0.2), (X, belt)], fill=dk(main, 0.7), width=lw)
+        d.rectangle([0, belt, 99999, belt + D * 0.07], fill=(52, 34, 24)); d.rectangle([X - D * 0.06, belt - D * 0.005, X + D * 0.06, belt + D * 0.075], fill=(226, 190, 96), outline=K, width=lw)
+        d.rectangle([0, belt + D * 0.07, 99999, hip + D], fill=c.get('trousers', (66, 84, 120)))
+        bd = c.get('scarf');
+        if bd: d.polygon([(X - D * 0.22, ty0 - D * 0.02), (X + D * 0.22, ty0 - D * 0.02), (X, ty0 + h * 0.2)], fill=bd, outline=K)
     if kind == 'trench':
         d.polygon([(X - D * 0.3, ty0), (X, ty0 + h * 0.45), (X - D * 0.05, ty0)], fill=dk(main, 0.85), outline=K)
         d.polygon([(X + D * 0.3, ty0), (X, ty0 + h * 0.45), (X + D * 0.05, ty0)], fill=dk(main, 0.85), outline=K)
@@ -286,6 +302,13 @@ def hat(d, X, top, D, kind, c):
         d.rectangle([X - D * 0.42, top + D * 0.2, X + D * 0.42, top + D * 0.27], fill=(70, 50, 40))
         for s in (-1, 1):
             d.ellipse([X + s * D * 0.15 - D * 0.11, top + D * 0.12, X + s * D * 0.15 + D * 0.11, top + D * 0.34], fill=(150, 210, 230), outline=K, width=ol)
+    if kind == 'cowboyhat':                  # Rio western hat (own design): tan, wide curled brim, pinched crown, dark band
+        d.chord([X - D * 0.78, top - D * 0.02, X + D * 0.78, top + D * 0.3], 0, 180, fill=dk(col, 0.86), outline=K, width=ol)
+        for s_ in (-1, 1): d.ellipse([X + s_ * D * 0.72 - D * 0.07, top + D * 0.03, X + s_ * D * 0.72 + D * 0.07, top + D * 0.13], fill=dk(col, 0.86), outline=K, width=ol)
+        d.polygon([(X - D * 0.34, top + D * 0.14), (X - D * 0.3, top - D * 0.22), (X - D * 0.1, top - D * 0.3), (X, top - D * 0.22), (X + D * 0.1, top - D * 0.3),
+                   (X + D * 0.3, top - D * 0.22), (X + D * 0.34, top + D * 0.14)], fill=col, outline=K)
+        d.line([(X - D * 0.34, top + D * 0.14), (X - D * 0.3, top - D * 0.22), (X - D * 0.1, top - D * 0.3), (X, top - D * 0.22), (X + D * 0.1, top - D * 0.3), (X + D * 0.3, top - D * 0.22), (X + D * 0.34, top + D * 0.14)], fill=K, width=ol, joint='curve')
+        d.rectangle([X - D * 0.335, top + D * 0.02, X + D * 0.335, top + D * 0.1], fill=c.get('band', (60, 38, 28)))
     if kind == 'fedora':
         d.ellipse([X - D * 0.62, top + D * 0.08, X + D * 0.62, top + D * 0.22], fill=dk(col, 0.85), outline=K, width=ol)
         d.rounded_rectangle([X - D * 0.34, top - D * 0.2, X + D * 0.34, top + D * 0.16], D * 0.08, fill=col, outline=K, width=ol)
@@ -640,6 +663,7 @@ COSTUMES = [  # story role, main, secondary, detail, hat
     dict(name='Rifleman', main=(150, 54, 50), sec=(24, 24, 24), collar=(232, 226, 210), strap=(232, 226, 210), strap2=(232, 226, 210), waist=(232, 226, 210), btn_col=(220, 190, 110), detail='longcoat', coat_len=0.42, hat='h_shako', hat_col=(30, 30, 32), ball=(196, 48, 44), hat_sx=1.75, hat_sy=1.75, hair_col=(96, 168, 92), story='soldiers, marching, old wars (user pick: coat 4 + hat 7)'),
     dict(name='Soldier', main=(150, 54, 50), sec=(24, 24, 24), collar=(232, 226, 210), strap=(232, 226, 210), strap2=(232, 226, 210), waist=(232, 226, 210), btn_col=(220, 190, 110), detail='longcoat', coat_len=0.42, hat='h_shako', hat_col=(30, 30, 32), ball=(196, 48, 44), hat_sx=1.75, hat_sy=1.75, story='marching soldier (extra)'),
     dict(name='Rio', main=(150, 62, 58), sec=(236, 230, 214), trousers=(46, 50, 66), detail='trendy', hat='messy', hair_col=(96, 168, 92), story='MAIN Rio look (user pick E 5, 2026-12-25)'),
+    dict(name='Rio cowboy', main=(200, 58, 52), sec=(236, 230, 214), yoke=(244, 236, 214), trousers=(52, 48, 58), detail='cowboy', hat='cowboyhat', hat_col=(40, 36, 48), band=(214, 172, 70), hair_col=(96, 168, 92), story='Rio western (own design, Ricks techniques only)'),
     dict(name='Everyday', main=(70, 104, 148), sec=(232, 228, 218), trousers=(72, 68, 80), detail='casual', hat=None, hair_col=(96, 168, 92), story='daily-life facts'),
 ]
 

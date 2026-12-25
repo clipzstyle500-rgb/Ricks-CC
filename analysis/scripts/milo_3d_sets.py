@@ -513,6 +513,12 @@ def draw_hold(im, hands, D, hold):
         d.polygon([(bx - D * 0.08, ry + D * 0.3), (bx + D * 0.1, ry + D * 0.3), (bx + D * 0.05, ry - D * 0.55), (bx - D * 0.03, ry - D * 0.55)], fill=(150, 92, 48), outline=K)   # wooden stock
         d.line([(bx + D * 0.01, ry - D * 0.5), (bx + D * 0.01, top_y)], fill=K, width=int(D * 0.075)); d.line([(bx + D * 0.01, ry - D * 0.5), (bx + D * 0.01, top_y)], fill=(96, 100, 110), width=int(D * 0.04))   # barrel
         d.line([(bx - D * 0.01, ry - D * 0.3), (bx - D * 0.01, top_y + D * 0.2)], fill=(120, 74, 40), width=int(D * 0.022))   # wood under the barrel
+    if hold == 'holster':                                                                                           # western: hand on the revolver grip in a hip holster (plain, no marks)
+        hx, hy = rx, ry + D * 0.05
+        d.polygon([(hx - D * 0.1, hy), (hx + D * 0.12, hy), (hx + D * 0.08, hy + D * 0.5), (hx - D * 0.02, hy + D * 0.55), (hx - D * 0.08, hy + D * 0.2)], fill=(92, 56, 34), outline=K, width=ol)   # holster
+        d.line([(hx - D * 0.06, hy + D * 0.08), (hx + D * 0.08, hy + D * 0.08)], fill=(60, 36, 22), width=max(2, ol // 2))
+        d.polygon([(hx - D * 0.05, hy + D * 0.02), (hx + D * 0.07, hy - D * 0.02), (hx + D * 0.1, hy - D * 0.24), (hx - D * 0.01, hy - D * 0.26)], fill=(132, 82, 46), outline=K, width=ol)   # grip
+        d.rectangle([hx - D * 0.07, hy - D * 0.04, hx + D * 0.11, hy + D * 0.03], fill=(110, 114, 124), outline=K, width=max(2, ol // 2))       # frame
     if hold == 'phone':                                                                                             # Bugatti: phone at the ear (plain black, lit screen edge)
         w, h = D * 0.13, D * 0.24
         d.rounded_rectangle([rx - w / 2, ry - h * 0.85, rx + w / 2, ry + h * 0.15], radius=int(w * 0.25), fill=(24, 24, 28), outline=K, width=ol)
