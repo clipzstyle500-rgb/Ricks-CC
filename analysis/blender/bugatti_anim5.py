@@ -329,7 +329,7 @@ def s5(u, t, f):
         props['clipboard'] = ((hp.x + 0.2, hp.y + 0.1, max(0.01, hp.z * (1 - k * k))), 40, 85 * k)
     actors = [R('girl', tuple(PG5), yg, Pg, eg, h=1.75), R('cop', tuple(PC5), yc, Pc, ec, h=1.75, prop=cprop)]
     c = ((PG5.x + PC5.x) / 2, (PG5.y + PC5.y) / 2)
-    k = E_(f, 313, 332); a = lerp(100, 268, k); Rr = lerp(4.9, 6.2, k) - 1.3 * math.sin(math.pi * k); z = lerp(1.45, 2.2, k) + 1.9 * math.sin(math.pi * k)
+    k = E_(f, 313, 332); a = lerp(100, 268, k); Rr = lerp(5.6, 6.2, k) - 1.3 * math.sin(math.pi * k); z = lerp(1.45, 2.2, k) + 1.9 * math.sin(math.pi * k)
     cam = V(orbit(c, Rr, a, z)); tgt = V((c[0], c[1], 1.2))
     sp = []
     if f >= 330:                                                       # "washed": push in over the car; sparkles run along the flank
@@ -368,8 +368,8 @@ def s6(u, t, f):
         cam = P + out * 1.6 + nose * 1.5 + V((0, 0, 0.85)); tgt = P + V((0, 0, 0.95)) + nose * 0.2; dof = None; lens = 22
         if f >= 366: tgt = tgt.lerp(hd, E_(f, 366, 370) * 0.6)
     else:
-        mm = V(m); cam = mm + nose * lerp(0.62, 0.52, seg(f, 373, 418)) + out * 0.2 + V((0, 0, -0.24)); lens = 32
-        tgt = (mm + V((0, 0, -0.2))).lerp(hd, 0.2); dof = tuple(mm + V((0, 0, -0.28))) if f < 388 else tuple(hd)
+        mm = V(m); cam = mm + nose * lerp(0.7, 0.6, seg(f, 373, 418)) + out * 0.34 + V((0, 0, -0.2)); lens = 32
+        tgt = (mm + V((0, 0, -0.2))).lerp(hd, 0.4); dof = tuple(mm + V((0, 0, -0.28))) if f < 388 else tuple(hd)
         if f >= 405: cam = cam.lerp(hd + nose * 0.95 + out * 0.1, 0.15 * E_(f, 405, 418))
     return look(cam, tgt, lens, lerp(2, -1, seg(f, 352, 418)), car=arr, actors=a, dof=dof,
                 props={'fresh': (tuple(m), math.degrees(math.atan2(out.y, out.x)) + 90, swing)})
