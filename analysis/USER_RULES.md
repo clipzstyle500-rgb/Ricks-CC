@@ -23,6 +23,7 @@ All numbers come from STYLE.md (the 14 Ricks hits, every frame). Before sending 
 | 03 Light | contrast 19 (15–23), clipped ≤ 3 % (aim 1.2), deep shadow about 3.4 % (0.1–10), highlights warmer than shadows by about 10 b (3–30) |
 | 04 Camera move | moving 82 % of frames (70–97), push-in 54 % (36–77), pull-out 22 % (8–34), pan-only ≤ 8 % (3); drift about 14 px/s, roll about 1.1°/s |
 | 05 Shot length | 28 shots per minute (20–39), median shot 1.8 s (1.3–2.8), shots of 5 s or more ≤ 15 % (about 1 per video) |
+| Characters (every one, user: "I tell characters also") | outline 3.6 % of head width (2.8–4.2), `tool/outline_check.py all` must be ALL PASS; face WHITE L 85–97, no grey; eyes 0.30 D apart, 0.51 D down; torso width 0.83 D (0.58–1.09), torso height 0.93 D; limbs 0.045 D thick (0.04–0.055), hands 0.12 D, leg gap 0.27 D (`character_body_proportions.csv`) |
 
 ## 0. Format: every video
 - Ricks Clips format: vertical 1080x1920, 30 fps, about 55–65 s, narrator starts at 0.0 s, about 210–235 words at about 3.7 words/s.

@@ -208,3 +208,45 @@ def scared(p):          # knees together, hands up by the face, fast shiver
 
 
 ACTIONS = dict(idle=idle, walk=walk, run=run, jump=jump, swim=swim, wave=wave, point=point, sneak=sneak, celebrate=celebrate, scared=scared)
+
+
+# ------------------------------------------------------------------ anticipation / action / overshoot / settle (DIRECTION_actions.md)
+def aoxs(i, a, x, o, s, amt_a=-0.15, amt_o=0.10):
+    """Frame i -> value 0..1 with anticipation (goes to amt_a), eased action to 1+amt_o (overshoot), settle back to 1."""
+    if i < a: return amt_a * ease((i + 1) / a)
+    i -= a
+    if i < x: return amt_a + (1 + amt_o - amt_a) * ease((i + 1) / x)
+    i -= x
+    if i < o: return 1 + amt_o
+    i -= o
+    return 1 + amt_o * (1 - ease(min(1, (i + 1) / s)))
+
+
+def wave_f(i):          # 4 A, 5 X, 3 O, 4 S, then 3 waves of 8 frames
+    k = aoxs(i, 4, 5, 3, 4, -0.25, 0.12); w = S2((i - 16) / 8) if i >= 16 else 0.0
+    up = {1: [(0.21 + 0.05 * k, 0.38 - 0.5 * k, 0.05), (0.24 + 0.08 * k + 0.1 * w, 0.78 - 1.28 * k, 0.05)], -1: default_arm(-1)}
+    return dict(breathe=S2(i / 48), arms=up, lean_side=-2 * w - 3 * min(1, max(0, (i - 6) / 4)))
+
+
+def point_f(i):         # 5 A (arm to chest, lean back), 3 X (shoot), 3 O (10% past, lean fwd), 6 S
+    k = aoxs(i, 5, 3, 3, 6, -0.35, 0.10)
+    lean = -3 * ease((i + 1) / 5) if i < 5 else (5 if i < 11 else 5 - 1 * ease((i - 10) / 6))
+    arm = {1: [(0.21 + 0.1 * k, 0.38 - 0.4 * k, 0.25 * k), (0.24 + 0.08 * k, 0.78 - 0.82 * k, 0.6 * k)], -1: default_arm(-1)}
+    return dict(breathe=S2(i / 48), arms=arm, lean=lean, hat_tilt=-4 * max(0, min(1, (i - 9) / 3)) * (1 - max(0, min(1, (i - 13) / 4))))
+
+
+def scared_f(i):        # 3 A (squash), 4 X (shock lift, head back), 2 O, 6 S, then shiver
+    if i < 3: k = ease((i + 1) / 3); return dict(squash=1 - 0.06 * k, hip_dy=0.04 * k)
+    lift = aoxs(i - 3, 0, 4, 2, 6, 0, 0.3)
+    hands = min(1, max(0, (i - 5) / 2))                      # hands +2 frames after the head
+    P = scared((i % 12) / 12) if i >= 15 else dict(legs={s: [(-s * 0.08, 0.5, 0.04), (s * 0.04, 0.94, 0.0)] for s in (-1, 1)})
+    P['air'] = 0.06 * lift; P['head_dy'] = -0.03 * lift; P['squash'] = 1 + 0.05 * (lift - 1) if lift > 1 else 1.0
+    if i < 15: P['arms'] = {s: [(s * (0.21 + 0.09 * hands), 0.38 - 0.36 * hands, 0.1 * hands), (s * (0.24 - 0.12 * hands), 0.78 - 1.1 * hands, 0.16 * hands)] for s in (-1, 1)}
+    if i >= 15: P.pop('dx', None) if False else None
+    return P
+
+
+def start_f(i, P, kind='lean'):   # 4-frame anticipation before a travel: weight back (walk/run) or sink (sneak)
+    k = ease((i + 1) / 4)
+    if kind == 'sink': return dict(idle(0), hip_dy=0.14 * k, lean=10 * k)
+    return dict(idle(0), lean=-3 * k if kind == 'lean' else -4 * k, hip_dy=(0.0 if kind == 'lean' else 0.05 * k))
