@@ -25,6 +25,57 @@ All numbers come from STYLE.md (the 14 Ricks hits, every frame). Before sending 
 | 05 Shot length | 28 shots per minute (20–39), median shot 1.8 s (1.3–2.8), shots of 5 s or more ≤ 15 % (about 1 per video) |
 | Characters (every one, user: "I tell characters also") | outline 3.6 % of head width (2.8–4.2), `tool/outline_check.py all` must be ALL PASS; face WHITE L 85–97, no grey; eyes 0.30 D apart, 0.51 D down; torso width 0.83 D (0.58–1.09), torso height 0.93 D; limbs 0.045 D thick (0.04–0.055), hands 0.12 D, leg gap 0.27 D (`character_body_proportions.csv`) |
 
+## 01. DIRECTION + ANIMATION RULES: every video (user, 2026-12-25: "Add this all rules because don't make mistake")
+Read `library/animation/DIRECTION_actions.md` as the example. Write a DIRECTION file for every new video BEFORE rendering.
+
+### Direction file (must have)
+- Frame by frame at 30 fps: who does what, in which frames.
+- Every action has 4 parts: **A** anticipation (a small move the other way first), **X** action, **O** overshoot (a little past), **S** settle. NEVER start or stop a move dead.
+- List who reacts and how many frames later (the reaction table).
+
+### Timing (measured from Ricks)
+- Head turn: 5–6 eased frames. Features slide 0.15–0.2 head widths, and the hat turns and tilts ~10° with it.
+- Blink: 3 frames (squint, closed, squint). A new expression lands ONLY on a blink, except a shock.
+- The blink keeps the OLD mouth and pose. The new face arrives right after it. (Mistake seen: a smile inside the blink.)
+- Hold an expression 7–12+ frames before changing (when not talking). Talking mouth changes nearly every frame (~16/s).
+- Shock: snaps instantly, no blink. Head back, round eyes, body lifts in 4 frames, then overshoot 2 and settle 6.
+- Turn beat: A 3 frames (8° the other way) → X 6 → O 3 (6° past) → S 4.
+- Jump: crouch 8 → launch 4 (stretch 1.10) → air ~15 (tuck at top) → land squash 4 (0.88) → settle 5.
+- Point: arm to chest + lean back 5 → shoot 3 → 10 % past + lean forward 3 → settle 6.
+- Wave: dip 4 → rise 5 → 10 % over 3 → settle 4 → waves of 8 frames.
+- Walk 16-frame cycle, run 12, sneak 24. Each travel starts with a 4-frame wind-up (weight back, or sink).
+- The body NEVER freezes: breathing (48-frame cycle) and small sway keep going in every hold.
+
+### Reactions (who follows, how many frames later)
+- Hat +2 frames after the head (tilts the other way, overshoots, settles in 4). Hair +1. Arms +2–3 after the body.
+- Sweat drop +4 after a shock. Water ripples +2 after a hand hits the water.
+- Camera +3–4 after the action peak: eases into a push. ZERO shake, ever.
+- Two or more characters: the listener reacts 6–8 frames after the speaker's peak (eyes +6, head turn +8, body +10–12). A big shock spreads to everyone within 3–4 frames.
+
+### Rig and drawing
+- Rig = `library/ricks_rig.py` (full 360° turn, 180–360 is the mirror). Every turn shows the back of the head.
+- Hair wraps the head smoothly by angle. NEVER a sudden hair block popping in. (Mistake seen at 45°.)
+- Swim: head and shoulders always above the water. NEVER only the hat. (Mistake seen.)
+- Outline = 3.6 % of head width. NEVER thin outlines. The old drawer drew only HALF the width (1.9 %). (User: "Measure outline miss".)
+- Set lines: thin (~4 px at 1080, 2–3 px at 720) and DARK (they must read as lines), always thinner than character lines.
+- Sets: rich colour (saturation ~46). NEVER a grey or beige plain room (mistakes: beige room L 65 and too warm; grey wall saturation 26).
+- Close shots: head 0.50–0.65 of frame width. NEVER far away (the first turn test at 0.10 was too far).
+
+### Camera and shots (to pass STYLE.md 04 + 05)
+- A new shot about every 1.8 s, alternating close/wide, cut at action changes.
+- After each cut, the camera holds still about 6 frames, then pushes in. Every 3rd shot pulls out instead (not 84 % push-ins; mistake seen).
+- Travels: the camera tracks with a push, never a plain sideways pan (pan-only ≤ 8 %).
+
+### Process (every pass)
+1. Write or update the DIRECTION file.
+2. Test the poses on a strip, and look at it by eye.
+3. Render.
+4. Run `tool/style_check.py` (no FAIL) and `tool/outline_check.py all` (ALL PASS).
+5. Look at the contact sheet by eye.
+6. Fix every FAIL before sending. NEVER send a FAIL without saying which one and why.
+7. Commit and push, then send the video, the direction and the check report.
+- A render over ~25 min gets stopped by the time limit: keep one heavy process, and make it faster (cv2 outlines) instead of waiting.
+
 ## 0. Format: every video
 - Ricks Clips format: vertical 1080x1920, 30 fps, about 55–65 s, narrator starts at 0.0 s, about 210–235 words at about 3.7 words/s.
 - Hook in the first 3 s, with a picture of the end result.
@@ -157,6 +208,3 @@ All numbers come from STYLE.md (the 14 Ricks hits, every frame). Before sending 
 | KEEP the v3 test style (user: "Good", 2026-12-24): action hook with car launch + swooping camera, camera travels between shots, real nozzle, loud SFX, Bolide villa at night. |
 | KEEP the v4 test (user: "Great all", 2026-12-24): real Sketchfab phone in the hand, characters always moving (walk-in, hop, bounce, pace), expressions only during narration, camera moving every frame. Build every other scene the same way, with real Sketchfab props for realism. |
 
-- NOTE (turn test, 2026-12-25): a blink keeps the OLD mouth and pose; the new expression and pose arrive together right after the blink. The first test showed a one-frame smile inside the blink (fixed). Character close shots use head = 0.50 of frame width (rule 27); the first turn test at 0.10 was too far (redone).
-- NOTE (turn test 25/100): user wants FULL 360 turn incl. back of head, plus breathing, walk, run, jump, swim, other actions. Rig = analysis/library/ricks_rig.py. Hair must wrap the head smoothly by angle (no sudden block). Swim: head + shoulders above water, never only the hat.
-- NEVER thin outlines (user "Measure outline miss", 2026-12-25). Character outline = 3.6 % of head width (Ricks median 3.57, range 2.8-4.2, STYLE.md 02). The old drawer drew only HALF the set width (1.9 %). Set/background lines stay thin, about 4 px at 1080 (2-3 px at 720), always thinner than character lines. Measure the outline on every new render.
