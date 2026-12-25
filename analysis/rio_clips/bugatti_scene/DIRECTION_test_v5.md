@@ -4,15 +4,52 @@ Sets, car, props and camera paths come from the approved v4/v5 Blender sets. The
 A = anticipation, X = action, O = overshoot, S = settle. Reactors follow the USER_RULES 01 delays: hat +2 frames, arms +2–3, camera +3–4.
 
 ## Shot list
+User, 2026-12-25: "more expression and more action ... walking to car, open car door and drive in car and small confident smile ... camera tracking of what the word tells, look like Ricks Clips".
+Every shot shows what the words say, with a chain of 3–5 actions and 3+ expressions, and the camera follows the action. Frames are at 30 fps; the word times are in the tables below.
+Expressions use names from `ricks_draw.EXPR`. **New: `confident`**, a small closed-mouth smile with one brow up and half-lidded eyes (smaller than `smug`).
 
-| # | Time (frames) | Words | Action | Expression | Camera move |
-|---|---|---|---|---|---|
-| 1 | 0.00–2.94 s (0–87), 2.94 s | "This thief stole the exact same Bugatti 365" | Thief walks in to the driver door: A 0–3 weight back, X 4–30 walk, O 31–33 leans past, S 34–40. Then he turns to us (5 frames) and waves (A 4 / X 5 / O 3 / S 4), on "365". | Smug. Blink at 55 → happy grin. | Low angle. Push in from a wide shot of the car to his face (head 0.38 → 0.52 of frame width), with a slight roll −3° → 0. |
-| 2 | 2.94–4.96 s (88–148), 2.02 s | "times, and every single night" | The car pops in and out on the beat (every 6 frames). Car in: he hops. Car gone: he jerks back. | Car in: happy. Car gone: shocked (snap, no blink). Last 12 frames: settles happy. | High orbit over the parking spot, 40° around, slowly lowering. Travel cut in (9 frames ease). |
-| 3 | 4.96–7.50 s (149–224), 2.54 s | "he brought it back with a full tank of gas. The first time," | The car drives in with its lights on and stops: A small nose dip, O rock forward, S. Macro on the real fuel nozzle. Thief beside it raises a fist: A dip 4, X 3, O 3, S 5. | Side glance at the car → blink 190 → happy. | Ground level: pans with the car, then a macro on the nozzle at "full tank" (5.9 s), then pulls back to the thief (+3 frames after his fist). |
-| 4 | 7.50–9.72 s (225–291), 2.22 s | "the young billionaire called the police. But before they finished" | Day. The girl, phone at her ear, shifts her weight; free hand jabs on "police". On "But", she squashes 3 frames, then snaps up (X 4, O 2, S 6). | Angry → shocked snap on "But" (9.1 s). | Dissolve into day. Arc 22° around her while pushing in (head 0.37 → 0.52). The push jumps +3 frames after the snap. |
-| 5 | 9.72–11.72 s (292–351), 2.00 s | "the report, the car was back, washed," | The car is back on its spot, gleaming. The thief pops up from behind the car with a cloth and wipes on "washed" (2 strokes on twos). | Proud happy, eyes closed on the wipes. Blink 330 → smug. | Low front three-quarter view of the car, slowly orbiting 25°, rising to reveal the thief. Travel cut in. |
-| 6 | 11.72–13.95 s (352–417), 2.23 s | "vacuumed with a brand new air freshener on the mirror." | Macro: the air freshener swings on the mirror (A, then swing out, overshoot, a 3-swing settle). The thief's hand flicks it at the start. | Hand only (no face). | Macro inside the car. Push in on the air freshener (+15 %), with a shallow depth of field on the mirror. |
+### Shot 1 · 0.00–2.94 s (0–87) · "This thief stole the exact same Bugatti 365"
+| Frames | Word | Action (A/X/O/S) | Expression | Camera |
+|---|---|---|---|---|
+| 0–12 | This thief | Night. The thief **tiptoes** toward the car, crouched and on twos (8-frame steps). Head turns left then right, 5 frames each; hat +2. | `suspicious` + `eye_look_l` → `eye_look_r` | Low dolly **tracking beside him** at his pace, the car ahead in frame. |
+| 13–24 | stole | Grabs the door handle: A hand pulls back 3, X yank 3. The **door swings open** (+2, overshoot, bounces once). | Blink 13–15 → `villain` grin | Keeps tracking; slows as he stops (+3). |
+| 25–45 | the exact same | **Slides into the driver seat**: A crouch 3, X slide in 6, O 2, S 4. Door slams (+2); the car rocks 3 frames. | `villain` → blink 40–42 → **`confident`** | Swings round to the windscreen and **pushes in through the glass** to him at the wheel. |
+| 46–56 | Bugatti | Hands grip the wheel; a little shoulder shimmy (A 2, X 4, S 4). | **`confident`** (small smile, brow up) | Close-up, slow push (+6 %). |
+| 57–87 | 365 | Turns the key; the car squats back 3 frames (A), then **launches** (X); dust and speed lines. | `confident` → `happy` grin on the launch | **Whip-pan tracking the car** out of the gate; motion blur 4 frames. |
+
+### Shot 2 · 2.94–4.96 s (88–148) · "times, and every single night"
+| Frames | Word | Action | Expression | Camera |
+|---|---|---|---|---|
+| 88–116 | times, | Time-lapse: the moon jumps across the sky, and the car **zips out and back** 3 times (7 frames each, smears). | (car only) | High wide, locked, then starts to orbit. |
+| 117–148 | and every single night | The car arrives 3 times, each with a new pose in the window: **wink**, **two-finger salute**, **thumbs-up**. | `eye_wink` → `smug` → `happy` (each lands on a pose change) | **High orbit over the spot**, lowering 40° and pushing to the window. |
+
+### Shot 3 · 4.96–7.50 s (149–224) · "he brought it back with a full tank of gas. The first time,"
+| Frames | Word | Action | Expression | Camera |
+|---|---|---|---|---|
+| 149–168 | he brought it back | Headlights sweep in; the car **parks** (nose dips, rocks +2, settles). The door opens and the thief **steps out and stretches** (A crouch, X arms up, O, S). | `confident` → `closed` happy on the stretch | Ground level, **tracking the car** in from the side, settling when it stops. |
+| 169–199 | with a full tank of gas | He pulls the real fuel **nozzle** out, **spins it like a pistol** (2 turns on twos), blows on the tip and holsters it. | `smug` → `eye_wink` at the camera on "gas" | **Macro on the nozzle** (follows the spin), pulling back to him (+3 after the holster). |
+| 200–224 | The first time, | He **tiptoes off** into the dark, looking back once. | `villain` grin over his shoulder | Cranes up and back, wide over the villa. |
+
+### Shot 4 · 7.50–9.72 s (225–290) · "the young billionaire called the police. But before they finished"
+| Frames | Word | Action | Expression | Camera |
+|---|---|---|---|---|
+| 225–243 | the young billionaire | Day. The girl **walks out of the front door** sipping tea, sees the **empty parking spot**, and **double-takes** (head turn 5, back 5, then eyes go huge). | `happy` → blink → `shocked` | **Tracks backward in front of her** as she walks out; holds on the double-take. |
+| 244–262 | called the police. | Phone to her ear; **paces**; free hand jabs at the empty spot on "police". | `angry` (talking mouth on her lines only) | **Arcs 22° round her and pushes in** (head 0.37 → 0.52). |
+| 263–290 | But before they finished | An engine sound: she **freezes mid-shout** (A squash 3, X up 4, O 2, S 6); eyes slide sideways. | `angry` → `eye_side_glance` (snap) | **Whip-pans** toward the sound, +3 frames after her eyes. |
+
+### Shot 5 · 9.72–11.72 s (291–350) · "the report, the car was back, washed,"
+| Frames | Word | Action | Expression | Camera |
+|---|---|---|---|---|
+| 291–310 | the report, | The **cop** beside her writes in a notepad (pen on twos); she points at the spot. | Cop `deadpan`, girl `angry` | Two-shot, slight push. |
+| 311–329 | the car was back, | The car is **parked behind them**, gleaming. The girl turns first; **the cop turns 7 frames later**. Jaws drop. | Girl `shocked`; cop (+7 frames) `shocked`, notepad drops (+3) | **Pulls back and orbits** to reveal the car behind them. |
+| 330–350 | washed, | The car **shines**: a sparkle sweeps the bodywork and water drips from the mirror. | Girl blink → `suspicious` | Slow push along the shiny flank, following the sparkle. |
+
+### Shot 6 · 11.72–13.95 s (351–417) · "vacuumed with a brand new air freshener on the mirror."
+| Frames | Word | Action | Expression | Camera |
+|---|---|---|---|---|
+| 351–372 | vacuumed with a | She **opens the car door** and leans in: clean seats, vacuum lines in the carpet. | `suspicious` → eyes narrow | **From inside the car** facing her, pushing in as she leans. |
+| 373–401 | brand new air freshener | The **air freshener swings** on the mirror (its own A/X/O/S, 3 swings, each smaller); she **sniffs** twice. | `deadpan`, then sniff squash ×2 | **Rack focus** from her face to the air freshener. |
+| 402–417 | on the mirror. | She **flicks it**; it spins. A slow blink. | `deadpan` → blink → `angry` (eye twitch) | Holds on her face for the final beat (+3 after the flick). |
 
 ## Word timings (from `voice/bugatti_rio_fast_words.json`; seconds, and frames at 30 fps)
 
@@ -100,6 +137,8 @@ A = anticipation, X = action, O = overshoot, S = settle. Reactors follow the USE
 | mirror. | 13.54 | 13.72 | 406–412 |
 
 ## Reactions
+- Two characters: the listener (cop) reacts 6–8 frames after the speaker (girl).
+- Door: +2 frames after the pull (overshoot, then one bounce). Car body: rocks +2 frames after a stop or a slam.
 - Hat (beanie): +2 frames after every head move.
 - Car body: +2 frames after the stop (rocks, then settles).
 - Air freshener: +2 frames after the hand flick, then swings 3 times, each smaller.

@@ -37,6 +37,9 @@ Read `library/animation/DIRECTION_actions.md` as the example. Write a DIRECTION 
 - Before every render, split the script into shots of **2–3 s each** (NEVER under 2 s or over 3 s). Cut in a pause between words, slightly before the key word (the picture leads).
 - Mark the start and end of every word in seconds (and frames) under the shot list (user: "Mark the start and end of each word in seconds"). NEVER cut inside a word (mistake seen: 4 cuts landed inside "he", "time", "the" and "vacuumed").
 - For every shot, list: time, words, **action** (with A/X/O/S), **expression** (and the blink where it changes), and **camera move** (push, pull, orbit, travel, with start and end framing).
+- **Say-show:** each shot shows what its words say, and the camera tracks that action (user: "camera tracking of what the word tells, look like Ricks Clips").
+- **More action + expression** (user: "need more expression and also more action"): every shot is a chain of 3–5 actions (e.g. walk to the car → open the door → get in → drive off) and 3+ expressions. NEVER a character just standing and posing for a whole shot.
+- One beat per word group: action, expression and camera listed per word group, with frames.
 - Put the list at the top of the DIRECTION file. The test video = the first six shots.
 
 ### Timing (measured from Ricks)
