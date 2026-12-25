@@ -15,3 +15,6 @@
 - Rebuild everything with `python build_library.py`. Character labels live in `cast_data.py`.
 - Shared rules for every character are at the top of `cast_data.py`: head, eyes, mouth and body.
 - **Drawer** `ricks_draw.py` + `ricks_specs.py`: round head, egg-shaped body, measured proportions (torso 0.8 head, legs 1.0 head, eyes 0.3 head apart), thick outline, soft lilac shade, bold hats, clothes with seams. 3/4 view = face turned, hat tilted, far arm behind.
+- **Emotions** (`emotions.py`): for each character, `emotions/` holds 6 emotions (deadpan, happy, smug, angry, shocked, eyes closed). Each one is saved as the full head plus separate transparent pieces: eyes, brows, mouth, and the three together. The pieces line up when stacked. `emotions_sheet.png` shows them all.
+- **Eyes** (`eyes.py`): for each character, `eyes/` holds all 17 eye types from the hits. Each type is saved as eyes only and as eyes + brows. `eyes_sheet.png` shows them all.
+  - The 17 types: half, open, wide, blank, happy, closed, sleepy, squint, wink, sad, angry, look left, look right, red glow, blue glow, spiral, dizzy.

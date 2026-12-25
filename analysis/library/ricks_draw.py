@@ -254,21 +254,36 @@ EXPR = dict(
     shocked=dict(eyes='wide', brow=0.06, tilt=-0.8, mouth='o'),
     closed=dict(eyes='closed', brow=0.0, tilt=-0.2, mouth='smile'),
 )
+EYE_SET = dict(          # every eye type seen in the 13 hits, with the brow that goes with it
+    half=dict(brow=0.0, tilt=0.0), open=dict(brow=0.01, tilt=0.0), wide=dict(brow=0.06, tilt=-0.8), blank=dict(brow=0.06, tilt=-0.8),
+    happy=dict(brow=0.03, tilt=-0.3), closed=dict(brow=0.0, tilt=-0.2), sleepy=dict(brow=-0.01, tilt=-0.2), squint=dict(brow=-0.01, tilt=0.5),
+    wink=dict(brow=0.0, tilt=0.0, one_up=True), sad=dict(brow=0.03, tilt=-1.2), angry=dict(brow=-0.02, tilt=1.0),
+    look_l=dict(brow=0.0, tilt=0.0), look_r=dict(brow=0.0, tilt=0.0), glow=dict(brow=-0.02, tilt=1.0), glow_blue=dict(brow=0.02, tilt=0.0),
+    spiral=dict(brow=0.04, tilt=-0.5), dizzy=dict(brow=0.03, tilt=-0.6))
+for _k, _v in EYE_SET.items(): EXPR.setdefault('eye_' + _k, dict(_v, eyes=_k, mouth='line'))
+
+
+class _Null:
+    def __getattr__(s, n): return lambda *a, **k: None
+
+
+NULL = _Null()
 
 
 def face(cv, sp, X, Y, D, view, expr):
     e = dict(EXPR.get(expr, EXPR['deadpan'])); e.update(sp.get('face', {}).get(expr, {}))
-    dr = cv.d(); ol = cv.ol; fx = 0.16 * D if view == '34' else 0
+    real = cv.d(); dr = real; ol = cv.ol; fx = 0.16 * D if view == '34' else 0
+    P = sp.get('_parts', ('eyes', 'brows', 'mouth'))
     ey = Y + 0.52 * D - D / 2 + (sp.get('eye_drop', 0) * D); gap = 0.15 * D; sq = 0.85 if view == '34' else 1.0
     eyecol = sp.get('eye_col', (36, 28, 36))
     look = e.get('look', 0) * 0.02 * D
     for s_ in (-1, 1):
         ex = X + fx + s_ * gap * (sq if s_ < 0 else 1) ; ew, eh = 0.075 * D * (sq if s_ < 0 and view == '34' else 1), 0.06 * D
-        kind = e['eyes']
+        kind = e['eyes']; dr = real if 'eyes' in P else NULL
         if sp.get('sunglasses'):
             dr.rounded_rectangle([ex - 0.1 * D, ey - 0.06 * D, ex + 0.1 * D, ey + 0.06 * D], int(0.04 * D), fill=(20, 20, 26, 255), outline=K + (255,), width=ol // 2)
             dr.line([(ex - 0.05 * D, ey - 0.03 * D), (ex - 0.0 * D, ey - 0.04 * D)], fill=(120, 120, 140, 255), width=ol // 3)
-            continue
+            kind = '_shades'
         if kind == 'half' or kind == 'angry':
             lid = ey - eh * 0.1; sl = (s_ * 0.03 * D if kind == 'angry' else 0)
             def lidy(x): return lid + sl * (x - ex) / ew * (-1)
@@ -278,6 +293,30 @@ def face(cv, sp, X, Y, D, view, expr):
                 pts.append((x, max(y, lidy(x))))
             dr.polygon(pts, fill=eyecol + (255,))
             dr.line([(ex - ew * 1.25 + look, lidy(ex - ew * 1.25 + look)), (ex + ew * 1.25 + look, lidy(ex + ew * 1.25 + look))], fill=K + (255,), width=int(ol * 0.9))
+        elif kind == 'sleepy':
+            lid = ey + eh * 0.25
+            pts = [(ex + ew * math.cos(2 * math.pi * i / 48), max(ey + eh * math.sin(2 * math.pi * i / 48), lid)) for i in range(49)]
+            dr.polygon(pts, fill=eyecol + (255,)); dr.line([(ex - ew * 1.25, lid), (ex + ew * 1.25, lid)], fill=K + (255,), width=int(ol * 0.9))
+        elif kind == 'squint':
+            dr.line([(ex - ew, ey), (ex + ew, ey)], fill=K + (255,), width=int(ol * 1.1))
+        elif kind == 'wink':
+            if s_ < 0: dr.arc([ex - ew, ey - eh * 1.4, ex + ew, ey + eh * 0.6], 20, 160, fill=K + (255,), width=int(ol))
+            else: dr.ellipse([ex - ew * 0.75, ey - eh * 1.2, ex + ew * 0.75, ey + eh * 1.2], fill=eyecol + (255,))
+        elif kind == 'sad':
+            dr.ellipse([ex - ew * 0.7, ey - eh * 1.0, ex + ew * 0.7, ey + eh * 1.2], fill=eyecol + (255,))
+            dr.polygon([(ex - ew * 1.3, ey - eh * 1.6), (ex + ew * 1.3, ey - eh * 1.6), (ex + s_ * ew * 1.3, ey - eh * 1.6), (ex - s_ * ew * 1.3, ey - eh * 0.1)], fill=SKIN + (255,)) if False else None
+        elif kind in ('look_l', 'look_r'):
+            sh = (-1 if kind == 'look_l' else 1) * 0.035 * D
+            dr.ellipse([ex - ew * 0.75 + sh, ey - eh * 1.2, ex + ew * 0.75 + sh, ey + eh * 1.2], fill=eyecol + (255,))
+        elif kind == 'blank':
+            r = 0.085 * D; dr.ellipse([ex - r, ey - r, ex + r, ey + r], fill=(255, 255, 255, 255), outline=K + (255,), width=int(ol * 0.8))
+        elif kind == 'dizzy':
+            r = 0.06 * D
+            dr.line([(ex - r, ey - r), (ex + r, ey + r)], fill=K + (255,), width=int(ol)); dr.line([(ex - r, ey + r), (ex + r, ey - r)], fill=K + (255,), width=int(ol))
+        elif kind == 'glow_blue':
+            r = 0.085 * D; dr.ellipse([ex - r, ey - r, ex + r, ey + r], fill=(255, 255, 255, 255), outline=K + (255,), width=ol // 2)
+            dr.ellipse([ex - r * 0.75, ey - r * 0.75, ex + r * 0.75, ey + r * 0.75], fill=(60, 150, 240, 255)); dr.ellipse([ex - r * 0.32, ey - r * 0.32, ex + r * 0.32, ey + r * 0.32], fill=(20, 20, 30, 255))
+            dr.ellipse([ex - r * 0.5, ey - r * 0.55, ex - r * 0.2, ey - r * 0.25], fill=(255, 255, 255, 255))
         elif kind == 'open':
             dr.ellipse([ex - ew * 0.75, ey - eh * 1.2, ex + ew * 0.75, ey + eh * 1.2], fill=eyecol + (255,))
         elif kind == 'wide':
@@ -296,12 +335,14 @@ def face(cv, sp, X, Y, D, view, expr):
             r = 0.1 * D; dr.ellipse([ex - r, ey - r, ex + r, ey + r], outline=K + (255,), width=int(ol * 0.6))
             if s_ < 0: dr.line([(ex + r, ey), (ex + 2 * gap - r, ey)], fill=K + (255,), width=int(ol * 0.5))
         # brows: thick tapered stroke, inner ends down when angry
+        dr = real if 'brows' in P else NULL
         by = ey - 0.13 * D - e.get('brow', 0) * D - (0.04 * D if (e.get('one_up') and s_ > 0) else 0)
         inner = e.get('tilt', 0) * 0.04 * D; bw = 0.085 * D
         x_in, x_out = ex - s_ * bw, ex + s_ * bw
         pts = [(x_out, by + 0.01 * D), (ex, by - 0.012 * D), (x_in, by + inner)]
         dr.line(pts, fill=sp.get('brow_col', K) + (255,), width=int(0.045 * D), joint='curve')
         for p in (pts[0], pts[-1]): r_ = 0.02 * D; dr.ellipse([p[0] - r_, p[1] - r_, p[0] + r_, p[1] + r_], fill=sp.get('brow_col', K) + (255,))
+    dr = real if 'mouth' in P else NULL
     my = Y + 0.76 * D - D / 2; mx = X + fx * 1.1
     if sp.get('mustache'):
         mc = sp.get('must_col', (60, 40, 30)); my_ = my - 0.03 * D
@@ -528,3 +569,29 @@ def draw(sp, view='front', expr='deadpan', size=(600, 1000)):
 def finish(cv, W, H):
     im = cv.im.resize((W, H), Image.LANCZOS)
     bb = im.getbbox(); return im.crop(bb) if bb else im
+
+
+def face_piece(sp, expr, parts, size=(600, 1000), view='front'):
+    """Only the chosen face parts ('eyes', 'brows', 'mouth') on a transparent canvas, at the same place as on the full head.
+    Returns the crop box of the head too, so all pieces line up when stacked."""
+    W, H = size; cv = Canvas(W, H); D = 0.42 * W * SS * sp.get('head_k', 1.0); cv.D = D; cv.ol = max(3, int(0.035 * D))
+    X = cv.W / 2; Y = cv.H * 0.26
+    face(cv, dict(sp, _parts=tuple(parts)), X, Y, D, view, expr)
+    im = cv.im.resize((W, H), Image.LANCZOS); r = D / SS * 0.62
+    box = (int(X / SS - r), int(Y / SS - r), int(X / SS + r), int(Y / SS + r))
+    return im.crop(box)
+
+
+def head_only(sp, expr, size=(600, 1000), view='front'):
+    """Full head (hair, hat, face) cut at the chin, same box as face_piece plus room for hats."""
+    sp2 = dict(sp)
+    W, H = size; im = draw_uncropped(sp2, view, expr, size); D = 0.42 * W * sp.get('head_k', 1.0); X, Y = W / 2, H * 0.26; r = D * 0.62
+    return im.crop((int(X - r * 1.5), int(Y - r * 1.6), int(X + r * 1.5), int(Y + r * 0.95)))
+
+
+def draw_uncropped(sp, view='front', expr='deadpan', size=(600, 1000)):
+    global finish
+    keep = finish
+    finish = lambda cv, W, H: cv.im.resize((W, H), Image.LANCZOS)
+    try: return draw(sp, view, expr, size)
+    finally: finish = keep
