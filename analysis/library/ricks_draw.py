@@ -447,7 +447,10 @@ def hair(cv, sp, X, Y, D, view):
         pts += [(X + R * 1.1, top + low * D), (X + R * 1.1, top + 2 * D), (X - R * 1.1, top + 2 * D)]
         c_.polygon(pts, fill=255); hm = Image.fromarray(np.where(np.array(cut) > 0, 0, np.array(hm)).astype(np.uint8))
         if kind == 'tufts':
-            for s_ in (-1, 1): h2 = ImageDraw.Draw(hm); h2.ellipse([X + s_ * 0.44 * D - 0.1 * D, top + 0.15 * D, X + s_ * 0.44 * D + 0.1 * D, top + 0.42 * D], fill=255)
+            for s_ in (-1, 1):
+                h2 = ImageDraw.Draw(hm); tx = X + s_ * 0.44 * D; tr = 0.1 * D
+                if view == '34' and s_ == 1: tx = X + 0.5 * D; tr = 0.07 * D          # far tuft tucks behind the head edge
+                h2.ellipse([tx - tr, top + 0.15 * D, tx + tr, top + 0.42 * D], fill=255)
         if kind == 'quiff':
             ImageDraw.Draw(hm).ellipse([X - 0.3 * D + fx, top - 0.16 * D, X + 0.22 * D + fx, top + 0.18 * D], fill=255)
         if kind == 'bun':
@@ -584,7 +587,12 @@ def hat(cv, sp, X, Y, D, view):
 
 
 # ---------------- whole body ----------------
-def draw(sp, view='front', expr='deadpan', size=(600, 1000)):
+POSE = dict(   # (elbow dx, dy, hand dx, dy) from the shoulder in head widths, mirrored per side; leg spread
+    happy=((0.3, -0.12), (0.44, -0.58), 0.02), shocked=((0.38, -0.02), (0.27, -0.52), 0.05), smug=((0.36, 0.22), (0.12, 0.45), 0.0),
+    angry=((0.3, 0.32), (0.44, 0.66), 0.07), closed=((0.22, 0.4), (0.17, 0.8), -0.01))
+
+
+def draw(sp, view='front', expr='deadpan', size=(600, 1000), pose=None):
     W, H = size; cv = Canvas(W, H); D = 0.42 * W * SS * sp.get('head_k', 1.0); cv.D = D; cv.ol = max(3, int(0.035 * D))
     X = cv.W / 2; Y = cv.H * 0.26
     tw = 0.8 * D * sp.get('build', 1.0); th = (0.95 + (0.75 if sp.get('top') == 'dress' else 0)) * D * sp.get('tall', 1.0)
@@ -592,13 +600,15 @@ def draw(sp, view='front', expr='deadpan', size=(600, 1000)):
     dr = cv.d(); lw = 0.05 * D; by = ty0 + th
     # legs + shoes
     for s_ in (-1, 1):
-        x0 = X + s_ * 0.16 * D + (0.04 * D if view == '34' else 0); x1 = x0 + s_ * 0.02 * D
+        x0 = X + s_ * 0.16 * D + (0.04 * D if view == '34' else 0); x1 = x0 + s_ * (0.02 + (POSE[pose][2] if pose in POSE else 0)) * D
         limb(dr, [(x0, by - 0.1 * D), (x1, by + legL)], lw)
         dr.ellipse([x1 - 0.09 * D + s_ * 0.04 * D, by + legL - 0.03 * D, x1 + 0.09 * D + s_ * 0.04 * D, by + legL + 0.06 * D], fill=K + (255,))
     # far arm behind body in 3/4
     sh_y = ty0 + 0.22 * D
     def arm(s_, behind=False):
         x0 = X + s_ * tw * 0.36; e = (X + s_ * tw * 0.62, sh_y + 0.38 * D); h_ = (X + s_ * tw * 0.66, sh_y + 0.78 * D)
+        if pose in POSE:
+            (ex_, ey_), (hx_, hy_), _ = POSE[pose]; e = (x0 + s_ * ex_ * D, sh_y + ey_ * D); h_ = (x0 + s_ * hx_ * D, sh_y + hy_ * D)
         if behind: e = (e[0] - s_ * 0.08 * D, e[1]); h_ = (h_[0] - s_ * 0.12 * D, h_[1] - 0.04 * D)
         limb(dr, [(x0, sh_y), e, h_], lw * 0.9); r = 0.065 * D; dr.ellipse([h_[0] - r, h_[1] - r, h_[0] + r, h_[1] + r], fill=K + (255,))
     if view == '34': arm(-1, True)
