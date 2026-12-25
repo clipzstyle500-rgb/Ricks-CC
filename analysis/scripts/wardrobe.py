@@ -266,6 +266,7 @@ def detail(d, X, ty0, hip, D, c):
 # ---------- hats on the dome ----------
 def hat(d, X, top, D, kind, c):
     ol = max(3, int(D * ck.OUTLINE)); col = c.get('hat_col', (230, 190, 60))
+    if kind in RIO_HAIR: rio_hair(d, X, top, D, c, kind); return
     if c.get('hair_col') and kind != 'spiky':                      # pass 37: green spiky hair is the main character's own; under a hat only a smooth crown + fringe
         spiky_hair(d, X, top, D, c, spikes=kind is None)
     if kind == 'hardhat':
@@ -470,6 +471,63 @@ def hat(d, X, top, D, kind, c):
         d.chord([X - D * 0.42, top - D * 0.04, X + D * 0.42, top + D * 0.5], 180, 360, fill=col, outline=K, width=ol)
         d.rounded_rectangle([X - D * 0.43, top + D * 0.14, X + D * 0.43, top + D * 0.25], 8, fill=dk(col, 0.82), outline=K, width=ol)
         d.ellipse([X - D * 0.09, top - D * 0.16, X + D * 0.09, top + D * 0.02], fill=(250, 246, 236), outline=K, width=ol)
+
+
+RIO_HAIR = ('sidepart', 'quiff', 'curly', 'messy')
+
+
+def rio_hair(d, X, top, D, c, style):
+    """Rio hair options (2026-12-25, user: "Rio hair style need to change"): smooth side part, tall quiff, curly, messy tufts."""
+    import math
+    ol = max(3, int(D * ck.OUTLINE)); col = c.get('hair_col', (96, 168, 92)); cy = top + DOME[2] * D
+    pts = hs.outline(X, cy, D, DOME)
+    lim = lambda x: cy - 0.3 * D + 0.2 * D * min(1.0, abs(x - X) / (0.44 * D)) ** 2
+    up = [(x, y) for x, y in pts if y < lim(x)]
+    up.sort(key=lambda p: -math.atan2(-(p[1] - (cy - 0.1 * D)), p[0] - X))
+    n = 40; arc = [up[int(i * (len(up) - 1) / (n - 1))] for i in range(n)]
+    C = (X, cy - 0.1 * D); xl, xr = arc[0][0], arc[-1][0]
+    def out(i, push):
+        x, y = arc[i]; vx, vy = x - C[0], y - C[1]; L = math.hypot(vx, vy) + 1e-6; return (x + vx / L * push, y + vy / L * push)
+    dark = dk(col, 0.78)
+    if style == 'curly':                                                       # ring of round curls over a filled crown
+        crown = [out(i, 0.05 * D) for i in range(n)] + [(x, lim(x) + 0.03 * D) for x in [xr + (xl - xr) * k / 10 for k in range(11)]]
+        d.polygon(crown, fill=col)
+        r = 0.085 * D
+        for i in range(0, n, 3):
+            px, py = out(i, 0.05 * D); d.ellipse([px - r, py - r, px + r, py + r], fill=col, outline=K, width=ol)
+        for k in range(7):
+            x = xr + (xl - xr) * k / 6; y = lim(x) + 0.04 * D; d.ellipse([x - r, y - r, x + r, y + r], fill=col, outline=K, width=ol)
+        for k in range(5):
+            x = X + (-0.24 + 0.12 * k) * D; y = cy - 0.42 * D + 0.04 * D * (k % 2); d.arc([x - r * 0.8, y - r * 0.8, x + r * 0.8, y + r * 0.8], 200, 340, fill=dark, width=max(2, ol // 2))
+        return
+    if style == 'sidepart':                                                    # smooth crown, fringe swept from a left part down to the right
+        crown = [out(i, 0.035 * D) for i in range(n)]
+        fr = [(xr + 0.01 * D, lim(xr) + 0.02 * D)]
+        for k in range(1, 12):
+            t = k / 11; x = xr + (xl - xr) * t; fr.append((x, lim(x) + 0.11 * D * (1 - t) ** 1.4 - 0.02 * D * t))
+        poly = crown + fr
+    elif style == 'quiff':                                                     # tall swept-up front, short sides
+        crown = []
+        for i in range(n):
+            t = i / (n - 1); bump = 0.2 * D * math.exp(-((t - 0.42) / 0.2) ** 2)
+            crown.append(out(i, 0.03 * D + bump))
+        fr = [(x, lim(x) + 0.02 * D) for x in [xr + (xl - xr) * k / 10 for k in range(11)]]
+        poly = crown + fr
+    else:                                                                      # messy: a few big soft tufts, uneven fringe
+        crown = []
+        for i in range(n):
+            t = i / (n - 1); w = math.sin(t * math.pi * 6.5) ** 2
+            crown.append(out(i, 0.02 * D + 0.075 * D * w * (0.6 + 0.4 * ((i * 5) % 3) / 2)))
+        fr = []
+        for k in range(13):
+            x = xr + (xl - xr) * k / 12; fr.append((x, lim(x) + (0.07 * D if k % 3 == 1 else 0.01 * D)))
+        poly = crown + fr
+    d.polygon(poly, fill=col); d.line(poly + [poly[0]], fill=K, width=ol, joint='curve')
+    if style == 'sidepart': d.line([(X - 0.2 * D, cy - 0.5 * D), (X - 0.16 * D, cy - 0.34 * D)], fill=dark, width=max(2, ol // 2))
+    if style == 'quiff':
+        for k in range(3): d.arc([X - 0.32 * D + k * 0.08 * D, cy - 0.7 * D, X + 0.14 * D + k * 0.08 * D, cy - 0.3 * D], 200, 280, fill=dark, width=max(2, ol // 2))
+    if style == 'messy':
+        for k in range(4): x0 = X + (-0.25 + 0.16 * k) * D; d.line([(x0, cy - 0.5 * D), (x0 + 0.06 * D, cy - 0.38 * D)], fill=dark, width=max(2, ol // 2))
 
 
 def spiky_hair(d, X, top, D, c, spikes=True):
