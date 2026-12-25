@@ -198,9 +198,9 @@ def s2(u, t, f):
         elif f < 138: e = blink(f, 126, 'winky', 'confident')
         else: e = blink(f, 137, 'confident', 'happy')
         actors = [R('thief', P, deg(ox) + 25, Pr, e, h=SEAT_H)] if door > 0.35 else []
-    c = (CAR[0], CAR[1]); a = lerp(150, 100, E_(f, 88, 148)); Rr = lerp(6.2, 2.4, E_(f, 100, 124)); z = lerp(4.6, 1.1, E_(f, 100, 124))   # high, then down to eye level at the door (gestures read big)
+    c = (CAR[0], CAR[1]); a = lerp(150, 92, E_(f, 88, 120)); Rr = lerp(6.2, 2.4, E_(f, 100, 124)); z = lerp(4.6, 1.1, E_(f, 100, 124))   # high, then down to eye level at the door (gestures read big)
     cam = orbit(c, Rr, a, z); tgt = V((c[0], c[1], 0.5)).lerp(V(head((seat.x, seat.y, SEAT_Z), SEAT_H)), E_(f, 117, 148) * 0.8)
-    tgt = tgt.lerp(V((2.0, -17.5, 0.8)), E_(f, 141, 148))
+    tgt = tgt.lerp(V((2.7, -18.6, 0.8)), E_(f, 141, 148))
     return look(cam, tgt, lerp(22, 30, E_(f, 113, 124)), lerp(4, -2, seg(f, 88, 148)), car=st if on else None, actors=actors, doors=dict(r=door))
 
 
