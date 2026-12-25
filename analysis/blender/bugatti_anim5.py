@@ -299,7 +299,7 @@ def s4(u, t, f):
     else:
         k = E_(f, 244, 262); az = math.radians(lerp(-4, 18, k)); d = lerp(2.6, 1.6, k)
         cam = hd + V((d * math.sin(az), -d * math.cos(az), -0.25)); tgt = hd + V((0, 0, -0.12)); roll = 0
-        if f >= 267: q = E_(f, 267, 280); tgt = tgt + V((-0.55 * q, -0.2 * q, -0.05 * q)); roll = -2 * q       # pan toward the sound (+3 after her eyes)
+        if f >= 267: q = E_(f, 267, 280); roll = -2 * q       # pan toward the sound (+3 after her eyes)
     return look(cam, tgt, 22, roll, car=None, actors=a, props=props)
 
 
@@ -363,11 +363,11 @@ def s6(u, t, f):
     a = [R('girl', tuple(P), yaw, Pr, e, h=1.75)]
     hd = V(head(tuple(P), 1.75))
     if f < 373:
-        cam = P + out * 1.7 - nose * 1.4 + V((0, 0, 0.85)); tgt = P + V((0, 0, 0.95)) - nose * 0.3; dof = None; lens = 22
+        cam = P + out * 1.6 + nose * 1.5 + V((0, 0, 0.85)); tgt = P + V((0, 0, 0.95)) + nose * 0.2; dof = None; lens = 22
         if f >= 366: tgt = tgt.lerp(hd, E_(f, 366, 370) * 0.6)
     else:
-        mm = V(m); cam = mm + nose * lerp(0.85, 0.72, seg(f, 373, 418)) + out * 0.22 + V((0, 0, -0.3)); lens = 32
-        tgt = (mm + V((0, 0, -0.3))).lerp(hd, 0.25); dof = tuple(mm + V((0, 0, -0.28))) if f < 388 else tuple(hd)
+        mm = V(m); cam = mm + nose * lerp(0.62, 0.52, seg(f, 373, 418)) + out * 0.2 + V((0, 0, -0.24)); lens = 32
+        tgt = (mm + V((0, 0, -0.2))).lerp(hd, 0.2); dof = tuple(mm + V((0, 0, -0.28))) if f < 388 else tuple(hd)
         if f >= 405: cam = cam.lerp(hd + nose * 0.95 + out * 0.1, 0.15 * E_(f, 405, 418))
     return look(cam, tgt, lens, lerp(2, -1, seg(f, 352, 418)), car=arr, actors=a, dof=dof,
                 props={'fresh': (tuple(m), math.degrees(math.atan2(out.y, out.x)) + 90, swing)})
