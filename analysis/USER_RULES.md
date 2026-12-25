@@ -42,6 +42,22 @@ Read `library/animation/DIRECTION_actions.md` as the example. Write a DIRECTION 
 - One beat per word group: action, expression and camera listed per word group, with frames.
 - Put the list at the top of the DIRECTION file. The test video = the first six shots.
 
+### Frame-by-frame check (user, 2026-12-25: "Don't make mistake every scene highly look every frame by frame ... don't make small mistake")
+- Before sending ANY render, look at EVERY frame: contact sheets of all frames (every frame, not one per shot), 10 per row, and also play the cuts.
+- Check list per frame: character whole and on the set floor (no float, no clipping through the car or walls); outline full width; face white; eyes, mouth and hat in place; hands hold the prop; no pops or jumps between frames; no empty or white background; no text or numbers; camera not stuck; lighting not blown.
+- Fix every small mistake and re-render those frames. Log any new mistake here. Only then send.
+
+### Review + render pipeline (user, 2026-12-25)
+- Inspect frames UP CLOSE (crops at 2-3x on faces, hands, props, edges). Fix the weakest detail first, then the next.
+- A second agent reviews every test like a picky animation director: two rounds (review -> fix -> review -> fix) before sending.
+- Render optimised: all CPU cores (threads = nproc), persistent data, adaptive sampling + denoise, no wasted samples.
+- Export each shot as its own video file (shot01.mp4 ... shotNN.mp4) plus the joined test.
+- Camera travel (Ricks, PLAYBOOK 5): ~60% travels, ~30% dissolves, <=10% hard cuts; travels eased ~18 frames in / ~18 out with the switch at peak speed; travels mid-sentence, dissolves on sentence starts or set/colour changes (camera still in a dissolve); push-ins ~0.5%/frame, pull-outs ~1.7x faster for reveals; hold ~0.4 s after a hard cut; NO shake, NO motion blur, rolls <=7 deg/s only when the story moves.
+
+### Reaction recipe (from the user's cartoon-shorts zip notes, `teardowns/cartoon_shorts_skill_notes.md`)
+- Eyes find it -> head follows 2-3 frames later with overshoot -> 2-frame blink at ~+15 frames -> new face with a head pop -> arms/body 2 frames after -> leftover face. ~0.5 s of nothing before the big face; hold the last face ~1 s.
+- Camera 0.4-0.8 m to the side of the face, chest height, head ~25 % of the width; creep while acting, fly ~1 s between framings; next shot changes size or angle by >30 deg.
+
 ### Timing (measured from Ricks)
 - Head turn: 5–6 eased frames. Features slide 0.15–0.2 head widths, and the hat turns and tilts ~10° with it.
 - Blink: 3 frames (squint, closed, squint). A new expression lands ONLY on a blink, except a shock.
