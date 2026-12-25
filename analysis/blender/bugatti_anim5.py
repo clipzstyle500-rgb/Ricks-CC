@@ -118,6 +118,7 @@ FGUN = [(0.34, 0.12, 0.3), (0.3, 0.02, 0.66)]
 HOLD_LOW = [(0.3, 0.3, 0.3), (0.34, 0.42, 0.62)]
 CUP_UP = [(0.36, 0.2, 0.32), (0.36, -0.14, 0.4)]      # beside the chin, never behind the head
 FINGER = [(0.3, 0.36, 0.28), (0.36, 0.5, 0.6)]
+FINGER_SIDE = [(0.38, 0.3, 0.02), (0.62, 0.4, 0.06)]     # straight out sideways: fingertip on the paint beside her
 FINGER_UP = [(0.3, 0.16, 0.3), (0.16, -0.22, 0.42)]
 SEAT_LEGS = {s: [(s * 0.03, 0.12, 0.5), (s * 0.04, 0.42, 0.8)] for s in (1, -1)}
 SEAT_H = 1.35; SEAT_Z = 0.6 - 0.814 * SEAT_H                 # seated thief: head centre at 0.6 m, inside the door hole (not through the roof)
@@ -344,11 +345,11 @@ def s6(u, t, f):
     pa, pb = V(car_at(arr, -1.5, 1.3)), V(car_at(arr, -1.48, -0.15))
     yaw = deg(-out); Pr = RR.idle((f % 48) / 48); e = 'suspicious'
     if f < 366:                                                        # walks along the flank, finger on the paint
-        P = pa.lerp(pb, E_(f, 351, 366)); Pr = RR.walk(((f - 351) % 14) / 14); Pr['arms'] = arms(r=FINGER); yaw = deg(-nose) - 40
+        P = pa.lerp(pb, E_(f, 351, 366)); Pr = RR.walk(((f - 351) % 14) / 14); Pr['arms'] = arms(l=[(-x, y, z) for x, y, z in FINGER_SIDE]); yaw = deg(out * 1.6 + nose * 1.5) - 35   # car-side hand on the paint
     else:
         P = pb
     if 366 <= f < 373:                                                 # inspects the finger: clean
-        Pr['arms'] = arms(r=FINGER_UP); e = 'squint'; yaw = deg(-nose) - 70
+        Pr['arms'] = arms(r=FINGER_UP); e = 'squint'; yaw = deg(out * 1.6 + nose * 1.5) - 15
     if f >= 373:
         P = V(m) - nose * 0.62 + out * 0.42; P.z = 0; yaw = deg(V(m) - P) + 15
         Pr = dict(RR.idle((f % 48) / 48), lean=14, hip_dy=0.06)

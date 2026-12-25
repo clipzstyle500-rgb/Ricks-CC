@@ -132,6 +132,7 @@ Read `library/animation/DIRECTION_actions.md` as the example. Write a DIRECTION 
 - NEVER let a hose, cable or rope sink into the ground or end in mid-air. It must sag ABOVE the floor and plug into something real: a pump, a jerry can or the car (user flagged Bugatti v5 frames 172-182).
 - NEVER let a held or plugged prop float off its surface. A nozzle sits IN the filler on the car body, and a prop in a hand sits IN the hand. Raycast the surface, don't guess (user flagged Bugatti v5 frames 172-182).
 - NEVER let a set piece (gate pillar, post, wall) fill the frame during a camera travel. Check every travel frame for objects near the camera path (Bugatti v5 frames 143-154).
+- NEVER film a walking beat from behind, so only the back of the head shows. The camera leads in front, and the character turns 3/4 to camera. An arm touching something beside them reaches SIDEWAYS (left arm = negative x in the rig), never forward across the body.
 - NEVER draw a patterned shirt's pattern only in front view. Stripes and prints show at every angle (side and back too).
 - MUST follow the 14-video camera rules (user, 2026-12-22, "Must Ricks Clips 14 video style camera travel"):
   - travels eased about 18 frames in and 18 frames out, with the switch at peak speed;
