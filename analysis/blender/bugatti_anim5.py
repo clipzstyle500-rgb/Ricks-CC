@@ -175,7 +175,7 @@ def s1(u, t, f):
 
 
 # ------------------------------------------------------------------ SHOT 2: the car pops in/out ("times"), then 3 window gags
-GATE_C = V((2.2, -24.0, 0))
+GATE_C = V((2.6, -24.0, 0))
 def leave_gate(t, t1):
     """Pulls away nose-first and steers out through the middle of the open gate (not into the wall), fast."""
     u = max(0.0, t / t1); d = 14 * u * u; P0 = V((CAR[0], CAR[1], 0)); new = (GATE_C - P0).normalized(); fr = V((BA.FRONT[0], BA.FRONT[1], 0))
@@ -202,7 +202,9 @@ def s2(u, t, f):
     c = (CAR[0], CAR[1]); a = lerp(150, 92, E_(f, 88, 120)); Rr = lerp(6.2, 2.4, E_(f, 100, 124)); z = lerp(4.6, 1.1, E_(f, 100, 124))   # high, then down to eye level at the door (gestures read big)
     cam = orbit(c, Rr, a, z); tgt = V((c[0], c[1], 0.5)).lerp(V(head((seat.x, seat.y, SEAT_Z), SEAT_H)), E_(f, 117, 148) * 0.8)
     tgt = tgt.lerp(V((2.7, -18.6, 0.8)), E_(f, 141, 148))
-    return look(cam, tgt, lerp(22, 30, E_(f, 113, 124)), lerp(4, -2, seg(f, 88, 148)), car=st if on else None, actors=actors, doors=dict(r=door))
+    carv = st if on else None
+    if f >= 144: carv = B3.car_in(t, 4.8, 5.45); actors = []; door = 0.0          # the camera has left him: next night's car already rolls in at the gate
+    return look(cam, tgt, lerp(22, 30, E_(f, 113, 124)), lerp(4, -2, seg(f, 88, 148)), car=carv, actors=actors, doors=dict(r=door))
 
 
 # ------------------------------------------------------------------ SHOT 3: drives in, steps out, the gas gun, spin, blow, sneak off
@@ -214,7 +216,7 @@ def noz_handle():
 
 def s3(u, t, f):
     out, nose = car_axes(AROT); arr = dict(P=CAR, rot=AROT)
-    car = car_in(t, CUTS[2], 5.45) if f < 164 else arr
+    car = car_in(t, 4.8, 5.45) if f < 164 else arr
     pitch = -1.6 * math.sin(math.pi * seg(f, 165, 171)) if f >= 165 else 0.0                    # nose dips on the stop (+2)
     door = RR.aoxs(f - 163, 1, 5, 2, 3, -0.05, 0.1) if f >= 163 else 0.0
     if f >= 203: door = max(0.0, 1 - RR.aoxs(f - 203, 1, 4, 1, 3, -0.05, 0.05))             # shut again behind him
@@ -247,22 +249,21 @@ def s3(u, t, f):
         if f >= 210:                                                   # sneaks off into the dark, glancing back
             m = E_(f, 210, 224); P = fillp.lerp(fillp + out * 1.6 - nose * 1.2, m); P.z = 0
             Pr = RR.sneak(((f - 210) % 16) / 16); yaw = deg(out - nose * 0.7); e = 'sly'
-            if f >= 216: yaw += 140
+            yaw = deg(V(head(tuple(fillp))) + out * 4.2 - nose * 1.1 - P) - 40 if f >= 216 else yaw                   # glances back: 3/4 to camera
         actors = [R('thief', tuple(P), yaw, Pr, e, h=hh, prop='nozzle' if noz == 'hand' else None, pin=tuple(noz_handle()) if 186 <= f < 193 else None)]
     cp = V((car['P'][0], car['P'][1], 0.6)); fp = V(head(tuple(fillp)))
     c0 = V(lerpv((4.3, -13.4, 1.0), (3.4, -12.1, 0.8), E_(f, 149, 163))); g0 = cp + V((0, 0, 0.35)) * (1 - seg(f, 149, 163))   # level start: no ground-only frames in the travel
     c1 = outp + out * 2.4 - nose * 1.3 + V((0, 0, 1.0)); g1 = V(head(tuple(outp))) + V((0, 0, -0.3))
     # c0 starts east of the drive: clear of the pillar at (-0.85, -16.5)
-    hz = noz_handle(); c2 = hz + out * 1.05 - nose * 0.8 + V((0, 0, 0.12)); g2 = hz.lerp(fp, 0.6)        # tail side: gun, hand and his face
+    hz = noz_handle(); c2 = hz + out * 1.75 - nose * 1.2 + V((0, 0, 0.3)); g2 = hz.lerp(fp, 0.5) + V((0, 0, -0.15))        # tail side: gun, hand and his face
     c3 = fp + out * 2.0 - nose * 1.1 + V((0, 0, -0.35)); g3 = fp.lerp(hz, 0.35)
     c4 = c3 + out * 2.2 + V((0, 0, 1.6)); g4 = V(head(tuple(fillp + out * 1.0 - nose * 0.7)))
     if f < 165: cam, tgt = c0, g0
     elif f < 183: k = E_(f, 165, 172); cam, tgt = c0.lerp(c1, k), g0.lerp(g1, k)
-    elif f < 196: k = E_(f, 183, 186); cam, tgt = c1.lerp(c2, k), g1.lerp(g2, k)
-    elif f < 210: k = E_(f, 189, 195); cam, tgt = c2.lerp(c3, k), g2.lerp(g3, k)
+    elif f < 196: k = E_(f, 178, 188); cam, tgt = c1.lerp(c2, k), g1.lerp(g2, k)              # eased 10-frame push (no pops)
+    elif f < 210: k = E_(f, 192, 202); cam, tgt = c2.lerp(c3, k), g2.lerp(g3, k)
     else: k = E_(f, 210, 217); cam, tgt = c3.lerp(c4, k), g3.lerp(g4, k)      # still from 217 (dissolve)
-    if 186 <= f < 189: cam, tgt = c2, g2
-    lens = 26 if 186 <= f < 190 else 22
+    lens = 22
     return look(cam, tgt, lens, 0.0, car=car, actors=actors, doors=dict(l=door), pitch=pitch, nozzle=noz, spin=spin)
 
 
@@ -419,6 +420,12 @@ def split_doors(car):
         if BOX['y'][0] < c.y < BOX['y'][1] and BOX['z'][0] < c.z < BOX['z'][1]: return 'r' if c.x > 0.5 else 'l' if c.x < -0.5 else None
         return None
     bpy.context.view_layer.update()
+    Mi = M.inverted(); Nm = M.to_3x3().transposed()                      # car -> mesh-local points / normals
+    bm = bmesh.new(); bm.from_mesh(o.data)                              # slice along the door box first: clean straight door edges, no torn spikes
+    for co, no in [((0, BOX['y'][0], 0), (0, 1, 0)), ((0, BOX['y'][1], 0), (0, 1, 0)), ((0, 0, BOX['z'][0]), (0, 0, 1)),
+                   ((0, 0, BOX['z'][1]), (0, 0, 1)), ((0.5, 0, 0), (1, 0, 0)), ((-0.5, 0, 0), (1, 0, 0))]:
+        bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=Mi @ Vector(co), plane_no=(Nm @ Vector(no)).normalized(), dist=1e-5)
+    bm.to_mesh(o.data); bm.free(); o.data.update()
     for sd in ('r', 'l'):
         d = o.copy(); d.data = o.data.copy(); d.name = f'door_{sd}'; bpy.context.collection.objects.link(d)
         bm = bmesh.new(); bm.from_mesh(d.data)
