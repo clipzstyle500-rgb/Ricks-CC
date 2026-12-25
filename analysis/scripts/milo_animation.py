@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+import numpy as np
+import math
 """Milo face rig + a 4 s test animation timed from face_tracking_frames.csv (pass 19).
     python milo_animation.py OUTDIR  -> milo_animation.mp4, milo_animation.gif, milo_face_rig.png
 Fake-3D tricks measured in the hits, all done on a FLAT head:
@@ -20,6 +22,9 @@ COST = [c for c in wd.COSTUMES if c['name'] == 'Everyday Milo'][0]
 MOUTH = ['line', 'flat', 'small', 'open', 'big', 'wide', 'teeth', 'grin', 'O', 'smile', 'smirk']
 RICKS_EYES = False
 EYES = ['half', 'open', 'wide', 'closed', 'happy', 'squint']
+
+
+BROW_V2 = True
 
 
 def face(d, X, cy, D, eyes='half', look=0.0, brow=0.0, brow_tilt=0.0, mouth='line', slide=0.0, brows='flat'):
@@ -56,8 +61,14 @@ def face(d, X, cy, D, eyes='half', look=0.0, brow=0.0, brow_tilt=0.0, mouth='lin
             d.arc([ex - w * 0.55, ey - h * 0.3, ex + w * 0.55, ey + h * 0.9], 200, 340, fill=K, width=lw)
         by = ey - D * 0.15 - brow * D; bw = D * 0.15 * k; t = brow_tilt * D * 0.04
         if brows == 'none': continue
-        if brows == 'one_up' and s > 0: by -= D * 0.05
-        if RICKS_EYES:                                       # hits: thick, slightly arched brows
+        if brows == 'one_up' and s > 0: by -= D * 0.05; brow = brow + 0.05
+        if RICKS_EYES and BROW_V2:                           # 2026-12-25: thick tapered brow, low enough to clear the fringe; tilt is symmetric
+            bw2 = bw * 1.2; by2 = ey - D * 0.128 - brow * D; inner = brow_tilt * D * 0.05   # + = angry (inner ends DOWN), - = worried
+            xo, xi = ex + s * bw2 / 2, ex - s * bw2 / 2                                     # outer / inner end (inner = toward the nose)
+            pts = [(xo + (xi - xo) * u, by2 - D * 0.018 * math.sin(u * math.pi) + inner * u) for u in np.linspace(0, 1, 9)]
+            d.line(pts, fill=K, width=int(lw * 1.6), joint='curve')
+            for q in (pts[0], pts[-1]): r_ = lw * 0.78; d.ellipse([q[0] - r_, q[1] - r_, q[0] + r_, q[1] + r_], fill=K)
+        elif RICKS_EYES:                                     # hits: thick, slightly arched brows
             bw2 = bw * 1.25; d.arc([ex - bw2 / 2, by - s * t - D * 0.03, ex + bw2 / 2, by + s * t + D * 0.05], 200, 340, fill=K, width=int(lw * 1.5))
         else:
             d.line([(ex - bw / 2, by - s * t), (ex + bw / 2, by + s * t)], fill=K, width=lw)
