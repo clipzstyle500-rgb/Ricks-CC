@@ -450,8 +450,11 @@ def milo_sprite(costume, eyes='open', mouth='line', look=0.0, slide=0.0, tilt=0.
     finally: hs.draw_head, wd.hat = keep_h, keep_hat; ck.ARM_BEND = 0.0
     _, _, _, head_bot = wd.torso_pts(X, Fy, D, legs if isinstance(legs, str) else None)
     HD = D * HEAD_SCALE
+    ck.OUTLINE = LIT_LINE                                                 # STYLE.md 02: thin line on the lit side ...
     L, neck = ma.head_layer(HD, dict(eyes=eyes, mouth=mouth, look=look, slide=slide, tilt=tilt, brow=brow, brows=brows), c=costume, fill=FACE_WHITE)
+    ck.OUTLINE = 0.034
     L = sphere_shade(L, HD, side)
+    L = ricks_head_finish(L, HD, side)                                    # ... about 2x on the shadow side + under the chin, lilac crescent
     im.alpha_composite(L, (int(X - neck[0]), int(head_bot - neck[1] + D * 0.04)))
     fl = None
     if hold:                                                               # props on their own layer: its alpha = 'food' mask kept out of the grade
@@ -529,6 +532,34 @@ def draw_hold(im, hands, D, hold):
         cx, cy = (lx + rx) / 2, (ly + ry) / 2; im.alpha_composite(img, (int(cx - w / 2), int(cy - img.size[1] * 0.85)))
         hands = [(cx - w * 0.47, cy - img.size[1] * 0.2), (cx + w * 0.47, cy - img.size[1] * 0.2)]                    # hands grip the tray's ends
     return hands
+
+
+LIT_LINE = 0.02          # STYLE.md 02 (pass 44): hits' head line ~3.5% of head width on average, thin on the lit side
+SHADOW_LINE = 0.022      # extra width added on the shadow side / under the chin (total ~2x the lit side)
+SPRITE_V = 2             # bump when the sprite look changes (sprite file cache key)
+
+
+def ricks_head_finish(L, D, side=1.0):
+    """Tips video + STYLE.md: outline thicker on the shadow side and under the chin; a soft lilac crescent
+    on the face's shadow side (about 1/5 of the face) so the white head reads round. Face stays white."""
+    a = np.asarray(L).astype(np.float32); al = a[..., 3] > 128
+    if not al.any(): return L
+    t = max(1, int(round(D * SHADOW_LINE)))
+    sx = t if side > 0 else -t                                              # side=1: sun on the left, shadow to the right
+    sh = np.roll(np.roll(al, t, 0), sx, 1) & ~al                            # dark crescent hugging the lower shadow edge
+    sh = cv2.GaussianBlur(sh.astype(np.float32), (0, 0), 0.6)
+    a[..., :3] = a[..., :3] * (1 - sh[..., None]) + np.array(K[:3], np.float32) * sh[..., None]
+    a[..., 3] = np.maximum(a[..., 3], sh * 255)
+    white = (a[..., :3].min(2) > 200) & al                                  # the white skin only
+    k = int(D * 0.18) | 1
+    face = cv2.morphologyEx(white.astype(np.uint8), cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))).astype(bool)   # eyes/mouth holes filled
+    c = int(D * 0.2)
+    lit = np.roll(np.roll(face, -int(c * 0.6), 0), -c if side > 0 else c, 1)
+    cres = (face & ~lit).astype(np.float32)
+    cres = cv2.GaussianBlur(cres, (0, 0), D * 0.035) * white
+    lilac = np.array([198, 186, 230], np.float32)                           # soft lilac, as on the hits (face L stays ~80+)
+    a[..., :3] = a[..., :3] * (1 - 0.9 * cres[..., None]) + lilac * 0.9 * cres[..., None]
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
 
 
 def sphere_shade(L, D, side=1.0):

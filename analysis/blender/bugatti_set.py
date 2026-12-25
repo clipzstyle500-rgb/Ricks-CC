@@ -472,7 +472,7 @@ def sprite_png(kind, **pose):
     import hashlib, json, numpy as np
     from PIL import Image
     import bugatti_cast as BC, milo_3d_sets as S
-    key = hashlib.md5((kind + json.dumps(pose, sort_keys=True, default=str) + str((S.HEAD_SCALE, S.TOR_SCALE, S.LEG_LEN))).encode()).hexdigest()[:12]; path = os.path.join(SPR, f'{kind}_{key}.png')
+    key = hashlib.md5((kind + json.dumps(pose, sort_keys=True, default=str) + str((S.HEAD_SCALE, S.TOR_SCALE, S.LEG_LEN, getattr(S, 'SPRITE_V', 1)))).encode()).hexdigest()[:12]; path = os.path.join(SPR, f'{kind}_{key}.png')
     if not os.path.exists(path) or not os.path.exists(path + '.box'):
         c = dict(girl=BC.GIRL, thief=BC.THIEF, thiefsuit=BC.THIEF_SUIT, guard=BC.GUARD, cop=BC.COP)[kind]
         t, _ = S.milo_sprite(c, **pose)
