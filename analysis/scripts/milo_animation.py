@@ -25,6 +25,7 @@ EYES = ['half', 'open', 'wide', 'closed', 'happy', 'squint']
 
 
 BROW_V2 = True
+EYE_K = 1.0          # 0.82 = Ricks-size small eyes (2026-12-25 cast)
 
 
 def face(d, X, cy, D, eyes='half', look=0.0, brow=0.0, brow_tilt=0.0, mouth='line', slide=0.0, brows='flat'):
@@ -44,7 +45,7 @@ def face(d, X, cy, D, eyes='half', look=0.0, brow=0.0, brow_tilt=0.0, mouth='lin
             d.line([(ex - w * 0.6, ey), (ex + w * 0.6, ey)], fill=K, width=lw)
         elif eyes_ == 'open':
             if RICKS_EYES:                                   # hits: solid tall black ovals, no shine dot (pass 27)
-                d.ellipse([ex - w * 0.33 + px, ey - h * 0.62, ex + w * 0.33 + px, ey + h * 0.62], fill=(30, 20, 18))   # hits' eyes: warm near-black (RGB ~30,20,18), no colour iris
+                k_ = EYE_K; d.ellipse([ex - w * 0.33 * k_ + px, ey - h * 0.62 * k_, ex + w * 0.33 * k_ + px, ey + h * 0.62 * k_], fill=(30, 20, 18))   # hits' eyes: warm near-black (RGB ~30,20,18), no colour iris
             else:
                 d.ellipse([ex - w * 0.38 + px, ey - h * 0.55, ex + w * 0.38 + px, ey + h * 0.55], fill=(30, 26, 30))
                 d.ellipse([ex - w * 0.12 + px, ey - h * 0.36, ex + w * 0.06 + px, ey - h * 0.12], fill=(255, 255, 255))

@@ -542,6 +542,7 @@ def draw_hold(im, hands, D, hold):
 
 LIT_LINE = 0.02          # STYLE.md 02 (pass 44): hits' head line ~3.5% of head width on average, thin on the lit side
 SHADOW_LINE = 0.022      # extra width added on the shadow side / under the chin (total ~2x the lit side)
+LILAC_K = 0.9            # strength of the shadow-side face tint (Ricks cast: 0.55)
 SPRITE_V = 2             # bump when the sprite look changes (sprite file cache key)
 
 
@@ -564,7 +565,7 @@ def ricks_head_finish(L, D, side=1.0):
     cres = (face & ~lit).astype(np.float32)
     cres = cv2.GaussianBlur(cres, (0, 0), D * 0.035) * white
     lilac = np.array([198, 186, 230], np.float32)                           # soft lilac, as on the hits (face L stays ~80+)
-    a[..., :3] = a[..., :3] * (1 - 0.9 * cres[..., None]) + lilac * 0.9 * cres[..., None]
+    a[..., :3] = a[..., :3] * (1 - LILAC_K * cres[..., None]) + lilac * LILAC_K * cres[..., None]
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
 
 
