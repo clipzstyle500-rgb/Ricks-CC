@@ -84,6 +84,11 @@ def draw_rig(sp, ang=0.0, P=None, expr='deadpan', size=(600, 1000), vol=True):
     up.fill(m, sp['main'], shade=0.28, light=-1)
     if ca > 0.45: RD.clothes(up, m, dict(sp, _sx=0.3 * tw * sa), X, ty0, tws, th, 'front')
     elif sp.get('top') == 'qipao': RD.flower_print(up, m, D)
+    elif sp.get('top') == 'stripes':                                       # a striped shirt is striped all round (side / back views too)
+        sl = Image.new('RGBA', (up.W, up.H), (0, 0, 0, 0)); sd = ImageDraw.Draw(sl); sec = sp.get('sec', (30, 30, 34))
+        for i in range(12):
+            if i % 2: yy = ty0 + i * th / 11; sd.rectangle([0, yy, up.W, yy + th / 22], fill=tuple(sec) + (255,))
+        sl.putalpha(Image.fromarray(np.minimum(np.array(sl.getchannel('A')), np.array(m)))); up.im.alpha_composite(sl)
     if vol:
         RD.volume(up, m, X, ty0 + th * 0.55, tws * 0.55, th * 0.62, core=0.42, hi=0.24, rim=0.38)
         cs = Image.new('L', (up.W, up.H), 0); ImageDraw.Draw(cs).ellipse([X - 0.42 * D, ty0 - 0.12 * D, X + 0.42 * D, ty0 + 0.14 * D], fill=120)

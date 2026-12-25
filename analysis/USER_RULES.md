@@ -128,6 +128,11 @@ Read `library/animation/DIRECTION_actions.md` as the example. Write a DIRECTION 
 - NEVER random camera angles for a story set: build every scene like the user's reference video (one fixed hero angle with the car centred, the same angle for day/night, car close-up inserts, a shop row with only the sign changing), in Rio Clips style ("All scene build like I send video but my style", Bugatti).
 - (tech) NEVER overlap two flat ground planes at the same height in Cycles: the overlap renders pure black (Bugatti set, 2026-12-23).
 ### Camera and edit
+- NEVER let a seated character's body show outside the car or over the door sill. The sill must hide the lower body, and they must sit INSIDE the cabin (user flagged Bugatti v5 frames 128/140, 2026-12-25: "Mistakes").
+- NEVER let a hose, cable or rope sink into the ground or end in mid-air. It must sag ABOVE the floor and plug into something real: a pump, a jerry can or the car (user flagged Bugatti v5 frames 172-182).
+- NEVER let a held or plugged prop float off its surface. A nozzle sits IN the filler on the car body, and a prop in a hand sits IN the hand. Raycast the surface, don't guess (user flagged Bugatti v5 frames 172-182).
+- NEVER let a set piece (gate pillar, post, wall) fill the frame during a camera travel. Check every travel frame for objects near the camera path (Bugatti v5 frames 143-154).
+- NEVER draw a patterned shirt's pattern only in front view. Stripes and prints show at every angle (side and back too).
 - MUST follow the 14-video camera rules (user, 2026-12-22, "Must Ricks Clips 14 video style camera travel"):
   - travels eased about 18 frames in and 18 frames out, with the switch at peak speed;
   - camera moving about 58 % of the time; push-ins about 0.5 % per frame (about 20 % a shot);

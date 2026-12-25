@@ -106,7 +106,7 @@ def arms(r=None, l=None, base=None):
 def mix(k, a0, a1): return [tuple(p + (q - p) * k for p, q in zip(u, v)) for u, v in zip(a0, a1)]
 def deg(v): return math.degrees(math.atan2(v[1], v[0]))
 def V(p): return Vector(p)
-def look(cam, tgt, lens=22, roll=0.0, **kw): return dict(cam=tuple(cam), tgt=tuple(tgt), lens=lens, roll=roll, **kw)
+def look(cam, tgt, lens=22, roll=0.0, **kw): return dict(dict(gate=1.0), cam=tuple(cam), tgt=tuple(tgt), lens=lens, roll=roll, **kw)   # gate open: the car drives through it
 def seg(f, a, b): return min(1.0, max(0.0, (f - a) / float(b - a)))
 def E_(f, a, b): return ease(seg(f, a, b))
 
@@ -146,7 +146,7 @@ def s1(u, t, f):
     hh = 1.7
     if f >= 25:                                                    # slide in: A crouch 3, X 6, O 2, S 4 -> seated
         kk = RR.aoxs(f - 25, 3, 6, 2, 4, -0.08, 0.06); m = max(0.0, min(1.0, kk))
-        P = p_door.lerp(seat, m); P.z = SEAT_Z * m + 0.12 * math.sin(math.pi * m)
+        P = p_door.lerp(seat, m); P.z = (SEAT_Z + 0.1) * m + 0.12 * math.sin(math.pi * m)
         yaw = (deg(ox) + 45) * (1 - m) + (deg(nz) + 60) * m; hh = 1.7 + (SEAT_H - 1.7) * m
         Pr = dict(RR.idle((f % 48) / 48), squash=1 - 0.24 * max(0, -kk), legs=SEAT_LEGS if m > 0.5 else {})
         expr = 'sly' if f < 40 else blink(f, 40, 'sly', 'confident')
@@ -157,7 +157,7 @@ def s1(u, t, f):
     car = st
     if f >= 58:                                                                        # squat 58-60 then a hard launch
         car = car_leave((f - 58) / 30.0, 0.0, 0.75); pitch = 3.0 * (1 - E_(f, 60, 72)) if f > 60 else -2.5 * E_(f, 58, 60)
-        P = V(car_at(car, 0.4, -0.15)); P.z = SEAT_Z
+        P = V(car_at(car, 0.4, -0.15)); P.z = SEAT_Z + 0.1
     actors = [R('thief', tuple(P), yaw, Pr, expr, h=hh)] if f < 55 else []          # door shut: he is inside (opaque canopy)
     hd = V(head(P, hh)); sh = V(head((seat.x, seat.y, SEAT_Z), SEAT_H))
     if f < 25:
@@ -175,12 +175,12 @@ def s1(u, t, f):
 
 # ------------------------------------------------------------------ SHOT 2: the car pops in/out ("times"), then 3 window gags
 def s2(u, t, f):
-    st = dict(P=CAR, rot=CROT); ox = outx(CROT); seat = V(car_at(st, 0.62, -0.15))     # leans out toward the open door
+    st = dict(P=CAR, rot=CROT); ox = outx(CROT); seat = V(car_at(st, 0.34, -0.15))     # inside the cabin: the sill hides his lower body
     on = ((f - 88) // 6) % 2 == 0 if f < 115 else True
     door = RR.aoxs(f - 115, 0, 5, 2, 3, 0, 0.1) if f >= 115 else 0.0
     actors = []
     if f >= 115:
-        P = (seat.x, seat.y, SEAT_Z - 0.03 * min(1, door)); Pr = dict(RR.idle((f % 48) / 48), legs=SEAT_LEGS)
+        P = (seat.x, seat.y, SEAT_Z + 0.1); Pr = dict(RR.idle((f % 48) / 48), legs=SEAT_LEGS)
         g = 0 if f < 127 else 1 if f < 138 else 2
         i = f - (117, 127, 138)[g]; kk = max(0.0, RR.aoxs(i, 2, 4, 2, 3, -0.2, 0.12))
         Pr['arms'] = arms(r=mix(kk, RR.default_arm(1), (FGUN, SALUTE, RR.THUMB_ARM)[g]))
@@ -188,9 +188,10 @@ def s2(u, t, f):
         elif f < 138: e = blink(f, 126, 'winky', 'confident')
         else: e = blink(f, 137, 'confident', 'happy')
         actors = [R('thief', P, deg(ox) + 25, Pr, e, h=SEAT_H)] if door > 0.35 else []
-    c = (CAR[0], CAR[1]); a = lerp(30, 100, E_(f, 88, 148)); Rr = lerp(6.2, 2.9, E_(f, 100, 140)); z = lerp(4.6, 1.05, E_(f, 100, 140))   # high, then down to eye level at the door
+    c = (CAR[0], CAR[1]); a = lerp(30, 100, E_(f, 88, 148)); Rr = lerp(6.2, 2.4, E_(f, 100, 124)); z = lerp(4.6, 1.1, E_(f, 100, 124))   # high, then down to eye level at the door (gestures read big)
     cam = orbit(c, Rr, a, z); tgt = V((c[0], c[1], 0.5)).lerp(V(head((seat.x, seat.y, SEAT_Z), SEAT_H)), E_(f, 117, 148) * 0.8)
-    return look(cam, tgt, 22, lerp(4, -2, seg(f, 88, 148)), car=st if on else None, actors=actors, doors=dict(r=door))
+    tgt = tgt.lerp(V((2.0, -17.5, 0.8)), E_(f, 141, 148))
+    return look(cam, tgt, lerp(22, 30, E_(f, 113, 124)), lerp(4, -2, seg(f, 88, 148)), car=st if on else None, actors=actors, doors=dict(r=door))
 
 
 # ------------------------------------------------------------------ SHOT 3: drives in, steps out, the gas gun, spin, blow, sneak off
@@ -206,11 +207,11 @@ def s3(u, t, f):
     pitch = -1.6 * math.sin(math.pi * seg(f, 165, 171)) if f >= 165 else 0.0                    # nose dips on the stop (+2)
     door = RR.aoxs(f - 163, 1, 5, 2, 3, -0.05, 0.1) if f >= 163 else 0.0
     if f >= 203: door = max(0.0, 1 - RR.aoxs(f - 203, 1, 4, 1, 3, -0.05, 0.05))             # shut again behind him
-    seat = V(car_at(arr, -0.42, -0.15)); outp = V(car_at(arr, -1.4, 0.1)); fillp = V(car_at(arr, -1.62, 0.9))
-    actors = []; noz = 'filler'; spin = 0.0; hh = 1.7
+    seat = V(car_at(arr, -0.42, -0.15)); outp = V(car_at(arr, -1.45, 0.6)); fillp = V(car_at(arr, -1.62, 0.9))
+    actors = []; noz = 'rest'; spin = 0.0; hh = 1.7
     if f >= 166:
         if f < 172:                                                    # hops out: arc, lands with a squash
-            m = E_(f, 166, 171); P = seat.lerp(outp, m); P.z = SEAT_Z * (1 - m) + 0.25 * math.sin(math.pi * m); hh = SEAT_H + (1.7 - SEAT_H) * m
+            m = E_(f, 166, 171); P = seat.lerp(outp, m); P.z = (SEAT_Z + 0.1) * (1 - m) + 0.25 * math.sin(math.pi * m); hh = SEAT_H + (1.7 - SEAT_H) * m
             Pr = dict(RR.idle(0), legs=SEAT_LEGS if m < 0.4 else {}); e = 'confident'; yaw = deg(out)
         elif f < 178:                                                  # stretch: A sink 2, X arms up 3, S
             P = outp; kk = RR.aoxs(f - 172, 2, 3, 1, 2, -0.2, 0.08); Pr = dict(RR.idle(0), arms=RR._arms_up(max(0, min(1.1, kk))), squash=1 - 0.05 * (f < 174))
@@ -220,20 +221,27 @@ def s3(u, t, f):
         else:
             P = fillp; Pr = RR.idle((f % 48) / 48); yaw = deg(-nose) + 35        # faces the tail / the camera, 3/4
             e = 'smug' if f < 192 else 'winky' if f < 196 else 'confident'
-            if f < 193:                                                # holds the gun in the filler, squeezes on "tank"
-                Pr['arms'] = arms(r=HOLD_LOW); Pr['squash'] = 1 - 0.02 * (f in (186, 187, 190, 191))
+            if f < 184:                                                # bends to the can, grabs the nozzle
+                Pr['arms'] = arms(r=HOLD_LOW); Pr['squash'] = 0.94
+            elif f < 186:                                              # lifts it 184-185
+                noz = 'hand'; Pr['arms'] = arms(r=HOLD_LOW)
+            elif f < 193:                                              # in the filler, squeezes on "tank"
+                noz = 'filler'; Pr['arms'] = arms(r=HOLD_LOW); Pr['squash'] = 1 - 0.02 * (f in (186, 187, 190, 191))
             elif f < 208:                                              # pull out 193-195, spin 196-203 on twos, blow 204-207
                 noz = 'hand'; Pr['arms'] = arms(r=HOLD_LOW if f < 204 else CUP_UP)
                 spin = 360 * 2 * ((min(f, 203) - 196) // 2 * 2) / 8.0 if f >= 196 else 0.0
                 e = 'confident' if f < 204 else 'blow'
+            else:                                                      # hangs it back on the can 208-209
+                Pr['arms'] = arms(r=HOLD_LOW); Pr['squash'] = 0.95
         if f >= 210:                                                   # sneaks off into the dark, glancing back
             m = E_(f, 210, 224); P = fillp.lerp(fillp + out * 1.6 - nose * 1.2, m); P.z = 0
             Pr = RR.sneak(((f - 210) % 16) / 16); yaw = deg(out - nose * 0.7); e = 'sly'
             if f >= 216: yaw += 140
-        actors = [R('thief', tuple(P), yaw, Pr, e, h=hh, prop='nozzle' if noz == 'hand' else None, pin=tuple(noz_handle()) if 183 <= f < 193 else None)]
+        actors = [R('thief', tuple(P), yaw, Pr, e, h=hh, prop='nozzle' if noz == 'hand' else None, pin=tuple(noz_handle()) if 186 <= f < 193 else None)]
     cp = V((car['P'][0], car['P'][1], 0.6)); fp = V(head(tuple(fillp)))
-    c0 = V(lerpv((-3.6, -16.4, 1.25), (-2.4, -15.0, 0.85), E_(f, 149, 163))); g0 = cp + V((0, 0, 0.35)) * (1 - seg(f, 149, 163))   # level start: no ground-only frames in the travel
-    c1 = outp + out * 2.4 + nose * 1.2 + V((0, 0, 1.0)); g1 = V(head(tuple(outp))) + V((0, 0, -0.3))
+    c0 = V(lerpv((4.3, -13.4, 1.0), (3.4, -12.1, 0.8), E_(f, 149, 163))); g0 = cp + V((0, 0, 0.35)) * (1 - seg(f, 149, 163))   # level start: no ground-only frames in the travel
+    c1 = outp + out * 2.4 - nose * 1.3 + V((0, 0, 1.0)); g1 = V(head(tuple(outp))) + V((0, 0, -0.3))
+    # c0 starts east of the drive: clear of the pillar at (-0.85, -16.5)
     hz = noz_handle(); c2 = hz + out * 1.05 - nose * 0.8 + V((0, 0, 0.12)); g2 = hz.lerp(fp, 0.6)        # tail side: gun, hand and his face
     c3 = fp + out * 2.0 - nose * 1.1 + V((0, 0, -0.35)); g3 = fp.lerp(hz, 0.35)
     c4 = c3 + out * 2.2 + V((0, 0, 1.6)); g4 = V(head(tuple(fillp + out * 1.0 - nose * 0.7)))
@@ -244,7 +252,7 @@ def s3(u, t, f):
     else: k = E_(f, 210, 217); cam, tgt = c3.lerp(c4, k), g3.lerp(g4, k)      # still from 217 (dissolve)
     if 186 <= f < 189: cam, tgt = c2, g2
     lens = 26 if 186 <= f < 190 else 22
-    return look(cam, tgt, lens, 0.0, car=car, actors=actors, doors=dict(l=door), pitch=pitch, nozzle=True, spin=spin)
+    return look(cam, tgt, lens, 0.0, car=car, actors=actors, doors=dict(l=door), pitch=pitch, nozzle=noz, spin=spin)
 
 
 # ------------------------------------------------------------------ SHOT 4 (day): tea walk -> double take -> cup drops -> phone -> freeze
@@ -429,12 +437,91 @@ def make_sparkles(n=5):
 
 
 def build(which):
-    sc = B4.build(which)
-    if G.get('car') is not None: split_doors(G['car'])
-    make_sparkles()
+    sc = B4.build(which); G['which'] = which
+    if G.get('car') is not None: split_doors(G['car']); snap_filler(G['car']); make_cabin(G['car'])
+    make_sparkles(); make_jerrycan()
     sc.render.threads_mode = 'FIXED'; sc.render.threads = os.cpu_count()             # every core
     sc.render.use_persistent_data = True; sc.cycles.use_adaptive_sampling = True; sc.cycles.use_denoising = True
     return sc
+
+
+def make_cabin(car):
+    """Two leather bucket seats + a dark tub inside the cabin, so an open door shows a real interior, not a black hole."""
+    lea = bpy.data.materials.new('cab_leather'); lea.use_nodes = True; b = lea.node_tree.nodes['Principled BSDF']
+    b.inputs['Base Color'].default_value = (0.32, 0.07, 0.05, 1); b.inputs['Roughness'].default_value = 0.45
+    tub = bpy.data.materials.new('cab_tub'); tub.use_nodes = True; b = tub.node_tree.nodes['Principled BSDF']
+    b.inputs['Base Color'].default_value = (0.05, 0.05, 0.06, 1); b.inputs['Roughness'].default_value = 0.6
+    def piece(loc, sz, m, rx=0.0):
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 0)); c = bpy.context.object; c.data.materials.append(m)
+        md = c.modifiers.new('b', 'BEVEL'); md.width = min(sz) * 0.3; md.segments = 4
+        c.parent = car; c.location = loc; c.scale = sz; c.rotation_euler.x = math.radians(rx); return c
+    for sx in (-1, 1):
+        piece((sx * 0.36, 0.32, 0.62), (0.46, 0.14, 0.7), lea, -12)      # seat back (behind the driver card at y -0.15)
+        piece((sx * 0.36, 0.14, 0.28), (0.46, 0.26, 0.12), lea)          # cushion (behind the card plane, never in front of him)
+    piece((0, -0.1, 0.22), (1.3, 1.3, 0.1), tub); piece((0, 0.52, 0.55), (1.3, 0.06, 0.6), tub)   # floor tub + rear bulkhead
+
+
+def snap_filler(car):
+    """Raycast the real body so the filler (and the nozzle in it) sits ON the paint, not floating beside it."""
+    o = [c for c in car.children_recursive if c.type == 'MESH' and c.name.startswith('Object')][0]
+    M = (car.matrix_world.inverted() @ o.matrix_world).inverted()       # car-local -> mesh-local
+    fx, fy, fz = B3.FILL; org = M @ Vector((-2.5, fy, fz)); dr = (M.to_3x3() @ Vector((1, 0, 0))).normalized()
+    ok, loc, nrm, idx = o.ray_cast(org, dr)
+    if ok:
+        hx = (M.inverted() @ loc).x; B3.FILL = (hx - 0.01, fy, fz); print('filler snapped: x', round(fx, 3), '->', round(hx, 3))
+
+
+JERRY_L = (-2.0, 1.45)        # car-local spot of the red jerry can the thief brought (hose runs into it)
+def make_jerrycan():
+    """Red steel jerry can (rounded box, X-pressings, handle bar, cap): the hose end plugs into its cap."""
+    mat = bpy.data.materials.new('jerry'); mat.use_nodes = True; b = mat.node_tree.nodes['Principled BSDF']
+    b.inputs['Base Color'].default_value = (0.62, 0.05, 0.03, 1); b.inputs['Roughness'].default_value = 0.35; b.inputs['Metallic'].default_value = 0.4
+    blk = bpy.data.materials.new('jerry_k'); blk.use_nodes = True; blk.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (0.02, 0.02, 0.02, 1)
+    root = bpy.data.objects.new('jerry', None); bpy.context.collection.objects.link(root)
+    def cube(loc, sz, m, bev=0.0):
+        bpy.ops.mesh.primitive_cube_add(size=1, location=loc); c = bpy.context.object; c.scale = sz; c.data.materials.append(m); c.parent = root
+        if bev: md = c.modifiers.new('b', 'BEVEL'); md.width = bev; md.segments = 3
+        return c
+    cube((0, 0, 0.22), (0.17, 0.34, 0.44), mat, 0.03)                       # body
+    for sx in (-1, 1):
+        x = cube((sx * 0.087, 0, 0.22), (0.01, 0.26, 0.04), mat, 0.004); x.rotation_euler.x = math.radians(38)   # X pressing
+        x = cube((sx * 0.087, 0, 0.22), (0.01, 0.26, 0.04), mat, 0.004); x.rotation_euler.x = math.radians(-38)
+    cube((0, -0.02, 0.47), (0.05, 0.22, 0.035), mat, 0.01)                   # handle bar
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.03, depth=0.05, location=(0, 0.13, 0.465)); c = bpy.context.object; c.data.materials.append(blk); c.parent = root
+    G['jerry'] = root; root.hide_render = True
+    for c in root.children: c.hide_render = True
+
+
+def hose_to_can(hp):
+    """Hose from the nozzle grip hp: drops in a slack loop that stays ABOVE the floor and plugs into the can's cap."""
+    out, nose = car_axes(AROT); cap = Vector(to_world(CAR, AROT, *JERRY_L)) + Vector((0, 0, 0.49))
+    sp = G['hose'].data.splines[0]
+    if len(sp.bezier_points) < 4: sp.bezier_points.add(4 - len(sp.bezier_points))
+    low = hp.lerp(cap, 0.5); low.z = max(0.06, min(hp.z, cap.z) - 0.6 * (hp - cap).length)
+    pts = [hp, hp + out * 0.12 + Vector((0, 0, -0.32)), low, cap]
+    for p, v in zip(sp.bezier_points, pts): p.co = v; p.handle_left_type = p.handle_right_type = 'AUTO'
+
+
+_place_nozzle0 = B3.place_nozzle
+def jerry_pos(): return Vector(to_world(CAR, AROT, *JERRY_L))
+def place_nozzle(on):
+    """night: the thief's red jerry can always stands by the spot, the nozzle resting on it ('rest'); s3 moves it into the
+    filler ('filler', his hand pinned on it) or into his hand ('hand', placed in apply)."""
+    mode = G.get('noz_mode') or ('rest' if G.get('which') == 'night' else None)
+    if mode is True: mode = 'filler'
+    j = G.get('jerry')
+    if j is not None:
+        for c in [j] + list(j.children): c.hide_render = not mode
+        j.location = jerry_pos(); j.rotation_euler.z = AROT
+    if not mode or G.get('nozzle') is None: _place_nozzle0(False); return
+    _place_nozzle0(True)
+    if G.get('fuel_lamp') is not None: G['fuel_lamp'].hide_render = G.get('noz_mode') is None
+    out, nose = car_axes(AROT); sc_ = NOZ_SC; r = G['nozzle']
+    if mode == 'rest':                                             # lying on the can's top, spout toward the cap
+        r.location = jerry_pos() + Vector((0, 0, 0.5 + 1.6 * sc_)) - out * (1.2 * sc_); r.rotation_euler = (0, 0, math.atan2(out.y, out.x))
+        bpy.context.view_layer.update()
+    hp = r.location + out * (2.45 * sc_) + Vector((0, 0, -1.6 * sc_)); hose_to_can(hp)
+B3.place_nozzle = place_nozzle
 
 
 def hand_world(i, a):
@@ -447,7 +534,9 @@ def hand_world(i, a):
 def apply(sc, s):
     for a in s['actors']:
         if a['pose'].get('prop') == 'nozzle': a['_noz'] = True
+    G['noz_mode'] = s.get('nozzle')
     B4.apply(sc, s)
+    for c in G.get('cards', []): c.visible_glossy = False      # no mirror ghosts of the cast in the paint
     car = G.get('car')
     if car is not None:
         car.rotation_euler.x = math.radians(s.get('pitch', 0.0))
@@ -466,8 +555,7 @@ def apply(sc, s):
                 r = G['nozzle']; off = Vector((math.cos(yaw), math.sin(yaw), 0)) * (2.45 * NOZ_SC) + Vector((0, 0, -1.6 * NOZ_SC))
                 r.location = loc - off; r.rotation_euler = (0, 0, yaw); bpy.context.view_layer.update()
                 n = Vector(to_world(CAR, AROT, *B3.FILL)); hp0 = n + out * (4.65 * NOZ_SC) + Vector((0, 0, 0.02 - 1.6 * NOZ_SC))
-                pts = [loc, loc + out * 0.3 + Vector((0, 0, -0.5)), hp0 + out * 2.2 - nose * 1.4 + Vector((0, 0, -hp0.z + 0.03))]
-                for p, v in zip(G['hose'].data.splines[0].bezier_points, pts): p.co = v; p.handle_left_type = p.handle_right_type = 'AUTO'
+                hose_to_can(loc)
     sp = s.get('sparks', [])
     for j, o in enumerate(G.get('sparks', [])):
         if j < len(sp): o.location = sp[j][0]; o.scale = (sp[j][1],) * 3; o.hide_render = False
