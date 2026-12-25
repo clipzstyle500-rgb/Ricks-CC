@@ -60,6 +60,28 @@ class Canvas:
     def d(s): return ImageDraw.Draw(s.im)
 
 
+def volume(cv, m, cx, cy, rx, ry, core=0.32, hi=0.35, rim=0.3, keep_light=False):
+    """3D form light on one part: key light from top-left, core shadow lower-right, bounce rim on the far edge, soft spec.
+    Works only inside mask m. keep_light: the lit side keeps its own colour (white faces stay white)."""
+    bb = m.getbbox()
+    if not bb: return
+    x0, y0, x1, y1 = bb; a = np.array(m.crop(bb), np.float32) / 255
+    yy, xx = np.mgrid[y0:y1, x0:x1].astype(np.float32); nx = (xx - cx) / rx; ny = (yy - cy) / ry
+    r2 = np.clip(nx * nx + ny * ny, 0, 1); nz = np.sqrt(1 - r2)
+    L = np.array([-0.55, -0.6, 0.58]); L = L / np.linalg.norm(L)
+    lam = np.clip(nx * L[0] + ny * L[1] + nz * L[2], -1, 1)
+    dark = np.clip((0.35 - lam) / 0.9, 0, 1) ** 1.3 * core
+    edge = np.clip((r2 - 0.72) / 0.28, 0, 1) * np.clip(nx * 0.8 + ny * 0.3, 0, 1)           # far-side bounce
+    spec = np.clip((lam - 0.86) / 0.14, 0, 1) ** 2 * hi
+    if keep_light: spec = spec * 0.4
+    reg = np.array(cv.im.crop(bb), np.float32); rgb = reg[..., :3]
+    rgb = rgb * (1 - dark[..., None] * np.array([1.0, 1.0, 0.82]))                            # cool shadow
+    rgb = rgb + (np.array([214, 206, 236]) - rgb) * (edge * rim)[..., None]
+    rgb = rgb + (255 - rgb) * spec[..., None]
+    reg[..., :3] = reg[..., :3] * (1 - a[..., None]) + np.clip(rgb, 0, 255) * a[..., None]
+    cv.im.paste(Image.fromarray(reg.astype(np.uint8), 'RGBA'), bb)
+
+
 def bean(cv, cx, y0, w, h, wt=0.74, lean=0):
     """Egg torso: narrower top (wt*w), widest near 70%, round bottom."""
     m = cv.mask(); dr = ImageDraw.Draw(m); pts = []
@@ -592,17 +614,23 @@ POSE = dict(   # (elbow dx, dy, hand dx, dy) from the shoulder in head widths, m
     angry=((0.3, 0.32), (0.44, 0.66), 0.07), closed=((0.22, 0.4), (0.17, 0.8), -0.01))
 
 
-def draw(sp, view='front', expr='deadpan', size=(600, 1000), pose=None):
+def draw(sp, view='front', expr='deadpan', size=(600, 1000), pose=None, vol=False):
     W, H = size; cv = Canvas(W, H); D = 0.42 * W * SS * sp.get('head_k', 1.0); cv.D = D; cv.ol = max(3, int(0.035 * D))
     X = cv.W / 2; Y = cv.H * 0.26
     tw = 0.8 * D * sp.get('build', 1.0); th = (0.95 + (0.75 if sp.get('top') == 'dress' else 0)) * D * sp.get('tall', 1.0)
     ty0 = Y + 0.34 * D; legL = (1.0 * D) * sp.get('legs_k', 1.0) - (0.75 * D if sp.get('top') == 'dress' else 0)
     dr = cv.d(); lw = 0.05 * D; by = ty0 + th
+    shine = []                                                         # (kind, pts) for 3D shine on limbs, hands, shoes
+    if vol:                                                            # soft floor shadow
+        sh = Image.new('L', (cv.W, cv.H), 0); fy = by + legL + 0.05 * D
+        ImageDraw.Draw(sh).ellipse([X - 0.5 * D, fy - 0.07 * D, X + 0.55 * D, fy + 0.07 * D], fill=110)
+        sh = sh.filter(ImageFilter.GaussianBlur(0.04 * D)); lay = Image.new('RGBA', (cv.W, cv.H), (40, 30, 50, 0)); lay.putalpha(sh); cv.im.alpha_composite(lay)
     # legs + shoes
     for s_ in (-1, 1):
         x0 = X + s_ * 0.16 * D + (0.04 * D if view == '34' else 0); x1 = x0 + s_ * (0.02 + (POSE[pose][2] if pose in POSE else 0)) * D
         limb(dr, [(x0, by - 0.1 * D), (x1, by + legL)], lw)
         dr.ellipse([x1 - 0.09 * D + s_ * 0.04 * D, by + legL - 0.03 * D, x1 + 0.09 * D + s_ * 0.04 * D, by + legL + 0.06 * D], fill=K + (255,))
+        shine.append(('limb', [(x0, by + 0.03 * D), (x1, by + legL - 0.04 * D)])); shine.append(('shoe', (x1 + s_ * 0.04 * D, by + legL + 0.01 * D)))
     # far arm behind body in 3/4
     sh_y = ty0 + 0.22 * D
     def arm(s_, behind=False):
@@ -611,10 +639,17 @@ def draw(sp, view='front', expr='deadpan', size=(600, 1000), pose=None):
             (ex_, ey_), (hx_, hy_), _ = POSE[pose]; e = (x0 + s_ * ex_ * D, sh_y + ey_ * D); h_ = (x0 + s_ * hx_ * D, sh_y + hy_ * D)
         if behind: e = (e[0] - s_ * 0.08 * D, e[1]); h_ = (h_[0] - s_ * 0.12 * D, h_[1] - 0.04 * D)
         limb(dr, [(x0, sh_y), e, h_], lw * 0.9); r = 0.065 * D; dr.ellipse([h_[0] - r, h_[1] - r, h_[0] + r, h_[1] + r], fill=K + (255,))
+        if not behind: shine.append(('limb', [(x0, sh_y), e, h_])); shine.append(('hand', h_))
     if view == '34': arm(-1, True)
     m = bean(cv, X + (0.03 * D if view == '34' else 0), ty0, tw * (0.94 if view == '34' else 1), th, wt=sp.get('top_w', 0.72))
     cv.fill(m, sp['main'], shade=0.28, light=-1)
     clothes(cv, m, sp, X + (0.03 * D if view == '34' else 0), ty0, tw, th, view)
+    if vol:
+        tcx = X + (0.03 * D if view == '34' else 0)
+        volume(cv, m, tcx, ty0 + th * 0.55, tw * 0.55, th * 0.62, core=0.42, hi=0.24, rim=0.38)
+        cs = Image.new('L', (cv.W, cv.H), 0); ImageDraw.Draw(cs).ellipse([X - 0.42 * D, ty0 - 0.12 * D, X + 0.42 * D, ty0 + 0.14 * D], fill=120)
+        cs = cs.filter(ImageFilter.GaussianBlur(0.035 * D)); cs = Image.fromarray((np.array(cs, np.float32) * np.array(m, np.float32) / 255).astype(np.uint8))
+        lay = Image.new('RGBA', (cv.W, cv.H), (30, 20, 50, 0)); lay.putalpha(cs); cv.im.alpha_composite(lay)   # head casts shadow on chest
     cv.edge(m)
     dr = cv.d()
     if view == '34': arm(1)
@@ -633,9 +668,16 @@ def draw(sp, view='front', expr='deadpan', size=(600, 1000), pose=None):
     t = np.clip((dshift - 0.72) / 0.45, 0, 1) * a * 0.85
     lil = np.array(LILAC if 'skin' not in sp else dk(skin, 0.78), np.float32)
     base = np.array(cv.im, np.float32); base[..., :3] = base[..., :3] * (1 - t[..., None]) + lil * t[..., None]; cv.im = Image.fromarray(base.astype(np.uint8), 'RGBA')
+    if vol: volume(cv, hm, X, Y, D * 0.52, D * 0.5, core=0.1, hi=0.0, rim=0.45, keep_light=True)
     cv.edge(hm)
     hair(cv, sp, X, Y, D, view)
     face(cv, sp, X, Y, D, view, expr)
+    if vol:                                                            # shine on limbs, hands, shoes (light from top-left)
+        d_ = cv.d(); g = (112, 100, 116, 255); o = -0.011 * D
+        for k_, v_ in shine:
+            if k_ == 'limb': d_.line([(x + o, y + o * 0.3) for x, y in v_], fill=g, width=max(2, int(lw * 0.22)), joint='curve')
+            elif k_ == 'hand': r = 0.022 * D; d_.ellipse([v_[0] - 0.03 * D - r, v_[1] - 0.03 * D - r, v_[0] - 0.03 * D + r, v_[1] - 0.03 * D + r], fill=(150, 140, 156, 255))
+            else: d_.ellipse([v_[0] - 0.06 * D, v_[1] - 0.025 * D, v_[0] - 0.0 * D, v_[1] - 0.0 * D], fill=(110, 100, 116, 255))
     if sp.get('blush'):
         d_ = cv.d()
         for s_ in (-1, 1): d_.ellipse([X + s_ * 0.28 * D - 0.07 * D, Y + 0.1 * D, X + s_ * 0.28 * D + 0.07 * D, Y + 0.16 * D], fill=(240, 150, 160, 160))
