@@ -83,6 +83,7 @@ How to use this file:
 - NEVER captions until the user says so ("Captions not add now after I tell").
 - NEVER spend vidIQ credits without a quote and a "yes". The user said "No thanks".
 
+| NEVER a stiff, front-facing, full-body pose for an action close-up (western draw v1 vs Ricks: user "not match", 2026-12-25). Action close-up = camera very close (head ~70% of frame width, cut at the chest), body + head tilted, bendy rubber arm, the prop (gun) big in the foreground, big painted aura behind, background heavily blurred/painted. |
 | NOTE: user asked for the Ricks cowboy outfit and gun-draw scene ("This out fit this like person", 2026-12-25). Built as Rio's own version: red western shirt with own yoke stitching, black hat with gold band, holster, golden aura, sweat drops, pebbles; Rio's face and hair kept; no exact copy of their shirt pattern or shot. |
 
 ## 2. KEEP (user said good or ok)
