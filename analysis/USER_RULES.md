@@ -33,6 +33,11 @@ Read `library/animation/DIRECTION_actions.md` as the example. Write a DIRECTION 
 - Every action has 4 parts: **A** anticipation (a small move the other way first), **X** action, **O** overshoot (a little past), **S** settle. NEVER start or stop a move dead.
 - List who reacts and how many frames later (the reaction table).
 
+### Shot list (user, 2026-12-25: "Split the script into six shots. Aim for 2-3 seconds each. List the action, expression and camera move." + "Rules this")
+- Before every render, split the script into shots of **2–3 s each** (NEVER under 2 s or over 3 s). Cut in a pause between words, slightly before the key word (the picture leads).
+- For every shot, list: time, words, **action** (with A/X/O/S), **expression** (and the blink where it changes), and **camera move** (push, pull, orbit, travel, with start and end framing).
+- Put the list at the top of the DIRECTION file. The test video = the first six shots.
+
 ### Timing (measured from Ricks)
 - Head turn: 5–6 eased frames. Features slide 0.15–0.2 head widths, and the hat turns and tilts ~10° with it.
 - Blink: 3 frames (squint, closed, squint). A new expression lands ONLY on a blink, except a shock.

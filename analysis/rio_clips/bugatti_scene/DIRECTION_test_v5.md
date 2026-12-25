@@ -1,15 +1,23 @@
-# DIRECTION: Bugatti test v5 (0–9.1 s, frames 0–272, 30 fps)
-Sets, car, props and camera paths are the approved v4/v5 Blender sets (sets v3 "Ok", v4 "Great", v5 "Good").
-New: characters are Ricks-style rig drawings (`bug_thief`, `bug_girl`), placed in 3D. Each one turns by the real camera angle, so the face turns as the camera moves around.
-A = anticipation, X = action, O = overshoot, S = settle. Reactors follow the USER_RULES 01 delays.
+# DIRECTION: Bugatti test v5, six shots (0–14.0 s, frames 0–419, 30 fps)
+Rule (USER_RULES 01, Shot list): every shot is 2–3 s long. Each cut falls in a pause, slightly before the key word.
+Sets, car, props and camera paths come from the approved v4/v5 Blender sets. The cast is the new Ricks-style rig (`bug_thief`, `bug_girl`), and each character's turn follows the real 3D camera angle.
+A = anticipation, X = action, O = overshoot, S = settle. Reactors follow the USER_RULES 01 delays: hat +2 frames, arms +2–3, camera +3–4.
 
-| Shot | Frames | Words | Who | Direction |
-|---|---|---|---|---|
-| 1 hook | 0–37 | "This thief stole" | car | The car launches off its spot toward the gate. The camera swoops from high to low, with a roll. No people. |
-| 2 driver | 38–86 | "the exact same Bugatti 365 times" | thief | **38–41 A**: weight back. **42–56 X**: walks in from the side (12-frame steps) to stand by the driver door. **57–59 O**: leans 4° forward past the stop. **60–65 S**: settles, breathing. Smug face. **69–71 blink** → happy. **72–86**: wave (A 4 dip, X 5 rise, O 3, S 4, then waves). Hat (beanie) +2 frames. Camera pushes in from low; head at 0.38 → 0.52 of frame width. |
-| 3 counter | 87–122 | "times" | thief + car | The car pops in and out every 6 frames. Car on: thief hops (celebrate), happy. Car off: shock snaps (round eyes, small "o"). A shock snaps, so no blink. High orbit camera. |
-| 4 back | 123–167 | "and every single night he brought it back" | car, then thief | The car drives in with its lights on (123–159). Thief leans, eyes following the car (side glance, turned toward it). **150–152 blink** → happy. **153–156 A** fist dips, **157–159 X** fist up by the shoulder, **160–162 O**, **163–167 S**. The camera reacts +3 frames: pans from the car onto the thief. |
-| 5 fuel | 168–206 | "with a full tank of gas" | thief | Macro on the real nozzle, then pull back to the thief. Happy, breathing, fist still up (held from shot 4). |
-| 6 police | 207–272 | "the first time, the young billionaire called the police" | girl | Day. The girl stands with the phone at her ear (real 3D phone over her hand). Angry, breathing, head turned 20° toward the camera's right. **246–248 A**: small squash. **249 snap** → shocked (round eyes, "o"). **249–252 X**: head back, body lifts. **253–254 O**, **255–260 S**. The phone stays at the ear. Camera push +3 frames after the snap. |
+## Shot list
 
-Checks after rendering: `tool/style_check.py --short` (sections 01–04), `tool/outline_check.py bug_thief bug_girl`, and look at the contact sheet by eye.
+| # | Time (frames) | Words | Action | Expression | Camera move |
+|---|---|---|---|---|---|
+| 1 | 0.0–2.9 s (0–86) | "This thief stole the exact same Bugatti 365 times" | Thief walks in to the driver door: A 0–3 weight back, X 4–30 walk, O 31–33 leans past, S 34–40. Then he turns to us (5 frames) and waves (A 4 / X 5 / O 3 / S 4), on "365". | Smug. Blink at 55 → happy grin. | Low angle. Push in from a wide shot of the car to his face (head 0.38 → 0.52 of frame width), with a slight roll −3° → 0. |
+| 2 | 2.9–5.0 s (87–149) | "times, and every single night" | The car pops in and out on the beat (every 6 frames). Car in: he hops. Car gone: he jerks back. | Car in: happy. Car gone: shocked (snap, no blink). Last 12 frames: settles happy. | High orbit over the parking spot, 40° around, slowly lowering. Travel cut in (9 frames ease). |
+| 3 | 5.0–7.4 s (150–221) | "he brought it back with a full tank of gas. The first time," | The car drives in with its lights on and stops: A small nose dip, O rock forward, S. Macro on the real fuel nozzle. Thief beside it raises a fist: A dip 4, X 3, O 3, S 5. | Side glance at the car → blink 190 → happy. | Ground level: pans with the car, then a macro on the nozzle at "full tank" (5.9 s), then pulls back to the thief (+3 frames after his fist). |
+| 4 | 7.4–9.8 s (222–293) | "the young billionaire called the police. But before they finished" | Day. The girl, phone at her ear, shifts her weight; free hand jabs on "police". On "But", she squashes 3 frames, then snaps up (X 4, O 2, S 6). | Angry → shocked snap on "But" (9.1 s). | Dissolve into day. Arc 22° around her while pushing in (head 0.37 → 0.52). The push jumps +3 frames after the snap. |
+| 5 | 9.8–12.0 s (294–359) | "report, the car was back, washed, vacuumed" | The car is back on its spot, gleaming. The thief pops up from behind the car with a cloth and wipes on "washed" (2 strokes on twos). | Proud happy, eyes closed on the wipes. Blink 330 → smug. | Low front three-quarter view of the car, slowly orbiting 25°, rising to reveal the thief. Travel cut in. |
+| 6 | 12.0–14.0 s (360–419) | "with a brand new air freshener on the mirror." | Macro: the air freshener swings on the mirror (A, then swing out, overshoot, a 3-swing settle). The thief's hand flicks it at the start. | Hand only (no face). | Macro inside the car. Push in on the air freshener (+15 %), with a shallow depth of field on the mirror. |
+
+## Reactions
+- Hat (beanie): +2 frames after every head move.
+- Car body: +2 frames after the stop (rocks, then settles).
+- Air freshener: +2 frames after the hand flick, then swings 3 times, each smaller.
+- Camera: +3–4 frames after a big action (the fist, the shock).
+
+Checks after rendering: `tool/style_check.py --short`, `tool/outline_check.py bug_thief bug_girl`, and the contact sheet by eye. Numbers stay in the voice only; nothing is written on screen.
