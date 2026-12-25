@@ -26,4 +26,4 @@
 | 25 | 57.3s +7.2 | big prisoner knitting a scarf, happy | push-in 75%, pan left, tilt down | hit/pop; hit/pop; hit/pop |
 | 26 | 64.5s +0.7 | big prisoner raging, red eyes | pull-out 43% | hit/pop; hit/pop |
 
-ref.jpg = real frames (study only). drawn.png = our kit version, front + 3/4.
+ref.jpg = real frames (study only). drawn.png = our Ricks-look drawing, expressions.png = 6 faces, front + 3/4.

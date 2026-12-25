@@ -21,4 +21,4 @@
 | 18 | 37.5s +1.6 | two card players (purple, yellow) | pull-out 20%, pan right | - |
 | 20 | 40.3s +2.5 | gunslinger (back) and card players shocked | pull-out 7%, pan left, tilt down | hit/pop; hit/pop |
 
-ref.jpg = real frames (study only). drawn.png = our kit version, front + 3/4.
+ref.jpg = real frames (study only). drawn.png = our Ricks-look drawing, expressions.png = 6 faces, front + 3/4.

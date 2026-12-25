@@ -29,4 +29,4 @@
 | 16 | 35.5s +1.3 | two cowboys hands near holsters | push-in 14%, tilt up | - |
 | 29 | 54.1s +2.0 | young gunslinger and cowboy smoking | pull-out 13%, tilt down | hit/pop |
 
-ref.jpg = real frames (study only). drawn.png = our kit version, front + 3/4.
+ref.jpg = real frames (study only). drawn.png = our Ricks-look drawing, expressions.png = 6 faces, front + 3/4.

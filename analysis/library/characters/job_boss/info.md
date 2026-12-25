@@ -31,4 +31,4 @@
 | 35 | 53.9s +1.4 | boss grinning, opens switch panel | pan left | hit/pop |
 | 36 | 55.3s +3.9 | boss | push-in 85%, pan right, tilt down | hit/pop; hit/pop; hit/pop; hit/pop |
 
-ref.jpg = real frames (study only). drawn.png = our kit version, front + 3/4.
+ref.jpg = real frames (study only). drawn.png = our Ricks-look drawing, expressions.png = 6 faces, front + 3/4.

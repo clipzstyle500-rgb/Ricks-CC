@@ -21,4 +21,4 @@
 | 15 | 25.6s +2.4 | clerk woman (curly hair, glasses) behind glass | push-in 48% | hit/pop; hit/pop |
 | 16 | 28.0s +4.6 | clerk woman cheering | push-in 49% | hit/pop |
 
-ref.jpg = real frames (study only). drawn.png = our kit version, front + 3/4.
+ref.jpg = real frames (study only). drawn.png = our Ricks-look drawing, expressions.png = 6 faces, front + 3/4.

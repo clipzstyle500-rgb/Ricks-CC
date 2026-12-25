@@ -22,4 +22,4 @@
 | 22 | 52.0s +1.0 | burglar, man, woman with cat | push-in 184%, pan right | - |
 | 27 | 56.8s +1.6 | burglar and cat on sofa | push-in 16%, pan left | - |
 
-ref.jpg = real frames (study only). drawn.png = our kit version, front + 3/4.
+ref.jpg = real frames (study only). drawn.png = our Ricks-look drawing, expressions.png = 6 faces, front + 3/4.

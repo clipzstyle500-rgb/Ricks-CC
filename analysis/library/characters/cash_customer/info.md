@@ -23,4 +23,4 @@
 | 24 | 54.9s +0.9 | customer in hat with tackle box | pull-out 39%, pan left | - |
 | 25 | 55.8s +1.3 | trainee clerk (red polo); customer back | pull-out 7% | - |
 
-ref.jpg = real frames (study only). drawn.png = our kit version, front + 3/4.
+ref.jpg = real frames (study only). drawn.png = our Ricks-look drawing, expressions.png = 6 faces, front + 3/4.

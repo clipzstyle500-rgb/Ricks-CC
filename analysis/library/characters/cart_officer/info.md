@@ -24,4 +24,4 @@
 | 27 | 48.3s +2.5 | officer and soldier with cart and fuse | push-in 10% | hit/pop; hit/pop |
 | 32 | 58.5s +1.9 | officer and soldier beside cart | push-in 11%, tilt down | hit/pop; hit/pop |
 
-ref.jpg = real frames (study only). drawn.png = our kit version, front + 3/4.
+ref.jpg = real frames (study only). drawn.png = our Ricks-look drawing, expressions.png = 6 faces, front + 3/4.

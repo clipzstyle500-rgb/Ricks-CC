@@ -32,4 +32,4 @@
 | 14 | 24.3s +1.3 | Kyle driving, scared | push-in 62% | hit/pop; hit/pop |
 | 17 | 32.6s +11.1 | Kyle in brown suit cheering in chair; customer in hat at door | pull-out 15%, tilt down | hit/pop; click/tick; hit/pop |
 
-ref.jpg = real frames (study only). drawn.png = our kit version, front + 3/4.
+ref.jpg = real frames (study only). drawn.png = our Ricks-look drawing, expressions.png = 6 faces, front + 3/4.

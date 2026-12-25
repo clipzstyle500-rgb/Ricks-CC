@@ -1,6 +1,6 @@
 """Build the Ricks Clips library: one folder per character and one per prop, plus effects / sound / camera / colour-change files.
 Data: hand labels (cast_data.py) + scene_inventory.csv + per_shot_from_frames.csv + character_shot_labels.csv + teardown listen.json.
-Pictures: ref.jpg = real frames from the hits (study only, never put in our videos); drawn.png = our kit's own version, front + 3/4.
+Pictures: ref.jpg = real frames from the hits (study only, never put in our videos); drawn.png = our Ricks-look drawing (ricks_draw.py), front + 3/4.
 Usage: python build_library.py [--no-draw] [--shots DIR]   (DIR = one frame per shot, named <video>_<shot>.jpg)
 """
 import os, sys, json, re, glob, argparse
@@ -78,8 +78,7 @@ def main():
     # ---------- characters ----------
     drawer = None
     if not a.no_draw:
-        import milo_3d_sets as S, milo_animation as ma, rio_face_kit as FK
-        ma.RICKS_EYES = True; ma.EYE_K = 0.82; S.LILAC_K = 0.55; drawer = FK
+        import ricks_draw as RD, ricks_specs as RS; drawer = RD
     index = []
     for ch in CD.C:
         g = inv[inv.video == ch['video']]
@@ -99,15 +98,25 @@ def main():
               f"- **Screen time:** {rec['screen_time_s']} s in {len(shots)} shots", f"- **Props:** {', '.join(rec['props_seen'][:20]) or '-'}",
               f"- **Music:** {', '.join(rec['music'].get('style', []))}; mood {', '.join(rec['music'].get('mood', []))}", '', '| shot | time | on screen | camera | sound |', '|---|---|---|---|---|']
         md += [f"| {s['shot']} | {s['start_s']:.1f}s +{s['dur_s']:.1f} | {s['on_screen']} | {s['camera']} | {'; '.join(x['kind'] for x in s['sfx']) or '-'} |" for s in shots]
-        md += ['', 'ref.jpg = real frames (study only). drawn.png = our kit version, front + 3/4.']
+        md += ['', 'ref.jpg = real frames (study only). drawn.png = our Ricks-look drawing, expressions.png = 6 faces, front + 3/4.']
         open(os.path.join(d, 'info.md'), 'w').write('\n'.join(md))
         st = strip([os.path.join(a.shots, f"{ch['video']}_{s['shot']:02d}.jpg") for s in shots[:8]])
         if st: st.save(os.path.join(d, 'ref.jpg'), quality=82)
-        if drawer and ch.get('kit'):
-            c = dict(ch['kit'], name='lib_' + ch['id']); W = Image.new('RGB', (600, 620), (226, 216, 202))
-            for i, pose in enumerate((dict(eyes='half', mouth='line'), dict(eyes='look_r', mouth='smirk', slide=0.16, tilt=-6.0))):
-                im = drawer.body(c, **pose); im.thumbnail((280, 600)); W.paste(im, (i * 300 + (300 - im.width) // 2, 610 - im.height), im)
+        spec = RS.S.get(ch['id']) if drawer else None
+        if spec:
+            W = Image.new('RGB', (640, 640), (226, 216, 202))
+            for i, (v, e) in enumerate((('front', 'deadpan'), ('34', 'smug'))):
+                im = RD.draw(spec, v, e, (300, 600)); im.thumbnail((300, 610)); W.paste(im, (i * 320 + (320 - im.width) // 2, 625 - im.height), im)
+            from PIL import ImageChops
+            bg_ = Image.new('RGB', (320, 640), (226, 216, 202)); parts = [W.crop((0, 0, 320, 640)), W.crop((320, 0, 640, 640))]
+            parts = [q.crop(ImageChops.difference(q, bg_).getbbox()) for q in parts]; Hh = max(q.height for q in parts)
+            W = Image.new('RGB', (parts[0].width + parts[1].width + 60, Hh + 40), (226, 216, 202)); W.paste(parts[0], (20, Hh + 20 - parts[0].height)); W.paste(parts[1], (parts[0].width + 40, Hh + 20 - parts[1].height))
             W.save(os.path.join(d, 'drawn.png'))
+            E = Image.new('RGB', (6 * 190, 230), (232, 226, 216))
+            for k, e in enumerate(['deadpan', 'happy', 'smug', 'angry', 'shocked', 'closed']):
+                im = RD.draw(spec, 'front', e, (300, 600)); im = im.crop((0, 0, im.width, int(im.height * 0.5))); im.thumbnail((180, 220))
+                E.paste(im, (k * 190 + (190 - im.width) // 2, 225 - im.height), im)
+            E.save(os.path.join(d, 'expressions.png'))
         index.append(dict(id=ch['id'], video=ch['video'], role=ch['role'], shots=len(shots), screen_time_s=rec['screen_time_s']))
         print(ch['id'], len(shots))
 
@@ -153,7 +162,9 @@ def main():
         ims = [(n, Image.open(p)) for n, p in ims if os.path.exists(p)]; cols = 8; tw, th = 300, 310
         S_ = Image.new('RGB', (cols * tw, ((len(ims) + cols - 1) // cols) * (th + 24)), (226, 216, 202)); dr = ImageDraw.Draw(S_)
         for j, (n, im) in enumerate(ims):
-            im = im.resize((tw, th)); x, y = (j % cols) * tw, (j // cols) * (th + 24); S_.paste(im, (x, y)); dr.text((x + 8, y + th + 4), n, fill=(30, 30, 30))
+            from PIL import ImageChops
+            bb = ImageChops.difference(im.convert('RGB'), Image.new('RGB', im.size, (226, 216, 202))).getbbox(); im = im.crop(bb) if bb else im
+            im.thumbnail((tw, th)); x, y = (j % cols) * tw, (j // cols) * (th + 24); S_.paste(im, (x + (tw - im.width) // 2, y + th - im.height)); dr.text((x + 8, y + th + 4), n, fill=(30, 30, 30))
         S_.save(os.path.join(OUT, 'cast_drawn_sheet.jpg'), quality=85)
     print('characters', len(index), 'props', len(pidx), 'effects', len(fx), 'colour changes', len(cc))
 

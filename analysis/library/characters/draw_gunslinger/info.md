@@ -31,4 +31,4 @@
 | 21 | 42.8s +1.1 | gunslinger wide-eyed holding phone | push-in 86% | hit/pop |
 | 29 | 54.1s +2.0 | young gunslinger and cowboy smoking | pull-out 13%, tilt down | hit/pop |
 
-ref.jpg = real frames (study only). drawn.png = our kit version, front + 3/4.
+ref.jpg = real frames (study only). drawn.png = our Ricks-look drawing, expressions.png = 6 faces, front + 3/4.

@@ -25,4 +25,4 @@
 | 14 | 31.6s +1.5 | rival and riders boarding; engineer in car | push-in 60%, pan left, tilt down | hit/pop; hit/pop |
 | 15 | 33.1s +1.0 | rival cheering; engineer annoyed in front car; riders | push-in 6% | - |
 
-ref.jpg = real frames (study only). drawn.png = our kit version, front + 3/4.
+ref.jpg = real frames (study only). drawn.png = our Ricks-look drawing, expressions.png = 6 faces, front + 3/4.

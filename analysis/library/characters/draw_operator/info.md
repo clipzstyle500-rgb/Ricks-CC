@@ -23,4 +23,4 @@
 | 25 | 48.5s +1.3 | operator | pull-out 8% | hit/pop |
 | 26 | 49.8s +1.7 | operator face down asleep | pull-out 32% | hit/pop |
 
-ref.jpg = real frames (study only). drawn.png = our kit version, front + 3/4.
+ref.jpg = real frames (study only). drawn.png = our Ricks-look drawing, expressions.png = 6 faces, front + 3/4.

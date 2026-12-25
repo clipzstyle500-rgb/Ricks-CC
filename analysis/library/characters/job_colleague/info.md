@@ -22,4 +22,4 @@
 | 19 | 25.6s +3.1 | worker standing; colleagues at desks | pull-out 86%, pan right, tilt down | hit/pop |
 | 29 | 47.6s +0.9 | worker with boss and colleague at door | push-in 125% | hit/pop |
 
-ref.jpg = real frames (study only). drawn.png = our kit version, front + 3/4.
+ref.jpg = real frames (study only). drawn.png = our Ricks-look drawing, expressions.png = 6 faces, front + 3/4.

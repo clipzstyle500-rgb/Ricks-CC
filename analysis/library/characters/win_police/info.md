@@ -21,4 +21,4 @@
 | 5 | 10.5s +3.3 | guard; player with prize | pan right | - |
 | 13 | 43.5s +1.5 | police officer with patrol log; players queue; old lady sitting | pull-out 6% | - |
 
-ref.jpg = real frames (study only). drawn.png = our kit version, front + 3/4.
+ref.jpg = real frames (study only). drawn.png = our Ricks-look drawing, expressions.png = 6 faces, front + 3/4.

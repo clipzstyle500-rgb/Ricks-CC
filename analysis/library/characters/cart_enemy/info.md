@@ -22,4 +22,4 @@
 | 26 | 46.9s +1.4 | enemy soldiers close, grinning | push-in 53%, pan left | hit/pop; hit/pop; hit/pop |
 | 34 | 61.2s +1.4 | enemy army below | push-in 134%, pan right, tilt down | - |
 
-ref.jpg = real frames (study only). drawn.png = our kit version, front + 3/4.
+ref.jpg = real frames (study only). drawn.png = our Ricks-look drawing, expressions.png = 6 faces, front + 3/4.

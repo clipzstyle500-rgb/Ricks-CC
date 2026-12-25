@@ -30,4 +30,4 @@
 | 21 | 36.8s +2.3 | soldier sleeping on cart | push-in 6% | hit/pop; hit/pop |
 | 39 | 65.4s +1.4 | headband soldier arms crossed, smug | push-in 62%, tilt up | - |
 
-ref.jpg = real frames (study only). drawn.png = our kit version, front + 3/4.
+ref.jpg = real frames (study only). drawn.png = our Ricks-look drawing, expressions.png = 6 faces, front + 3/4.

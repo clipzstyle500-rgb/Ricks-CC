@@ -26,4 +26,4 @@
 | 20 | 31.4s +0.9 | cook and sailor (yellow raincoat) | pan right | - |
 | 23 | 36.7s +2.5 | pirate falling overboard | push-in 153%, pan left, tilt down | hit/pop |
 
-ref.jpg = real frames (study only). drawn.png = our kit version, front + 3/4.
+ref.jpg = real frames (study only). drawn.png = our Ricks-look drawing, expressions.png = 6 faces, front + 3/4.

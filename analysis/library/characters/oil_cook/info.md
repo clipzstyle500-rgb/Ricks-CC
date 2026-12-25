@@ -32,4 +32,4 @@
 | 26 | 42.8s +2.8 | cook stirring | pull-out 60%, pan left, tilt up | hit/pop; hit/pop; hit/pop |
 | 27 | 45.6s +4.2 | cook smug | push-in 90%, tilt down | - |
 
-ref.jpg = real frames (study only). drawn.png = our kit version, front + 3/4.
+ref.jpg = real frames (study only). drawn.png = our Ricks-look drawing, expressions.png = 6 faces, front + 3/4.

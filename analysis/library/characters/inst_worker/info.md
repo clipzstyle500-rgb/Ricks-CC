@@ -24,4 +24,4 @@
 | 11 | 14.8s +0.8 | worker; man on ladder | pull-out 15% | hit/pop |
 | 12 | 15.6s +1.7 | worker tiny | pull-out 37%, pan left, tilt up | hit/pop |
 
-ref.jpg = real frames (study only). drawn.png = our kit version, front + 3/4.
+ref.jpg = real frames (study only). drawn.png = our Ricks-look drawing, expressions.png = 6 faces, front + 3/4.

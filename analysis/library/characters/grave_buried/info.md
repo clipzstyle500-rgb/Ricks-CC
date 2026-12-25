@@ -25,4 +25,4 @@
 | 18 | 37.3s +1.6 | man with mustache standing in coffin | pull-out 32%, pan right | click/tick; click/tick |
 | 20 | 40.7s +0.5 | mustache man holding death certificate | pull-out 31%, tilt down | - |
 
-ref.jpg = real frames (study only). drawn.png = our kit version, front + 3/4.
+ref.jpg = real frames (study only). drawn.png = our Ricks-look drawing, expressions.png = 6 faces, front + 3/4.

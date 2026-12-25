@@ -1,0 +1,530 @@
+"""Ricks-look character drawer (2026-12-25, user: draw the library cast in the Ricks Clips look, not our old kit).
+Built from measurements (character_body_proportions.csv) + side-by-side checks with hit frames:
+  round head D (1.03:1), egg/bean torso 0.8D wide x 0.95D tall under the head, legs 1.0D, limbs 0.045D, ball hands 0.12D,
+  eyes 0.30D apart at 0.52D down, thick tapered brows, thick painted outline 0.035D, soft lilac shade on the dark side,
+  clothes fill the whole bean (seams, pockets, buttons, belts), hats big and bold.
+draw(spec, view='front'|'34', expr='deadpan'|...) -> RGBA image.   Own characters: role look, not 1:1 copies.
+"""
+import math
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+
+SS = 3                     # supersample
+K = (34, 24, 30)           # outline colour
+SKIN = (250, 248, 246)
+LILAC = (196, 186, 222)
+
+
+class F255:
+    """ImageDraw proxy for masks: every shape call fills with 255 unless told otherwise."""
+    def __init__(s, d): s.d = d
+
+    def __getattr__(s, n):
+        f = getattr(s.d, n)
+        return lambda *a, **k: f(*a, **{'fill': 255, **k})
+
+
+def dk(c, f): return tuple(max(0, min(255, int(v * f))) for v in c[:3])
+
+
+def mix(a, b, t): return tuple(int(a[i] * (1 - t) + b[i] * t) for i in range(3))
+
+
+class Canvas:
+    def __init__(s, W, H):
+        s.W, s.H = W * SS, H * SS; s.im = Image.new('RGBA', (s.W, s.H), (0, 0, 0, 0))
+
+    def mask(s): return Image.new('L', (s.W, s.H), 0)
+
+    def fill(s, m, col, shade=0.22, light=-1, hi=0.06, outline=True, ol=None, x0=None, x1=None):
+        """Fill mask with a soft side gradient (light side brighter, far side darker), then a painted outline from the mask edge."""
+        bb = m.getbbox()
+        if not bb: return
+        a = np.array(m, dtype=np.float32) / 255
+        xs = np.linspace(0, 1, s.W, dtype=np.float32)
+        lo, hi_ = (bb[0] if x0 is None else x0), (bb[2] if x1 is None else x1)
+        t = np.clip((np.arange(s.W) - lo) / max(1, hi_ - lo), 0, 1)
+        if light > 0: t = 1 - t
+        f = (1 + hi) - (shade + hi) * t ** 1.4
+        rgb = np.array(col[:3], np.float32)[None, None, :] * f[None, :, None]
+        layer = np.zeros((s.H, s.W, 4), np.float32); layer[..., :3] = np.clip(rgb, 0, 255); layer[..., 3] = a * 255
+        s.im.alpha_composite(Image.fromarray(layer.astype(np.uint8), 'RGBA'))
+        if outline: s.edge(m, ol)
+
+    def edge(s, m, ol=None):
+        ol = int(ol or s.ol)
+        big = m.filter(ImageFilter.MaxFilter(2 * (ol // 2) + 1))
+        e = np.clip(np.array(big, np.int16) - np.array(m, np.int16), 0, 255).astype(np.uint8)
+        lay = Image.new('RGBA', (s.W, s.H), K + (0,)); lay.putalpha(Image.fromarray(e)); s.im.alpha_composite(lay)
+
+    def d(s): return ImageDraw.Draw(s.im)
+
+
+def bean(cv, cx, y0, w, h, wt=0.74, lean=0):
+    """Egg torso: narrower top (wt*w), widest near 70%, round bottom."""
+    m = cv.mask(); dr = ImageDraw.Draw(m); pts = []
+    for i in range(41):
+        t = i / 40; y = y0 + t * h
+        hw = w / 2 * (wt + (1 - wt) * math.sin(min(1, t / 0.72) * math.pi / 2))
+        if t > 0.72: hw *= math.sqrt(max(0, 1 - ((t - 0.72) / 0.28) ** 2)) * 0.62 + 0.38 * math.sqrt(max(0, 1 - ((t - 0.72) / 0.28) ** 2))
+        pts.append((cx + lean * t + hw, y))
+    pts += [(2 * cx + lean * (p[1] - y0) / h * 2 - p[0] - lean * (p[1] - y0) / h * 2 + lean * (p[1] - y0) / h * 0, p[1]) for p in reversed(pts)]
+    pts2 = []
+    for i in range(41):
+        t = i / 40; y = y0 + t * h
+        hw = w / 2 * (wt + (1 - wt) * math.sin(min(1, t / 0.72) * math.pi / 2))
+        if t > 0.72: hw *= math.sqrt(max(0, 1 - ((t - 0.72) / 0.28) ** 2))
+        pts2.append((cx + hw, y))
+    pts2 += [(2 * cx - p[0], p[1]) for p in reversed(pts2)]
+    dr.polygon(pts2, fill=255)
+    return m
+
+
+def limb(dr, pts, w):
+    dr.line(pts, fill=K + (255,), width=int(w), joint='curve')
+    for p in (pts[0], pts[-1]): dr.ellipse([p[0] - w / 2, p[1] - w / 2, p[0] + w / 2, p[1] + w / 2], fill=K + (255,))
+
+
+# ---------------- clothes ----------------
+def clothes(cv, m, sp, cx, y0, w, h, view):
+    D = cv.D; ol = cv.ol; main = sp['main']; sec = sp.get('sec', (240, 238, 232)); acc = sp.get('accent', (230, 190, 60))
+    top = sp.get('top', 'plain'); dr = cv.d(); sx = 0.1 * D if view == '34' else 0      # 3/4: front details shift toward the turn side
+    bb = m.getbbox(); lw = max(2, int(ol * 0.55))
+
+    def sub(fn, col, shade=0.2, outline=True):
+        mm = cv.mask(); fn(F255(ImageDraw.Draw(mm))); mm = Image.fromarray(np.minimum(np.array(mm), np.array(m)))
+        cv.fill(mm, col, shade=shade, outline=outline, ol=lw, x0=bb[0], x1=bb[2])
+
+    def seam(p, q, col=None, width=None): dr.line([p, q], fill=(col or dk(main, 0.62)) + (255,), width=int(width or lw))
+
+    def stitch(p, q, col=(244, 236, 214)):
+        n = 9
+        for i in range(n):
+            if i % 2: continue
+            a, b = i / n, (i + 0.7) / n
+            dr.line([(p[0] + (q[0] - p[0]) * a, p[1] + (q[1] - p[1]) * a), (p[0] + (q[0] - p[0]) * b, p[1] + (q[1] - p[1]) * b)], fill=col + (255,), width=max(2, lw // 2))
+
+    def buttons(x, ys, col=acc, r=0.022):
+        for y in ys: dr.ellipse([x - r * D, y - r * D, x + r * D, y + r * D], fill=col + (255,), outline=K + (255,), width=max(2, lw // 2))
+
+    def belt(y, buckle=acc, col=(40, 32, 30), big=False):
+        sub(lambda d_: d_.rectangle([0, y, cv.W, y + 0.075 * D]), col, outline=False)
+        bw = (0.11 if big else 0.07) * D
+        dr.rounded_rectangle([cx + sx - bw, y - 0.012 * D - (0.02 * D if big else 0), cx + sx + bw, y + 0.087 * D + (0.02 * D if big else 0)], int(0.015 * D), fill=buckle + (255,), outline=K + (255,), width=lw)
+        if not big: dr.rectangle([cx + sx - bw * 0.45, y + 0.012 * D, cx + sx + bw * 0.45, y + 0.063 * D], fill=dk(col, 1) + (255,))
+
+    cx2 = cx + sx; ch = y0 + 0.2 * h      # chest line (just under the chin)
+    if top == 'stripes':
+        for i in range(12):
+            yy = y0 + i * h / 11
+            if i % 2: sub(lambda d_, yy=yy: d_.rectangle([0, yy, cv.W, yy + h / 22]), sec, outline=False)
+    if top in ('diamond', 'scales'):
+        pl = Image.new('RGBA', (cv.W, cv.H), (0, 0, 0, 0)); dr_keep = dr; dr = ImageDraw.Draw(pl)
+    if top == 'diamond':                  # quilted tunic
+        for i in range(-8, 9):
+            seam((cx + i * 0.13 * D - h, y0 + h), (cx + i * 0.13 * D + h, y0 - h * 0.0), dk(main, 0.75))
+            seam((cx + i * 0.13 * D + h, y0 + h), (cx + i * 0.13 * D - h, y0 - h * 0.0), dk(main, 0.75))
+    if top == 'scales':                   # scale armour
+        for r in range(9):
+            for c in range(-6, 7):
+                x = cx + c * 0.09 * D + (0.045 * D if r % 2 else 0); y = y0 + r * 0.11 * D
+                dr.arc([x - 0.05 * D, y - 0.04 * D, x + 0.05 * D, y + 0.06 * D], 0, 180, fill=dk(main, 0.6) + (255,), width=max(2, lw // 2))
+                dr.ellipse([x - 0.01 * D, y + 0.02 * D, x + 0.01 * D, y + 0.04 * D], fill=acc + (255,))
+    if top in ('diamond', 'scales'):
+        pl.putalpha(Image.fromarray(np.minimum(np.array(pl.getchannel('A')), np.array(m)))); cv.im.alpha_composite(pl); dr = dr_keep
+    if top in ('uniform', 'khaki'):
+        for s_ in (-1, 1):
+            px = cx2 + s_ * 0.2 * D
+            dr.rounded_rectangle([px - 0.11 * D, ch + 0.05 * D, px + 0.11 * D, ch + 0.25 * D], int(0.02 * D), fill=dk(main, 0.92) + (255,), outline=dk(main, 0.55) + (255,), width=lw)
+            dr.polygon([(px - 0.12 * D, ch + 0.04 * D), (px + 0.12 * D, ch + 0.04 * D), (px + 0.1 * D, ch + 0.11 * D), (px - 0.1 * D, ch + 0.11 * D)], fill=dk(main, 0.8) + (255,), outline=dk(main, 0.5) + (255,))
+        seam((cx2, ch - 0.1 * D), (cx2, y0 + 0.78 * h)); buttons(cx2, [ch + 0.08 * D, ch + 0.25 * D, ch + 0.42 * D], dk(main, 0.6) if top == 'khaki' else acc)
+        if sp.get('badge'):
+            bx, by = cx2 + 0.2 * D, ch - 0.02 * D; star(dr, bx, by, 0.06 * D, acc, lw)
+        belt(y0 + 0.78 * h, acc if top == 'uniform' else (200, 170, 90))
+    if top == 'suit':
+        sub(lambda d_: d_.polygon([(cx2 - 0.26 * D, y0 - 0.1 * D), (cx2 + 0.26 * D, y0 - 0.1 * D), (cx2, ch + 0.34 * D)]), sec, outline=True)
+        for s_ in (-1, 1): sub(lambda d_, s_=s_: d_.polygon([(cx2 + s_ * 0.27 * D, y0 - 0.1 * D), (cx2 + s_ * 0.06 * D, ch + 0.24 * D), (cx2 + s_ * 0.02 * D, ch + 0.36 * D), (cx2 + s_ * 0.36 * D, ch + 0.05 * D)]), dk(main, 0.8))
+        tie = sp.get('tie')
+        if tie == 'bow':
+            dr.polygon([(cx2, ch + 0.02 * D), (cx2 - 0.09 * D, ch - 0.04 * D), (cx2 - 0.09 * D, ch + 0.08 * D)], fill=(20, 20, 24, 255)); dr.polygon([(cx2, ch + 0.02 * D), (cx2 + 0.09 * D, ch - 0.04 * D), (cx2 + 0.09 * D, ch + 0.08 * D)], fill=(20, 20, 24, 255))
+        elif tie:
+            dr.polygon([(cx2 - 0.035 * D, ch - 0.02 * D), (cx2 + 0.035 * D, ch - 0.02 * D), (cx2 + 0.05 * D, ch + 0.45 * D), (cx2, ch + 0.52 * D), (cx2 - 0.05 * D, ch + 0.45 * D)], fill=tie + (255,), outline=K + (255,))
+            if sp.get('tie_stripes'):
+                for k_ in range(5): seam((cx2 - 0.04 * D, ch + 0.06 * D + k_ * 0.08 * D), (cx2 + 0.045 * D, ch + 0.02 * D + k_ * 0.08 * D), dk(tie, 0.6))
+        
+        buttons(cx2 + 0.03 * D, [ch + 0.5 * D, ch + 0.62 * D], dk(main, 0.55))
+    if top == 'shirt_tie':                # white shirt, no jacket
+        seam((cx2, ch), (cx2, y0 + h * 0.95), dk(main, 0.8)); tie = sp.get('tie', (150, 100, 50))
+        dr.polygon([(cx2 - 0.035 * D, ch - 0.02 * D), (cx2 + 0.035 * D, ch - 0.02 * D), (cx2 + 0.055 * D, ch + 0.5 * D), (cx2, ch + 0.58 * D), (cx2 - 0.055 * D, ch + 0.5 * D)], fill=tie + (255,), outline=K + (255,))
+        for k_ in range(6): seam((cx2 - 0.045 * D, ch + 0.06 * D + k_ * 0.08 * D), (cx2 + 0.05 * D, ch + 0.02 * D + k_ * 0.08 * D), dk(tie, 0.55))
+        dr.polygon([(cx2 - 0.13 * D, ch - 0.1 * D), (cx2, ch), (cx2 - 0.06 * D, ch + 0.05 * D)], fill=sec + (255,), outline=dk(main, 0.6) + (255,))
+        dr.polygon([(cx2 + 0.13 * D, ch - 0.1 * D), (cx2, ch), (cx2 + 0.06 * D, ch + 0.05 * D)], fill=sec + (255,), outline=dk(main, 0.6) + (255,))
+    if top == 'vest':                     # waistcoat over a dark jacket/shirt (sec = shirt/jacket)
+        sub(lambda d_: d_.rectangle([0, 0, cv.W, cv.H]), sec, outline=False)
+        sub(lambda d_: d_.polygon([(cx2 - 0.4 * D, y0 - 0.1 * D), (cx2 - 0.04 * D, ch + 0.15 * D), (cx2 - 0.04 * D, y0 + h), (cx2 - 0.6 * D, y0 + h)]), main)
+        sub(lambda d_: d_.polygon([(cx2 + 0.4 * D, y0 - 0.1 * D), (cx2 + 0.04 * D, ch + 0.15 * D), (cx2 + 0.04 * D, y0 + h), (cx2 + 0.6 * D, y0 + h)]), main)
+        if sp.get('vest_mode') == 'open':
+            sub(lambda d_: d_.rectangle([cx2 - 0.12 * D, 0, cx2 + 0.12 * D, cv.H]), sp.get('shirt', (60, 170, 170)), outline=True)
+        else:
+            buttons(cx2, [ch + 0.25 * D + i * 0.12 * D for i in range(4)], acc)
+            if sp.get('chain'): dr.arc([cx2 - 0.02 * D, ch + 0.3 * D, cx2 + 0.3 * D, ch + 0.55 * D], 0, 180, fill=acc + (255,), width=lw)
+        if sp.get('tie') == 'bow': dr.polygon([(cx2, ch + 0.02 * D), (cx2 - 0.08 * D, ch - 0.03 * D), (cx2 - 0.08 * D, ch + 0.07 * D)], fill=(20, 20, 24, 255)); dr.polygon([(cx2, ch + 0.02 * D), (cx2 + 0.08 * D, ch - 0.03 * D), (cx2 + 0.08 * D, ch + 0.07 * D)], fill=(20, 20, 24, 255))
+        if sp.get('neck'): dr.polygon([(cx2 - 0.12 * D, ch - 0.05 * D), (cx2 + 0.12 * D, ch - 0.05 * D), (cx2, ch + 0.16 * D)], fill=sp['neck'] + (255,), outline=K + (255,))
+        if sp.get('belt'): belt(y0 + 0.8 * h, (220, 190, 110), big=True)
+    if top == 'polo':
+        dr.polygon([(cx2 - 0.16 * D, ch - 0.12 * D), (cx2, ch - 0.02 * D), (cx2 - 0.1 * D, ch + 0.06 * D)], fill=dk(main, 0.9) + (255,), outline=K + (255,))
+        dr.polygon([(cx2 + 0.16 * D, ch - 0.12 * D), (cx2, ch - 0.02 * D), (cx2 + 0.1 * D, ch + 0.06 * D)], fill=dk(main, 0.9) + (255,), outline=K + (255,))
+        seam((cx2, ch - 0.02 * D), (cx2, ch + 0.2 * D)); buttons(cx2, [ch + 0.06 * D, ch + 0.15 * D], (240, 240, 236), 0.016)
+        dr.rounded_rectangle([cx2 + 0.14 * D, ch + 0.08 * D, cx2 + 0.32 * D, ch + 0.15 * D], int(0.01 * D), fill=(246, 244, 240, 255), outline=K + (255,), width=max(2, lw // 2))   # blank name tag
+    if top == 'fringe':                   # western shirt with cream stitch fringe on the chest
+        for s_ in (-1, 1):
+            for k_ in range(6):
+                x = cx2 + s_ * (0.06 + k_ * 0.045) * D
+                stitch((x, ch + 0.0 * D), (x + s_ * 0.0, ch + (0.16 + 0.02 * k_) * D))
+        seam((cx2, ch), (cx2, y0 + 0.9 * h)); buttons(cx2, [ch + 0.25 * D, ch + 0.38 * D, ch + 0.51 * D], (244, 236, 214), 0.016)
+        if sp.get('belt'): belt(y0 + 0.8 * h, (220, 190, 110), big=True)
+    if top == 'chef':
+        for s_ in (-1, 1): buttons(cx2 + s_ * 0.09 * D, [ch + 0.05 * D, ch + 0.17 * D, ch + 0.29 * D], (236, 236, 230), 0.02)
+        sub(lambda d_: d_.rounded_rectangle([cx2 - 0.3 * D, ch + 0.38 * D, cx2 + 0.3 * D, y0 + h + 0.1 * D], int(0.04 * D)), (250, 250, 248))
+        seam((cx2 - 0.3 * D, ch + 0.38 * D), (cx2 - 0.2 * D, ch + 0.12 * D), (60, 60, 64)); seam((cx2 + 0.3 * D, ch + 0.38 * D), (cx2 + 0.2 * D, ch + 0.12 * D), (60, 60, 64))
+        dr.rounded_rectangle([cx2 - 0.12 * D, ch + 0.5 * D, cx2 + 0.12 * D, ch + 0.64 * D], int(0.01 * D), outline=(200, 200, 196, 255), width=lw)
+        dr.polygon([(cx2 - 0.05 * D, ch - 0.06 * D), (cx2 + 0.05 * D, ch - 0.06 * D), (cx2, ch + 0.04 * D)], fill=(200, 40, 40, 255))
+    if top == 'overalls':                 # sec = overall colour, main = shirt
+        sub(lambda d_: d_.rectangle([0, y0 + 0.5 * h, cv.W, cv.H]), sec)
+        sub(lambda d_: d_.rounded_rectangle([cx2 - 0.2 * D, ch + 0.08 * D, cx2 + 0.2 * D, y0 + 0.6 * h], int(0.03 * D)), sec)
+        for s_ in (-1, 1):
+            dr.line([(cx2 + s_ * 0.17 * D, ch + 0.1 * D), (cx2 + s_ * 0.3 * D, y0 - 0.05 * D)], fill=sec + (255,), width=int(0.06 * D))
+            buttons(cx2 + s_ * 0.15 * D, [ch + 0.13 * D], acc, 0.025)
+        dr.rounded_rectangle([cx2 - 0.09 * D, ch + 0.18 * D, cx2 + 0.09 * D, ch + 0.32 * D], int(0.01 * D), outline=dk(sec, 0.55) + (255,), width=lw)
+        if sp.get('patch'): dr.rounded_rectangle([cx2 - 0.05 * D, ch + 0.2 * D, cx2 + 0.05 * D, ch + 0.29 * D], 3, fill=sp['patch'] + (255,))
+        stitch((cx2 - 0.2 * D, y0 + 0.62 * h), (cx2 + 0.2 * D, y0 + 0.62 * h))
+    if top == 'tank':
+        for s_ in (-1, 1): sub(lambda d_, s_=s_: d_.ellipse([cx2 + s_ * 0.38 * D - 0.14 * D, y0 - 0.05 * D, cx2 + s_ * 0.38 * D + 0.14 * D, y0 + 0.35 * D]), SKIN, shade=0.15)
+        for k_ in range(-5, 6): seam((cx2 + k_ * 0.06 * D, ch + 0.1 * D), (cx2 + k_ * 0.06 * D, y0 + 0.7 * h), dk(main, 0.85), max(2, lw // 2))
+        sub(lambda d_: d_.rectangle([0, y0 + 0.7 * h, cv.W, cv.H]), sp.get('bottom', (60, 76, 140)))
+        if sp.get('tattoo'): anchor(dr, cx2 - 0.3 * D, ch + 0.05 * D, 0.06 * D, (60, 80, 150), lw)
+    if top == 'dress':
+        seam((cx2, ch - 0.05 * D), (cx2, y0 + h)); buttons(cx2, [ch + i * 0.1 * D for i in range(7)], dk(main, 0.55), 0.016)
+        sub(lambda d_: d_.rectangle([cx2 - 0.12 * D, y0 - 0.2 * D, cx2 + 0.12 * D, ch + 0.02 * D]), dk(main, 0.85))
+    if top == 'hivis':
+        sub(lambda d_: d_.polygon([(cx2 - 0.5 * D, y0), (cx2 - 0.08 * D, ch + 0.1 * D), (cx2 - 0.08 * D, y0 + h), (cx2 - 0.6 * D, y0 + h)]), sec)
+        sub(lambda d_: d_.polygon([(cx2 + 0.5 * D, y0), (cx2 + 0.08 * D, ch + 0.1 * D), (cx2 + 0.08 * D, y0 + h), (cx2 + 0.6 * D, y0 + h)]), sec)
+        for y in (0.55, 0.75): sub(lambda d_, y=y: d_.rectangle([0, y0 + y * h, cv.W, y0 + y * h + 0.05 * D]), (226, 226, 220), outline=False)
+    if top == 'sweater':
+        sub(lambda d_: d_.rectangle([0, y0 + 0.86 * h, cv.W, cv.H]), dk(main, 0.85))
+        for k_ in range(-8, 9): seam((cx + k_ * 0.05 * D, y0 + 0.87 * h), (cx + k_ * 0.05 * D, y0 + h), dk(main, 0.6), max(2, lw // 2))
+        dr.arc([cx2 - 0.2 * D, ch - 0.24 * D, cx2 + 0.2 * D, ch + 0.06 * D], 0, 180, fill=dk(main, 0.6) + (255,), width=lw)
+        if sp.get('collar'): dr.polygon([(cx2 - 0.14 * D, ch - 0.06 * D), (cx2, ch + 0.04 * D), (cx2 + 0.14 * D, ch - 0.06 * D), (cx2, ch - 0.02 * D)], fill=sp['collar'] + (255,), outline=K + (255,))
+    if top == 'raincoat':
+        seam((cx2, ch - 0.05 * D), (cx2, y0 + h)); buttons(cx2 - 0.04 * D, [ch + 0.1 * D, ch + 0.28 * D, ch + 0.46 * D], dk(main, 0.6), 0.024)
+        for s_ in (-1, 1): dr.rounded_rectangle([cx2 + s_ * 0.22 * D - 0.1 * D, y0 + 0.6 * h, cx2 + s_ * 0.22 * D + 0.1 * D, y0 + 0.75 * h], int(0.015 * D), outline=dk(main, 0.55) + (255,), width=lw)
+    if top in ('plain', 'pyjama', 'tshirt', 'blouse', 'prison'):
+        dr.arc([cx2 - 0.16 * D, ch - 0.22 * D, cx2 + 0.16 * D, ch + 0.04 * D], 0, 180, fill=dk(main, 0.6) + (255,), width=lw)
+        if top == 'pyjama': seam((cx2, ch), (cx2, y0 + h)); buttons(cx2, [ch + 0.12 * D, ch + 0.3 * D, ch + 0.48 * D], (236, 232, 220), 0.018)
+        if top == 'prison': dr.rectangle([cx2 + 0.12 * D, ch + 0.1 * D, cx2 + 0.3 * D, ch + 0.18 * D], fill=(240, 240, 236, 255), outline=K + (255,), width=max(2, lw // 2))
+        if top == 'tshirt' and sp.get('strap'): dr.line([(cx2 - 0.3 * D, ch - 0.05 * D), (cx2 + 0.25 * D, y0 + 0.75 * h)], fill=(30, 30, 30, 255), width=int(0.03 * D))
+    if top == 'coat':                     # long navy/brown coat with gold buttons and trim
+        seam((cx2, ch - 0.05 * D), (cx2, y0 + h))
+        for s_ in (-1, 1): buttons(cx2 + s_ * 0.1 * D, [ch + 0.1 * D + i * 0.13 * D for i in range(4)], acc, 0.022)
+        if sp.get('trim'): sub(lambda d_: d_.rectangle([0, y0 + 0.85 * h, cv.W, y0 + 0.9 * h]), sp['trim'], outline=False)
+    if top == 'jacket_zip':
+        seam((cx2, ch - 0.05 * D), (cx2, y0 + h), (200, 200, 200), max(2, lw // 2))
+        for s_ in (-1, 1): seam((cx2 + s_ * 0.12 * D, y0 + 0.55 * h), (cx2 + s_ * 0.28 * D, y0 + 0.62 * h))
+    if top == 'blackops':
+        seam((cx2 + 0.1 * D, ch + 0.1 * D), (cx2 + 0.25 * D, ch + 0.12 * D), (90, 90, 100)); belt(y0 + 0.78 * h, (70, 70, 80), (20, 20, 24))
+    if sp.get('belt_plain'): belt(y0 + 0.8 * h, (200, 170, 90))
+
+
+def star(dr, x, y, r, col, lw):
+    pts = [(x + (r if i % 2 == 0 else r * 0.45) * math.sin(i * math.pi / 5), y - (r if i % 2 == 0 else r * 0.45) * math.cos(i * math.pi / 5)) for i in range(10)]
+    dr.polygon(pts, fill=col + (255,), outline=K + (255,), width=max(2, lw // 2))
+
+
+def anchor(dr, x, y, r, col, lw):
+    dr.line([(x, y - r), (x, y + r)], fill=col + (255,), width=lw); dr.arc([x - r, y, x + r, y + r * 1.2], 0, 180, fill=col + (255,), width=lw)
+    dr.line([(x - r * 0.5, y - r * 0.5), (x + r * 0.5, y - r * 0.5)], fill=col + (255,), width=lw)
+
+
+# ---------------- face ----------------
+EXPR = dict(
+    deadpan=dict(eyes='half', brow=0.0, tilt=0.0, mouth='line'),
+    happy=dict(eyes='happy', brow=0.03, tilt=-0.3, mouth='grin'),
+    smug=dict(eyes='half', brow=0.0, tilt=0.0, mouth='smirk', one_up=True, look=0.4),
+    angry=dict(eyes='angry', brow=-0.02, tilt=1.0, mouth='teeth'),
+    shocked=dict(eyes='wide', brow=0.06, tilt=-0.8, mouth='o'),
+    closed=dict(eyes='closed', brow=0.0, tilt=-0.2, mouth='smile'),
+)
+
+
+def face(cv, sp, X, Y, D, view, expr):
+    e = dict(EXPR.get(expr, EXPR['deadpan'])); e.update(sp.get('face', {}).get(expr, {}))
+    dr = cv.d(); ol = cv.ol; fx = 0.16 * D if view == '34' else 0
+    ey = Y + 0.52 * D - D / 2 + (sp.get('eye_drop', 0) * D); gap = 0.15 * D; sq = 0.85 if view == '34' else 1.0
+    eyecol = sp.get('eye_col', (36, 28, 36))
+    look = e.get('look', 0) * 0.02 * D
+    for s_ in (-1, 1):
+        ex = X + fx + s_ * gap * (sq if s_ < 0 else 1) ; ew, eh = 0.075 * D * (sq if s_ < 0 and view == '34' else 1), 0.06 * D
+        kind = e['eyes']
+        if sp.get('sunglasses'):
+            dr.rounded_rectangle([ex - 0.1 * D, ey - 0.06 * D, ex + 0.1 * D, ey + 0.06 * D], int(0.04 * D), fill=(20, 20, 26, 255), outline=K + (255,), width=ol // 2)
+            dr.line([(ex - 0.05 * D, ey - 0.03 * D), (ex - 0.0 * D, ey - 0.04 * D)], fill=(120, 120, 140, 255), width=ol // 3)
+            continue
+        if kind == 'half' or kind == 'angry':
+            lid = ey - eh * 0.1; sl = (s_ * 0.03 * D if kind == 'angry' else 0)
+            def lidy(x): return lid + sl * (x - ex) / ew * (-1)
+            pts = []
+            for i in range(49):
+                a_ = 2 * math.pi * i / 48; x = ex + look + ew * math.cos(a_); y = ey + eh * math.sin(a_)
+                pts.append((x, max(y, lidy(x))))
+            dr.polygon(pts, fill=eyecol + (255,))
+            dr.line([(ex - ew * 1.25 + look, lidy(ex - ew * 1.25 + look)), (ex + ew * 1.25 + look, lidy(ex + ew * 1.25 + look))], fill=K + (255,), width=int(ol * 0.9))
+        elif kind == 'open':
+            dr.ellipse([ex - ew * 0.75, ey - eh * 1.2, ex + ew * 0.75, ey + eh * 1.2], fill=eyecol + (255,))
+        elif kind == 'wide':
+            r = 0.085 * D; dr.ellipse([ex - r, ey - r, ex + r, ey + r], fill=(255, 255, 255, 255), outline=K + (255,), width=int(ol * 0.8))
+            p = 0.032 * D; dr.ellipse([ex - p, ey - p, ex + p, ey + p], fill=eyecol + (255,))
+        elif kind == 'happy':
+            dr.arc([ex - ew, ey - eh * 0.9, ex + ew, ey + eh * 1.3], 200, 340, fill=K + (255,), width=int(ol))
+        elif kind == 'closed':
+            dr.arc([ex - ew, ey - eh * 1.4, ex + ew, ey + eh * 0.6], 20, 160, fill=K + (255,), width=int(ol))
+        elif kind == 'glow':
+            r = 0.08 * D; dr.ellipse([ex - r, ey - r, ex + r, ey + r], fill=sp.get('glow', (230, 40, 40)) + (255,), outline=K + (255,), width=ol // 2)
+        elif kind == 'spiral':
+            r = 0.085 * D; dr.ellipse([ex - r, ey - r, ex + r, ey + r], fill=(255, 255, 255, 255), outline=K + (255,), width=ol // 2)
+            for k_ in range(3): rr = r * (0.75 - k_ * 0.22); dr.arc([ex - rr, ey - rr, ex + rr, ey + rr], k_ * 60, k_ * 60 + 270, fill=(200, 60, 40, 255), width=max(2, ol // 3))
+        if sp.get('glasses'):
+            r = 0.1 * D; dr.ellipse([ex - r, ey - r, ex + r, ey + r], outline=K + (255,), width=int(ol * 0.6))
+            if s_ < 0: dr.line([(ex + r, ey), (ex + 2 * gap - r, ey)], fill=K + (255,), width=int(ol * 0.5))
+        # brows: thick tapered stroke, inner ends down when angry
+        by = ey - 0.13 * D - e.get('brow', 0) * D - (0.04 * D if (e.get('one_up') and s_ > 0) else 0)
+        inner = e.get('tilt', 0) * 0.04 * D; bw = 0.085 * D
+        x_in, x_out = ex - s_ * bw, ex + s_ * bw
+        pts = [(x_out, by + 0.01 * D), (ex, by - 0.012 * D), (x_in, by + inner)]
+        dr.line(pts, fill=sp.get('brow_col', K) + (255,), width=int(0.045 * D), joint='curve')
+        for p in (pts[0], pts[-1]): r_ = 0.02 * D; dr.ellipse([p[0] - r_, p[1] - r_, p[0] + r_, p[1] + r_], fill=sp.get('brow_col', K) + (255,))
+    my = Y + 0.76 * D - D / 2; mx = X + fx * 1.1
+    if sp.get('mustache'):
+        mc = sp.get('must_col', (60, 40, 30)); my_ = my - 0.03 * D
+        for s_ in (-1, 1):
+            cxm = mx + s_ * 0.08 * D
+            dr.ellipse([cxm - 0.1 * D, my_ - 0.05 * D, cxm + 0.1 * D, my_ + 0.05 * D], fill=mc + (255,), outline=K + (255,), width=max(2, ol // 2))
+        dr.ellipse([mx - 0.06 * D, my_ - 0.055 * D, mx + 0.06 * D, my_ + 0.02 * D], fill=mc + (255,))
+        if sp.get('mustache') == 'curly':
+            for s_ in (-1, 1): dr.arc([mx + s_ * 0.2 * D - 0.05 * D, my_ - 0.08 * D, mx + s_ * 0.2 * D + 0.05 * D, my_ + 0.02 * D], 0 if s_ > 0 else 90, 180 if s_ > 0 else 270, fill=mc + (255,), width=int(0.03 * D))
+        my = my + 0.04 * D
+    if sp.get('beard'):
+        bc = sp.get('must_col', (40, 30, 26)); dr.chord([X + fx - 0.42 * D, Y - 0.05 * D, X + fx + 0.42 * D, Y + 0.5 * D], 0, 180, fill=bc + (255,), outline=K + (255,), width=ol)
+    m = e['mouth']; mw = 0.05 * D
+    if sp.get('beard'): return
+    if m == 'line': dr.line([(mx - mw, my), (mx + mw, my)], fill=K + (255,), width=int(ol * 0.8))
+    elif m == 'smirk': dr.arc([mx - mw * 1.4, my - mw * 1.2, mx + mw * 1.4, my + mw * 0.6], 20, 120, fill=K + (255,), width=int(ol * 0.8))
+    elif m == 'smile': dr.arc([mx - mw * 1.5, my - mw * 1.4, mx + mw * 1.5, my + mw * 0.7], 20, 160, fill=K + (255,), width=int(ol * 0.8))
+    elif m == 'o': dr.ellipse([mx - mw * 0.55, my - mw * 0.5, mx + mw * 0.55, my + mw * 0.9], fill=(60, 30, 36, 255))
+    elif m in ('grin', 'teeth'):
+        w_, h_ = (0.13 if m == 'grin' else 0.1) * D, 0.075 * D
+        if m == 'grin': dr.chord([mx - w_, my - h_ * 0.9, mx + w_, my + h_ * 1.1], 0, 180, fill=(255, 255, 255, 255), outline=K + (255,), width=int(ol * 0.7)); dr.line([(mx - w_ * 0.9, my + 0.012 * D), (mx + w_ * 0.9, my + 0.012 * D)], fill=K + (255,), width=max(2, ol // 3))
+        else:
+            dr.rounded_rectangle([mx - w_, my - h_ / 2, mx + w_, my + h_ / 2], int(0.015 * D), fill=(255, 255, 255, 255), outline=K + (255,), width=int(ol * 0.7))
+            dr.line([(mx - w_, my), (mx + w_, my)], fill=K + (255,), width=max(2, ol // 3))
+        for k_ in range(-2, 3): dr.line([(mx + k_ * w_ / 3, my - h_ / 2 + (0.012 * D if m == 'grin' else 0)), (mx + k_ * w_ / 3, my + h_ / 2 + (0.02 * D if m == 'grin' else 0))], fill=K + (255,), width=max(2, ol // 3))
+    if sp.get('straw'): dr.line([(mx + 0.03 * D, my), (mx + 0.22 * D, my - 0.06 * D)], fill=(220, 190, 90, 255), width=int(0.02 * D))
+    if sp.get('cigar'): dr.line([(mx + 0.03 * D, my), (mx + 0.2 * D, my + 0.02 * D)], fill=(120, 76, 40, 255), width=int(0.035 * D))
+
+
+# ---------------- hair + hats ----------------
+def hair(cv, sp, X, Y, D, view):
+    kind = sp.get('hair'); col = sp.get('hair_col', (110, 72, 44)); dr = cv.d(); ol = cv.ol; top = Y - D / 2; fx = 0.08 * D if view == '34' else 0
+    if not kind or kind == 'bald': return
+    hm = cv.mask(); h = ImageDraw.Draw(hm); R = D / 2 * 1.03
+    if kind in ('cap', 'cowlick', 'side', 'quiff', 'bun', 'bowl', 'tufts'):
+        low = {'cap': 0.36, 'cowlick': 0.38, 'side': 0.32, 'quiff': 0.3, 'bun': 0.3, 'bowl': 0.46, 'tufts': 0.22}[kind]
+        h.ellipse([X - R, top - 0.03 * D, X + R, top + 2 * R - 0.03 * D], fill=255)
+        cut = cv.mask(); c_ = ImageDraw.Draw(cut)
+        # fringe line: smooth wave, a side part dips lower on one side
+        pts = [(X - R * 1.1, top + low * D + (0.06 * D if kind == 'side' else 0))]
+        for i in range(9):
+            t = i / 8; x = X - R + 2 * R * t
+            y = top + low * D + 0.03 * D * math.sin(t * math.pi * 3) * (kind != 'bowl') + (0.1 * D * (1 - t) if kind in ('side', 'cowlick') else 0)
+            pts.append((x + fx, y))
+        pts += [(X + R * 1.1, top + low * D), (X + R * 1.1, top + 2 * D), (X - R * 1.1, top + 2 * D)]
+        c_.polygon(pts, fill=255); hm = Image.fromarray(np.where(np.array(cut) > 0, 0, np.array(hm)).astype(np.uint8))
+        if kind == 'tufts':
+            for s_ in (-1, 1): h2 = ImageDraw.Draw(hm); h2.ellipse([X + s_ * 0.44 * D - 0.1 * D, top + 0.15 * D, X + s_ * 0.44 * D + 0.1 * D, top + 0.42 * D], fill=255)
+        if kind == 'quiff':
+            ImageDraw.Draw(hm).ellipse([X - 0.3 * D + fx, top - 0.16 * D, X + 0.22 * D + fx, top + 0.18 * D], fill=255)
+        if kind == 'bun':
+            ImageDraw.Draw(hm).ellipse([X - 0.15 * D, top - 0.26 * D, X + 0.15 * D, top + 0.04 * D], fill=255)
+        cv.fill(hm, col, shade=0.3, hi=0.08)
+        sl = Image.new('RGBA', (cv.W, cv.H), (0, 0, 0, 0)); sd = ImageDraw.Draw(sl)
+        for k_ in range(5):                  # strand lines (kept inside the hair)
+            x = X - 0.3 * D + k_ * 0.15 * D + fx
+            sd.arc([x - 0.2 * D, top + 0.04 * D, x + 0.2 * D, top + 0.5 * D], 200, 250, fill=dk(col, 0.7) + (255,), width=max(2, ol // 3))
+        sd.arc([X - 0.3 * D, top + 0.06 * D, X + 0.1 * D, top + 0.34 * D], 200, 260, fill=mix(col, (255, 255, 255), 0.45) + (255,), width=max(2, ol // 2))   # gloss
+        inner = hm.filter(ImageFilter.MinFilter(2 * (ol // 2) + 1))
+        sl.putalpha(Image.fromarray(np.minimum(np.array(sl.getchannel('A')), np.array(inner)))); cv.im.alpha_composite(sl); dr = cv.d()
+        if kind == 'cowlick':
+            dr.arc([X + 0.0 * D + fx, top - 0.18 * D, X + 0.2 * D + fx, top + 0.06 * D], 150, 360, fill=K + (255,), width=int(0.07 * D))
+            dr.arc([X + 0.0 * D + fx, top - 0.18 * D, X + 0.2 * D + fx, top + 0.06 * D], 150, 360, fill=col + (255,), width=int(0.04 * D))
+        if kind == 'side': dr.line([(X - 0.18 * D + fx, top + 0.02 * D), (X - 0.12 * D + fx, top + 0.3 * D)], fill=dk(col, 0.6) + (255,), width=max(2, ol // 2))
+    if kind == 'curly':
+        for i in range(17):
+            a = math.pi * (1.05 + 0.9 * i / 16); r = 0.085 * D
+            x = X + 0.5 * D * math.cos(a); y = Y + 0.5 * D * math.sin(a) * 0.95
+            m = cv.mask(); ImageDraw.Draw(m).ellipse([x - r, y - r, x + r, y + r], fill=255); cv.fill(m, col, shade=0.25, ol=ol * 0.6)
+        for i in range(7):
+            x = X - 0.3 * D + i * 0.1 * D; y = top + 0.12 * D + (i % 2) * 0.05 * D; r = 0.08 * D
+            m = cv.mask(); ImageDraw.Draw(m).ellipse([x - r, y - r, x + r, y + r], fill=255); cv.fill(m, col, shade=0.2, ol=ol * 0.6)
+    if kind == 'spiky':
+        pts = [(X - 0.48 * D, top + 0.3 * D)]
+        for i in range(9): pts += [(X - 0.42 * D + i * 0.105 * D, top - 0.08 * D - (i % 2) * 0.0), (X - 0.37 * D + i * 0.105 * D, top + 0.12 * D)]
+        pts += [(X + 0.48 * D, top + 0.3 * D)]
+        m = cv.mask(); ImageDraw.Draw(m).polygon(pts, fill=255); cv.fill(m, col, shade=0.3)
+
+
+def hat(cv, sp, X, Y, D, view):
+    kind = sp.get('hat'); col = sp.get('hat_col', (40, 40, 46)); dr = cv.d(); ol = cv.ol; top = Y - D / 2
+    if not kind: return
+    tl = sp.get('hat_tilt', 0) + (-4 if view == '34' else 0)
+    lay = Canvas(cv.W // SS, cv.H // SS); lay.ol = ol; lay.D = D
+
+    def shp(fn, c, shade=0.25):
+        m = lay.mask(); fn(F255(ImageDraw.Draw(m))); lay.fill(m, c, shade=shade)
+    d2 = lay.d()
+    if kind == 'peaked':          # police / guard cap: tall crown wider at top, band, black visor, star
+        shp(lambda d: d.polygon([(X - 0.44 * D, top + 0.2 * D), (X - 0.56 * D, top - 0.08 * D), (X + 0.56 * D, top - 0.08 * D), (X + 0.44 * D, top + 0.2 * D)]), col)
+        shp(lambda d: d.ellipse([X - 0.58 * D, top - 0.18 * D, X + 0.58 * D, top + 0.02 * D]), mix(col, (255, 255, 255), 0.1))
+        shp(lambda d: d.rectangle([X - 0.44 * D, top + 0.12 * D, X + 0.44 * D, top + 0.22 * D]), sp.get('band', dk(col, 0.7)))
+        shp(lambda d: d.chord([X - 0.46 * D, top + 0.1 * D, X + 0.5 * D, top + 0.38 * D], 0, 180), (22, 22, 26), 0.1)
+        if sp.get('hat_star', True): star(d2, X, top + 0.02 * D, 0.07 * D, sp.get('accent', (240, 196, 48)), ol)
+    if kind == 'bowler':
+        shp(lambda d: d.chord([X - 0.4 * D, top - 0.3 * D, X + 0.4 * D, top + 0.36 * D], 180, 360), col)
+        shp(lambda d: d.ellipse([X - 0.58 * D, top + 0.0 * D, X + 0.58 * D, top + 0.14 * D]), col)
+        d2.arc([X - 0.3 * D, top - 0.22 * D, X + 0.05 * D, top + 0.1 * D], 200, 250, fill=(160, 160, 170, 255), width=ol // 2)
+    if kind == 'tophat':
+        shp(lambda d: d.rectangle([X - 0.3 * D, top - 0.55 * D, X + 0.3 * D, top + 0.08 * D]), col)
+        shp(lambda d: d.rectangle([X - 0.3 * D, top - 0.05 * D, X + 0.3 * D, top + 0.05 * D]), sp.get('band', (120, 30, 30)))
+        shp(lambda d: d.ellipse([X - 0.55 * D, top + 0.02 * D, X + 0.55 * D, top + 0.14 * D]), col)
+    if kind == 'chef':
+        shp(lambda d: d.rounded_rectangle([X - 0.36 * D, top - 0.18 * D, X + 0.36 * D, top + 0.16 * D], int(0.04 * D)), col, 0.12)
+        m = lay.mask(); dd = ImageDraw.Draw(m)
+        for dx, dy in ((-0.24, 0), (0.24, 0), (0, -0.1), (-0.1, -0.02), (0.12, -0.04)): dd.ellipse([X + (dx - 0.24) * D, top - 0.62 * D + dy * D, X + (dx + 0.24) * D, top - 0.1 * D + dy * D], fill=255)
+        dd.rectangle([X - 0.36 * D, top - 0.35 * D, X + 0.36 * D, top - 0.12 * D], fill=255); lay.fill(m, col, shade=0.18)
+        for dx in (-0.18, 0, 0.18): d2.line([(X + dx * D, top - 0.3 * D), (X + dx * D * 1.1, top - 0.15 * D)], fill=dk(col, 0.82) + (255,), width=ol // 2)
+    if kind in ('cowboy', 'ranger'):
+        wide = 0.82 if kind == 'cowboy' else 0.72
+        shp(lambda d: d.polygon([(X - 0.32 * D, top + 0.12 * D), (X - 0.27 * D, top - 0.32 * D), (X - 0.08 * D, top - 0.26 * D), (X, top - 0.36 * D), (X + 0.08 * D, top - 0.26 * D), (X + 0.27 * D, top - 0.32 * D), (X + 0.32 * D, top + 0.12 * D)]), col)
+        shp(lambda d: d.rectangle([X - 0.31 * D, top - 0.02 * D, X + 0.31 * D, top + 0.08 * D]), sp.get('band', dk(col, 0.55)))
+        if kind == 'cowboy':
+            shp(lambda d: d.polygon([(X - wide * D, top - 0.08 * D), (X - 0.62 * D, top + 0.08 * D), (X - 0.3 * D, top + 0.13 * D), (X, top + 0.14 * D), (X + 0.3 * D, top + 0.13 * D), (X + 0.62 * D, top + 0.08 * D), (X + wide * D, top - 0.08 * D), (X + 0.7 * D, top + 0.17 * D), (X + 0.35 * D, top + 0.26 * D), (X, top + 0.28 * D), (X - 0.35 * D, top + 0.26 * D), (X - 0.7 * D, top + 0.17 * D)]), col)
+        else:
+            shp(lambda d: d.ellipse([X - wide * D, top + 0.06 * D, X + wide * D, top + 0.24 * D]), col)
+        if sp.get('shades_on_brim'):
+            for s_ in (-1, 1): shp(lambda d, s_=s_: d.ellipse([X + s_ * 0.12 * D - 0.1 * D, top - 0.08 * D, X + s_ * 0.12 * D + 0.1 * D, top + 0.04 * D]), (230, 140, 40), 0.2)
+    if kind == 'bicorne':
+        shp(lambda d: d.chord([X - 0.62 * D, top - 0.42 * D, X + 0.62 * D, top + 0.32 * D], 180, 360), col)
+        d2.line([(X - 0.6 * D, top - 0.05 * D), (X + 0.6 * D, top - 0.05 * D)], fill=sp.get('accent', (230, 190, 60)) + (255,), width=ol)
+        shp(lambda d: d.ellipse([X - 0.09 * D, top - 0.28 * D, X + 0.09 * D, top - 0.1 * D]), (240, 240, 236), 0.1)
+        shp(lambda d: d.ellipse([X - 0.045 * D, top - 0.235 * D, X + 0.045 * D, top - 0.145 * D]), (200, 40, 40), 0.1)
+    if kind in ('beanie', 'nightcap'):
+        shp(lambda d: d.chord([X - 0.48 * D, top - 0.14 * D, X + 0.48 * D, top + 0.5 * D], 180, 360), col)
+        if kind == 'nightcap':
+            shp(lambda d: d.polygon([(X - 0.4 * D, top), (X + 0.3 * D, top - 0.12 * D), (X + 0.62 * D, top + 0.22 * D)]), col)
+            for k_ in range(4): d2.line([(X - 0.4 * D + k_ * 0.22 * D, top - 0.12 * D), (X - 0.3 * D + k_ * 0.22 * D, top + 0.15 * D)], fill=sp.get('stripe', (240, 240, 236)) + (255,), width=int(0.05 * D))
+            shp(lambda d: d.ellipse([X + 0.54 * D, top + 0.16 * D, X + 0.7 * D, top + 0.32 * D]), (240, 240, 236), 0.1)
+        shp(lambda d: d.rounded_rectangle([X - 0.5 * D, top + 0.1 * D, X + 0.5 * D, top + 0.24 * D], int(0.03 * D)), dk(col, 0.85))
+        if kind == 'beanie':
+            for k_ in range(-8, 9): d2.line([(X + k_ * 0.055 * D, top + 0.11 * D), (X + k_ * 0.055 * D, top + 0.23 * D)], fill=dk(col, 0.65) + (255,), width=max(2, ol // 3))
+            if sp.get('pompom'): shp(lambda d: d.ellipse([X - 0.09 * D, top - 0.24 * D, X + 0.09 * D, top - 0.06 * D]), (240, 236, 228), 0.1)
+    if kind in ('trucker', 'ballcap', 'flatcap', 'engineer', 'visor'):
+        if kind != 'visor':
+            shp(lambda d: d.chord([X - 0.48 * D, top - 0.16 * D, X + 0.48 * D, top + 0.46 * D], 180, 360), col)
+            if kind == 'trucker': shp(lambda d: d.chord([X - 0.3 * D, top - 0.12 * D, X + 0.3 * D, top + 0.4 * D], 180, 360), sp.get('front', (246, 244, 240)))
+            if kind == 'engineer':
+                for k_ in range(-5, 6): d2.line([(X + k_ * 0.08 * D, top - 0.14 * D + abs(k_) * 0.025 * D), (X + k_ * 0.085 * D, top + 0.15 * D)], fill=(240, 240, 236, 255), width=int(0.03 * D))
+                lay.edge(lay.mask(), ol)
+            d2.arc([X - 0.48 * D, top - 0.16 * D, X + 0.48 * D, top + 0.46 * D], 180, 360, fill=K + (255,), width=ol)
+            d2.ellipse([X - 0.05 * D, top - 0.2 * D, X + 0.05 * D, top - 0.12 * D], fill=col + (255,), outline=K + (255,), width=ol // 2)
+        bill = sp.get('bill', 'side' if kind == 'ballcap' else 'front')
+        if bill == 'front': shp(lambda d: d.chord([X - 0.5 * D, top + 0.06 * D, X + 0.5 * D, top + 0.32 * D], 0, 180), sp.get('bill_col', dk(col, 0.85)))
+        else: shp(lambda d: d.ellipse([X + 0.1 * D, top + 0.04 * D, X + 0.68 * D, top + 0.2 * D]), sp.get('bill_col', dk(col, 0.85)))
+    if kind in ('helmet', 'hardhat'):
+        shp(lambda d: d.chord([X - 0.48 * D, top - 0.18 * D, X + 0.48 * D, top + 0.5 * D], 180, 360), col, 0.3)
+        shp(lambda d: d.ellipse([X - 0.58 * D, top + 0.1 * D, X + 0.58 * D, top + 0.24 * D]), dk(col, 0.92))
+        if kind == 'hardhat': d2.line([(X, top - 0.16 * D), (X, top + 0.12 * D)], fill=dk(col, 0.75) + (255,), width=ol)
+        d2.arc([X - 0.32 * D, top - 0.12 * D, X + 0.0 * D, top + 0.2 * D], 200, 250, fill=(255, 255, 255, 255), width=ol // 2)
+        if sp.get('plume'):
+            m = lay.mask(); ImageDraw.Draw(m).ellipse([X - 0.12 * D, top - 0.5 * D, X + 0.12 * D, top - 0.08 * D], fill=255); lay.fill(m, sp['plume'], 0.2)
+        if sp.get('spike'): shp(lambda d: d.polygon([(X - 0.05 * D, top - 0.16 * D), (X, top - 0.32 * D), (X + 0.05 * D, top - 0.16 * D)]), dk(col, 0.9))
+        if sp.get('horns'):
+            for s_ in (-1, 1): shp(lambda d, s_=s_: d.polygon([(X + s_ * 0.12 * D, top - 0.08 * D), (X + s_ * 0.36 * D, top - 0.46 * D), (X + s_ * 0.24 * D, top - 0.06 * D)]), (220, 180, 70), 0.2)
+    if kind == 'bucket':
+        shp(lambda d: d.polygon([(X - 0.36 * D, top + 0.12 * D), (X - 0.3 * D, top - 0.24 * D), (X + 0.3 * D, top - 0.24 * D), (X + 0.36 * D, top + 0.12 * D)]), col)
+        shp(lambda d: d.chord([X - 0.62 * D, top - 0.02 * D, X + 0.62 * D, top + 0.3 * D], 0, 180), dk(col, 0.92))
+        for k_, c_ in enumerate([(230, 60, 60), (60, 160, 230), (240, 200, 60)]):
+            x = X - 0.18 * D + k_ * 0.17 * D; d2.ellipse([x - 0.035 * D, top - 0.12 * D, x + 0.035 * D, top - 0.04 * D], fill=c_ + (255,), outline=K + (255,), width=ol // 3)
+    if kind == 'headband':
+        shp(lambda d: d.polygon([(X - 0.5 * D, top + 0.2 * D), (X + 0.5 * D, top + 0.16 * D), (X + 0.5 * D, top + 0.26 * D), (X - 0.5 * D, top + 0.3 * D)]), col, 0.15)
+    if kind == 'bandana':
+        shp(lambda d: d.chord([X - 0.48 * D, top - 0.08 * D, X + 0.48 * D, top + 0.48 * D], 180, 360), col)
+        for k_ in range(5): d2.ellipse([X - 0.3 * D + k_ * 0.14 * D, top + 0.02 * D, X - 0.27 * D + k_ * 0.14 * D, top + 0.05 * D], fill=(250, 250, 250, 255))
+        shp(lambda d: d.polygon([(X + 0.42 * D, top + 0.12 * D), (X + 0.62 * D, top + 0.02 * D), (X + 0.58 * D, top + 0.22 * D)]), col)
+    if kind == 'visor':
+        shp(lambda d: d.chord([X - 0.52 * D, top + 0.02 * D, X + 0.52 * D, top + 0.34 * D], 0, 180), col, 0.15)
+        shp(lambda d: d.rectangle([X - 0.48 * D, top + 0.12 * D, X + 0.48 * D, top + 0.18 * D]), dk(col, 0.7), 0.1)
+    if tl: lay.im = lay.im.rotate(tl, center=(X, top + 0.1 * D), resample=Image.BICUBIC)
+    cv.im.alpha_composite(lay.im)
+
+
+# ---------------- whole body ----------------
+def draw(sp, view='front', expr='deadpan', size=(600, 1000)):
+    W, H = size; cv = Canvas(W, H); D = 0.42 * W * SS * sp.get('head_k', 1.0); cv.D = D; cv.ol = max(3, int(0.035 * D))
+    X = cv.W / 2; Y = cv.H * 0.26
+    tw = 0.8 * D * sp.get('build', 1.0); th = (0.95 + (0.75 if sp.get('top') == 'dress' else 0)) * D * sp.get('tall', 1.0)
+    ty0 = Y + 0.34 * D; legL = (1.0 * D) * sp.get('legs_k', 1.0) - (0.75 * D if sp.get('top') == 'dress' else 0)
+    dr = cv.d(); lw = 0.05 * D; by = ty0 + th
+    # legs + shoes
+    for s_ in (-1, 1):
+        x0 = X + s_ * 0.16 * D + (0.04 * D if view == '34' else 0); x1 = x0 + s_ * 0.02 * D
+        limb(dr, [(x0, by - 0.1 * D), (x1, by + legL)], lw)
+        dr.ellipse([x1 - 0.09 * D + s_ * 0.04 * D, by + legL - 0.03 * D, x1 + 0.09 * D + s_ * 0.04 * D, by + legL + 0.06 * D], fill=K + (255,))
+    # far arm behind body in 3/4
+    sh_y = ty0 + 0.22 * D
+    def arm(s_, behind=False):
+        x0 = X + s_ * tw * 0.36; e = (X + s_ * tw * 0.62, sh_y + 0.38 * D); h_ = (X + s_ * tw * 0.66, sh_y + 0.78 * D)
+        if behind: e = (e[0] - s_ * 0.08 * D, e[1]); h_ = (h_[0] - s_ * 0.12 * D, h_[1] - 0.04 * D)
+        limb(dr, [(x0, sh_y), e, h_], lw * 0.9); r = 0.065 * D; dr.ellipse([h_[0] - r, h_[1] - r, h_[0] + r, h_[1] + r], fill=K + (255,))
+    if view == '34': arm(-1, True)
+    m = bean(cv, X + (0.03 * D if view == '34' else 0), ty0, tw * (0.94 if view == '34' else 1), th, wt=sp.get('top_w', 0.72))
+    cv.fill(m, sp['main'], shade=0.28, light=-1)
+    clothes(cv, m, sp, X + (0.03 * D if view == '34' else 0), ty0, tw, th, view)
+    cv.edge(m)
+    dr = cv.d()
+    if view == '34': arm(1)
+    else: arm(-1); arm(1)
+    # head
+    if sp.get('balaclava'):
+        hm = cv.mask(); ImageDraw.Draw(hm).ellipse([X - D / 2 * 1.03, Y - D / 2, X + D / 2 * 1.03, Y + D / 2], fill=255); cv.fill(hm, (32, 32, 44), shade=0.3)
+        fx = 0.14 * D if view == '34' else 0
+        sm = cv.mask(); ImageDraw.Draw(sm).rounded_rectangle([X + fx - 0.34 * D, Y - 0.08 * D, X + fx + 0.34 * D, Y + 0.12 * D], int(0.08 * D), fill=255); cv.fill(sm, SKIN, shade=0.15)
+        sp2 = dict(sp, eye_drop=0.02); face(cv, sp2, X, Y, D, view, expr)
+        return finish(cv, W, H)
+    hm = cv.mask(); ImageDraw.Draw(hm).ellipse([X - D / 2 * 1.03, Y - D / 2, X + D / 2 * 1.03, Y + D / 2], fill=255)
+    skin = sp.get('skin', SKIN); cv.fill(hm, skin, shade=0.0, outline=False)
+    a = np.array(hm, np.float32) / 255; yy, xx = np.mgrid[0:cv.H, 0:cv.W].astype(np.float32)
+    dshift = np.sqrt(((xx - (X - 0.12 * D)) / (D * 0.52)) ** 2 + ((yy - (Y - 0.1 * D)) / (D * 0.55)) ** 2)
+    t = np.clip((dshift - 0.72) / 0.45, 0, 1) * a * 0.85
+    lil = np.array(LILAC if 'skin' not in sp else dk(skin, 0.78), np.float32)
+    base = np.array(cv.im, np.float32); base[..., :3] = base[..., :3] * (1 - t[..., None]) + lil * t[..., None]; cv.im = Image.fromarray(base.astype(np.uint8), 'RGBA')
+    cv.edge(hm)
+    hair(cv, sp, X, Y, D, view)
+    face(cv, sp, X, Y, D, view, expr)
+    if sp.get('blush'):
+        d_ = cv.d()
+        for s_ in (-1, 1): d_.ellipse([X + s_ * 0.28 * D - 0.07 * D, Y + 0.1 * D, X + s_ * 0.28 * D + 0.07 * D, Y + 0.16 * D], fill=(240, 150, 160, 160))
+    hat(cv, sp, X, Y, D, view)
+    return finish(cv, W, H)
+
+
+def finish(cv, W, H):
+    im = cv.im.resize((W, H), Image.LANCZOS)
+    bb = im.getbbox(); return im.crop(bb) if bb else im

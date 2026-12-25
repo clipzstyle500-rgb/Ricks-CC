@@ -28,4 +28,4 @@
 | 23 | 51.5s +3.6 | guard and scientist; prisoner breaking out | pull-out 43% | hit/pop; hit/pop; hit/pop |
 | 24 | 55.1s +2.2 | guard shocked; prisoner smashing out | push-in 51% | hit/pop |
 
-ref.jpg = real frames (study only). drawn.png = our kit version, front + 3/4.
+ref.jpg = real frames (study only). drawn.png = our Ricks-look drawing, expressions.png = 6 faces, front + 3/4.

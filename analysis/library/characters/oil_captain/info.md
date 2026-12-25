@@ -24,4 +24,4 @@
 | 8 | 12.7s +3.8 | captain yelling; cook calm | push-in 16% | - |
 | 13 | 20.6s +2.1 | captain at wheel | pull-out 47%, pan right, tilt down | hit/pop |
 
-ref.jpg = real frames (study only). drawn.png = our kit version, front + 3/4.
+ref.jpg = real frames (study only). drawn.png = our Ricks-look drawing, expressions.png = 6 faces, front + 3/4.

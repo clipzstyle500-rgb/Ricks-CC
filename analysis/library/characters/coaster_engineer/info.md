@@ -31,4 +31,4 @@
 | 26 | 56.7s +2.2 | engineer upside down in car | pull-out 38%, pan right, tilt up | hit/pop; hit/pop; hit/pop |
 | 28 | 61.7s +1.5 | engineer's head (back) in car | pull-out 30% | hit/pop; hit/pop |
 
-ref.jpg = real frames (study only). drawn.png = our kit version, front + 3/4.
+ref.jpg = real frames (study only). drawn.png = our Ricks-look drawing, expressions.png = 6 faces, front + 3/4.

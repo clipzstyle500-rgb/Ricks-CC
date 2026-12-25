@@ -22,4 +22,4 @@
 | 5 | 4.8s +1.2 | general on palanquin, soldiers | push-in 6% | - |
 | 22 | 39.1s +1.3 | general with parasol; army with shields | push-in 53% | hit/pop |
 
-ref.jpg = real frames (study only). drawn.png = our kit version, front + 3/4.
+ref.jpg = real frames (study only). drawn.png = our Ricks-look drawing, expressions.png = 6 faces, front + 3/4.

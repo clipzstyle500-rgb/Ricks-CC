@@ -29,4 +29,4 @@
 | 29 | 55.3s +3.2 | woman shovelling snow on grave | push-in 24%, tilt down | hit/pop |
 | 30 | 58.5s +1.0 | woman smug | push-in 6%, tilt down | - |
 
-ref.jpg = real frames (study only). drawn.png = our kit version, front + 3/4.
+ref.jpg = real frames (study only). drawn.png = our Ricks-look drawing, expressions.png = 6 faces, front + 3/4.

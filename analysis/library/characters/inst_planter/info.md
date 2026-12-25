@@ -28,4 +28,4 @@
 | 22 | 34.1s +1.3 | tow guy in lawn chair, relaxed | push-in 88%, tilt up | hit/pop; hit/pop |
 | 23 | 35.4s +1.8 | tow guy with wrecked cruiser | push-in 18% | hit/pop; hit/pop |
 
-ref.jpg = real frames (study only). drawn.png = our kit version, front + 3/4.
+ref.jpg = real frames (study only). drawn.png = our Ricks-look drawing, expressions.png = 6 faces, front + 3/4.

@@ -24,4 +24,4 @@
 | 24 | 54.1s +0.6 | burglar hand with key | push-in 11% | - |
 | 25 | 54.7s +0.4 | burglar with key | pull-out 6% | - |
 
-ref.jpg = real frames (study only). drawn.png = our kit version, front + 3/4.
+ref.jpg = real frames (study only). drawn.png = our Ricks-look drawing, expressions.png = 6 faces, front + 3/4.

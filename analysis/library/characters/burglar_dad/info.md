@@ -28,4 +28,4 @@
 | 19 | 43.8s +2.1 | man on sofa | pull-out 47%, tilt down | hit/pop; hit/pop; hit/pop; hit/pop; low hit/boom |
 | 20 | 45.9s +2.3 | man holding moving box; woman by boxes | pan left, tilt down | hit/pop; hit/pop |
 
-ref.jpg = real frames (study only). drawn.png = our kit version, front + 3/4.
+ref.jpg = real frames (study only). drawn.png = our Ricks-look drawing, expressions.png = 6 faces, front + 3/4.

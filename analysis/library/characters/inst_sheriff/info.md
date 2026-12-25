@@ -28,4 +28,4 @@
 | 29 | 51.9s +0.9 | sheriff at wheel | push-in 65% | click/tick |
 | 30 | 52.8s +2.0 | sheriff with spiral hypnotised eyes | push-in 6% | hit/pop; hit/pop; hit/pop |
 
-ref.jpg = real frames (study only). drawn.png = our kit version, front + 3/4.
+ref.jpg = real frames (study only). drawn.png = our Ricks-look drawing, expressions.png = 6 faces, front + 3/4.

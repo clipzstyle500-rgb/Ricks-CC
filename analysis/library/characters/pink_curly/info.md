@@ -24,4 +24,4 @@
 | 23 | 51.5s +3.6 | guard and scientist; prisoner breaking out | pull-out 43% | hit/pop; hit/pop; hit/pop |
 | 26 | 64.5s +0.7 | big prisoner raging, red eyes | pull-out 43% | hit/pop; hit/pop |
 
-ref.jpg = real frames (study only). drawn.png = our kit version, front + 3/4.
+ref.jpg = real frames (study only). drawn.png = our Ricks-look drawing, expressions.png = 6 faces, front + 3/4.

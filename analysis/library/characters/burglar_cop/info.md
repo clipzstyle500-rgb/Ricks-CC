@@ -22,4 +22,4 @@
 | 8 | 17.7s +4.2 | police officer close-up; man in background | push-in 45%, pan right, tilt down | hit/pop; hit/pop; hit/pop; hit/pop; hit/pop |
 | 9 | 21.9s +1.5 | police officer by cruiser | push-in 9% | hit/pop |
 
-ref.jpg = real frames (study only). drawn.png = our kit version, front + 3/4.
+ref.jpg = real frames (study only). drawn.png = our Ricks-look drawing, expressions.png = 6 faces, front + 3/4.

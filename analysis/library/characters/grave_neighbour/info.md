@@ -24,4 +24,4 @@
 | 9 | 16.7s +0.6 | neighbour's nightcap from behind | push-in 101%, pan left | - |
 | 13 | 23.8s +3.5 | risen man in pyjamas sitting; neighbours | push-in 14%, pan left | - |
 
-ref.jpg = real frames (study only). drawn.png = our kit version, front + 3/4.
+ref.jpg = real frames (study only). drawn.png = our Ricks-look drawing, expressions.png = 6 faces, front + 3/4.

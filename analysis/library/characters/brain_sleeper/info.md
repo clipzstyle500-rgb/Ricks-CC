@@ -29,4 +29,4 @@
 | 13 | 31.5s +4.8 | sleeper on chair | push-in 24%, pan left | hit/pop; hit/pop; hit/pop |
 | 14 | 36.3s +2.8 | sleeper grin, hand up | pull-out 13%, tilt up | - |
 
-ref.jpg = real frames (study only). drawn.png = our kit version, front + 3/4.
+ref.jpg = real frames (study only). drawn.png = our Ricks-look drawing, expressions.png = 6 faces, front + 3/4.

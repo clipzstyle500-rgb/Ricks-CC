@@ -36,4 +36,4 @@
 | 29 | 47.6s +0.9 | worker with boss and colleague at door | push-in 125% | hit/pop |
 | 37 | 59.2s +1.3 | worker seen through door window sitting on desk | push-in 43%, pan right, tilt down | hit/pop |
 
-ref.jpg = real frames (study only). drawn.png = our kit version, front + 3/4.
+ref.jpg = real frames (study only). drawn.png = our Ricks-look drawing, expressions.png = 6 faces, front + 3/4.

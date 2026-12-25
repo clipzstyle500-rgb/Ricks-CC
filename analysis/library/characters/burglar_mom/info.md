@@ -23,4 +23,4 @@
 | 12 | 29.7s +1.0 | man worried, woman smiling in bed | push-in 27%, pan right | hit/pop |
 | 13 | 30.7s +3.2 | woman under quilt in bed | pull-out 30%, pan right, tilt up | hit/pop; hit/pop |
 
-ref.jpg = real frames (study only). drawn.png = our kit version, front + 3/4.
+ref.jpg = real frames (study only). drawn.png = our Ricks-look drawing, expressions.png = 6 faces, front + 3/4.

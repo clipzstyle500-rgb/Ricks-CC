@@ -21,4 +21,4 @@
 | 1 | 0.0s +0.6 | undertaker (mustache) in grave; man in coat watching | push-in 68%, pan right, tilt up | - |
 | 11 | 19.0s +3.0 | man (mustache) arguing with woman; kid | push-in 21% | hit/pop; hit/pop; hit/pop; hit/pop |
 
-ref.jpg = real frames (study only). drawn.png = our kit version, front + 3/4.
+ref.jpg = real frames (study only). drawn.png = our Ricks-look drawing, expressions.png = 6 faces, front + 3/4.

@@ -32,4 +32,4 @@
 | 25 | 51.2s +3.3 | tycoon under umbrella | push-in 237%, pan left, tilt down | hit/pop; hit/pop; hit/pop |
 | 31 | 64.5s +0.6 | boss shocked; engineer | pull-out 52%, tilt up | hit/pop |
 
-ref.jpg = real frames (study only). drawn.png = our kit version, front + 3/4.
+ref.jpg = real frames (study only). drawn.png = our Ricks-look drawing, expressions.png = 6 faces, front + 3/4.

@@ -25,4 +25,4 @@
 | 26 | 55.1s +1.7 | burglar pushing sofa | pull-out 45%, pan left, tilt up | hit/pop; hit/pop; hit/pop; low hit/boom |
 | 27 | 56.8s +1.6 | burglar and cat on sofa | push-in 16%, pan left | - |
 
-ref.jpg = real frames (study only). drawn.png = our kit version, front + 3/4.
+ref.jpg = real frames (study only). drawn.png = our Ricks-look drawing, expressions.png = 6 faces, front + 3/4.

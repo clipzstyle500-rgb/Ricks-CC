@@ -20,4 +20,4 @@
 |---|---|---|---|---|
 | 9 | 21.2s +2.8 | inventor (bow tie, black suit) winks | pull-out 28% | hit/pop |
 
-ref.jpg = real frames (study only). drawn.png = our kit version, front + 3/4.
+ref.jpg = real frames (study only). drawn.png = our Ricks-look drawing, expressions.png = 6 faces, front + 3/4.

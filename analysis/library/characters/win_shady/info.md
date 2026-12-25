@@ -21,4 +21,4 @@
 | 1 | 0.0s +1.9 | man in suit with shopkeeper at tiny window | push-in 104% | hit/pop; hit/pop |
 | 12 | 40.7s +2.8 | man (sunglasses, cap) at tiny prize-exchange window | push-in 30% | - |
 
-ref.jpg = real frames (study only). drawn.png = our kit version, front + 3/4.
+ref.jpg = real frames (study only). drawn.png = our Ricks-look drawing, expressions.png = 6 faces, front + 3/4.
