@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FR = '/tmp/claude-0/s/543218172822/scratchpad/bug_anim'; SCR = '/tmp/claude-0/s/543218172822/scratchpad/bug_edit'
 OUT = os.path.join(A, 'rio_clips/bugatti_scene/video/bugatti_rio_v1.mp4')
-VOICE = os.path.join(A, 'rio_clips/voice/bugatti_rio_fast.mp3')
+VOICE = os.path.join(A, 'rio_clips/voice/bugatti_rio_v2_fast.mp3')   # user: 'Voice need previous': new Rio take, no pitch change, fitted to the old timings
 SFXD = os.path.join(A, 'rio_clips/sfx'); FPS, SR, W, H = 30, 44100, 1080, 1920
 DISS = 8; G = {}
 
