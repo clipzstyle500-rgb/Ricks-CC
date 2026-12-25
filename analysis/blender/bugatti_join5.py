@@ -21,9 +21,9 @@ for f in range(FC[-1]):                                    # final frames (disso
 
 
 def enc(start, n, out, audio=None, a0=0.0):
-    cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-framerate', '30', '-start_number', str(start), '-i', os.path.join(tmp, '%04d.jpg'), '-frames:v', str(n)]
-    if audio: cmd += ['-ss', f'{a0:.3f}', '-i', audio, '-map', '0:v', '-map', '1:a', '-c:a', 'aac', '-b:a', '192k', '-shortest']
-    cmd += ['-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p', '-threads', str(os.cpu_count()), out]
+    cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-framerate', '30', '-start_number', str(start), '-i', os.path.join(tmp, '%04d.jpg')]
+    if audio: cmd += ['-ss', f'{a0:.3f}', '-t', f'{n / 30.0:.3f}', '-i', audio, '-map', '0:v', '-map', '1:a', '-c:a', 'aac', '-b:a', '192k', '-af', 'apad']
+    cmd += ['-frames:v', str(n), '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p', '-threads', str(os.cpu_count()), out]
     subprocess.run(cmd, check=True)
 
 
