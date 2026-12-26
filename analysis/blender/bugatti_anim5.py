@@ -382,9 +382,9 @@ def s6(u, t, f):
         cam = rotz(cam, P, -14 * seg(f, 352, 373)) + (hd - cam) * 0.2 * seg(f, 360, 373)   # leads her, pushes in
     else:
         mm = V(m); cam = mm + nose * lerp(0.8, 0.7, seg(f, 373, 418)) + out * 0.3 + V((0, 0, -0.12)); lens = 24
-        tgt = (mm + V((0, 0, -0.22))).lerp(hd, 0.3); dof = tuple(mm + V((0, 0, -0.28))) if f < 388 else tuple(hd)
+        tgt = (mm + V((0, 0, -0.22))).lerp(hd, 0.42); dof = tuple(mm + V((0, 0, -0.28))) if f < 388 else tuple(hd)
         if f >= 405: cam = cam.lerp(hd + nose * 0.95 + out * 0.1, 0.15 * E_(f, 405, 418))
-        cam = rotz(cam, mm, lerp(-16, 16, seg(f, 373, 418))); cam.z += 0.12 * seg(f, 373, 418)   # slow arc round the mirror: never stuck
+        cam = rotz(cam, mm, lerp(10, -10, seg(f, 373, 418))); cam.z += 0.12 * seg(f, 373, 418)   # slow arc round the mirror: never stuck
     return look(cam, tgt, lens, lerp(2, -1, seg(f, 352, 418)), car=arr, actors=a, dof=dof,
                 props={'fresh': (tuple(m), math.degrees(math.atan2(out.y, out.x)) + 90, swing)})
 
