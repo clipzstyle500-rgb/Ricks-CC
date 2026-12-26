@@ -8,10 +8,22 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import bugatti_sound5 as S5
 FR = '/tmp/claude-0/s/543218172822/scratchpad/bug5'
 OUT = os.path.join(HERE, '..', 'rio_clips', 'bugatti_scene', 'video', 'v5_full')
-FC = [0, 88, 149, 225, 292, 352, 418, 489, 548, 632, 681, 741, 836, 933, 1023]
+FC = [0, 88, 149, 225, 292, 352, 418, 489, 548, 632, 681, 741, 836, 933, 1023, 1066, 1156, 1251, 1343]
 NAMES = ['shot01_steal', 'shot02_times', 'shot03_gas', 'shot04_police', 'shot05_back', 'shot06_fresh',
-         'shot07_vanish', 'shot08_back8', 'shot09_gate', 'shot10_remote', 'shot11_gps', 'shot12_street', 'shot13_dentist', 'shot14_guards']
-DISSOLVES = [(149, 'pre2'), (225, 'pre'), (418, 'pre07'), (489, 'pre08'), (548, 'pre09'), (632, 'pre10'), (681, 'pre11'), (741, 'pre12'), (836, 'pre13'), (933, 'pre14')]
+         'shot07_vanish', 'shot08_back8', 'shot09_gate', 'shot10_remote', 'shot11_gps', 'shot12_street', 'shot13_dentist', 'shot14_guards',
+         'shot15_gone', 'shot16_coffee', 'shot17_driver', 'shot19_garage']
+DISSOLVES = [(149, 'pre2'), (225, 'pre'), (418, 'pre07'), (489, 'pre08'), (548, 'pre09'), (632, 'pre10'), (681, 'pre11'), (741, 'pre12'), (836, 'pre13'), (933, 'pre14'),
+             (1023, 'pre15'), (1066, 'pre16'), (1156, 'pre17'), (1251, 'pre19')]
+WARM = (1156, 1251)   # flashback: warm golden memory grade (also on its dissolve pre-roll)
+
+
+def warm(im):
+    import numpy as np
+    a = np.asarray(im).astype(np.float32) / 255.0
+    a = a * np.array([1.10, 1.0, 0.80]) + np.array([0.03, 0.015, 0.0])
+    h, w = a.shape[:2]; yy, xx = np.mgrid[0:h, 0:w]; r = np.sqrt(((xx - w / 2) / (w / 2)) ** 2 + ((yy - h / 2) / (h / 2)) ** 2)
+    a = a * (1 - 0.22 * np.clip(r - 0.55, 0, 1))[..., None]
+    return Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8))
 WHIPS = []   # NO whip smear (rules: no motion blur, no slide transitions) - montage uses camera travels (bugatti_full5 'fly')                                   # montage cuts: horizontal whip smear on 2 frames each side (Ricks fast montage)   # cut frame, held-first-frame pre-roll folder
 DISS = 8
 def F(fr): return fr / 30.0
@@ -34,6 +46,14 @@ NEW_EVENTS = [  # shots 7-11 (frame -> on-screen action)
     (F(866), 'click', 0.45, 0.2), (F(890), 'click', 0.45, 0.2), (F(910), 'ding', 0.87, 0.6), (F(911), 'sparkle', 0.6, 0.8),
     # 14: guards march in (boots), arms fold, she points, dusk
     (F(950), 'boots', 0.6, 1.2), (F(986), 'swing', 0.5, 0.3),
+    # 15: she runs in (steps), skids, gasps
+    (F(1027), 'step', 0.4, 0.2), (F(1033), 'step', 0.4, 0.2), (F(1040), 'skid', 0.7, 0.8), (F(1046), 'gasp', 0.75, 0.8),
+    # 16: guard sips (slurp), other bites the croissant, cup raised (clink)
+    (F(1103), 'slurp', 0.75, 0.6), (F(1132), 'bite', 0.8, 0.4), (F(1142), 'clink', 0.55, 0.6),
+    # 17: flashback: cup handed over, handshake, cap tip, keys jingle, wink
+    (F(1168), 'tray_slide', 0.35, 0.3), (F(1191), 'swing', 0.4, 0.3), (F(1214), 'swing', 0.45, 0.3), (F(1233), 'keys', 0.8, 0.9), (F(1244), 'wink', 0.66, 0.4),
+    # 19: tyre onto the hub (air wrench), brake sparks, oil glug
+    (F(1286), 'air_wrench', 0.6, 1.2), (F(1298), 'sparks', 0.6, 0.9), (F(1320), 'gurgle', 0.6, 1.0),
 ]
 
 
@@ -47,9 +67,12 @@ def main():
     if missing: sys.exit(f'missing frames: {missing[:20]} ... ({len(missing)})')
     for f in range(END):
         im = Image.open(os.path.join(FR, f'{f:04d}.png')).convert('RGB')
+        if WARM[0] <= f < WARM[1]: im = warm(im)
         for cut, sub in DISSOLVES:
             if cut - DISS <= f < cut:
-                pre = Image.open(os.path.join(FR, sub, f'{f:04d}.png')).convert('RGB'); im = Image.blend(im, pre, (f - (cut - DISS) + 1) / (DISS + 1))
+                pre = Image.open(os.path.join(FR, sub, f'{f:04d}.png')).convert('RGB')
+                if cut == WARM[0]: pre = warm(pre)
+                im = Image.blend(im, pre, (f - (cut - DISS) + 1) / (DISS + 1))
         for cut in WHIPS:
             if cut - 2 <= f < cut + 2 and cut < END:
                 import numpy as np

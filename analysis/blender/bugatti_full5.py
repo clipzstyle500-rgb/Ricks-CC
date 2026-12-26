@@ -341,7 +341,7 @@ def s16(u, t, f):            # dissolve: "...and both guards were outside sippin
 
 
 def s17(u, t, f):            # flashback (warm): "The thief had told them he was the driver. He wore a suit, he had the keys."
-    Pt = TABLE + V((1.55, -0.75, 0)); hd = V(head(tuple(Pt)))                   # right of guard 2: nobody hidden behind him
+    Pt = TABLE + V((1.1, -0.9, 0)); hd = V(head(tuple(Pt)))                   # right of guard 2: nobody hidden behind him
     Pr = RR.idle((f % 48) / 48); e = 'confident'; prop = None
     if f < 1176:                                                                         # hands guard 1 the coffee
         k = math.sin(math.pi * seg(f, 1158, 1178)); Pr['arms'] = arms(r=mix(k, OUT_ARMS[1], [(0.34, 0.2, 0.32), (0.42, 0.22, 0.66)]), l=OUT_ARMS[-1]); prop = 'cup' if f < 1173 else None
@@ -353,11 +353,11 @@ def s17(u, t, f):            # flashback (warm): "The thief had told them he was
         j = 0.03 * math.sin((f - 1232) * 2.2); Pr['arms'] = arms(r=[(0.4, 0.0, 0.2), (0.38, -0.36 + j, 0.32)], l=OUT_ARMS[-1]); prop = 'keyfob'
         e = blink(f, 1244, 'smug', 'winky')
     # camera: arc round the three, then a push to a medium close-up on him (keys), small tilt up to the wink
-    c = TABLE + V((0.35, -0.6, 0)); a = math.radians(lerp(-30, -2, seg(f, 1156, 1251))); R0 = 3.2
-    cam = c + V((R0 * math.sin(a), -R0 * math.cos(a), 1.25)); tgt = c + V((0, 0, 0.95))
-    k = E_(f, 1203, 1238); c2 = hd + V((0.55, -1.8, -0.25)); c2 = c2 + (hd - c2) * 0.12 * seg(f, 1236, 1251); cam = cam.lerp(c2, k); tgt = tgt.lerp(hd + V((0.15, 0, -0.35 + 0.12 * E_(f, 1238, 1250))), k)
+    c = TABLE + V((0.18, -0.45, 0)); a = math.radians(lerp(-14, -32, seg(f, 1156, 1251))); R0 = 3.1
+    cam = c + V((R0 * math.sin(a), -R0 * math.cos(a), 0.98)); tgt = c + V((0, 0, 0.82))      # low, level: less floor
+    k = E_(f, 1203, 1238); c2 = hd + V((1.1, -1.15, -0.2)); c2 = c2 + (hd - c2) * 0.12 * seg(f, 1236, 1251); cam = cam.lerp(c2, k); tgt = tgt.lerp(hd + V((0.3, 0, -0.35 + 0.12 * E_(f, 1238, 1250))), k)
     actors = [R('thiefdrv', tuple(Pt), to_cam(Pt, cam, 15), Pr, e, prop=prop)] + guards_at_table(f, cam, flash=True)
-    return look(cam, tgt, 22, lerp(2, -1, seg(f, 1157, 1251)), car=None, actors=actors, gate=0.0, table=1, flash=1.0)
+    return look(cam, tgt, lerp(18, 24, k), lerp(2, -1, seg(f, 1157, 1251)), car=None, actors=actors, gate=0.0, table=1, flash=1.0)
 
 
 GWHEEL = V((1.35, -0.98, 0.0))                              # garage: front-left wheel of the car on the lift (local x -0.95, y +1.35)
