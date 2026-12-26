@@ -228,9 +228,8 @@ def s12(u, t, f):            # ONE slow 3.1 s shot on the hotel/cafe street: car
         Pr['air'] = 0.02 * abs(math.sin((f - 812) * 0.35))
     hd = V(head(tuple(P)))
     # camera: slow eased travel along the facade with him (~9 m in 95 frames), low 3/4 front, a little push
-    cx = lerp(HOTEL[0] - 1.8, HOTEL[0] + 5.6, ease(q))                                  # keeps him near the centre
-    cam = V((cx, HOTEL[1] - lerp(7.6, 6.6, q), lerp(1.05, 1.2, q)))
-    tgt = hd.lerp(V((hd.x + 0.8, hd.y + 3.0, 1.3)), 0.35); tgt = tgt.lerp(hd + V((0, 0, -0.25)), 0.3 * E_(f, 810, 828))                    # small push onto his plane pose   # tilt up to the plane
+    cam = V((P.x - lerp(1.6, 0.9, q), P.y - lerp(3.0, 2.5, q), lerp(1.0, 1.1, q)))   # rides with him, close: head ~0.4 of the frame (rule), slow eased glide
+    tgt = hd.lerp(V((hd.x + 0.6, hd.y + 3.0, 1.5)), 0.3); tgt = tgt.lerp(hd + V((0, 0, -0.25)), 0.3 * E_(f, 810, 828))                    # small push onto his plane pose   # tilt up to the plane
     yaw = to_cam(P, cam, 30); pf = 'croissant' if 788 <= f < 812 else None
     px = lerp(HOTEL[0] + 70, HOTEL[0] + 18, seg(f, 804, 836))                               # flies right -> left, clear of the cafe tree                              # plane crosses the sky above the roofs
     return look(cam, tgt, 20, lerp(-2, 2, q), car=car, actors=[R('thief', tuple(P), yaw, Pr, e, prop=pf)], hide_inst=('fire_hydrant',))
