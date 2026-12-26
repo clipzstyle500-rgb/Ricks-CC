@@ -203,7 +203,7 @@ FC3 = [F(c) for c in CUTS3]                                   # 741 771 802 820 
 WATCH = [(-0.3, 0.22, 0.3), (0.02, 0.3, 0.5)]
 WING_R = [(0.5, 0.02, 0.05), (0.98, 0.04, 0.06)]                              # arm straight out to the side (plane wing)
 CUP_RAISE = [(0.4, 0.0, 0.2), (0.38, -0.36, 0.3)]                            # cup raised: a toast to the camera
-WHEEL_Z = 0.36
+WHEEL_Z = 0.81                                                                # hub height: wheel 0.36 + lift platform 0.45
 SHRUG_R = [(0.42, 0.06, 0.12), (0.5, -0.14, 0.14)]                           # palm up beside the shoulder: 'nothing there'
 CUP_OUT0 = [(0.38, 0.3, 0.08), (0.5, 0.5, 0.12)]; CUP_OUT1 = [(0.42, 0.14, 0.12), (0.4, -0.16, 0.2)]   # cup low at the side -> up beside the chin                 # left wrist up in front of the chest (checks his watch)
 
@@ -297,7 +297,7 @@ RS_.S['bug_thief_drv'] = dict(main=(28, 28, 34), sec=(235, 235, 238), top='suit'
 RS_.S['bug_thief_mech'] = dict(main=(52, 92, 160), sec=(240, 240, 236), top='overalls', hat='beanie', hat_col=(30, 30, 34),
                                hair='tufts', hair_col=(52, 36, 30), eye_mask=True)                 # blue overalls
 B5.SPEC.update(thiefdrv='bug_thief_drv', thiefmech='bug_thief_mech')
-TABLE = V((5.6, GATE_Y - 2.4, 0))                          # little cafe table outside the gate
+TABLE = V((5.6, GATE_Y - 1.5, 0))                          # (outer stone wall at y -22.2: cameras stay north of -21.6)                          # little cafe table outside the gate
 G1S = TABLE + V((-0.75, -0.25, 0)); G2S = TABLE + V((0.75, -0.25, 0))   # the guards' chairs
 CHAIR_Z = (0.47 - 0.372 * 1.7 - 0.1) + 0.1                  # seated card: hips on a 0.47 m chair
 
@@ -330,10 +330,10 @@ def s15(u, t, f):            # "Next morning, the Bugatti was gone, and both gua
     hg = V(head(tuple(Pg), 1.75))
     camA = hg + V((2.1, -2.3, -0.2)); camA = camA + (hg - camA) * 0.12 * seg(f, 1023, 1048); tgA = hg.lerp(V((0.0, -10.0, 0.6)), 0.25) + V((0, 0, -0.15))
     hT = V(head((TABLE.x, TABLE.y, CHAIR_Z), 1.7))
-    camB = TABLE + V((-1.6, -3.6, 1.15)); tgB = TABLE + V((0.0, 0.0, 0.85))
+    camB = TABLE + V((-1.3, -3.3, 1.1)); tgB = TABLE + V((0.0, 0.0, 0.85))
     if f >= 1100: camB = camB + (tgB - camB) * 0.14 * seg(f, 1100, 1157)                # slow push on the table
     k = E_(f, 1046, 1102)                                                                # SLOW travel (56 frames) up over the gate wall, down to their table
-    cam = camA.lerp(camB, k) + V((0, 0, 4.2 * math.sin(math.pi * k))); tgt = tgA.lerp(tgB, k) + V((0, 0, 1.2 * math.sin(math.pi * k)))
+    cam = camA.lerp(camB, k) + V((0, 0, 4.2 * math.sin(math.pi * k))); tgt = tgA.lerp(tgB, E_(f, 1046, 1090)) + V((0, 0, 1.2 * math.sin(math.pi * k)))
     if f < 1102: actors.append(R('girl', tuple(Pg), to_cam(Pg, camA, 30), Pr, e, h=1.75))
     actors += guards_at_table(f, cam, toast=1140)
     return look(cam, tgt, 22, lerp(-2, 2, seg(f, 1023, 1157)), car=None, actors=actors, gate=0.0, table=1)
@@ -352,7 +352,7 @@ def s17(u, t, f):            # flashback (warm): "The thief had told them he was
         j = 0.03 * math.sin((f - 1232) * 2.2); Pr['arms'] = arms(r=[(0.42, 0.12, 0.14), (0.44, -0.18 + j, 0.2)], l=OUT_ARMS[-1]); prop = 'keyfob'
         e = blink(f, 1244, 'smug', 'winky')
     # camera: arc round the three, then a push to a medium close-up on him (keys), small tilt up to the wink
-    c = TABLE + V((0, -0.7, 0)); a = math.radians(lerp(-35, -10, seg(f, 1157, 1205))); R0 = 4.0
+    c = TABLE + V((0, -0.7, 0)); a = math.radians(lerp(-35, -2, seg(f, 1156, 1251))); R0 = 2.9
     cam = c + V((R0 * math.sin(a), -R0 * math.cos(a), 1.25)); tgt = c + V((0, 0, 0.95))
     k = E_(f, 1203, 1238); c2 = hd + V((-0.55, -1.9, -0.25)); c2 = c2 + (hd - c2) * 0.12 * seg(f, 1236, 1251); cam = cam.lerp(c2, k); tgt = tgt.lerp(hd + V((0.15, 0, -0.35 + 0.12 * E_(f, 1238, 1250))), k)
     actors = [R('thiefdrv', tuple(Pt), to_cam(Pt, cam, 15), Pr, e, prop=prop)] + guards_at_table(f, cam, flash=True)
@@ -363,7 +363,7 @@ GWHEEL = V((1.35, -0.98, 0.0))                              # garage: front-left
 
 
 def s19(u, t, f):            # garage: "Meanwhile, the car got new tires, new brakes and fresh oil."
-    car = dict(P=(0.0, 0.0), rot=math.radians(90)); P = V((GWHEEL.x + 0.35, GWHEEL.y - 1.25, 0)); hd = V(head(tuple(P)))
+    car = dict(P=(0.0, 0.0), rot=math.radians(90)); P = V((GWHEEL.x + 0.55, GWHEEL.y - 0.8, 0)); hd = V(head(tuple(P)))
     Pr = RR.idle((f % 44) / 44); e = 'happy'; prop = None; sp = []; tyre = None
     hub = GWHEEL + V((0, -0.08, WHEEL_Z))
     if f < 1290:                                                                         # "new tires": lifts a new tyre and pushes it onto the hub
@@ -384,7 +384,7 @@ def s19(u, t, f):            # garage: "Meanwhile, the car got new tires, new br
         if f >= 1334: Pr['arms'] = arms(r=mix(E_(f, 1334, 1339), OUT_ARMS[1], SALUTE), l=OUT_ARMS[-1]); e = 'closed'
     # camera: low 3/4 front, tracks slowly along the car with him (no fast move), small push
     q = seg(f, 1251, 1343)
-    cam = hd + V((lerp(1.6, 0.9, q), lerp(-2.6, -2.2, q), -0.45)); tgt = hd.lerp(hub, 0.35) + V((0, 0, -0.1))
+    cam = hd + V((lerp(2.2, 1.7, q), lerp(-1.9, -1.6, q), -0.4)); tgt = hd.lerp(hub, 0.45) + V((0, 0, 0.05))
     return look(cam, tgt, 22, lerp(-2, 2, q), car=car, actors=[R('thiefmech', tuple(P), to_cam(P, cam, 25), Pr, e, prop=prop)], sparks=sp, lift=0.0, tyre=tyre)
 
 
