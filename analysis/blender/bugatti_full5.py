@@ -368,10 +368,10 @@ def s19(u, t, f):            # garage: "Meanwhile, the car got new tires, new br
     Pr = RR.idle((f % 44) / 44); e = 'happy'; prop = None; sp = []; tyre = None
     hub = GWHEEL + V((0, -0.08, WHEEL_Z))
     q = seg(f, 1251, 1343)
-    cam = hd + V((lerp(2.3, 1.1, q), lerp(-2.7, -1.95, q), lerp(-0.25, -0.45, q)))
+    cam = hd + V((lerp(1.45, 0.85, q), lerp(-1.85, -1.45, q), lerp(-0.3, -0.42, q)))     # close: he fills the frame (no small figure, no half-frame floor)
     fw = V((cam.x - P.x, cam.y - P.y, 0)).normalized()
     if f < 1290:                                                                         # "new tires": carries the new tyre in both hands, sets it on the hub (pop)
-        k = E_(f, 1274, 1287); held = P + fw * 0.42 + V((0, 0, 0.78))
+        k = E_(f, 1274, 1287); sd = V((fw.y, -fw.x, 0)); sd = sd if sd.x > 0 else -sd; held = P + fw * 0.2 + sd * 0.55 + V((0, 0, 0.62))   # tyre held at his side (toward the wheel), never over his body
         if f < 1287: tyre = (tuple(held.lerp(hub + V((0, -0.12, 0)), k)), 0.0)
         reach = 0.6 + 0.25 * k
         Pr['arms'] = arms(r=[(0.3, 0.3, 0.3), (0.2, 0.36, reach)], l=[(-0.3, 0.3, 0.3), (-0.2, 0.36, reach)]); e = 'happy'
