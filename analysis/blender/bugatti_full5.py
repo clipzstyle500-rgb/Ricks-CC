@@ -67,8 +67,8 @@ def s7(u, t, f):
     # camera: low in front as she walks out -> tilts up + zooms onto the clock (clicks 7) -> swings side-on (her + the car) -> push as it vanishes
     c0 = V((2.9, -8.6, 1.05)).lerp(V((2.7, -8.9, 1.0)), seg(f, 418, 448)); c0 = rotz(c0, hd7, -14 * seg(f, 418, 462))
     t0 = V((0.5, -2.4, 2.6)).lerp(hd + V((0, 0, 0.3)), E_(f, 418, 440))
-    tc = CLOCK + V((0, 0, -0.05))
-    k1 = E_(f, 446, 456) * (1 - E_(f, 460, 468)); tgt = aim(c0, t0, tc, k1); lens = lerp(22, 40, k1)
+    tc = CLOCK.lerp(hd7 + V((0, 0, 0.1)), 0.42)                                        # clock AND her whole face in frame (never half a head)
+    k1 = E_(f, 446, 456) * (1 - E_(f, 460, 468)); tgt = aim(c0, t0, tc, k1); lens = lerp(22, 28, k1)
     cam = c0; mid = hd7 * 0.58 + spot * 0.42 + V((0, 0, 0.05))
     if f >= 460:
         k2 = E_(f, 460, 472); cs = S7CAM + (mid - S7CAM) * 0.2 * seg(f, 460, 472) + (hd7 - S7CAM) * 0.3 * E_(f, 474, 488); cs = rotz(cs, mid, 8 * seg(f, 460, 488))
