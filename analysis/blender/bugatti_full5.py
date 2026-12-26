@@ -118,7 +118,7 @@ def s8(u, t, f):
     tgt = aim(c0, CLOCK + V((0, 0, -0.1)), cp, k1)
     cam = c0.lerp(c2, k2); tgt = aim(cam, tgt, sh + V((0, 0, -0.08)), k2)
     return look(cam, tgt, lerp(lerp(34, 22, k1), 26, k2), lerp(3, -1, seg(f, 489, 547)), car=car, actors=actors, doors=dict(r=door), pitch=pitch,
-                clock=clock_at(f, 7.0, 8.0, 490, 504, tick=505), hide=('outdoor_table_chair_set_01',))
+                clock=clock_at(f, 7.0, 8.0, 490, 504, tick=505), hide=('outdoor_table_chair_set_01',), jerry=False)
 
 
 # ------------------------------------------------------------------ SHOT 9 (day): she walks along inside the gate, ta-da, it slides shut behind her (clang), arms folded
@@ -241,6 +241,9 @@ def build(which):
 
 def apply(sc, s):
     B5.apply(sc, s)
+    if s.get('jerry') is False and G.get('jerry') is not None:          # the thief took his can home: no can / nozzle / hose
+        for c in [G['jerry']] + list(G['jerry'].children_recursive): c.hide_render = True
+        B5._place_nozzle0(False)
     h = s.get('clock')
     if h is not None and G.get('clock_h') is not None:
         G['clock_h'].rotation_euler = (0, math.radians((h % 12) / 12 * 360), 0)
