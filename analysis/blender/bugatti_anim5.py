@@ -166,10 +166,10 @@ def s1(u, t, f):
         cam, tgt, roll = c, hd + V((0, 0, -0.15)), lerp(-3, 0, seg(f, 0, 24))
     elif f < 58:
         c0 = V(head(p_door)) + ox * 2.0 + nz * 0.7; c0.z = 0.8
-        c1 = sh + ox * 2.0 - nz * 1.1 + V((0, 0, 0.2)); c2 = sh + ox * 1.6 - nz * 0.85 + V((0, 0, 0.15))      # rear quarter: the door rises away from us
+        c1 = sh + ox * 2.0 - nz * 1.1 + V((0, 0, 0.5)); c2 = sh + ox * 1.6 - nz * 0.85 + V((0, 0, 0.45))      # rear quarter: the door rises away from us
         kk = E_(f, 25, 40); cam = c0.lerp(c1, kk).lerp(c2, E_(f, 40, 57)); tgt = (V(head(p_door)) + V((0, 0, -0.15))).lerp(sh, kk); roll = 0
     else:
-        c2 = sh + ox * 1.6 - nz * 0.85 + V((0, 0, 0.15)); c3 = V((1.6, -6.4, 2.4))                       # rises behind it, villa side: the car shoots out the open gate
+        c2 = sh + ox * 1.6 - nz * 0.85 + V((0, 0, 0.45)); c3 = V((1.6, -6.4, 2.4))                       # rises behind it, villa side: the car shoots out the open gate
         cam = c2.lerp(c3, E_(f, 58, 76)); cp = V((car['P'][0], car['P'][1], 0.6)); tgt = sh.lerp(cp, E_(f, 58, 66)); roll = 3 * math.sin(math.pi * seg(f, 58, 87))
     return look(cam, tgt, 22, roll, car=car, actors=actors, doors=dict(r=door), pitch=pitch)
 
