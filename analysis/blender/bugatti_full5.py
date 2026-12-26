@@ -267,8 +267,11 @@ def s13(u, t, f):
     cam = c + V((R0 * math.sin(a), -R0 * math.cos(a), lerp(1.6, 1.35, seg(f, 836, 884)))); tgt = c + V((0.4, 1.0, 1.1))
     if f >= 878:
         k = E_(f, 878, 900); hd2 = V(head(tuple(P))) if f >= 884 else V(head(tuple(P0)))
-        c2 = hd2 + V((0.8, -2.6, -0.25))                                                # from his right: the car never covers him; cam = cam.lerp(c2, k); tgt = tgt.lerp(hd2 + V((0, 0, -0.2)), k)
-        if f >= 900: c3 = hd + V((0.3, -2.0, -0.2)); cam = c3 + (hd - c3) * 0.15 * seg(f, 912, 933); tgt = hd + V((0, 0, -0.15))
+        c2 = hd2 + V((0.8, -2.6, -0.25))                                                # from his right: the car never covers him
+        cam = cam.lerp(c2, k); tgt = tgt.lerp(hd2 + V((0, 0, -0.2)), k)
+        if f >= 900:                                                                # smooth (no jump) into the grin close-up, then a slow push
+            c3 = hd + V((0.3, -2.0, -0.2)); c3 = c3 + (hd - c3) * 0.15 * seg(f, 912, 933); q = E_(f, 900, 912)
+            cam = cam.lerp(c3, q); tgt = tgt.lerp(hd + V((0, 0, -0.15)), q)
     if f >= 884: actors = [R('thief', tuple(P), to_cam(P, cam, 15), Pr, e)]
     sp = []
     if 910 <= f < 924:                                                              # ding: a star pops on his teeth
