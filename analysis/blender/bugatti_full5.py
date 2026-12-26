@@ -251,8 +251,8 @@ def s13(u, t, f):
             e = 'sus_l' if f - w0 > 3 else 'deadpan'
     if 878 <= f < 884: Pr['squash'] = 0.97                                         # sigh: sags
     # camera: slow arc round the car to him under the tooth sign, then a push onto his face for the grin
-    c = V((DENT[0] + 1.6, DENT[1] - 4.2, 0)); a = math.radians(lerp(-48, -18, seg(f, 836, 900))); R0 = lerp(5.8, 4.6, seg(f, 836, 900))
-    cam = c + V((R0 * math.sin(a), -R0 * math.cos(a), lerp(1.4, 1.6, seg(f, 836, 900)))); tgt = c + V((0.6, 0, 1.8))
+    c = V((P.x - 0.6, P.y, 0)); a = math.radians(lerp(-50, -22, seg(f, 836, 900))); R0 = lerp(3.9, 3.1, seg(f, 836, 900))   # medium: the watch checks read
+    cam = c + V((R0 * math.sin(a), -R0 * math.cos(a), lerp(1.25, 1.35, seg(f, 836, 900)))); tgt = c + V((0.35, 0, 1.25))
     yaw = to_cam(P, cam, 35)
     if f >= 900:                                                                    # "outside a dentist": snaps round to us, GRIN (+ sparkle on the teeth)
         k = E_(f, 900, 916); c2 = hd + V((-0.5, -2.0, -0.2)); c2 = c2 + (hd - c2) * 0.15 * seg(f, 916, 933)
