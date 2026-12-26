@@ -328,7 +328,7 @@ def s5(u, t, f):
         props['clipboard'] = ((hp.x + 0.2, hp.y + 0.1, max(0.01, hp.z * (1 - k * k))), 40, 85 * k)
     actors = [R('girl', tuple(PG5), yg, Pg, eg, h=1.75), R('cop', tuple(PC5), yc, Pc, ec, h=1.75, prop=cprop)]
     c = ((PG5.x + PC5.x) / 2, (PG5.y + PC5.y) / 2)
-    k = E_(f, 311, 338); a = lerp(100, 268, k); Rr = lerp(5.6, 6.2, k) - 1.3 * math.sin(math.pi * k); z = lerp(1.45, 2.2, k) + 1.9 * math.sin(math.pi * k)
+    k = E_(f, 311, 338); a = lerp(100, 268, k); Rr = lerp(5.6, 6.2, k) - 1.3 * math.sin(math.pi * k); z = lerp(1.45, 2.2, k) + 2.3 * math.sqrt(math.sin(math.pi * k))   # lifts early: clears the patio chairs + statue
     cam = V(orbit(c, Rr, a, z)); tgt = V((c[0], c[1], 1.2))
     if f >= 316:                                                       # as the camera cranes over, she stays 3/4 to it (face reads, never the back of the head)
         ycam = deg(V((cam.x, cam.y, 0)) - PG5) + 30; yg2 = yg + (ycam - yg) * E_(f, 316, 322)
@@ -354,7 +354,7 @@ def s6(u, t, f):
     if 366 <= f < 373:                                                 # inspects the finger: clean
         Pr['arms'] = arms(r=FINGER_UP); e = 'squint'; yaw = deg(out * 1.6 + nose * 1.5) - 15
     if f >= 373:
-        P = V(m) - nose * 0.45 + out * 0.32; P.z = 0; yaw = deg(V(m) - P) + 15
+        P = V(m) - nose * 0.62 + out * 0.42; P.z = 0; yaw = deg(V(m) - P) + 15
         Pr = dict(RR.idle((f % 48) / 48), lean=14, hip_dy=0.06)
         e = 'sniff' if (379 <= f < 383 or 391 <= f < 395) else 'deadpan'
         if 379 <= f < 383 or 391 <= f < 395: Pr['squash'] = 0.96
@@ -370,8 +370,8 @@ def s6(u, t, f):
         cam = P + out * 1.6 + nose * 1.5 + V((0, 0, 0.85)); tgt = P + V((0, 0, 0.95)) + nose * 0.2; dof = None; lens = 22
         if f >= 366: tgt = tgt.lerp(hd, E_(f, 366, 370) * 0.6)
     else:
-        mm = V(m); cam = mm + nose * lerp(0.7, 0.6, seg(f, 373, 418)) + out * 0.34 + V((0, 0, -0.2)); lens = 32
-        tgt = (mm + V((0, 0, -0.2))).lerp(hd, 0.4); dof = tuple(mm + V((0, 0, -0.28))) if f < 388 else tuple(hd)
+        mm = V(m); cam = mm + nose * lerp(0.8, 0.7, seg(f, 373, 418)) + out * 0.3 + V((0, 0, -0.12)); lens = 24
+        tgt = (mm + V((0, 0, -0.22))).lerp(hd, 0.3); dof = tuple(mm + V((0, 0, -0.28))) if f < 388 else tuple(hd)
         if f >= 405: cam = cam.lerp(hd + nose * 0.95 + out * 0.1, 0.15 * E_(f, 405, 418))
     return look(cam, tgt, lens, lerp(2, -1, seg(f, 352, 418)), car=arr, actors=a, dof=dof,
                 props={'fresh': (tuple(m), math.degrees(math.atan2(out.y, out.x)) + 90, swing)})
