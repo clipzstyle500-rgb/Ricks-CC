@@ -9,6 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); A = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(A, 'scripts'))
 OUT = os.path.join(A, 'rio_clips/bugatti_scene/video/v5_shots')
 SCR = '/tmp/claude-0/s/543218172822/scratchpad/bug5_sound'
+VOICE = os.path.join(A, 'rio_clips/voice/bugatti_rio_fast.mp3')
 FC = [0, 88, 149, 225, 292, 352, 418]
 NAMES = ['shot01_steal', 'shot02_times', 'shot03_gas', 'shot04_police', 'shot05_back', 'shot06_fresh']
 def F(fr): return fr / 30.0
@@ -35,20 +36,39 @@ EVENTS = [  # time s, sound, gain, max length s     (frame -> action)
 
 
 def main():
-    import bugatti_edit as BE
-    BE.SCR = SCR; BE.V3 = True; BE.VOICE = os.path.join(A, 'rio_clips/voice/bugatti_rio_fast.mp3'); BE.G.clear()
-    BE.events = lambda: EVENTS
-    os.makedirs(SCR, exist_ok=True)
+    """The approved voice file is NOT touched: it is mixed at gain 1.0 with a separate under-track (music bed + SFX).
+    Only the under-track is shaped (ducked under speech, limited so the sum never clips)."""
+    import bugatti_edit as BE, pilots_video as PVa
+    from scipy.io import wavfile
+    BE.SCR = SCR; BE.SR = SR = 48000; BE.G.clear(); os.makedirs(SCR, exist_ok=True)
     for f in os.listdir(SCR):
-        if f in ('_voice.wav', '_audio.wav'): os.remove(os.path.join(SCR, f))
-    total = FC[-1] / 30.0; raw = BE.audio(total)
-    mix = os.path.join(SCR, 'mix_-14.wav')
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', raw, '-af', 'loudnorm=I=-14:TP=-1:LRA=11', '-ar', '48000', mix], check=True)
+        if f.startswith('_'): os.remove(os.path.join(SCR, f))
+    total = FC[-1] / 30.0; n = int(total * SR)
+    vw = os.path.join(SCR, '_voice_ref.wav')                       # analysis copy only (for ducking + headroom), never used in the mix
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', VOICE, '-ac', '1', '-ar', str(SR), vw], check=True)
+    _, v = wavfile.read(vw); v = v.astype(np.float64) / 32767; v = np.pad(v, (0, max(0, n - len(v))))[:n]
+    duck = np.convolve(np.abs(v), np.ones(int(0.05 * SR)) / int(0.05 * SR), 'same'); duck = 1 - 0.45 * np.clip(duck / 0.08, 0, 1)
+    bed = PVa.music(total); bed = np.pad(bed, (0, max(0, n - len(bed))))[:n] * 0.045
+    fx = np.zeros(n)
+    for at, nm, g, ln in EVENTS:
+        x = BE.load(nm)[:int(ln * SR)].copy(); fd = min(len(x), int(0.06 * SR)); x[-fd:] *= np.linspace(1, 0, fd)
+        s0 = int(at * SR); e = min(n, s0 + len(x))
+        if s0 < n: fx[s0:e] += x[:e - s0] * g * 0.85
+    under = bed * duck + fx * np.sqrt(duck)
+    room = 0.97 - np.abs(v)                                        # headroom left by the voice, per sample
+    room = -np.convolve(-room, np.ones(240) / 240, 'same')
+    lim = np.minimum(1.0, np.maximum(room, 0.02) / (np.abs(under) + 1e-9)); lim = np.convolve(lim, np.ones(480) / 480, 'same')
+    under *= lim
+    uw = os.path.join(SCR, '_under.wav'); wavfile.write(uw, SR, (under * 32767).astype(np.int16))
+    mix = os.path.join(SCR, 'mix.wav')
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', VOICE, '-i', uw, '-filter_complex',
+                    '[0:a]aresample=48000,aformat=channel_layouts=stereo[v];[1:a]aformat=channel_layouts=stereo[u];[v][u]amix=inputs=2:normalize=0:duration=first[m]',
+                    '-map', '[m]', '-c:a', 'pcm_s16le', mix], check=True)
     jobs = [(nm, F(FC[i]), F(FC[i + 1] - FC[i])) for i, nm in enumerate(NAMES)] + [('bugatti_v5_test', 0.0, total)]
     for nm, a0, ln in jobs:
         src = os.path.join(OUT, nm + '.mp4'); tmp = os.path.join(SCR, nm + '.mp4')
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-ss', f'{a0:.3f}', '-t', f'{ln:.3f}', '-i', mix, '-map', '0:v', '-map', '1:a',
-                        '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', tmp], check=True)
+                        '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-shortest', '-movflags', '+faststart', tmp], check=True)
         os.replace(tmp, src)
     print('ok', OUT)
 

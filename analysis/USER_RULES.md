@@ -230,6 +230,7 @@ Read `library/animation/DIRECTION_actions.md` as the example. Write a DIRECTION 
 | NEVER make a plain fake 3D gauge/dial for a story beat (fuel gauge test was "bad look"). Show the real action with real objects instead. |
 | NEVER give a character a fake or flat phone. Use a real 3D phone model in the hand. |
 | NEVER leave sound effects too quiet to hear. Every key action gets an audible SFX (engine, screech, fuel, phone), still not a whoosh on every travel. |
+| NEVER process the approved voice when adding SFX/music: no stereo delay (8 ms roll = hollow comb voice), no ducking or peak-normalising of the voice, no dynamic loudnorm over it. Mix = the untouched voice file + a separate SFX/music track under it, one fixed gain only (Bugatti v5: "this is very bad voice", previous clean voice was ok). |
 | NEVER open with a slow or plain hook shot (a parked wheel close-up). The first 1-2 s must grab: action from frame 1, high-angle fast camera, the story object doing something strange. |
 | NEVER use a Sketchfab model unless its licence is CC Attribution or CC0 (no NonCommercial, NoDerivs or Editorial). Credit every CC-BY author in the description. The user's picks: car = Bugatti Bolide (2026-12-24). |
 | NEVER let a held prop (cup, card, key, croissant) cover a face. The prop sits in the drawn hand; arms are written as raise angles (0 hang, 90 out, 180 up) and converted for the sprite kit. Check one frame per held prop before the full render. |
