@@ -127,7 +127,7 @@ CUP_UP = [(0.36, 0.2, 0.32), (0.36, -0.14, 0.4)]      # beside the chin, never b
 FINGER = [(0.3, 0.36, 0.28), (0.36, 0.5, 0.6)]
 FINGER_SIDE = [(0.38, 0.3, 0.02), (0.62, 0.4, 0.06)]     # straight out sideways: fingertip on the paint beside her
 FINGER_UP = [(0.3, 0.16, 0.3), (0.16, -0.22, 0.42)]
-SEAT_LEGS = {s: [(s * 0.03, 0.12, 0.5), (s * 0.04, 0.42, 0.8)] for s in (1, -1)}
+SEAT_LEGS = {s: [(s * 0.03, 0.06, 0.5), (s * 0.05, 0.6, 0.56)] for s in (1, -1)}   # thigh forward, shin down to the footwell floor
 SEAT_H = 1.1; SEAT_Z = 0.27 - 0.372 * SEAT_H - 0.1                 # seated thief: head centre at 0.6 m, inside the door hole (not through the roof)
 
 
@@ -489,10 +489,12 @@ def make_cabin(car):
         c.parent = car; c.location = loc; c.scale = sz; c.rotation_euler.x = math.radians(rx); return c
     for sx in (-1, 1):
         piece((sx * 0.36, 0.32, 0.62), (0.46, 0.14, 0.7), lea, -12)      # seat back (behind the driver card at y -0.15)
-        piece((sx * 0.36, 0.14, 0.28), (0.46, 0.26, 0.12), lea)          # cushion (behind the card plane, never in front of him)
-    L = bpy.data.lights.new('cab_lamp', 'POINT'); L.energy = 25; L.color = (1.0, 0.85, 0.65); L.shadow_soft_size = 0.3
+        if sx < 0: piece((-0.36, 0.14, 0.28), (0.46, 0.26, 0.12), lea)   # passenger cushion
+    # no driver cushion: any block under him hides his legs from some camera angle; the seat back says 'seat'
+    L = bpy.data.lights.new('cab_lamp', 'POINT'); L.energy = 7; L.color = (1.0, 0.85, 0.65); L.shadow_soft_size = 0.7
     lo = bpy.data.objects.new('cab_lamp', L); bpy.context.collection.objects.link(lo); lo.parent = car; lo.location = (0, -0.5, 0.85)   # warm dome light: the cabin + the seated thief read at night
-    piece((0, -0.1, 0.22), (1.3, 1.3, 0.1), tub); piece((0, 0.52, 0.55), (1.3, 0.06, 0.6), tub)   # floor tub + rear bulkhead
+    piece((0, -0.1, 0.01), (1.3, 1.3, 0.1), tub);   # footwell floor low: his legs + feet show
+    piece((0, 0.52, 0.55), (1.3, 0.06, 0.6), tub)   # floor tub + rear bulkhead
 
 
 def snap_filler(car):
