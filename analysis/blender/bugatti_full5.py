@@ -271,8 +271,8 @@ def s14(u, t, f):
     st = dict(P=CAR, rot=AROT)
     G1a, G1b = V(car_at(st, 5.8, -1.0)), V(car_at(st, 1.9, -1.0)); G2a, G2b = V(car_at(st, 5.8, 1.1)), V(car_at(st, 1.9, 1.1))
     Pg = V(car_at(st, 3.4, 3.2))
-    c = (G1b + G2b + Pg) / 3; a = math.radians(lerp(-62, -100, seg(f, 933, 1023))); R0 = lerp(6.4, 5.2, seg(f, 933, 1023))
-    cam = c + V((R0 * math.sin(a), -R0 * math.cos(a), lerp(1.55, 1.3, seg(f, 933, 1023)))); tgt = c + V((0, 0, 1.0))
+    c = (G1b + G2b + Pg) / 3; a = math.radians(lerp(-62, -84, seg(f, 933, 1023))); R0 = lerp(6.4, 5.2, seg(f, 933, 1023))
+    cam = c + V((R0 * math.sin(a), -R0 * math.cos(a), lerp(1.55, 1.3, seg(f, 933, 1023)))); tgt = c.lerp(V((Pg.x, Pg.y, 0)), seg(f, 990, 1023) * 0.3) + V((0, 0, 1.0))   # drift toward her at the end: never cut at the edge
     actors = []
     for j, (A_, B_) in enumerate(((G1a, G1b), (G2a, G2b))):                          # second guard +4 frames (overlap)
         d = 4 * j; P, Pr = walker(f, 948 + d, 970 + d, A_, B_, per=12)
