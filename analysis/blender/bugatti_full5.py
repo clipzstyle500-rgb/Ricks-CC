@@ -131,8 +131,8 @@ def s9(u, t, f):
     m = E_(f, 548, 574); P = P9a.lerp(P9b, m); fwd = deg(P9b - P9a)
     hd = V(head(tuple(P), 1.75))
     # camera: tracks beside her (gate behind her), then pulls back + rises to frame the gate sliding shut, ends pushing on her 3/4
-    cam = V((P.x + 2.7, -11.1, 1.15)); cam = cam.lerp(V((P9b.x + 3.3, -10.2, 1.7)), E_(f, 590, 612)).lerp(V((P9b.x + 2.2, -11.2, 1.35)), E_(f, 616, 632))
-    cam = rotz(cam, hd, 8 * seg(f, 548, 632))
+    cam = V((P.x + 1.9, -12.0, 1.2)); cam = cam.lerp(V((P9b.x + 2.8, -10.9, 1.55)), E_(f, 590, 612)).lerp(V((P9b.x + 1.7, -12.1, 1.3)), E_(f, 616, 632))   # close: she reads big
+    cam = rotz(cam, hd, 14 * seg(f, 548, 632)) + (hd - V((0, 0, 0.3)) - cam) * 0.15 * E_(f, 572, 596)   # keeps arcing + pushes while she presents
     gx = 2.2 + 4.9 * max(0.0, gate9(f))
     tgt = hd.lerp(V((lerp(gx, 2.2, 0.5), GATE_Y, 1.4)), 0.45 * E_(f, 592, 606) * (1 - E_(f, 618, 630))) + V((0, 0, -0.3))
     Pr = RR.walk(((f - 548) % 14) / 14) if f < 574 else RR.idle((f % 48) / 48)
@@ -163,8 +163,8 @@ def s10(u, t, f):
     yaw = deg(V((2.2, GATE_Y, 0)) - P10) + 55                                       # 3/4 to the road camera, gate on his right
     a = [R('thief', tuple(P10), yaw, Pr, e, h=1.7, prop=fob)]
     hd = V(head(tuple(P10)))
-    c0 = hd + V((1.4, -3.0, -0.3)); c1 = hd + V((0.4, -2.2, -0.35))
-    cam = rotz(c0.lerp(c1, E_(f, 633, 681)), hd, -14 * seg(f, 633, 681)); tgt = hd.lerp(V((3.6, GATE_Y, 1.2)), 0.25 + 0.15 * E_(f, 664, 681)) + V((0, 0, -0.2))
+    c0 = hd + V((1.6, -3.4, -0.25)); c1 = hd + V((0.7, -2.7, -0.3))
+    cam = rotz(c0.lerp(c1, E_(f, 633, 681)), hd, -14 * seg(f, 633, 681)); tgt = hd.lerp(V((3.6, GATE_Y, 1.2)), 0.1 + 0.1 * E_(f, 664, 681)) + V((0, 0, -0.25))   # he stays whole in frame
     return look(cam, tgt, 22, lerp(2, -2, seg(f, 633, 681)), car=dict(P=CAR, rot=AROT), actors=a, gate=gate)
 
 
@@ -190,7 +190,7 @@ def s11(u, t, f):
         Pr['lean'] = 10 * max(0, min(1, kk))
     if f >= 728: Pr['arms'] = arms(r=FOLD[1], l=FOLD[-1])
     a = [R('girl', tuple(Pg), yaw, Pr, e, h=1.75)]
-    return look(cam, tgt, lens, lerp(-3, 3, seg(f, 682, 741)), car=dict(P=CAR, rot=AROT), actors=a, gate=0.0,
+    return look(cam, tgt, lens, lerp(-3, 3, seg(f, 682, 741)), car=dict(P=CAR, rot=AROT), actors=a, gate=ease(seg(f, 664, 690)),   # he just opened it: stays open
                 props={'tracker': (tuple(trk), math.degrees(AROT))} if f >= 704 else {}, led=1.0 if (f // 8) % 2 == 0 else 0.1,
                 dof=tuple(trk) if 704 <= f < 726 else None)
 
@@ -200,10 +200,21 @@ SHOTS2 = [
     ('s7_vanish', s7, 'morning', CUTS2[0], CUTS2[1], 'dissolve'),
     ('s8_back8', s8, 'night', CUTS2[1], CUTS2[2], 'dissolve'),
     ('s9_gate', s9, 'day', CUTS2[2], CUTS2[3], 'dissolve'),
-    ('s10_remote', s10, 'day', CUTS2[3], CUTS2[4], 'travel'),
+    ('s10_remote', s10, 'day', CUTS2[3], CUTS2[4], 'dissolve'),
     ('s11_gps', s11, 'day', CUTS2[4], CUTS2[5], 'travel'),
 ]
 B3.SHOTS = B4.SHOTS = B5.B3.SHOTS + SHOTS2
+CRANE = {'s11_gps': 4.0}                                         # travels that cross the gate wall: crane up and OVER it (never through a pillar)
+_state5 = B3.state_at
+def state_at(f):
+    s, nm = _state5(f); t = f / FPS
+    for j, sh in enumerate(B3.SHOTS):
+        h = CRANE.get(sh[0])
+        if h and sh[5] == 'travel' and abs(t - sh[3]) < B3.TW:
+            k = ease((t - (sh[3] - B3.TW)) / (2 * B3.TW)); b = h * math.sin(math.pi * k)
+            c = V(s['cam']); g = V(s['tgt']); s['cam'] = (c.x, c.y, c.z + b); s['tgt'] = (g.x, g.y, g.z + 0.45 * b)
+    return s, nm
+B3.state_at = state_at
 
 
 # ------------------------------------------------------------------ build: the wall clock (hands only, no numbers) + dust puff balls

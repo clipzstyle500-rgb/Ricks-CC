@@ -11,7 +11,7 @@ OUT = os.path.join(HERE, '..', 'rio_clips', 'bugatti_scene', 'video', 'v5_full')
 FC = [0, 88, 149, 225, 292, 352, 418, 489, 548, 632, 681, 741]
 NAMES = ['shot01_steal', 'shot02_times', 'shot03_gas', 'shot04_police', 'shot05_back', 'shot06_fresh',
          'shot07_vanish', 'shot08_back8', 'shot09_gate', 'shot10_remote', 'shot11_gps']
-DISSOLVES = [(149, 'pre2'), (225, 'pre'), (418, 'pre07'), (489, 'pre08'), (548, 'pre09')]   # cut frame, held-first-frame pre-roll folder
+DISSOLVES = [(149, 'pre2'), (225, 'pre'), (418, 'pre07'), (489, 'pre08'), (548, 'pre09'), (632, 'pre10')]   # cut frame, held-first-frame pre-roll folder
 DISS = 8
 def F(fr): return fr / 30.0
 NEW_EVENTS = [  # shots 7-11 (frame -> on-screen action)
