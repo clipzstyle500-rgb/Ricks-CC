@@ -388,7 +388,7 @@ def s19(u, t, f):            # garage: "Meanwhile, the car got new tires, new br
         k = math.sin(math.pi * seg(f, 1318, 1334)); Pr['arms'] = arms(r=mix(k, HOLD_LOW, [(0.38, 0.16, 0.34), (0.4, 0.02, 0.62)]), l=OUT_ARMS[-1])
         if f >= 1334: Pr['arms'] = arms(r=mix(E_(f, 1334, 1339), OUT_ARMS[1], SALUTE), l=OUT_ARMS[-1]); e = 'closed'
     # camera: low 3/4 front, tracks slowly along the car with him (no fast move), small push
-    tgt = hd.lerp(hub, 0.5) + V((0, 0, 0.1))
+    tgt = hd.lerp(hub, lerp(0.5, 0.22, E_(f, 1286, 1320))) + V((0, 0, 0.1))     # keep him whole (he drifted off the left edge)
     return look(cam, tgt, 22, lerp(-2, 2, q), car=car, actors=[R('thiefmech', tuple(P), to_cam(P, cam, 25), Pr, e, prop=prop)], sparks=sp, lift=0.0, tyre=tyre)
 
 
