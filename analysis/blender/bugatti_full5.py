@@ -219,8 +219,8 @@ def s12a(u, t, f):            # empty warehouse yard, doors shut, nobody: fast p
 def s12b(u, t, f):            # hotel: the car under the awning, he struts to the door, turns and waves
     car = dict(P=(HOTEL[0] - 1.6, HOTEL[1] - 3.2), rot=math.radians(90)); k = seg(f, 771, 802)
     cam = V((HOTEL[0] + lerp(-2.4, -1.0, k), HOTEL[1] - lerp(6.6, 5.0, k), lerp(0.95, 1.2, k)))
-    P, Pr = walker(f, 771, 786, V((HOTEL[0] + 0.2, HOTEL[1] - 3.8, 0)), V((HOTEL[0] + 1.1, HOTEL[1] - 3.0, 0)))
-    yaw = deg(V((1.4, 1.0, 0))) if f < 786 else to_cam(P, cam, 20); e = 'confident'
+    P, Pr = walker(f, 771, 786, V((HOTEL[0] + 1.8, HOTEL[1] - 2.1, 0)), V((HOTEL[0] + 1.0, HOTEL[1] - 3.1, 0)))   # walks out toward us (face, never the back of the head)
+    yaw = to_cam(P, cam, 30) if f < 786 else to_cam(P, cam, 20); e = 'confident'
     if f >= 786: Pr = RR.wave_f(f - 786); e = blink(f, 788, 'confident', 'happy')
     return look(cam, V((HOTEL[0] + 0.4, HOTEL[1] - 2.8, 1.35)), 20, lerp(4, -1, k), car=car, actors=[R('thief', tuple(P), yaw, Pr, e)])
 
