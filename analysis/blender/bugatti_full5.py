@@ -290,7 +290,7 @@ def s14(u, t, f):
 
 
 # =================================================================== PART 3 (shots 15-19 merged into 3 smooth shots, >= 2 s each)
-CUTS4 = [34.10, 38.55, 41.70, 44.77]                       # 1023 | 1157 flashback | 1251 garage ("Meanwhile" starts 41.84) | 1343
+CUTS4 = [34.10, 35.55, 38.55, 41.70, 44.77]                       # 1023 | 1157 flashback | 1251 garage ("Meanwhile" starts 41.84) | 1343
 import ricks_specs as RS_
 RS_.S['bug_thief_drv'] = dict(main=(28, 28, 34), sec=(235, 235, 238), top='suit', hat='peaked', hat_col=(24, 24, 28), hat_star=False,
                               hair='tufts', hair_col=(52, 36, 30), eye_mask=True)                  # chauffeur suit + cap, mask still on
@@ -329,14 +329,15 @@ def s15(u, t, f):            # "Next morning, the Bugatti was gone, and both gua
         e = 'shocked'
     hg = V(head(tuple(Pg), 1.75))
     camA = hg + V((2.1, -2.3, -0.2)); camA = camA + (hg - camA) * 0.12 * seg(f, 1023, 1048); tgA = hg.lerp(V((0.0, -10.0, 0.6)), 0.25) + V((0, 0, -0.15))
-    hT = V(head((TABLE.x, TABLE.y, CHAIR_Z), 1.7))
-    camB = TABLE + V((-1.3, -3.3, 1.1)); tgB = TABLE + V((0.0, 0.0, 0.85))
-    if f >= 1100: camB = camB + (tgB - camB) * 0.14 * seg(f, 1100, 1157)                # slow push on the table
-    k = E_(f, 1046, 1102)                                                                # SLOW travel (56 frames) up over the gate wall, down to their table
-    cam = camA.lerp(camB, k) + V((0, 0, 4.2 * math.sin(math.pi * k))); tgt = tgA.lerp(tgB, E_(f, 1054, 1086)) + V((0, 0, 0.9 * math.sin(math.pi * k)))
-    if f < 1102: actors.append(R('girl', tuple(Pg), to_cam(Pg, camA, 30), Pr, e, h=1.75))
-    actors += guards_at_table(f, cam, toast=1140)
-    return look(cam, tgt, 22, lerp(-2, 2, seg(f, 1023, 1157)), car=None, actors=actors, gate=0.0, table=1)
+    camA = camA + (hg - camA) * 0.08 * seg(f, 1048, 1066)
+    return look(camA, tgA, 22, lerp(-2, 1, seg(f, 1023, 1066)), car=None, actors=[R('girl', tuple(Pg), to_cam(Pg, camA, 30), Pr, e, h=1.75)], gate=0.0)
+
+
+def s16(u, t, f):            # dissolve: "...and both guards were outside sipping free coffee and eating croissants." (no crane over the gate: user: no fast/cheap travel)
+    q = seg(f, 1066, 1156); a = math.radians(lerp(-24, -8, q))                          # slow arc + push on the two of them, gate pillar behind
+    c = TABLE + V((0.0, -0.2, 0)); Rr = lerp(3.3, 2.7, E_(f, 1066, 1156))
+    cam = c + V((Rr * math.sin(a), -Rr * math.cos(a), lerp(1.2, 1.05, q))); tgt = c + V((0, 0, 0.9))
+    return look(cam, tgt, 22, lerp(-2, 2, q), car=None, actors=guards_at_table(f, cam, toast=1140), gate=0.0, table=1)
 
 
 def s17(u, t, f):            # flashback (warm): "The thief had told them he was the driver. He wore a suit, he had the keys."
@@ -349,12 +350,12 @@ def s17(u, t, f):            # flashback (warm): "The thief had told them he was
     elif f < 1232:                                                                       # "suit": tips the chauffeur cap (A, X, S), smug
         kk = max(0.0, RR.aoxs(f - 1210, 2, 4, 2, 5, -0.2, 0.12)); Pr['arms'] = arms(r=mix(min(1, kk), RR.default_arm(1), TIP), l=OUT_ARMS[-1]); e = 'smug'
     else:                                                                                # "keys": holds the keys up and jingles them, then winks
-        j = 0.03 * math.sin((f - 1232) * 2.2); Pr['arms'] = arms(r=[(0.42, 0.12, 0.14), (0.44, -0.18 + j, 0.2)], l=OUT_ARMS[-1]); prop = 'keyfob'
+        j = 0.03 * math.sin((f - 1232) * 2.2); Pr['arms'] = arms(r=[(0.4, 0.0, 0.2), (0.38, -0.36 + j, 0.32)], l=OUT_ARMS[-1]); prop = 'keyfob'
         e = blink(f, 1244, 'smug', 'winky')
     # camera: arc round the three, then a push to a medium close-up on him (keys), small tilt up to the wink
-    c = TABLE + V((0.45, -0.7, 0)); a = math.radians(lerp(-35, -2, seg(f, 1156, 1251))); R0 = 2.9
+    c = TABLE + V((0.35, -0.6, 0)); a = math.radians(lerp(-30, -2, seg(f, 1156, 1251))); R0 = 3.2
     cam = c + V((R0 * math.sin(a), -R0 * math.cos(a), 1.25)); tgt = c + V((0, 0, 0.95))
-    k = E_(f, 1203, 1238); c2 = hd + V((-0.55, -1.9, -0.25)); c2 = c2 + (hd - c2) * 0.12 * seg(f, 1236, 1251); cam = cam.lerp(c2, k); tgt = tgt.lerp(hd + V((0.15, 0, -0.35 + 0.12 * E_(f, 1238, 1250))), k)
+    k = E_(f, 1203, 1238); c2 = hd + V((0.55, -1.8, -0.25)); c2 = c2 + (hd - c2) * 0.12 * seg(f, 1236, 1251); cam = cam.lerp(c2, k); tgt = tgt.lerp(hd + V((0.15, 0, -0.35 + 0.12 * E_(f, 1238, 1250))), k)
     actors = [R('thiefdrv', tuple(Pt), to_cam(Pt, cam, 15), Pr, e, prop=prop)] + guards_at_table(f, cam, flash=True)
     return look(cam, tgt, 22, lerp(2, -1, seg(f, 1157, 1251)), car=None, actors=actors, gate=0.0, table=1, flash=1.0)
 
@@ -366,25 +367,28 @@ def s19(u, t, f):            # garage: "Meanwhile, the car got new tires, new br
     car = dict(P=(0.0, 0.0), rot=math.radians(90)); P = V((GWHEEL.x - 0.85, GWHEEL.y - 0.75, 0)); hd = V(head(tuple(P)))   # wheel beside him in frame, never behind him
     Pr = RR.idle((f % 44) / 44); e = 'happy'; prop = None; sp = []; tyre = None
     hub = GWHEEL + V((0, -0.08, WHEEL_Z))
-    if f < 1290:                                                                         # "new tires": lifts a new tyre and pushes it onto the hub
-        k = E_(f, 1272, 1286); hand = V(head(tuple(P))) + V((0.45, -0.1, -0.95))
-        tyre = (tuple(hand.lerp(hub + V((0, -0.06, 0)), k)), 0.0)
-        Pr['arms'] = arms(r=[(0.34, 0.3, 0.3), (0.3, 0.42, 0.6 + 0.15 * k)], l=[(-0.34, 0.3, 0.3), (-0.3, 0.42, 0.6 + 0.15 * k)]); e = 'happy'
-        if f >= 1286: sp = [(tuple(hub + V((0, -0.25, 0.1))), 0.25 * math.sin(math.pi * seg(f, 1286, 1290)))]
+    q = seg(f, 1251, 1343)
+    cam = hd + V((lerp(2.3, 1.1, q), lerp(-2.7, -1.95, q), lerp(-0.25, -0.45, q)))
+    fw = V((cam.x - P.x, cam.y - P.y, 0)).normalized()
+    if f < 1290:                                                                         # "new tires": carries the new tyre in both hands, sets it on the hub (pop)
+        k = E_(f, 1274, 1287); held = P + fw * 0.42 + V((0, 0, 0.78))
+        if f < 1287: tyre = (tuple(held.lerp(hub + V((0, -0.12, 0)), k)), 0.0)
+        reach = 0.6 + 0.25 * k
+        Pr['arms'] = arms(r=[(0.3, 0.3, 0.3), (0.2, 0.36, reach)], l=[(-0.3, 0.3, 0.3), (-0.2, 0.36, reach)]); e = 'happy'
+        if f >= 1286: sp = [(tuple(hub + V((0, -0.3, 0.1))), 0.4 * math.sin(math.pi * seg(f, 1286, 1292)))]
     elif f < 1316:                                                                       # "new brakes": sparks fly off the disc, he leans back, shields his face
         kk = RR.aoxs(f - 1298, 2, 3, 2, 4, -0.2, 0.1)
         Pr['arms'] = arms(r=mix(E_(f, 1298, 1303), OUT_ARMS[1], [(0.36, 0.0, 0.2), (0.3, -0.36, 0.3)]), l=OUT_ARMS[-1]); e = 'shocked' if f < 1306 else 'happy'
         Pr['squash'] = 1 - 0.04 * max(0, kk)
         for i in range(5):
-            q = seg(f, 1298 + 2 * i, 1306 + 2 * i)
-            if 0 < q < 1: sp.append((tuple(hub + V((-0.15 - 0.5 * q * (i % 3 - 1), -0.3 - 0.2 * q, 0.15 + 0.45 * q * (1 + i % 2)))), 0.16 * math.sin(math.pi * q)))
+            qq = seg(f, 1298 + 2 * i, 1306 + 2 * i)
+            if 0 < qq < 1: sp.append((tuple(hub + V((-0.15 - 0.5 * qq * (i % 3 - 1), -0.3 - 0.2 * qq, 0.15 + 0.45 * qq * (1 + i % 2)))), 0.32 * math.sin(math.pi * qq)))
     else:                                                                                # "fresh oil": pours the oil can (glug), then wipes his brow, proud
         prop = 'oilcan' if f < 1334 else None
         k = math.sin(math.pi * seg(f, 1318, 1334)); Pr['arms'] = arms(r=mix(k, HOLD_LOW, [(0.38, 0.16, 0.34), (0.4, 0.02, 0.62)]), l=OUT_ARMS[-1])
         if f >= 1334: Pr['arms'] = arms(r=mix(E_(f, 1334, 1339), OUT_ARMS[1], SALUTE), l=OUT_ARMS[-1]); e = 'closed'
     # camera: low 3/4 front, tracks slowly along the car with him (no fast move), small push
-    q = seg(f, 1251, 1343)
-    cam = hd + V((lerp(2.3, 1.1, q), lerp(-2.7, -1.95, q), lerp(-0.25, -0.45, q))); tgt = hd.lerp(hub, 0.5) + V((0, 0, 0.1))
+    tgt = hd.lerp(hub, 0.5) + V((0, 0, 0.1))
     return look(cam, tgt, 22, lerp(-2, 2, q), car=car, actors=[R('thiefmech', tuple(P), to_cam(P, cam, 25), Pr, e, prop=prop)], sparks=sp, lift=0.0, tyre=tyre)
 
 
@@ -398,8 +402,9 @@ SHOTS2 = [
     ('s13_dentist', s13, 'places', CUTS3[4], CUTS3[5], 'dissolve'),   # new sentence 'One Tuesday': dissolve (no fast travel)
     ('s14_guards', s14, 'day', CUTS3[5], CUTS3[6], 'dissolve'),
     ('s15_gone', s15, 'morning', CUTS4[0], CUTS4[1], 'dissolve'),
-    ('s17_driver', s17, 'morning', CUTS4[1], CUTS4[2], 'dissolve'),   # flashback: dissolve + warm light
-    ('s19_garage', s19, 'garage', CUTS4[2], CUTS4[3], 'dissolve'),
+    ('s16_coffee', s16, 'morning', CUTS4[1], CUTS4[2], 'dissolve'),
+    ('s17_driver', s17, 'morning', CUTS4[2], CUTS4[3], 'dissolve'),   # flashback: dissolve + warm light
+    ('s19_garage', s19, 'garage', CUTS4[3], CUTS4[4], 'dissolve'),
 ]
 B3.SHOTS = B4.SHOTS = B5.B3.SHOTS + SHOTS2
 CRANE = {}                                                       # travels that cross the gate wall: crane up and OVER it (never through a pillar)
