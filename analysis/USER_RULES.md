@@ -193,6 +193,7 @@ Read `library/animation/DIRECTION_actions.md` as the example. Write a DIRECTION 
 | What | User said |
 |---|---|
 | Head shape 6: tall dome, flat jaw | "6 great" |
+| Bugatti v5 shots 3, 4, 5 (camera moves, acting, jerry can fuel gag) | "Ok other clips" (2026-12-26) |
 | Rio: white face, green hair, now MESSY hair (E); outfit = Ricks-style one-colour pullover (colour pick pending). Trendy jacket (5) dropped: user said "No no ricks clips outfit" | user pick "E" (2026-12-25) |
 | Face brightness (bridge stills) | "This brightness face good" |
 | Arms and hands 2B (asked for thicker, then settled on 2B) | pass 41 |
@@ -220,6 +221,8 @@ Read `library/animation/DIRECTION_actions.md` as the example. Write a DIRECTION 
 | NEVER move a character's mouth with the narrator all the time. The mouth talks ONLY when that character's own voice/line is playing; otherwise expressions only (smirk, happy, shock, deadpan). User 2026-12-24. |
 | NEVER leave characters standing still. Characters move: walk, lean, bounce, gesture, turn. "Character moving add because it's look cool." |
 | NEVER let the camera stop or hold still inside a shot ("some scene little camera stuck"). The camera moves every frame: push, arc, drift, track. |
+| NEVER let the camera crawl so slowly it reads as stuck (Bugatti v5 shots 1, 2, 6: "still stuck"). Measure: every frame turns or moves the view >= ~0.3 deg/frame equivalent; also keep moving through dissolves. |
+| NEVER let body parts vanish: arms must stay visible outside the torso in side and 3/4 views (no arms tucked in front of the chest or behind the body), seated characters keep hands above the door sill, and roof/door never cuts the head (Bugatti v5: "character body part disappeared"). |
 | NEVER put a small 3D phone on top of a drawn phone ("phone look bad"). One phone only, sized for the hand, held in the hand. |
 | NEVER use mostly hard cuts. Ricks: camera TRAVELS ~60% (eased fly from shot to shot, switch at peak speed), dissolves ~30%, cuts under 10%; high angles + low angles + small rolls; camera moves every frame. User 2026-12-24: "Camara angle and camara travel ricks clips style more need". |
 | NEVER make a plain fake 3D gauge/dial for a story beat (fuel gauge test was "bad look"). Show the real action with real objects instead. |

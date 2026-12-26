@@ -25,6 +25,11 @@ THUMB_ARM = [(0.32, 0.12, 0.1), (0.36, -0.28, 0.14)]                            
 def default_leg(s):  return [(s * 0.01, 0.5, 0.0), (s * 0.02, 1.0, 0.0)]             # knee, foot (from hip)
 
 
+def _halo(dr, pts, w, col):                          # light edge round a black limb: reads on a dark (night) background
+    w2 = w * 1.7; dr.line(pts, fill=tuple(col) + (255,), width=int(w2), joint='curve')
+    for p in (pts[0], pts[-1]): dr.ellipse([p[0] - w2 / 2, p[1] - w2 / 2, p[0] + w2 / 2, p[1] + w2 / 2], fill=tuple(col) + (255,))
+
+
 def draw_rig(sp, ang=0.0, P=None, expr='deadpan', size=(600, 1000), vol=True):
     P = P or {}
     ang = ang % 360; flip = ang > 180; a = 360 - ang if flip else ang
@@ -54,6 +59,7 @@ def draw_rig(sp, ang=0.0, P=None, expr='deadpan', size=(600, 1000), vol=True):
         hx, _ = _proj(X, D, ca, sa, hu, 0)
         kx, _ = _proj(X, D, ca, sa, hu + kn[0], kn[2]); fx_, _ = _proj(X, D, ca, sa, hu + ft[0], ft[2])
         pts = [(hx, hipY), (kx, hipY + kn[1] * D * legL), (fx_, hipY + ft[1] * D * legL)]
+        if P.get('halo'): _halo(dr, pts, lw, P['halo'])
         RD.limb(dr, pts, lw)
         tx, _ = _proj(X, D, ca, sa, hu + ft[0] + s * 0.04 * abs(ca), ft[2] + 0.05)      # shoe points forward (and a little out)
         rx = (0.09 + 0.04 * abs(sa)) * D; fy = pts[-1][1]
@@ -66,7 +72,9 @@ def draw_rig(sp, ang=0.0, P=None, expr='deadpan', size=(600, 1000), vol=True):
         el, hd = arms.get(s, default_arm(s)); su = s * tw / D * 0.36
         x0, _ = _proj(X, D, ca, sa, su, 0); ex, _ = _proj(X, D, ca, sa, su + el[0], el[2]); hx, _ = _proj(X, D, ca, sa, su + hd[0], hd[2])
         pts = [(x0, sh_y), (ex, sh_y + el[1] * D), (hx, sh_y + hd[1] * D)]
+        if P.get('halo'): _halo(up.d(), pts, lw * 0.9, P['halo'])
         RD.limb(up.d(), pts, lw * 0.9); r = 0.065 * D
+        if P.get('halo'): up.d().ellipse([hx - r * 1.3, pts[2][1] - r * 1.3, hx + r * 1.3, pts[2][1] + r * 1.3], fill=tuple(P['halo']) + (255,))
         up.d().ellipse([hx - r, pts[2][1] - r, hx + r, pts[2][1] + r], fill=K + (255,))
         if P.get('hold') == 'phone' and s == P.get('hold_side', 1):        # marker phone over the hand (Blender reads it, puts the REAL prop there)
             pw, ph_ = 0.075 * D, 0.16 * D; cx_, cy_ = hx, pts[2][1] - 0.11 * D   # detector grip = centre + 0.35 x height/0.8 = the hand

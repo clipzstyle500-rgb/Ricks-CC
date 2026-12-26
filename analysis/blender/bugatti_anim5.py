@@ -88,6 +88,7 @@ BA.life = life
 
 
 def R(kind, P, yaw, Pr, expr, h=1.7, hold=None, prop=None, pin=None):
+    if G.get('which') == 'night' or os.environ.get('B5_NIGHT'): Pr = dict(Pr, halo=(150, 158, 180))   # night: limbs get a light edge so arms never vanish on the black car
     pose = dict(rig=dict(yaw=yaw, P=Pr, expr=expr))
     if hold or prop or pin: pose['hold'] = 'phone'
     if prop: pose['prop'] = prop
@@ -95,6 +96,10 @@ def R(kind, P, yaw, Pr, expr, h=1.7, hold=None, prop=None, pin=None):
     a = dict(kind=kind, P=(P[0], P[1], P[2] if len(P) > 2 else 0.0), h=h, pose=pose)
     if pin is not None: a['_pin'] = pin
     return a
+
+
+def rotz(v, c, a):                                                   # rotate point v about the vertical through c by a degrees
+    r = math.radians(a); d = v - c; return c + V((d.x * math.cos(r) - d.y * math.sin(r), d.x * math.sin(r) + d.y * math.cos(r), d.z))
 
 
 def head(P, h=1.7): return (P[0], P[1], P[2] + 0.814 * h)
@@ -112,7 +117,9 @@ def E_(f, a, b): return ease(seg(f, a, b))
 
 # arm poses (x side, y down from shoulder in head widths, z forward)
 REACH = [(0.26, 0.2, 0.3), (0.3, 0.32, 0.62)]
-WHEEL = {s: [(s * 0.22, 0.32, 0.28), (s * 0.12, 0.42, 0.58)] for s in (1, -1)}
+OUT_ARMS = {s: [(s * 0.36, 0.34, 0.06), (s * 0.46, 0.68, 0.1)] for s in (1, -1)}          # relaxed, but outside the torso
+SNEAK_ARMS = {s: [(s * 0.38, 0.2, 0.18), (s * 0.5, -0.02, 0.3)] for s in (1, -1)}        # tiptoe: hands up and out, fingers curled
+WHEEL = {s: [(s * 0.32, 0.28, 0.28), (s * 0.3, 0.3, 0.58)] for s in (1, -1)}
 SALUTE = [(0.46, -0.04, 0.12), (0.18, -0.52, 0.16)]
 FGUN = [(0.34, 0.12, 0.3), (0.3, 0.02, 0.66)]
 HOLD_LOW = [(0.3, 0.3, 0.3), (0.34, 0.42, 0.62)]
@@ -121,7 +128,7 @@ FINGER = [(0.3, 0.36, 0.28), (0.36, 0.5, 0.6)]
 FINGER_SIDE = [(0.38, 0.3, 0.02), (0.62, 0.4, 0.06)]     # straight out sideways: fingertip on the paint beside her
 FINGER_UP = [(0.3, 0.16, 0.3), (0.16, -0.22, 0.42)]
 SEAT_LEGS = {s: [(s * 0.03, 0.12, 0.5), (s * 0.04, 0.42, 0.8)] for s in (1, -1)}
-SEAT_H = 1.35; SEAT_Z = 0.6 - 0.814 * SEAT_H                 # seated thief: head centre at 0.6 m, inside the door hole (not through the roof)
+SEAT_H = 1.15; SEAT_Z = 0.33 - 0.372 * SEAT_H - 0.1                 # seated thief: head centre at 0.6 m, inside the door hole (not through the roof)
 
 
 def car_at(st, lx, ly, lz=0.0): return to_world(st['P'], st['rot'], lx, ly, lz)
@@ -138,10 +145,11 @@ def s1(u, t, f):
     yaw = deg(p_door - p_start) if f < 14 else deg(ox) + 45      # at the door: 3/4 to us (Ricks cheats the reach)
     expr = 'sus_l' if 2 <= f < 7 else 'sus_r' if 7 <= f < 12 else 'suspicious'
     Pr = RR.sneak((f % 16) / 16) if f < 14 else RR.idle((f % 48) / 48)
+    Pr['arms'] = SNEAK_ARMS if f < 14 else OUT_ARMS                      # arms clear of the torso at every angle
     if 2 <= f < 12: yaw += 30 if f < 7 else -30
     if 13 <= f < 25:                                               # stop (overshoot lean), reach, yank (A 3 / X 3), hold
         Pr = dict(RR.idle(0), lean=6 * max(0, 1 - abs(f - 14) / 2))
-        kk = RR.aoxs(f - 13, 3, 3, 2, 4, -0.25, 0.08); Pr['arms'] = arms(r=mix(max(0, kk), RR.default_arm(1), REACH))
+        kk = RR.aoxs(f - 13, 3, 3, 2, 4, -0.25, 0.08); Pr['arms'] = dict(OUT_ARMS); Pr['arms'][1] = mix(max(0, kk), OUT_ARMS[1], REACH)
         expr = blink(f, 13, 'suspicious', 'sly')
     if f >= 18: door = RR.aoxs(f - 18, 0, 6, 2, 4, 0, 0.1)          # door +2 after the yank, overshoots, settles
     hh = 1.7
@@ -149,7 +157,7 @@ def s1(u, t, f):
         kk = RR.aoxs(f - 25, 3, 6, 2, 4, -0.08, 0.06); m = max(0.0, min(1.0, kk))
         P = p_door.lerp(seat, m); P.z = (SEAT_Z + 0.1) * m + 0.12 * math.sin(math.pi * m)
         yaw = (deg(ox) + 45) * (1 - m) + (deg(nz) + 60) * m; hh = 1.7 + (SEAT_H - 1.7) * m
-        Pr = dict(RR.idle((f % 48) / 48), squash=1 - 0.24 * max(0, -kk), legs=SEAT_LEGS if m > 0.5 else {})
+        Pr = dict(RR.idle((f % 48) / 48), squash=1 - 0.24 * max(0, -kk), legs=SEAT_LEGS if m > 0.5 else {}); Pr['arms'] = OUT_ARMS
         expr = 'sly' if f < 40 else blink(f, 40, 'sly', 'confident')
         if f >= 36: Pr['arms'] = WHEEL
         if 46 <= f < 57: Pr['lean'] = 4 * math.sin((f - 46) / 10 * 2 * math.pi)        # shoulder shimmy on "Bugatti"
@@ -168,8 +176,9 @@ def s1(u, t, f):
         c0 = V(head(p_door)) + ox * 2.0 + nz * 0.7; c0.z = 0.8
         c1 = sh + ox * 2.0 - nz * 1.1 + V((0, 0, 0.5)); c2 = sh + ox * 1.6 - nz * 0.85 + V((0, 0, 0.45))      # rear quarter: the door rises away from us
         kk = E_(f, 25, 40); cam = c0.lerp(c1, kk).lerp(c2, E_(f, 40, 57)); tgt = (V(head(p_door)) + V((0, 0, -0.15))).lerp(sh, kk); roll = 0
+        cam = rotz(cam, sh, 22 * seg(f, 25, 58)) + (sh - cam) * 0.12 * seg(f, 40, 58)   # never stuck: arc + push while he settles in
     else:
-        c2 = sh + ox * 1.6 - nz * 0.85 + V((0, 0, 0.45)); c3 = V((1.6, -6.4, 2.4))                       # rises behind it, villa side: the car shoots out the open gate
+        c2 = sh + ox * 1.6 - nz * 0.85 + V((0, 0, 0.45)); c2 = rotz(c2, sh, 22); c2 = c2 + (sh - c2) * 0.12; c3 = V((1.6, -6.4, 2.4))                       # rises behind it, villa side: the car shoots out the open gate
         cam = c2.lerp(c3, E_(f, 58, 76)); cp = V((car['P'][0], car['P'][1], 0.6)); tgt = sh.lerp(cp, E_(f, 58, 66)); roll = 3 * math.sin(math.pi * seg(f, 58, 87))
     return look(cam, tgt, 22, roll, car=car, actors=actors, doors=dict(r=door), pitch=pitch)
 
@@ -199,9 +208,9 @@ def s2(u, t, f):
         elif f < 138: e = blink(f, 126, 'winky', 'confident')
         else: e = blink(f, 137, 'confident', 'happy')
         actors = [R('thief', P, deg(ox) + 25, Pr, e, h=SEAT_H)] if door > 0.35 else []
-    fc = min(f, FC[2] - DISS)                                                  # camera still during the dissolve into shot 3
-    c = (CAR[0], CAR[1]); a = lerp(150, 92, E_(fc, 88, 120)); Rr = lerp(6.2, 2.4, E_(fc, 100, 124)); z = lerp(4.6, 1.1, E_(fc, 100, 124))   # high, then down to eye level at the door (gestures read big)
-    cam = orbit(c, Rr, a, z); tgt = V((c[0], c[1], 0.5)).lerp(V(head((seat.x, seat.y, SEAT_Z), SEAT_H)), E_(fc, 117, 141) * 0.8)
+    fc = f
+    c = (CAR[0], CAR[1]); a = lerp(150, 92, E_(fc, 88, 120)) - 26 * seg(f, 112, 149); Rr = lerp(6.2, 2.4, E_(fc, 100, 124)) - 0.5 * seg(f, 118, 149); z = lerp(4.6, 1.1, E_(fc, 100, 124))   # high, then down to eye level at the door (gestures read big)
+    cam = orbit(c, Rr, a, z); tgt = V((c[0], c[1], 0.5)).lerp(V(head((seat.x, seat.y, SEAT_Z), SEAT_H)), E_(fc, 117, 135) * 0.8)
     carv = st if on else None
     return look(cam, tgt, lerp(22, 30, E_(f, 113, 124)), lerp(4, -2, seg(f, 88, 148)), car=carv, actors=actors, doors=dict(r=door))
 
@@ -370,10 +379,12 @@ def s6(u, t, f):
     if f < 373:
         cam = P + out * 1.6 + nose * 1.5 + V((0, 0, 0.85)); tgt = P + V((0, 0, 0.95)) + nose * 0.2; dof = None; lens = 22
         if f >= 366: tgt = tgt.lerp(hd, E_(f, 366, 370) * 0.6)
+        cam = rotz(cam, P, -14 * seg(f, 352, 373)) + (hd - cam) * 0.2 * seg(f, 360, 373)   # leads her, pushes in
     else:
         mm = V(m); cam = mm + nose * lerp(0.8, 0.7, seg(f, 373, 418)) + out * 0.3 + V((0, 0, -0.12)); lens = 24
         tgt = (mm + V((0, 0, -0.22))).lerp(hd, 0.3); dof = tuple(mm + V((0, 0, -0.28))) if f < 388 else tuple(hd)
         if f >= 405: cam = cam.lerp(hd + nose * 0.95 + out * 0.1, 0.15 * E_(f, 405, 418))
+        cam = rotz(cam, mm, lerp(-16, 16, seg(f, 373, 418))); cam.z += 0.12 * seg(f, 373, 418)   # slow arc round the mirror: never stuck
     return look(cam, tgt, lens, lerp(2, -1, seg(f, 352, 418)), car=arr, actors=a, dof=dof,
                 props={'fresh': (tuple(m), math.degrees(math.atan2(out.y, out.x)) + 90, swing)})
 
