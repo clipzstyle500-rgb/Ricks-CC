@@ -339,7 +339,8 @@ def s5(u, t, f):
         for i, q0 in enumerate(SPARKS):
             q = (f - 337 - 2 * i) / 10.0
             if 0 <= q <= 1: sp.append((to_world(CAR, AROT, *q0), 0.42 * math.sin(math.pi * q)))
-    return look(cam, tgt, lerp(27, 22, E_(f, 306, 320)), lerp(-2, 2, seg(f, 292, 350)), car=car, actors=actors, props=props, sparks=sp, pitch=pitch)
+    kw5 = dict(hide=CRANE_HIDE if 314 <= f <= 324 else ('outdoor_table_chair_set_01',))   # crane passes right over the patio set (hidden all shot) + statue (hidden only while out of frame at both ends)
+    return look(cam, tgt, lerp(27, 22, E_(f, 306, 320)), lerp(-2, 2, seg(f, 292, 350)), car=car, actors=actors, props=props, sparks=sp, pitch=pitch, **kw5)
 
 
 # ------------------------------------------------------------------ SHOT 6 (day): white-glove finger -> freshener macro, sniffs -> flick -> annoyed
@@ -553,12 +554,18 @@ def hand_world(i, a):
     return card, card.matrix_world @ Vector((0.5 - u, 0.0, vh))
 
 
+CRANE_HIDE = ('outdoor_table_chair_set_01', 'horse_statue_01.001', 'Cube.676', 'Cube.677', 'Cube.678')
+
+
 def apply(sc, s):
     for a in s['actors']:
         if a['pose'].get('prop') == 'nozzle': a['_noz'] = True
     G['noz_mode'] = s.get('nozzle')
     B4.apply(sc, s)
     for c in G.get('cards', []): c.visible_glossy = False      # no mirror ghosts of the cast in the paint
+    hide = set(s.get('hide', ()))                              # set pieces the crane passes right over (never seen whole)
+    for o in sc.objects:
+        if o.name.startswith(CRANE_HIDE): o.hide_render = o.name.startswith(tuple(hide))
     car = G.get('car')
     if car is not None:
         car.rotation_euler.x = math.radians(s.get('pitch', 0.0))
