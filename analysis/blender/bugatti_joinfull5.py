@@ -8,10 +8,11 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import bugatti_sound5 as S5
 FR = '/tmp/claude-0/s/543218172822/scratchpad/bug5'
 OUT = os.path.join(HERE, '..', 'rio_clips', 'bugatti_scene', 'video', 'v5_full')
-FC = [0, 88, 149, 225, 292, 352, 418, 489, 548, 632, 681, 741]
+FC = [0, 88, 149, 225, 292, 352, 418, 489, 548, 632, 681, 741, 836, 933, 1023]
 NAMES = ['shot01_steal', 'shot02_times', 'shot03_gas', 'shot04_police', 'shot05_back', 'shot06_fresh',
-         'shot07_vanish', 'shot08_back8', 'shot09_gate', 'shot10_remote', 'shot11_gps']
-DISSOLVES = [(149, 'pre2'), (225, 'pre'), (418, 'pre07'), (489, 'pre08'), (548, 'pre09'), (632, 'pre10'), (681, 'pre11')]   # cut frame, held-first-frame pre-roll folder
+         'shot07_vanish', 'shot08_back8', 'shot09_gate', 'shot10_remote', 'shot11_gps', 'shot12_montage', 'shot13_dentist', 'shot14_guards']
+DISSOLVES = [(149, 'pre2'), (225, 'pre'), (418, 'pre07'), (489, 'pre08'), (548, 'pre09'), (632, 'pre10'), (681, 'pre11'), (741, 'pre12'), (933, 'pre14')]
+WHIPS = [771, 802, 820, 836]                                   # montage cuts: horizontal whip smear on 2 frames each side (Ricks fast montage)   # cut frame, held-first-frame pre-roll folder
 DISS = 8
 def F(fr): return fr / 30.0
 NEW_EVENTS = [  # shots 7-11 (frame -> on-screen action)
@@ -27,6 +28,13 @@ NEW_EVENTS = [  # shots 7-11 (frame -> on-screen action)
     (F(663), 'click', 0.87, 0.3), (F(665), 'remote_gate', 0.75, 1.0),
     # 11: tucks the tracker (rustle), LED beeps, sly wink
     (F(700), 'tray_slide', 0.45, 0.4), (F(704), 'click', 0.5, 0.2), (F(720), 'click', 0.5, 0.2), (F(728), 'wink', 0.66, 0.4),
+    # 12: montage whips, hotel wave (wink), croissant bite, plane roar at the airport
+    (F(769), 'whoosh', 0.5, 0.4), (F(800), 'whoosh', 0.5, 0.4), (F(790), 'wink', 0.6, 0.4), (F(808), 'bite', 0.8, 0.4), (F(818), 'whoosh', 0.5, 0.4),
+    (F(820), 'airport', 0.6, 1.0), (F(834), 'whoosh', 0.5, 0.4),
+    # 13: bored watch checks, then the grin + tooth sparkle ding
+    (F(866), 'click', 0.45, 0.2), (F(890), 'click', 0.45, 0.2), (F(910), 'ding', 0.87, 0.6), (F(911), 'sparkle', 0.6, 0.8),
+    # 14: guards march in (boots), arms fold, she points, dusk
+    (F(950), 'boots', 0.6, 1.2), (F(986), 'swing', 0.5, 0.3),
 ]
 
 
@@ -43,6 +51,12 @@ def main():
         for cut, sub in DISSOLVES:
             if cut - DISS <= f < cut:
                 pre = Image.open(os.path.join(FR, sub, f'{f:04d}.png')).convert('RGB'); im = Image.blend(im, pre, (f - (cut - DISS) + 1) / (DISS + 1))
+        for cut in WHIPS:
+            if cut - 2 <= f < cut + 2 and cut < END:
+                import numpy as np
+                a = np.asarray(im).astype(np.float32); n = (14, 28, 28, 14)[f - (cut - 2)]; acc = np.zeros_like(a)
+                for d in range(-n, n + 1, 2): acc += np.roll(a, d * 2, axis=1)
+                im = Image.fromarray((acc / len(range(-n, n + 1, 2))).astype(np.uint8))
         im.resize((1080, 1920), Image.LANCZOS).save(os.path.join(tmp, f'{f:04d}.jpg'), quality=95)
 
     def enc(start, n, out):
