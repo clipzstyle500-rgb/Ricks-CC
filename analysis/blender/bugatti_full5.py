@@ -315,7 +315,7 @@ def guards_at_table(f, cam, toast=None, flash=False):
     s2 = math.sin(math.pi * seg(f, 1126, 1142)) if not flash else 0.0                    # bite ("eating croissants")
     a2['arms'] = arms(r=mix(s2, CUP_OUT0, CUP_OUT1), l=OUT_ARMS[-1]); e2 = 'blow' if 1132 <= f < 1136 else ('closed' if 1136 <= f < 1148 else 'happy')
     if not flash and f >= 1136: a2['squash'] = 1 + 0.03 * math.sin(f * 1.6)               # chewing bob
-    P1 = (G1S.x, G1S.y, CHAIR_Z); P2 = (G2S.x, G2S.y, CHAIR_Z)
+    P1 = (G1S.x, G1S.y, CHAIR_Z); P2 = (G2S.x - (0.5 * E_(f, 1212, 1230) if flash else 0.0), G2S.y, CHAIR_Z)   # flashback: guard 2 side-steps to peek at the keys (never hidden behind him)
     return [R('guard', P1, to_cam(G1S, cam, 25), a1, e1, prop='cup' if (not flash or f >= 1173) else None),
             R('guard', P2, to_cam(G2S, cam, -25), a2, e2, prop='croissant')]
 
@@ -350,14 +350,14 @@ def s17(u, t, f):            # flashback (warm): "The thief had told them he was
     elif f < 1232:                                                                       # "suit": tips the chauffeur cap (A, X, S), smug
         kk = max(0.0, RR.aoxs(f - 1210, 2, 4, 2, 5, -0.2, 0.12)); Pr['arms'] = arms(r=mix(min(1, kk), RR.default_arm(1), TIP), l=OUT_ARMS[-1]); e = 'smug'
     else:                                                                                # "keys": holds the keys up and jingles them, then winks
-        j = 0.03 * math.sin((f - 1232) * 2.2); Pr['arms'] = arms(r=[(0.4, 0.0, 0.2), (0.38, -0.36 + j, 0.32)], l=OUT_ARMS[-1]); prop = 'keyfob'
+        j = 0.03 * math.sin((f - 1232) * 2.2); Pr['arms'] = arms(r=[(0.42, 0.12, 0.14), (0.4, -0.2 + j, 0.24)], l=OUT_ARMS[-1]); prop = 'keyfob'
         e = blink(f, 1244, 'smug', 'winky')
     # camera: arc round the three, then a push to a medium close-up on him (keys), small tilt up to the wink
-    c = TABLE + V((0.18, -0.45, 0)); a = math.radians(lerp(-14, -32, seg(f, 1156, 1251))); R0 = 3.1
-    cam = c + V((R0 * math.sin(a), -R0 * math.cos(a), 0.98)); tgt = c + V((0, 0, 0.82))      # low, level: less floor
-    k = E_(f, 1203, 1238); c2 = hd + V((1.1, -1.15, -0.2)); c2 = c2 + (hd - c2) * 0.12 * seg(f, 1236, 1251); cam = cam.lerp(c2, k); tgt = tgt.lerp(hd + V((0.3, 0, -0.35 + 0.12 * E_(f, 1238, 1250))), k)
+    c = TABLE + V((0.18, -0.45, 0)); a = math.radians(lerp(-14, -32, seg(f, 1156, 1251))); R0 = 2.85
+    cam = c + V((R0 * math.sin(a), -R0 * math.cos(a), 0.9)); tgt = c + V((0, 0, 1.08))      # low, level: less floor
+    k = 0.68 * E_(f, 1212, 1242); c2 = hd + V((0.35, -1.5, -0.2)); c2 = c2 + (hd - c2) * 0.12 * seg(f, 1236, 1251); cam = cam.lerp(c2, k); tgt = tgt.lerp(hd + V((0.05, 0, -0.35 + 0.12 * E_(f, 1238, 1250))), k)
     actors = [R('thiefdrv', tuple(Pt), to_cam(Pt, cam, 15), Pr, e, prop=prop)] + guards_at_table(f, cam, flash=True)
-    return look(cam, tgt, lerp(18, 24, k), lerp(2, -1, seg(f, 1157, 1251)), car=None, actors=actors, gate=0.0, table=1, flash=1.0)
+    return look(cam, tgt, lerp(18, 20, k), lerp(2, -1, seg(f, 1157, 1251)), car=None, actors=actors, gate=0.0, table=1, flash=1.0)
 
 
 GWHEEL = V((1.35, -0.98, 0.0))                              # garage: front-left wheel of the car on the lift (local x -0.95, y +1.35)
