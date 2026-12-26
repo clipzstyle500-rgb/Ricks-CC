@@ -325,8 +325,8 @@ def state_at(f):
 B3.state_at = state_at
 
 # montage camera TRAVEL between places (user: "Camara travel where?"): short eased fly, crane up over the roofs, roll, switch at peak speed
-FLY_TW = 0.2                                                    # 6 frames speeding up + 6 slowing down: the short montage beats keep a hold
-FLY_H = {'s12_hotel': 9.0, 's12_cafe': 6.0, 's12_air': 9.0, 's13_dentist': 9.0}
+FLY_TW = 0.15                                                    # 6 frames speeding up + 6 slowing down: the short montage beats keep a hold
+FLY_H = {'s12_hotel': 7.0, 's12_cafe': 0.6, 's12_air': 7.0, 's13_dentist': 7.0}   # cafe: stay low, under the tree canopy
 _state_c = B3.state_at
 def state_at(f):
     s, nm = _state_c(f); t = f / FPS
@@ -336,7 +336,7 @@ def state_at(f):
             b = FLY_H[sh[0]] * math.sin(math.pi * k)
             cam = V(a['cam']).lerp(V(z['cam']), k) + V((0, 0, b)); tg = V(a['tgt']).lerp(V(z['tgt']), k) + V((0, 0, 0.35 * b))
             fwd = V(z['cam']) - V(a['cam']); fwd.z = 0; fwd.normalize(); w = math.sin(math.pi * k) ** 0.6     # NO sideways slide (rule): look where we fly
-            ahead = cam + fwd * 3 + V((0, 0, 10)); tg = tg.lerp(ahead, w)          # tilt UP into the sky over the gap (never the empty land), swoop down onto the next place
+            ahead = cam + fwd * 8 + V((0, 0, 3.5 if FLY_H[sh[0]] > 2 else 0.2)); tg = tg.lerp(ahead, w)   # fly forward, tilted a little up: roofs + trees stream past          # tilt UP into the sky over the gap (never the empty land), swoop down onto the next place
             s['cam'] = tuple(cam); s['tgt'] = tuple(tg); s['lens'] = lerp(a['lens'], z['lens'], k)
             s['roll'] = lerp(a.get('roll', 0), z.get('roll', 0), k) + 6 * math.sin(math.pi * k)
     return s, nm
