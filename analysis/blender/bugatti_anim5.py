@@ -128,7 +128,7 @@ FINGER = [(0.3, 0.36, 0.28), (0.36, 0.5, 0.6)]
 FINGER_SIDE = [(0.38, 0.3, 0.02), (0.62, 0.4, 0.06)]     # straight out sideways: fingertip on the paint beside her
 FINGER_UP = [(0.3, 0.16, 0.3), (0.16, -0.22, 0.42)]
 SEAT_LEGS = {s: [(s * 0.03, 0.12, 0.5), (s * 0.04, 0.42, 0.8)] for s in (1, -1)}
-SEAT_H = 1.15; SEAT_Z = 0.33 - 0.372 * SEAT_H - 0.1                 # seated thief: head centre at 0.6 m, inside the door hole (not through the roof)
+SEAT_H = 1.1; SEAT_Z = 0.27 - 0.372 * SEAT_H - 0.1                 # seated thief: head centre at 0.6 m, inside the door hole (not through the roof)
 
 
 def car_at(st, lx, ly, lz=0.0): return to_world(st['P'], st['rot'], lx, ly, lz)
@@ -174,11 +174,11 @@ def s1(u, t, f):
         cam, tgt, roll = c, hd + V((0, 0, -0.15)), lerp(-3, 0, seg(f, 0, 24))
     elif f < 58:
         c0 = V(head(p_door)) + ox * 2.0 + nz * 0.7; c0.z = 0.8
-        c1 = sh + ox * 2.0 - nz * 1.1 + V((0, 0, 0.5)); c2 = sh + ox * 1.6 - nz * 0.85 + V((0, 0, 0.45))      # rear quarter: the door rises away from us
+        c1 = sh + ox * 2.2 - nz * 0.9 + V((0, 0, -0.25)); c2 = sh + ox * 1.8 - nz * 0.7 + V((0, 0, -0.22))      # rear quarter: the door rises away from us
         kk = E_(f, 25, 40); cam = c0.lerp(c1, kk).lerp(c2, E_(f, 40, 57)); tgt = (V(head(p_door)) + V((0, 0, -0.15))).lerp(sh, kk); roll = 0
-        cam = rotz(cam, sh, 22 * seg(f, 25, 58)) + (sh - cam) * 0.12 * seg(f, 40, 58)   # never stuck: arc + push while he settles in
+        cam = rotz(cam, sh, -12 * seg(f, 25, 58)) + (sh - cam) * 0.12 * seg(f, 40, 58)   # never stuck: arc + push while he settles in
     else:
-        c2 = sh + ox * 1.6 - nz * 0.85 + V((0, 0, 0.45)); c2 = rotz(c2, sh, 22); c2 = c2 + (sh - c2) * 0.12; c3 = V((1.6, -6.4, 2.4))                       # rises behind it, villa side: the car shoots out the open gate
+        c2 = sh + ox * 1.8 - nz * 0.7 + V((0, 0, -0.22)); c2 = rotz(c2, sh, -12); c2 = c2 + (sh - c2) * 0.12; c3 = V((1.6, -6.4, 2.4))                       # rises behind it, villa side: the car shoots out the open gate
         cam = c2.lerp(c3, E_(f, 58, 76)); cp = V((car['P'][0], car['P'][1], 0.6)); tgt = sh.lerp(cp, E_(f, 58, 66)); roll = 3 * math.sin(math.pi * seg(f, 58, 87))
     return look(cam, tgt, 22, roll, car=car, actors=actors, doors=dict(r=door), pitch=pitch)
 
