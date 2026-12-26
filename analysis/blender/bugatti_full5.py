@@ -177,22 +177,22 @@ def s11(u, t, f):
     cA = hd + ox * 2.2 + nz * -0.9 + V((0, 0, -0.35)); gA = hd + V((0, 0, -0.35))
     cB = trk + ox * 0.6 + nz * 0.4 + V((0, 0, 0.12)); gB = trk
     cC = hd + ox * 1.6 + nz * -0.5 + V((0, 0, -0.3)); gC = hd + V((0, 0, -0.15))
-    kb = E_(f, 698, 708); kc = E_(f, 724, 736)
-    cA = rotz(cA, hd, 14 * seg(f, 682, 700)); cC = rotz(cC, hd, -12 * seg(f, 724, 741)) + (hd - cC) * 0.12 * seg(f, 730, 741)
+    kb = 1.0 if f >= 703 else 0.0; kc = 1.0 if f >= 725 else 0.0                # hard insert cuts (just before "GPS" and "in the car"): never fly through her or the car
+    cA = rotz(cA, hd, 16 * seg(f, 682, 703)) + (hd - cA) * 0.15 * seg(f, 682, 703); cC = rotz(cC, hd, -12 * seg(f, 725, 741)) + (hd - cC) * 0.15 * seg(f, 725, 741)
     cam = cA.lerp(cB, kb).lerp(cC, kc); tgt = aim(cam, aim(cam, gA, gB, kb), gC, kc)
-    if 706 <= f < 726: cam = cam + (trk - cam) * 0.25 * seg(f, 706, 726)          # slow push on the blinking LED
+    if 703 <= f < 725: cam = cam + (trk - cam) * 0.3 * seg(f, 703, 725)          # slow push on the blinking LED
     lens = lerp(lerp(22, 40, kb), 22, kc)
     Pr = RR.idle((f % 48) / 48)
-    if f < 698: e = 'sus_l' if f < 690 else 'sus_r'; yaw = to_cam(Pg, cam, 45 if f < 690 else -40)    # looks left, right: nobody
+    if f < 690: e = 'sus_l' if f < 686 else 'sus_r'; yaw = to_cam(Pg, cam, 45 if f < 686 else -40)    # looks left, right: nobody
     else: e = blink(f, 728, 'suspicious', 'sly') if f >= 728 else 'suspicious'; yaw = to_cam(Pg, cam, 35)
-    if 696 <= f < 712:                                                              # bends, tucks it under the sill: A 2, X 4, O 2, S
-        kk = RR.aoxs(f - 696, 2, 4, 2, 4, -0.2, 0.1); Pr['arms'] = arms(l=mix(max(0, min(1, kk)), RR.default_arm(-1), [(-0.3, 0.36, 0.3), (-0.3, 0.74, 0.5)]))
+    if 690 <= f < 706:                                                              # bends, tucks it under the sill: A 2, X 4, O 2, S
+        kk = RR.aoxs(f - 690, 2, 4, 2, 4, -0.2, 0.1); Pr['arms'] = arms(l=mix(max(0, min(1, kk)), RR.default_arm(-1), [(-0.3, 0.36, 0.3), (-0.3, 0.74, 0.5)]))
         Pr['lean'] = 10 * max(0, min(1, kk))
     if f >= 728: Pr['arms'] = arms(r=FOLD[1], l=FOLD[-1])
     a = [R('girl', tuple(Pg), yaw, Pr, e, h=1.75)]
     return look(cam, tgt, lens, lerp(-3, 3, seg(f, 682, 741)), car=dict(P=CAR, rot=AROT), actors=a, gate=ease(seg(f, 664, 690)),   # he just opened it: stays open
-                props={'tracker': (tuple(trk), math.degrees(AROT))} if f >= 704 else {}, led=1.0 if (f // 8) % 2 == 0 else 0.1,
-                dof=tuple(trk) if 704 <= f < 726 else None)
+                props={'tracker': (tuple(trk), math.degrees(AROT))} if f >= 703 else {}, led=1.0 if (f // 8) % 2 == 0 else 0.1,
+                dof=tuple(trk) if 703 <= f < 725 else None)
 
 
 
@@ -201,10 +201,10 @@ SHOTS2 = [
     ('s8_back8', s8, 'night', CUTS2[1], CUTS2[2], 'dissolve'),
     ('s9_gate', s9, 'day', CUTS2[2], CUTS2[3], 'dissolve'),
     ('s10_remote', s10, 'day', CUTS2[3], CUTS2[4], 'dissolve'),
-    ('s11_gps', s11, 'day', CUTS2[4], CUTS2[5], 'travel'),
+    ('s11_gps', s11, 'day', CUTS2[4], CUTS2[5], 'dissolve'),
 ]
 B3.SHOTS = B4.SHOTS = B5.B3.SHOTS + SHOTS2
-CRANE = {'s11_gps': 4.0}                                         # travels that cross the gate wall: crane up and OVER it (never through a pillar)
+CRANE = {}                                                       # travels that cross the gate wall: crane up and OVER it (never through a pillar)
 _state5 = B3.state_at
 def state_at(f):
     s, nm = _state5(f); t = f / FPS
