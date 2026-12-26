@@ -1,0 +1,43 @@
+{
+ "name": "radiator",
+ "videos": [
+  "Burglar"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 2,
+   "start_s": 1.8,
+   "dur_s": 0.9,
+   "on_screen": "burglar wide-eyed",
+   "setting": "living room at night",
+   "light": "blue moonlight",
+   "props": [
+    "radiator"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 11%, tilt up",
+   "colours": "#5362d8 #23255c #795f74",
+   "narration": "every night and moved",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 2.26,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 2.53,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Burglar"
+  }
+ ]
+}

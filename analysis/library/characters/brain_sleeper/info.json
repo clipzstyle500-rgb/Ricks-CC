@@ -1,0 +1,446 @@
+{
+ "id": "brain_sleeper",
+ "video": "Brain",
+ "role": "sleeper / test subject (lead)",
+ "hair": "brown, smooth helmet cap with a short side fringe, ends at ear level",
+ "head": "standard; seen x-ray see-through blue with a pink brain",
+ "eyes": "half-lid deadpan, closed when dozing, wide glowing blue eyes (hypnagogia)",
+ "brows": "thick dark, one raised when smug, both down for frown",
+ "mouth": "line, small frown, big grin with teeth at the end",
+ "extras": "none",
+ "dress": "long plain royal-blue pyjama/shirt top, no buttons",
+ "colours": [
+  "#2f4fa0 blue top",
+  "#6b4a32 brown hair"
+ ],
+ "body": "standard, sits on a wooden chair holding steel balls",
+ "expr": [
+  "deadpan",
+  "eyes closed",
+  "smug",
+  "frown",
+  "glowing eyes",
+  "grin"
+ ],
+ "actions": [
+  "sits on chair",
+  "holds steel ball over a metal plate in each hand",
+  "drops the balls (wakes)",
+  "raises a hand with a drawing (idea)"
+ ],
+ "fx": [
+  "x-ray see-through body with pink brain",
+  "yellow signal line hand->brain",
+  "glowing blue eyes + water caustic overlay",
+  "bare-bulb glow, vignette"
+ ],
+ "video_title": "Your Brain's Secret Idea Zone",
+ "head_shared": "white ball head, wider than tall (about 1.1:1), thick dark outline (~3.5% of head width), soft lilac shade on the side away from the light, no nose, no ears",
+ "eyes_shared": "two small solid black ovals, set at mid-head, close together; half-lid (flat top line) for deadpan/smug; big white circles with a black dot for shock; upturned arcs for happy; flat lines for closed",
+ "mouth_shared": "small short line by default; smirk = one-side curve; grin = wide white teeth grid with black lines; shock = small black O; anger = teeth grid with brows down",
+ "body_shared": "soft bean/pill torso (narrow at shoulders, wider at hip), clothes painted on the torso, thin black stick arms with an elbow bend, black ball hands, thin black legs, small black oval shoes",
+ "n_shots": 10,
+ "screen_time_s": 31.4,
+ "shots": [
+  {
+   "shot": 1,
+   "start_s": 0.0,
+   "dur_s": 0.53,
+   "on_screen": "sleeper (blue shirt) close-up",
+   "setting": "dark lab room",
+   "light": "bare bulb overhead",
+   "props": [],
+   "effects": [
+    "bulb glow",
+    "vignette"
+   ],
+   "foreground": "-",
+   "camera": "pull-out 35%, tilt up",
+   "colours": "#2b231d #514743 #e5c8b2",
+   "narration": "If you fall",
+   "expression": "eyes closed",
+   "sfx": [
+    {
+     "t": 0.2,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 2,
+   "start_s": 0.53,
+   "dur_s": 3.37,
+   "on_screen": "sleeper sitting, steel balls in hands",
+   "setting": "dark lab room",
+   "light": "bare bulb",
+   "props": [
+    "wooden chair",
+    "2 metal plates on floor",
+    "stools with balls"
+   ],
+   "effects": [
+    "bulb glow"
+   ],
+   "foreground": "-",
+   "camera": "push-in 19%, tilt down",
+   "colours": "#201814 #6e584a #e7c9b3",
+   "narration": "fall asleep holding two steel balls, you might wake up a genius.",
+   "expression": "eyes closed",
+   "sfx": [
+    {
+     "t": 2.4,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 2.61,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 2.8,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 3,
+   "start_s": 3.9,
+   "dur_s": 6.8,
+   "on_screen": "sleeper smug, eyes open",
+   "setting": "dark lab room",
+   "light": "bare bulb",
+   "props": [
+    "chair",
+    "plates",
+    "stools"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 68%, tilt down",
+   "colours": "#271f1a #735b4d #e2c2ab",
+   "narration": "You see, first, you put two metal plates on the floor, sit down right above them, and hold a steel ball in each hand. Then, just let",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 4.61,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 4.97,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 6.54,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": false,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 6,
+   "start_s": 12.43,
+   "dur_s": 5.27,
+   "on_screen": "x-ray see-through sleeper with pink brain",
+   "setting": "dark lab room",
+   "light": "bare bulb",
+   "props": [
+    "chair",
+    "plate"
+   ],
+   "effects": [
+    "x-ray blue glow",
+    "nerve line"
+   ],
+   "foreground": "-",
+   "camera": "push-in 6%",
+   "colours": "#140c0d #89654c #5e92b4",
+   "narration": "the weird part. The second you fall asleep, your hands go limp, balls smash into plates, and noise",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 16.17,
+     "kind": "hit/pop",
+     "sounds_like": "a guitar note",
+     "sure": false,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 7,
+   "start_s": 17.7,
+   "dur_s": 0.9,
+   "on_screen": "x-ray sleeper, signal hand->brain",
+   "setting": "dark lab room",
+   "light": "bare bulb",
+   "props": [
+    "chair",
+    "plate"
+   ],
+   "effects": [
+    "glowing yellow signal path"
+   ],
+   "foreground": "-",
+   "camera": "push-in 14%, tilt down",
+   "colours": "#1a1412 #705c4c #6392b2",
+   "narration": "noise jolts you awake.",
+   "expression": "neutral/deadpan",
+   "sfx": []
+  },
+  {
+   "shot": 8,
+   "start_s": 18.6,
+   "dur_s": 2.6,
+   "on_screen": "sleeper close-up frown",
+   "setting": "dark lab room",
+   "light": "bare bulb",
+   "props": [],
+   "effects": [
+    "bulb glow"
+   ],
+   "foreground": "-",
+   "camera": "near still (slow drift)",
+   "colours": "#2f251e #4b4447 #e5c7b1",
+   "narration": "awake. Sounds like the worst nap ever. But Thomas",
+   "expression": "eyes closed",
+   "sfx": []
+  },
+  {
+   "shot": 10,
+   "start_s": 24.0,
+   "dur_s": 3.0,
+   "on_screen": "tiny sleeper sinking",
+   "setting": "infographic: underwater sleep-depth chart",
+   "light": "blue underwater",
+   "props": [],
+   "effects": [
+    "particles",
+    "glowing wave line"
+   ],
+   "foreground": "-",
+   "camera": "push-in 75%, tilt up",
+   "colours": "#0d0c13 #244668 #477d8b",
+   "narration": "before deep sleep, your brain hits a strange halfway state called",
+   "expression": "-",
+   "sfx": [
+    {
+     "t": 24.43,
+     "kind": "hit/pop",
+     "sounds_like": "a bubble pop",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 25.69,
+     "kind": "hit/pop",
+     "sounds_like": "a bubble pop",
+     "sure": true,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 11,
+   "start_s": 27.0,
+   "dur_s": 1.33,
+   "on_screen": "sleeper face, glowing blue eyes",
+   "setting": "face extreme close-up",
+   "light": "blue",
+   "props": [],
+   "effects": [
+    "water caustics overlay",
+    "eye glow"
+   ],
+   "foreground": "-",
+   "camera": "push-in 38%, pan right, tilt down",
+   "colours": "#293652 #9fb4ca #9fb4ca",
+   "narration": "called hypnagogia, where it",
+   "expression": "shocked/worried",
+   "sfx": [
+    {
+     "t": 27.16,
+     "kind": "low hit/boom",
+     "sounds_like": "a short beep",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 27.33,
+     "kind": "low hit/boom",
+     "sounds_like": "a short beep",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 27.82,
+     "kind": "hit/pop",
+     "sounds_like": "a short beep",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 27.99,
+     "kind": "low hit/boom",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 13,
+   "start_s": 31.5,
+   "dur_s": 4.8,
+   "on_screen": "sleeper on chair",
+   "setting": "corridor to DEEP SLEEP door",
+   "light": "warm interior",
+   "props": [
+    "plates with balls",
+    "red carpet"
+   ],
+   "effects": [
+    "dark vignette"
+   ],
+   "foreground": "-",
+   "camera": "push-in 24%, pan left",
+   "colours": "#191214 #402226 #e3dcdb",
+   "narration": "you sink right past it and forget everything, but the crash yanks out in middle of it, so",
+   "expression": "eyes closed",
+   "sfx": [
+    {
+     "t": 33.91,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 34.3,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 35.23,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": false,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 14,
+   "start_s": 36.3,
+   "dur_s": 2.77,
+   "on_screen": "sleeper grin, hand up",
+   "setting": "dark lab room",
+   "light": "bare bulb",
+   "props": [
+    "MAGNET CAR! sketch paper"
+   ],
+   "effects": [
+    "bulb glow"
+   ],
+   "foreground": "-",
+   "camera": "pull-out 13%, tilt up",
+   "colours": "#241c19 #6c574e #e5c7b1",
+   "narration": "you wake up holding the idea instead of balls.",
+   "expression": "happy/grin",
+   "sfx": []
+  }
+ ],
+ "props_seen": [
+  "2 metal plates on floor",
+  "MAGNET CAR! sketch paper",
+  "chair",
+  "plate",
+  "plates",
+  "plates with balls",
+  "red carpet",
+  "stools",
+  "stools with balls",
+  "wooden chair"
+ ],
+ "effects_seen": [
+  "bulb glow",
+  "dark vignette",
+  "eye glow",
+  "glowing wave line",
+  "glowing yellow signal path",
+  "nerve line",
+  "particles",
+  "vignette",
+  "water caustics overlay",
+  "x-ray blue glow"
+ ],
+ "camera_moves": [
+  "shot 1: pull-out 35%, tilt up",
+  "shot 2: push-in 19%, tilt down",
+  "shot 3: push-in 68%, tilt down",
+  "shot 6: push-in 6%",
+  "shot 7: push-in 14%, tilt down",
+  "shot 8: near still (slow drift)",
+  "shot 10: push-in 75%, tilt up",
+  "shot 11: push-in 38%, pan right, tilt down",
+  "shot 13: push-in 24%, pan left",
+  "shot 14: pull-out 13%, tilt up"
+ ],
+ "sounds": [
+  "1@0.2s hit/pop (a notification chime)",
+  "2@2.4s hit/pop (a notification chime)",
+  "2@2.61s hit/pop (a video game coin sound)",
+  "2@2.8s hit/pop (a notification chime)",
+  "3@4.61s hit/pop (a notification chime)",
+  "3@4.97s hit/pop (a video game coin sound)",
+  "3@6.54s hit/pop (a punch impact)",
+  "6@16.17s hit/pop (a guitar note)",
+  "10@24.43s hit/pop (a bubble pop)",
+  "10@25.69s hit/pop (a bubble pop)",
+  "11@27.16s low hit/boom (a short beep)",
+  "11@27.33s low hit/boom (a short beep)",
+  "11@27.82s hit/pop (a short beep)",
+  "11@27.99s low hit/boom (a notification chime)",
+  "13@33.91s hit/pop (a notification chime)",
+  "13@34.3s hit/pop (a notification chime)",
+  "13@35.23s hit/pop (a punch impact)"
+ ],
+ "music": {
+  "present_pct": 100.0,
+  "style": [
+   "tense suspense music",
+   "chillhop"
+  ],
+  "mood": [
+   "tense music",
+   "dreamy music"
+  ],
+  "plays": [
+   [
+    0.0,
+    39.0
+   ]
+  ],
+  "stops": []
+ }
+}

@@ -1,0 +1,121 @@
+{
+ "id": "cart_chainmail",
+ "video": "Cart",
+ "role": "bearded soldiers with chainmail hoods",
+ "hair": "grey chainmail hood / ginger beard",
+ "head": "standard",
+ "eyes": "half-lid",
+ "brows": "thick",
+ "mouth": "line",
+ "extras": "chainmail hood, beard",
+ "dress": "blue tunic or green tunic",
+ "colours": [
+  "#3a5a9a blue",
+  "#5a7a4a green",
+  "#9a9aa0 chainmail"
+ ],
+ "body": "standard",
+ "expr": [
+  "deadpan",
+  "shock"
+ ],
+ "actions": [
+  "watch, react"
+ ],
+ "fx": [],
+ "video_title": "How One Cart Stopped an Entire Army",
+ "head_shared": "white ball head, wider than tall (about 1.1:1), thick dark outline (~3.5% of head width), soft lilac shade on the side away from the light, no nose, no ears",
+ "eyes_shared": "two small solid black ovals, set at mid-head, close together; half-lid (flat top line) for deadpan/smug; big white circles with a black dot for shock; upturned arcs for happy; flat lines for closed",
+ "mouth_shared": "small short line by default; smirk = one-side curve; grin = wide white teeth grid with black lines; shock = small black O; anger = teeth grid with brows down",
+ "body_shared": "soft bean/pill torso (narrow at shoulders, wider at hip), clothes painted on the torso, thin black stick arms with an elbow bend, black ball hands, thin black legs, small black oval shoes",
+ "n_shots": 2,
+ "screen_time_s": 4.8,
+ "shots": [
+  {
+   "shot": 6,
+   "start_s": 6.0,
+   "dur_s": 1.83,
+   "on_screen": "3 soldiers (beard, chainmail hoods)",
+   "setting": "castle gate",
+   "light": "day",
+   "props": [
+    "swords"
+   ],
+   "effects": [],
+   "foreground": "soldier edge",
+   "camera": "push-in 44%, pan right, tilt down",
+   "colours": "#3a3c42 #737375 #dfdce4",
+   "narration": "everyone else sharpens swords, he's",
+   "expression": "",
+   "sfx": []
+  },
+  {
+   "shot": 23,
+   "start_s": 40.43,
+   "dur_s": 3.0,
+   "on_screen": "officer and 3 soldiers",
+   "setting": "fort rampart",
+   "light": "day",
+   "props": [
+    "torch flame"
+   ],
+   "effects": [
+    "torch fire"
+   ],
+   "foreground": "-",
+   "camera": "push-in 84%, tilt down",
+   "colours": "#4c85d9 #4784d7 #4e4741",
+   "narration": "Everyone screams at him to do something, but he just watches them get",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 41.76,
+     "kind": "hit/pop",
+     "sounds_like": "a bass note",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 43.28,
+     "kind": "hit/pop",
+     "sounds_like": "a clock ticking",
+     "sure": true,
+     "on_cut": true
+    }
+   ]
+  }
+ ],
+ "props_seen": [
+  "swords",
+  "torch flame"
+ ],
+ "effects_seen": [
+  "torch fire"
+ ],
+ "camera_moves": [
+  "shot 6: push-in 44%, pan right, tilt down",
+  "shot 23: push-in 84%, tilt down"
+ ],
+ "sounds": [
+  "23@41.76s hit/pop (a bass note)",
+  "23@43.28s hit/pop (a clock ticking)"
+ ],
+ "music": {
+  "present_pct": 100.0,
+  "style": [
+   "tense suspense music",
+   "corporate upbeat background music"
+  ],
+  "mood": [
+   "tense music",
+   "dreamy music"
+  ],
+  "plays": [
+   [
+    0.0,
+    66.0
+   ]
+  ],
+  "stops": []
+ }
+}

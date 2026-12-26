@@ -1,0 +1,44 @@
+{
+ "name": "truck",
+ "videos": [
+  "Instinct"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 22,
+   "start_s": 34.13,
+   "dur_s": 1.3,
+   "on_screen": "tow guy in lawn chair, relaxed",
+   "setting": "field",
+   "light": "stormy",
+   "props": [
+    "lawn chair",
+    "truck"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 88%, tilt up",
+   "colours": "#aac3de #72706f #a8be56",
+   "narration": "his whole business fall over.",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 34.65,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 35.27,
+     "kind": "hit/pop",
+     "sounds_like": "a kick drum",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Instinct"
+  }
+ ]
+}

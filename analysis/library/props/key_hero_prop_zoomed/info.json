@@ -1,0 +1,30 @@
+{
+ "name": "key (hero prop, zoomed)",
+ "videos": [
+  "Burglar"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 24,
+   "start_s": 54.1,
+   "dur_s": 0.6,
+   "on_screen": "burglar hand with key",
+   "setting": "front lawn close",
+   "light": "day",
+   "props": [
+    "key (hero prop, zoomed)"
+   ],
+   "effects": [
+    "depth blur background"
+   ],
+   "foreground": "key held toward lens",
+   "camera": "push-in 11%",
+   "colours": "#617549 #88bece #f2ece6",
+   "narration": "key. So all",
+   "expression": "neutral/deadpan",
+   "sfx": [],
+   "video": "Burglar"
+  }
+ ]
+}

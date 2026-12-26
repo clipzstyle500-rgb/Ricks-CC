@@ -1,0 +1,184 @@
+{
+ "id": "burglar_cop",
+ "video": "Burglar",
+ "role": "police officer",
+ "hair": "hidden by cap",
+ "head": "standard",
+ "eyes": "half-lid deadpan",
+ "brows": "flat",
+ "mouth": "line",
+ "extras": "peaked police cap with gold star",
+ "dress": "navy uniform, gold star badge, belt with gold buckle",
+ "colours": [
+  "#24409a navy",
+  "#f2c030 gold star"
+ ],
+ "body": "standard, leans with hands on belt",
+ "expr": [
+  "deadpan",
+  "squint"
+ ],
+ "actions": [
+  "leans toward camera",
+  "stands by cruiser"
+ ],
+ "fx": [
+  "peephole fisheye lens"
+ ],
+ "video_title": "The Burglar Who Only Moved Furniture",
+ "head_shared": "white ball head, wider than tall (about 1.1:1), thick dark outline (~3.5% of head width), soft lilac shade on the side away from the light, no nose, no ears",
+ "eyes_shared": "two small solid black ovals, set at mid-head, close together; half-lid (flat top line) for deadpan/smug; big white circles with a black dot for shock; upturned arcs for happy; flat lines for closed",
+ "mouth_shared": "small short line by default; smirk = one-side curve; grin = wide white teeth grid with black lines; shock = small black O; anger = teeth grid with brows down",
+ "body_shared": "soft bean/pill torso (narrow at shoulders, wider at hip), clothes painted on the torso, thin black stick arms with an elbow bend, black ball hands, thin black legs, small black oval shoes",
+ "n_shots": 3,
+ "screen_time_s": 8.0,
+ "shots": [
+  {
+   "shot": 7,
+   "start_s": 15.43,
+   "dur_s": 2.27,
+   "on_screen": "police officer leaning; man in background",
+   "setting": "living room low angle",
+   "light": "day",
+   "props": [
+    "red armchair"
+   ],
+   "effects": [],
+   "foreground": "officer head close to lens",
+   "camera": "push-in 30%, tilt down",
+   "colours": "#e3dacf #e65b31 #ad4f3d",
+   "narration": "officer looks at the couch, then dad, and goes,",
+   "expression": "eyes closed",
+   "sfx": []
+  },
+  {
+   "shot": 8,
+   "start_s": 17.7,
+   "dur_s": 4.2,
+   "on_screen": "police officer close-up; man in background",
+   "setting": "living room",
+   "light": "day",
+   "props": [],
+   "effects": [],
+   "foreground": "officer big in front",
+   "camera": "push-in 45%, pan right, tilt down",
+   "colours": "#eee6dc #2f3353 #ceab8a",
+   "narration": "someone broke in to move your furniture an inch? He laughs all",
+   "expression": "smug/side-eye",
+   "sfx": [
+    {
+     "t": 17.9,
+     "kind": "hit/pop",
+     "sounds_like": "a bubble pop",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 18.2,
+     "kind": "hit/pop",
+     "sounds_like": "a bubble pop",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 18.43,
+     "kind": "hit/pop",
+     "sounds_like": "a digital glitch",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 20.65,
+     "kind": "hit/pop",
+     "sounds_like": "a fast swoosh transition",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 21.82,
+     "kind": "hit/pop",
+     "sounds_like": "a cinematic hit",
+     "sure": false,
+     "on_cut": true
+    }
+   ]
+  },
+  {
+   "shot": 9,
+   "start_s": 21.9,
+   "dur_s": 1.5,
+   "on_screen": "police officer by cruiser",
+   "setting": "peephole/fisheye view of street",
+   "light": "sunset warm",
+   "props": [
+    "police car"
+   ],
+   "effects": [
+    "fisheye lens distortion",
+    "dark ring"
+   ],
+   "foreground": "door peephole frame",
+   "camera": "push-in 9%",
+   "colours": "#231621 #826739 #d7b483",
+   "narration": "all the way back to his car. They start",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 22.87,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": false,
+     "on_cut": false
+    }
+   ]
+  }
+ ],
+ "props_seen": [
+  "police car",
+  "red armchair"
+ ],
+ "effects_seen": [
+  "dark ring",
+  "fisheye lens distortion"
+ ],
+ "camera_moves": [
+  "shot 7: push-in 30%, tilt down",
+  "shot 8: push-in 45%, pan right, tilt down",
+  "shot 9: push-in 9%"
+ ],
+ "sounds": [
+  "8@17.9s hit/pop (a bubble pop)",
+  "8@18.2s hit/pop (a bubble pop)",
+  "8@18.43s hit/pop (a digital glitch)",
+  "8@20.65s hit/pop (a fast swoosh transition)",
+  "8@21.82s hit/pop (a cinematic hit)",
+  "9@22.87s hit/pop (a punch impact)"
+ ],
+ "music": {
+  "present_pct": 94.7,
+  "style": [
+   "tense suspense music",
+   "phonk"
+  ],
+  "mood": [
+   "tense music",
+   "inspiring music"
+  ],
+  "plays": [
+   [
+    0.0,
+    18.0
+   ],
+   [
+    20.0,
+    58.0
+   ]
+  ],
+  "stops": [
+   [
+    18.0,
+    20.0
+   ]
+  ]
+ }
+}

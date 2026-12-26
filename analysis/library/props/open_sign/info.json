@@ -1,0 +1,32 @@
+{
+ "name": "OPEN sign",
+ "videos": [
+  "Window"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 12,
+   "start_s": 40.73,
+   "dur_s": 2.8,
+   "on_screen": "man (sunglasses, cap) at tiny prize-exchange window",
+   "setting": "alley window",
+   "light": "night + warm window",
+   "props": [
+    "window counter",
+    "lucky cat",
+    "OPEN sign"
+   ],
+   "effects": [
+    "window glow"
+   ],
+   "foreground": "man close",
+   "camera": "push-in 30%",
+   "colours": "#1d2545 #9c7c73 #dfc3aa",
+   "narration": "He slides the tokens through, a hand over cash, and",
+   "expression": "smug/side-eye",
+   "sfx": [],
+   "video": "Window"
+  }
+ ]
+}

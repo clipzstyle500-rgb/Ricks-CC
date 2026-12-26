@@ -1,0 +1,40 @@
+{
+ "name": "palanquin",
+ "videos": [
+  "Cart"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 4,
+   "start_s": 3.2,
+   "dur_s": 1.6,
+   "on_screen": "general (samurai helmet) on palanquin under parasol; army rows",
+   "setting": "road through valley",
+   "light": "bright day",
+   "props": [
+    "parasol",
+    "palanquin",
+    "banners"
+   ],
+   "effects": [
+    "dust haze"
+   ],
+   "foreground": "soldier close",
+   "camera": "push-in 16%, pan right",
+   "colours": "#7d7b4b #776f46 #7199d9",
+   "narration": "hill, an army is marching straight",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 3.63,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Cart"
+  }
+ ]
+}

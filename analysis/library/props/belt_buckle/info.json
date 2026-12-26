@@ -1,0 +1,29 @@
+{
+ "name": "belt buckle",
+ "videos": [
+  "Second Draw"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 6,
+   "start_s": 8.43,
+   "dur_s": 1.2,
+   "on_screen": "cowboy waist with holster",
+   "setting": "street close",
+   "light": "day",
+   "props": [
+    "holster",
+    "belt buckle"
+   ],
+   "effects": [],
+   "foreground": "holster close",
+   "camera": "pull-out 24%, tilt down",
+   "colours": "#5f4b54 #c5a990 #3ba4ce",
+   "narration": "His hands are at his sides,",
+   "expression": "",
+   "sfx": [],
+   "video": "Second Draw"
+  }
+ ]
+}

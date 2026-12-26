@@ -1,0 +1,61 @@
+{
+ "name": "giant flashing arrow sign",
+ "videos": [
+  "Instinct"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 9,
+   "start_s": 12.8,
+   "dur_s": 1.3,
+   "on_screen": "worker in hi-vis and hard hat; man on ladder",
+   "setting": "tree by road",
+   "light": "day",
+   "props": [
+    "giant flashing arrow sign",
+    "control box",
+    "ladder"
+   ],
+   "effects": [
+    "marquee bulbs"
+   ],
+   "foreground": "-",
+   "camera": "pull-out 10%, pan right",
+   "colours": "#867d65 #35372b #35372b",
+   "narration": "nails a giant flashing arrow",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 13.1,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 13.47,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 13.67,
+     "kind": "hit/pop",
+     "sounds_like": "a cartoon boing",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 13.84,
+     "kind": "hit/pop",
+     "sounds_like": "a cartoon boing",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Instinct"
+  }
+ ]
+}

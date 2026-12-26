@@ -1,0 +1,53 @@
+{
+ "n_frames": 343,
+ "targets": {
+  "Brightness L (mean)": [
+   27.28,
+   66.16
+  ],
+  "Contrast (L std)": [
+   15.33,
+   26.75
+  ],
+  "Saturation %": [
+   30.37,
+   64.13
+  ],
+  "Main colour share": [
+   0.39,
+   0.63
+  ],
+  "Black level (L p1)": [
+   1.14,
+   16.32
+  ],
+  "Clipped white %": [
+   0.0,
+   2.66
+  ],
+  "Smooth-gradient pixels": [
+   0.39,
+   0.57
+  ],
+  "Hard-edge pixels": [
+   0.03,
+   0.17
+  ],
+  "Highlight warmth (b of L>75)": [
+   -11.77,
+   26.36
+  ],
+  "Shadow warmth (b of L<25)": [
+   -26.41,
+   8.24
+  ],
+  "Vignette (corner - centre L)": [
+   -36.11,
+   3.42
+  ],
+  "Grain (noise std, flat areas)": [
+   0.5,
+   1.4
+  ]
+ }
+}

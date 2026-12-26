@@ -1,0 +1,151 @@
+{
+ "name": "boxes",
+ "videos": [
+  "Burglar",
+  "Job Japan"
+ ],
+ "n_shots": 4,
+ "uses": [
+  {
+   "shot": 19,
+   "start_s": 43.8,
+   "dur_s": 2.13,
+   "on_screen": "man on sofa",
+   "setting": "living room high wide",
+   "light": "day",
+   "props": [
+    "sofa",
+    "boxes",
+    "potted plant"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 47%, tilt down",
+   "colours": "#dcd4ca #836353 #e19e4b",
+   "narration": "month, the couch is halfway across living room,",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 43.77,
+     "kind": "hit/pop",
+     "sounds_like": "a heartbeat",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 44.03,
+     "kind": "hit/pop",
+     "sounds_like": "a bubble pop",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 44.3,
+     "kind": "hit/pop",
+     "sounds_like": "a bubble pop",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 44.5,
+     "kind": "hit/pop",
+     "sounds_like": "a bubble pop",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 44.72,
+     "kind": "low hit/boom",
+     "sounds_like": "a punch impact",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Burglar"
+  },
+  {
+   "shot": 13,
+   "start_s": 16.2,
+   "dur_s": 1.33,
+   "on_screen": "boss grinning in doorway; worker's head (back)",
+   "setting": "small room",
+   "light": "flat",
+   "props": [
+    "boxes",
+    "desk with tape outline"
+   ],
+   "effects": [],
+   "foreground": "worker head foreground",
+   "camera": "push-in 22%",
+   "colours": "#719d83 #afb7c8 #1e1e30",
+   "narration": "Just sit here until 6, and you're",
+   "expression": "happy/grin",
+   "sfx": [
+    {
+     "t": 16.23,
+     "kind": "hit/pop",
+     "sounds_like": "a short beep",
+     "sure": true,
+     "on_cut": true
+    },
+    {
+     "t": 16.47,
+     "kind": "low hit/boom",
+     "sounds_like": "a deep bass boom impact",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 17.4,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": true
+    }
+   ],
+   "video": "Job Japan"
+  },
+  {
+   "shot": 16,
+   "start_s": 20.13,
+   "dur_s": 1.3,
+   "on_screen": "two workers sunbathing in sunglasses",
+   "setting": "floor top-down",
+   "light": "sunbeam",
+   "props": [
+    "boxes",
+    "cushions"
+   ],
+   "effects": [
+    "sun patch"
+   ],
+   "foreground": "-",
+   "camera": "push-in 22%",
+   "colours": "#6c93cb #587f6b #c7bc9d",
+   "narration": "first, it's paradise.",
+   "expression": "smug/side-eye",
+   "sfx": [],
+   "video": "Job Japan"
+  },
+  {
+   "shot": 26,
+   "start_s": 42.6,
+   "dur_s": 1.83,
+   "on_screen": "worker in doorway",
+   "setting": "small room",
+   "light": "flat",
+   "props": [
+    "desk",
+    "boxes"
+   ],
+   "effects": [],
+   "foreground": "desk close",
+   "camera": "push-in 22%, pan left, tilt up",
+   "colours": "#90b0e4 #9cb8e7 #4669af",
+   "narration": "Then, one Monday, you walk in, and",
+   "expression": "neutral/deadpan",
+   "sfx": [],
+   "video": "Job Japan"
+  }
+ ]
+}

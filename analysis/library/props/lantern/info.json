@@ -1,0 +1,250 @@
+{
+ "name": "lantern",
+ "videos": [
+  "Burglar",
+  "Cart",
+  "Grave Bell",
+  "Roller Coasters",
+  "Storm Oil"
+ ],
+ "n_shots": 7,
+ "uses": [
+  {
+   "shot": 15,
+   "start_s": 34.7,
+   "dur_s": 4.5,
+   "on_screen": "man with bat and headlamp on sofa",
+   "setting": "living room night",
+   "light": "moonlight + lantern",
+   "props": [
+    "baseball bat",
+    "lantern",
+    "slippers"
+   ],
+   "effects": [
+    "headlamp glow"
+   ],
+   "foreground": "-",
+   "camera": "pull-out 54%, pan right, tilt down",
+   "colours": "#2c2e5e #2d2f5f #d8d1d6",
+   "narration": "So the dad camps out on couch with a baseball bat, ready to catch whoever's doing this. He wakes",
+   "expression": "angry/determined",
+   "sfx": [
+    {
+     "t": 36.28,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 38.07,
+     "kind": "hit/pop",
+     "sounds_like": "a short beep",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 38.77,
+     "kind": "hit/pop",
+     "sounds_like": "a cartoon boing",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Burglar"
+  },
+  {
+   "shot": 19,
+   "start_s": 30.23,
+   "dur_s": 3.87,
+   "on_screen": "soldier lying on cart",
+   "setting": "fort night rain",
+   "light": "night + lantern",
+   "props": [
+    "cart",
+    "lantern"
+   ],
+   "effects": [
+    "rain",
+    "lantern glow"
+   ],
+   "foreground": "cart wheel",
+   "camera": "pull-out 11%, pan right",
+   "colours": "#241f32 #282334 #d7c0aa",
+   "narration": "so he throws his coat over the cart and lies on top of it like a human umbrella.",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 30.58,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Cart"
+  },
+  {
+   "shot": 20,
+   "start_s": 34.1,
+   "dur_s": 2.7,
+   "on_screen": "soldier (helmet) and headband soldier",
+   "setting": "fort night rain",
+   "light": "night + lantern",
+   "props": [
+    "cart with arrows",
+    "lantern"
+   ],
+   "effects": [
+    "rain"
+   ],
+   "foreground": "-",
+   "camera": "push-in 19%, pan right",
+   "colours": "#5f576c #36262e #c8ac9d",
+   "narration": "One drop gets in there, and we're all dead. The next",
+   "expression": "",
+   "sfx": [],
+   "video": "Cart"
+  },
+  {
+   "shot": 11,
+   "start_s": 19.0,
+   "dur_s": 3.0,
+   "on_screen": "man (mustache) arguing with woman; kid",
+   "setting": "porch night",
+   "light": "warm lanterns + blue",
+   "props": [
+    "lantern",
+    "shovel"
+   ],
+   "effects": [
+    "sweat drop",
+    "lantern glow"
+   ],
+   "foreground": "woman close",
+   "camera": "push-in 21%",
+   "colours": "#757a93 #753c3e #e0a484",
+   "narration": "going, you go check. No, check! Somebody",
+   "expression": "angry/determined",
+   "sfx": [
+    {
+     "t": 20.27,
+     "kind": "hit/pop",
+     "sounds_like": "a short beep",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 20.94,
+     "kind": "hit/pop",
+     "sounds_like": "a bubble pop",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 21.26,
+     "kind": "hit/pop",
+     "sounds_like": "a bass note",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 21.54,
+     "kind": "hit/pop",
+     "sounds_like": "a bass note",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Grave Bell"
+  },
+  {
+   "shot": 9,
+   "start_s": 21.2,
+   "dur_s": 1.0,
+   "on_screen": "rival laughing with telescope",
+   "setting": "park night",
+   "light": "night blue",
+   "props": [
+    "telescope",
+    "lantern"
+   ],
+   "effects": [
+    "lantern glow",
+    "light ring"
+   ],
+   "foreground": "-",
+   "camera": "push-in 20%",
+   "colours": "#1f2f61 #5d7260 #d2c7c1",
+   "narration": "rival laughs, then",
+   "expression": "happy/grin",
+   "sfx": [],
+   "video": "Roller Coasters"
+  },
+  {
+   "shot": 19,
+   "start_s": 30.8,
+   "dur_s": 0.6,
+   "on_screen": "cook calm",
+   "setting": "ship deck storm",
+   "light": "storm blue",
+   "props": [
+    "life ring",
+    "rope coil",
+    "lantern"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "near still (slow drift)",
+   "colours": "#512e35 #3251da #d4978a",
+   "narration": "to anything bolted",
+   "expression": "neutral/deadpan",
+   "sfx": [],
+   "video": "Storm Oil"
+  },
+  {
+   "shot": 26,
+   "start_s": 42.8,
+   "dur_s": 2.83,
+   "on_screen": "cook stirring",
+   "setting": "ship galley",
+   "light": "warm lantern",
+   "props": [
+    "pot",
+    "bowl",
+    "lantern"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 60%, pan left, tilt up",
+   "colours": "#612917 #b46a46 #edc69d",
+   "narration": "You see, really carried oil just for this.",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 43.02,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 43.37,
+     "kind": "hit/pop",
+     "sounds_like": "a musical note from background music",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 45.35,
+     "kind": "hit/pop",
+     "sounds_like": "a bubble pop",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Storm Oil"
+  }
+ ]
+}

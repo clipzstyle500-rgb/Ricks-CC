@@ -1,0 +1,60 @@
+{
+ "name": "coaster loop with lights",
+ "videos": [
+  "Roller Coasters"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 7,
+   "start_s": 16.1,
+   "dur_s": 3.5,
+   "on_screen": "-",
+   "setting": "park night",
+   "light": "night blue",
+   "props": [
+    "coaster loop with lights"
+   ],
+   "effects": [
+    "light trail streak",
+    "moon glow"
+   ],
+   "foreground": "-",
+   "camera": "push-in 93%, pan right, tilt up",
+   "colours": "#253b79 #2a458f #121929",
+   "narration": "and beats the bottom into a long, lazy curve. Does he know what",
+   "expression": "-",
+   "sfx": [
+    {
+     "t": 16.44,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 16.66,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 16.95,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 17.48,
+     "kind": "hit/pop",
+     "sounds_like": "a phone vibrating",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Roller Coasters"
+  }
+ ]
+}

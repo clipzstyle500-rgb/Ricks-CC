@@ -1,0 +1,42 @@
+{
+ "name": "pizza box",
+ "videos": [
+  "Cashiers"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 11,
+   "start_s": 22.03,
+   "dur_s": 1.07,
+   "on_screen": "Kyle in bed grinning",
+   "setting": "small apartment top-down night",
+   "light": "blue night + warm bulb",
+   "props": [
+    "mattress",
+    "fishbowl",
+    "pizza box",
+    "bucket",
+    "pull-cord bulb"
+   ],
+   "effects": [
+    "bulb glow"
+   ],
+   "foreground": "-",
+   "camera": "pull-out 36%, pan left",
+   "colours": "#3447dc #323ba2 #aa91b3",
+   "narration": "in his head. So, the",
+   "expression": "eyes closed",
+   "sfx": [
+    {
+     "t": 22.99,
+     "kind": "hit/pop",
+     "sounds_like": "a cartoon boing",
+     "sure": false,
+     "on_cut": true
+    }
+   ],
+   "video": "Cashiers"
+  }
+ ]
+}

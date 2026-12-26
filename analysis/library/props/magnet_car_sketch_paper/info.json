@@ -1,0 +1,30 @@
+{
+ "name": "MAGNET CAR! sketch paper",
+ "videos": [
+  "Brain"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 14,
+   "start_s": 36.3,
+   "dur_s": 2.77,
+   "on_screen": "sleeper grin, hand up",
+   "setting": "dark lab room",
+   "light": "bare bulb",
+   "props": [
+    "MAGNET CAR! sketch paper"
+   ],
+   "effects": [
+    "bulb glow"
+   ],
+   "foreground": "-",
+   "camera": "pull-out 13%, tilt up",
+   "colours": "#241c19 #6c574e #e5c7b1",
+   "narration": "you wake up holding the idea instead of balls.",
+   "expression": "happy/grin",
+   "sfx": [],
+   "video": "Brain"
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+shot,start_s,end_s,len_s,voice,picture,camera,face
+1,0.00,1.82,1.82,"If both pilots eat the chicken,","Cockpit, front view. Rio (captain) and co-pilot each take a big bite of chicken at the same time.",push-in,D3 grin -> chewing
+2,1.82,2.98,1.16,nobody lands this plane.,"Outside: plane nose tips down, cockpit window shows both pilots slumped, sweat drops.",whip down,wide eyes
+3,2.98,4.34,1.36,That's why the pilot and the co-pilot,"Cockpit, two-shot: Rio and co-pilot sit side by side, hats on, controls in front.",pull-out,neutral smile
+4,4.34,6.32,1.98,are never allowed to eat the same meal.,"Close: two trays on a counter, a hand slides them apart.",push-in,-
+5,6.32,7.06,0.74,"Same plane,","Wide sky shot, plane flying past the sun (sun glow).",whip left,-
+6,7.06,7.88,0.82,"same kitchen,",Galley: small kitchen with ovens and a cart.,whip left,-
+7,7.88,8.68,0.80,same trays.,"Two identical trays side by side, top view.",push-in,-
+8,8.68,9.96,1.28,But the captain gets the chicken...,"Rio holds the chicken tray, happy.",cut,grin
+9,9.96,11.76,1.80,and the co-pilot gets the pasta.,"Co-pilot holds the pasta tray, twirls fork.",cut,smile
+10,11.76,13.86,2.10,"Sounds like a weird rule, right? Here's the trick.","Rio turns to camera and shrugs (shrug pose), then points up (point pose).",push-in,raised brow
+11,13.86,15.08,1.22,Imagine the chicken was bad.,"Close on chicken: wavy stink lines rising, a fly circles.",push-in,-
+12,15.08,16.18,1.10,"One pilot gets food poisoning,","Rio hunched, hands on belly, sweat drops, face stays white.",shake,teeth / wide eyes
+13,16.18,18.52,2.34,and the plane still has someone healthy to fly it.,"Co-pilot calmly takes the controls and gives thumbs up, plane steady.",pull-out,grin
+14,18.52,20.88,2.36,If they both ate it? Nobody's landing that plane.,"Both pilots slumped, red warning light flashing, plane tilting outside window.",whip down + shake,wide eyes
+15,20.88,23.26,2.38,So most airlines keep the pilots' meals different.,"Flight attendant hands one tray to each pilot, different food on each.",pull-out,smile
+16,23.26,26.04,2.78,Some even make them eat at different times. Just in case.,Co-pilot eats while Rio flies; Rio gives a wink at the end.,push-in,wink

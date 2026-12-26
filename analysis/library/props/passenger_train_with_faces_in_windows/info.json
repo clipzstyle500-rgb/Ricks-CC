@@ -1,0 +1,36 @@
+{
+ "name": "passenger train with faces in windows",
+ "videos": [
+  "Railroads"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 16,
+   "start_s": 28.5,
+   "dur_s": 0.5,
+   "on_screen": "-",
+   "setting": "canyon",
+   "light": "day",
+   "props": [
+    "passenger train with faces in windows"
+   ],
+   "effects": [],
+   "foreground": "trestle",
+   "camera": "push-in 121%",
+   "colours": "#4c2f42 #362d5d #222a7a",
+   "narration": "sound, while his",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 28.57,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Railroads"
+  }
+ ]
+}

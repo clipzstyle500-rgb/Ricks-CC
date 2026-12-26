@@ -1,0 +1,29 @@
+{
+ "name": "clipboard patrol log",
+ "videos": [
+  "Window"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 13,
+   "start_s": 43.53,
+   "dur_s": 1.5,
+   "on_screen": "police officer with patrol log; players queue; old lady sitting",
+   "setting": "alley",
+   "light": "night + purple",
+   "props": [
+    "clipboard patrol log",
+    "bottle"
+   ],
+   "effects": [],
+   "foreground": "clipboard",
+   "camera": "pull-out 6%",
+   "colours": "#1c1d41 #3b356b #6e7ad0",
+   "narration": "and on paper, nobody gambles.",
+   "expression": "neutral/deadpan",
+   "sfx": [],
+   "video": "Window"
+  }
+ ]
+}

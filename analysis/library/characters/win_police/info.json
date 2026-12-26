@@ -1,0 +1,102 @@
+{
+ "id": "win_police",
+ "video": "Window",
+ "role": "police with patrol log",
+ "hair": "blue police cap",
+ "head": "standard",
+ "eyes": "half-lid",
+ "brows": "thick",
+ "mouth": "line",
+ "extras": "clipboard",
+ "dress": "blue uniform",
+ "colours": [
+  "#2a4a9a blue"
+ ],
+ "body": "standard",
+ "expr": [
+  "deadpan"
+ ],
+ "actions": [
+  "holds patrol log"
+ ],
+ "fx": [],
+ "video_title": "The Window That Breaks Japan's Gambling Law",
+ "head_shared": "white ball head, wider than tall (about 1.1:1), thick dark outline (~3.5% of head width), soft lilac shade on the side away from the light, no nose, no ears",
+ "eyes_shared": "two small solid black ovals, set at mid-head, close together; half-lid (flat top line) for deadpan/smug; big white circles with a black dot for shock; upturned arcs for happy; flat lines for closed",
+ "mouth_shared": "small short line by default; smirk = one-side curve; grin = wide white teeth grid with black lines; shock = small black O; anger = teeth grid with brows down",
+ "body_shared": "soft bean/pill torso (narrow at shoulders, wider at hip), clothes painted on the torso, thin black stick arms with an elbow bend, black ball hands, thin black legs, small black oval shoes",
+ "n_shots": 2,
+ "screen_time_s": 4.8,
+ "shots": [
+  {
+   "shot": 5,
+   "start_s": 10.5,
+   "dur_s": 3.33,
+   "on_screen": "guard; player with prize",
+   "setting": "prize hall entrance",
+   "light": "neon night",
+   "props": [
+    "door"
+   ],
+   "effects": [
+    "neon"
+   ],
+   "foreground": "-",
+   "camera": "pan right",
+   "colours": "#27192b #483966 #d9ad85",
+   "narration": "Police stroll right past the door, but nobody ever gets arrested. So,",
+   "expression": "neutral/deadpan",
+   "sfx": []
+  },
+  {
+   "shot": 13,
+   "start_s": 43.53,
+   "dur_s": 1.5,
+   "on_screen": "police officer with patrol log; players queue; old lady sitting",
+   "setting": "alley",
+   "light": "night + purple",
+   "props": [
+    "clipboard patrol log",
+    "bottle"
+   ],
+   "effects": [],
+   "foreground": "clipboard",
+   "camera": "pull-out 6%",
+   "colours": "#1c1d41 #3b356b #6e7ad0",
+   "narration": "and on paper, nobody gambles.",
+   "expression": "neutral/deadpan",
+   "sfx": []
+  }
+ ],
+ "props_seen": [
+  "bottle",
+  "clipboard patrol log",
+  "door"
+ ],
+ "effects_seen": [
+  "neon"
+ ],
+ "camera_moves": [
+  "shot 5: pan right",
+  "shot 13: pull-out 6%"
+ ],
+ "sounds": [],
+ "music": {
+  "present_pct": 100.0,
+  "style": [
+   "tense suspense music",
+   "corporate upbeat background music"
+  ],
+  "mood": [
+   "dreamy music",
+   "tense music"
+  ],
+  "plays": [
+   [
+    0.0,
+    45.0
+   ]
+  ],
+  "stops": []
+ }
+}

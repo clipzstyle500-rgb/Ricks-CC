@@ -1,0 +1,45 @@
+{
+ "name": "rows of arrows in tubes",
+ "videos": [
+  "Cart"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 10,
+   "start_s": 18.1,
+   "dur_s": 1.33,
+   "on_screen": "-",
+   "setting": "cart macro inside",
+   "light": "warm",
+   "props": [
+    "rows of arrows in tubes"
+   ],
+   "effects": [
+    "depth blur"
+   ],
+   "foreground": "arrow tips toward lens",
+   "camera": "pull-out 12%, pan right",
+   "colours": "#88693c #3c2d27 #372a26",
+   "narration": "thin, wrapped in paper, each",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 18.58,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 18.99,
+     "kind": "hit/pop",
+     "sounds_like": "a bubble pop",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Cart"
+  }
+ ]
+}

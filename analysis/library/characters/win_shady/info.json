@@ -1,0 +1,128 @@
+{
+ "id": "win_shady",
+ "video": "Window",
+ "role": "man at tiny prize window",
+ "hair": "black cap",
+ "head": "standard",
+ "eyes": "black sunglasses",
+ "brows": "thick",
+ "mouth": "smirk",
+ "extras": "sunglasses, cap",
+ "dress": "purple jacket",
+ "colours": [
+  "#5a3a9a purple"
+ ],
+ "body": "standard",
+ "expr": [
+  "smug"
+ ],
+ "actions": [
+  "takes prize through tiny window"
+ ],
+ "fx": [
+  "night alley light"
+ ],
+ "video_title": "The Window That Breaks Japan's Gambling Law",
+ "head_shared": "white ball head, wider than tall (about 1.1:1), thick dark outline (~3.5% of head width), soft lilac shade on the side away from the light, no nose, no ears",
+ "eyes_shared": "two small solid black ovals, set at mid-head, close together; half-lid (flat top line) for deadpan/smug; big white circles with a black dot for shock; upturned arcs for happy; flat lines for closed",
+ "mouth_shared": "small short line by default; smirk = one-side curve; grin = wide white teeth grid with black lines; shock = small black O; anger = teeth grid with brows down",
+ "body_shared": "soft bean/pill torso (narrow at shoulders, wider at hip), clothes painted on the torso, thin black stick arms with an elbow bend, black ball hands, thin black legs, small black oval shoes",
+ "n_shots": 2,
+ "screen_time_s": 4.7,
+ "shots": [
+  {
+   "shot": 1,
+   "start_s": 0.0,
+   "dur_s": 1.93,
+   "on_screen": "man in suit with shopkeeper at tiny window",
+   "setting": "back alley night",
+   "light": "night + warm window",
+   "props": [
+    "crates",
+    "bottles"
+   ],
+   "effects": [
+    "window glow"
+   ],
+   "foreground": "-",
+   "camera": "push-in 104%",
+   "colours": "#222248 #836874 #decab7",
+   "narration": "Gambling is illegal in Japan, yet",
+   "expression": "shocked/worried",
+   "sfx": [
+    {
+     "t": 0.29,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 0.72,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 12,
+   "start_s": 40.73,
+   "dur_s": 2.8,
+   "on_screen": "man (sunglasses, cap) at tiny prize-exchange window",
+   "setting": "alley window",
+   "light": "night + warm window",
+   "props": [
+    "window counter",
+    "lucky cat",
+    "OPEN sign"
+   ],
+   "effects": [
+    "window glow"
+   ],
+   "foreground": "man close",
+   "camera": "push-in 30%",
+   "colours": "#1d2545 #9c7c73 #dfc3aa",
+   "narration": "He slides the tokens through, a hand over cash, and",
+   "expression": "smug/side-eye",
+   "sfx": []
+  }
+ ],
+ "props_seen": [
+  "OPEN sign",
+  "bottles",
+  "crates",
+  "lucky cat",
+  "window counter"
+ ],
+ "effects_seen": [
+  "window glow"
+ ],
+ "camera_moves": [
+  "shot 1: push-in 104%",
+  "shot 12: push-in 30%"
+ ],
+ "sounds": [
+  "1@0.29s hit/pop (a notification chime)",
+  "1@0.72s hit/pop (a notification chime)"
+ ],
+ "music": {
+  "present_pct": 100.0,
+  "style": [
+   "tense suspense music",
+   "corporate upbeat background music"
+  ],
+  "mood": [
+   "dreamy music",
+   "tense music"
+  ],
+  "plays": [
+   [
+    0.0,
+    45.0
+   ]
+  ],
+  "stops": []
+ }
+}

@@ -1,0 +1,299 @@
+{
+ "id": "rail_engineer",
+ "video": "Railroads",
+ "role": "railway engineer (lead)",
+ "hair": "brown side hair under striped engineer cap",
+ "head": "standard",
+ "eyes": "half-lid, wide circles when shocked, sleepy",
+ "brows": "thick",
+ "mouth": "line, grin",
+ "extras": "blue/white striped cap, red neckerchief",
+ "dress": "teal vest with pockets + suspenders, white shirt",
+ "colours": [
+  "#2a8a8a teal",
+  "#3a4a7a cap stripe",
+  "#c82a2a neckerchief"
+ ],
+ "body": "standard",
+ "expr": [
+  "deadpan",
+  "grin wide eyes",
+  "sleepy",
+  "shock"
+ ],
+ "actions": [
+  "crouches on track",
+  "shakes hands",
+  "holds coin",
+  "sits on beam"
+ ],
+ "fx": [
+  "train smoke",
+  "explosion"
+ ],
+ "video_title": "Why Perfect Railroads Don't Work",
+ "head_shared": "white ball head, wider than tall (about 1.1:1), thick dark outline (~3.5% of head width), soft lilac shade on the side away from the light, no nose, no ears",
+ "eyes_shared": "two small solid black ovals, set at mid-head, close together; half-lid (flat top line) for deadpan/smug; big white circles with a black dot for shock; upturned arcs for happy; flat lines for closed",
+ "mouth_shared": "small short line by default; smirk = one-side curve; grin = wide white teeth grid with black lines; shock = small black O; anger = teeth grid with brows down",
+ "body_shared": "soft bean/pill torso (narrow at shoulders, wider at hip), clothes painted on the torso, thin black stick arms with an elbow bend, black ball hands, thin black legs, small black oval shoes",
+ "n_shots": 9,
+ "screen_time_s": 17.8,
+ "shots": [
+  {
+   "shot": 1,
+   "start_s": 0.0,
+   "dur_s": 2.3,
+   "on_screen": "railway worker (cap) on track; train coming",
+   "setting": "desert canyon railway",
+   "light": "warm desert",
+   "props": [
+    "steam train"
+   ],
+   "effects": [
+    "headlight glow",
+    "smoke"
+   ],
+   "foreground": "-",
+   "camera": "push-in 101%, pan right",
+   "colours": "#3c1f34 #302139 #9e949b",
+   "narration": "He sawed gaps into a railroad every 39",
+   "expression": "smug/side-eye",
+   "sfx": [
+    {
+     "t": 0.31,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 0.83,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 1.02,
+     "kind": "whoosh/riser",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 2,
+   "start_s": 2.3,
+   "dur_s": 1.2,
+   "on_screen": "worker on track",
+   "setting": "canyon railway",
+   "light": "warm",
+   "props": [],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 9%",
+   "colours": "#84a0d7 #704451 #d7663d",
+   "narration": "39 feet. You",
+   "expression": "neutral/deadpan",
+   "sfx": []
+  },
+  {
+   "shot": 7,
+   "start_s": 11.7,
+   "dur_s": 1.9,
+   "on_screen": "workers sitting on beam; engineer (striped cap)",
+   "setting": "canyon edge",
+   "light": "warm",
+   "props": [
+    "beam"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 7%",
+   "colours": "#ad4d51 #598cd7 #2d2d83",
+   "narration": "He's the youngest engineer on job, and when",
+   "expression": "happy/grin",
+   "sfx": []
+  },
+  {
+   "shot": 12,
+   "start_s": 18.8,
+   "dur_s": 2.5,
+   "on_screen": "engineer shaking hands with purple boss",
+   "setting": "railway",
+   "light": "day",
+   "props": [],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 6%, pan right, tilt up",
+   "colours": "#b8c3e2 #6e5c74 #3e2e3c",
+   "narration": "my railroad! But he won't close a single one.",
+   "expression": "neutral/deadpan",
+   "sfx": []
+  },
+  {
+   "shot": 20,
+   "start_s": 36.6,
+   "dur_s": 1.63,
+   "on_screen": "engineer with coin",
+   "setting": "railway",
+   "light": "hot orange",
+   "props": [
+    "coin",
+    "flag",
+    "sign"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 24%, pan right",
+   "colours": "#b1361b #b19386 #a78f88",
+   "narration": "summer comes, and something weird happens.",
+   "expression": "neutral/deadpan",
+   "sfx": []
+  },
+  {
+   "shot": 22,
+   "start_s": 44.2,
+   "dur_s": 3.8,
+   "on_screen": "engineer sleepy and boss smug",
+   "setting": "railway",
+   "light": "hot orange",
+   "props": [
+    "cane",
+    "thermometer box"
+   ],
+   "effects": [
+    "glowing hot rail"
+   ],
+   "foreground": "rail close",
+   "camera": "pull-out 54%, tilt down",
+   "colours": "#c96231 #d2baaf #ede6e7",
+   "narration": "his boss is thrilled. See? Even your gaps know you were wrong. Meanwhile,",
+   "expression": "eyes closed",
+   "sfx": [
+    {
+     "t": 46.63,
+     "kind": "hit/pop",
+     "sounds_like": "a sparkle chime",
+     "sure": false,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 26,
+   "start_s": 54.5,
+   "dur_s": 2.13,
+   "on_screen": "engineer grinning wide-eyed",
+   "setting": "railway",
+   "light": "warm",
+   "props": [
+    "rail gap"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 43%, pan right, tilt up",
+   "colours": "#d3ae9a #da692c #554443",
+   "narration": "the hottest day anyone can remember, his",
+   "expression": "happy/grin",
+   "sfx": []
+  },
+  {
+   "shot": 28,
+   "start_s": 57.7,
+   "dur_s": 1.7,
+   "on_screen": "engineer smiling small",
+   "setting": "railway",
+   "light": "day",
+   "props": [],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 17%, tilt down",
+   "colours": "#ca8a6f #658ed6 #6c3240",
+   "narration": "close. Rail touching rail.",
+   "expression": "neutral/deadpan",
+   "sfx": []
+  },
+  {
+   "shot": 31,
+   "start_s": 64.53,
+   "dur_s": 0.63,
+   "on_screen": "boss shocked; engineer",
+   "setting": "trestle",
+   "light": "golden",
+   "props": [],
+   "effects": [
+    "explosion",
+    "flying hat"
+   ],
+   "foreground": "-",
+   "camera": "pull-out 52%, tilt up",
+   "colours": "#869cdf #5d83e1 #6a4e5a",
+   "narration": "onto it.",
+   "expression": "shocked/worried",
+   "sfx": [
+    {
+     "t": 64.59,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": true,
+     "on_cut": false
+    }
+   ]
+  }
+ ],
+ "props_seen": [
+  "beam",
+  "cane",
+  "coin",
+  "flag",
+  "rail gap",
+  "sign",
+  "steam train",
+  "thermometer box"
+ ],
+ "effects_seen": [
+  "explosion",
+  "flying hat",
+  "glowing hot rail",
+  "headlight glow",
+  "smoke"
+ ],
+ "camera_moves": [
+  "shot 1: push-in 101%, pan right",
+  "shot 2: push-in 9%",
+  "shot 7: push-in 7%",
+  "shot 12: push-in 6%, pan right, tilt up",
+  "shot 20: pull-out 24%, pan right",
+  "shot 22: pull-out 54%, tilt down",
+  "shot 26: push-in 43%, pan right, tilt up",
+  "shot 28: pull-out 17%, tilt down",
+  "shot 31: pull-out 52%, tilt up"
+ ],
+ "sounds": [
+  "1@0.31s hit/pop (a video game coin sound)",
+  "1@0.83s hit/pop (a notification chime)",
+  "1@1.02s whoosh/riser (a notification chime)",
+  "22@46.63s hit/pop (a sparkle chime)",
+  "31@64.59s hit/pop (a video game coin sound)"
+ ],
+ "music": {
+  "present_pct": 100.0,
+  "style": [
+   "tense suspense music",
+   "corporate upbeat background music"
+  ],
+  "mood": [
+   "tense music",
+   "dreamy music"
+  ],
+  "plays": [
+   [
+    0.0,
+    65.0
+   ]
+  ],
+  "stops": []
+ }
+}

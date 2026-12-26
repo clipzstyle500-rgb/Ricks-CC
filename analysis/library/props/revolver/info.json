@@ -1,0 +1,86 @@
+{
+ "name": "revolver",
+ "videos": [
+  "Second Draw"
+ ],
+ "n_shots": 3,
+ "uses": [
+  {
+   "shot": 1,
+   "start_s": 0.0,
+   "dur_s": 0.93,
+   "on_screen": "gunslinger (black hat, red shirt) aiming revolver",
+   "setting": "western street",
+   "light": "bright day",
+   "props": [
+    "revolver"
+   ],
+   "effects": [],
+   "foreground": "gun close",
+   "camera": "push-in 7%",
+   "colours": "#ab9081 #69b2f9 #483a49",
+   "narration": "The fastest gun in",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 0.7,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": false,
+     "on_cut": true
+    }
+   ],
+   "video": "Second Draw"
+  },
+  {
+   "shot": 5,
+   "start_s": 4.33,
+   "dur_s": 4.1,
+   "on_screen": "gunslinger sweating; man far",
+   "setting": "street",
+   "light": "day",
+   "props": [
+    "revolver"
+   ],
+   "effects": [
+    "sweat drop"
+   ],
+   "foreground": "-",
+   "camera": "pull-out 65%, pan left",
+   "colours": "#4fa7fb #ccaf96 #5b4957",
+   "narration": "standing in the street at noon, staring down a guy everyone calls slow Eddie. His",
+   "expression": "",
+   "sfx": [],
+   "video": "Second Draw"
+  },
+  {
+   "shot": 11,
+   "start_s": 19.8,
+   "dur_s": 1.23,
+   "on_screen": "gunslinger face in sand, face imprint",
+   "setting": "street top-down",
+   "light": "day",
+   "props": [
+    "revolver"
+   ],
+   "effects": [
+    "dust"
+   ],
+   "foreground": "-",
+   "camera": "push-in 9%, pan left, tilt up",
+   "colours": "#c39e7f #593445 #3b2d40",
+   "narration": "How is that possible? Eddie",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 20.38,
+     "kind": "hit/pop",
+     "sounds_like": "a short beep",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Second Draw"
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "name": "plates with balls",
+ "videos": [
+  "Brain"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 13,
+   "start_s": 31.5,
+   "dur_s": 4.8,
+   "on_screen": "sleeper on chair",
+   "setting": "corridor to DEEP SLEEP door",
+   "light": "warm interior",
+   "props": [
+    "plates with balls",
+    "red carpet"
+   ],
+   "effects": [
+    "dark vignette"
+   ],
+   "foreground": "-",
+   "camera": "push-in 24%, pan left",
+   "colours": "#191214 #402226 #e3dcdb",
+   "narration": "you sink right past it and forget everything, but the crash yanks out in middle of it, so",
+   "expression": "eyes closed",
+   "sfx": [
+    {
+     "t": 33.91,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 34.3,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 35.23,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Brain"
+  }
+ ]
+}

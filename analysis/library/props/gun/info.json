@@ -1,0 +1,31 @@
+{
+ "name": "gun",
+ "videos": [
+  "Second Draw"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 8,
+   "start_s": 14.5,
+   "dur_s": 0.5,
+   "on_screen": "gunslinger's hand drawing",
+   "setting": "street",
+   "light": "day",
+   "props": [
+    "holster",
+    "gun"
+   ],
+   "effects": [
+    "flame streaks"
+   ],
+   "foreground": "hand close",
+   "camera": "near still (slow drift)",
+   "colours": "#bea991 #473740 #e64741",
+   "narration": "gun faster than",
+   "expression": "",
+   "sfx": [],
+   "video": "Second Draw"
+  }
+ ]
+}

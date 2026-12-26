@@ -1,0 +1,14 @@
+{
+ "type": "half_lid",
+ "category": "eyes",
+ "look": "Deadpan half-lid. The top half is covered by a flat lid line. The default face.",
+ "refs": [
+  "ref_1_Brain_010.3.jpg",
+  "ref_2_Burglar_011.0.jpg",
+  "ref_3_Draw_005.7.jpg",
+  "ref_4_Pink_009.3.jpg",
+  "ref_5_Oil_017.0.jpg",
+  "ref_6_Rail_019.3.jpg"
+ ],
+ "study_only": true
+}

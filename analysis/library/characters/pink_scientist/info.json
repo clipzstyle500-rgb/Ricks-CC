@@ -1,0 +1,250 @@
+{
+ "id": "pink_scientist",
+ "video": "Pink Prison",
+ "role": "scientist with stopwatch (lead)",
+ "hair": "brown, smooth cap with side fringe",
+ "head": "standard",
+ "eyes": "half-lid, squint",
+ "brows": "thick",
+ "mouth": "line",
+ "extras": "stopwatch, paint swatch",
+ "dress": "white shirt, brown striped tie",
+ "colours": [
+  "#f0f0ec white",
+  "#9a6a30 brown tie"
+ ],
+ "body": "standard",
+ "expr": [
+  "deadpan",
+  "squint",
+  "smug"
+ ],
+ "actions": [
+  "mixes pink paint",
+  "holds up stopwatch",
+  "holds swatch card"
+ ],
+ "fx": [],
+ "video_title": "The Pink Prison Cell Experiment",
+ "head_shared": "white ball head, wider than tall (about 1.1:1), thick dark outline (~3.5% of head width), soft lilac shade on the side away from the light, no nose, no ears",
+ "eyes_shared": "two small solid black ovals, set at mid-head, close together; half-lid (flat top line) for deadpan/smug; big white circles with a black dot for shock; upturned arcs for happy; flat lines for closed",
+ "mouth_shared": "small short line by default; smirk = one-side curve; grin = wide white teeth grid with black lines; shock = small black O; anger = teeth grid with brows down",
+ "body_shared": "soft bean/pill torso (narrow at shoulders, wider at hip), clothes painted on the torso, thin black stick arms with an elbow bend, black ball hands, thin black legs, small black oval shoes",
+ "n_shots": 7,
+ "screen_time_s": 16.0,
+ "shots": [
+  {
+   "shot": 3,
+   "start_s": 3.7,
+   "dur_s": 2.23,
+   "on_screen": "man (tie) mixing paint",
+   "setting": "paint shop",
+   "light": "daylight",
+   "props": [
+    "paint cans",
+    "shelves",
+    "table"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 214%",
+   "colours": "#82827c #474f55 #e0dfdb",
+   "narration": "scientist mixes exactly one pint of red into",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 4.02,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 6,
+   "start_s": 9.9,
+   "dur_s": 1.43,
+   "on_screen": "man (tie) close-up squinting",
+   "setting": "pink cell",
+   "light": "pink",
+   "props": [
+    "paint swatch"
+   ],
+   "effects": [],
+   "foreground": "swatch",
+   "camera": "push-in 48%",
+   "colours": "#d73b93 #e4c9d6 #41202b",
+   "narration": "coat was the wrong shade. The guards",
+   "expression": "eyes closed",
+   "sfx": []
+  },
+  {
+   "shot": 9,
+   "start_s": 15.1,
+   "dur_s": 4.03,
+   "on_screen": "man with stopwatch; prisoner (red hair)",
+   "setting": "cell block",
+   "light": "cool",
+   "props": [
+    "stopwatch"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 40%",
+   "colours": "#c3bfc4 #5a7b92 #34475c",
+   "narration": "them one strange rule. Every prisoner who goes in comes out after exactly",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 18.04,
+     "kind": "click/tick",
+     "sounds_like": "a video game coin sound",
+     "sure": true,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 10,
+   "start_s": 19.13,
+   "dur_s": 1.27,
+   "on_screen": "man's head",
+   "setting": "cell block close",
+   "light": "cool",
+   "props": [
+    "stopwatch"
+   ],
+   "effects": [],
+   "foreground": "head close",
+   "camera": "push-in 224%, pan left, tilt down",
+   "colours": "#48647a #68b0cc #2f2f3f",
+   "narration": "exactly 15 minutes, and he",
+   "expression": "neutral/deadpan",
+   "sfx": []
+  },
+  {
+   "shot": 11,
+   "start_s": 20.4,
+   "dur_s": 1.6,
+   "on_screen": "man with stopwatch",
+   "setting": "cell block",
+   "light": "cool",
+   "props": [
+    "stopwatch"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 24%",
+   "colours": "#2f465e #bccbd2 #5b7e94",
+   "narration": "he waits at the door with a stopwatch.",
+   "expression": "smug/side-eye",
+   "sfx": []
+  },
+  {
+   "shot": 15,
+   "start_s": 28.7,
+   "dur_s": 1.8,
+   "on_screen": "scientist with stopwatch; calm prisoner",
+   "setting": "cell block",
+   "light": "cool",
+   "props": [
+    "stopwatch"
+   ],
+   "effects": [
+    "cracks"
+   ],
+   "foreground": "-",
+   "camera": "pull-out 14%",
+   "colours": "#c2c5c6 #5c788e #32465d",
+   "narration": "when they pull him out 15 minutes later,",
+   "expression": "neutral/deadpan",
+   "sfx": []
+  },
+  {
+   "shot": 23,
+   "start_s": 51.5,
+   "dur_s": 3.63,
+   "on_screen": "guard and scientist; prisoner breaking out",
+   "setting": "cell block",
+   "light": "cool + pink glow",
+   "props": [],
+   "effects": [
+    "debris"
+   ],
+   "foreground": "-",
+   "camera": "pull-out 43%",
+   "colours": "#475372 #8b8baa #e2afcc",
+   "narration": "bench out of the floor. You see, scientist swore this pink drained",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 51.51,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": true
+    },
+    {
+     "t": 51.84,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 52.22,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    }
+   ]
+  }
+ ],
+ "props_seen": [
+  "paint cans",
+  "paint swatch",
+  "shelves",
+  "stopwatch",
+  "table"
+ ],
+ "effects_seen": [
+  "cracks",
+  "debris"
+ ],
+ "camera_moves": [
+  "shot 3: push-in 214%",
+  "shot 6: push-in 48%",
+  "shot 9: push-in 40%",
+  "shot 10: push-in 224%, pan left, tilt down",
+  "shot 11: push-in 24%",
+  "shot 15: pull-out 14%",
+  "shot 23: pull-out 43%"
+ ],
+ "sounds": [
+  "3@4.02s hit/pop (a notification chime)",
+  "9@18.04s click/tick (a video game coin sound)",
+  "23@51.51s hit/pop (a notification chime)",
+  "23@51.84s hit/pop (a video game coin sound)",
+  "23@52.22s hit/pop (a notification chime)"
+ ],
+ "music": {
+  "present_pct": 100.0,
+  "style": [
+   "tense suspense music",
+   "corporate upbeat background music"
+  ],
+  "mood": [
+   "tense music",
+   "dreamy music"
+  ],
+  "plays": [
+   [
+    0.0,
+    65.0
+   ]
+  ],
+  "stops": []
+ }
+}

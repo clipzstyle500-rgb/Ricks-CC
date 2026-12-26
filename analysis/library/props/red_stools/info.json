@@ -1,0 +1,37 @@
+{
+ "name": "red stools",
+ "videos": [
+  "Window"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 3,
+   "start_s": 4.7,
+   "dur_s": 3.43,
+   "on_screen": "rows of players on stools",
+   "setting": "pachinko hall",
+   "light": "bright interior",
+   "props": [
+    "pachinko machines",
+    "red stools"
+   ],
+   "effects": [],
+   "foreground": "stool close",
+   "camera": "push-in 779%, tilt down",
+   "colours": "#50221f #916c56 #cbbeb1",
+   "narration": "Inside, thousands of machines are flashing and screaming while people",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 6.5,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Window"
+  }
+ ]
+}

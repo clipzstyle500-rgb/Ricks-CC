@@ -1,0 +1,30 @@
+{
+ "name": "book",
+ "videos": [
+  "Grave Bell"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 28,
+   "start_s": 53.9,
+   "dur_s": 1.4,
+   "on_screen": "woman with shovel; crow on post",
+   "setting": "graveyard dawn",
+   "light": "pink dawn",
+   "props": [
+    "bell post",
+    "shovel",
+    "book"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 35%, pan left",
+   "colours": "#e4b2bd #687ff2 #87564f",
+   "narration": "You see, with him in the ground,",
+   "expression": "neutral/deadpan",
+   "sfx": [],
+   "video": "Grave Bell"
+  }
+ ]
+}

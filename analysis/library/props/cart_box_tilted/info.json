@@ -1,0 +1,72 @@
+{
+ "name": "cart box tilted",
+ "videos": [
+  "Cart"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 9,
+   "start_s": 14.3,
+   "dur_s": 3.8,
+   "on_screen": "soldier behind cart",
+   "setting": "cart close",
+   "light": "day",
+   "props": [
+    "cart box tilted",
+    "arrows"
+   ],
+   "effects": [],
+   "foreground": "cart close to lens",
+   "camera": "push-in 274%, pan right, tilt down",
+   "colours": "#262f28 #392e27 #9b805b",
+   "narration": "bolts the wood onto a cart, and into every hole goes something long thin,",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 14.28,
+     "kind": "hit/pop",
+     "sounds_like": "a cartoon boing",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 14.62,
+     "kind": "hit/pop",
+     "sounds_like": "a bubble pop",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 14.84,
+     "kind": "hit/pop",
+     "sounds_like": "a bass note",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 15.21,
+     "kind": "hit/pop",
+     "sounds_like": "a bass note",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 16.44,
+     "kind": "hit/pop",
+     "sounds_like": "a cinematic hit",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 17.87,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Cart"
+  }
+ ]
+}

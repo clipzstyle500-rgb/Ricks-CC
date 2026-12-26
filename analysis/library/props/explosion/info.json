@@ -1,0 +1,60 @@
+{
+ "name": "explosion",
+ "videos": [
+  "Cart"
+ ],
+ "n_shots": 2,
+ "uses": [
+  {
+   "shot": 37,
+   "start_s": 64.33,
+   "dur_s": 0.5,
+   "on_screen": "-",
+   "setting": "field",
+   "light": "day",
+   "props": [
+    "explosion"
+   ],
+   "effects": [
+    "big fireball"
+   ],
+   "foreground": "rampart railing",
+   "camera": "pull-out 31%, tilt down",
+   "colours": "#3c4f49 #3c4d4c #cead8a",
+   "narration": "that tight,",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 64.52,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Cart"
+  },
+  {
+   "shot": 38,
+   "start_s": 64.83,
+   "dur_s": 0.57,
+   "on_screen": "-",
+   "setting": "rampart view",
+   "light": "day",
+   "props": [
+    "explosion"
+   ],
+   "effects": [
+    "fireball",
+    "sun flare"
+   ],
+   "foreground": "railing",
+   "camera": "pull-out 21%",
+   "colours": "#8c8095 #3a4f60 #675545",
+   "narration": "tight, not a",
+   "expression": "",
+   "sfx": [],
+   "video": "Cart"
+  }
+ ]
+}

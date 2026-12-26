@@ -1,0 +1,140 @@
+{
+ "name": "floor lamp",
+ "videos": [
+  "Burglar"
+ ],
+ "n_shots": 3,
+ "uses": [
+  {
+   "shot": 3,
+   "start_s": 2.7,
+   "dur_s": 1.93,
+   "on_screen": "burglar lifting armchair",
+   "setting": "living room",
+   "light": "warm lamp + blue night",
+   "props": [
+    "orange armchair",
+    "floor lamp"
+   ],
+   "effects": [
+    "headlamp glow"
+   ],
+   "foreground": "-",
+   "camera": "push-in 44%, tilt up",
+   "colours": "#4952ba #181f58 #c87f64",
+   "narration": "moved every single thing one inch",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 3.03,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 3.33,
+     "kind": "hit/pop",
+     "sounds_like": "a bubble pop",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 3.82,
+     "kind": "hit/pop",
+     "sounds_like": "a cinematic hit",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Burglar"
+  },
+  {
+   "shot": 10,
+   "start_s": 23.4,
+   "dur_s": 2.3,
+   "on_screen": "woman (pink) with broom; man",
+   "setting": "living room",
+   "light": "warm evening",
+   "props": [
+    "broom",
+    "sofa",
+    "floor lamp",
+    "chair"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "near still (slow drift)",
+   "colours": "#e0af8b #232659 #626dbd",
+   "narration": "start locking every door and window at night, but",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 23.94,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 24.27,
+     "kind": "low hit/boom",
+     "sounds_like": "a bubble pop",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 24.67,
+     "kind": "hit/pop",
+     "sounds_like": "a bubble pop",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 25.26,
+     "kind": "hit/pop",
+     "sounds_like": "a bubble pop",
+     "sure": true,
+     "on_cut": true
+    }
+   ],
+   "video": "Burglar"
+  },
+  {
+   "shot": 20,
+   "start_s": 45.93,
+   "dur_s": 2.27,
+   "on_screen": "man holding moving box; woman by boxes",
+   "setting": "living room high",
+   "light": "day",
+   "props": [
+    "moving boxes",
+    "bookshelf",
+    "floor lamp"
+   ],
+   "effects": [],
+   "foreground": "man's head close",
+   "camera": "pan left, tilt down",
+   "colours": "#d6ccd8 #dfa65e #765f59",
+   "narration": "room, and the family can't take it anymore. They sell",
+   "expression": "shocked/worried",
+   "sfx": [
+    {
+     "t": 47.31,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 47.7,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Burglar"
+  }
+ ]
+}

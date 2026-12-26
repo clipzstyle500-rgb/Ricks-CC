@@ -1,0 +1,10 @@
+{
+ "type": "trucker",
+ "category": "hats",
+ "look": "White and red trucker cap.",
+ "refs": [
+  "ref_1_Instinct_000.0.jpg",
+  "ref_2_Instinct_034.7.jpg"
+ ],
+ "study_only": true
+}

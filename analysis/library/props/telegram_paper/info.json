@@ -1,0 +1,31 @@
+{
+ "name": "telegram paper",
+ "videos": [
+  "Second Draw"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 24,
+   "start_s": 47.43,
+   "dur_s": 1.07,
+   "on_screen": "operator smug tapping",
+   "setting": "telegraph office",
+   "light": "warm",
+   "props": [
+    "telegraph key",
+    "telegram paper"
+   ],
+   "effects": [
+    "spark from key"
+   ],
+   "foreground": "desk close",
+   "camera": "push-in 6%",
+   "colours": "#343234 #8e675e #cdc6c2",
+   "narration": "exact moment to draw, and",
+   "expression": "",
+   "sfx": [],
+   "video": "Second Draw"
+  }
+ ]
+}

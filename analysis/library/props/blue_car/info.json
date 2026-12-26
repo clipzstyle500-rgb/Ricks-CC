@@ -1,0 +1,41 @@
+{
+ "name": "blue car",
+ "videos": [
+  "Instinct"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 12,
+   "start_s": 15.6,
+   "dur_s": 1.7,
+   "on_screen": "worker tiny",
+   "setting": "tree by road",
+   "light": "day",
+   "props": [
+    "arrow sign",
+    "crashing yellow car",
+    "blue car"
+   ],
+   "effects": [
+    "sparks",
+    "motion"
+   ],
+   "foreground": "blue car foreground",
+   "camera": "pull-out 37%, pan left, tilt up",
+   "colours": "#24221f #4f443b #ac7f5c",
+   "narration": "it. Yet the crashes double. The tow",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 17.06,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Instinct"
+  }
+ ]
+}

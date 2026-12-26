@@ -1,0 +1,10 @@
+{
+ "type": "police_peaked",
+ "category": "hats",
+ "look": "Navy peaked cap with a gold star.",
+ "refs": [
+  "ref_1_Burglar_017.7.jpg",
+  "ref_2_Pink_013.0.jpg"
+ ],
+ "study_only": true
+}

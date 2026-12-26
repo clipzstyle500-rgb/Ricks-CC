@@ -1,0 +1,74 @@
+{
+ "name": "computer",
+ "videos": [
+  "Cashiers"
+ ],
+ "n_shots": 2,
+ "uses": [
+  {
+   "shot": 15,
+   "start_s": 25.63,
+   "dur_s": 2.37,
+   "on_screen": "clerk woman (curly hair, glasses) behind glass",
+   "setting": "lottery office",
+   "light": "cool office",
+   "props": [
+    "computer",
+    "form clipboard",
+    "bell",
+    "employee photos"
+   ],
+   "effects": [],
+   "foreground": "Kyle's head (back) foreground",
+   "camera": "push-in 48%",
+   "colours": "#79b6cb #114f7a #7f5b2c",
+   "narration": "office, slides the ticket under glass, and lady at",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 26.59,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 27.81,
+     "kind": "hit/pop",
+     "sounds_like": "a short beep",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Cashiers"
+  },
+  {
+   "shot": 16,
+   "start_s": 28.0,
+   "dur_s": 4.6,
+   "on_screen": "clerk woman cheering",
+   "setting": "lottery office close",
+   "light": "cool",
+   "props": [
+    "form",
+    "computer"
+   ],
+   "effects": [],
+   "foreground": "form foreground",
+   "camera": "push-in 49%",
+   "colours": "#47adc6 #cccdcd #5d5048",
+   "narration": "at the counter smiles and says, wow, just wait right here. So,",
+   "expression": "happy/grin",
+   "sfx": [
+    {
+     "t": 30.22,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Cashiers"
+  }
+ ]
+}

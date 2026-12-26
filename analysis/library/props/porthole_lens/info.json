@@ -1,0 +1,57 @@
+{
+ "name": "porthole/lens",
+ "videos": [
+  "Storm Oil"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 5,
+   "start_s": 6.0,
+   "dur_s": 4.3,
+   "on_screen": "captain (bicorne) and cook",
+   "setting": "ship deck",
+   "light": "day",
+   "props": [
+    "porthole/lens"
+   ],
+   "effects": [],
+   "foreground": "porthole close",
+   "camera": "push-in 40%, pan left",
+   "colours": "#422926 #b39b6f #ddecf1",
+   "narration": "grabs him by the collar and goes, We're about to get boarded, you're making soup? But he doesn't",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 6.22,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 7.56,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 9.08,
+     "kind": "hit/pop",
+     "sounds_like": "a digital glitch",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 9.81,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Storm Oil"
+  }
+ ]
+}

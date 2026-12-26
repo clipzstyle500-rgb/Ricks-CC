@@ -1,0 +1,32 @@
+{
+ "name": "red palanquin",
+ "videos": [
+  "Cart"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 5,
+   "start_s": 4.8,
+   "dur_s": 1.2,
+   "on_screen": "general on palanquin, soldiers",
+   "setting": "road to fort",
+   "light": "day",
+   "props": [
+    "parasol",
+    "red palanquin",
+    "swords"
+   ],
+   "effects": [
+    "smoke cloud"
+   ],
+   "foreground": "-",
+   "camera": "push-in 6%",
+   "colours": "#696d46 #b8bfc0 #427ed6",
+   "narration": "straight for his fort, and while everyone",
+   "expression": "",
+   "sfx": [],
+   "video": "Cart"
+  }
+ ]
+}

@@ -1,0 +1,517 @@
+{
+ "rain": [
+  "Cart #19",
+  "Cart #20",
+  "Instinct #26",
+  "Instinct #27",
+  "Instinct #28",
+  "Instinct #31",
+  "Instinct #32",
+  "Storm Oil #16",
+  "Storm Oil #17",
+  "Storm Oil #18",
+  "Storm Oil #22",
+  "Storm Oil #23",
+  "Storm Oil #24",
+  "Storm Oil #25",
+  "Storm Oil #30",
+  "Storm Oil #31"
+ ],
+ "depth blur": [
+  "Brain #4",
+  "Brain #5",
+  "Burglar #4",
+  "Burglar #25",
+  "Cart #2",
+  "Cart #10",
+  "Cart #11",
+  "Cashiers #5",
+  "Grave Bell #25",
+  "Job Japan #1",
+  "Job Japan #4",
+  "Second Draw #3"
+ ],
+ "sweat drop": [
+  "Burglar #12",
+  "Cashiers #3",
+  "Grave Bell #11",
+  "Job Japan #3",
+  "Railroads #18",
+  "Second Draw #5",
+  "Second Draw #16"
+ ],
+ "dust": [
+  "Cart #22",
+  "Roller Coasters #23",
+  "Second Draw #9",
+  "Second Draw #10",
+  "Second Draw #11",
+  "Second Draw #13",
+  "Second Draw #14"
+ ],
+ "bulb glow": [
+  "Brain #1",
+  "Brain #2",
+  "Brain #8",
+  "Brain #14",
+  "Cashiers #11"
+ ],
+ "lantern glow": [
+  "Cart #19",
+  "Grave Bell #11",
+  "Grave Bell #13",
+  "Roller Coasters #9",
+  "Storm Oil #25"
+ ],
+ "glow": [
+  "Cart #30",
+  "Cart #31",
+  "Cashiers #10",
+  "Instinct #31",
+  "Railroads #27"
+ ],
+ "smoke": [
+  "Instinct #3",
+  "Instinct #15",
+  "Railroads #1",
+  "Railroads #30",
+  "Second Draw #29"
+ ],
+ "blind stripes": [
+  "Burglar #12",
+  "Cashiers #19",
+  "Cashiers #20",
+  "Cashiers #21"
+ ],
+ "window glow": [
+  "Job Japan #23",
+  "Window #1",
+  "Window #10",
+  "Window #12"
+ ],
+ "oil stream": [
+  "Storm Oil #1",
+  "Storm Oil #7",
+  "Storm Oil #10",
+  "Storm Oil #21"
+ ],
+ "sun flare": [
+  "Cart #22",
+  "Cart #38",
+  "Railroads #10"
+ ],
+ "snow": [
+  "Grave Bell #9",
+  "Grave Bell #12",
+  "Grave Bell #14"
+ ],
+ "marquee bulbs": [
+  "Instinct #9",
+  "Instinct #10",
+  "Instinct #11"
+ ],
+ "motion": [
+  "Instinct #12",
+  "Roller Coasters #23",
+  "Second Draw #4"
+ ],
+ "fog": [
+  "Instinct #27",
+  "Roller Coasters #10",
+  "Storm Oil #24"
+ ],
+ "headlamp glow": [
+  "Burglar #3",
+  "Burglar #15"
+ ],
+ "haze": [
+  "Cart #3",
+  "Instinct #4"
+ ],
+ "speed lines": [
+  "Cart #30",
+  "Cashiers #7"
+ ],
+ "sparks": [
+  "Cart #36",
+  "Instinct #12"
+ ],
+ "neon glow": [
+  "Cashiers #24",
+  "Window #2"
+ ],
+ "snowfall": [
+  "Grave Bell #6",
+  "Grave Bell #10"
+ ],
+ "window light beam": [
+  "Grave Bell #15",
+  "Pink Prison #1"
+ ],
+ "light streak across face": [
+  "Grave Bell #16",
+  "Grave Bell #24"
+ ],
+ "flying debris": [
+  "Instinct #19",
+  "Pink Prison #24"
+ ],
+ "debris": [
+  "Instinct #21",
+  "Pink Prison #23"
+ ],
+ "headlight glow": [
+  "Instinct #27",
+  "Railroads #1"
+ ],
+ "button glow": [
+  "Job Japan #1",
+  "Job Japan #2"
+ ],
+ "sunlight beam": [
+  "Job Japan #11",
+  "Job Japan #15"
+ ],
+ "lamp glow": [
+  "Job Japan #31",
+  "Pink Prison #19"
+ ],
+ "blush": [
+  "Job Japan #33",
+  "Pink Prison #16"
+ ],
+ "string lights": [
+  "Roller Coasters #6",
+  "Roller Coasters #10"
+ ],
+ "flame streaks": [
+  "Second Draw #8",
+  "Second Draw #9"
+ ],
+ "long shadows": [
+  "Second Draw #13",
+  "Second Draw #14"
+ ],
+ "neon": [
+  "Window #5",
+  "Window #11"
+ ],
+ "vignette": [
+  "Brain #1"
+ ],
+ "dark edges": [
+  "Brain #4"
+ ],
+ "x-ray blue glow": [
+  "Brain #6"
+ ],
+ "nerve line": [
+  "Brain #6"
+ ],
+ "glowing yellow signal path": [
+  "Brain #7"
+ ],
+ "warm haze": [
+  "Brain #9"
+ ],
+ "particles": [
+  "Brain #10"
+ ],
+ "glowing wave line": [
+  "Brain #10"
+ ],
+ "water caustics overlay": [
+  "Brain #11"
+ ],
+ "eye glow": [
+  "Brain #11"
+ ],
+ "dark vignette": [
+  "Brain #13"
+ ],
+ "fisheye lens distortion": [
+  "Burglar #9"
+ ],
+ "dark ring": [
+  "Burglar #9"
+ ],
+ "window-blind light stripes": [
+  "Burglar #11"
+ ],
+ "clock glow": [
+  "Burglar #13"
+ ],
+ "sparkles": [
+  "Burglar #13"
+ ],
+ "warm light spill under door": [
+  "Burglar #14"
+ ],
+ "depth blur background": [
+  "Burglar #24"
+ ],
+ "cool tint": [
+  "Burglar #25"
+ ],
+ "clouds": [
+  "Cart #3"
+ ],
+ "dust smoke": [
+  "Cart #3"
+ ],
+ "dust haze": [
+  "Cart #4"
+ ],
+ "smoke cloud": [
+  "Cart #5"
+ ],
+ "red impact burst": [
+  "Cart #15"
+ ],
+ "motion smear": [
+  "Cart #15"
+ ],
+ "rain streaks": [
+  "Cart #18"
+ ],
+ "fog/mist": [
+  "Cart #21"
+ ],
+ "torch fire": [
+  "Cart #23"
+ ],
+ "fuse spark": [
+  "Cart #28"
+ ],
+ "golden glow": [
+  "Cart #29"
+ ],
+ "light rays": [
+  "Cart #29"
+ ],
+ "blast glow": [
+  "Cart #32"
+ ],
+ "white smoke blast": [
+  "Cart #33"
+ ],
+ "white smoke trails": [
+  "Cart #34"
+ ],
+ "smoke trails": [
+  "Cart #35"
+ ],
+ "fire explosions": [
+  "Cart #36"
+ ],
+ "big fireball": [
+  "Cart #37"
+ ],
+ "fireball": [
+  "Cart #38"
+ ],
+ "mushroom cloud": [
+  "Cart #39"
+ ],
+ "sheen on ticket": [
+  "Cashiers #2"
+ ],
+ "radial dark vignette": [
+  "Cashiers #7"
+ ],
+ "dream pink": [
+  "Cashiers #10"
+ ],
+ "window light bloom": [
+  "Cashiers #12"
+ ],
+ "blind light stripes": [
+  "Cashiers #18"
+ ],
+ "frosty breath clouds": [
+  "Grave Bell #6"
+ ],
+ "candle glow": [
+  "Grave Bell #7"
+ ],
+ "frost": [
+  "Grave Bell #9"
+ ],
+ "dirt clods flying": [
+  "Grave Bell #22"
+ ],
+ "dark": [
+  "Grave Bell #23"
+ ],
+ "light streak": [
+  "Grave Bell #25"
+ ],
+ "red eye glow": [
+  "Instinct #19"
+ ],
+ "wood chips": [
+  "Instinct #20"
+ ],
+ "red flash": [
+  "Instinct #20"
+ ],
+ "god rays": [
+  "Instinct #21"
+ ],
+ "tornado clouds": [
+  "Instinct #21"
+ ],
+ "cracked glass": [
+  "Instinct #23"
+ ],
+ "headlights": [
+  "Instinct #26"
+ ],
+ "sign glow": [
+  "Instinct #28"
+ ],
+ "spiral eyes": [
+  "Instinct #30"
+ ],
+ "headlight beam": [
+  "Instinct #32"
+ ],
+ "window sunlight beam": [
+  "Job Japan #8"
+ ],
+ "cobweb": [
+  "Job Japan #9"
+ ],
+ "sun patch": [
+  "Job Japan #16"
+ ],
+ "sunbeam": [
+  "Job Japan #22"
+ ],
+ "floor cracks": [
+  "Pink Prison #14"
+ ],
+ "cracks": [
+  "Pink Prison #15"
+ ],
+ "anchor tattoo": [
+  "Pink Prison #16"
+ ],
+ "microwave glow": [
+  "Pink Prison #20"
+ ],
+ "motion lines": [
+  "Pink Prison #22"
+ ],
+ "shadow": [
+  "Pink Prison #22"
+ ],
+ "pink glow": [
+  "Pink Prison #24"
+ ],
+ "red veins/cracks": [
+  "Pink Prison #26"
+ ],
+ "red eyes": [
+  "Pink Prison #26"
+ ],
+ "vertigo depth": [
+  "Railroads #4"
+ ],
+ "motion blur speed": [
+  "Railroads #5"
+ ],
+ "steam puffs": [
+  "Railroads #11"
+ ],
+ "purple face": [
+  "Railroads #11"
+ ],
+ "heat haze": [
+  "Railroads #21"
+ ],
+ "glowing hot rail": [
+  "Railroads #22"
+ ],
+ "glow on rail": [
+  "Railroads #24"
+ ],
+ "light beam": [
+  "Railroads #27"
+ ],
+ "black smoke": [
+  "Railroads #29"
+ ],
+ "explosion": [
+  "Railroads #31"
+ ],
+ "flying hat": [
+  "Railroads #31"
+ ],
+ "light trail streak": [
+  "Roller Coasters #7"
+ ],
+ "moon glow": [
+  "Roller Coasters #7"
+ ],
+ "light ring": [
+  "Roller Coasters #9"
+ ],
+ "fairy lights": [
+  "Roller Coasters #11"
+ ],
+ "confetti": [
+  "Roller Coasters #12"
+ ],
+ "explosion cloud": [
+  "Roller Coasters #28"
+ ],
+ "bullet trail": [
+  "Second Draw #2"
+ ],
+ "motion blur": [
+  "Second Draw #2"
+ ],
+ "extreme close-up of eye": [
+  "Second Draw #22"
+ ],
+ "spark from key": [
+  "Second Draw #24"
+ ],
+ "moonlight": [
+  "Second Draw #27"
+ ],
+ "splash": [
+  "Storm Oil #2"
+ ],
+ "big waves": [
+  "Storm Oil #16"
+ ],
+ "waves": [
+  "Storm Oil #17"
+ ],
+ "oil slick smoothing sea": [
+  "Storm Oil #22"
+ ],
+ "green light": [
+  "Storm Oil #23"
+ ],
+ "lantern light": [
+  "Storm Oil #24"
+ ],
+ "bubbles": [
+  "Storm Oil #29"
+ ],
+ "ripples": [
+  "Storm Oil #29"
+ ],
+ "searchlight beam": [
+  "Storm Oil #31"
+ ],
+ "reflections": [
+  "Window #2"
+ ],
+ "lanterns": [
+  "Window #11"
+ ]
+}

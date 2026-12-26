@@ -1,0 +1,36 @@
+{
+ "name": "vintage car",
+ "videos": [
+  "Roller Coasters"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 22,
+   "start_s": 43.3,
+   "dur_s": 1.03,
+   "on_screen": "driver in vintage car",
+   "setting": "road",
+   "light": "day",
+   "props": [
+    "vintage car"
+   ],
+   "effects": [],
+   "foreground": "car close",
+   "camera": "push-in 90%, pan left",
+   "colours": "#57745e #3e8dd3 #bbc5bd",
+   "narration": "at 5, but take it",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 43.91,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Roller Coasters"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "name": "track",
+ "videos": [
+  "Roller Coasters"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 8,
+   "start_s": 19.6,
+   "dur_s": 1.6,
+   "on_screen": "engineer with hammer",
+   "setting": "platform night",
+   "light": "night blue",
+   "props": [
+    "hammer",
+    "track"
+   ],
+   "effects": [],
+   "foreground": "track close",
+   "camera": "push-in 47%",
+   "colours": "#344e89 #212234 #bcaca3",
+   "narration": "what he's doing? Not really. His rival",
+   "expression": "smug/side-eye",
+   "sfx": [],
+   "video": "Roller Coasters"
+  }
+ ]
+}

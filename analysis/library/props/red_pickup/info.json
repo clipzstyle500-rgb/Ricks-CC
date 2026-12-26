@@ -1,0 +1,43 @@
+{
+ "name": "red pickup",
+ "videos": [
+  "Cashiers"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 14,
+   "start_s": 24.3,
+   "dur_s": 1.33,
+   "on_screen": "Kyle driving, scared",
+   "setting": "road close",
+   "light": "sunset",
+   "props": [
+    "red pickup"
+   ],
+   "effects": [],
+   "foreground": "truck front close",
+   "camera": "push-in 62%",
+   "colours": "#cbdaea #422e42 #342d40",
+   "narration": "two hours to the lottery office,",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 25.07,
+     "kind": "hit/pop",
+     "sounds_like": "a fast swoosh transition",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 25.39,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Cashiers"
+  }
+ ]
+}

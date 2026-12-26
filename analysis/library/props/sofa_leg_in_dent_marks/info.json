@@ -1,0 +1,28 @@
+{
+ "name": "sofa leg in dent marks",
+ "videos": [
+  "Burglar"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 17,
+   "start_s": 40.1,
+   "dur_s": 1.9,
+   "on_screen": "sofa leg",
+   "setting": "floor macro",
+   "light": "day",
+   "props": [
+    "sofa leg in dent marks"
+   ],
+   "effects": [],
+   "foreground": "sofa leg close",
+   "camera": "push-in 120%, pan left, tilt up",
+   "colours": "#8d2e30 #e3d3c3 #22384c",
+   "narration": "and the couch is one inch to left,",
+   "expression": "neutral/deadpan",
+   "sfx": [],
+   "video": "Burglar"
+  }
+ ]
+}

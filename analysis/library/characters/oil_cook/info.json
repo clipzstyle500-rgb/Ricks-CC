@@ -1,0 +1,438 @@
+{
+ "id": "oil_cook",
+ "video": "Storm Oil",
+ "role": "ship cook (lead)",
+ "hair": "hidden by tall white chef toque",
+ "head": "standard",
+ "eyes": "half-lid calm (always)",
+ "brows": "thick",
+ "mouth": "line",
+ "extras": "chef hat, copper pot of oil",
+ "dress": "white chef coat + apron",
+ "colours": [
+  "#f4f4f0 white",
+  "#c8783a copper pot"
+ ],
+ "body": "standard",
+ "expr": [
+  "calm deadpan",
+  "smug",
+  "eyes closed"
+ ],
+ "actions": [
+  "pours oil over the side",
+  "stirs pot",
+  "stays calm while captain yells"
+ ],
+ "fx": [
+  "oil slick calms waves",
+  "storm rain"
+ ],
+ "video_title": "Why Sailors Carried Storm Oil",
+ "head_shared": "white ball head, wider than tall (about 1.1:1), thick dark outline (~3.5% of head width), soft lilac shade on the side away from the light, no nose, no ears",
+ "eyes_shared": "two small solid black ovals, set at mid-head, close together; half-lid (flat top line) for deadpan/smug; big white circles with a black dot for shock; upturned arcs for happy; flat lines for closed",
+ "mouth_shared": "small short line by default; smirk = one-side curve; grin = wide white teeth grid with black lines; shock = small black O; anger = teeth grid with brows down",
+ "body_shared": "soft bean/pill torso (narrow at shoulders, wider at hip), clothes painted on the torso, thin black stick arms with an elbow bend, black ball hands, thin black legs, small black oval shoes",
+ "n_shots": 13,
+ "screen_time_s": 25.4,
+ "shots": [
+  {
+   "shot": 1,
+   "start_s": 0.0,
+   "dur_s": 1.0,
+   "on_screen": "cook (chef hat) pouring oil from pot",
+   "setting": "ship deck",
+   "light": "day",
+   "props": [
+    "pot of oil"
+   ],
+   "effects": [
+    "oil stream"
+   ],
+   "foreground": "pot close",
+   "camera": "pull-out 33%, pan right, tilt up",
+   "colours": "#984d2b #276be9 #dee7ec",
+   "narration": "He poured cooking oil",
+   "expression": "smug/side-eye",
+   "sfx": [
+    {
+     "t": 0.19,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 5,
+   "start_s": 6.0,
+   "dur_s": 4.3,
+   "on_screen": "captain (bicorne) and cook",
+   "setting": "ship deck",
+   "light": "day",
+   "props": [
+    "porthole/lens"
+   ],
+   "effects": [],
+   "foreground": "porthole close",
+   "camera": "push-in 40%, pan left",
+   "colours": "#422926 #b39b6f #ddecf1",
+   "narration": "grabs him by the collar and goes, We're about to get boarded, you're making soup? But he doesn't",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 6.22,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 7.56,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 9.08,
+     "kind": "hit/pop",
+     "sounds_like": "a digital glitch",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 9.81,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 6,
+   "start_s": 10.3,
+   "dur_s": 1.2,
+   "on_screen": "captain and cook",
+   "setting": "ship deck",
+   "light": "day",
+   "props": [
+    "brass lens"
+   ],
+   "effects": [],
+   "foreground": "lens close",
+   "camera": "push-in 11%, pan left, tilt down",
+   "colours": "#47485f #dbe1e6 #3c3233",
+   "narration": "doesn't even look up. He just points",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 10.52,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 7,
+   "start_s": 11.5,
+   "dur_s": 1.23,
+   "on_screen": "captain and cook pouring oil",
+   "setting": "ship deck high",
+   "light": "stormy grey",
+   "props": [
+    "pot",
+    "mast",
+    "striped sail"
+   ],
+   "effects": [
+    "oil stream"
+   ],
+   "foreground": "-",
+   "camera": "pull-out 60%, pan left, tilt down",
+   "colours": "#24336a #784025 #1b54c7",
+   "narration": "points at the black clouds.",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 12.07,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 12.3,
+     "kind": "hit/pop",
+     "sounds_like": "a short beep",
+     "sure": true,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 8,
+   "start_s": 12.73,
+   "dur_s": 3.77,
+   "on_screen": "captain yelling; cook calm",
+   "setting": "ship deck",
+   "light": "day",
+   "props": [
+    "pot"
+   ],
+   "effects": [],
+   "foreground": "pot close",
+   "camera": "push-in 16%",
+   "colours": "#373b62 #cd6127 #f1f0f3",
+   "narration": "Steer into the storm. The captain yells that they'll never survive it. And",
+   "expression": "angry/determined",
+   "sfx": []
+  },
+  {
+   "shot": 9,
+   "start_s": 16.5,
+   "dur_s": 1.9,
+   "on_screen": "cook pouring",
+   "setting": "ship deck",
+   "light": "day",
+   "props": [
+    "pot of green oil"
+   ],
+   "effects": [],
+   "foreground": "pot close",
+   "camera": "push-in 36%",
+   "colours": "#c8863c #2d312e #c5deee",
+   "narration": "all he gets back is, trust the oil.",
+   "expression": "neutral/deadpan",
+   "sfx": []
+  },
+  {
+   "shot": 10,
+   "start_s": 18.4,
+   "dur_s": 0.43,
+   "on_screen": "cook",
+   "setting": "ship side",
+   "light": "day",
+   "props": [
+    "pot",
+    "life ring"
+   ],
+   "effects": [
+    "oil stream"
+   ],
+   "foreground": "-",
+   "camera": "pull-out 23%, pan left, tilt up",
+   "colours": "#146be0 #0f67e1 #0c67e2",
+   "narration": "oil. But then,",
+   "expression": "smug/side-eye",
+   "sfx": []
+  },
+  {
+   "shot": 12,
+   "start_s": 19.8,
+   "dur_s": 0.8,
+   "on_screen": "cook; grappling hook lands",
+   "setting": "ship deck",
+   "light": "day",
+   "props": [
+    "grappling hook"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 14%, pan right",
+   "colours": "#a1d1f7 #bd8542 #3e4435",
+   "narration": "hook clangs off the",
+   "expression": "neutral/deadpan",
+   "sfx": []
+  },
+  {
+   "shot": 19,
+   "start_s": 30.8,
+   "dur_s": 0.6,
+   "on_screen": "cook calm",
+   "setting": "ship deck storm",
+   "light": "storm blue",
+   "props": [
+    "life ring",
+    "rope coil",
+    "lantern"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "near still (slow drift)",
+   "colours": "#512e35 #3251da #d4978a",
+   "narration": "to anything bolted",
+   "expression": "neutral/deadpan",
+   "sfx": []
+  },
+  {
+   "shot": 20,
+   "start_s": 31.4,
+   "dur_s": 0.9,
+   "on_screen": "cook and sailor (yellow raincoat)",
+   "setting": "ship deck storm",
+   "light": "storm blue",
+   "props": [
+    "life ring"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pan right",
+   "colours": "#5e3129 #2f55d9 #e7e2e1",
+   "narration": "bolted down. But",
+   "expression": "neutral/deadpan",
+   "sfx": []
+  },
+  {
+   "shot": 21,
+   "start_s": 32.3,
+   "dur_s": 2.2,
+   "on_screen": "cook pouring oil",
+   "setting": "ship side storm",
+   "light": "storm",
+   "props": [
+    "pot"
+   ],
+   "effects": [
+    "oil stream"
+   ],
+   "foreground": "pot close",
+   "camera": "pull-out 11%, pan left",
+   "colours": "#361d26 #1d2e98 #dcd0c5",
+   "narration": "he's still pouring. A little at a time.",
+   "expression": "neutral/deadpan",
+   "sfx": []
+  },
+  {
+   "shot": 26,
+   "start_s": 42.8,
+   "dur_s": 2.83,
+   "on_screen": "cook stirring",
+   "setting": "ship galley",
+   "light": "warm lantern",
+   "props": [
+    "pot",
+    "bowl",
+    "lantern"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 60%, pan left, tilt up",
+   "colours": "#612917 #b46a46 #edc69d",
+   "narration": "You see, really carried oil just for this.",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 43.02,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 43.37,
+     "kind": "hit/pop",
+     "sounds_like": "a musical note from background music",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 45.35,
+     "kind": "hit/pop",
+     "sounds_like": "a bubble pop",
+     "sure": true,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 27,
+   "start_s": 45.63,
+   "dur_s": 4.2,
+   "on_screen": "cook smug",
+   "setting": "ship galley",
+   "light": "warm",
+   "props": [
+    "pot",
+    "soup bowl",
+    "STORM OIL tin"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 90%, tilt down",
+   "colours": "#f1be7e #df9f6e #f9f4dd",
+   "narration": "They called it storm oil. Ever blown on a bowl of soup? The broth ripples. But",
+   "expression": "smug/side-eye",
+   "sfx": []
+  }
+ ],
+ "props_seen": [
+  "STORM OIL tin",
+  "bowl",
+  "brass lens",
+  "grappling hook",
+  "lantern",
+  "life ring",
+  "mast",
+  "porthole/lens",
+  "pot",
+  "pot of green oil",
+  "pot of oil",
+  "rope coil",
+  "soup bowl",
+  "striped sail"
+ ],
+ "effects_seen": [
+  "oil stream"
+ ],
+ "camera_moves": [
+  "shot 1: pull-out 33%, pan right, tilt up",
+  "shot 5: push-in 40%, pan left",
+  "shot 6: push-in 11%, pan left, tilt down",
+  "shot 7: pull-out 60%, pan left, tilt down",
+  "shot 8: push-in 16%",
+  "shot 9: push-in 36%",
+  "shot 10: pull-out 23%, pan left, tilt up",
+  "shot 12: push-in 14%, pan right",
+  "shot 19: near still (slow drift)",
+  "shot 20: pan right",
+  "shot 21: pull-out 11%, pan left",
+  "shot 26: pull-out 60%, pan left, tilt up",
+  "shot 27: push-in 90%, tilt down"
+ ],
+ "sounds": [
+  "1@0.19s hit/pop (a notification chime)",
+  "5@6.22s hit/pop (a notification chime)",
+  "5@7.56s hit/pop (a notification chime)",
+  "5@9.08s hit/pop (a digital glitch)",
+  "5@9.81s hit/pop (a notification chime)",
+  "6@10.52s hit/pop (a notification chime)",
+  "7@12.07s hit/pop (a video game coin sound)",
+  "7@12.3s hit/pop (a short beep)",
+  "26@43.02s hit/pop (a notification chime)",
+  "26@43.37s hit/pop (a musical note from background music)",
+  "26@45.35s hit/pop (a bubble pop)"
+ ],
+ "music": {
+  "present_pct": 100.0,
+  "style": [
+   "tense suspense music",
+   "corporate upbeat background music"
+  ],
+  "mood": [
+   "tense music",
+   "dreamy music"
+  ],
+  "plays": [
+   [
+    0.0,
+    64.0
+   ]
+  ],
+  "stops": []
+ }
+}

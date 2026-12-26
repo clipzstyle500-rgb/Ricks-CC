@@ -1,0 +1,9 @@
+Pilots' meal - HOOK version (Rio Narrator, ElevenLabs id G38BsNAqHBFI2rWWNSEl, eleven_v4)
+
+If both pilots eat the chicken, nobody lands this plane. That's why the pilot and the co-pilot are never allowed to eat the same meal.
+Same plane, same kitchen, same trays. But the captain gets the chicken... and the co-pilot gets the pasta. Sounds like a weird rule, right?
+Here's the trick. Imagine the chicken was bad. One pilot gets food poisoning, and the plane still has someone healthy to fly it.
+If they both ate it? Nobody's landing that plane. So most airlines keep the pilots' meals different. Some even make them eat at different times. Just in case.
+
+100 words. Hook = first 10 words in 3.6 s (raw).
+pilots_hook_rio.mp3 = raw ~31 s.  pilots_hook_rio_fast.mp3 = pauses cut + 1.12x + -14 LUFS (use this).

@@ -1,0 +1,37 @@
+{
+ "name": "light bar",
+ "videos": [
+  "Instinct"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 29,
+   "start_s": 51.9,
+   "dur_s": 0.93,
+   "on_screen": "sheriff at wheel",
+   "setting": "in cruiser",
+   "light": "warm dash light",
+   "props": [
+    "air freshener tree",
+    "light bar"
+   ],
+   "effects": [],
+   "foreground": "door close",
+   "camera": "push-in 65%",
+   "colours": "#362f32 #d6b183 #725240",
+   "narration": "every driver's eyes lock",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 52.49,
+     "kind": "click/tick",
+     "sounds_like": "a punch impact",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Instinct"
+  }
+ ]
+}

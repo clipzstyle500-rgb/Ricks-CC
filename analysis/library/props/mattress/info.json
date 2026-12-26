@@ -1,0 +1,64 @@
+{
+ "name": "mattress",
+ "videos": [
+  "Cashiers"
+ ],
+ "n_shots": 2,
+ "uses": [
+  {
+   "shot": 11,
+   "start_s": 22.03,
+   "dur_s": 1.07,
+   "on_screen": "Kyle in bed grinning",
+   "setting": "small apartment top-down night",
+   "light": "blue night + warm bulb",
+   "props": [
+    "mattress",
+    "fishbowl",
+    "pizza box",
+    "bucket",
+    "pull-cord bulb"
+   ],
+   "effects": [
+    "bulb glow"
+   ],
+   "foreground": "-",
+   "camera": "pull-out 36%, pan left",
+   "colours": "#3447dc #323ba2 #aa91b3",
+   "narration": "in his head. So, the",
+   "expression": "eyes closed",
+   "sfx": [
+    {
+     "t": 22.99,
+     "kind": "hit/pop",
+     "sounds_like": "a cartoon boing",
+     "sure": false,
+     "on_cut": true
+    }
+   ],
+   "video": "Cashiers"
+  },
+  {
+   "shot": 12,
+   "start_s": 23.1,
+   "dur_s": 0.63,
+   "on_screen": "Kyle sleeping",
+   "setting": "apartment morning top-down",
+   "light": "pink morning",
+   "props": [
+    "mattress",
+    "sock"
+   ],
+   "effects": [
+    "window light bloom"
+   ],
+   "foreground": "-",
+   "camera": "push-in 83%, pan left, tilt down",
+   "colours": "#9a72b9 #e7ccbd #624155",
+   "narration": "next morning, he",
+   "expression": "happy/grin",
+   "sfx": [],
+   "video": "Cashiers"
+  }
+ ]
+}

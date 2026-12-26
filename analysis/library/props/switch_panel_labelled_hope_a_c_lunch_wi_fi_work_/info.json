@@ -1,0 +1,36 @@
+{
+ "name": "switch panel labelled HOPE / A/C / LUNCH / WI-FI / WORK / FRIENDS",
+ "videos": [
+  "Job Japan"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 35,
+   "start_s": 53.9,
+   "dur_s": 1.4,
+   "on_screen": "boss grinning, opens switch panel",
+   "setting": "corridor",
+   "light": "warm lamp",
+   "props": [
+    "switch panel labelled HOPE / A/C / LUNCH / WI-FI / WORK / FRIENDS"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pan left",
+   "colours": "#d9b89e #dab99e #2b2334",
+   "narration": "making them miserable. So,",
+   "expression": "happy/grin",
+   "sfx": [
+    {
+     "t": 54.24,
+     "kind": "hit/pop",
+     "sounds_like": "silence",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Job Japan"
+  }
+ ]
+}

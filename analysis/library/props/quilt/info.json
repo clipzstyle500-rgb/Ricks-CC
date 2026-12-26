@@ -1,0 +1,52 @@
+{
+ "name": "quilt",
+ "videos": [
+  "Grave Bell"
+ ],
+ "n_shots": 2,
+ "uses": [
+  {
+   "shot": 7,
+   "start_s": 13.3,
+   "dur_s": 2.1,
+   "on_screen": "neighbour in nightcap sitting up in bed",
+   "setting": "attic bedroom night",
+   "light": "warm candle",
+   "props": [
+    "candle",
+    "glass",
+    "quilt"
+   ],
+   "effects": [
+    "candle glow"
+   ],
+   "foreground": "-",
+   "camera": "push-in 81%, pan right",
+   "colours": "#331f31 #a9644a #e0c3b8",
+   "narration": "next door decides it's probably the wind.",
+   "expression": "angry/determined",
+   "sfx": [],
+   "video": "Grave Bell"
+  },
+  {
+   "shot": 8,
+   "start_s": 15.4,
+   "dur_s": 1.33,
+   "on_screen": "neighbour sleeping in bed",
+   "setting": "attic bedroom",
+   "light": "warm + blue window",
+   "props": [
+    "candle",
+    "quilt"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 122%, pan left, tilt down",
+   "colours": "#442a45 #b47349 #2e1e35",
+   "narration": "Then it rings faster,",
+   "expression": "eyes closed",
+   "sfx": [],
+   "video": "Grave Bell"
+  }
+ ]
+}

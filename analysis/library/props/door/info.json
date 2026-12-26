@@ -1,0 +1,58 @@
+{
+ "name": "door",
+ "videos": [
+  "Job Japan",
+  "Window"
+ ],
+ "n_shots": 2,
+ "uses": [
+  {
+   "shot": 29,
+   "start_s": 47.6,
+   "dur_s": 0.93,
+   "on_screen": "worker with boss and colleague at door",
+   "setting": "corridor",
+   "light": "bright",
+   "props": [
+    "door"
+   ],
+   "effects": [],
+   "foreground": "characters close",
+   "camera": "push-in 125%",
+   "colours": "#e3e5ea #134cd5 #38303c",
+   "narration": "and nobody will tell you",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 47.71,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": true,
+     "on_cut": true
+    }
+   ],
+   "video": "Job Japan"
+  },
+  {
+   "shot": 5,
+   "start_s": 10.5,
+   "dur_s": 3.33,
+   "on_screen": "guard; player with prize",
+   "setting": "prize hall entrance",
+   "light": "neon night",
+   "props": [
+    "door"
+   ],
+   "effects": [
+    "neon"
+   ],
+   "foreground": "-",
+   "camera": "pan right",
+   "colours": "#27192b #483966 #d9ad85",
+   "narration": "Police stroll right past the door, but nobody ever gets arrested. So,",
+   "expression": "neutral/deadpan",
+   "sfx": [],
+   "video": "Window"
+  }
+ ]
+}

@@ -1,0 +1,88 @@
+{
+ "name": "calendar",
+ "videos": [
+  "Burglar",
+  "Railroads"
+ ],
+ "n_shots": 2,
+ "uses": [
+  {
+   "shot": 6,
+   "start_s": 9.0,
+   "dur_s": 6.43,
+   "on_screen": "homeowner man",
+   "setting": "kitchen",
+   "light": "bright day",
+   "props": [
+    "wall phone",
+    "calendar",
+    "counters",
+    "fridge door"
+   ],
+   "effects": [],
+   "foreground": "pendant lamp edge at top",
+   "camera": "push-in 103%, pan right, tilt down",
+   "colours": "#d1d3dc #f5cf67 #ebc765",
+   "narration": "the end of week, fridge is blocking back door, and dad pretty sure he's losing his mind. So they call police. The officer",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 9.4,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 9.91,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 10.45,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 11.14,
+     "kind": "hit/pop",
+     "sounds_like": "a bubble pop",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 14.4,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Burglar"
+  },
+  {
+   "shot": 19,
+   "start_s": 36.1,
+   "dur_s": 0.5,
+   "on_screen": "-",
+   "setting": "railway wall",
+   "light": "hot orange",
+   "props": [
+    "thermometer",
+    "calendar"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 39%, pan right, tilt down",
+   "colours": "#434f3c #2d5f4a #2c644d",
+   "narration": "Then summer",
+   "expression": "-",
+   "sfx": [],
+   "video": "Railroads"
+  }
+ ]
+}

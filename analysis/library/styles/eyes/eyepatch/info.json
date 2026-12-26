@@ -1,0 +1,9 @@
+{
+ "type": "eyepatch",
+ "category": "eyes",
+ "look": "Pirate patch over one eye.",
+ "refs": [
+  "ref_1_Oil_023.0.jpg"
+ ],
+ "study_only": true
+}

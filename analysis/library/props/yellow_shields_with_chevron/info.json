@@ -1,0 +1,50 @@
+{
+ "name": "yellow shields with chevron",
+ "videos": [
+  "Cart"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 26,
+   "start_s": 46.93,
+   "dur_s": 1.4,
+   "on_screen": "enemy soldiers close, grinning",
+   "setting": "field",
+   "light": "day",
+   "props": [
+    "yellow shields with chevron"
+   ],
+   "effects": [],
+   "foreground": "soldiers close",
+   "camera": "push-in 53%, pan left",
+   "colours": "#2f4633 #698ec8 #678dc6",
+   "narration": "enough to see their teeth. That's",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 46.96,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 47.22,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 47.57,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Cart"
+  }
+ ]
+}

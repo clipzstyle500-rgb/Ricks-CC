@@ -1,0 +1,10 @@
+{
+ "type": "beanie",
+ "category": "hats",
+ "look": "Grey knit beanie. Burglar or worker.",
+ "refs": [
+  "ref_1_Burglar_053.0.jpg",
+  "ref_2_Burglar_054.0.jpg"
+ ],
+ "study_only": true
+}

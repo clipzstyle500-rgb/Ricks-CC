@@ -1,0 +1,58 @@
+{
+ "name": "key",
+ "videos": [
+  "Burglar"
+ ],
+ "n_shots": 2,
+ "uses": [
+  {
+   "shot": 23,
+   "start_s": 53.0,
+   "dur_s": 1.1,
+   "on_screen": "burglar holding key, grinning",
+   "setting": "front lawn",
+   "light": "day",
+   "props": [
+    "key"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 127%, pan right",
+   "colours": "#a8cfdb #86c1d4 #f1ebe6",
+   "narration": "earlier and kept one key.",
+   "expression": "smug/side-eye",
+   "sfx": [
+    {
+     "t": 53.76,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Burglar"
+  },
+  {
+   "shot": 25,
+   "start_s": 54.7,
+   "dur_s": 0.43,
+   "on_screen": "burglar with key",
+   "setting": "living room close",
+   "light": "cool night",
+   "props": [
+    "key"
+   ],
+   "effects": [
+    "depth blur",
+    "cool tint"
+   ],
+   "foreground": "key toward lens",
+   "camera": "pull-out 6%",
+   "colours": "#363865 #d3c8f4 #8780ac",
+   "narration": "all it took",
+   "expression": "smug/side-eye",
+   "sfx": [],
+   "video": "Burglar"
+  }
+ ]
+}

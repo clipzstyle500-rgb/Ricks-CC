@@ -1,0 +1,10 @@
+{
+ "type": "ballcap_headlamp",
+ "category": "hats",
+ "look": "Blue ball cap with a headlamp. Burglar.",
+ "refs": [
+  "ref_1_Burglar_036.3.jpg",
+  "ref_2_Burglar_037.3.jpg"
+ ],
+ "study_only": true
+}

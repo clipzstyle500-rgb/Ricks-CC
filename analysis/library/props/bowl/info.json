@@ -1,0 +1,52 @@
+{
+ "name": "bowl",
+ "videos": [
+  "Storm Oil"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 26,
+   "start_s": 42.8,
+   "dur_s": 2.83,
+   "on_screen": "cook stirring",
+   "setting": "ship galley",
+   "light": "warm lantern",
+   "props": [
+    "pot",
+    "bowl",
+    "lantern"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 60%, pan left, tilt up",
+   "colours": "#612917 #b46a46 #edc69d",
+   "narration": "You see, really carried oil just for this.",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 43.02,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 43.37,
+     "kind": "hit/pop",
+     "sounds_like": "a musical note from background music",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 45.35,
+     "kind": "hit/pop",
+     "sounds_like": "a bubble pop",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Storm Oil"
+  }
+ ]
+}

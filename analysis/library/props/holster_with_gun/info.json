@@ -1,0 +1,31 @@
+{
+ "name": "holster with gun",
+ "videos": [
+  "Second Draw"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 4,
+   "start_s": 2.7,
+   "dur_s": 1.63,
+   "on_screen": "cowboy holster",
+   "setting": "street",
+   "light": "day",
+   "props": [
+    "bullet",
+    "holster with gun"
+   ],
+   "effects": [
+    "motion"
+   ],
+   "foreground": "holster close",
+   "camera": "push-in 60%, pan right, tilt up",
+   "colours": "#3b5c8f #3d5c90 #43343f",
+   "narration": "draw first. Imagine you're standing",
+   "expression": "",
+   "sfx": [],
+   "video": "Second Draw"
+  }
+ ]
+}

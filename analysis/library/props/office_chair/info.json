@@ -1,0 +1,46 @@
+{
+ "name": "office chair",
+ "videos": [
+  "Job Japan"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 22,
+   "start_s": 33.4,
+   "dur_s": 3.1,
+   "on_screen": "worker in office chair, feet up",
+   "setting": "small room",
+   "light": "flat",
+   "props": [
+    "desk",
+    "office chair"
+   ],
+   "effects": [
+    "sunbeam"
+   ],
+   "foreground": "desk close",
+   "camera": "pull-out 39%, pan right, tilt up",
+   "colours": "#9b9b43 #72656f #2d423e",
+   "narration": "Still, the guy in corner has been doing this for three years and looks happier",
+   "expression": "happy/grin",
+   "sfx": [
+    {
+     "t": 35.68,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 36.44,
+     "kind": "hit/pop",
+     "sounds_like": "a whoosh sound effect",
+     "sure": false,
+     "on_cut": true
+    }
+   ],
+   "video": "Job Japan"
+  }
+ ]
+}

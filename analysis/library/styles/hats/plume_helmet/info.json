@@ -1,0 +1,10 @@
+{
+ "type": "plume_helmet",
+ "category": "hats",
+ "look": "Steel helmet with a red plume.",
+ "refs": [
+  "ref_1_Cart_009.7.jpg",
+  "ref_2_Cart_040.7.jpg"
+ ],
+ "study_only": true
+}

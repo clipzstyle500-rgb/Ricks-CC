@@ -1,0 +1,28 @@
+{
+ "name": "phone with mail app",
+ "videos": [
+  "Job Japan"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 18,
+   "start_s": 24.5,
+   "dur_s": 1.1,
+   "on_screen": "hand",
+   "setting": "phone screen macro",
+   "light": "screen light",
+   "props": [
+    "phone with mail app"
+   ],
+   "effects": [],
+   "foreground": "hand silhouette",
+   "camera": "push-in 202%, tilt down",
+   "colours": "#f7f6f8 #433843 #9096a4",
+   "narration": "The emails stop, and",
+   "expression": "-",
+   "sfx": [],
+   "video": "Job Japan"
+  }
+ ]
+}

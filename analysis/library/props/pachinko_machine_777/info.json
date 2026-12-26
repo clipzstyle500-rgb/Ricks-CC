@@ -1,0 +1,37 @@
+{
+ "name": "pachinko machine 777",
+ "videos": [
+  "Window"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 6,
+   "start_s": 13.83,
+   "dur_s": 2.6,
+   "on_screen": "player grinning, balls pouring",
+   "setting": "pachinko hall",
+   "light": "bright",
+   "props": [
+    "pachinko machine 777",
+    "ball tray"
+   ],
+   "effects": [],
+   "foreground": "player close",
+   "camera": "pull-out 15%, pan left, tilt up",
+   "colours": "#2b1614 #85684e #e2d0b1",
+   "narration": "So, you win a bucket yourself and try to cash it in, but",
+   "expression": "happy/grin",
+   "sfx": [
+    {
+     "t": 15.06,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Window"
+  }
+ ]
+}

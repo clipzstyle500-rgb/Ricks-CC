@@ -1,0 +1,30 @@
+{
+ "name": "belt pouches",
+ "videos": [
+  "Cart"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 18,
+   "start_s": 29.0,
+   "dur_s": 1.23,
+   "on_screen": "headband soldier (glasses) close-up",
+   "setting": "fort night rain",
+   "light": "night blue",
+   "props": [
+    "belt pouches"
+   ],
+   "effects": [
+    "rain streaks"
+   ],
+   "foreground": "-",
+   "camera": "push-in 30%",
+   "colours": "#46496e #291f30 #ebd1c1",
+   "narration": "night, it pours, so",
+   "expression": "",
+   "sfx": [],
+   "video": "Cart"
+  }
+ ]
+}

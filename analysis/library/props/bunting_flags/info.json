@@ -1,0 +1,29 @@
+{
+ "name": "bunting flags",
+ "videos": [
+  "Railroads"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 14,
+   "start_s": 24.2,
+   "dur_s": 2.4,
+   "on_screen": "tycoon; crane; workers",
+   "setting": "trestle",
+   "light": "day",
+   "props": [
+    "crane",
+    "bunting flags"
+   ],
+   "effects": [],
+   "foreground": "rails",
+   "camera": "pull-out 11%, pan left",
+   "colours": "#4581da #684443 #32283f",
+   "narration": "perfectly smooth, and finishes first. Their trains glide",
+   "expression": "neutral/deadpan",
+   "sfx": [],
+   "video": "Railroads"
+  }
+ ]
+}

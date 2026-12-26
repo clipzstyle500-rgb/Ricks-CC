@@ -1,0 +1,31 @@
+{
+ "name": "shovel stuck in dirt",
+ "videos": [
+  "Grave Bell"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 22,
+   "start_s": 45.4,
+   "dur_s": 0.9,
+   "on_screen": "-",
+   "setting": "garden close",
+   "light": "day",
+   "props": [
+    "shovel stuck in dirt",
+    "cabbages"
+   ],
+   "effects": [
+    "dirt clods flying"
+   ],
+   "foreground": "shovel close",
+   "camera": "push-in 11%",
+   "colours": "#4e4d37 #b7bcbc #2a92f2",
+   "narration": "town with him. Instead,",
+   "expression": "neutral/deadpan",
+   "sfx": [],
+   "video": "Grave Bell"
+  }
+ ]
+}

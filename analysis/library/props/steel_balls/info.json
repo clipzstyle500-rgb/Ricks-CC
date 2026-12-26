@@ -1,0 +1,54 @@
+{
+ "name": "steel balls",
+ "videos": [
+  "Brain"
+ ],
+ "n_shots": 2,
+ "uses": [
+  {
+   "shot": 4,
+   "start_s": 10.7,
+   "dur_s": 1.03,
+   "on_screen": "hands holding steel balls",
+   "setting": "top-down macro over spiral rug",
+   "light": "top light",
+   "props": [
+    "steel balls",
+    "metal plates"
+   ],
+   "effects": [
+    "depth blur",
+    "dark edges"
+   ],
+   "foreground": "hand/arm close to lens",
+   "camera": "near still (slow drift)",
+   "colours": "#11090d #c49d6e #c5a073",
+   "narration": "let yourself drift off.",
+   "expression": "neutral/deadpan",
+   "sfx": [],
+   "video": "Brain"
+  },
+  {
+   "shot": 5,
+   "start_s": 11.73,
+   "dur_s": 0.7,
+   "on_screen": "hands, balls slipping",
+   "setting": "top-down macro",
+   "light": "top light",
+   "props": [
+    "steel balls",
+    "plates"
+   ],
+   "effects": [
+    "depth blur"
+   ],
+   "foreground": "hand close to lens",
+   "camera": "near still (slow drift)",
+   "colours": "#10080b #573928 #bc9c77",
+   "narration": "Now, here's the",
+   "expression": "neutral/deadpan",
+   "sfx": [],
+   "video": "Brain"
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "name": "baton",
+ "videos": [
+  "Pink Prison"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 5,
+   "start_s": 8.2,
+   "dur_s": 1.7,
+   "on_screen": "two guards with prisoner",
+   "setting": "pink corridor",
+   "light": "pink",
+   "props": [
+    "baton"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 226%",
+   "colours": "#e65898 #96919c #4d384f",
+   "narration": "repaint the whole thing because first coat",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 8.62,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 9.61,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 9.78,
+     "kind": "whoosh/riser",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Pink Prison"
+  }
+ ]
+}

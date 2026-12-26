@@ -1,0 +1,32 @@
+{
+ "name": "rail",
+ "videos": [
+  "Railroads"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 21,
+   "start_s": 38.23,
+   "dur_s": 5.97,
+   "on_screen": "-",
+   "setting": "railway close",
+   "light": "hot orange",
+   "props": [
+    "rail",
+    "flag",
+    "sign"
+   ],
+   "effects": [
+    "heat haze"
+   ],
+   "foreground": "rail close",
+   "camera": "push-in 41%, pan left, tilt down",
+   "colours": "#da7630 #592f30 #5d3d3a",
+   "narration": "happens. His gaps start shrinking. In May, you can fit a coin in them. By July, barely sheet of paper, and his",
+   "expression": "-",
+   "sfx": [],
+   "video": "Railroads"
+  }
+ ]
+}

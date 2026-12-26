@@ -1,0 +1,59 @@
+{
+ "name": "name plate",
+ "videos": [
+  "Grave Bell"
+ ],
+ "n_shots": 2,
+ "uses": [
+  {
+   "shot": 3,
+   "start_s": 2.3,
+   "dur_s": 2.2,
+   "on_screen": "-",
+   "setting": "grave top-down",
+   "light": "dusk",
+   "props": [
+    "bell on post",
+    "rope",
+    "name plate"
+   ],
+   "effects": [],
+   "foreground": "post close",
+   "camera": "pull-out 60%, pan left, tilt down",
+   "colours": "#473442 #382a3d #33273b",
+   "narration": "tied to his finger. You see, were so scared",
+   "expression": "-",
+   "sfx": [
+    {
+     "t": 2.77,
+     "kind": "click/tick",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Grave Bell"
+  },
+  {
+   "shot": 27,
+   "start_s": 52.7,
+   "dur_s": 1.2,
+   "on_screen": "-",
+   "setting": "snowy graveyard dawn",
+   "light": "pink dawn",
+   "props": [
+    "bell on post",
+    "rope",
+    "name plate"
+   ],
+   "effects": [],
+   "foreground": "post close",
+   "camera": "pull-out 50%, pan left",
+   "colours": "#d8afc6 #b97c56 #4c2d35",
+   "narration": "when it finally stops.",
+   "expression": "-",
+   "sfx": [],
+   "video": "Grave Bell"
+  }
+ ]
+}

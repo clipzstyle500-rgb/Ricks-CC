@@ -1,0 +1,44 @@
+{
+ "name": "round loop",
+ "videos": [
+  "Roller Coasters"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 24,
+   "start_s": 46.13,
+   "dur_s": 6.27,
+   "on_screen": "-",
+   "setting": "park",
+   "light": "day",
+   "props": [
+    "round loop",
+    "Ferris wheel"
+   ],
+   "effects": [],
+   "foreground": "loop",
+   "camera": "push-in 164%, pan left, tilt up",
+   "colours": "#2b73d0 #49913a #b8bfc2",
+   "narration": "cart is fastest at the bottom of a loop, and perfect circle puts hairpin right there, which what crushed dummy. But his hammer",
+   "expression": "-",
+   "sfx": [
+    {
+     "t": 50.53,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 51.34,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Roller Coasters"
+  }
+ ]
+}

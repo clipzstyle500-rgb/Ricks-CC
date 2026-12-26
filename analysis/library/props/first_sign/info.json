@@ -1,0 +1,65 @@
+{
+ "name": "FIRST! sign",
+ "videos": [
+  "Roller Coasters"
+ ],
+ "n_shots": 2,
+ "uses": [
+  {
+   "shot": 14,
+   "start_s": 31.6,
+   "dur_s": 1.5,
+   "on_screen": "rival and riders boarding; engineer in car",
+   "setting": "coaster station",
+   "light": "bright day",
+   "props": [
+    "coaster cars",
+    "FIRST! sign",
+    "sandbag"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 60%, pan left, tilt down",
+   "colours": "#2868c1 #5e6e43 #c8cace",
+   "narration": "circle, and the rival climbs in front to",
+   "expression": "smug/side-eye",
+   "sfx": [
+    {
+     "t": 32.52,
+     "kind": "hit/pop",
+     "sounds_like": "a bass note",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 32.71,
+     "kind": "hit/pop",
+     "sounds_like": "a phone vibrating",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Roller Coasters"
+  },
+  {
+   "shot": 15,
+   "start_s": 33.1,
+   "dur_s": 1.0,
+   "on_screen": "rival cheering; engineer annoyed in front car; riders",
+   "setting": "coaster station",
+   "light": "bright day",
+   "props": [
+    "FIRST! sign",
+    "cars"
+   ],
+   "effects": [],
+   "foreground": "engineer close",
+   "camera": "push-in 6%",
+   "colours": "#2863ba #1b5ec0 #dbd6d5",
+   "narration": "to show off. The owner",
+   "expression": "angry/determined",
+   "sfx": [],
+   "video": "Roller Coasters"
+  }
+ ]
+}

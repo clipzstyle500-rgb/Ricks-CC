@@ -1,0 +1,68 @@
+{
+ "name": "cards",
+ "videos": [
+  "Second Draw"
+ ],
+ "n_shots": 2,
+ "uses": [
+  {
+   "shot": 18,
+   "start_s": 37.5,
+   "dur_s": 1.63,
+   "on_screen": "two card players (purple, yellow)",
+   "setting": "saloon table",
+   "light": "warm interior",
+   "props": [
+    "phone falling",
+    "poker chips",
+    "cards",
+    "beans",
+    "mug"
+   ],
+   "effects": [],
+   "foreground": "chips close",
+   "camera": "pull-out 20%, pan right",
+   "colours": "#321625 #813c2f #f5d1b8",
+   "narration": "last time your phone slid off a table.",
+   "expression": "",
+   "sfx": [],
+   "video": "Second Draw"
+  },
+  {
+   "shot": 20,
+   "start_s": 40.3,
+   "dur_s": 2.5,
+   "on_screen": "gunslinger (back) and card players shocked",
+   "setting": "saloon",
+   "light": "warm",
+   "props": [
+    "phone",
+    "cards",
+    "pendant lamp"
+   ],
+   "effects": [],
+   "foreground": "gunslinger head foreground",
+   "camera": "pull-out 7%, pan left, tilt down",
+   "colours": "#36182d #925448 #e5bfb5",
+   "narration": "even realized it was falling, because you never decided",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 40.86,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 41.95,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Second Draw"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "name": "ship on wave",
+ "videos": [
+  "Storm Oil"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 30,
+   "start_s": 52.5,
+   "dur_s": 8.2,
+   "on_screen": "-",
+   "setting": "stormy sea",
+   "light": "dark storm",
+   "props": [
+    "ship on wave"
+   ],
+   "effects": [
+    "rain"
+   ],
+   "foreground": "-",
+   "camera": "pull-out 38%, pan left, tilt down",
+   "colours": "#2241c4 #26298b #292479",
+   "narration": "breath can't grab them. And a wave crash if the wind it. So when reaches their oily patch of sea, it just lifts ship and sets down. 50",
+   "expression": "-",
+   "sfx": [
+    {
+     "t": 57.52,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Storm Oil"
+  }
+ ]
+}

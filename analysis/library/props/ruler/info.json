@@ -1,0 +1,29 @@
+{
+ "name": "ruler",
+ "videos": [
+  "Cashiers"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 22,
+   "start_s": 49.6,
+   "dur_s": 1.7,
+   "on_screen": "investigator arm pointing",
+   "setting": "cork board",
+   "light": "blue",
+   "props": [
+    "photo grid",
+    "ruler"
+   ],
+   "effects": [],
+   "foreground": "arm silhouette",
+   "camera": "push-in 56%, pan right, tilt down",
+   "colours": "#849ef8 #3c61dc #2e2f55",
+   "narration": "statistically a little suspicious. So,",
+   "expression": "-",
+   "sfx": [],
+   "video": "Cashiers"
+  }
+ ]
+}

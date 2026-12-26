@@ -1,0 +1,87 @@
+{
+ "name": "Ferris wheel",
+ "videos": [
+  "Roller Coasters"
+ ],
+ "n_shots": 3,
+ "uses": [
+  {
+   "shot": 12,
+   "start_s": 28.6,
+   "dur_s": 1.5,
+   "on_screen": "man and girl walking red carpet",
+   "setting": "fairground day",
+   "light": "bright day",
+   "props": [
+    "balloons",
+    "Ferris wheel",
+    "booths"
+   ],
+   "effects": [
+    "confetti"
+   ],
+   "foreground": "-",
+   "camera": "push-in 66%",
+   "colours": "#1b55b4 #982333 #a1afba",
+   "narration": "next morning, the town lines up at",
+   "expression": "neutral/deadpan",
+   "sfx": [],
+   "video": "Roller Coasters"
+  },
+  {
+   "shot": 13,
+   "start_s": 30.1,
+   "dur_s": 1.5,
+   "on_screen": "people on red carpet",
+   "setting": "fairground entrance",
+   "light": "bright day",
+   "props": [
+    "red balloon",
+    "Ferris wheel"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 15%",
+   "colours": "#1d63c7 #a2aaaf #524a49",
+   "narration": "at the rival's perfect circle,",
+   "expression": "-",
+   "sfx": [],
+   "video": "Roller Coasters"
+  },
+  {
+   "shot": 24,
+   "start_s": 46.13,
+   "dur_s": 6.27,
+   "on_screen": "-",
+   "setting": "park",
+   "light": "day",
+   "props": [
+    "round loop",
+    "Ferris wheel"
+   ],
+   "effects": [],
+   "foreground": "loop",
+   "camera": "push-in 164%, pan left, tilt up",
+   "colours": "#2b73d0 #49913a #b8bfc2",
+   "narration": "cart is fastest at the bottom of a loop, and perfect circle puts hairpin right there, which what crushed dummy. But his hammer",
+   "expression": "-",
+   "sfx": [
+    {
+     "t": 50.53,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 51.34,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Roller Coasters"
+  }
+ ]
+}

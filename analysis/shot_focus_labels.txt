@@ -1,0 +1,11 @@
+0|TC F s,MC O s,ML F s,MC P s,MC O s,BC O s,TC T s,TR F s,MC T s,MC T s,MC T s,MC O s,MC F s,MC F s,MC O s,TC T s,MC F s,BC O s,MC F s,MC F s,TC P s,MC F b,MC O s,MC F s,ML T s,TC T s,MC P s,MR T s,MC F s,MC F b,MR T s,BC O s
+1|MC F s,MC O s,TC O s,TC G s,TC G s,TC G s,MC F s,TC G s,MC F s,TC F s,MC O s,MC F s,BL F s,MC G s,MC F s,MC O s,MC O s,MC G s,MC F s,MC G s,MC F s,MC O s,MC O s,MC O s,ML O s,MC F s,TC F s,MC O s,MC O s,MC O s,MC O s
+2|MC G s,MC P s,MC P s,MC O s,TC T s,MC F b,ML F s,ML F s,MC G s,MC F s,MC G s,ML F s,MC G s
+3|MC F s,TC T s,MC F s,MC O s,TC G s,TC F s,TC G s,TC O s,MC G s,MC O s,MC F s,MC G s,MC O s,MC F s,MC G s,MC G s,MC P s,MC O s,MC O s,TC F s,MC F s,MC F s,MC G s,MC F s,MC F s,TC F s
+4|TL F s,MC F s,MC O s,TC F s,TC P s,MC F b,TC G s,TC F s,MC F s,MC F s,MC F s,MC G s,TC F s,MC F s,MC F s,MC O s,MC F s,MC F s,MR O s,MC F s,MC O s,MC G s,MC P s,MC O s,MC F s,TC F s,MC O s,BC F s,TC O s,TC O s,BL G s
+5|MC G s,TC F s,MC O s,BL F s,MC F s,TC O s,TC F b,MC F b,MC O b,MC P s,MC G s,MC F s,MC F s,MC P s,ML F b,MC F b,TL O s,MC F s,MC G s,TC F s,ML F s,MC O s,MC O b,MC F b,MC F b,MC F b,MC O s,MC F s,TC F s,MC F s
+6|MC O s,MC F s,TC F s,MC F s,TC O s,TC F s,MC O s,TC F s,MC F s,MC O s,MC F s,MC G s,MC O s,MC G s,MC G s,TC F s,MC F s,MC O s,MC O s,MC O s,MC O s,MC O s,MC O s,MC O s,MC O s,MC F s,MC O s,TC O s
+7|MC F s,TC O s,TC F s,TC F s,MC F b,MC O s,TC F s,MC O s,MC F s,MC O s,MC F s,BL F s,MC O s,MC F s,MC F s,MC F s,MC F s,MC T b,MC O s,MC T s,BC T s,MC O s,MC O s,MC F s,TC F b,TC F b
+8|MC F s,TC F s,TC F s,TC O s,TC F s,TC F s,TC F s,TC F s,MC O s,TC G s,TC G s,TC G s,MC F s,MC P s,TC F s,TC F s,BC O s,BC O s,MC F s,MC F s,MC F s,MC G s,MC F s,MC O b,MC O b,TC F s,TC F s
+9|MC F s,TC F s,TC F s,MC O b,MC O b,TC F s,TC F s,TC F s,MC F b,MC T s,MC F s,MC T s,MC F b,MC F s
+10|MC O b,MC O b,MC F s,MC O b,TC F s,TC G s,TC F s,TC T s,MC O s,MC O s,MC F s,MC F s,MC F b,MC O s,MC F s,MC G s,MC G s,MC O s,MC G s,MC T s,MC F s,MC F s,MC O s,MC G s,MC G s,MC F s,MC O s,MC O s,MC F s,MC T s,MC O s,MC O s,MC O b,MC F s,TC F s,MC F s,MC F s

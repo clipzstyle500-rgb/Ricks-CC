@@ -1,0 +1,247 @@
+{
+ "id": "cart_officer",
+ "video": "Cart",
+ "role": "officer with plume helmet",
+ "hair": "hidden; black mustache and beard",
+ "head": "standard",
+ "eyes": "half-lid",
+ "brows": "thick",
+ "mouth": "mustache, open shout",
+ "extras": "steel helmet with red plume; full black beard",
+ "dress": "navy scale armour coat with gold studs, red skirt",
+ "colours": [
+  "#2a3a6a navy armour",
+  "#c02830 red plume"
+ ],
+ "body": "standard",
+ "expr": [
+  "stern",
+  "shout",
+  "grin"
+ ],
+ "actions": [
+  "inspects cart",
+  "stands beside cart with fuse"
+ ],
+ "fx": [],
+ "video_title": "How One Cart Stopped an Entire Army",
+ "head_shared": "white ball head, wider than tall (about 1.1:1), thick dark outline (~3.5% of head width), soft lilac shade on the side away from the light, no nose, no ears",
+ "eyes_shared": "two small solid black ovals, set at mid-head, close together; half-lid (flat top line) for deadpan/smug; big white circles with a black dot for shock; upturned arcs for happy; flat lines for closed",
+ "mouth_shared": "small short line by default; smirk = one-side curve; grin = wide white teeth grid with black lines; shock = small black O; anger = teeth grid with brows down",
+ "body_shared": "soft bean/pill torso (narrow at shoulders, wider at hip), clothes painted on the torso, thin black stick arms with an elbow bend, black ball hands, thin black legs, small black oval shoes",
+ "n_shots": 5,
+ "screen_time_s": 13.8,
+ "shots": [
+  {
+   "shot": 7,
+   "start_s": 7.83,
+   "dur_s": 5.27,
+   "on_screen": "officer (red plume helmet, mustache) and soldier",
+   "setting": "castle courtyard",
+   "light": "day",
+   "props": [
+    "cart box"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 21%, pan right",
+   "colours": "#3b3a38 #574f4a #a7a9c0",
+   "narration": "in the corner still drilling. His commander asks, we fighting them or grating cheese? But it",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 9.15,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 12.26,
+     "kind": "hit/pop",
+     "sounds_like": "a bubble pop",
+     "sure": false,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 8,
+   "start_s": 13.1,
+   "dur_s": 1.2,
+   "on_screen": "officer and soldier with cart",
+   "setting": "courtyard",
+   "light": "day",
+   "props": [
+    "cart box with holes"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 11%, tilt down",
+   "colours": "#3c3a28 #999fc7 #745841",
+   "narration": "gets weirder. He bolts",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 14.28,
+     "kind": "hit/pop",
+     "sounds_like": "a cartoon boing",
+     "sure": false,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 23,
+   "start_s": 40.43,
+   "dur_s": 3.0,
+   "on_screen": "officer and 3 soldiers",
+   "setting": "fort rampart",
+   "light": "day",
+   "props": [
+    "torch flame"
+   ],
+   "effects": [
+    "torch fire"
+   ],
+   "foreground": "-",
+   "camera": "push-in 84%, tilt down",
+   "colours": "#4c85d9 #4784d7 #4e4741",
+   "narration": "Everyone screams at him to do something, but he just watches them get",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 41.76,
+     "kind": "hit/pop",
+     "sounds_like": "a bass note",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 43.28,
+     "kind": "hit/pop",
+     "sounds_like": "a clock ticking",
+     "sure": true,
+     "on_cut": true
+    }
+   ]
+  },
+  {
+   "shot": 27,
+   "start_s": 48.33,
+   "dur_s": 2.47,
+   "on_screen": "officer and soldier with cart and fuse",
+   "setting": "rampart",
+   "light": "day",
+   "props": [
+    "cart",
+    "fuse rope"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 10%",
+   "colours": "#4883da #d1b38d #5c5344",
+   "narration": "That's when he rips off the coat and lights rope. The spark",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 48.69,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 49.78,
+     "kind": "hit/pop",
+     "sounds_like": "a record scratch",
+     "sure": true,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 32,
+   "start_s": 58.53,
+   "dur_s": 1.87,
+   "on_screen": "officer and soldier beside cart",
+   "setting": "rampart",
+   "light": "day",
+   "props": [
+    "cart firing"
+   ],
+   "effects": [
+    "blast glow"
+   ],
+   "foreground": "-",
+   "camera": "push-in 11%, tilt down",
+   "colours": "#3977d9 #d2b992 #5e5846",
+   "narration": "of them into a rocket. All 82",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 59.16,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 59.98,
+     "kind": "hit/pop",
+     "sounds_like": "a cinematic hit",
+     "sure": true,
+     "on_cut": false
+    }
+   ]
+  }
+ ],
+ "props_seen": [
+  "cart",
+  "cart box",
+  "cart box with holes",
+  "cart firing",
+  "fuse rope",
+  "torch flame"
+ ],
+ "effects_seen": [
+  "blast glow",
+  "torch fire"
+ ],
+ "camera_moves": [
+  "shot 7: pull-out 21%, pan right",
+  "shot 8: push-in 11%, tilt down",
+  "shot 23: push-in 84%, tilt down",
+  "shot 27: push-in 10%",
+  "shot 32: push-in 11%, tilt down"
+ ],
+ "sounds": [
+  "7@9.15s hit/pop (a notification chime)",
+  "7@12.26s hit/pop (a bubble pop)",
+  "8@14.28s hit/pop (a cartoon boing)",
+  "23@41.76s hit/pop (a bass note)",
+  "23@43.28s hit/pop (a clock ticking)",
+  "27@48.69s hit/pop (a punch impact)",
+  "27@49.78s hit/pop (a record scratch)",
+  "32@59.16s hit/pop (a notification chime)",
+  "32@59.98s hit/pop (a cinematic hit)"
+ ],
+ "music": {
+  "present_pct": 100.0,
+  "style": [
+   "tense suspense music",
+   "corporate upbeat background music"
+  ],
+  "mood": [
+   "tense music",
+   "dreamy music"
+  ],
+  "plays": [
+   [
+    0.0,
+    66.0
+   ]
+  ],
+  "stops": []
+ }
+}

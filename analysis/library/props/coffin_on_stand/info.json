@@ -1,0 +1,44 @@
+{
+ "name": "coffin on stand",
+ "videos": [
+  "Grave Bell"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 18,
+   "start_s": 37.33,
+   "dur_s": 1.57,
+   "on_screen": "man with mustache standing in coffin",
+   "setting": "parlour day",
+   "light": "warm day",
+   "props": [
+    "coffin on stand",
+    "bell"
+   ],
+   "effects": [],
+   "foreground": "coffin close",
+   "camera": "pull-out 32%, pan right",
+   "colours": "#45302b #4b3530 #9eadb4",
+   "narration": "he was never dead. He owed money",
+   "expression": "smug/side-eye",
+   "sfx": [
+    {
+     "t": 38.52,
+     "kind": "click/tick",
+     "sounds_like": "a video game coin sound",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 38.8,
+     "kind": "click/tick",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Grave Bell"
+  }
+ ]
+}

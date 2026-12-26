@@ -1,0 +1,19 @@
+shot,start_s,end_s,len_s,voice,picture,camera,face,still
+1,0.0,1.82,1.82,"If both pilots eat the chicken,","Cockpit, wide inside view. Rio (captain) and co-pilot each take a big bite of chicken at the same time.",push-in,D3 grin -> chewing,cockpit_scene/E1_hook_both_eat_chicken
+2,1.82,2.98,1.16,nobody lands this plane.,"Outside: plane nose tips down, red alarm tint, speed lines.",whip down,wide eyes,galley_scene/F2_plane_nose_down
+3,2.98,4.34,1.36,That's why the pilot and the co-pilot,NEW N1: airport stand. Rio (captain) and the co-pilot stand by the parked plane with a suitcase; a catering truck lifts the meal box up to the door.,"wide, slow push-in",grin / happy,new_scenes/N1_airport_catering_truck
+4,4.34,6.32,1.98,are never allowed to eat the same meal.,"Close: two trays on a counter, a hand slides them apart.",push-in,-,cockpit_scene/E13_trays_apart
+5,6.32,7.06,0.74,"Same plane,","Wide sky shot, plane flying past the sun (sun glow).",whip left,-,galley_scene/F1_plane_past_sun
+6,7.06,7.88,0.82,"same kitchen,",Galley: small kitchen with ovens and a cart.,whip left,-,galley_scene/G1_galley_attendant
+7,7.88,8.68,0.8,same trays.,"Two identical trays side by side, top view.",push-in,-,galley_scene/G2_same_trays_top
+8,8.68,9.96,1.28,But the captain gets the chicken...,"Rio holds the chicken tray, happy.",cut,grin,cockpit_scene/E3_captain_chicken_tray
+9,9.96,11.76,1.8,and the co-pilot gets the pasta.,"Co-pilot holds the pasta tray, twirls fork.",cut,smile,cockpit_scene/E11_copilot_pasta_tray
+10,11.76,13.86,2.1,"Sounds like a weird rule, right? Here's the trick.","Rio turns to camera and shrugs (shrug pose), then points up (point pose).",push-in,raised brow,cockpit_scene/E4_rio_shrug_closeup
+11,13.86,15.08,1.22,Imagine the chicken was bad.,"Close on chicken: wavy stink lines rising, a fly circles.",push-in,-,cockpit_scene/E6_bad_chicken
+12,15.08,16.18,1.1,"One pilot gets food poisoning,","Rio hunched, hands on belly, sweat drops, face stays white.",shake,teeth / wide eyes,cockpit_scene/E7_rio_sick
+13,16.18,18.52,2.34,and the plane still has someone healthy to fly it.,"Co-pilot calmly takes the controls and gives thumbs up, plane steady.",pull-out,grin,cockpit_scene/E8_copilot_thumbs_up
+14,18.52,20.88,2.36,If they both ate it? Nobody's landing that plane.,"Both pilots slumped, red warning light flashing, plane tilting outside window.",whip down + shake,wide eyes,cockpit_scene/E9_both_sick_alarm
+15a,20.88,21.94,1.06,So most airlines,"NEW N2: cabin aisle, rows of passengers, the attendant pushes a cart with a chicken tray and a pasta tray.",push-in down the aisle,attendant grin,new_scenes/N2_cabin_aisle_cart
+15b,21.94,23.26,1.32,keep the pilots' meals different.,"Flight attendant hands one tray to each pilot, different food on each.",pull-out,smile,galley_scene/E5_attendant_brings_tray
+16a,23.26,25.08,1.82,Some even make them eat at different times.,Co-pilot eats pasta with his fork while Rio flies.,push-in,wink,cockpit_scene/E12_copilot_eats_pasta
+16b,25.08,26.04,0.96,Just in case.,Close on Rio: he winks at the camera.,push-in,wink,cockpit_scene/E10_wink_ending

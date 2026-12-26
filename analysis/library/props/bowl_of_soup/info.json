@@ -1,0 +1,36 @@
+{
+ "name": "bowl of soup",
+ "videos": [
+  "Storm Oil"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 28,
+   "start_s": 49.83,
+   "dur_s": 1.87,
+   "on_screen": "-",
+   "setting": "soup bowl top-down",
+   "light": "warm",
+   "props": [
+    "bowl of soup"
+   ],
+   "effects": [],
+   "foreground": "bowl",
+   "camera": "push-in 149%, tilt up",
+   "colours": "#f79b3c #fee95a #fdfabb",
+   "narration": "But the oily spots stay perfectly smooth.",
+   "expression": "-",
+   "sfx": [
+    {
+     "t": 51.11,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Storm Oil"
+  }
+ ]
+}
