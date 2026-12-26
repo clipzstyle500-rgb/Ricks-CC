@@ -10,8 +10,8 @@ FR = '/tmp/claude-0/s/543218172822/scratchpad/bug5'
 OUT = os.path.join(HERE, '..', 'rio_clips', 'bugatti_scene', 'video', 'v5_full')
 FC = [0, 88, 149, 225, 292, 352, 418, 489, 548, 632, 681, 741, 836, 933, 1023]
 NAMES = ['shot01_steal', 'shot02_times', 'shot03_gas', 'shot04_police', 'shot05_back', 'shot06_fresh',
-         'shot07_vanish', 'shot08_back8', 'shot09_gate', 'shot10_remote', 'shot11_gps', 'shot12_montage', 'shot13_dentist', 'shot14_guards']
-DISSOLVES = [(149, 'pre2'), (225, 'pre'), (418, 'pre07'), (489, 'pre08'), (548, 'pre09'), (632, 'pre10'), (681, 'pre11'), (741, 'pre12'), (933, 'pre14')]
+         'shot07_vanish', 'shot08_back8', 'shot09_gate', 'shot10_remote', 'shot11_gps', 'shot12_street', 'shot13_dentist', 'shot14_guards']
+DISSOLVES = [(149, 'pre2'), (225, 'pre'), (418, 'pre07'), (489, 'pre08'), (548, 'pre09'), (632, 'pre10'), (681, 'pre11'), (741, 'pre12'), (836, 'pre13'), (933, 'pre14')]
 WHIPS = []   # NO whip smear (rules: no motion blur, no slide transitions) - montage uses camera travels (bugatti_full5 'fly')                                   # montage cuts: horizontal whip smear on 2 frames each side (Ricks fast montage)   # cut frame, held-first-frame pre-roll folder
 DISS = 8
 def F(fr): return fr / 30.0
@@ -29,8 +29,7 @@ NEW_EVENTS = [  # shots 7-11 (frame -> on-screen action)
     # 11: tucks the tracker (rustle), LED beeps, sly wink
     (F(700), 'tray_slide', 0.45, 0.4), (F(704), 'click', 0.5, 0.2), (F(720), 'click', 0.5, 0.2), (F(728), 'wink', 0.66, 0.4),
     # 12: montage whips, hotel wave (wink), croissant bite, plane roar at the airport
-    (F(750), 'car_arrive', 0.55, 1.0), (F(776), 'step', 0.4, 0.2), (F(782), 'step', 0.4, 0.2), (F(788), 'step', 0.4, 0.2),
-    (F(794), 'wink', 0.6, 0.4), (F(809), 'bite', 0.8, 0.4), (F(822), 'airport', 0.7, 1.4), (F(886), 'step', 0.4, 0.2), (F(894), 'step', 0.4, 0.2),   # SFX on actions only, no whoosh on cuts (rule)
+    (F(742), 'car_arrive', 0.45, 1.0), (F(776), 'wink', 0.6, 0.4), (F(800), 'bite', 0.8, 0.4), (F(814), 'airport', 0.7, 1.4), (F(886), 'step', 0.4, 0.2), (F(894), 'step', 0.4, 0.2),   # SFX on actions only, no whoosh on cuts (rule)
     # 13: bored watch checks, then the grin + tooth sparkle ding
     (F(866), 'click', 0.45, 0.2), (F(890), 'click', 0.45, 0.2), (F(910), 'ding', 0.87, 0.6), (F(911), 'sparkle', 0.6, 0.8),
     # 14: guards march in (boots), arms fold, she points, dusk

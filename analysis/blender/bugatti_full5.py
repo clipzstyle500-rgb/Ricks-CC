@@ -201,6 +201,7 @@ WARE, HOTEL, CAFE, AIR, DENT = B4.WARE, B4.HOTEL, B4.CAFE, B4.AIR, B4.DENT
 CUTS3 = [24.70, 25.70, 26.73, 27.33, 27.85, 31.10, 34.10]
 FC3 = [F(c) for c in CUTS3]                                   # 741 771 802 820 836 933 1023
 WATCH = [(-0.3, 0.22, 0.3), (0.02, 0.3, 0.5)]
+SHRUG_R = [(0.42, 0.06, 0.12), (0.5, -0.14, 0.14)]                           # palm up beside the shoulder: 'nothing there'
 CUP_OUT0 = [(0.38, 0.3, 0.08), (0.5, 0.5, 0.12)]; CUP_OUT1 = [(0.42, 0.14, 0.12), (0.4, -0.16, 0.2)]   # cup low at the side -> up beside the chin                 # left wrist up in front of the chest (checks his watch)
 
 
@@ -210,44 +211,24 @@ def walker(f, f0, f1, A, B, per=14):
 
 
 # ------------------------------------------------------------------ SHOT 12: "No secret warehouse, fancy hotels, restaurants, the airport." (whip montage)
-def s12a(u, t, f):            # "no secret warehouse": the Bugatti races IN and straight past the shut warehouse (no stop); camera pans with it
-    c = V((WARE[0], WARE[1], 0)); k = seg(f, 741, 771)
-    x = lerp(-14.0, 9.0, ease(seg(f, 741, 768)) * 0.35 + seg(f, 741, 768) * 0.65)                          # fast drive-by
-    car = dict(P=(WARE[0] + x, WARE[1] - 5.5), rot=math.radians(90))                                      # nose first along +x
-    cam = c + V((lerp(-3.4, -1.6, k), -11.5 + 1.8 * k, lerp(0.7, 1.0, k)))                                  # low, near the road: car big
-    tgt = V((WARE[0] + x * 0.55 + 1.0, WARE[1] - 4.0, 0.9)).lerp(c + V((0.5, 6.0, 2.2)), E_(f, 760, 771) * 0.5)
-    return look(cam, tgt, 20, lerp(-6, 2, k), car=car, actors=[])
+ST = 700.0                                                       # compact street: warehouse, hotel, cafe, airport side by side (neighbours, no empty land)
 
 
-def s12b(u, t, f):            # hotel: he steps out of the car, struts to the hotel door with a bounce, spins round and waves
-    car = dict(P=(HOTEL[0] - 1.6, HOTEL[1] - 3.2), rot=math.radians(90)); k = seg(f, 771, 802)
-    P, Pr = walker(f, 771, 792, V((HOTEL[0] - 0.5, HOTEL[1] - 3.9, 0)), V((HOTEL[0] + 1.3, HOTEL[1] - 2.5, 0)))   # 2.3 m strut
-    if f < 792: Pr['air'] = 0.035 * abs(math.sin(math.pi * (f - 771) / 7))                                   # bouncy strut
-    hd = V(head(tuple(P)))
-    cam = hd + V((lerp(-1.9, -1.2, k), lerp(-3.7, -3.0, k), lerp(-0.55, -0.45, k)))                           # tracks him: face big
-    yaw = to_cam(P, cam, 35) if f < 792 else to_cam(P, cam, 15); e = 'confident'
-    if f >= 792: Pr = RR.wave_f(f - 792); e = blink(f, 794, 'confident', 'happy')
-    return look(cam, hd + V((0.25, 0.6, -0.35)), 20, lerp(4, -1, k), car=car, actors=[R('thief', tuple(P), yaw, Pr, e)])
-
-
-def s12c(u, t, f):            # restaurant terrace: he strolls in eating a croissant, big bite, happy chew
-    car = dict(P=(CAFE[0] + 5.5, CAFE[1] - 3.2), rot=math.radians(80)); P0 = V((CAFE[0] + 1.2, CAFE[1] - 2.8, 0))
-    P, Pr = walker(f, 802, 813, P0 + V((1.3, 0.7, 0)), P0); hd = V(head(tuple(P)))
-    k = seg(f, 802, 820); az = math.radians(lerp(-40, -14, k)); d = lerp(2.9, 2.3, k)
-    cam = hd + V((d * math.sin(az), -d * math.cos(az), -0.3)); tgt = hd + V((0, 0, -0.3))
-    s_ = math.sin(math.pi * seg(f, 804, 817)); Pr['arms'] = arms(r=mix(s_, CUP_OUT0, CUP_OUT1), l=OUT_ARMS[-1])
-    e = 'blow' if 809 <= f < 813 else 'happy'                                       # bite (mouth open) then happy chew
-    if 813 <= f: Pr['squash'] = 1 + 0.03 * math.sin(f * 1.6)                         # chewing bob
-    return look(cam, tgt, 22, lerp(-3, 2, k), car=car, actors=[R('thief', tuple(P), to_cam(P, cam, 25), Pr, e, prop='croissant')])
-
-
-def s12d(u, t, f):            # airport: a plane TAKES OFF right behind him; he jumps and points up at it
-    car = dict(P=(AIR[0] - 3.5, AIR[1] - 4.0), rot=math.radians(60)); P = V((AIR[0] - 1.0, AIR[1] - 5.5, 0)); k = seg(f, 820, 836)
-    hd = V(head(tuple(P)))
-    cam = hd + V((lerp(-2.6, -2.0, k), lerp(-3.9, -3.3, k), -0.75))                                         # low: plane climbs above him
-    Pr = dict(RR.idle(0.3), **RR.point_f(f - 820 + 4)); kk = RR.aoxs(f - 822, 2, 3, 2, 4, -0.2, 0.1)
-    Pr['air'] = 0.06 * max(0, kk); e = 'happy'
-    return look(cam, hd + V((0.6, 1.6, 0.7)), 20, lerp(5, -2, k), car=car, actors=[R('thief', tuple(P), to_cam(P, cam, 30), Pr, e)], plane=seg(f, 818, 836))
+def s12(u, t, f):            # ONE slow 3.1 s shot: the Bugatti cruises down the street, door up, he waves at each place (no fast travel, rule)
+    q = (f - 741) / 95.0; x = lerp(-15.0, 15.0, q)
+    car = dict(P=(ST + x, -6.6), rot=math.radians(90))                                 # nose along +x, left door toward the camera
+    seat = V(car_at(car, -0.34, -0.15)); P = (seat.x, seat.y, SEAT_Z + 0.1)
+    Pr = dict(RR.idle((f % 48) / 48), legs=SEAT_LEGS); e = 'confident'
+    if f < 762:   e = 'deadpan'; Pr['arms'] = arms(r=mix(math.sin(math.pi * seg(f, 748, 760)), RR.default_arm(1), SHRUG_R), l=OUT_ARMS[-1])   # warehouse: shrug (nothing there)
+    elif f < 792: Pr['arms'] = RR.wave_f(f - 762)['arms']; e = blink(f, 776, 'confident', 'happy')                                       # hotel: waves
+    elif f < 814: Pr['arms'] = arms(r=mix(math.sin(math.pi * seg(f, 792, 812)), CUP_OUT0, CUP_OUT1), l=OUT_ARMS[-1]); e = 'blow' if 800 <= f < 804 else 'happy'   # cafe: croissant bite
+    else:         Pr = dict(Pr, arms=RR.point_f(f - 814 + 4)['arms']); e = 'happy'                                                       # airport: points up at the plane
+    hd = V(head((seat.x, seat.y, SEAT_Z), SEAT_H))
+    # camera: low 3/4 front, rides with the car and slowly swings to its side; the places stand big behind it
+    a = math.radians(lerp(-38, -12, ease(q))); d = lerp(3.6, 3.2, q)
+    cam = hd + V((d * math.sin(-a), -d * math.cos(a), 0.15)); tgt = hd + V((0.4, 2.6, 0.75))
+    actors = [R('thief', P, to_cam(V(P), cam, 20), Pr, e, h=SEAT_H, prop='croissant' if 792 <= f < 814 else None)]
+    return look(cam, tgt, 20, lerp(-2, 2, q), car=car, actors=actors, doors=dict(l=1.0), plane=seg(f, 812, 836))
 
 
 # ------------------------------------------------------------------ SHOT 13: "One Tuesday, he spent 45 minutes outside a dentist." car waits, shadows sweep (time), he walks OUT with a mega-grin
@@ -307,11 +288,8 @@ SHOTS2 = [
     ('s9_gate', s9, 'day', CUTS2[2], CUTS2[3], 'dissolve'),
     ('s10_remote', s10, 'day', CUTS2[3], CUTS2[4], 'dissolve'),
     ('s11_gps', s11, 'day', CUTS2[4], CUTS2[5], 'dissolve'),
-    ('s12_ware', s12a, 'places', CUTS3[0], CUTS3[1], 'dissolve'),
-    ('s12_hotel', s12b, 'places', CUTS3[1], CUTS3[2], 'fly'),
-    ('s12_cafe', s12c, 'places', CUTS3[2], CUTS3[3], 'fly'),
-    ('s12_air', s12d, 'places', CUTS3[3], CUTS3[4], 'fly'),
-    ('s13_dentist', s13, 'places', CUTS3[4], CUTS3[5], 'fly'),
+    ('s12_street', s12, 'places', CUTS3[0], CUTS3[4], 'dissolve'),
+    ('s13_dentist', s13, 'places', CUTS3[4], CUTS3[5], 'dissolve'),   # new sentence 'One Tuesday': dissolve (no fast travel)
     ('s14_guards', s14, 'day', CUTS3[5], CUTS3[6], 'dissolve'),
 ]
 B3.SHOTS = B4.SHOTS = B5.B3.SHOTS + SHOTS2
@@ -368,6 +346,28 @@ def make_clock():
         bpy.ops.object.light_add(type='POINT', location=CLOCK - V((0, 1.2, -0.6))); L = bpy.context.object.data; L.energy = 40; L.color = (1, 0.8, 0.55); L.shadow_soft_size = 0.5
 
 
+def make_street():
+    """Compact street at x=ST: warehouse | hotel + cafe terrace | airport apron with a plane, fronts at y~0, road at y=-6.6."""
+    M_ = bpy.data.materials; pav, asph, wht = M_['pl_pav'], M_['pl_asph'], M_['road_line']
+    a = B4.ground(1, pav); a.scale = (80, 12, 1); a.location = (ST, -0.5, 0.014)
+    r = B4.ground(1, asph); r.scale = (100, 6.5, 1); r.location = (ST, -6.8, 0.015)
+    for k in range(-12, 13): B4.box((ST + k * 4.0, -6.8, 0.022), (2.0, 0.15, 0.01), wht)
+    w = B4.glb('warehouse', 15.0, static=True); w.location = (ST - 14, 8.5, 0)
+    B4.set_mat(w, lambda m: B4.BR.pbr(bpy.data.materials.new('st_ware'), 'beige_wall_001', 3.0, tint=(0.3, 0.5, 0.9), bump=0.4))
+    B4.inst('wooden_crate_01', [(ST - 19, -0.5, 10, 2.2), (ST - 18, -0.2, 40, 2.2)]); B4.inst('barrel_03', [(ST - 9.5, -0.8, 0, 1.6), (ST - 9.0, -0.2, 50, 1.6)])
+    h = B4.glb('hotel', 18.4, axis=0, static=True); h.location = (ST + 2, 4.5, 0)
+    for dx in (-1.4, 1.4): B4.BR.load_gltf('outdoor_table_chair_set_01', (ST + 8 + dx, -1.5, 0), 1.1, rot=math.radians(20 * dx))
+    for dx in (5.0, 11.0): B4.BR.load_gltf('potted_plant_02', (ST + dx, -0.3, 0), 1.6)
+    B4.inst('planter_box_02', [(ST + x, -0.6, 0, 1.6) for x in (-6, -2)]); B4.inst('street_lamp_02', [(ST + x, -4.6, 0) for x in (-22, -8, 6, 20)])
+    ap = B4.ground(1, asph); ap.scale = (26, 22, 1); ap.location = (ST + 27, 8, 0.016)
+    pl = B4.glb('plane', 11.0, axis=0, static=True); pl.location = (ST + 25, 5.0, 0); pl.rotation_euler.z = math.radians(-30)
+    G['plane_fly'] = (pl, pl.location.copy(), pl.rotation_euler.copy())
+    wall = bpy.data.materials.get('term_wall') or B4.flat('st_term', (0.92, 0.92, 0.95), 0.5)
+    B4.cyl((ST + 36, 14, 8), 1.4, 16, wall, v=24); B4.cyl((ST + 36, 14, 17), 2.8, 2.6, B4.flat('st_glass', (0.4, 0.6, 0.75), 0.1), v=24)
+    B4.inst('island_tree_02', [(ST + x, 14 + 4 * (i % 2), 37 * i, 1.6) for i, x in enumerate(range(-30, 20, 6))])
+    B4.inst('shrub_02', [(ST + x, -1.0, 20 * i, 0.6) for i, x in enumerate((-12, -11, 13, 14, 15))])
+
+
 def make_dust(n=16):
     m = B4.flat('dust', (0.78, 0.7, 0.58), 0.95); G['dust'] = []
     for i in range(n):
@@ -378,6 +378,7 @@ def make_dust(n=16):
 def build(which):
     sc = B5.build(which)
     if which in ('night', 'morning', 'day'): make_clock()
+    if which == 'places': make_street()
     make_dust()
     return sc
 
