@@ -210,60 +210,70 @@ def walker(f, f0, f1, A, B, per=14):
 
 
 # ------------------------------------------------------------------ SHOT 12: "No secret warehouse, fancy hotels, restaurants, the airport." (whip montage)
-def s12a(u, t, f):            # empty warehouse yard, doors shut, nobody: fast push + roll
+def s12a(u, t, f):            # "no secret warehouse": the Bugatti races IN and straight past the shut warehouse (no stop); camera pans with it
     c = V((WARE[0], WARE[1], 0)); k = seg(f, 741, 771)
-    cam = c + V((lerp(-4.8, -2.2, k), lerp(-12.0, -7.2, ease(k)), lerp(1.4, 2.2, k)))
-    return look(cam, c + V((0.5, 6.0, 2.6)), 18, lerp(-7, 1, k), car=None, actors=[])
+    x = lerp(-14.0, 9.0, ease(seg(f, 741, 768)) * 0.35 + seg(f, 741, 768) * 0.65)                          # fast drive-by
+    car = dict(P=(WARE[0] + x, WARE[1] - 5.5), rot=math.radians(0)); dust_ = []
+    cam = c + V((lerp(-3.4, -1.6, k), -11.5 + 1.8 * k, lerp(0.7, 1.0, k)))                                  # low, near the road: car big
+    tgt = V((WARE[0] + x * 0.55 + 1.0, WARE[1] - 4.0, 0.9)).lerp(c + V((0.5, 6.0, 2.2)), E_(f, 760, 771) * 0.5)
+    return look(cam, tgt, 20, lerp(-6, 2, k), car=car, actors=[])
 
 
-def s12b(u, t, f):            # hotel: the car under the awning, he struts to the door, turns and waves
+def s12b(u, t, f):            # hotel: he steps out of the car, struts to the hotel door with a bounce, spins round and waves
     car = dict(P=(HOTEL[0] - 1.6, HOTEL[1] - 3.2), rot=math.radians(90)); k = seg(f, 771, 802)
-    cam = V((HOTEL[0] + lerp(-2.4, -1.0, k), HOTEL[1] - lerp(6.6, 5.0, k), lerp(0.95, 1.2, k)))
-    P, Pr = walker(f, 771, 786, V((HOTEL[0] + 1.8, HOTEL[1] - 2.1, 0)), V((HOTEL[0] + 1.0, HOTEL[1] - 3.1, 0)))   # walks out toward us (face, never the back of the head)
-    yaw = to_cam(P, cam, 30) if f < 786 else to_cam(P, cam, 20); e = 'confident'
-    if f >= 786: Pr = RR.wave_f(f - 786); e = blink(f, 788, 'confident', 'happy')
-    return look(cam, V((HOTEL[0] + 0.4, HOTEL[1] - 2.8, 1.35)), 20, lerp(4, -1, k), car=car, actors=[R('thief', tuple(P), yaw, Pr, e)])
+    P, Pr = walker(f, 771, 792, V((HOTEL[0] - 0.5, HOTEL[1] - 3.9, 0)), V((HOTEL[0] + 1.3, HOTEL[1] - 2.5, 0)))   # 2.3 m strut
+    if f < 792: Pr['air'] = 0.035 * abs(math.sin(math.pi * (f - 771) / 7))                                   # bouncy strut
+    hd = V(head(tuple(P)))
+    cam = hd + V((lerp(-1.9, -1.2, k), lerp(-3.7, -3.0, k), lerp(-0.55, -0.45, k)))                           # tracks him: face big
+    yaw = to_cam(P, cam, 35) if f < 792 else to_cam(P, cam, 15); e = 'confident'
+    if f >= 792: Pr = RR.wave_f(f - 792); e = blink(f, 794, 'confident', 'happy')
+    return look(cam, hd + V((0.25, 0.6, -0.35)), 20, lerp(4, -1, k), car=car, actors=[R('thief', tuple(P), yaw, Pr, e)])
 
 
-def s12c(u, t, f):            # restaurant terrace: he sips from a cup, pinky out
-    car = dict(P=(CAFE[0] + 5.5, CAFE[1] - 3.2), rot=math.radians(80)); P = V((CAFE[0] + 1.2, CAFE[1] - 2.8, 0)); hd = V(head(tuple(P)))
-    k = seg(f, 802, 820); az = math.radians(lerp(-40, -12, k)); d = lerp(2.9, 2.3, k)
+def s12c(u, t, f):            # restaurant terrace: he strolls in eating a croissant, big bite, happy chew
+    car = dict(P=(CAFE[0] + 5.5, CAFE[1] - 3.2), rot=math.radians(80)); P0 = V((CAFE[0] + 1.2, CAFE[1] - 2.8, 0))
+    P, Pr = walker(f, 802, 813, P0 + V((1.3, 0.7, 0)), P0); hd = V(head(tuple(P)))
+    k = seg(f, 802, 820); az = math.radians(lerp(-40, -14, k)); d = lerp(2.9, 2.3, k)
     cam = hd + V((d * math.sin(az), -d * math.cos(az), -0.3)); tgt = hd + V((0, 0, -0.3))
-    Pr = RR.idle((f % 48) / 48); s_ = math.sin(math.pi * seg(f, 803, 816)); Pr['arms'] = arms(r=mix(s_, CUP_OUT0, CUP_OUT1), l=OUT_ARMS[-1])   # arms out to the side: always outside the torso
-    e = 'blow' if 808 <= f < 812 else 'happy'                                       # bite (mouth open) then happy chew
-    return look(cam, tgt, 22, lerp(-3, 2, k), car=car, actors=[R('thief', tuple(P), to_cam(P, cam, 25), Pr, e, prop='croissant')])   # places set has a real croissant (no cup)
+    s_ = math.sin(math.pi * seg(f, 804, 817)); Pr['arms'] = arms(r=mix(s_, CUP_OUT0, CUP_OUT1), l=OUT_ARMS[-1])
+    e = 'blow' if 809 <= f < 813 else 'happy'                                       # bite (mouth open) then happy chew
+    if 813 <= f: Pr['squash'] = 1 + 0.03 * math.sin(f * 1.6)                         # chewing bob
+    return look(cam, tgt, 22, lerp(-3, 2, k), car=car, actors=[R('thief', tuple(P), to_cam(P, cam, 25), Pr, e, prop='croissant')])
 
 
-def s12d(u, t, f):            # airport apron: the car by the plane, he waves
+def s12d(u, t, f):            # airport: a plane TAKES OFF right behind him; he jumps and points up at it
     car = dict(P=(AIR[0] - 3.5, AIR[1] - 4.0), rot=math.radians(60)); P = V((AIR[0] - 1.0, AIR[1] - 5.5, 0)); k = seg(f, 820, 836)
-    cam = V((AIR[0] + lerp(-5.8, -4.2, k), AIR[1] - lerp(10.0, 8.4, k), lerp(1.0, 1.4, k)))
-    Pr = RR.wave_f(f - 816)
-    return look(cam, V((AIR[0] - 0.4, AIR[1] - 2.5, 1.5)), 22, lerp(5, -2, k), car=car, actors=[R('thief', tuple(P), to_cam(P, cam, 20), Pr, 'happy')])
+    hd = V(head(tuple(P)))
+    cam = hd + V((lerp(-2.6, -2.0, k), lerp(-3.9, -3.3, k), -0.75))                                         # low: plane climbs above him
+    Pr = dict(RR.idle(0.3), **RR.point_f(f - 820 + 4)); kk = RR.aoxs(f - 822, 2, 3, 2, 4, -0.2, 0.1)
+    Pr['air'] = 0.06 * max(0, kk); e = 'happy'
+    return look(cam, hd + V((0.6, 1.6, 0.7)), 20, lerp(5, -2, k), car=car, actors=[R('thief', tuple(P), to_cam(P, cam, 30), Pr, e)], plane=seg(f, 818, 836))
 
 
-# ------------------------------------------------------------------ SHOT 13: "One Tuesday, he spent 45 minutes outside a dentist." bored wait -> mega-grin + tooth sparkle
+# ------------------------------------------------------------------ SHOT 13: "One Tuesday, he spent 45 minutes outside a dentist." car waits, shadows sweep (time), he walks OUT with a mega-grin
 def s13(u, t, f):
-    car = dict(P=(DENT[0] - 0.6, DENT[1] - 4.3), rot=math.radians(-80)); P = V((DENT[0] + 3.4, DENT[1] - 4.1, 0)); hd = V(head(tuple(P)))
-    Pr = RR.idle((f % 60) / 60); e = 'deadpan'
-    for w0 in (862, 886):                                                          # checks his watch twice (A 2, X 3, hold, back)
-        if w0 <= f < w0 + 16:
-            kk = RR.aoxs(f - w0, 2, 3, 1, 3, -0.2, 0.1) * (1 - E_(f, w0 + 12, w0 + 16)); Pr['arms'] = arms(l=mix(max(0, min(1, kk)), RR.default_arm(-1), WATCH))
-            e = 'sus_l' if f - w0 > 3 else 'deadpan'
-    if 878 <= f < 884: Pr['squash'] = 0.97                                         # sigh: sags
-    # camera: slow arc round the car to him under the tooth sign, then a push onto his face for the grin
-    c = V((P.x - 0.6, P.y, 0)); a = math.radians(lerp(-50, -22, seg(f, 836, 900))); R0 = lerp(3.9, 3.1, seg(f, 836, 900))   # medium: the watch checks read
-    cam = c + V((R0 * math.sin(a), -R0 * math.cos(a), lerp(1.25, 1.35, seg(f, 836, 900)))); tgt = c + V((0.35, 0, 1.25))
-    yaw = to_cam(P, cam, 35)
-    if f >= 900:                                                                    # "outside a dentist": snaps round to us, GRIN (+ sparkle on the teeth)
-        k = E_(f, 900, 916); c2 = hd + V((-0.5, -2.0, -0.2)); c2 = c2 + (hd - c2) * 0.15 * seg(f, 916, 933)
-        cam = cam.lerp(c2, k); tgt = tgt.lerp(hd + V((0, 0, -0.15)), k); yaw = to_cam(P, cam, 15)
-        if f >= 905:
-            kk = RR.aoxs(f - 905, 2, 3, 2, 4, -0.2, 0.1); Pr['squash'] = 1 + 0.05 * kk; Pr['air'] = 0.02 * max(0, kk)
-            e = 'proud'; Pr['arms'] = arms(r=RR.THUMB_ARM) if f >= 912 else Pr.get('arms', arms())
+    car = dict(P=(DENT[0] - 0.6, DENT[1] - 4.3), rot=math.radians(-80))
+    P0 = V((DENT[0] + 2.6, DENT[1] - 1.2, 0)); P1 = V((DENT[0] + 3.2, DENT[1] - 4.1, 0))                    # from the door up to us
+    actors = []
+    if f >= 884:
+        P, Pr = walker(f, 884, 906, P0, P1); hd = V(head(tuple(P))); e = 'proud'
+        if f >= 906:
+            kk = RR.aoxs(f - 906, 2, 3, 2, 4, -0.2, 0.1); Pr['squash'] = 1 + 0.05 * kk; Pr['air'] = 0.03 * max(0, kk)
+            if f >= 912: Pr['arms'] = arms(r=RR.THUMB_ARM)
+    else:
+        P = P0; hd = V(head(tuple(P1)))
+    # camera: slow arc round the waiting car while the shadows sweep, then onto the door, then back with him to the grin
+    c = V((DENT[0] + 1.0, DENT[1] - 3.0, 0)); a = math.radians(lerp(-60, -20, seg(f, 836, 884))); R0 = lerp(6.0, 4.6, seg(f, 836, 884))
+    cam = c + V((R0 * math.sin(a), -R0 * math.cos(a), lerp(1.6, 1.35, seg(f, 836, 884)))); tgt = c + V((0.4, 1.0, 1.1))
+    if f >= 878:
+        k = E_(f, 878, 900); hd2 = V(head(tuple(P))) if f >= 884 else V(head(tuple(P0)))
+        c2 = hd2 + V((-0.9, -2.6, -0.25)); cam = cam.lerp(c2, k); tgt = tgt.lerp(hd2 + V((0, 0, -0.2)), k)
+        if f >= 900: c3 = hd + V((-0.5, -2.0, -0.2)); cam = c3 + (hd - c3) * 0.15 * seg(f, 912, 933); tgt = hd + V((0, 0, -0.15))
+    if f >= 884: actors = [R('thief', tuple(P), to_cam(P, cam, 15), Pr, e)]
     sp = []
     if 910 <= f < 924:                                                              # ding: a star pops on his teeth
         q = seg(f, 910, 924); sp = [(tuple(hd + V((0.0, -0.28, -0.12)) + (cam - hd).normalized() * 0.15), 0.22 * math.sin(math.pi * q))]
-    return look(cam, tgt, 22, lerp(2, -2, seg(f, 836, 933)), car=car, actors=[R('thief', tuple(P), yaw, Pr, e)], sparks=sp)
+    return look(cam, tgt, 22, lerp(2, -2, seg(f, 836, 933)), car=car, actors=actors, sparks=sp, sweep=seg(f, 840, 884))
 
 
 # ------------------------------------------------------------------ SHOT 14 (day): two guards march in, fold their arms; she points at her eyes then them; day -> night
@@ -295,10 +305,10 @@ SHOTS2 = [
     ('s10_remote', s10, 'day', CUTS2[3], CUTS2[4], 'dissolve'),
     ('s11_gps', s11, 'day', CUTS2[4], CUTS2[5], 'dissolve'),
     ('s12_ware', s12a, 'places', CUTS3[0], CUTS3[1], 'dissolve'),
-    ('s12_hotel', s12b, 'places', CUTS3[1], CUTS3[2], 'cut'),
-    ('s12_cafe', s12c, 'places', CUTS3[2], CUTS3[3], 'cut'),
-    ('s12_air', s12d, 'places', CUTS3[3], CUTS3[4], 'cut'),
-    ('s13_dentist', s13, 'places', CUTS3[4], CUTS3[5], 'cut'),
+    ('s12_hotel', s12b, 'places', CUTS3[1], CUTS3[2], 'fly'),
+    ('s12_cafe', s12c, 'places', CUTS3[2], CUTS3[3], 'fly'),
+    ('s12_air', s12d, 'places', CUTS3[3], CUTS3[4], 'fly'),
+    ('s13_dentist', s13, 'places', CUTS3[4], CUTS3[5], 'fly'),
     ('s14_guards', s14, 'day', CUTS3[5], CUTS3[6], 'dissolve'),
 ]
 B3.SHOTS = B4.SHOTS = B5.B3.SHOTS + SHOTS2
@@ -314,8 +324,29 @@ def state_at(f):
     return s, nm
 B3.state_at = state_at
 
+# montage camera TRAVEL between places (user: "Camara travel where?"): short eased fly, crane up over the roofs, roll, switch at peak speed
+FLY_TW = 0.2                                                    # 6 frames speeding up + 6 slowing down: the short montage beats keep a hold
+FLY_H = {'s12_hotel': 9.0, 's12_cafe': 6.0, 's12_air': 9.0, 's13_dentist': 9.0}
+_state_c = B3.state_at
+def state_at(f):
+    s, nm = _state_c(f); t = f / FPS
+    for j, sh in enumerate(B3.SHOTS):
+        if sh[5] == 'fly' and abs(t - sh[3]) < FLY_TW:
+            tb = sh[3]; a = B3.raw(j - 1, min(t, tb)); z = B3.raw(j, max(t, tb)); k = ease((t - (tb - FLY_TW)) / (2 * FLY_TW))
+            b = FLY_H[sh[0]] * math.sin(math.pi * k)
+            cam = V(a['cam']).lerp(V(z['cam']), k) + V((0, 0, b)); tg = V(a['tgt']).lerp(V(z['tgt']), k) + V((0, 0, 0.35 * b))
+            fwd = V(z['cam']) - V(a['cam']); fwd.z = 0; fwd.normalize(); w = math.sin(math.pi * k) ** 0.6     # NO sideways slide (rule): look where we fly
+            ahead = cam + fwd * 12 + V((0, 0, -0.35 * b)); tg = tg.lerp(ahead, w)
+            s['cam'] = tuple(cam); s['tgt'] = tuple(tg); s['lens'] = lerp(a['lens'], z['lens'], k)
+            s['roll'] = lerp(a.get('roll', 0), z.get('roll', 0), k) + 6 * math.sin(math.pi * k)
+    return s, nm
+B3.state_at = state_at
+
 
 # ------------------------------------------------------------------ build: the wall clock (hands only, no numbers) + dust puff balls
+PLANE_NOSE, PLANE_AXIS, PLANE_PITCH = 0.0, 'Y', -12.0                    # take-off direction / pitch (checked on a test frame)
+
+
 def make_clock():
     m_face = B4.flat('clock_face', (0.95, 0.93, 0.86), 0.5); m_rim = B4.flat('clock_rim', (0.75, 0.56, 0.2), 0.3, metal=1.0)
     m_hand = B4.flat('clock_hand', (0.05, 0.05, 0.06), 0.4)
@@ -357,6 +388,15 @@ def apply(sc, s):
     if h is not None and G.get('clock_h') is not None:
         G['clock_h'].rotation_euler = (0, math.radians((h % 12) / 12 * 360), 0)
         G['clock_m'].rotation_euler = (0, math.radians((h % 1) * 360), 0)
+    if 'plane_fly' not in G:                                                   # the parked airport plane (AIR+(2,4)) is the one that takes off
+        pls = [o for o in sc.objects if o.parent is None and (o.location - V((B4.AIR[0] + 2.0, B4.AIR[1] + 4.0, 0))).length < 0.3]
+        G['plane_fly'] = (pls[0], pls[0].location.copy(), pls[0].rotation_euler.copy()) if pls else None
+    if G['plane_fly']:
+        o, L0, R0_ = G['plane_fly']; q = s.get('plane', 0.0); fw = V((math.cos(R0_.z + math.radians(PLANE_NOSE)), math.sin(R0_.z + math.radians(PLANE_NOSE)), 0))
+        o.location = L0 + fw * (26 * q * q) + V((0, 0, 9 * max(0, q - 0.25) ** 1.6)); o.rotation_euler = R0_.copy()
+        o.rotation_euler.rotate_axis('X' if PLANE_AXIS == 'X' else 'Y', math.radians(PLANE_PITCH * min(1, max(0, q - 0.2) * 3)))
+    if '_sunr' not in G: G['_sunr'] = [(o, o.rotation_euler.z) for o in sc.objects if o.type == 'LIGHT' and o.data.type == 'SUN']
+    for o, z0 in G['_sunr']: o.rotation_euler.z = z0 + math.radians(150) * s.get('sweep', 0.0)    # shadows sweep: time passes
     k = s.get('dusk', 0.0)                                                    # day -> night time-lapse: sun fades + goes blue, sky darkens
     if '_sun0' not in G:
         G['_sun0'] = [(o, o.data.energy, tuple(o.data.color)) for o in sc.objects if o.type == 'LIGHT' and o.data.type == 'SUN']
@@ -373,14 +413,16 @@ def apply(sc, s):
 def main():
     import time
     a = sys.argv[1:]; rng = None; only = None; pre = None
-    if '--pre' in a: i = a.index('--pre'); pre = int(a[i + 1]); a = a[:i] + a[i + 2:]
+    if '--pre' in a: i = a.index('--pre'); pre = a[i + 1]; a = a[:i] + a[i + 2:]          # shot number (12) or sub-shot name (s12_hotel)
     if '--range' in a: i = a.index('--range'); rng = (int(a[i + 1]), int(a[i + 2])); a = a[:i] + a[i + 3:]
     if '--frames' in a: i = a.index('--frames'); only = [int(x) for x in a[i + 1].split(',')]; a = a[:i] + a[i + 2:]
     which = a[0]
     shots = {}
     for sh in B3.SHOTS: shots.setdefault(int(sh[0].split('_')[0][1:]), sh)          # first sub-shot of each shot number
     if pre:
-        nm, fn, st, t0, t1, tr = shots[pre]; f0 = F(t0); out_dir = os.path.join(B3.FR, f'pre{pre:02d}'); frames = list(range(f0 - B5.DISS, f0))
+        if pre.isdigit(): nm, fn, st, t0, t1, tr = shots[int(pre)]; out_dir = os.path.join(B3.FR, f'pre{int(pre):02d}')
+        else: nm, fn, st, t0, t1, tr = next(sh for sh in B3.SHOTS if sh[0] == pre); out_dir = os.path.join(B3.FR, f'pre_{pre}')
+        f0 = F(t0); frames = list(range(f0 - B5.DISS, f0))
     else:
         out_dir = B3.FR
         frames = [f for (nm, fn, st, t0, t1, tr) in SHOTS2 if st == which for f in range(F(t0), F(t1))]
@@ -397,6 +439,8 @@ def main():
         else:
             s, nmx = B3.state_at(f)
         s['_t'] = f / 30.0; apply(sc, s)
+        if pre and n > 0:                                                   # held frame: copy the first render
+            import shutil; shutil.copy(os.path.join(out_dir, f'{frames[0]:04d}.png'), os.path.join(out_dir, f'{f:04d}.png')); continue
         sc.render.filepath = os.path.join(out_dir, f'{f:04d}.png'); bpy.ops.render.render(write_still=True)
         if n % 10 == 0: print(f'frame {f} shot {nmx} {n + 1}/{len(frames)} {(time.time() - t0_) / (n + 1):.1f}s/frame', flush=True)
 

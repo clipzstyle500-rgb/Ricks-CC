@@ -12,7 +12,7 @@ FC = [0, 88, 149, 225, 292, 352, 418, 489, 548, 632, 681, 741, 836, 933, 1023]
 NAMES = ['shot01_steal', 'shot02_times', 'shot03_gas', 'shot04_police', 'shot05_back', 'shot06_fresh',
          'shot07_vanish', 'shot08_back8', 'shot09_gate', 'shot10_remote', 'shot11_gps', 'shot12_montage', 'shot13_dentist', 'shot14_guards']
 DISSOLVES = [(149, 'pre2'), (225, 'pre'), (418, 'pre07'), (489, 'pre08'), (548, 'pre09'), (632, 'pre10'), (681, 'pre11'), (741, 'pre12'), (933, 'pre14')]
-WHIPS = [771, 802, 820, 836]                                   # montage cuts: horizontal whip smear on 2 frames each side (Ricks fast montage)   # cut frame, held-first-frame pre-roll folder
+WHIPS = []   # NO whip smear (rules: no motion blur, no slide transitions) - montage uses camera travels (bugatti_full5 'fly')                                   # montage cuts: horizontal whip smear on 2 frames each side (Ricks fast montage)   # cut frame, held-first-frame pre-roll folder
 DISS = 8
 def F(fr): return fr / 30.0
 NEW_EVENTS = [  # shots 7-11 (frame -> on-screen action)
@@ -29,8 +29,7 @@ NEW_EVENTS = [  # shots 7-11 (frame -> on-screen action)
     # 11: tucks the tracker (rustle), LED beeps, sly wink
     (F(700), 'tray_slide', 0.45, 0.4), (F(704), 'click', 0.5, 0.2), (F(720), 'click', 0.5, 0.2), (F(728), 'wink', 0.66, 0.4),
     # 12: montage whips, hotel wave (wink), croissant bite, plane roar at the airport
-    (F(769), 'whoosh', 0.5, 0.4), (F(800), 'whoosh', 0.5, 0.4), (F(790), 'wink', 0.6, 0.4), (F(808), 'bite', 0.8, 0.4), (F(818), 'whoosh', 0.5, 0.4),
-    (F(820), 'airport', 0.6, 1.0), (F(834), 'whoosh', 0.5, 0.4),
+    (F(790), 'wink', 0.6, 0.4), (F(808), 'bite', 0.8, 0.4), (F(820), 'airport', 0.6, 1.0),   # no whoosh on cuts (rule)
     # 13: bored watch checks, then the grin + tooth sparkle ding
     (F(866), 'click', 0.45, 0.2), (F(890), 'click', 0.45, 0.2), (F(910), 'ding', 0.87, 0.6), (F(911), 'sparkle', 0.6, 0.8),
     # 14: guards march in (boots), arms fold, she points, dusk
