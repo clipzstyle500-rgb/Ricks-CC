@@ -328,7 +328,7 @@ def guards_at_table(f, cam, toast=None, flash=True):
     pr1 = 'croissant' if f >= 1186 else None
     k1 = E_(f, 1178, 1186)
     a1['arms'] = arms(r=mix(k1, OUT_ARMS[1], CUP_OUT0) if f < 1196 else mix(E_(f, 1196, 1204), CUP_OUT0, CUP_RAISE), l=OUT_ARMS[-1])
-    P1 = (G1S.x, G1S.y, CHAIR_Z); P2 = (G2S.x - 0.3 - 0.3 * E_(f, 1212, 1230), G2S.y + 0.15, CHAIR_Z)   # guard 2 side-steps to peek at the keys (never hidden behind him)
+    P1 = (G1S.x + 0.55 * E_(f, 1206, 1222), G1S.y - 0.1 * E_(f, 1206, 1222), CHAIR_Z); P2 = (G2S.x - 0.3 - 0.3 * E_(f, 1212, 1230), G2S.y + 0.15, CHAIR_Z)   # guard 2 side-steps to peek at the keys (never hidden behind him)
     return [R('guard', P1, to_cam(G1S, cam, 25), a1, e1, prop=pr1),
             R('guard', P2, to_cam(G2S, cam, -25), a2, e2, prop=pr2)]
 
