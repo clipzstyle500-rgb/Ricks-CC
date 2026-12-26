@@ -809,7 +809,9 @@ def place_held(actors):
         if r is None: continue
         hand = hand_uv(a); lh = G.setdefault('_lasthand', {})
         if hand is None:                                                                # retry on the same pose without lean / squash (the marker detector fails on some leans)
-            strip = lambda d: {k: v for k, v in d.items() if k not in ('lean', 'lean_side', 'squash', 'hip_dy')}
+            def strip(d):
+                if not isinstance(d, dict): return d
+                return {k: strip(v) for k, v in d.items() if k not in ('lean', 'lean_side', 'squash', 'hip_dy')}
             try: hand = hand_uv(dict(a, pose=strip(a['pose']), _ph=strip(a['_ph'])))
             except Exception: hand = None
         if hand is None: hand = lh.get((a['kind'], key))                              # detector missed the marker on this pose: keep the last hand spot (prop never vanishes)

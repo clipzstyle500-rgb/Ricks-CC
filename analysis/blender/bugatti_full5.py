@@ -307,6 +307,9 @@ def seated(Pr):
     return dict(Pr, legs=SEAT_LEGS)
 
 
+G2CUP = [(-0.34, 0.2, 0.3), (-0.42, 0.18, 0.62)]                                # guard 2's cup at the chest (its marker is always found)
+
+
 def guards_at_table(f, cam, toast=None, flash=True):
     """Flashback: the two guards greet the 'driver': guard 1 takes the coffee (cup from 1173), guard 2 shakes his hand (1180-1202) then gets a croissant;
     both nod, laugh and bounce the whole time (user: characters stuck)."""
@@ -319,17 +322,20 @@ def guards_at_table(f, cam, toast=None, flash=True):
     k2 = E_(f, 1160, 1170)
     if f < 1180: a2['arms'] = arms(r=OUT_ARMS[1], l=mix(k2, OUT_ARMS[-1], [(-0.34, 0.2, 0.3), (-0.42, 0.18, 0.62)]))
     elif f < 1204:                                                                       # toast: a happy hop, cup held out (mirrored raised poses lose the prop)
-        a2['arms'] = arms(r=mix(math.sin(math.pi * seg(f, 1180, 1204)), OUT_ARMS[1], [(0.42, -0.02, 0.14), (0.5, -0.3, 0.2)]), l=MIR(CUP_OUT1))
+        a2['arms'] = arms(r=mix(math.sin(math.pi * seg(f, 1180, 1204)), OUT_ARMS[1], [(0.42, -0.02, 0.14), (0.5, -0.3, 0.2)]), l=G2CUP)
         a2['hip_dy'] = -0.06 * abs(math.sin((f - 1180) * 0.4))
     else:                                                                                # sips: leans back, eyes shut
-        k = math.sin(math.pi * seg(f, 1206, 1226)); a2['arms'] = arms(r=OUT_ARMS[1], l=MIR(CUP_OUT1)); a2['lean'] = -9 * k
+        k = math.sin(math.pi * seg(f, 1206, 1226)); a2['arms'] = arms(r=OUT_ARMS[1], l=G2CUP); a2['lean'] = -9 * k
         if k > 0.6: e2 = 'closed'
     # guard 1 picks the croissant off the table and waves it, laughing
     pr1 = 'croissant' if f >= 1186 else None
     k1 = E_(f, 1178, 1186)
     a1['arms'] = arms(r=mix(k1, OUT_ARMS[1], CUP_OUT0) if f < 1196 else mix(E_(f, 1196, 1204), CUP_OUT0, CUP_RAISE), l=OUT_ARMS[-1])
-    P1 = (G1S.x + 0.55 * E_(f, 1206, 1222), G1S.y - 0.1 * E_(f, 1206, 1222), CHAIR_Z); P2 = (G2S.x - 0.3 - 0.3 * E_(f, 1212, 1230), G2S.y + 0.15, CHAIR_Z)   # guard 2 side-steps to peek at the keys (never hidden behind him)
-    return [R('guard', P1, to_cam(G1S, cam, 25), a1, e1, prop=pr1),
+    if f >= 1210:                                                                        # guard 1 strolls off left, munching (the push would slice him at the edge)
+        w = dict(RR.walk(((f - 1210) % 16) / 16)); w['arms'] = a1['arms']; w['hold_side'] = a1.get('hold_side', 1); a1 = w
+    P1 = (G1S.x - 1.6 * E_(f, 1210, 1236), G1S.y - 0.15 * E_(f, 1210, 1236), CHAIR_Z); P2 = (G2S.x - 0.3, G2S.y + 0.15, CHAIR_Z)   # guard 2 side-steps to peek at the keys (never hidden behind him)
+    out = [R('guard', P1, to_cam(G1S, cam, 25) if f < 1210 else to_cam(G1S, cam, 60), a1, e1, prop=pr1)] if f < 1238 else []
+    return out + [
             R('guard', P2, to_cam(G2S, cam, -25), a2, e2, prop=pr2)]
 
 
