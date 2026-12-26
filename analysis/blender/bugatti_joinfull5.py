@@ -49,11 +49,11 @@ NEW_EVENTS = [  # shots 7-11 (frame -> on-screen action)
     # 15: she runs in (steps), skids, gasps
     (F(1027), 'step', 0.4, 0.2), (F(1033), 'step', 0.4, 0.2), (F(1040), 'skid', 0.7, 0.8), (F(1046), 'gasp', 0.75, 0.8),
     # 16: guard sips (slurp), other bites the croissant, cup raised (clink)
-    (F(1103), 'slurp', 0.75, 0.6), (F(1132), 'bite', 0.8, 0.4), (F(1142), 'clink', 0.55, 0.6),
+    (F(1101), 'slurp', 0.75, 0.6), (F(1134), 'bite', 0.8, 0.4), (F(1120), 'clink', 0.55, 0.6),
     # 17: flashback: cup handed over, handshake, cap tip, keys jingle, wink
     (F(1168), 'tray_slide', 0.35, 0.3), (F(1191), 'swing', 0.4, 0.3), (F(1214), 'swing', 0.45, 0.3), (F(1233), 'keys', 0.8, 0.9), (F(1244), 'wink', 0.66, 0.4),
     # 19: tyre onto the hub (air wrench), brake sparks, oil glug
-    (F(1286), 'air_wrench', 0.6, 1.2), (F(1298), 'sparks', 0.6, 0.9), (F(1320), 'gurgle', 0.6, 1.0),
+    (F(1284), 'air_wrench', 0.6, 1.2), (F(1298), 'sparks', 0.6, 0.9), (F(1320), 'gurgle', 0.6, 1.0),
 ]
 
 

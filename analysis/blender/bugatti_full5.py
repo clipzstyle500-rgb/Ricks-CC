@@ -290,7 +290,8 @@ def s14(u, t, f):
 
 
 # =================================================================== PART 3 (shots 15-19 merged into 3 smooth shots, >= 2 s each)
-CUTS4 = [34.10, 35.55, 38.55, 41.70, 44.77]                       # 1023 | 1157 flashback | 1251 garage ("Meanwhile" starts 41.84) | 1343
+CUTS4 = [34.10, 35.55, 38.55, 41.70, 44.77]
+B4.HELD['croissant'] = (0.44, 80)                           # bigger croissant: readable in the guard's hand                       # 1023 | 1157 flashback | 1251 garage ("Meanwhile" starts 41.84) | 1343
 import ricks_specs as RS_
 RS_.S['bug_thief_drv'] = dict(main=(28, 28, 34), sec=(235, 235, 238), top='suit', hat='peaked', hat_col=(24, 24, 28), hat_star=False,
                               hair='tufts', hair_col=(52, 36, 30), eye_mask=True)                  # chauffeur suit + cap, mask still on
@@ -306,18 +307,24 @@ def seated(Pr):
     return dict(Pr, legs=SEAT_LEGS)
 
 
-def guards_at_table(f, cam, toast=None, flash=False):
-    """Both guards seated at the table: guard 1 sips coffee (cup), guard 2 munches a croissant; blissful."""
-    a1 = seated(RR.idle((f % 50) / 50)); a2 = seated(RR.idle(((f + 17) % 54) / 54)); e1 = e2 = 'happy'
-    s1 = math.sin(math.pi * seg(f, 1100, 1116)) if not flash else 0.0                    # sip ("sipping")
-    a1['arms'] = arms(r=mix(s1, HOLD_LOW, CUP_UP), l=OUT_ARMS[-1]); e1 = 'closed' if 1103 <= f < 1114 else 'happy'
-    if toast is not None and f >= toast: a1['arms'] = arms(r=mix(E_(f, toast, toast + 6), HOLD_LOW, CUP_RAISE), l=OUT_ARMS[-1])
-    s2 = math.sin(math.pi * seg(f, 1126, 1142)) if not flash else 0.0                    # bite ("eating croissants")
-    a2['arms'] = arms(r=mix(s2, CUP_OUT0, CUP_OUT1), l=OUT_ARMS[-1]); e2 = 'blow' if 1132 <= f < 1136 else ('closed' if 1136 <= f < 1148 else 'happy')
-    if not flash and f >= 1136: a2['squash'] = 1 + 0.03 * math.sin(f * 1.6)               # chewing bob
-    P1 = (G1S.x, G1S.y, CHAIR_Z); P2 = (G2S.x - (0.5 * E_(f, 1212, 1230) if flash else 0.0), G2S.y, CHAIR_Z)   # flashback: guard 2 side-steps to peek at the keys (never hidden behind him)
-    return [R('guard', P1, to_cam(G1S, cam, 25), a1, e1, prop='cup' if (not flash or f >= 1173) else None),
-            R('guard', P2, to_cam(G2S, cam, -25), a2, e2, prop='croissant')]
+def guards_at_table(f, cam, toast=None, flash=True):
+    """Flashback: the two guards greet the 'driver': guard 1 takes the coffee (cup from 1173), guard 2 shakes his hand (1180-1202) then gets a croissant;
+    both nod, laugh and bounce the whole time (user: characters stuck)."""
+    b1 = abs(math.sin((f - 1150) * 0.3)); b2 = abs(math.sin((f - 1144) * 0.28))
+    a1 = dict(RR.idle((f % 40) / 40)); a2 = dict(RR.idle(((f + 13) % 44) / 44))
+    a1.update(lean=6 * math.sin((f - 1156) * 0.2), hip_dy=-0.035 * b1); a2.update(lean=6 * math.sin((f - 1156) * 0.2 + 1.4), hip_dy=-0.03 * b2)
+    e1 = 'laughing' if (f // 10) % 2 else 'happy'; e2 = 'laughing' if ((f + 5) // 10) % 2 else 'happy'
+    k1 = E_(f, 1160, 1170)                                                               # guard 1 reaches for the coffee, then holds it up, delighted
+    a1['arms'] = arms(r=mix(k1, OUT_ARMS[1], CUP_OUT0) if f < 1176 else mix(E_(f, 1176, 1184), CUP_OUT0, CUP_RAISE), l=OUT_ARMS[-1])
+    a2['hold_side'] = -1; pr2 = None
+    if f < 1180: a2['arms'] = arms(r=OUT_ARMS[1], l=OUT_ARMS[-1])
+    elif f < 1204:                                                                       # handshake: his left hand out to the thief, pumping
+        a2['arms'] = arms(r=OUT_ARMS[1], l=mix(E_(f, 1180, 1186), OUT_ARMS[-1], [(-0.36, 0.22, 0.32), (-0.44, 0.24 + 0.05 * math.sin((f - 1186) * 1.1), 0.64)]))
+    else:                                                                                # gets his croissant, shows it off
+        a2['arms'] = arms(r=OUT_ARMS[1], l=MIR(CUP_OUT1)); pr2 = 'croissant'
+    P1 = (G1S.x, G1S.y, CHAIR_Z); P2 = (G2S.x - 0.5 * E_(f, 1212, 1230), G2S.y, CHAIR_Z)   # guard 2 side-steps to peek at the keys (never hidden behind him)
+    return [R('guard', P1, to_cam(G1S, cam, 25), a1, e1, prop='cup' if f >= 1173 else None),
+            R('guard', P2, to_cam(G2S, cam, -25), a2, e2, prop=pr2)]
 
 
 def s15(u, t, f):            # "Next morning, the Bugatti was gone, and both guards were outside sipping free coffee and eating croissants."
@@ -333,20 +340,63 @@ def s15(u, t, f):            # "Next morning, the Bugatti was gone, and both gua
     return look(camA, tgA, 22, lerp(-2, 1, seg(f, 1023, 1066)), car=None, actors=[R('girl', tuple(Pg), to_cam(Pg, camA, 30), Pr, e, h=1.75)], gate=0.0)
 
 
-def s16(u, t, f):            # dissolve: "...and both guards were outside sipping free coffee and eating croissants." (no crane over the gate: user: no fast/cheap travel)
-    q = seg(f, 1066, 1156); a = math.radians(lerp(-24, -8, q))                          # slow arc + push on the two of them, gate pillar behind
-    c = TABLE + V((0.0, -0.2, 0)); Rr = lerp(3.3, 2.7, E_(f, 1066, 1156))
-    cam = c + V((Rr * math.sin(a), -Rr * math.cos(a), lerp(1.2, 1.05, q))); tgt = c + V((0, 0, 0.9))
-    return look(cam, tgt, 22, lerp(-2, 2, q), car=None, actors=guards_at_table(f, cam, toast=1140), gate=0.0, table=1)
+MIR = lambda arm: [(-x, y, z) for x, y, z in arm]
+
+
+def guards_coffee(f, cam):
+    """Coffee shot: both guards ACT all the time (user: guards stuck). Words: sipping 1101-1110, free coffee 1110-1128, eating croissants 1134-1152.
+    (no lean_side: it hides held props; guard 2 holds the croissant in the hand AWAY from the table so it reads as held)"""
+    b1 = abs(math.sin((f - 1066) * 0.32)); b2 = abs(math.sin((f - 1060) * 0.3))
+    a1 = dict(RR.idle((f % 40) / 40)); a2 = dict(RR.idle(((f + 13) % 44) / 44)); e1 = e2 = 'happy'
+    WAVE_L = [(-0.42, -0.02, 0.14), (-0.5, -0.32, 0.2)]
+    # guard 1 (cup): chats + laughs, bouncing, free arm gesturing -> big sip leaning back, eyes shut -> "free coffee!": cup up + other arm up -> laughs at the chewing
+    if f < 1096:
+        g = 0.5 + 0.5 * math.sin((f - 1066) * 0.35)
+        a1.update(lean=5 * math.sin((f - 1066) * 0.15), hip_dy=-0.04 * b1); e1 = 'laughing' if (f // 9) % 2 else 'happy'
+        a1['arms'] = arms(r=CUP_OUT0, l=mix(g, OUT_ARMS[-1], WAVE_L))
+    elif f < 1116:
+        k = E_(f, 1096, 1103); a1.update(lean=-10 * k, squash=1 + 0.03 * k); e1 = 'closed' if f >= 1101 else 'happy'
+        a1['arms'] = arms(r=mix(k, CUP_OUT0, CUP_UP), l=OUT_ARMS[-1])
+    elif f < 1132:
+        k = E_(f, 1116, 1124); a1.update(lean=-10 * (1 - k), hip_dy=-0.05 * math.sin(math.pi * seg(f, 1116, 1126))); e1 = 'happy'
+        a1['arms'] = arms(r=mix(k, CUP_UP, CUP_RAISE), l=mix(k, OUT_ARMS[-1], WAVE_L))
+    else:
+        a1.update(hip_dy=-0.045 * b1, lean=4 * math.sin((f - 1132) * 0.5)); e1 = 'laughing'
+        a1['arms'] = arms(r=CUP_RAISE, l=mix(E_(f, 1132, 1138), WAVE_L, [(-0.4, 0.1, 0.25), (-0.3, 0.05, 0.5)]))
+    # guard 2 (croissant, LEFT hand): nods + laughs -> shows off the croissant -> BIG bite leaning in -> chews, eyes shut, bouncing
+    a2['hold_side'] = -1
+    if f < 1100:
+        a2.update(lean=5 * math.sin((f - 1066) * 0.15 + 1.2), hip_dy=-0.035 * b2); e2 = 'laughing' if ((f + 4) // 9) % 2 else 'happy'
+        a2['arms'] = arms(r=mix(0.5 + 0.5 * math.sin((f - 1066) * 0.3), OUT_ARMS[1], [(0.42, -0.02, 0.14), (0.5, -0.3, 0.2)]), l=MIR(CUP_OUT1))
+    elif f < 1130:
+        a2.update(lean=3 * math.sin((f - 1100) * 0.25), hip_dy=-0.02 * b2); e2 = 'happy'
+        a2['arms'] = arms(r=OUT_ARMS[1], l=MIR(CUP_OUT1))
+    elif f < 1140:
+        k = E_(f, 1130, 1136); a2.update(lean=12 * k, squash=1 - 0.04 * k); e2 = 'blow' if f >= 1134 else 'happy'
+        a2['arms'] = arms(r=OUT_ARMS[1], l=MIR(CUP_OUT1))
+    else:
+        k = E_(f, 1140, 1146); a2.update(lean=12 * (1 - k), squash=1 + 0.06 * math.sin(f * 1.5), hip_dy=-0.03 * b2); e2 = 'closed'
+        a2['arms'] = arms(r=mix(k, OUT_ARMS[1], [(0.4, 0.1, 0.25), (0.3, 0.05, 0.5)]), l=MIR(CUP_OUT1))
+    P1 = (G1S.x, G1S.y, CHAIR_Z); P2 = (G2S.x, G2S.y, CHAIR_Z)
+    return [R('guard', P1, to_cam(G1S, cam, 25), a1, e1, prop='cup'), R('guard', P2, to_cam(G2S, cam, -25), a2, e2, prop='croissant')]
+
+
+def s16(u, t, f):            # dissolve: "...and both guards were outside sipping free coffee and eating croissants."
+    q = seg(f, 1066, 1156); a = math.radians(lerp(-24, -6, E_(f, 1066, 1156)))          # visible arc + push, low camera tilted up (no half-frame floor)
+    c = TABLE + V((0.12, -0.25, 0)); Rr = lerp(2.9, 2.6, E_(f, 1066, 1156))
+    cam = c + V((Rr * math.sin(a), -Rr * math.cos(a), lerp(0.8, 0.9, q))); tgt = c + V((0, 0, lerp(1.45, 1.3, q)))
+    return look(cam, tgt, 19, lerp(-3, 3, q), car=None, actors=guards_coffee(f, cam), gate=0.0, table=1)
 
 
 def s17(u, t, f):            # flashback (warm): "The thief had told them he was the driver. He wore a suit, he had the keys."
     Pt = TABLE + V((1.0, -1.3, 0)); hd = V(head(tuple(Pt)))                   # right of guard 2: nobody hidden behind him
     Pr = RR.idle((f % 48) / 48); e = 'confident'; prop = None
     if f < 1176:                                                                         # hands guard 1 the coffee
-        k = math.sin(math.pi * seg(f, 1158, 1178)); Pr['arms'] = arms(r=mix(k, OUT_ARMS[1], [(0.34, 0.2, 0.32), (0.42, 0.22, 0.66)]), l=OUT_ARMS[-1]); prop = 'cup' if f < 1173 else None
+        k = math.sin(math.pi * seg(f, 1158, 1178)); Pr['hold_side'] = -1; Pr['lean'] = 8 * k             # the arm on the guards' side, leaning in
+        Pr['arms'] = arms(r=OUT_ARMS[1], l=mix(k, OUT_ARMS[-1], [(-0.34, 0.2, 0.32), (-0.42, 0.22, 0.66)])); prop = 'cup' if f < 1173 else None
     elif f < 1204:                                                                       # shakes guard 2's hand
-        k = math.sin(math.pi * seg(f, 1180, 1202)); Pr['arms'] = arms(r=mix(k, OUT_ARMS[1], [(0.34, 0.22, 0.32), (0.44, 0.26, 0.64)]), l=OUT_ARMS[-1])
+        k = math.sin(math.pi * seg(f, 1180, 1202)); Pr['lean'] = 6 * k; Pr['hip_dy'] = -0.03 * abs(math.sin((f - 1180) * 0.55))
+        Pr['arms'] = arms(r=OUT_ARMS[1], l=mix(k, OUT_ARMS[-1], [(-0.34, 0.22, 0.32), (-0.44, 0.26 + 0.05 * math.sin((f - 1186) * 1.1), 0.64)]))
     elif f < 1232:                                                                       # "suit": tips the chauffeur cap (A, X, S), smug
         kk = max(0.0, RR.aoxs(f - 1210, 2, 4, 2, 5, -0.2, 0.12)); Pr['arms'] = arms(r=mix(min(1, kk), RR.default_arm(1), TIP), l=OUT_ARMS[-1]); e = 'smug'
     else:                                                                                # "keys": holds the keys up and jingles them, then winks
@@ -363,33 +413,42 @@ def s17(u, t, f):            # flashback (warm): "The thief had told them he was
 GWHEEL = V((1.35, -0.98, 0.0))                              # garage: front-left wheel of the car on the lift (local x -0.95, y +1.35)
 
 
-def s19(u, t, f):            # garage: "Meanwhile, the car got new tires, new brakes and fresh oil."
-    car = dict(P=(0.0, 0.0), rot=math.radians(90)); P = V((GWHEEL.x - 0.85, GWHEEL.y - 0.75, 0)); hd = V(head(tuple(P)))   # wheel beside him in frame, never behind him
-    Pr = RR.idle((f % 44) / 44); e = 'happy'; prop = None; sp = []; tyre = None
-    hub = GWHEEL + V((0, -0.08, WHEEL_Z))
-    q = seg(f, 1251, 1343)
-    cam = hd + V((lerp(1.45, 0.85, q), lerp(-1.85, -1.45, q), lerp(-0.3, -0.42, q)))     # close: he fills the frame (no small figure, no half-frame floor)
-    fw = V((cam.x - P.x, cam.y - P.y, 0)).normalized()
-    if f < 1290:                                                                         # "new tires": carries the new tyre in both hands, sets it on the hub (pop)
-        k = E_(f, 1274, 1287); sd = V((fw.y, -fw.x, 0)); sd = sd if sd.x > 0 else -sd; held = P + fw * 0.2 + sd * 0.55 + V((0, 0, 0.62))   # tyre held at his side (toward the wheel), never over his body
-        if f < 1287: tyre = (tuple(held.lerp(hub + V((0, -0.12, 0)), k)), 0.0)
-        reach = 0.6 + 0.25 * k
-        Pr['arms'] = arms(r=[(0.3, 0.3, 0.3), (0.2, 0.36, reach)], l=[(-0.3, 0.3, 0.3), (-0.2, 0.36, reach)]); e = 'happy'
-        if f >= 1286: sp = [(tuple(hub + V((0, -0.3, 0.1))), 0.4 * math.sin(math.pi * seg(f, 1286, 1292)))]
-    elif f < 1316:                                                                       # "new brakes": sparks fly off the disc, he leans back, shields his face
-        kk = RR.aoxs(f - 1298, 2, 3, 2, 4, -0.2, 0.1)
-        Pr['arms'] = arms(r=mix(E_(f, 1298, 1303), OUT_ARMS[1], [(0.36, 0.0, 0.2), (0.3, -0.36, 0.3)]), l=OUT_ARMS[-1]); e = 'shocked' if f < 1306 else 'happy'
-        Pr['squash'] = 1 - 0.04 * max(0, kk)
-        for i in range(5):
-            qq = seg(f, 1298 + 2 * i, 1306 + 2 * i)
-            if 0 < qq < 1: sp.append((tuple(hub + V((-0.15 - 0.5 * qq * (i % 3 - 1), -0.3 - 0.2 * qq, 0.15 + 0.45 * qq * (1 + i % 2)))), 0.32 * math.sin(math.pi * qq)))
-    else:                                                                                # "fresh oil": pours the oil can (glug), then wipes his brow, proud
-        prop = 'oilcan' if f < 1334 else None
-        k = math.sin(math.pi * seg(f, 1318, 1334)); Pr['arms'] = arms(r=mix(k, HOLD_LOW, [(0.38, 0.16, 0.34), (0.4, 0.02, 0.62)]), l=OUT_ARMS[-1])
-        if f >= 1334: Pr['arms'] = arms(r=mix(E_(f, 1334, 1339), OUT_ARMS[1], SALUTE), l=OUT_ARMS[-1]); e = 'closed'
-    # camera: low 3/4 front, tracks slowly along the car with him (no fast move), small push
-    tgt = hd.lerp(hub, lerp(0.5, 0.22, E_(f, 1286, 1320))) + V((0, 0, 0.1))     # keep him whole (he drifted off the left edge)
-    return look(cam, tgt, 22, lerp(-2, 2, q), car=car, actors=[R('thiefmech', tuple(P), to_cam(P, cam, 25), Pr, e, prop=prop)], sparks=sp, lift=0.0, tyre=tyre)
+def s19(u, t, f):            # garage: "Meanwhile, the car got new tires, new brakes and fresh oil."  REAL tyre change (user: tyre change looked cheap)
+    car = dict(P=(0.0, 0.0), rot=math.radians(90)); hub = GWHEEL + V((0, -0.08, WHEEL_Z)); mount = hub + V((0, -0.14, 0))
+    PA = V((GWHEEL.x - 2.0, GWHEEL.y - 0.75, 0)); PB = V((GWHEEL.x - 0.85, GWHEEL.y - 0.75, 0))
+    Pr = dict(RR.idle((f % 44) / 44)); e = 'happy'; prop = None; sp = []; TR = 0.37
+    if f < 1270:                                                                         # 1) walks in ROLLING the new tyre along the floor beside him
+        w = E_(f, 1251, 1268); P = PA.lerp(PB, w); Pr = RR.walk(((f - 1251) % 16) / 16) if f < 1266 else dict(RR.idle(0.1)); e = 'happy'
+        tp = P + V((0.62, -0.1, TR)); ang = -((P - PA).length) / TR
+        Pr['arms'] = arms(r=[(0.36, 0.3, 0.3), (0.46, 0.5, 0.5)], l=OUT_ARMS[-1])          # hand on top of the rolling tyre
+    else:
+        P = PB; tp0 = PB + V((0.62, -0.1, TR)); ang0 = -((PB - PA).length) / TR
+        if f < 1283:                                                                     # 2) crouch (anticipation), heave it up onto the hub, puffed cheeks
+            c = math.sin(math.pi * seg(f, 1270, 1276)); k = E_(f, 1274, 1283)
+            Pr.update(hip_dy=0.12 * c, squash=1 - 0.05 * c + 0.04 * k); e = 'blow'
+            tp = tp0.lerp(mount, k) + V((0, 0, 0.12 * math.sin(math.pi * k))); ang = ang0
+            Pr['arms'] = arms(r=[(0.3, 0.3, 0.3), (0.3 + 0.15 * k, 0.4 - 0.25 * k, 0.6)], l=[(-0.3, 0.3, 0.3), (-0.2, 0.4 - 0.25 * k, 0.6)])
+        else:
+            tp = mount; ang = ang0 - (min(f, 1297) - 1283) * 0.9                         # 3) air wrench: the tyre spins on, his whole body shakes
+            if f < 1298:
+                prop = 'wrench'; Pr.update(squash=1 + 0.035 * math.sin(f * 2.6), hip_dy=-0.012 * abs(math.sin(f * 3.1))); e = 'laughing' if f > 1288 else 'shocked'
+                Pr['arms'] = arms(r=[(0.4, 0.06, 0.2), (0.5, 0.1, 0.5)], l=OUT_ARMS[-1])
+            elif f < 1316:                                                               # 4) "new brakes": sparks fly off the disc, he jumps back, then thumbs up
+                kk = RR.aoxs(f - 1298, 2, 3, 2, 4, -0.2, 0.1)
+                Pr['arms'] = arms(r=mix(E_(f, 1298, 1303), OUT_ARMS[1], [(0.36, 0.0, 0.2), (0.3, -0.36, 0.3)]), l=OUT_ARMS[-1]); e = 'shocked' if f < 1306 else 'happy'
+                Pr['squash'] = 1 - 0.04 * max(0, kk)
+                for i in range(6):
+                    qq = seg(f, 1298 + 2 * i, 1306 + 2 * i)
+                    if 0 < qq < 1: sp.append((tuple(hub + V((-0.15 - 0.5 * qq * (i % 3 - 1), -0.3 - 0.2 * qq, 0.15 + 0.45 * qq * (1 + i % 2)))), 0.32 * math.sin(math.pi * qq)))
+            else:                                                                        # 5) "fresh oil": pours the oil can, then wipes his brow, proud
+                prop = 'oilcan' if f < 1334 else None
+                k = math.sin(math.pi * seg(f, 1318, 1334)); Pr['arms'] = arms(r=mix(k, HOLD_LOW, [(0.38, 0.16, 0.34), (0.4, 0.02, 0.62)]), l=OUT_ARMS[-1])
+                if f >= 1334: Pr['arms'] = arms(r=mix(E_(f, 1334, 1339), OUT_ARMS[1], SALUTE), l=OUT_ARMS[-1]); e = 'closed'
+    hd = V(head(tuple(P))); q = seg(f, 1251, 1343)
+    cam = hd + V((lerp(1.45, 0.85, q), lerp(-1.85, -1.45, q) - 0.4 * (1 - E_(f, 1258, 1278)), lerp(-0.3, -0.42, q)))     # tracks him as he walks in, then a slow push
+    tgt = hd.lerp(hub, lerp(0.5, 0.22, E_(f, 1286, 1320))) + V((0, 0, 0.1))
+    if f < 1276: tgt = tgt.lerp(hd + V((0.35, 0, -0.35)), 1 - E_(f, 1262, 1276))       # walk-in: him + the tyre he rolls
+    return look(cam, tgt, 22, lerp(-2, 2, q), car=car, actors=[R('thiefmech', tuple(P), to_cam(P, cam, 25), Pr, e, prop=prop)], sparks=sp, lift=0.0, tyre=(tuple(tp), ang))
 
 
 SHOTS2 = [
@@ -487,16 +546,33 @@ def make_table():
     """The guards' little cafe table + two chairs outside the gate (shown with table=1)."""
     before = set(bpy.data.objects); B4.BR.load_gltf('outdoor_table_chair_set_01', (TABLE.x, TABLE.y, 0), 1.1, rot=0.0)
     G['gtable'] = [o for o in bpy.data.objects if o not in before]
+    for o in [o for o in G['gtable'] if '_chair_0' in o.name]:
+        G['gtable'].remove(o); bpy.data.objects.remove(o, do_unlink=True)   # chairs hid the guards' legs/croissant (user: coffee scene mistake); deleted, a hide gets undone by the shared hide/unhide
     for o in G['gtable']: o.hide_render = True
 
 
 def make_tyre():
     """A new tyre: black rubber torus + silver rim (held, then pushed onto the hub)."""
-    rub = B4.flat('tyre_rub', (0.03, 0.03, 0.035), 0.75); rim = B4.flat('tyre_rim', (0.8, 0.8, 0.83), 0.2, metal=1.0)
+    rub = B4.flat('tyre_rub', (0.03, 0.03, 0.035), 0.7); rim = B4.flat('tyre_rim', (0.32, 0.33, 0.36), 0.25, metal=1.0); cap = B4.flat('tyre_cap', (0.85, 0.86, 0.9), 0.15, metal=1.0)
     root = bpy.data.objects.new('tyre', None); bpy.context.collection.objects.link(root)
-    bpy.ops.mesh.primitive_torus_add(major_radius=0.27, minor_radius=0.1, location=(0, 0, 0), rotation=(math.radians(90), 0, 0)); o = bpy.context.object; o.data.materials.append(rub); o.parent = root
-    bpy.ops.mesh.primitive_cylinder_add(radius=0.2, depth=0.12, location=(0, 0, 0), rotation=(math.radians(90), 0, 0)); o = bpy.context.object; o.data.materials.append(rim); o.parent = root
+    inner = bpy.data.objects.new('tyre_in', None); bpy.context.collection.objects.link(inner); inner.parent = root; inner.rotation_euler = (math.radians(90), 0, 0)
+    def add(o, m): o.data.materials.append(m); o.parent = inner; bpy.ops.object.shade_smooth()
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.27, minor_radius=0.105, major_segments=48, minor_segments=16); add(bpy.context.object, rub)
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.19, depth=0.1, vertices=40); add(bpy.context.object, rim)
+    for i in range(5):                                                                   # 5 bright spokes + lug nuts: the spin READS
+        a_ = i * 2 * math.pi / 5
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(0.1 * math.cos(a_), 0.1 * math.sin(a_), 0.055), rotation=(0, 0, a_)); o = bpy.context.object; o.scale = (0.17, 0.045, 0.02); add(o, cap)
+        bpy.ops.mesh.primitive_cylinder_add(radius=0.014, depth=0.03, location=(0.045 * math.cos(a_ + 0.63), 0.045 * math.sin(a_ + 0.63), 0.07)); add(bpy.context.object, rub)
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.035, depth=0.04, location=(0, 0, 0.065)); add(bpy.context.object, cap)
     G['tyre'] = root
+    # air wrench (held prop): grey body + black grip + socket
+    w = bpy.data.objects.new('wrench', None); bpy.context.collection.objects.link(w)
+    gm = B4.flat('wr_body', (0.55, 0.57, 0.6), 0.3, metal=1.0); bk = B4.flat('wr_grip', (0.05, 0.05, 0.06), 0.6); yl = B4.flat('wr_band', (0.95, 0.7, 0.05), 0.4)
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.045, depth=0.22, location=(0, 0, 0.2), rotation=(0, math.radians(90), 0)); o = bpy.context.object; o.data.materials.append(gm); o.parent = w
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.03, depth=0.16, location=(-0.06, 0, 0.1)); o = bpy.context.object; o.data.materials.append(bk); o.parent = w
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.025, depth=0.08, location=(0.14, 0, 0.2), rotation=(0, math.radians(90), 0)); o = bpy.context.object; o.data.materials.append(yl); o.parent = w
+    w['ext'] = (0.3, 0.1, 0.25); G.setdefault('props', {})['wrench'] = w; B4.HELD['wrench'] = (0.42, 0)
+    for c in [w] + list(w.children_recursive): c.hide_render = True
     for c in [root] + list(root.children_recursive): c.hide_render = True
 
 
@@ -532,7 +608,7 @@ def apply(sc, s):
     if G.get('tyre') is not None:
         ty = s.get('tyre')
         for c in [G['tyre']] + list(G['tyre'].children_recursive): c.hide_render = ty is None
-        if ty: G['tyre'].location = V(ty[0])
+        if ty: G['tyre'].location = V(ty[0]); G['tyre'].rotation_euler = (0, ty[1], 0)   # spin about the wheel axis (y)
     hi = tuple(n + '_i' for n in s.get('hide_inst', ()))                       # hide instanced props (e.g. the hydrant in front of his legs)
     if '_inst_roots' not in G: G['_inst_roots'] = [o for o in sc.objects if o.type == 'EMPTY' and o.name.startswith('fire_hydrant_i')]
     for r in G['_inst_roots']:
