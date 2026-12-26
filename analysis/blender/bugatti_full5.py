@@ -131,10 +131,10 @@ def s9(u, t, f):
     m = E_(f, 548, 574); P = P9a.lerp(P9b, m); fwd = deg(P9b - P9a)
     hd = V(head(tuple(P), 1.75))
     # camera: tracks beside her (gate behind her), then pulls back + rises to frame the gate sliding shut, ends pushing on her 3/4
-    cam = V((P.x + 1.9, -12.0, 1.2)); cam = cam.lerp(V((P9b.x + 2.8, -10.9, 1.55)), E_(f, 590, 612)).lerp(V((P9b.x + 1.7, -12.1, 1.3)), E_(f, 616, 632))   # close: she reads big
+    cam = V((P.x + 1.9, -12.0, 1.2)); cam = cam.lerp(V((P9b.x + 3.3, -10.4, 1.6)), E_(f, 590, 612)).lerp(V((P9b.x + 1.7, -12.1, 1.3)), E_(f, 616, 632))   # close: she reads big
     cam = rotz(cam, hd, 14 * seg(f, 548, 632)) + (hd - V((0, 0, 0.3)) - cam) * 0.15 * E_(f, 572, 596)   # keeps arcing + pushes while she presents
     gx = 2.2 + 4.9 * max(0.0, gate9(f))
-    tgt = hd.lerp(V((lerp(gx, 2.2, 0.5), GATE_Y, 1.4)), 0.45 * E_(f, 592, 606) * (1 - E_(f, 618, 630))) + V((0, 0, -0.3))
+    tgt = hd.lerp(V((lerp(gx, 2.2, 0.5), GATE_Y, 1.4)), 0.22 * E_(f, 592, 606) * (1 - E_(f, 618, 630))) + V((0, 0, -0.3))
     Pr = RR.walk(((f - 548) % 14) / 14) if f < 574 else RR.idle((f % 48) / 48)
     yaw = fwd; e = 'happy'
     if f >= 574: yaw = fwd + (to_cam(P, cam, 25) - fwd) * E_(f, 574, 580)
