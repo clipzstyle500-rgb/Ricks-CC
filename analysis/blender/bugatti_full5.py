@@ -213,7 +213,7 @@ def walker(f, f0, f1, A, B, per=14):
 def s12a(u, t, f):            # "no secret warehouse": the Bugatti races IN and straight past the shut warehouse (no stop); camera pans with it
     c = V((WARE[0], WARE[1], 0)); k = seg(f, 741, 771)
     x = lerp(-14.0, 9.0, ease(seg(f, 741, 768)) * 0.35 + seg(f, 741, 768) * 0.65)                          # fast drive-by
-    car = dict(P=(WARE[0] + x, WARE[1] - 5.5), rot=math.radians(0)); dust_ = []
+    car = dict(P=(WARE[0] + x, WARE[1] - 5.5), rot=math.radians(90))                                      # nose first along +x
     cam = c + V((lerp(-3.4, -1.6, k), -11.5 + 1.8 * k, lerp(0.7, 1.0, k)))                                  # low, near the road: car big
     tgt = V((WARE[0] + x * 0.55 + 1.0, WARE[1] - 4.0, 0.9)).lerp(c + V((0.5, 6.0, 2.2)), E_(f, 760, 771) * 0.5)
     return look(cam, tgt, 20, lerp(-6, 2, k), car=car, actors=[])
@@ -253,7 +253,7 @@ def s12d(u, t, f):            # airport: a plane TAKES OFF right behind him; he 
 # ------------------------------------------------------------------ SHOT 13: "One Tuesday, he spent 45 minutes outside a dentist." car waits, shadows sweep (time), he walks OUT with a mega-grin
 def s13(u, t, f):
     car = dict(P=(DENT[0] - 0.6, DENT[1] - 4.3), rot=math.radians(-80))
-    P0 = V((DENT[0] + 2.6, DENT[1] - 1.2, 0)); P1 = V((DENT[0] + 3.2, DENT[1] - 4.1, 0))                    # from the door up to us
+    P0 = V((DENT[0] + 4.2, DENT[1] - 1.2, 0)); P1 = V((DENT[0] + 3.6, DENT[1] - 4.1, 0))                    # from the door up to us
     actors = []
     if f >= 884:
         P, Pr = walker(f, 884, 906, P0, P1); hd = V(head(tuple(P))); e = 'proud'
@@ -263,12 +263,12 @@ def s13(u, t, f):
     else:
         P = P0; hd = V(head(tuple(P1)))
     # camera: slow arc round the waiting car while the shadows sweep, then onto the door, then back with him to the grin
-    c = V((DENT[0] + 1.0, DENT[1] - 3.0, 0)); a = math.radians(lerp(-60, -20, seg(f, 836, 884))); R0 = lerp(6.0, 4.6, seg(f, 836, 884))
+    c = V((DENT[0] + 1.2, DENT[1] - 2.6, 0)); a = math.radians(lerp(-40, -5, seg(f, 836, 884))); R0 = lerp(9.0, 7.5, seg(f, 836, 884))   # wide: car + house + sweeping shadows
     cam = c + V((R0 * math.sin(a), -R0 * math.cos(a), lerp(1.6, 1.35, seg(f, 836, 884)))); tgt = c + V((0.4, 1.0, 1.1))
     if f >= 878:
         k = E_(f, 878, 900); hd2 = V(head(tuple(P))) if f >= 884 else V(head(tuple(P0)))
-        c2 = hd2 + V((-0.9, -2.6, -0.25)); cam = cam.lerp(c2, k); tgt = tgt.lerp(hd2 + V((0, 0, -0.2)), k)
-        if f >= 900: c3 = hd + V((-0.5, -2.0, -0.2)); cam = c3 + (hd - c3) * 0.15 * seg(f, 912, 933); tgt = hd + V((0, 0, -0.15))
+        c2 = hd2 + V((0.8, -2.6, -0.25))                                                # from his right: the car never covers him; cam = cam.lerp(c2, k); tgt = tgt.lerp(hd2 + V((0, 0, -0.2)), k)
+        if f >= 900: c3 = hd + V((0.3, -2.0, -0.2)); cam = c3 + (hd - c3) * 0.15 * seg(f, 912, 933); tgt = hd + V((0, 0, -0.15))
     if f >= 884: actors = [R('thief', tuple(P), to_cam(P, cam, 15), Pr, e)]
     sp = []
     if 910 <= f < 924:                                                              # ding: a star pops on his teeth
@@ -336,7 +336,7 @@ def state_at(f):
             b = FLY_H[sh[0]] * math.sin(math.pi * k)
             cam = V(a['cam']).lerp(V(z['cam']), k) + V((0, 0, b)); tg = V(a['tgt']).lerp(V(z['tgt']), k) + V((0, 0, 0.35 * b))
             fwd = V(z['cam']) - V(a['cam']); fwd.z = 0; fwd.normalize(); w = math.sin(math.pi * k) ** 0.6     # NO sideways slide (rule): look where we fly
-            ahead = cam + fwd * 12 + V((0, 0, -0.35 * b)); tg = tg.lerp(ahead, w)
+            ahead = cam + fwd * 3 + V((0, 0, 10)); tg = tg.lerp(ahead, w)          # tilt UP into the sky over the gap (never the empty land), swoop down onto the next place
             s['cam'] = tuple(cam); s['tgt'] = tuple(tg); s['lens'] = lerp(a['lens'], z['lens'], k)
             s['roll'] = lerp(a.get('roll', 0), z.get('roll', 0), k) + 6 * math.sin(math.pi * k)
     return s, nm
@@ -393,7 +393,7 @@ def apply(sc, s):
         G['plane_fly'] = (pls[0], pls[0].location.copy(), pls[0].rotation_euler.copy()) if pls else None
     if G['plane_fly']:
         o, L0, R0_ = G['plane_fly']; q = s.get('plane', 0.0); fw = V((math.cos(R0_.z + math.radians(PLANE_NOSE)), math.sin(R0_.z + math.radians(PLANE_NOSE)), 0))
-        o.location = L0 + fw * (26 * q * q) + V((0, 0, 9 * max(0, q - 0.25) ** 1.6)); o.rotation_euler = R0_.copy()
+        o.location = L0 + fw * (26 * q * q) + V((0, 0, 16 * max(0, q - 0.25) ** 1.4)); o.rotation_euler = R0_.copy()
         o.rotation_euler.rotate_axis('X' if PLANE_AXIS == 'X' else 'Y', math.radians(PLANE_PITCH * min(1, max(0, q - 0.2) * 3)))
     if '_sunr' not in G: G['_sunr'] = [(o, o.rotation_euler.z) for o in sc.objects if o.type == 'LIGHT' and o.data.type == 'SUN']
     for o, z0 in G['_sunr']: o.rotation_euler.z = z0 + math.radians(150) * s.get('sweep', 0.0)    # shadows sweep: time passes
