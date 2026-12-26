@@ -807,8 +807,10 @@ def place_held(actors):
         if key == 'phone': continue
         G.setdefault('props', {}); r = G['props'].get(key) if key != 'croissant2' else G['props'].get('croissant2') or G['props'].get('croissant')
         if r is None: continue
-        hand = hand_uv(a)
+        hand = hand_uv(a); lh = G.setdefault('_lasthand', {})
+        if hand is None: hand = lh.get((a['kind'], key))                              # detector missed the marker on this pose: keep the last hand spot (prop never vanishes)
         if hand is None: continue
+        lh[(a['kind'], key)] = hand
         card = G['cards'][i]; bpy.context.view_layer.update(); u, vh = hand
         loc = card.matrix_world @ Vector((0.5 - u, 0.0, vh))
         fwd = (card.matrix_world.to_3x3() @ Vector((0, 1, 0))).normalized()

@@ -314,16 +314,22 @@ def guards_at_table(f, cam, toast=None, flash=True):
     a1 = dict(RR.idle((f % 40) / 40)); a2 = dict(RR.idle(((f + 13) % 44) / 44))
     a1.update(lean=6 * math.sin((f - 1156) * 0.2), hip_dy=-0.035 * b1); a2.update(lean=6 * math.sin((f - 1156) * 0.2 + 1.4), hip_dy=-0.03 * b2)
     e1 = 'laughing' if (f // 10) % 2 else 'happy'; e2 = 'laughing' if ((f + 5) // 10) % 2 else 'happy'
-    k1 = E_(f, 1160, 1170)                                                               # guard 1 reaches for the coffee, then holds it up, delighted
-    a1['arms'] = arms(r=mix(k1, OUT_ARMS[1], CUP_OUT0) if f < 1176 else mix(E_(f, 1176, 1184), CUP_OUT0, CUP_RAISE), l=OUT_ARMS[-1])
-    a2['hold_side'] = -1; pr2 = None
-    if f < 1180: a2['arms'] = arms(r=OUT_ARMS[1], l=OUT_ARMS[-1])
-    elif f < 1204:                                                                       # handshake: his left hand out to the thief, pumping
-        a2['arms'] = arms(r=OUT_ARMS[1], l=mix(E_(f, 1180, 1186), OUT_ARMS[-1], [(-0.36, 0.22, 0.32), (-0.44, 0.24 + 0.05 * math.sin((f - 1186) * 1.1), 0.64)]))
-    else:                                                                                # gets his croissant, shows it off
-        a2['arms'] = arms(r=OUT_ARMS[1], l=MIR(CUP_OUT1)); pr2 = 'croissant'
-    P1 = (G1S.x, G1S.y, CHAIR_Z); P2 = (G2S.x - 0.5 * E_(f, 1212, 1230), G2S.y, CHAIR_Z)   # guard 2 side-steps to peek at the keys (never hidden behind him)
-    return [R('guard', P1, to_cam(G1S, cam, 25), a1, e1, prop='cup' if f >= 1173 else None),
+    # guard 2 (next to the thief) takes the coffee from his hand at 1173 (same spot, no jump), toasts at the handshake, then sips
+    a2['hold_side'] = -1; pr2 = 'cup' if f >= 1173 else None
+    k2 = E_(f, 1160, 1170)
+    if f < 1180: a2['arms'] = arms(r=OUT_ARMS[1], l=mix(k2, OUT_ARMS[-1], [(-0.34, 0.2, 0.3), (-0.42, 0.18, 0.62)]))
+    elif f < 1204:                                                                       # toast: a happy hop, cup held out (mirrored raised poses lose the prop)
+        a2['arms'] = arms(r=mix(math.sin(math.pi * seg(f, 1180, 1204)), OUT_ARMS[1], [(0.42, -0.02, 0.14), (0.5, -0.3, 0.2)]), l=MIR(CUP_OUT1))
+        a2['hip_dy'] = -0.06 * abs(math.sin((f - 1180) * 0.4))
+    else:                                                                                # sips: leans back, eyes shut
+        k = math.sin(math.pi * seg(f, 1206, 1226)); a2['arms'] = arms(r=OUT_ARMS[1], l=MIR(CUP_OUT1)); a2['lean'] = -9 * k
+        if k > 0.6: e2 = 'closed'
+    # guard 1 picks the croissant off the table and waves it, laughing
+    pr1 = 'croissant' if f >= 1186 else None
+    k1 = E_(f, 1178, 1186)
+    a1['arms'] = arms(r=mix(k1, OUT_ARMS[1], CUP_OUT0) if f < 1196 else mix(E_(f, 1196, 1204), CUP_OUT0, CUP_RAISE), l=OUT_ARMS[-1])
+    P1 = (G1S.x, G1S.y, CHAIR_Z); P2 = (G2S.x - 0.3 - 0.3 * E_(f, 1212, 1230), G2S.y + 0.15, CHAIR_Z)   # guard 2 side-steps to peek at the keys (never hidden behind him)
+    return [R('guard', P1, to_cam(G1S, cam, 25), a1, e1, prop=pr1),
             R('guard', P2, to_cam(G2S, cam, -25), a2, e2, prop=pr2)]
 
 
