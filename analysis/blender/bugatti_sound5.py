@@ -13,6 +13,7 @@ VOICE = os.path.join(A, 'rio_clips/voice/bugatti_rio_fast.mp3')
 FC = [0, 88, 149, 225, 292, 352, 418]
 NAMES = ['shot01_steal', 'shot02_times', 'shot03_gas', 'shot04_police', 'shot05_back', 'shot06_fresh']
 def F(fr): return fr / 30.0
+JOINED = 'bugatti_v5_test'                                        # the joined video the mix goes onto
 
 EVENTS = [  # time s, sound, gain, max length s     (frame -> action)
     # shot 1: tiptoe, yank the door, door rises, slam, launch
@@ -64,7 +65,7 @@ def main():
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', VOICE, '-i', uw, '-filter_complex',
                     '[0:a]aresample=48000,aformat=channel_layouts=stereo[v];[1:a]aformat=channel_layouts=stereo[u];[v][u]amix=inputs=2:normalize=0:duration=first[m]',
                     '-map', '[m]', '-c:a', 'pcm_s16le', mix], check=True)
-    jobs = [(nm, F(FC[i]), F(FC[i + 1] - FC[i])) for i, nm in enumerate(NAMES)] + [('bugatti_v5_test', 0.0, total)]
+    jobs = [(nm, F(FC[i]), F(FC[i + 1] - FC[i])) for i, nm in enumerate(NAMES)] + [(JOINED, 0.0, total)]
     for nm, a0, ln in jobs:
         src = os.path.join(OUT, nm + '.mp4'); tmp = os.path.join(SCR, nm + '.mp4')
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-ss', f'{a0:.3f}', '-t', f'{ln:.3f}', '-i', mix, '-map', '0:v', '-map', '1:a',
