@@ -194,6 +194,7 @@ Read `library/animation/DIRECTION_actions.md` as the example. Write a DIRECTION 
 |---|---|
 | Head shape 6: tall dome, flat jaw | "6 great" |
 | Bugatti v5 shots 3, 4, 5 (camera moves, acting, jerry can fuel gag) | "Ok other clips" (2026-12-26) |
+| Bugatti v5 shots 1, 2, 6 after fixes: camera always moving (slow arcs + pushes), thief seated low in the cabin with legs + arms visible (low footwell, no cushion in front, soft grey limb edge at night), low rear-quarter cabin camera, her face in frame in the freshener macro | "Great" (2026-12-26) |
 | Rio: white face, green hair, now MESSY hair (E); outfit = Ricks-style one-colour pullover (colour pick pending). Trendy jacket (5) dropped: user said "No no ricks clips outfit" | user pick "E" (2026-12-25) |
 | Face brightness (bridge stills) | "This brightness face good" |
 | Arms and hands 2B (asked for thicker, then settled on 2B) | pass 41 |
