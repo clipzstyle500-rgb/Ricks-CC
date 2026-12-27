@@ -563,7 +563,7 @@ def s22(u, t, f):            # "a thank you card, a box of chocolates, and a che
 def s24(u, t, f):            # "It said, thank you for an incredible first year."  close on the heart card, tilt up to her melting face, hand on heart
     P = GS; hd = V(head(tuple(P), 1.75)); q = seg(f, 1596, 1666); k = E_(f, 1604, 1640)
     d = (V((GS.x, GS.y, 0)) - V((ENV.x, ENV.y, 0))).normalized(); sd = V((-d.y, d.x, 0))          # her open side (the car BEHIND her, never in front)
-    cam0 = hd + d * 1.5 + sd * 0.25 + V((0, 0, -0.42)); cam1 = hd + d * 1.6 + V((0, 0, -0.18)); cam = rotz(cam0.lerp(cam1, k), hd, lerp(-12, 12, ease(q)))
+    cam0 = hd + d * 1.8 + sd * 0.25 + V((0, 0, -0.42)); cam1 = hd + d * 1.6 + V((0, 0, -0.18)); cam = rotz(cam0.lerp(cam1, k), hd, lerp(-12, 12, ease(q)))
     tgt = (hd - sd * 0.14 + V((0, 0, -0.38))).lerp(hd - sd * 0.06 + V((0, 0, -0.22)), k)   # the card (screen-left) fully in
     Pr = dict(RR.idle((f % 48) / 48)); e = 'squint' if f < 1626 else 'happy'
     h = E_(f, 1634, 1644)
