@@ -725,7 +725,7 @@ CAMS6 = {   # per shot (frame, cam, tgt, lens): every shot moves; her shots keep
                   (1822, LV_HD + dir_(-52) * 1.15 + Z_(-0.25), LV_HD.lerp(LV_SCR, 0.25) + Z_(-0.15), 24)],
     's29_fleet': [(1822, LV_SCR + dir_(-94) * 0.72 + Z_(0.05), LV_SCR, 26),
                   (1856, LV_SCR + dir_(-104) * 0.36, LV_SCR, 28)],
-    's30_jaw':   [(1856, LV_HD + dir_(-36) * 1.0 + Z_(-0.05), LV_HD + Z_(-0.18), 24),
+    's30_jaw':   [(1856, LV_HD + dir_(-36) * 1.25 + Z_(0.0), LV_HD + Z_(-0.07), 24),
                   (1892, LV_HD + dir_(-56) * 1.45 + Z_(0.03), LV_HD + Z_(-0.36), 23)],
 }
 
