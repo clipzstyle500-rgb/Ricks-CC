@@ -521,7 +521,9 @@ def s21(u, t, f):            # "Instead, there was an envelope on the windshield
     env = (tuple(ENV), -14 + 6 * math.sin(f * 0.55)) if f < 1480 else None                 # paper flutters in the breeze
     r = math.sin(math.pi * seg(f, 1466, 1486)); sp_ = E_(f, 1440, 1450) * (1 - E_(f, 1462, 1468))           # spots it: leans in, darting looks, then reaches
     Pr = dict(RR.idle((f % 44) / 44), lean=12 * r + 7 * sp_, hip_dy=-0.03 * sp_ * abs(math.sin((f - 1440) * 0.3)))   # (no lean_side: it hides an arm)
-    Pr['arms'] = arms(r=mix(r, OUT_ARMS[1], REACH_IN) if f < 1486 else [(0.36, 0.2, 0.3), (0.4, -0.06, 0.48)], l=OUT_ARMS[-1])
+    sh = 0.05 * math.sin((f - 1486) * 1.1) * E_(f, 1486, 1490)                           # then shakes it by her ear, curious
+    Pr['arms'] = arms(r=mix(r, OUT_ARMS[1], REACH_IN) if f < 1486 else [(0.36, 0.2, 0.3), (0.4 + sh * (1 - E_(f, 1494, 1499)), -0.06 - 0.12 * E_(f, 1486, 1492) * (1 - E_(f, 1493, 1499)), 0.48)], l=OUT_ARMS[-1])
+    if f >= 1486: Pr['hip_dy'] = -0.02 * abs(math.sin((f - 1486) * 0.55))
     e = ('sus_l' if (f // 8) % 2 else 'sus_r') if f < 1466 else 'suspicious' if f < 1486 else 'sus_r'
     actors = [R('girl', tuple(GS), to_cam(GS, cam, 0), Pr, e, h=1.75, prop='env5' if f >= 1480 else None)]
     return look(cam, tgt, lens, lerp(3, -1, q), car=dict(P=CAR, rot=AROT), actors=actors, env5=env, hide=('outdoor_table_chair_set_01',))
@@ -740,7 +742,16 @@ def apply(sc, s):
     ev = s.get('env5')
     if ev is not None and G.get('props', {}).get('env5') is not None:
         r = G['props']['env5']; x0, y0, z0 = ev[0]; bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()
-        hit, loc, nrm, *_ = bpy.context.scene.ray_cast(dg, V((x0, y0, z0 + 1.2)), V((0, 0, -1)))
+        if 'env5_pose' not in G or (G['env5_pose'][0] - V((x0, y0, 0))).length > 1e-4:   # ray cast ONCE, hitting only the CAR (a leaning girl must never lift it)
+            carset = set([G['car']] + list(G['car'].children_recursive)) if G.get('car') is not None else set()
+            o0 = V((x0, y0, z0 + 1.2)); hit = False
+            for _ in range(8):
+                h_, loc, nrm, _i, ob, _m = bpy.context.scene.ray_cast(dg, o0, V((0, 0, -1)))
+                if not h_: break
+                if ob in carset: hit = True; break
+                o0 = loc + V((0, 0, -0.002))
+            G['env5_pose'] = (V((x0, y0, 0)), hit, loc.copy() if hit else None, nrm.copy() if hit else None)
+        _, hit, loc, nrm = G['env5_pose']
         if hit:
             r.location = loc + nrm * 0.006; r.rotation_euler = V((0, 0, 1)).rotation_difference(nrm).to_euler()
             r.rotation_euler.rotate_axis('Z', math.radians(deg(NOSE) + 90)); r.rotation_euler.rotate_axis('X', math.radians(ev[1] + 14))   # flutter about its top edge
