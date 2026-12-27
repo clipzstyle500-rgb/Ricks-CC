@@ -291,7 +291,7 @@ def s14(u, t, f):
 
 # =================================================================== PART 3 (shots 15-19 merged into 3 smooth shots, >= 2 s each)
 CUTS4 = [34.10, 35.55, 38.55, 41.70, 44.77]
-B4.HELD['croissant'] = (0.44, 80)                           # bigger croissant: readable in the guard's hand                       # 1023 | 1157 flashback | 1251 garage ("Meanwhile" starts 41.84) | 1343
+B4.HELD['croissant'] = (0.44, 80); B4.HELD.update(env5=(0.3, 0), envelope=(0.34, 0), choc=(0.48, 0), cheque=(0.4, 70))                           # bigger croissant: readable in the guard's hand                       # 1023 | 1157 flashback | 1251 garage ("Meanwhile" starts 41.84) | 1343
 import ricks_specs as RS_
 RS_.S['bug_thief_drv'] = dict(main=(28, 28, 34), sec=(235, 235, 238), top='suit', hat='peaked', hat_col=(24, 24, 28), hat_star=False,
                               hair='tufts', hair_col=(52, 36, 30), eye_mask=True)                  # chauffeur suit + cap, mask still on
@@ -468,6 +468,105 @@ def s19(u, t, f):            # garage: "Meanwhile, the car got new tires, new br
     return look(cam, tgt, 22, lerp(-2, 2, q), car=car, actors=[R('thiefmech', tuple(P), to_cam(P, cam, 25), Pr, e, prop=prop)], sparks=sp, lift=0.0, tyre=(tuple(tp), ang))
 
 
+
+# ================================================================== PART 4: shots 20-24 (44.77-55.52 s, frames 1343-1665)
+FC5 = [1343, 1439, 1500, 1604, 1666]; CUTS5 = [c / 30.0 for c in FC5]
+SNEAK_ARMS = B5.SNEAK_ARMS
+def car5(lx, ly, lz=0.0): return V(to_world(CAR, AROT, lx, ly, lz))
+GS = car5(-1.2, -1.1)                                          # her spot: beside the driver side, by the windshield
+ENV = car5(0.15, -1.05, 0.95)                                  # envelope under the wiper
+NOSE = V((math.sin(AROT), -math.cos(AROT), 0))
+P20a = V((2.25, -7.5, 0))
+GIFT_SPOTS = dict(cardflat=car5(-0.55, -1.75, 0.9), choc=car5(-0.2, -2.0, 0.9), envelope=car5(-0.75, -1.45, 0.9))
+REACH_IN = [(0.36, 0.12, 0.3), (0.44, 0.02, 0.7)]                # arm stretched toward the car (pluck / poke)
+POKE = [(0.42, 0.08, 0.12), (0.8, -0.02, 0.18)]                  # finger out SIDEWAYS to the car beside her (visible, not behind the body)
+
+
+def s20(u, t, f):            # "Then, on day 365, the Bugatti didn't disappear."  she sneaks out braced, peeks: the car is STILL there; pokes it
+    GS20 = GS + (V((GS.x, GS.y, 0)) - V((ENV.x, ENV.y, 0))).normalized() * 0.45            # stops a step clear of the car (no arm lost behind the door)
+    m = E_(f, 1335, 1392); P = P20a.lerp(GS20, m); fwd = deg(GS20 - P20a)
+    hd = V(head(tuple(P), 1.75)); spot = V((CAR[0], CAR[1], 0.9))
+    q = seg(f, 1335, 1439)
+    cam = hd + V((1.62, -2.22, -0.42)); cam = rotz(cam, hd, lerp(0, -34, ease(q))); cam = cam + (hd - cam) * 0.2 * E_(f, 1400, 1439)
+    tgt = hd.lerp(spot, lerp(0.1, 0.25, E_(f, 1335, 1395))) + V((0, 0, lerp(-0.42, -0.28, E_(f, 1400, 1439))))   # whole body (feet in) and the car
+    Pr = dict(RR.walk(((f - 1335) % 16) / 16)); e = 'suspicious'; yaw = fwd + (to_cam(P, cam, 15) - fwd) * 0.7
+    if f < 1392:                                                                         # tiptoe: hands up and out, darting looks
+        Pr['arms'] = arms(r=SNEAK_ARMS[1], l=SNEAK_ARMS[-1]); e = 'sus_l' if math.sin((f - 1335) * 0.2) > 0 else 'sus_r'
+    elif f < 1404:                                                                       # braces, eyes squeezed shut
+        k = E_(f, 1392, 1398); Pr = dict(RR.idle(0.2), squash=1 - 0.05 * k, arms=arms(r=mix(k, SNEAK_ARMS[1], [(0.3, 0.2, 0.3), (0.12, -0.1, 0.42)]), l=mix(k, SNEAK_ARMS[-1], [(-0.3, 0.2, 0.3), (-0.12, -0.1, 0.42)]))); e = 'closed'
+        yaw = to_cam(P, cam, 15)
+    elif f < 1416:                                                                       # eyes open: the car is THERE. jolt
+        kk = RR.aoxs(f - 1404, 2, 3, 2, 5, -0.25, 0.1); k = E_(f, 1404, 1408)
+        Pr = dict(RR.idle(0.3), squash=1 + 0.06 * kk, air=0.03 * max(0.0, kk), arms=arms(r=mix(k, OUT_ARMS[1], [(0.38, 0.06, 0.2), (0.56, -0.18, 0.3)]), l=mix(k, OUT_ARMS[-1], [(-0.38, 0.06, 0.2), (-0.56, -0.18, 0.3)])))
+        e = 'shocked'; yaw = to_cam(P, cam, 18)
+    else:                                                                                # pokes the car twice (it stays), squints
+        p1 = math.sin(math.pi * seg(f, 1418, 1426)); p2 = math.sin(math.pi * seg(f, 1428, 1436)); k = max(p1, p2)
+        rb = 1 - E_(f, 1428, 1436); w = 0.03 * math.sin((f - 1416) * 0.9)          # hands to her cheeks (can't be real!), eyes shut, then leans in squinting (poke arm would hide behind the car)
+        Pr = dict(RR.idle(((f - 1416) % 40) / 40), lean=8 * E_(f, 1430, 1436), hip_dy=-0.04 * rb * abs(math.sin((f - 1416) * 0.45)), arms=arms(r=mix(rb, OUT_ARMS[1], [(0.38, -0.02, 0.22), (0.5 + w, -0.4, 0.32)]), l=mix(rb, OUT_ARMS[-1], [(-0.38, -0.02, 0.22), (-0.5 - w, -0.4, 0.32)])))   # hands HIGH, above the black car (black arm on black car vanished)   # palms up 'what?!', head shaking
+        k = rb; e = 'closed' if f < 1430 else 'squint'
+        yaw = to_cam(P, cam, 15)
+    return look(cam, tgt, 22, lerp(-2, 2, q), car=dict(P=CAR, rot=AROT), actors=[R('girl', tuple(P), yaw, Pr, e, h=1.75)], hide=('outdoor_table_chair_set_01',))
+
+
+def cam21_end():
+    hd = V(head(tuple(GS), 1.75)); d = (V((GS.x, GS.y, 0)) - V((ENV.x, ENV.y, 0))).normalized()
+    return ENV - d * 1.05 + V((0, 0, 0.78)), hd.lerp(ENV, 0.4) + V((0, 0, -0.25))
+
+
+def s21(u, t, f):            # "Instead, there was an envelope on the windshield,"  close on the envelope fluttering under the wiper, she leans in across and plucks it
+    q = seg(f, 1431, 1500); hd = V(head(tuple(GS), 1.75)); d = (V((GS.x, GS.y, 0)) - V((ENV.x, ENV.y, 0))).normalized()
+    c0 = ENV - d * 1.0 + V((0, 0, 0.7)); c0 = rotz(c0, ENV, lerp(-16, -4, seg(f, 1431, 1470)))
+    c1, t1 = cam21_end(); k = E_(f, 1462, 1496)
+    cam = c0.lerp(c1, k); tgt = (ENV.lerp(hd, 0.42) + V((0, 0, -0.12))).lerp(t1, k); lens = lerp(24, 22, k)   # envelope low in frame, her WHOLE head on top
+    env = (tuple(ENV), -14 + 6 * math.sin(f * 0.55)) if f < 1480 else None                 # paper flutters in the breeze
+    r = math.sin(math.pi * seg(f, 1466, 1486)); sp_ = E_(f, 1440, 1450) * (1 - E_(f, 1462, 1468))           # spots it: leans in, darting looks, then reaches
+    Pr = dict(RR.idle((f % 44) / 44), lean=12 * r + 7 * sp_, hip_dy=-0.03 * sp_ * abs(math.sin((f - 1440) * 0.3)))   # (no lean_side: it hides an arm)
+    Pr['arms'] = arms(r=mix(r, OUT_ARMS[1], REACH_IN) if f < 1486 else [(0.36, 0.2, 0.3), (0.4, -0.06, 0.48)], l=OUT_ARMS[-1])
+    e = ('sus_l' if (f // 8) % 2 else 'sus_r') if f < 1466 else 'suspicious' if f < 1486 else 'sus_r'
+    actors = [R('girl', tuple(GS), to_cam(GS, cam, 0), Pr, e, h=1.75, prop='env5' if f >= 1480 else None)]
+    return look(cam, tgt, lens, lerp(3, -1, q), car=dict(P=CAR, rot=AROT), actors=actors, env5=env, hide=('outdoor_table_chair_set_01',))
+
+
+def s22(u, t, f):            # "a thank you card, a box of chocolates, and a cheque for $10,000."  she unpacks each: card, chocolates (sniff), cheque (eyes huge, sparkles)
+    hd = V(head(tuple(GS), 1.75)); c1, tgt0 = cam21_end(); q = seg(f, 1500, 1604)
+    cam = rotz(c1, hd, 14 * ease(q)); cam = cam + (hd - cam) * (0.12 * E_(f, 1500, 1550) + 0.24 * E_(f, 1556, 1574))   # slow push, then a FAST push on the cheque
+    tgt = tgt0.lerp(hd + V((0, 0, -0.12)), E_(f, 1500, 1574))
+    props = {}; prop = None; sp = []
+    Pr = dict(RR.idle((f % 40) / 40)); e = 'happy'
+    if f < 1522:                                                                         # the card pops out of the envelope
+        prop = 'card'; k = E_(f, 1500, 1506); Pr['arms'] = arms(r=mix(k, [(0.36, 0.2, 0.3), (0.4, -0.06, 0.48)], CUP_OUT1), l=OUT_ARMS[-1])
+        Pr['hip_dy'] = -0.04 * math.sin(math.pi * seg(f, 1502, 1512)); e = 'sus_r' if f < 1506 else 'happy'
+    elif f < 1550:                                                                       # the chocolate box: lifts it, BIG sniff, eyes shut
+        prop = 'choc'; props['cardflat'] = (tuple(GIFT_SPOTS['cardflat']), deg(NOSE) + 80, 0)
+        k = math.sin(math.pi * seg(f, 1528, 1548)); Pr['arms'] = arms(r=mix(k, CUP_OUT1, CUP_UP), l=OUT_ARMS[-1]); Pr['lean'] = -6 * k
+        e = 'sniff' if k > 0.5 else 'happy'
+    else:                                                                                # the cheque unfolds: freeze, eyes huge, jump, sparkles
+        prop = 'cheque'; props['cardflat'] = (tuple(GIFT_SPOTS['cardflat']), deg(NOSE) + 80, 0); props['choc'] = (tuple(GIFT_SPOTS['choc']), deg(NOSE) + 70, 0)
+        k = E_(f, 1550, 1556); kk = RR.aoxs(f - 1558, 2, 4, 2, 6, -0.3, 0.12) if f >= 1558 else 0.0
+        Pr['arms'] = arms(r=mix(k, CUP_OUT1, CUP_RAISE), l=mix(E_(f, 1558, 1564), OUT_ARMS[-1], [(-0.4, 0.04, 0.22), (-0.62, -0.22, 0.3)]))
+        Pr['squash'] = 1 + 0.07 * kk; Pr['air'] = 0.05 * max(0.0, kk); e = 'happy' if f < 1558 else 'shocked'
+        for i in range(8):                                                               # coin sparkles round the cheque
+            qq = seg(f, 1560 + 3 * i, 1574 + 3 * i)
+            if 0 < qq < 1:
+                a_ = i * 0.8 + f * 0.05; sp.append((tuple(hd + V((0.55 * math.cos(a_), 0.2, -0.25 + 0.45 * math.sin(a_)))), 0.16 * math.sin(math.pi * qq)))
+    return look(cam, tgt, 22, lerp(-1, 3, q), car=dict(P=CAR, rot=AROT), actors=[R('girl', tuple(GS), to_cam(GS, cam, 0), Pr, e, h=1.75, prop=prop)],
+                props=props, sparks=sp, hide=('outdoor_table_chair_set_01',))
+
+
+def s24(u, t, f):            # "It said, thank you for an incredible first year."  close on the heart card, tilt up to her melting face, hand on heart
+    P = GS; hd = V(head(tuple(P), 1.75)); q = seg(f, 1596, 1666); k = E_(f, 1604, 1640)
+    d = (V((GS.x, GS.y, 0)) - V((ENV.x, ENV.y, 0))).normalized(); sd = V((-d.y, d.x, 0))          # her open side (the car BEHIND her, never in front)
+    cam0 = hd + d * 1.5 + sd * 0.25 + V((0, 0, -0.42)); cam1 = hd + d * 1.6 + V((0, 0, -0.18)); cam = rotz(cam0.lerp(cam1, k), hd, lerp(-12, 12, ease(q)))
+    tgt = (hd - sd * 0.14 + V((0, 0, -0.38))).lerp(hd - sd * 0.06 + V((0, 0, -0.22)), k)   # the card (screen-left) fully in
+    Pr = dict(RR.idle((f % 48) / 48)); e = 'squint' if f < 1626 else 'happy'
+    h = E_(f, 1634, 1644)
+    Pr['arms'] = arms(r=CUP_OUT1, l=mix(h, OUT_ARMS[-1], [(-0.24, 0.24, 0.36), (0.02, 0.32, 0.44)]))      # left hand to her heart on "incredible"
+    Pr['hip_dy'] = -0.02 * math.sin((f - 1604) * 0.2); Pr['lean'] = 4 * math.sin((f - 1604) * 0.12) - 4 * h
+    if f >= 1634: e = 'closed' if 1640 <= f < 1650 else 'happy'
+    return look(cam, tgt, lerp(28, 24, k), lerp(-2, 2, q), car=dict(P=CAR, rot=AROT), actors=[R('girl', tuple(P), to_cam(P, cam, -15), Pr, e, h=1.75, prop='card')],
+                hide=('outdoor_table_chair_set_01',))
+
+
 SHOTS2 = [
     ('s7_vanish', s7, 'morning', CUTS2[0], CUTS2[1], 'dissolve'),
     ('s8_back8', s8, 'night', CUTS2[1], CUTS2[2], 'dissolve'),
@@ -481,6 +580,10 @@ SHOTS2 = [
     ('s16_coffee', s16, 'morning', CUTS4[1], CUTS4[2], 'dissolve'),
     ('s17_driver', s17, 'morning', CUTS4[2], CUTS4[3], 'dissolve'),   # flashback: dissolve + warm light
     ('s19_garage', s19, 'garage', CUTS4[3], CUTS4[4], 'dissolve'),
+    ('s20_day365', s20, 'morning', CUTS5[0], CUTS5[1], 'dissolve'),
+    ('s21_envelope', s21, 'morning', CUTS5[1], CUTS5[2], 'dissolve'),
+    ('s22_gifts', s22, 'morning', CUTS5[2], CUTS5[3], 'cut'),        # continuous with s21's last camera = one travel
+    ('s24_card', s24, 'morning', CUTS5[3], CUTS5[4], 'dissolve'),
 ]
 B3.SHOTS = B4.SHOTS = B5.B3.SHOTS + SHOTS2
 CRANE = {}                                                       # travels that cross the gate wall: crane up and OVER it (never through a pillar)
@@ -593,6 +696,18 @@ def make_tyre():
     for c in [root] + list(root.children_recursive): c.hide_render = True
 
 
+def make_env5():
+    """Envelope: flat cream paper, V flap, red wax seal (the glb read as a box)."""
+    root = bpy.data.objects.new('env5', None); bpy.context.collection.objects.link(root)
+    pap = B4.flat('env5_pap', (0.93, 0.88, 0.76), 0.65); flp = B4.flat('env5_flap', (0.85, 0.78, 0.64), 0.65); wax = B4.flat('env5_wax', (0.7, 0.04, 0.05), 0.35)
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 0.004)); o = bpy.context.object; o.scale = (0.34, 0.22, 0.008); o.data.materials.append(pap); o.parent = root
+    bm = bpy.data.meshes.new('env5_flap'); bm.from_pydata([(-0.17, 0.11, 0.0095), (0.17, 0.11, 0.0095), (0, -0.02, 0.0095)], [], [(0, 1, 2)]); o = bpy.data.objects.new('env5_flap', bm)
+    bpy.context.collection.objects.link(o); o.data.materials.append(flp); o.parent = root
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.03, depth=0.008, location=(0, -0.015, 0.012)); o = bpy.context.object; o.data.materials.append(wax); o.parent = root
+    root['ext'] = (0.34, 0.22, 0.02); G.setdefault('props', {})['env5'] = root
+    for c in [root] + list(root.children_recursive): c.hide_render = True
+
+
 def make_dust(n=16):
     m = B4.flat('dust', (0.78, 0.7, 0.58), 0.95); G['dust'] = []
     for i in range(n):
@@ -603,7 +718,7 @@ def make_dust(n=16):
 def build(which):
     sc = B5.build(which)
     if which in ('night', 'morning', 'day'): make_clock()
-    if which == 'morning': make_table()
+    if which == 'morning': make_table(); make_env5()
     if which == 'garage': make_tyre()
     make_dust()
     return sc
@@ -622,6 +737,14 @@ def apply(sc, s):
         pls = [o for o in sc.objects if o.parent is None and (o.location - V((B4.AIR[0] + 2.0, B4.AIR[1] + 4.0, 0))).length < 0.3]
         G['plane_fly'] = (pls[0], pls[0].location.copy(), pls[0].rotation_euler.copy()) if pls else None
     for o in G.get('gtable', []): o.hide_render = not s.get('table')
+    ev = s.get('env5')
+    if ev is not None and G.get('props', {}).get('env5') is not None:
+        r = G['props']['env5']; x0, y0, z0 = ev[0]; bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()
+        hit, loc, nrm, *_ = bpy.context.scene.ray_cast(dg, V((x0, y0, z0 + 1.2)), V((0, 0, -1)))
+        if hit:
+            r.location = loc + nrm * 0.006; r.rotation_euler = V((0, 0, 1)).rotation_difference(nrm).to_euler()
+            r.rotation_euler.rotate_axis('Z', math.radians(deg(NOSE) + 90)); r.rotation_euler.rotate_axis('X', math.radians(ev[1] + 14))   # flutter about its top edge
+        for c in [r] + list(r.children_recursive): c.hide_render = False
     if G.get('tyre') is not None:
         ty = s.get('tyre')
         for c in [G['tyre']] + list(G['tyre'].children_recursive): c.hide_render = ty is None
@@ -692,7 +815,7 @@ def main():
         if n % 10 == 0: print(f'frame {f} shot {nmx} {n + 1}/{len(frames)} {(time.time() - t0_) / (n + 1):.1f}s/frame', flush=True)
 
 
-LIVE_PRE = ('16', '17')   # user: coffee transitions froze (held first frame) -> render the incoming shot moving
+LIVE_PRE = ('16', '17', '20', '21', '24')   # user: coffee transitions froze (held first frame) -> render the incoming shot moving
 
 
 if __name__ == '__main__':
