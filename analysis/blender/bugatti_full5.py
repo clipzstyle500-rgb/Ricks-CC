@@ -346,6 +346,11 @@ def s15(u, t, f):            # "Next morning, the Bugatti was gone, and both gua
         Pg = Pg0.lerp(Pg1, 0.92 + 0.08 * E_(f, 1040, 1046)); kk = RR.aoxs(f - 1040, 2, 3, 2, 5, -0.2, 0.12)   # skid: A lean, X slide, O wobble, S
         Pr = dict(RR.idle(0.2), squash=1 - 0.06 * kk, arms=arms(r=mix(E_(f, 1042, 1048), RR.default_arm(1), OUT_ARMS[1]), l=mix(E_(f, 1042, 1048), RR.default_arm(-1), OUT_ARMS[-1])))
         e = 'shocked'
+        if f >= 1048:                                                                    # "where is it?!": looks left-right, arms flung up, little angry hops (never frozen before the dissolve)
+            k = E_(f, 1048, 1054); sw = math.sin((f - 1048) * 0.42)
+            Pr = dict(RR.idle(0.3), lean_side=9 * sw * k, hip_dy=-0.05 * abs(math.sin((f - 1048) * 0.42)) * k,
+                      arms=arms(r=mix(k, OUT_ARMS[1], [(0.42, 0.04, 0.2), (0.64, -0.2, 0.3)]), l=mix(k, OUT_ARMS[-1], [(-0.42, 0.04, 0.2), (-0.64, -0.2, 0.3)])))   # open palms 'where?!'
+            e = 'shocked' if f < 1056 else 'angry'
     hg = V(head(tuple(Pg), 1.75))
     camA = hg + V((2.1, -2.3, -0.2)); camA = camA + (hg - camA) * 0.12 * seg(f, 1023, 1048); tgA = hg.lerp(V((0.0, -10.0, 0.6)), 0.25) + V((0, 0, -0.15))
     camA = camA + (hg - camA) * 0.08 * seg(f, 1048, 1066)
@@ -387,16 +392,16 @@ def guards_coffee(f, cam):
         k = E_(f, 1130, 1136); a2.update(lean=12 * k, squash=1 - 0.04 * k); e2 = 'blow' if f >= 1134 else 'happy'
         a2['arms'] = arms(r=OUT_ARMS[1], l=MIR(CUP_OUT1))
     else:
-        k = E_(f, 1140, 1146); a2.update(lean=12 * (1 - k), squash=1 + 0.06 * math.sin(f * 1.5), hip_dy=-0.03 * b2); e2 = 'closed'
+        k = E_(f, 1140, 1146); a2.update(lean=12 * (1 - k), squash=1 + 0.04 * math.sin((f - 1140) * 0.65), hip_dy=-0.03 * b2); e2 = 'closed'
         a2['arms'] = arms(r=mix(k, OUT_ARMS[1], [(0.4, 0.1, 0.25), (0.3, 0.05, 0.5)]), l=MIR(CUP_OUT1))
     P1 = (G1S.x, G1S.y, CHAIR_Z); P2 = (G2S.x, G2S.y, CHAIR_Z)
     return [R('guard', P1, to_cam(G1S, cam, 25), a1, e1, prop='cup'), R('guard', P2, to_cam(G2S, cam, -25), a2, e2, prop='croissant')]
 
 
 def s16(u, t, f):            # dissolve: "...and both guards were outside sipping free coffee and eating croissants."
-    q = seg(f, 1066, 1156); a = math.radians(lerp(-24, -6, E_(f, 1066, 1156)))          # visible arc + push, low camera tilted up (no half-frame floor)
-    c = TABLE + V((0.12, -0.25, 0)); Rr = lerp(2.9, 2.6, E_(f, 1066, 1156))
-    cam = c + V((Rr * math.sin(a), -Rr * math.cos(a), lerp(0.8, 0.9, q))); tgt = c + V((0, 0, lerp(1.45, 1.3, q)))
+    q = seg(f, 1058, 1156); k = ease(q); a = math.radians(lerp(-32, 6, k))            # BIG visible arc (40 deg) + push, moving from the dissolve pre-roll on (never frozen)
+    c = TABLE + V((0.12, -0.25, 0)); Rr = lerp(3.0, 2.65, k)
+    cam = c + V((Rr * math.sin(a), -Rr * math.cos(a), lerp(0.8, 0.92, q))); tgt = c + V((lerp(-0.35, -0.08, k), 0, lerp(1.45, 1.3, q)))   # both guards whole in frame every frame (checked by projection)
     return look(cam, tgt, 19, lerp(-3, 3, q), car=None, actors=guards_coffee(f, cam), gate=0.0, table=1)
 
 
@@ -415,7 +420,7 @@ def s17(u, t, f):            # flashback (warm): "The thief had told them he was
         j = 0.03 * math.sin((f - 1232) * 2.2); Pr['arms'] = arms(r=[(0.42, 0.12, 0.14), (0.4, -0.2 + j, 0.24)], l=OUT_ARMS[-1]); prop = 'keyfob'
         e = blink(f, 1244, 'smug', 'winky')
     # camera: arc round the three, then a push to a medium close-up on him (keys), small tilt up to the wink
-    c = TABLE + V((0.38, -0.7, 0)); a = math.radians(lerp(-14, -32, seg(f, 1156, 1251))); R0 = 2.85
+    c = TABLE + V((0.38, -0.7, 0)); a = math.radians(lerp(-14, -32, seg(f, 1156, 1251) if f >= 1156 else (f - 1156) / 95.0)); R0 = 2.85
     cam = c + V((R0 * math.sin(a), -R0 * math.cos(a), 0.85)); tgt = c + V((0, 0, 1.5))      # low, level: less floor
     k = 0.68 * E_(f, 1212, 1242); c2 = hd + V((0.35, -1.5, -0.2)); c2 = c2 + (hd - c2) * 0.12 * seg(f, 1236, 1251); cam = cam.lerp(c2, k); tgt = tgt.lerp(hd + V((0.14, 0, -0.35 + 0.12 * E_(f, 1238, 1250))), k)
     actors = [R('thiefdrv', tuple(Pt), to_cam(Pt, cam, 15), Pr, e, prop=prop)] + guards_at_table(f, cam, flash=True)
@@ -672,16 +677,22 @@ def main():
     if not frames: print('nothing to do'); return
     sc = build(which); t0_ = time.time()
     for n, f in enumerate(frames):
-        if pre:
+        if pre and pre in LIVE_PRE:                                         # LIVE pre-roll: the incoming shot already moving under the dissolve (no frozen frame)
+            s = fn(0, f / 30.0, f); BA.life(s, nm, f / 30.0); nmx = nm
+            for x in s['actors']: B3.move(x, f / 30.0)
+        elif pre:
             s = fn(0, t0, F(t0)); BA.life(s, nm, t0); nmx = nm
             for x in s['actors']: B3.move(x, t0)
         else:
             s, nmx = B3.state_at(f)
         s['_t'] = f / 30.0; apply(sc, s)
-        if pre and n > 0:                                                   # held frame: copy the first render
+        if pre and n > 0 and pre not in LIVE_PRE:                                                   # held frame: copy the first render
             import shutil; shutil.copy(os.path.join(out_dir, f'{frames[0]:04d}.png'), os.path.join(out_dir, f'{f:04d}.png')); continue
         sc.render.filepath = os.path.join(out_dir, f'{f:04d}.png'); bpy.ops.render.render(write_still=True)
         if n % 10 == 0: print(f'frame {f} shot {nmx} {n + 1}/{len(frames)} {(time.time() - t0_) / (n + 1):.1f}s/frame', flush=True)
+
+
+LIVE_PRE = ('16', '17')   # user: coffee transitions froze (held first frame) -> render the incoming shot moving
 
 
 if __name__ == '__main__':
