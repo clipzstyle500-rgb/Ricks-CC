@@ -204,3 +204,12 @@ This file merges all 15 analysis passes, the outside research report and every c
 ## STYLE.md (pass 44): colour, line weight, light, camera, shot length for all 14 hits ★★
 - Outline about 3.5% of head width; set lines about 4 px at 1080. About 1% clipped, about 3% deep shadow, highlights warmer than shadows in every measurable video.
 - Camera moving about 82% of frames, push-in about 54%. Median shot 1.8 s, about 28 shots per minute, 5 s+ shots about 3%.
+
+## Seven other story Shorts (pass 45; new_videos_2/ANALYSIS.md) ★ (7 videos, views not checked)
+- Against Ricks: more shots (38-43 vs 27, 6 of 7), simpler words (grade 3-6 vs 6.6), deeper voice (148-160 Hz vs 189).
+- Each character has its own body shape; legs 0.4-1.45 heads; limbs 0.06-0.09 heads thick (Ricks 0.045).
+- Action timing (one kick, frame by frame): wind-up ~0.33 s, hit ~0.1 s, bystander reacts ~0.2 s later. Knees, hips and head move with the hand.
+- One small world with two colour sides; time jumps by light. 21% of shots are object-only, ~1.5 s.
+- Story: repeated line with a new meaning at the end, 3 growing steps, early clue, 2-7 word last joke.
+- Effects land on actions, not on scene changes (agrees with our rule).
+- 5 of 7 use more fast camera travel than Ricks, 4 with clear blur. Our rules forbid that; keep our rule.

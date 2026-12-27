@@ -1,0 +1,264 @@
+video,shot,start_s,length_s,words_said,size,who,action,face
+gold,1,0.0,1.5,He spray -painted every gold bar,I,hand,"spray can paints a gold bar grey, hand shakes the can",-
+gold,2,1.5,1.23,he owned gray and stacked,I,-,"gold bars stacked, camera falls on them",-
+gold,3,2.73,1.03,them into a barbecue.,C,quiet man,"lifts a bar onto the grill, arms bent, body strains","eyes shut, teeth"
+gold,4,3.77,1.27,It's his whole life savings.,W,quiet man,"stands at grill, seen from above",calm
+gold,5,5.03,0.5,And burglars,M,neighbour,"swings legs, hand on belly, walks by pool",smug
+gold,6,5.53,2.27,"hit this street every single week. Next door,",W,street,"empty house and pool, camera flies past",-
+gold,7,7.8,2.2,his rich neighbor laughs so hard his sunglasses,M,neighbour,"laughs, belly shakes, arm out, knees bend","laugh, glasses"
+gold,8,10.0,0.83,fall in the pool.,I,-,sunglasses splash into the pool,-
+gold,9,10.83,2.67,Real money needs a real safe. So,M,neighbour,"hand on head, other arm points out, leans",annoyed then talk
+gold,10,13.5,1.03,"he buys one, solid",I,gnome,waits before the safe drops,-
+gold,11,14.53,2.13,"steel, as big as a fridge. A week later,",M,neighbour,"hugs belly beside green safe, head thrown back","proud, eyes shut"
+gold,12,16.67,2.17,"he buys a bigger one, as big as a car.",M,neighbour,"admires bigger blue box, arms wide",proud
+gold,13,18.83,1.6,"Then, a bank vault, with a door so",W,neighbour,hands on hips by the bank vault,smug
+gold,14,20.43,0.83,shiny it blinds,I,-,vault door sparkles,-
+gold,15,21.27,1.07,the pigeons.,I,pigeons,"pigeons fall over, blinded",dazed
+gold,16,22.33,2.73,"Real money needs a real safe. Meanwhile,",M,neighbour,"hands on hips, pigeon on his head","talk, teeth"
+gold,17,25.07,2.2,the quiet man just grills sausages on $4,M,quiet man,"turns sausages, one hand on hip",half smile
+gold,18,27.27,1.87,million. Medium rare?,M,both,"holds out a sausage over the fence, neighbour leans in",deadpan talk
+gold,19,29.13,0.67,"Then,",T,-,camera flies up over both gardens,-
+gold,20,29.8,1.8,"just before sunrise, a truck with a crane",W,burglars,crane truck rolls in at sunrise,-
+gold,21,31.6,2.1,rolls up the street. Three burglars look,W,burglars,"three stand on the truck bed, hands on hips","masked, side eyes"
+gold,22,33.7,0.57,"at the gray barbecue,",T,-,whip to the grey grill,-
+gold,23,34.27,1.6,then at the shiny vault.,T,-,whip to the shiny vault,-
+gold,24,35.87,1.8,Follow the shiny. They,M,burglars,"boss hands on hips, hook hangs behind","teeth, talk"
+gold,25,37.67,1.53,hook the whole vault and lift it straight,W,burglars,crane swings to the house,-
+gold,26,39.2,2.37,out through the roof. It takes so long they get hungry.,I,-,"vault lifts out through the roof, sofa flies",-
+gold,27,41.57,0.83,So they sit,M,burglars,"walk tired, arms hang","bored, hungry"
+gold,28,42.4,0.63,on the barbecue and,T,burglars,run down to the grill,-
+gold,29,43.03,2.0,"eat his sausages. Then, the alarm",M,burglars,"three sit on the grill, legs dangle, eat sausages","happy, eyes shut"
+gold,30,45.03,1.63,"screams. To shut it up,",I,-,"alarm on the wall, camera shakes up",-
+gold,31,46.67,1.9,one burglar grabs a gray brick and hurls,M,burglars,"grabs a grey brick, winds up, spins back","shock, then strain"
+gold,32,48.57,0.7,it through the neighbor's,I,-,brick flies over the roof,-
+gold,33,49.27,2.9,"window. And off they drive, with the vault, the money, and the sunglasses.",W,truck,drives off with the vault,-
+gold,34,52.17,1.13,"By morning,",M,burglar boss,"leans on vault, puts on the sunglasses",grin
+gold,35,53.3,0.9,the neighbor stands in,W,house,top view: house has no roof,-
+gold,36,54.2,0.47,a house with,M,neighbour,"stands still, holds the brick in both hands",sad
+gold,37,54.67,2.1,"no roof, holding the brick that broke his window.",M,neighbour,"walks slowly with the brick, head down",sad
+gold,38,56.77,1.8,It's heavy. It's scratched. And under the,M,neighbour,scrapes brick on the fence,worried
+gold,39,58.57,1.1,"gray, it shines.",I,brick,"gold shows under the grey, star glint",-
+gold,40,59.67,2.1,Real money needs,M,both,"quiet man cooks in front, neighbour peeks behind",calm / shock
+gold,41,61.77,1.67,a real barbecue.,M,both,"taps the grill, neighbour's jaw drops",closed smile / shock
+thief,1,0.0,0.73,A thief stole the,M,thief,"tips the ATM on a hand truck, pushes with whole body",deadpan
+thief,2,0.73,1.33,same ATM 17,W,thief,"walks out of frame, tally marks on the wall",-
+thief,3,2.07,0.97,times. And,I,ATM,ATM lands on the truck bed,-
+thief,4,3.03,0.83,"every Monday morning,",W,thief,rolls the ATM back down the ramp,-
+thief,5,3.87,2.5,"he brought it back with all $40 ,000 still inside.",M,Ray,"one arm points at the ATM, lean back",suspicious
+thief,6,6.37,1.13,"So, Ray bolted",I,cash,"40,000 in stacks",-
+thief,7,7.5,1.37,it to a block of concrete.,M,Ray,"walks past the concrete block, fists",angry
+thief,8,8.87,2.13,"That Saturday, the thief took the concrete too.",W,truck,"truck wheelies, pulls the block out",-
+thief,9,11.0,1.13,"Now, Ray ran a",W,-,"broken concrete, empty wall",-
+thief,10,12.13,1.67,weekend flea market. He put a free ATM,W,market,"flies over the market, crowd",-
+thief,11,13.8,2.97,by the entrance because most of the vendors only took cash. The,M,Ray + vendor,"pats the ATM, vendor holds a sign",happy / grumpy
+thief,12,16.77,1.9,"first time it disappeared, his security guard actually",W,guard,"pushes the ATM up the ramp, knees bent",strain
+thief,13,18.67,1.67,"helped load it onto the truck. Apparently,",M,guard + thief,"stands proud by the ATM, salute",laugh
+thief,14,20.33,4.0,"the guy had a uniform, a clipboard, and a very convincing limp. So,",M,guard + thief,"both limp-walk, crutch, cast swings, body dips each step",worried
+thief,15,24.33,1.23,Ray hit a tracker inside the,C,Ray,"hides a tracker in the cash, arm straight out",sly
+thief,16,25.57,2.27,"machine. It traveled 300 yards, sat in",W,thief,drives the truck past,smug
+thief,17,27.83,1.27,"a rented garage all weekend,",M,thief,"sits in the garage by the ATM, cast off beside him",smug
+thief,18,29.1,0.83,and came straight,M,thief,"same, light goes out, dozes",sleepy
+thief,19,29.93,1.1,back on Monday.,W,thief,drives back,smug
+thief,20,31.03,2.7,"Finally, Ray had the ATM built right into a brick wall.",M,Ray,"taps the brick wall, hand on hip",closed smile
+thief,21,33.73,1.1,"On Saturday, the tracker",M,Ray,"stands by the car, looks at phone",worried
+thief,22,34.83,1.3,hadn't moved an inch.,I,phone,map dot does not move,-
+thief,23,36.13,0.97,"He'd won. Then,",M,Ray,"both fists up, jumps",laugh
+thief,24,37.1,3.57,"he got to the market. Someone had parked six portable toilets against the wall,",W,Ray,"walks in cheering, sees the toilets, steps back",laugh to shock
+thief,25,40.67,1.83,"completely blocking the ATM. Now,",M,Ray,"pulls a toilet with both arms, head turns to us",angry teeth
+thief,26,42.5,3.2,"10 ,000 people visited that market every weekend. And there was only",W,crowd,crowd pours into the street,-
+thief,27,45.7,0.6,one other,M,crowd,crowd walks at the camera,-
+thief,28,46.3,1.67,"ATM, just across the street.",M,customers,queue at the 9 dollar machine,neutral
+thief,29,47.97,0.97,It charged $9 per,I,sign,"fee sign, counter 0",-
+thief,30,48.93,1.17,withdrawal.,M,customer,"hands to face, body jumps back",shock
+thief,31,50.1,2.17,"1 ,600 customers. $14 ,400",W,crowd,long queue round the corner,-
+thief,32,52.27,0.93,in,I,machine,"counter runs to 14,400",-
+thief,33,53.2,2.03,fees. In one day. At closing,M,customers,"turn away, look back",neutral
+thief,34,55.23,1.9,"time, the other ATM's owner stepped",W,thief,truck parks,-
+thief,35,57.13,1.77,out of his truck to refill it. Ray's security,M,thief,"climbs out, seen from behind",-
+thief,36,58.9,1.17,guard pointed at him and,W,thief,"walks with no limp, guard points",smug / pointing
+thief,37,60.07,2.7,"smiled. Hey, look, his leg's better.",M,three,"thief stands tall, guard grins, Ray slumps on the kerb",smile / sad
+thief,38,62.77,0.47,,M,guard + Ray,"guard laughs, Ray legs wide, arms out",laugh / shock
+rust,1,0.0,1.03,He painted rust all,M,quiet man,"paints up and down, body bends with the brush, bucket swings",tongue out
+rust,2,1.03,3.37,"over his brand new car the night before Christmas. Next door,",W,both,"two houses, two cars, neighbour leans out",-
+rust,3,4.4,2.07,his rich neighbor laughs so hard,M,neighbour,"laughs out of the car window, head bobs",laugh
+rust,4,6.47,2.2,he honks his own horn with his face.,C,neighbour,"falls face first on the horn, head snaps back",laugh to shock
+rust,5,8.67,2.43,Real cars need a real shine!,M,neighbour,"finger up, red ring mark on cheek",proud talk
+rust,6,11.1,1.63,"So, he washes his. He waxes",M,neighbour,"scrubs in circles with a sponge, one leg back",closed smile
+rust,7,12.73,0.8,"it. Then,",M,neighbour,"polishes, sees himself in the paint",wink to mirror
+rust,8,13.53,3.2,he parks it on the lawn with a giant red bow on the roof and,W,neighbour,"points at the bow, bows to the car",grin
+rust,9,16.73,1.53,leaves the key in the door. The quiet,I,key,key swings in the door,-
+rust,10,18.27,2.2,"man lets the air out of one tire, too, and",M,quiet man,"bends down to the tyre, lets air out, tiptoes off",side eye
+rust,11,20.47,1.07,"goes to bed. At midnight,",W,house,light goes off,-
+rust,12,21.53,0.43,,M,Santa,"only legs walk in, sack drags",-
+rust,13,21.97,4.27,Santa comes up the street on foot with a very big sack and nine reindeer. This,W,Santa,"small under the moon, long shadows, reindeer behind",tired
+rust,14,26.23,1.7,"afternoon, his sleigh failed the",I,sleigh,sleigh on the lift with a clipboard,-
+rust,15,27.93,1.03,inspection. He looks,I,clipboard,stamp hits: failed,-
+rust,16,28.97,3.23,at the rusty car. He kicks the flat tire. He keeps walking.,M,Santa,"kicks the flat tyre, leg swings back 0.3 s then hits, rubs chin",angry then thinking
+rust,17,32.2,0.93,"And then, he sees",W,Santa,"back of head, sees the gold car",-
+rust,18,33.13,0.9,the bow. Nobody,I,bow,"bow and key, camera pushes in",-
+rust,19,34.03,3.33,ever gave Santa a present before. He wipes his eyes.,C,Santa,"hands to chest, wipes eyes with a hanky",happy tears
+rust,20,37.37,1.07,He gets eight reindeer,M,reindeer,"packed in the car, stare at us",shock
+rust,21,38.43,1.2,in the back seat. The ninth,M,Santa,thumb up beside the full car,laugh
+rust,22,39.63,1.2,one drives. By,M,reindeer,"drives with a cap on, slow look to us",deadpan
+rust,23,40.83,0.67,"six, the",W,car,car flies past the moon,-
+rust,24,41.5,2.67,car is back. It's been to every house on Earth.,W,car,"wreck lands, wheel rolls off",-
+rust,25,44.17,1.9,There are antlers through the roof. There are,I,bow,antlers through the roof,-
+rust,26,46.07,1.67,400 parking tickets in every,I,tickets,tickets burst out,-
+rust,27,47.73,1.3,language. The tank,I,tickets,camera sinks in the ticket pile,-
+rust,28,49.03,1.07,"is empty, and a camel",I,gauge,needle drops on E,-
+rust,29,50.1,1.57,looks out of the window. On the,M,camel,neck comes out of the window,deadpan
+rust,30,51.67,1.47,"seat, there's a little card.",I,card,card on the seat,-
+rust,31,53.13,3.3,Best present ever. Same time next year? How did the quiet man,M,neighbour,"holds the card, camel eats his hair, jumps",sleepy to shock
+rust,32,56.43,1.93,know Santa needed a car? Because,I,garage,sleigh on the lift,-
+rust,33,58.37,3.47,he's the one who failed the sleigh. And there was nothing wrong with it.,M,quiet man,"reads the clipboard, stamps it",deadpan
+rust,34,61.83,2.47,"The quiet man fixes cars for a living. So,",M,quiet man,"hands on hips, one arm up at the lift",closed smile
+rust,35,64.3,2.73,"by nine, his own rust is washed off, and he's",M,quiet man,"hoses the rust off, hip out",smug
+rust,36,67.03,1.47,at the neighbor's door with the bill.,M,both,hands over the bill at the door,deadpan / worried
+rust,37,68.5,1.03,One new roof.,W,quiet man,counts damage from the roof,deadpan
+rust,38,69.53,4.2,Four new doors. Nine seat belts. The camel is extra.,M,three,"adds one line, camel chews, neighbour slumps",deadpan / sad
+wifi,1,0.0,1.97,He painted a Wi -Fi password across the front,M,quiet man,"big brush strokes, knees bend with each stroke, bucket swings",tongue out
+wifi,2,1.97,1.0,"of his house, in letters",W,house,full wall: the sign (reveal),-
+wifi,3,2.97,1.07,taller than him.,M,quiet man,"last stroke on tiptoe, tongue out",strain
+wifi,4,4.03,2.53,"Internet on this street costs a fortune, and nobody",M,woman,"puts cash in a slot, wobbly knees",worried
+wifi,5,6.57,0.93,shares a thing.,M,father + girl,"slams a cage over the router, girl leans",angry / sad
+wifi,6,7.5,0.8,"Next door,",T,-,pans to the next house,-
+wifi,7,8.3,0.97,his rich neighbor laughs,M,neighbour,"sits in massage chair, shakes",calm
+wifi,8,9.27,0.8,so hard,M,neighbour,"laughs, whole body shakes left and right",laugh
+wifi,9,10.07,1.3,he falls off his massage,W,neighbour,"chair tips, he slides out, legs in the air",shock
+wifi,10,11.37,2.9,chair. Real Internet costs real money!,C,neighbour,"lies on his side, one finger up","teeth, talk"
+wifi,11,14.27,0.93,"By lunch, the whole",M,woman + kids,"phone up, hops, kids run in front",laugh
+wifi,12,15.2,2.4,street is camping on the quiet man's lawn.,W,crowd,lawn fills with tents,-
+wifi,13,17.6,1.47,Kids doing homework.,M,kids,"type on a laptop, heads bob","smile, tongue"
+wifi,14,19.07,1.77,A granny watching her soaps. One,M,granny,"holds a tablet, hearts float",wobbly mouth
+wifi,15,20.83,1.6,guy brings his own sofa. But that,M,man,"drags a sofa, body leans, feet slip",strain
+wifi,16,22.43,2.5,"night, it's the neighbor's movie that freezes, at",I,TV,"film stops, wheel spins",-
+wifi,17,24.93,1.17,"the ending. So,",C,neighbour,"popcorn in hand, leans in, shouts",worried to rage
+wifi,18,26.1,4.0,"he buys a bigger router. Then, one with twelve antennas. Then,",M,neighbour,"router grows on the table, antennas pop up, throws money",smug
+wifi,19,30.1,2.43,"a tower so tall, planes fly around it.",I,tower,"tower with eyes, planes circle",side eyes
+wifi,20,32.53,2.4,Real Internet costs real money!,C,neighbour,shakes a banknote,evil grin
+wifi,21,34.93,4.3,"And every time, the crowd next door doubles. Meanwhile, the quiet man",W,crowd,crowd doubles,-
+wifi,22,39.23,2.37,"just sits in the middle, reading a paper book.",C,quiet man,"sits, reads a paper book, turns a page",smile
+wifi,23,41.6,3.73,"When the signal drops, the whole lawn groans at him. Don't",W,crowd,"all jump up, arms up, groan",rage
+wifi,24,45.33,0.7,look at me.,C,quiet man,"slams the book, leans at us",angry
+wifi,25,46.03,1.03,"Then, one midnight,",M,neighbour,walks and types at night,sleepy
+wifi,26,47.07,0.7,the neighbor's,C,neighbour,"stops, eyes go down to the phone",shock
+wifi,27,47.77,1.73,last email just won't send.,I,phone,email not sent,-
+wifi,28,49.5,2.27,"So, he sneaks next door in his bathrobe to",M,neighbour,"tiptoes, knees up high, one arm out for balance",sly
+wifi,29,51.77,1.17,use the free Wi -Fi.,C,neighbour,"tiptoes closer, tongue out",sly
+wifi,30,52.93,1.77,But his phone is already connected.,I,phone,already connected,-
+wifi,31,54.7,0.77,That's my,C,neighbour,leans in and shouts,evil laugh
+wifi,32,55.47,1.27,"Wi -Fi! Then,",W,both,face to face over the fence,angry / flat
+wifi,33,56.73,1.27,make it faster. The,C,quiet man,leans to him,flat smirk
+wifi,34,58.0,2.77,whole street has been on his Internet all week.,W,crowd,wifi beams from next door to all,-
+wifi,35,60.77,4.3,The quiet man doesn't have any. He doesn't even own a phone. How did he know the password?,M,quiet man,"pulls out empty pockets, arms wide",shrug
+wifi,36,65.07,1.2,He said it.,C,quiet man,"turns the router, shows the label",smirk
+wifi,37,66.27,2.0,"The quiet man sells routers. By morning,",W,quiet man,"sits on a crate, boxes of routers",happy
+wifi,38,68.27,2.03,he's at the neighbor's door with the bill.,M,both,"knocks, neighbour opens, slippers",smile / worried
+wifi,39,70.3,2.27,Three routers. One tower.,I,bill,bill with pictures,-
+wifi,40,72.57,2.23,Real Internet costs real money.,M,neighbour,"opens an empty wallet, coin flies out",shock
+sheriff,1,0.0,1.33,A farmer split a stick in two,C,farmer,holds two half sticks up,half smile
+sheriff,2,1.33,4.23,"and told the sheriff, if these halves ever stop matching, take my farm. The sheriff laughed so",M,farmer + sheriff,"walks to the fire, talks, points the stick","talk, laugh"
+sheriff,3,5.57,3.8,"hard his horse shook. A stick? Keep your firewood, farmer. But the farmer",M,sheriff,"laughs on the horse, body bounces, horse shakes",laugh
+sheriff,4,9.37,5.1,had cut a notch for every coin he paid. 12 and no more. The crack ran crooked like lightning.,M,farmer,"carves the notch, knife moves, head tilts","tongue, smirk"
+sheriff,5,14.47,0.57,"A year later,",W,tree,"leaves fall, a year passes",-
+sheriff,6,15.03,3.13,"the sheriff came back, but his half had 15 notches. Wait,",M,both,sheriff holds up his half,smug / calm
+sheriff,7,18.17,0.53,15?,C,farmer,"head pops in, eyes blink wide","shock, teeth"
+sheriff,8,18.7,3.1,He paid 12. Three more coins or the farm? The farmer said,M,both,sheriff leans on the horse neck,smug / flat
+sheriff,9,21.8,1.93,no. So the sheriff took the farm.,M,farmer,"crosses arms, shakes head",angry
+sheriff,10,23.73,0.87,"Sticks don't lie,",W,sheriff,"rides off, farmer small behind",laugh
+sheriff,11,24.6,0.67,"farmer. That night,",M,sheriff,warm by the farmer's fire,closed smile
+sheriff,12,25.27,1.6,his family slept in the snow.,M,family,shiver under a blanket outside the window,sad
+sheriff,13,26.87,4.4,"So the farmer dragged him before the king's judge with the whole village watching. First, both halves.",W,court,two men before the judge,angry
+sheriff,14,31.27,7.5,"Then, the window. Then the judge pushed them together. The crooked edges locked like teeth. The judge squinted, but three notches on the sheriff's half ran into nothing.",C,judge,"holds up both halves, pushes right into the lens",frown
+sheriff,15,38.77,3.43,"Sticks don't lie, sheriff. The sheriff gave back the farm, twice over.",W,court,"sheriff sweats, eyes round",shock
+sheriff,16,42.2,2.63,"You see, wood never splits the same way twice. Ever",I,sticks,"stick splits, crack runs",-
+sheriff,17,44.83,6.8,"torn a loaf of bread? Only those two pieces fit. Every real notch was cut before the split, across both halves. A fake one has no twin.",I,sticks,notch cut over both halves,-
+sheriff,18,51.63,3.73,"So for 600 years, the king's treasury ran on sticks. Then, paper",M,clerk,"old man counts sticks, cobwebs",sleepy
+sheriff,19,55.37,3.3,won. So a clerk shoveled the old sticks into the stoves under parliament. The,W,cellar,man shovels sticks,-
+sheriff,20,58.67,0.73,stoves roared.,M,man,"swings the shovel, body turns",smug
+sheriff,21,59.4,1.8,"The floor grew hot. By nightfall,",M,lords,"hop on the hot floor, pour hat","hot, sweat"
+sheriff,22,61.2,2.57,"parliament was burning. Turns out, the sheriff was right.",W,parliament,"burns at night, two men fry food",-
+sheriff,23,63.77,0.77,It was firewood.,C,man,"holds a stick, sweat drop",flat
+sheriff,24,64.53,0.27,,M,farmer,by the fire again (loops to frame 1),angry
+chopsticks,1,0.0,0.67,The cook swallowed poison,I,cook,hand lifts the egg from the bowl,-
+chopsticks,2,0.67,0.47,in,C,cook,"chews, cheeks move, eyes shut",calm
+chopsticks,3,1.13,1.77,"front of the emperor, or so the silver said.",M,emperor,jumps on the throne,shock
+chopsticks,4,2.9,5.27,The egg he'd cooked had turned the emperor's silver chopsticks black. The court screams. The emperor's minister just,T,-,camera flies back down the hall,-
+chopsticks,5,8.17,2.53,"smirks. Don't bother with the trial, chef. Silver never",M,minister,"waves a fan, leans in","smirk, talk"
+chopsticks,6,10.7,0.8,lies.,C,minister,slides past the lens,smirk
+chopsticks,7,11.5,0.83,But the cook keeps chewing.,T,guests,pans along the tables,-
+chopsticks,8,12.33,0.5,Minutes,M,cook,"hands folded on belly, chews",calm
+chopsticks,9,12.83,1.4,"pass. Still alive. Wait,",C,cook,winks as the camera passes,wink
+chopsticks,10,14.23,0.8,what? He just,M,guest,leans over the table,shock
+chopsticks,11,15.03,1.7,"bows. Fear the shiny ones,",M,cook,"bows, then points with two forks","smile, talk"
+chopsticks,12,16.73,0.9,majesty. Everyone,M,guest,stares,flat
+chopsticks,13,17.63,1.6,laughs. The minister laughs loudest.,T,-,pans past the doors,-
+chopsticks,14,19.23,0.47,,C,minister,"laughs, tears fly",laugh
+chopsticks,15,19.7,2.33,"That night, the minister sends his famous soup. The",M,emperor + minister,soup is served,happy
+chopsticks,16,22.03,1.47,silver comes out bright as a mirror.,I,soup,bright chopsticks in the soup,-
+chopsticks,17,23.5,2.2,No taster needed. The emperor loves it.,M,emperor,"eats, sways",happy
+chopsticks,18,25.7,1.0,"So, the cook gets thrown",W,minister,points out of the kitchen,smug
+chopsticks,19,26.7,1.63,"out of the hall. Love eggs, chef? Peel them.",M,kitchen man,stands by a mountain of eggs,shock
+chopsticks,20,28.33,5.7,"All of them. Every night, the soup. Every night, the silver shines. Night three, the emperor coughs. Night",M,emperor,"eats again, light changes night by night",happy to tired
+chopsticks,21,34.03,1.43,"six, his hands shake.",C,emperor,"spoon shakes in his hand, dark eyes",sick
+chopsticks,22,35.47,2.83,"Night nine, he can't lift his chopsticks. So, the minister kindly",M,minister + emperor,feeds him,kind smile / sick
+chopsticks,23,38.3,0.63,holds them.,I,room,empty room at night,-
+chopsticks,24,38.93,1.37,"Then, on night 10, the cook",I,door,"door, then it bursts open",-
+chopsticks,25,40.3,1.27,storms in with one peeled,M,cook + minister,"storms in, arm out",angry / shock
+chopsticks,26,41.57,0.73,egg. Silver in,M,cook,puts the egg on the table,-
+chopsticks,27,42.3,1.2,"the egg, black. Silver in",I,egg,chopsticks go black,-
+chopsticks,28,43.5,0.9,"the soup, bright.",I,soup,chopsticks stay bright,-
+chopsticks,29,44.4,1.63,"Silver never lies, minister. So",M,cook + minister,pushes the bowl at him,angry / sweat
+chopsticks,30,46.03,1.67,drink. The minister doesn't move.,C,minister,"frozen, sweat drops, push in",blank
+chopsticks,31,47.7,1.9,"You see, silver can't sense poison. It",I,table,travel over the lab table,-
+chopsticks,32,49.6,1.53,reacts to sulfur. Ever left a silver,I,sulfur,sulfur on a plate,-
+chopsticks,33,51.13,1.1,spoon in a boiled egg?,I,egg,spoon goes in,-
+chopsticks,34,52.23,0.6,It turns black.,I,spoon,spoon turns black,-
+chopsticks,35,52.83,0.57,Old arsenic,I,table,travel,-
+chopsticks,36,53.4,3.03,"was made crudely, with sulfur still inside. So, the test seemed to work.",I,ore,ore and powder,-
+chopsticks,37,56.43,2.4,"But purify the arsenic, and the silver stays shiny.",I,bowl,"white powder, stick stays bright",-
+chopsticks,38,58.83,1.77,"Now, the minister peels eggs. All",M,minister,"peels eggs, sweats, emperor behind",sad
+chopsticks,39,60.6,1.8,of them. Those chopsticks? His gift. Silver,I,box,gift box,-
+chopsticks,40,62.4,0.6,that would always,T,-,travel down the steps,-
+chopsticks,41,63.0,0.53,"catch an egg,",T,-,travel over the carpet,-
+chopsticks,42,63.53,1.17,but never his poison.,I,egg,chopsticks in the egg,-
+chopsticks,43,64.7,0.23,,I,egg,same as frame 0 (loop),-
+bridge,1,0.0,2.13,She sought a slice out of the mayor's brand new,M,girl + mayor,"saws, whole body rocks, sawdust, then lifts the saw",strain to laugh
+bridge,2,2.13,3.37,"bridge, kicked it in the river, and told him, now the sun can't break it.",M,girl + mayor,"kicks the slice, splash, points with the saw",proud / shock
+bridge,3,5.5,1.57,The mayor leans over the edge.,W,girl + mayor,"mayor bends over the gap, seen from above",sly / worried
+bridge,4,7.07,1.77,You mean because you already did?,M,mayor,"one arm points down, hand on hip","flat, talk"
+bridge,5,8.83,0.8,"Every summer,",T,-,camera drops off the bridge and comes up,-
+bridge,6,9.63,4.4,the champion's solid bridge humps up so high that the baker's buns roll off and,M,baker + champion,"bridge humps, buns roll",shock
+bridge,7,14.03,1.3,the ducks wear napkins.,I,ducks,ducks with napkins,-
+bridge,8,15.33,1.07,So the mayor gives,T,-,water travel,-
+bridge,9,16.4,2.1,both bridges one hot day. If,M,mayor,"points at the thermometer, bounces",happy
+bridge,10,18.5,1.73,"a single wheel gets stuck in her gap,",M,girl + mayor,"wheel drops in the gap, both jump",shock
+bridge,11,20.23,2.97,the champion keeps her lucky goggles. He tosses her a swim ring,M,champion + girl,"takes her goggles, she reaches up",smug / angry
+bridge,12,23.2,0.87,for your drivers.,C,champion,"points at her, chest out",grin
+bridge,13,24.07,3.43,But she just bolts two giant combs across the gap. The,M,girl,"bolts the comb with a wrench, body pulls",strain
+bridge,14,27.5,0.87,"sun comes up,",W,town,"sun comes up in 1 s, light changes",-
+bridge,15,28.37,1.83,and his bridge groans like an old bed.,M,champion,"bridge rises, he holds the rail",strain
+bridge,16,30.2,0.8,But hers just,T,-,water travel,-
+bridge,17,31.0,2.43,"slides its teeth together, like a zipper, while the",I,combs,"teeth slide together, top view",-
+bridge,18,33.43,1.33,mayor forgets to breathe.,C,mayor,"holds breath, face turns purple, hands up",wide eyes
+bridge,19,34.77,1.4,So the champion sneaks over,M,champion,sneaks past the lens,sly
+bridge,20,36.17,2.3,and stuffs the gap with stale buns.,M,champion,"shakes a sack, foot stamps buns in",strain
+bridge,21,38.47,2.23,"Now it has no room to grow. The bolts squeal,",I,buns,buns fill the gap,-
+bridge,22,40.7,2.47,"the road starts to lift, and the",M,girl + mayor,"road shakes, both grab the head",shock
+bridge,23,43.17,2.63,"mayor is so sure it's over, he puts on the swim ring.",C,mayor,calmly pulls the swim ring over his head,flat
+bridge,24,45.8,2.03,But the iron teeth crunch the buns to,M,girl + mayor,"teeth crunch the buns, crumbs fly",shock
+bridge,25,47.83,0.57,crumbs.,I,ducks,"ducks look up, crumbs rain",-
+bridge,26,48.4,0.73,The champion,T,-,travel to the other bridge,-
+bridge,27,49.13,3.9,laughs so hard his medals rattle. Nice teeth! Who's your dentist?,C,champion,"laughs, medals shake, waves",laugh
+bridge,28,53.03,3.8,"He's laughing so hard, he doesn't notice he's getting taller. So",W,champion,bridge grows under him,laugh
+bridge,29,56.83,1.23,why cut a bridge?,M,girl,"finger up, explains",smile
+bridge,30,58.07,1.9,Because hot iron grows.,M,girl + mayor,holds glowing iron,smile
+bridge,31,59.97,3.43,"In the summer sun, a long bridge stretches by a whole hand, like",M,girl,shows the length with a big hand,calm
+bridge,32,63.4,1.3,a cat on a warm roof.,I,cat,cat stretches long on a roof,asleep
+bridge,33,64.7,2.0,"With no room, it can only go up,",W,champion,"arrows push up, he laughs",laugh
+bridge,34,66.7,1.63,like a rug pushed against a wall.,I,duck,duck pushes a rug to the wall,-
+bridge,35,68.33,1.77,"But a gap lets it grow,",I,combs,teeth slide,-
+bridge,36,70.1,1.7,like opening your belt after dinner.,M,mayor,"opens belt, belly pops out, plates",happy
+bridge,37,71.8,2.5,"So the whole town rolls over her bridge, just as",W,town,"bus, cart, tractor roll over",laugh
+bridge,38,74.3,1.83,"his rolls him off, straight down to the",W,champion,slides down his own bridge,shock
+bridge,39,76.13,3.13,ducks. They saved him a napkin.,C,champion,"in the water, ducks give him a napkin","flat, sad"

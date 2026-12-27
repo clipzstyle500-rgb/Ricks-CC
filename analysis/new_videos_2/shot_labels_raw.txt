@@ -1,0 +1,271 @@
+# hand labels from one picture per shot. size: C close, M medium, W wide, I insert (object, no main character), T travel blur | who | action (hands, legs, head) | face
+@gold
+I|hand|spray can paints a gold bar grey, hand shakes the can|-
+I|-|gold bars stacked, camera falls on them|-
+C|quiet man|lifts a bar onto the grill, arms bent, body strains|eyes shut, teeth
+W|quiet man|stands at grill, seen from above|calm
+M|neighbour|swings legs, hand on belly, walks by pool|smug
+W|street|empty house and pool, camera flies past|-
+M|neighbour|laughs, belly shakes, arm out, knees bend|laugh, glasses
+I|-|sunglasses splash into the pool|-
+M|neighbour|hand on head, other arm points out, leans|annoyed then talk
+I|gnome|waits before the safe drops|-
+M|neighbour|hugs belly beside green safe, head thrown back|proud, eyes shut
+M|neighbour|admires bigger blue box, arms wide|proud
+W|neighbour|hands on hips by the bank vault|smug
+I|-|vault door sparkles|-
+I|pigeons|pigeons fall over, blinded|dazed
+M|neighbour|hands on hips, pigeon on his head|talk, teeth
+M|quiet man|turns sausages, one hand on hip|half smile
+M|both|holds out a sausage over the fence, neighbour leans in|deadpan talk
+T|-|camera flies up over both gardens|-
+W|burglars|crane truck rolls in at sunrise|-
+W|burglars|three stand on the truck bed, hands on hips|masked, side eyes
+T|-|whip to the grey grill|-
+T|-|whip to the shiny vault|-
+M|burglars|boss hands on hips, hook hangs behind|teeth, talk
+W|burglars|crane swings to the house|-
+I|-|vault lifts out through the roof, sofa flies|-
+M|burglars|walk tired, arms hang|bored, hungry
+T|burglars|run down to the grill|-
+M|burglars|three sit on the grill, legs dangle, eat sausages|happy, eyes shut
+I|-|alarm on the wall, camera shakes up|-
+M|burglars|grabs a grey brick, winds up, spins back|shock, then strain
+I|-|brick flies over the roof|-
+W|truck|drives off with the vault|-
+M|burglar boss|leans on vault, puts on the sunglasses|grin
+W|house|top view: house has no roof|-
+M|neighbour|stands still, holds the brick in both hands|sad
+M|neighbour|walks slowly with the brick, head down|sad
+M|neighbour|scrapes brick on the fence|worried
+I|brick|gold shows under the grey, star glint|-
+M|both|quiet man cooks in front, neighbour peeks behind|calm / shock
+M|both|taps the grill, neighbour's jaw drops|closed smile / shock
+@thief
+M|thief|tips the ATM on a hand truck, pushes with whole body|deadpan
+W|thief|walks out of frame, tally marks on the wall|-
+I|ATM|ATM lands on the truck bed|-
+W|thief|rolls the ATM back down the ramp|-
+M|Ray|one arm points at the ATM, lean back|suspicious
+I|cash|40,000 in stacks|-
+M|Ray|walks past the concrete block, fists|angry
+W|truck|truck wheelies, pulls the block out|-
+W|-|broken concrete, empty wall|-
+W|market|flies over the market, crowd|-
+M|Ray + vendor|pats the ATM, vendor holds a sign|happy / grumpy
+W|guard|pushes the ATM up the ramp, knees bent|strain
+M|guard + thief|stands proud by the ATM, salute|laugh
+M|guard + thief|both limp-walk, crutch, cast swings, body dips each step|worried
+C|Ray|hides a tracker in the cash, arm straight out|sly
+W|thief|drives the truck past|smug
+M|thief|sits in the garage by the ATM, cast off beside him|smug
+M|thief|same, light goes out, dozes|sleepy
+W|thief|drives back|smug
+M|Ray|taps the brick wall, hand on hip|closed smile
+M|Ray|stands by the car, looks at phone|worried
+I|phone|map dot does not move|-
+M|Ray|both fists up, jumps|laugh
+W|Ray|walks in cheering, sees the toilets, steps back|laugh to shock
+M|Ray|pulls a toilet with both arms, head turns to us|angry teeth
+W|crowd|crowd pours into the street|-
+M|crowd|crowd walks at the camera|-
+M|customers|queue at the 9 dollar machine|neutral
+I|sign|fee sign, counter 0|-
+M|customer|hands to face, body jumps back|shock
+W|crowd|long queue round the corner|-
+I|machine|counter runs to 14,400|-
+M|customers|turn away, look back|neutral
+W|thief|truck parks|-
+M|thief|climbs out, seen from behind|-
+W|thief|walks with no limp, guard points|smug / pointing
+M|three|thief stands tall, guard grins, Ray slumps on the kerb|smile / sad
+M|guard + Ray|guard laughs, Ray legs wide, arms out|laugh / shock
+@rust
+M|quiet man|paints up and down, body bends with the brush, bucket swings|tongue out
+W|both|two houses, two cars, neighbour leans out|-
+M|neighbour|laughs out of the car window, head bobs|laugh
+C|neighbour|falls face first on the horn, head snaps back|laugh to shock
+M|neighbour|finger up, red ring mark on cheek|proud talk
+M|neighbour|scrubs in circles with a sponge, one leg back|closed smile
+M|neighbour|polishes, sees himself in the paint|wink to mirror
+W|neighbour|points at the bow, bows to the car|grin
+I|key|key swings in the door|-
+M|quiet man|bends down to the tyre, lets air out, tiptoes off|side eye
+W|house|light goes off|-
+M|Santa|only legs walk in, sack drags|-
+W|Santa|small under the moon, long shadows, reindeer behind|tired
+I|sleigh|sleigh on the lift with a clipboard|-
+I|clipboard|stamp hits: failed|-
+M|Santa|kicks the flat tyre, leg swings back 0.3 s then hits, rubs chin|angry then thinking
+W|Santa|back of head, sees the gold car|-
+I|bow|bow and key, camera pushes in|-
+C|Santa|hands to chest, wipes eyes with a hanky|happy tears
+M|reindeer|packed in the car, stare at us|shock
+M|Santa|thumb up beside the full car|laugh
+M|reindeer|drives with a cap on, slow look to us|deadpan
+W|car|car flies past the moon|-
+W|car|wreck lands, wheel rolls off|-
+I|bow|antlers through the roof|-
+I|tickets|tickets burst out|-
+I|tickets|camera sinks in the ticket pile|-
+I|gauge|needle drops on E|-
+M|camel|neck comes out of the window|deadpan
+I|card|card on the seat|-
+M|neighbour|holds the card, camel eats his hair, jumps|sleepy to shock
+I|garage|sleigh on the lift|-
+M|quiet man|reads the clipboard, stamps it|deadpan
+M|quiet man|hands on hips, one arm up at the lift|closed smile
+M|quiet man|hoses the rust off, hip out|smug
+M|both|hands over the bill at the door|deadpan / worried
+W|quiet man|counts damage from the roof|deadpan
+M|three|adds one line, camel chews, neighbour slumps|deadpan / sad
+@wifi
+M|quiet man|big brush strokes, knees bend with each stroke, bucket swings|tongue out
+W|house|full wall: the sign (reveal)|-
+M|quiet man|last stroke on tiptoe, tongue out|strain
+M|woman|puts cash in a slot, wobbly knees|worried
+M|father + girl|slams a cage over the router, girl leans|angry / sad
+T|-|pans to the next house|-
+M|neighbour|sits in massage chair, shakes|calm
+M|neighbour|laughs, whole body shakes left and right|laugh
+W|neighbour|chair tips, he slides out, legs in the air|shock
+C|neighbour|lies on his side, one finger up|teeth, talk
+M|woman + kids|phone up, hops, kids run in front|laugh
+W|crowd|lawn fills with tents|-
+M|kids|type on a laptop, heads bob|smile, tongue
+M|granny|holds a tablet, hearts float|wobbly mouth
+M|man|drags a sofa, body leans, feet slip|strain
+I|TV|film stops, wheel spins|-
+C|neighbour|popcorn in hand, leans in, shouts|worried to rage
+M|neighbour|router grows on the table, antennas pop up, throws money|smug
+I|tower|tower with eyes, planes circle|side eyes
+C|neighbour|shakes a banknote|evil grin
+W|crowd|crowd doubles|-
+C|quiet man|sits, reads a paper book, turns a page|smile
+W|crowd|all jump up, arms up, groan|rage
+C|quiet man|slams the book, leans at us|angry
+M|neighbour|walks and types at night|sleepy
+C|neighbour|stops, eyes go down to the phone|shock
+I|phone|email not sent|-
+M|neighbour|tiptoes, knees up high, one arm out for balance|sly
+C|neighbour|tiptoes closer, tongue out|sly
+I|phone|already connected|-
+C|neighbour|leans in and shouts|evil laugh
+W|both|face to face over the fence|angry / flat
+C|quiet man|leans to him|flat smirk
+W|crowd|wifi beams from next door to all|-
+M|quiet man|pulls out empty pockets, arms wide|shrug
+C|quiet man|turns the router, shows the label|smirk
+W|quiet man|sits on a crate, boxes of routers|happy
+M|both|knocks, neighbour opens, slippers|smile / worried
+I|bill|bill with pictures|-
+M|neighbour|opens an empty wallet, coin flies out|shock
+@sheriff
+C|farmer|holds two half sticks up|half smile
+M|farmer + sheriff|walks to the fire, talks, points the stick|talk, laugh
+M|sheriff|laughs on the horse, body bounces, horse shakes|laugh
+M|farmer|carves the notch, knife moves, head tilts|tongue, smirk
+W|tree|leaves fall, a year passes|-
+M|both|sheriff holds up his half|smug / calm
+C|farmer|head pops in, eyes blink wide|shock, teeth
+M|both|sheriff leans on the horse neck|smug / flat
+M|farmer|crosses arms, shakes head|angry
+W|sheriff|rides off, farmer small behind|laugh
+M|sheriff|warm by the farmer's fire|closed smile
+M|family|shiver under a blanket outside the window|sad
+W|court|two men before the judge|angry
+C|judge|holds up both halves, pushes right into the lens|frown
+W|court|sheriff sweats, eyes round|shock
+I|sticks|stick splits, crack runs|-
+I|sticks|notch cut over both halves|-
+M|clerk|old man counts sticks, cobwebs|sleepy
+W|cellar|man shovels sticks|-
+M|man|swings the shovel, body turns|smug
+M|lords|hop on the hot floor, pour hat|hot, sweat
+W|parliament|burns at night, two men fry food|-
+C|man|holds a stick, sweat drop|flat
+M|farmer|by the fire again (loops to frame 1)|angry
+@chopsticks
+I|cook|hand lifts the egg from the bowl|-
+C|cook|chews, cheeks move, eyes shut|calm
+M|emperor|jumps on the throne|shock
+T|-|camera flies back down the hall|-
+M|minister|waves a fan, leans in|smirk, talk
+C|minister|slides past the lens|smirk
+T|guests|pans along the tables|-
+M|cook|hands folded on belly, chews|calm
+C|cook|winks as the camera passes|wink
+M|guest|leans over the table|shock
+M|cook|bows, then points with two forks|smile, talk
+M|guest|stares|flat
+T|-|pans past the doors|-
+C|minister|laughs, tears fly|laugh
+M|emperor + minister|soup is served|happy
+I|soup|bright chopsticks in the soup|-
+M|emperor|eats, sways|happy
+W|minister|points out of the kitchen|smug
+M|kitchen man|stands by a mountain of eggs|shock
+M|emperor|eats again, light changes night by night|happy to tired
+C|emperor|spoon shakes in his hand, dark eyes|sick
+M|minister + emperor|feeds him|kind smile / sick
+I|room|empty room at night|-
+I|door|door, then it bursts open|-
+M|cook + minister|storms in, arm out|angry / shock
+M|cook|puts the egg on the table|-
+I|egg|chopsticks go black|-
+I|soup|chopsticks stay bright|-
+M|cook + minister|pushes the bowl at him|angry / sweat
+C|minister|frozen, sweat drops, push in|blank
+I|table|travel over the lab table|-
+I|sulfur|sulfur on a plate|-
+I|egg|spoon goes in|-
+I|spoon|spoon turns black|-
+I|table|travel|-
+I|ore|ore and powder|-
+I|bowl|white powder, stick stays bright|-
+M|minister|peels eggs, sweats, emperor behind|sad
+I|box|gift box|-
+T|-|travel down the steps|-
+T|-|travel over the carpet|-
+I|egg|chopsticks in the egg|-
+I|egg|same as frame 0 (loop)|-
+@bridge
+M|girl + mayor|saws, whole body rocks, sawdust, then lifts the saw|strain to laugh
+M|girl + mayor|kicks the slice, splash, points with the saw|proud / shock
+W|girl + mayor|mayor bends over the gap, seen from above|sly / worried
+M|mayor|one arm points down, hand on hip|flat, talk
+T|-|camera drops off the bridge and comes up|-
+M|baker + champion|bridge humps, buns roll|shock
+I|ducks|ducks with napkins|-
+T|-|water travel|-
+M|mayor|points at the thermometer, bounces|happy
+M|girl + mayor|wheel drops in the gap, both jump|shock
+M|champion + girl|takes her goggles, she reaches up|smug / angry
+C|champion|points at her, chest out|grin
+M|girl|bolts the comb with a wrench, body pulls|strain
+W|town|sun comes up in 1 s, light changes|-
+M|champion|bridge rises, he holds the rail|strain
+T|-|water travel|-
+I|combs|teeth slide together, top view|-
+C|mayor|holds breath, face turns purple, hands up|wide eyes
+M|champion|sneaks past the lens|sly
+M|champion|shakes a sack, foot stamps buns in|strain
+I|buns|buns fill the gap|-
+M|girl + mayor|road shakes, both grab the head|shock
+C|mayor|calmly pulls the swim ring over his head|flat
+M|girl + mayor|teeth crunch the buns, crumbs fly|shock
+I|ducks|ducks look up, crumbs rain|-
+T|-|travel to the other bridge|-
+C|champion|laughs, medals shake, waves|laugh
+W|champion|bridge grows under him|laugh
+M|girl|finger up, explains|smile
+M|girl + mayor|holds glowing iron|smile
+M|girl|shows the length with a big hand|calm
+I|cat|cat stretches long on a roof|asleep
+W|champion|arrows push up, he laughs|laugh
+I|duck|duck pushes a rug to the wall|-
+I|combs|teeth slide|-
+M|mayor|opens belt, belly pops out, plates|happy
+W|town|bus, cart, tractor roll over|laugh
+W|champion|slides down his own bridge|shock
+C|champion|in the water, ducks give him a napkin|flat, sad

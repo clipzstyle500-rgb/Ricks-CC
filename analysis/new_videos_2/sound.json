@@ -1,0 +1,58 @@
+{
+ "gold": {
+  "voice_minus_bed_db": 22.8,
+  "bed_silent_pct": 0.3,
+  "effect_hits": 34,
+  "hits_per_10s": 5.4,
+  "hits_near_scene_change_pct": 21,
+  "chance_pct": 25
+ },
+ "thief": {
+  "voice_minus_bed_db": 27.3,
+  "bed_silent_pct": 1.7,
+  "effect_hits": 85,
+  "hits_per_10s": 13.4,
+  "hits_near_scene_change_pct": 25,
+  "chance_pct": 23
+ },
+ "rust": {
+  "voice_minus_bed_db": 24.3,
+  "bed_silent_pct": 0.2,
+  "effect_hits": 63,
+  "hits_per_10s": 8.5,
+  "hits_near_scene_change_pct": 19,
+  "chance_pct": 20
+ },
+ "wifi": {
+  "voice_minus_bed_db": 14.0,
+  "bed_silent_pct": 0.8,
+  "effect_hits": 36,
+  "hits_per_10s": 4.8,
+  "hits_near_scene_change_pct": 28,
+  "chance_pct": 21
+ },
+ "sheriff": {
+  "voice_minus_bed_db": 19.4,
+  "bed_silent_pct": 2.9,
+  "effect_hits": 43,
+  "hits_per_10s": 6.6,
+  "hits_near_scene_change_pct": 5,
+  "chance_pct": 14
+ },
+ "chopsticks": {
+  "voice_minus_bed_db": 15.1,
+  "bed_silent_pct": 0.1,
+  "effect_hits": 28,
+  "hits_per_10s": 4.3,
+  "hits_near_scene_change_pct": 14,
+  "chance_pct": 26
+ },
+ "bridge": {
+  "voice_minus_bed_db": 24.2,
+  "bed_silent_pct": 1.5,
+  "effect_hits": 100,
+  "hits_per_10s": 12.6,
+  "hits_near_scene_change_pct": 22,
+  "chance_pct": 19
+ }
+}

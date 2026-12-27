@@ -1,0 +1,12 @@
+video,character,body_shape,body_width_in_heads,body_height_in_heads,legs_in_heads,limb_thickness_in_heads
+gold,rich neighbour,fat egg (wide low),1.09,1.18,1.43,0.09
+thief,Ray,bean,1.07,0.92,1.45,0.09
+rust,rich neighbour,slim bean,0.78,0.98,1.15,0.07
+rust,quiet man,narrow tube,0.50,1.00,1.40,0.06
+wifi,quiet man,bean in dungarees,0.67,0.89,0.92,0.07
+wifi,rich neighbour,wide bell,0.94,0.85,0.87,0.07
+chopsticks,cook,long tube with apron,0.75,1.66,0.41,0.06
+chopsticks,minister,floor-long robe,1.14,2.30,0.00,
+bridge,girl,A-line dress,1.02,1.00,0.57,0.07
+bridge,champion,V chest,0.92,0.83,0.55,0.06
+RICKS (14 hits),base body,bean,0.85,0.92,0.90,0.045
