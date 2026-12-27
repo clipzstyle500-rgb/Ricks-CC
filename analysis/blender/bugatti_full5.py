@@ -531,8 +531,9 @@ def s21(u, t, f):            # "Instead, there was an envelope on the windshield
 
 def s22(u, t, f):            # "a thank you card, a box of chocolates, and a cheque for $10,000."  she unpacks each: card, chocolates (sniff), cheque (eyes huge, sparkles)
     hd = V(head(tuple(GS), 1.75)); c1, tgt0 = cam21_end(); q = seg(f, 1500, 1604)
-    cam = rotz(c1, hd, 14 * ease(q)); cam = cam + (hd - cam) * (0.12 * E_(f, 1500, 1550) + 0.24 * E_(f, 1556, 1574))   # slow push, then a FAST push on the cheque
-    tgt = tgt0.lerp(hd + V((0, 0, -0.12)), E_(f, 1500, 1574))
+    cam = rotz(c1, hd, 14 * ease(q)); cam = cam + (hd - cam) * (0.12 * E_(f, 1500, 1550) + 0.1 * E_(f, 1556, 1574))   # slow push, then a FAST push on the cheque
+    tgt = tgt0.lerp(hd + V((0, 0, -0.42)), E_(f, 1500, 1520)).lerp(hd + V((0, 0, -0.3)), E_(f, 1540, 1556))   # she fills the frame, not the bonnet (no half-frame car)
+    lens22 = lerp(22, 28, E_(f, 1500, 1522)) - 4 * E_(f, 1540, 1556) + 2 * E_(f, 1556, 1574)   # the push-in on the cheque must keep her whole head
     props = {}; prop = None; sp = []
     Pr = dict(RR.idle((f % 40) / 40)); e = 'happy'
     if f < 1522:                                                                         # the card pops out of the envelope
@@ -551,7 +552,7 @@ def s22(u, t, f):            # "a thank you card, a box of chocolates, and a che
             qq = seg(f, 1560 + 3 * i, 1574 + 3 * i)
             if 0 < qq < 1:
                 a_ = i * 0.8 + f * 0.05; sp.append((tuple(hd + V((0.55 * math.cos(a_), 0.2, -0.25 + 0.45 * math.sin(a_)))), 0.16 * math.sin(math.pi * qq)))
-    return look(cam, tgt, 22, lerp(-1, 3, q), car=dict(P=CAR, rot=AROT), actors=[R('girl', tuple(GS), to_cam(GS, cam, 0), Pr, e, h=1.75, prop=prop)],
+    return look(cam, tgt, lens22, lerp(-1, 3, q), car=dict(P=CAR, rot=AROT), actors=[R('girl', tuple(GS), to_cam(GS, cam, 0), Pr, e, h=1.75, prop=prop)],
                 props=props, sparks=sp, hide=('outdoor_table_chair_set_01',))
 
 
