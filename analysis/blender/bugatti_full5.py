@@ -574,6 +574,145 @@ def s24(u, t, f):            # "It said, thank you for an incredible first year.
                 hide=('outdoor_table_chair_set_01',))
 
 
+
+# ------------------------------------------------------------------ part 5 (shots 25-28): living room, laptop on her lap, stars, the one photo
+FC6 = [1666, 1735, 1794, 1840, 1892]; CUTS6 = [c / 30.0 for c in FC6]
+LV_N = V((math.cos(math.radians(-115)), math.sin(math.radians(-115)), 0))   # screen faces her (20 deg off) AND the side cameras at -75 deg
+LV_LP = V((-1.6, -0.08, 0.5))                           # laptop on her lap, at the sofa's seat front
+LV_GL = V((-1.86, -0.34, -0.33))                        # her sprite sunk into the sofa: the seat hides the dress below the hip (sitting)
+
+
+def make_screen5():
+    from PIL import Image, ImageDraw
+    d0 = B4.BS.SPR; sp = os.path.join(d0, 'fleet_stars_tall5.png'); pp = os.path.join(d0, 'fleet_photo5.png')
+    if not os.path.exists(sp):                                           # a tall page of review rows: scrolls up endlessly (no letters, no numbers)
+        im = Image.new('RGB', (800, 1520), (246, 246, 248)); d = ImageDraw.Draw(im)
+        def star(cx, cy, r):
+            d.polygon([(cx + (r if j % 2 == 0 else r * 0.45) * math.sin(math.pi * j / 5), cy - (r if j % 2 == 0 else r * 0.45) * math.cos(math.pi * j / 5)) for j in range(10)], fill=(240, 180, 30))
+        for row in range(20):
+            y = 38 + row * 76; d.rounded_rectangle([40, y - 28, 760, y + 30], 10, fill=(255, 255, 255), outline=(225, 225, 230), width=2)
+            d.ellipse([56, y - 20, 96, y + 20], fill=(200, 205, 215))
+            for j in range(5): star(140 + j * 46, y, 18)
+            d.rounded_rectangle([400, y - 8, 720, y + 8], 6, fill=(220, 222, 228))
+        im.save(sp)
+    if not os.path.exists(pp):                                           # ONE photo: her blue car in her own courtyard, the thief beside it (a frame of this video)
+        car = Image.open(os.path.join(d0, 'fleet_car5.png')).convert('RGB').resize((600, 375))   # rendered still: her car in her courtyard, the thief waving beside it
+        im = Image.new('RGB', (800, 500), (246, 246, 248)); d = ImageDraw.Draw(im)
+        d.rectangle([0, 0, 800, 70], fill=(22, 24, 32)); d.ellipse([24, 17, 60, 53], fill=(214, 166, 60))
+        im.paste(car, (100, 100)); d.rectangle([97, 97, 703, 478], outline=(214, 166, 60), width=5); im.save(pp)
+    lp = G['laptop']; lp.location = LV_LP; lp.rotation_euler.z = math.atan2(LV_N.y, LV_N.x) - math.radians(90) + math.radians(90 + 90)   # screen side towards LV_N
+    bpy.context.scene.view_settings.exposure = -0.75; G['card_gain'] = 2 ** 0.75   # room was washed out; character cards are emission: lift them by the same stops so faces stay WHITE
+    lp.scale = tuple(v * 1.45 for v in lp.scale)                         # cartoon-readable laptop
+    hp = os.path.join(d0, 'heartcard.png'); G.setdefault('props', {})
+    if 'card' not in G['props']:                                         # the heart card in her hand (same card as shot 24)
+        root = bpy.data.objects.new('card', None); bpy.context.collection.objects.link(root); o = B4.img_plane('heartcard_p', hp, 0.40, 0.30, emit=0.0)
+        o.parent = root; o.rotation_euler.x = math.radians(90); o.location = (0, 0, 0.15); G['props']['card'] = root
+    for o in bpy.data.objects:
+        if o.name.startswith('throw_pillows_01_i'): o.location = (-1.9, 0.95, o.location.z)   # pillows off the laptop, to the sofa's far end
+    bpy.context.view_layer.update()
+    st = G['scr_stars']; m = st.data.materials[0]; nt = m.node_tree
+    tx = next(n for n in nt.nodes if n.type == 'TEX_IMAGE'); tx.image = bpy.data.images.load(sp); tx.extension = 'REPEAT'
+    tc = nt.nodes.new('ShaderNodeTexCoord'); mp = nt.nodes.new('ShaderNodeMapping'); nt.links.new(tc.outputs['UV'], mp.inputs['Vector']); nt.links.new(mp.outputs['Vector'], tx.inputs['Vector'])
+    mp.inputs['Scale'].default_value = (1, 500 / 1520.0, 1); G['scr5_map'] = mp
+    ph = G['scr_photo']; tx2 = next(n for n in ph.data.materials[0].node_tree.nodes if n.type == 'TEX_IMAGE'); tx2.image = bpy.data.images.load(pp)
+    G['scr5_bsdf'] = [next(n for n in o.data.materials[0].node_tree.nodes if n.type == 'BSDF_PRINCIPLED') for o in (st, ph)]
+
+
+
+LV_SCR = V((-1.527, 0.076, 0.704))                      # screen centre (measured: laptop scaled 1.45, facing -115 deg)
+LV_HD = V(head(tuple(LV_GL), 1.75)); LV_C = LV_HD.lerp(LV_SCR, 0.5)
+def dir_(a): return V((math.cos(math.radians(a)), math.sin(math.radians(a)), 0))
+LV_DS = dir_(-75); LV_DF = dir_(-95)                     # screen macros from -75 deg (she is out of frame, 40 deg off the screen normal); her face from -95 deg
+CAM6 = [  # (frame, cam, tgt, lens): ONE continuous camera through shots 25-28 (travel, never stuck, never through her, her WHOLE head always in frame)
+    (1650, LV_C + V((1.25, -1.15, 0.3)), LV_C + V((0, 0, 0.14)), 22),
+    (1700, LV_C + V((0.75, -1.35, 0.26)), LV_C + V((0.02, 0, 0.1)), 23),
+    (1734, LV_C + V((0.5, -1.45, 0.3)), LV_C + V((0.0, 0, 0.13)), 24),
+    (1762, LV_SCR + LV_DS * 1.85 + V((0, 0, 0.36)), LV_SCR.lerp(LV_HD, 0.56) + V((0, 0, 0.1)), 25),    # stars big on the right, her whole head on the left
+    (1793, LV_HD + LV_DF * 1.55 + V((0, 0, -0.1)), LV_HD + V((0, 0, -0.22)), 24),  # rack to her eyes, whole head
+    (1814, LV_C + V((0.3, -1.45, 0.14)), LV_C + V((0.04, 0, 0.02)), 24),            # finger on the trackpad + her face
+    (1840, LV_SCR + LV_DS * 1.55 + V((0, 0, 0.3)), LV_SCR.lerp(LV_HD, 0.42) + V((0, 0, 0.04)), 24),
+    (1858, LV_SCR + LV_DS * 1.65 + V((0, 0, 0.32)), LV_SCR.lerp(LV_HD, 0.54) + V((0, 0, 0.1)), 27),   # push into the photo, her whole head still in
+    (1874, LV_SCR + LV_DS * 1.5 + V((0, 0, 0.3)), LV_HD + V((0, 0, -0.16)), 25),  # pan onto her shocked face (no fast travel)
+    (1892, LV_SCR + LV_DS * 2.05 + V((0.15, 0, 0.38)), LV_C.lerp(LV_HD, 0.5) + V((0, 0, 0.0)), 22),   # slow pull back
+]
+
+
+def cam6(f):                 # Catmull-Rom through the keys: the camera never stops at a key (no stuck beat), eased only at the very start/end
+    ks = CAM6; n = len(ks)
+    i = max(0, min(n - 2, next((j for j in range(n - 1) if f < ks[j + 1][0]), n - 2)))
+    t = seg(f, ks[i][0], ks[i + 1][0])
+    if i == 0: t = 0.5 * t * t + 0.5 * t                                          # gentle start (speed 0.5 -> 1)
+    if i == n - 2: t = 1.5 * t - 0.5 * t * t                                      # gentle settle at the very end
+    def cr(k):
+        p0, p1, p2, p3 = (ks[max(0, i - 1)][k], ks[i][k], ks[i + 1][k], ks[min(n - 1, i + 2)][k])
+        return 0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (-p0 + 3 * p1 - 3 * p2 + p3) * t * t * t)
+    return cr(1), cr(2), cr(3)
+
+
+TYPE = {s: [(s * 0.3, 0.34, 0.3), (s * 0.24, 0.5, 0.62)] for s in (1, -1)}      # hands on the keyboard
+
+
+def typing(f, sides=(1, -1)):
+    a = {}
+    for s in sides:
+        b = 0.035 * math.sin(2 * math.pi * (f / 9.0 + (0 if s > 0 else 0.5)))    # 9-frame tap cycle (no jitter: >= 8 frames)
+        a[s] = [TYPE[s][0], (TYPE[s][1][0], TYPE[s][1][1] - b, TYPE[s][1][2])]
+    return a
+
+
+def lv_actor(f, cam, Pr, e, prop=None):
+    return R('girl', tuple(LV_GL), to_cam(LV_GL, cam, 15), Pr, e, h=1.75, prop=prop)
+
+
+def s25(u, t, f):            # "The name on the card led to a luxury chauffeur company": card by her face, types, card down, types fast, leans in
+    cam, tgt, lens = cam6(f); Pr = dict(RR.idle((f % 46) / 46)); prop = None
+    if f < 1700:                                                                     # reads the card (right hand), types with the left
+        prop = 'card'; Pr['arms'] = arms(r=CUP_OUT1, l=typing(f, (-1,))[-1]); e = 'sus_r' if (f // 14) % 2 else 'suspicious'
+        Pr['lean_side'] = 0; Pr['hip_dy'] = -0.02 * math.sin(math.pi * seg(f, 1680, 1692))
+    else:                                                                            # card down, both hands type, then she leans in
+        k = E_(f, 1700, 1708); ty = typing(f); Pr['arms'] = arms(r=mix(k, CUP_OUT1, ty[1]), l=ty[-1])
+        Pr['lean'] = 9 * E_(f, 1714, 1726); e = 'suspicious' if f < 1714 else 'squint'
+        if f < 1704: prop = 'card'
+    return look(cam, tgt, lens, lerp(-2, 1, seg(f, 1650, 1734)), car=None, screen='stars', scroll=0.0, actors=[lv_actor(f, cam, Pr, e, prop)])
+
+
+def s26(u, t, f):            # "with 4,000 five-star reviews.": the stars scroll up endlessly, rack to her eyes: shocked, star sparkles
+    cam, tgt, lens = cam6(f); Pr = dict(RR.idle((f % 46) / 46)); sp = []
+    j = RR.aoxs(f - 1764, 2, 4, 2, 6, -0.3, 0.12) if f >= 1764 else 0.0
+    up = E_(f, 1764, 1770) * (1 - E_(f, 1784, 1792))
+    ty = typing(f); Pr['arms'] = arms(r=mix(up, ty[1], [(0.42, 0.04, 0.2), (0.6, -0.22, 0.3)]), l=mix(up, ty[-1], [(-0.42, 0.04, 0.2), (-0.6, -0.22, 0.3)]))
+    Pr['lean'] = 9 * (1 - E_(f, 1762, 1768)) - 6 * up; Pr['squash'] = 1 + 0.06 * j * (1 - E_(f, 1780, 1790))
+    e = 'squint' if f < 1764 else 'shocked'
+    for i in range(6):                                                               # gold star glints round her eyes
+        qq = seg(f, 1766 + 3 * i, 1780 + 3 * i)
+        if 0 < qq < 1:
+            a_ = i * 1.05 + f * 0.06; sp.append((tuple(LV_HD + V((0.36 * math.cos(a_), -0.1, 0.05 + 0.3 * math.sin(a_)))), 0.1 * math.sin(math.pi * qq)))
+    return look(cam, tgt, lens, lerp(1, -1.5, seg(f, 1735, 1793)), car=None, screen='stars', scroll=1.6 * ease(seg(f, 1735, 1790)) ** 1.2,
+                sparks=sp, actors=[lv_actor(f, cam, Pr, e)])
+
+
+def s27(u, t, f):            # "But when the billionaire clicked on their fleet,": finger lifts (A), clicks (X), the screen flashes as it loads
+    cam, tgt, lens = cam6(f); Pr = dict(RR.idle((f % 46) / 46))
+    a_ = E_(f, 1800, 1808) * (1 - E_(f, 1810, 1812))                              # lift ... click
+    hand = [(0.3, 0.3, 0.32), (0.27, 0.42 - 0.16 * a_, 0.66)]
+    Pr['arms'] = arms(r=hand, l=TYPE[-1]); Pr['lean'] = 4 + 6 * E_(f, 1812, 1824); Pr['hip_dy'] = -0.02 * math.sin(math.pi * seg(f, 1809, 1817))
+    e = 'suspicious' if f < 1808 else ('squint' if f < 1826 else 'suspicious')
+    fl = 0.0
+    if f >= 1811: fl = max(0.0, math.sin(math.pi * seg(f, 1811, 1819))) + 0.5 * max(0.0, math.sin(math.pi * seg(f, 1826, 1836)))   # flash + loading pulse
+    return look(cam, tgt, lens, lerp(-1.5, 1, seg(f, 1794, 1839)), car=None, screen='stars', scroll=1.6, scr_flash=fl, actors=[lv_actor(f, cam, Pr, e)])
+
+
+def s28(u, t, f):            # "there was only one photo, her Bugatti.": push into the photo, her shocked face, jaw drop, eye twitch, long pull back
+    cam, tgt, lens = cam6(f); Pr = dict(RR.idle((f % 46) / 46))
+    j = RR.aoxs(f - 1858, 2, 4, 2, 6, -0.3, 0.12) if f >= 1858 else 0.0
+    up = E_(f, 1858, 1864)
+    Pr['arms'] = arms(r=mix(up, TYPE[1], [(0.42, 0.0, 0.2), (0.56, -0.3, 0.3)]), l=mix(up, TYPE[-1], [(-0.42, 0.0, 0.2), (-0.56, -0.3, 0.3)]))
+    Pr['lean'] = 10 * (1 - E_(f, 1856, 1862)) - 7 * up; Pr['squash'] = 1 + 0.07 * j; Pr['air'] = 0.03 * max(0.0, j)
+    e = 'suspicious' if f < 1858 else 'shocked'
+    if 1874 <= f < 1877 or 1881 <= f < 1884: e = 'squint'                           # eye twitch: two quick squints ('closed' smiles)
+    return look(cam, tgt, lens, lerp(1, -3, seg(f, 1840, 1891)), car=None, screen='photo', actors=[lv_actor(f, cam, Pr, e)])
+
+
 SHOTS2 = [
     ('s7_vanish', s7, 'morning', CUTS2[0], CUTS2[1], 'dissolve'),
     ('s8_back8', s8, 'night', CUTS2[1], CUTS2[2], 'dissolve'),
@@ -591,6 +730,10 @@ SHOTS2 = [
     ('s21_envelope', s21, 'morning', CUTS5[1], CUTS5[2], 'dissolve'),
     ('s22_gifts', s22, 'morning', CUTS5[2], CUTS5[3], 'cut'),        # continuous with s21's last camera = one travel
     ('s24_card', s24, 'morning', CUTS5[3], CUTS5[4], 'dissolve'),
+    ('s25_laptop', s25, 'living', CUTS6[0], CUTS6[1], 'dissolve'),
+    ('s26_stars', s26, 'living', CUTS6[1], CUTS6[2], 'cut'),     # continuous cam6 path (no travel blend arc)
+    ('s27_click', s27, 'living', CUTS6[2], CUTS6[3], 'cut'),
+    ('s28_photo', s28, 'living', CUTS6[3], CUTS6[4], 'cut'),
 ]
 B3.SHOTS = B4.SHOTS = B5.B3.SHOTS + SHOTS2
 CRANE = {}                                                       # travels that cross the gate wall: crane up and OVER it (never through a pillar)
@@ -727,6 +870,7 @@ def build(which):
     if which in ('night', 'morning', 'day'): make_clock()
     if which == 'morning': make_table(); make_env5()
     if which == 'garage': make_tyre()
+    if which == 'living': make_screen5()
     make_dust()
     return sc
 
@@ -761,6 +905,13 @@ def apply(sc, s):
             r.location = loc + nrm * 0.006; r.rotation_euler = V((0, 0, 1)).rotation_difference(nrm).to_euler()
             r.rotation_euler.rotate_axis('Z', math.radians(deg(NOSE) + 90)); r.rotation_euler.rotate_axis('X', math.radians(ev[1] + 14))   # flutter about its top edge
         for c in [r] + list(r.children_recursive): c.hide_render = False
+    if G.get('card_gain'):
+        for c in G.get('cards', []):
+            for n in c.data.materials[0].node_tree.nodes:
+                if n.type == 'EMISSION': n.inputs['Strength'].default_value = G['card_gain']
+    if G.get('scr5_map') is not None:                                          # stars scroll up, screen flash on the click
+        G['scr5_map'].inputs['Location'].default_value = (0, s.get('scroll', 0.0), 0)
+        for b in G['scr5_bsdf']: b.inputs['Emission Strength'].default_value = 1.2 + 6.0 * s.get('scr_flash', 0.0)
     if G.get('tyre') is not None:
         ty = s.get('tyre')
         for c in [G['tyre']] + list(G['tyre'].children_recursive): c.hide_render = ty is None
@@ -831,7 +982,7 @@ def main():
         if n % 10 == 0: print(f'frame {f} shot {nmx} {n + 1}/{len(frames)} {(time.time() - t0_) / (n + 1):.1f}s/frame', flush=True)
 
 
-LIVE_PRE = ('16', '17', '20', '21', '24')   # user: coffee transitions froze (held first frame) -> render the incoming shot moving
+LIVE_PRE = ('16', '17', '20', '21', '24', '25')   # user: coffee transitions froze (held first frame) -> render the incoming shot moving
 
 
 if __name__ == '__main__':
