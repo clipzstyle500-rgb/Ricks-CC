@@ -689,8 +689,9 @@ def s26(u, t, f):            # "with 4,000 five-star reviews.": the stars scroll
     j = RR.aoxs(f - 1764, 2, 4, 2, 6, -0.3, 0.12) if f >= 1764 else 0.0
     up = E_(f, 1764, 1770) * (1 - E_(f, 1784, 1792))
     ty = typing(f); Pr['arms'] = arms(r=mix(up, ty[1], [(0.42, 0.04, 0.2), (0.6, -0.22, 0.3)]), l=mix(up, ty[-1], [(-0.42, 0.04, 0.2), (-0.6, -0.22, 0.3)]))
-    Pr['lean'] = 9 * (1 - E_(f, 1762, 1768)) - 6 * up; Pr['squash'] = 1 + 0.06 * j * (1 - E_(f, 1780, 1790))
+    Pr['lean'] = 9 * (1 - E_(f, 1762, 1768)) - 6 * up + 7 * math.sin(math.pi * seg(f, 1738, 1758)); Pr['squash'] = 1 + 0.06 * j * (1 - E_(f, 1780, 1790))   # leans right into the screen (no still beat)
     e = 'squint' if f < 1764 else 'shocked'
+    if 1744 <= f < 1754: e = 'sus_r'                                               # eyes dart along the rows
     for i in range(6):                                                               # gold star glints round her eyes
         qq = seg(f, 1766 + 3 * i, 1780 + 3 * i)
         if 0 < qq < 1:
