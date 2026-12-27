@@ -8,12 +8,14 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import bugatti_sound5 as S5
 FR = '/tmp/claude-0/s/543218172822/scratchpad/bug5'
 OUT = os.path.join(HERE, '..', 'rio_clips', 'bugatti_scene', 'video', 'v5_full')
-FC = [0, 88, 149, 225, 292, 352, 418, 489, 548, 632, 681, 741, 836, 933, 1023, 1066, 1156, 1251, 1343]
+FC = [0, 88, 149, 225, 292, 352, 418, 489, 548, 632, 681, 741, 836, 933, 1023, 1066, 1156, 1251, 1343, 1439, 1500, 1604, 1666]
 NAMES = ['shot01_steal', 'shot02_times', 'shot03_gas', 'shot04_police', 'shot05_back', 'shot06_fresh',
          'shot07_vanish', 'shot08_back8', 'shot09_gate', 'shot10_remote', 'shot11_gps', 'shot12_street', 'shot13_dentist', 'shot14_guards',
-         'shot15_gone', 'shot16_coffee', 'shot17_driver', 'shot19_garage']
+         'shot15_gone', 'shot16_coffee', 'shot17_driver', 'shot19_garage',
+         'shot20_day365', 'shot21_envelope', 'shot22_gifts', 'shot24_card']
 DISSOLVES = [(149, 'pre2'), (225, 'pre'), (418, 'pre07'), (489, 'pre08'), (548, 'pre09'), (632, 'pre10'), (681, 'pre11'), (741, 'pre12'), (836, 'pre13'), (933, 'pre14'),
-             (1023, 'pre15'), (1066, 'pre16'), (1156, 'pre17'), (1251, 'pre19')]
+             (1023, 'pre15'), (1066, 'pre16'), (1156, 'pre17'), (1251, 'pre19'),
+             (1343, 'pre20'), (1439, 'pre21'), (1604, 'pre24')]   # 1500: continuous camera from s21 (no dissolve)
 WARM = (1156, 1251)   # flashback: warm golden memory grade (also on its dissolve pre-roll)
 
 
@@ -54,6 +56,14 @@ NEW_EVENTS = [  # shots 7-11 (frame -> on-screen action)
     (F(1168), 'tray_slide', 0.35, 0.3), (F(1191), 'swing', 0.4, 0.3), (F(1214), 'swing', 0.45, 0.3), (F(1233), 'keys', 0.8, 0.9), (F(1244), 'wink', 0.66, 0.4),
     # 19: tyre onto the hub (air wrench), brake sparks, oil glug
     (F(1284), 'air_wrench', 0.6, 1.2), (F(1298), 'sparks', 0.6, 0.9), (F(1320), 'gurgle', 0.6, 1.0),
+    # 20: tiptoe steps, eyes open on the car: gasp
+    (F(1352), 'step', 0.3, 0.2), (F(1368), 'step', 0.3, 0.2), (F(1384), 'step', 0.3, 0.2), (F(1405), 'gasp', 0.75, 0.8),
+    # 21: envelope flutters, she plucks it
+    (F(1446), 'envelope', 0.35, 0.6), (F(1480), 'envelope', 0.7, 0.6),
+    # 22: card pops out, cheque: gasp + sparkle
+    (F(1502), 'popup', 0.7, 0.3), (F(1558), 'gasp', 0.8, 0.8), (F(1562), 'sparkle', 0.65, 0.9),
+    # 24: soft chime on 'incredible'
+    (F(1636), 'ding', 0.5, 0.6),
 ]
 
 
