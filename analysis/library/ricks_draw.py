@@ -63,7 +63,8 @@ class Canvas:
         if not bb: return
         pad = ol + 2; bx = (max(0, bb[0] - pad), max(0, bb[1] - pad), min(s.W, bb[2] + pad), min(s.H, bb[3] + pad))
         mc = m.crop(bx); k_ = 2 * ol + 1          # full line width outside the shape (was half: 1.9% of head vs Ricks 3.6%)
-        big = Image.fromarray(cv2.dilate(np.array(mc), np.ones((k_, k_), np.uint8)))
+        ker = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k_, k_)) if getattr(s, 'round', False) else np.ones((k_, k_), np.uint8)      # round pen for the shaped bodies
+        big = Image.fromarray(cv2.dilate(np.array(mc), ker))
         e = np.clip(np.array(big, np.int16) - np.array(mc, np.int16), 0, 255).astype(np.uint8)
         lay = Image.new('RGBA', mc.size, K + (0,)); lay.putalpha(Image.fromarray(e)); s.im.alpha_composite(lay, dest=(bx[0], bx[1]))
 
@@ -257,6 +258,14 @@ def clothes(cv, m, sp, cx, y0, w, h, view):
     if top == 'dress':
         seam((cx2, ch - 0.05 * D), (cx2, y0 + h)); buttons(cx2, [ch + i * 0.1 * D for i in range(7)], dk(main, 0.55), 0.016)
         sub(lambda d_: d_.rectangle([cx2 - 0.12 * D, y0 - 0.2 * D, cx2 + 0.12 * D, ch + 0.02 * D]), dk(main, 0.85))
+    if top == 'apron':                    # dotted dress with a cream apron, pocket and bow strap
+        for r_ in range(9):
+            for c_ in range(-6, 7):
+                x_ = cx2 + (c_ + 0.5 * (r_ % 2)) * 0.15 * D; y_ = y0 + (0.06 + r_ * 0.12) * D; dr.ellipse([x_ - 0.017 * D, y_ - 0.017 * D, x_ + 0.017 * D, y_ + 0.017 * D], fill=tuple(acc) + (255,))
+        sub(lambda d_: d_.polygon([(cx2 - 0.17 * D, y0 + 0.42 * h), (cx2 + 0.17 * D, y0 + 0.42 * h), (cx2 + 0.27 * D, y0 + 0.88 * h), (cx2 - 0.27 * D, y0 + 0.88 * h)]), sec)
+        dr.line([(cx2 - 0.7 * D, y0 + 0.43 * h), (cx2 + 0.7 * D, y0 + 0.43 * h)], fill=tuple(sec) + (255,), width=int(0.045 * D))
+        dr.rounded_rectangle([cx2 - 0.1 * D, y0 + 0.56 * h, cx2 + 0.1 * D, y0 + 0.72 * h], int(0.015 * D), outline=dk(sec, 0.6) + (255,), width=lw)
+        dr.arc([cx2 - 0.15 * D, y0 - 0.13 * D, cx2 + 0.15 * D, y0 + 0.13 * D], 0, 180, fill=tuple(sec) + (255,), width=int(0.04 * D))
     if top == 'qipao':                    # silk qipao: flower print, mandarin collar, diagonal opening with gold frog buttons
         flower_print(cv, m, D)
         sub(lambda d_: d_.rounded_rectangle([cx2 - 0.15 * D, y0 - 0.06 * D, cx2 + 0.15 * D, y0 + 0.07 * D], int(0.03 * D)), dk(main, 0.8))
@@ -580,7 +589,7 @@ def hat(cv, sp, X, Y, D, view):
     kind = sp.get('hat'); col = sp.get('hat_col', (40, 40, 46)); dr = cv.d(); ol = cv.ol; top = Y - D / 2
     if not kind: return
     tl = sp.get('hat_tilt', 0) + (-4 * tk(view))
-    lay = Canvas(cv.W // SS, cv.H // SS); lay.ol = ol; lay.D = D
+    lay = Canvas(cv.W // SS, cv.H // SS); lay.ol = ol; lay.D = D; lay.round = getattr(cv, 'round', False)
 
     def shp(fn, c, shade=0.25):
         m = lay.mask(); fn(F255(ImageDraw.Draw(m))); lay.fill(m, c, shade=shade)
@@ -663,6 +672,12 @@ def hat(cv, sp, X, Y, D, view):
         shp(lambda d: d.chord([X - 0.48 * D, top - 0.08 * D, X + 0.48 * D, top + 0.48 * D], 180, 360), col)
         for k_ in range(5): d2.ellipse([X - 0.3 * D + k_ * 0.14 * D, top + 0.02 * D, X - 0.27 * D + k_ * 0.14 * D, top + 0.05 * D], fill=(250, 250, 250, 255))
         shp(lambda d: d.polygon([(X + 0.42 * D, top + 0.12 * D), (X + 0.62 * D, top + 0.02 * D), (X + 0.58 * D, top + 0.22 * D)]), col)
+    if kind == 'strawflat':       # round straw hat: wide brim, soft crown, cloth band, weave lines
+        shp(lambda d: d.ellipse([X - 0.80 * D, top + 0.02 * D, X + 0.80 * D, top + 0.30 * D]), col)
+        shp(lambda d: d.chord([X - 0.45 * D, top - 0.34 * D, X + 0.45 * D, top + 0.52 * D], 180, 360), mix(col, (255, 255, 255), 0.12))
+        for k_ in range(1, 4): d2.arc([X - 0.45 * D + 0.04 * D * k_, top - 0.34 * D + 0.09 * D * k_, X + 0.45 * D - 0.04 * D * k_, top + 0.52 * D], 200, 340, fill=dk(col, 0.78) + (255,), width=max(2, ol // 3))
+        shp(lambda d: d.polygon([(X - 0.45 * D, top + 0.02 * D), (X + 0.45 * D, top + 0.02 * D), (X + 0.46 * D, top + 0.13 * D), (X - 0.46 * D, top + 0.13 * D)]), sp.get('band', (150, 44, 40)), 0.15)
+        d2.arc([X - 0.66 * D, top + 0.06 * D, X + 0.66 * D, top + 0.25 * D], 20, 160, fill=dk(col, 0.78) + (255,), width=max(2, ol // 3))
     if kind == 'visor':
         shp(lambda d: d.chord([X - 0.52 * D, top + 0.02 * D, X + 0.52 * D, top + 0.34 * D], 0, 180), col, 0.15)
         shp(lambda d: d.rectangle([X - 0.48 * D, top + 0.12 * D, X + 0.48 * D, top + 0.18 * D]), dk(col, 0.7), 0.1)

@@ -19,6 +19,26 @@ GROUND = 0.93
 def _proj(X, D, ca, sa, u, f): return X + (u * ca + f * sa) * D, -u * sa + f * ca
 
 
+def body_mask(cv, X, y0, w, h, sp):
+    """Torso outline by sp['shape']: None = the Ricks bean, 'egg' = low and fat, 'tube' = narrow with round ends, 'bell' = flares to a flat hem."""
+    k = sp.get('shape')
+    if not k: return RD.bean(cv, X, y0, w, h, wt=sp.get('top_w', 0.72))
+    pts = []
+    for i in range(61):
+        t = i / 60
+        if k == 'egg':  hw = (0.40 + 0.60 * math.sin(min(1, t / 0.66) * math.pi / 2) ** 1.3) * (1 if t < 0.66 else math.sqrt(max(0, 1 - ((t - 0.66) / 0.34) ** 2.4))) * (min(1, t / 0.07) ** 0.5)
+        elif k == 'tube':
+            c = 0.5 * w / h; hw = 1.0 if c < t < 1 - c else math.sqrt(max(0, 1 - ((c - min(t, 1 - t)) / c) ** 2.6))
+        else:           hw = (0.50 + 0.50 * t ** 1.5) * (min(1, t / 0.08) ** 0.5) * (1 if t < 0.93 else math.sqrt(max(0, 1 - ((t - 0.93) / 0.07) ** 2)) * 0.12 + 0.88)
+        pts.append((X + w / 2 * hw, y0 + t * h))
+    m = cv.mask(); ImageDraw.Draw(m).polygon(pts + [(2 * X - a, b) for a, b in reversed(pts)], fill=255); return m
+
+
+def bendy(pts, n=14):   # rubber limb: one smooth curve through the joint instead of a sharp corner
+    (x0, y0), (x1, y1), (x2, y2) = pts; cx, cy = 2 * x1 - (x0 + x2) / 2, 2 * y1 - (y0 + y2) / 2; k = 0.8; cx, cy = x1 + (cx - x1) * k, y1 + (cy - y1) * k
+    return [((1 - t) ** 2 * x0 + 2 * t * (1 - t) * cx + t * t * x2, (1 - t) ** 2 * y0 + 2 * t * (1 - t) * cy + t * t * y2) for t in [i / n for i in range(n + 1)]]
+
+
 def default_arm(s):  return [(s * 0.21, 0.38, 0.0), (s * 0.24, 0.78, 0.0)]          # elbow, hand (from shoulder)
 PHONE_ARM = [(0.42, -0.02, 0.06), (0.36, -0.5, 0.12)]                                 # hand at the ear (right side)
 THUMB_ARM = [(0.32, 0.12, 0.1), (0.36, -0.28, 0.14)]                                # fist raised by the shoulder
@@ -34,7 +54,7 @@ def draw_rig(sp, ang=0.0, P=None, expr='deadpan', size=(600, 1000), vol=True):
     P = P or {}
     ang = ang % 360; flip = ang > 180; a = 360 - ang if flip else ang
     ar = math.radians(a); ca, sa = math.cos(ar), math.sin(ar)
-    W, H = size; cv = RD.Canvas(W, H); D = 0.42 * W * SS * 0.62 * sp.get('head_k', 1.0); cv.D = D; cv.ol = max(3, int(0.034 * D))
+    W, H = size; cv = RD.Canvas(W, H); D = 0.42 * W * SS * 0.62 * sp.get('head_k', 1.0); cv.D = D; cv.ol = max(3, int(0.034 * D)); cv.round = bool(sp.get('shape'))
     X = cv.W / 2 + P.get('dx', 0) * D; G = cv.H * GROUND
     tw = 0.8 * D * sp.get('build', 1.0); th = 0.95 * D * sp.get('tall', 1.0) * (1 + 0.025 * P.get('breathe', 0))
     legL = 1.0 * sp.get('legs_k', 1.0)
@@ -60,20 +80,21 @@ def draw_rig(sp, ang=0.0, P=None, expr='deadpan', size=(600, 1000), vol=True):
         kx, _ = _proj(X, D, ca, sa, hu + kn[0], kn[2]); fx_, _ = _proj(X, D, ca, sa, hu + ft[0], ft[2])
         pts = [(hx, hipY), (kx, hipY + kn[1] * D * legL), (fx_, hipY + ft[1] * D * legL)]
         if P.get('halo'): _halo(dr, pts, lw, P['halo'])
-        RD.limb(dr, pts, lw)
+        RD.limb(dr, bendy(pts) if sp.get('bendy') else pts, lw)
         tx, _ = _proj(X, D, ca, sa, hu + ft[0] + s * 0.04 * abs(ca), ft[2] + 0.05)      # shoe points forward (and a little out)
         rx = (0.09 + 0.04 * abs(sa)) * D; fy = pts[-1][1]
         dr.ellipse([tx - rx, fy - 0.03 * D, tx + rx, fy + 0.06 * D], fill=K + (255,))
+        if sp.get('shoe_col'): o_ = 0.017 * D; dr.ellipse([tx - rx + o_, fy - 0.03 * D + o_, tx + rx - o_, fy + 0.06 * D - o_], fill=tuple(sp['shoe_col']) + (255,))
         shine.append(('limb', [(hx, hipY + 0.13 * D), pts[1], (pts[2][0], pts[2][1] - 0.04 * D)])); shine.append(('shoe', (tx, fy + 0.01 * D)))
     # ---- upper body on its own layer (so it can lean)
-    up = RD.Canvas(W, H); up.D = D; up.ol = cv.ol; ud = up.d()
+    up = RD.Canvas(W, H); up.D = D; up.ol = cv.ol; up.round = cv.round; ud = up.d()
 
     def arm(s):
         el, hd = arms.get(s, default_arm(s)); su = s * tw / D * 0.36
         x0, _ = _proj(X, D, ca, sa, su, 0); ex, _ = _proj(X, D, ca, sa, su + el[0], el[2]); hx, _ = _proj(X, D, ca, sa, su + hd[0], hd[2])
         pts = [(x0, sh_y), (ex, sh_y + el[1] * D), (hx, sh_y + hd[1] * D)]
         if P.get('halo'): _halo(up.d(), pts, lw * 0.9, P['halo'])
-        RD.limb(up.d(), pts, lw * 0.9); r = 0.065 * D
+        RD.limb(up.d(), bendy(pts) if sp.get('bendy') else pts, lw * 0.9); r = 0.065 * D
         if P.get('halo'): up.d().ellipse([hx - r * 1.3, pts[2][1] - r * 1.3, hx + r * 1.3, pts[2][1] + r * 1.3], fill=tuple(P['halo']) + (255,))
         up.d().ellipse([hx - r, pts[2][1] - r, hx + r, pts[2][1] + r], fill=K + (255,))
         if P.get('hold') == 'phone' and s == P.get('hold_side', 1):        # marker phone over the hand (Blender reads it, puts the REAL prop there)
@@ -88,9 +109,12 @@ def draw_rig(sp, ang=0.0, P=None, expr='deadpan', size=(600, 1000), vol=True):
     back_arms = [s for s in (-1, 1) if arm_depth(s) < -0.06]; front_arms = [s for s in (-1, 1) if s not in back_arms]
     for s in sorted(back_arms, key=arm_depth): arm(s)
     tws = tw * math.sqrt(ca * ca + (0.78 * sa) ** 2)
-    m = RD.bean(up, X, ty0, tws, th, wt=sp.get('top_w', 0.72))
+    m = body_mask(up, X, ty0, tws, th, sp)
     up.fill(m, sp['main'], shade=0.28, light=-1)
-    if ca > 0.45: RD.clothes(up, m, dict(sp, _sx=0.3 * tw * sa), X, ty0, tws, th, 'front')
+    keep = up.im.copy() if sp.get('shape') else None
+    if ca > 0.45 or sp.get('shape'): RD.clothes(up, m, dict(sp, _sx=0.3 * tw * sa), X, ty0, tws, th, 'front')
+    if keep is not None: keep.paste(up.im, (0, 0), m); up.im = keep                      # shaped bodies: no strap, collar or rib line may stick out of the body
+    if ca > 0.45: pass
     elif sp.get('top') == 'qipao': RD.flower_print(up, m, D)
     elif sp.get('top') == 'stripes':                                       # a striped shirt is striped all round (side / back views too)
         sl = Image.new('RGBA', (up.W, up.H), (0, 0, 0, 0)); sd = ImageDraw.Draw(sl); sec = sp.get('sec', (30, 30, 34))
@@ -130,6 +154,7 @@ def draw_rig(sp, ang=0.0, P=None, expr='deadpan', size=(600, 1000), vol=True):
     RD.hair(up, spr, X, Y, D, hv)
     RD.face(up, spr, X, Y, D, 'front', expr)
     RD.hat(up, dict(sp, hat_tilt=sp.get('hat_tilt', 0) + P.get('hat_tilt', 0)), X, Y, D, hv)
+    for s in P.get('over', ()): arm(s)                          # this hand goes IN FRONT of the face (wipe the brow, push the glasses)
     # lean the upper body around the hips (forward = toward the facing side)
     lean = P.get('lean', 0) * sa + P.get('lean_side', 0)
     if abs(lean) > 0.1: up.im = up.im.rotate(-lean, resample=Image.BICUBIC, center=(X, hipY))
@@ -137,7 +162,7 @@ def draw_rig(sp, ang=0.0, P=None, expr='deadpan', size=(600, 1000), vol=True):
     if vol:
         d_ = cv.d(); g = (112, 100, 116, 255); o = -0.011 * D
         for k_, v_ in shine:
-            if k_ == 'limb' and abs(lean) <= 0.1 and not sp.get('skirt'): d_.line([(x + o, y + o * 0.3) for x, y in v_], fill=g, width=max(2, int(lw * 0.22)), joint='curve')
+            if k_ == 'limb' and abs(lean) <= 0.1 and not sp.get('skirt') and not sp.get('bendy'): d_.line([(x + o, y + o * 0.3) for x, y in v_], fill=g, width=max(2, int(lw * 0.22)), joint='curve')
             elif k_ == 'hand' and abs(lean) <= 0.1: r = 0.022 * D; d_.ellipse([v_[0] - 0.03 * D - r, v_[1] - 0.03 * D - r, v_[0] - 0.03 * D + r, v_[1] - 0.03 * D + r], fill=(150, 140, 156, 255))
             elif k_ == 'shoe': d_.ellipse([v_[0] - 0.06 * D, v_[1] - 0.025 * D, v_[0], v_[1]], fill=(110, 100, 116, 255))
     im = cv.im

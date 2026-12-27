@@ -58,3 +58,8 @@ S['bug_girl'] = dict(main=(176, 28, 40), top='qipao', skirt=0.86, hair='bun', ha
 S['bug_thief'] = dict(main=(240, 240, 236), sec=(30, 30, 36), top='stripes', hat='beanie', hat_col=(30, 30, 34), hair='tufts', hair_col=(52, 36, 30), eye_mask=True)   # "Theif one ok": striped shirt, black beanie, eye mask
 S['bug_cop'] = dict(main=(34, 52, 104), top='uniform', hat='peaked', hat_col=(26, 36, 76), accent=(222, 186, 80))
 S['bug_guard'] = dict(main=(58, 62, 72), sec=(222, 224, 228), top='suit', hat='ballcap', hat_col=(36, 38, 44), sunglasses=True)
+# garden test (2026-12-27): own characters, one body shape each (pass 45). Limbs stay the user's "2B" thickness.
+S['gt_farmer'] = dict(main=(214, 74, 48), sec=(46, 92, 150), top='overalls', accent=(240, 200, 90), shape='egg', build=1.42, tall=1.16, legs_k=0.78, bendy=True, shoe_col=(120, 74, 44), hat='strawflat', hat_col=(232, 190, 96), band=(150, 44, 40), hair='tufts', hair_col=(128, 70, 38), mustache=True, must_col=(128, 70, 38))
+S['gt_farmer_nohat'] = dict(S['gt_farmer'], hat=None)
+S['gt_granny'] = dict(main=(122, 58, 142), sec=(244, 232, 206), accent=(214, 172, 226), top='apron', shoe_col=(236, 176, 48), shape='bell', build=1.12, tall=1.0, legs_k=0.74, bendy=True, hair='curly', hair_col=(226, 222, 232), glasses=True, brow_col=(150, 146, 156))
+S['gt_tube'] = dict(main=(56, 158, 122), top='sweater', collar=(240, 240, 232), shape='tube', build=0.66, tall=1.12, legs_k=1.36, bendy=True, shoe_col=(206, 60, 52), hair='quiff', hair_col=(48, 38, 40))
