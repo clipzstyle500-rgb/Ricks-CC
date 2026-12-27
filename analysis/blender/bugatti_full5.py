@@ -578,7 +578,7 @@ def s24(u, t, f):            # "It said, thank you for an incredible first year.
 # ------------------------------------------------------------------ part 5 (shots 25-28): living room, laptop on her lap, stars, the one photo
 FC6 = [1666, 1735, 1794, 1840, 1892]; CUTS6 = [c / 30.0 for c in FC6]
 LV_N = V((math.cos(math.radians(-115)), math.sin(math.radians(-115)), 0))   # screen faces her (20 deg off) AND the side cameras at -75 deg
-LV_DK = V((0.95, -0.55, 0.0)); LV_DH = 0.8               # a wooden desk on the open floor (she STANDS at it: whole body visible)
+LV_DK = V((3.3, -0.3, 0.0)); LV_DH = 0.8               # a wooden desk on the open floor (she STANDS at it: whole body visible)
 LV_LP = LV_DK + V((0.0, 0.0, LV_DH + 0.01))             # laptop on the desk
 LV_GL = V((LV_LP.x + 0.55 * math.cos(math.radians(-140)), LV_LP.y + 0.55 * math.sin(math.radians(-140)), 0.0))   # standing at the desk corner, desk BEHIND/beside her (user: sofa cut her body = mistake)
 
@@ -602,11 +602,14 @@ def make_screen5():
         d.rectangle([0, 0, 800, 70], fill=(22, 24, 32)); d.ellipse([24, 17, 60, 53], fill=(214, 166, 60))
         im.paste(car, (100, 100)); d.rectangle([97, 97, 703, 478], outline=(214, 166, 60), width=5); im.save(pp)
     wd = bpy.data.materials.get('lv_panel') or B4.flat('lv_desk', (0.45, 0.27, 0.15), 0.5)
+    B4.box((3.6, 0.0, 3.0), (5.0, 5.4, 0.1), bpy.data.materials['lv_floor'])        # the model's roof is open over this corner (blue sky showed at the top): close it
+    for xy in ((2.9, -1.0), (3.9, 0.6), (2.4, 1.2)):                                  # the room's lights are over the other end: light the desk corner
+        bpy.ops.object.light_add(type='AREA', location=(xy[0], xy[1], 2.8)); o = bpy.context.object; o.data.energy = 150; o.data.size = 2.0; o.data.color = (1, 0.86, 0.7)
     B4.box(tuple(LV_DK + V((0, 0, LV_DH - 0.025))), (0.9, 0.55, 0.05), wd)           # desk top
     for sx in (-1, 1):
         for sy in (-1, 1): B4.box(tuple(LV_DK + V((sx * 0.4, sy * 0.23, (LV_DH - 0.05) / 2))), (0.05, 0.05, LV_DH - 0.05), wd)
     lp = G['laptop']; lp.location = LV_LP; lp.rotation_euler.z = math.atan2(LV_N.y, LV_N.x) - math.radians(90) + math.radians(90 + 90)   # screen side towards LV_N
-    bpy.context.scene.view_settings.exposure = -0.75; G['card_gain'] = 2 ** 0.75   # room was washed out; character cards are emission: lift them by the same stops so faces stay WHITE
+    bpy.context.scene.view_settings.exposure = -0.4; G['card_gain'] = 2 ** 0.4   # room was washed out; character cards are emission: lift them by the same stops so faces stay WHITE
     lp.scale = tuple(v * 1.45 for v in lp.scale)                         # cartoon-readable laptop
     hp = os.path.join(d0, 'heartcard.png'); G.setdefault('props', {})
     if 'card' not in G['props']:                                         # the heart card in her hand (same card as shot 24)
@@ -624,7 +627,7 @@ def make_screen5():
 
 
 
-LV_SCR = V((1.023, -0.394, 1.014))                      # screen centre (measured: laptop on the desk, scaled 1.45, facing -115 deg)
+LV_SCR = LV_LP + V((0.073, 0.156, 0.204))               # screen centre (measured offset: laptop scaled 1.45, facing -115 deg); desk moved to open floor (2nd sofa hid her feet)
 LV_HD = V(head(tuple(LV_GL), 1.75)); LV_C = LV_HD.lerp(LV_SCR, 0.5)
 def dir_(a): return V((math.cos(math.radians(a)), math.sin(math.radians(a)), 0))
 LV_DS = dir_(-75); LV_DF = dir_(-60)                     # screen macros from -75 deg (she is out of frame, 40 deg off the screen normal); her face from -95 deg
