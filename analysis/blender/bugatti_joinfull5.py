@@ -33,9 +33,9 @@ def F(fr): return fr / 30.0
 NEW_EVENTS = [  # shots 7-11 (frame -> on-screen action)
     # 7: steps out, sip, the clock clicks 7, POOF the car is gone, gasp
     (F(425), 'step', 0.4, 0.25), (F(439), 'step', 0.4, 0.25), (F(450), 'slurp', 0.8, 0.6), (F(455), 'click', 0.75, 0.3),
-    (F(470), 'popup', 0.86, 0.3), (F(471), 'whoosh', 0.55, 0.6), (F(474), 'gasp', 0.79, 0.8),
+    (F(470), 'popup', 0.86, 0.3), (F(466), 'car_away', 0.8, 2.6), (F(474), 'gasp', 0.79, 0.8),
     # 8: clock snaps onto 8, the car rolls in, door up, wink
-    (F(505), 'click', 0.8, 0.3), (F(509), 'car_arrive', 0.72, 1.6), (F(531), 'swing', 0.84, 0.6), (F(539), 'wink', 0.66, 0.4),
+    (F(505), 'click', 0.8, 0.3), (F(509), 'car_arrive', 0.9, 1.8), (F(531), 'swing', 0.84, 0.6), (F(539), 'wink', 0.66, 0.4),
     # 9: steps to the gate, ta-da sparkle, the gate slides shut, clang
     (F(552), 'step', 0.42, 0.25), (F(559), 'step', 0.42, 0.25), (F(566), 'step', 0.42, 0.25), (F(583), 'sparkle', 0.6, 0.7),
     (F(600), 'tray_slide', 0.85, 0.7), (F(620), 'clang', 0.76, 0.5),
@@ -44,7 +44,7 @@ NEW_EVENTS = [  # shots 7-11 (frame -> on-screen action)
     # 11: tucks the tracker (rustle), LED beeps, sly wink
     (F(700), 'tray_slide', 0.45, 0.4), (F(704), 'click', 0.5, 0.2), (F(720), 'click', 0.5, 0.2), (F(728), 'wink', 0.66, 0.4),
     # 12: montage whips, hotel wave (wink), croissant bite, plane roar at the airport
-    (F(742), 'car_arrive', 0.45, 1.0), (F(776), 'wink', 0.6, 0.4), (F(800), 'bite', 0.8, 0.4), (F(814), 'airport', 0.7, 1.4), (F(886), 'step', 0.4, 0.2), (F(894), 'step', 0.4, 0.2),   # SFX on actions only, no whoosh on cuts (rule)
+    (F(742), 'car_arrive', 0.6, 1.2), (F(776), 'wink', 0.6, 0.4), (F(800), 'bite', 0.8, 0.4), (F(814), 'airport', 0.7, 1.4), (F(886), 'step', 0.4, 0.2), (F(894), 'step', 0.4, 0.2),   # SFX on actions only, no whoosh on cuts (rule)
     # 13: bored watch checks, then the grin + tooth sparkle ding
     (F(866), 'click', 0.45, 0.2), (F(890), 'click', 0.45, 0.2), (F(910), 'ding', 0.87, 0.6), (F(911), 'sparkle', 0.6, 0.8),
     # 14: guards march in (boots), arms fold, she points, dusk
@@ -72,7 +72,7 @@ NEW_EVENTS = [  # shots 7-11 (frame -> on-screen action)
     # 27: trackpad click, screen flash
     (F(1812), 'click', 0.85, 0.3),
     # 28: the photo: boom + gasp
-    (F(1841), 'ding', 0.45, 0.5), (F(1866), 'boom', 0.55, 1.0), (F(1868), 'gasp', 0.8, 0.8),
+    (F(1841), 'car_rev', 0.8, 2.0), (F(1866), 'boom', 0.55, 1.0), (F(1868), 'gasp', 0.8, 0.8),
 ]
 
 
