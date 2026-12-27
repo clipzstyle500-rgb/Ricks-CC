@@ -550,7 +550,7 @@ def s22(u, t, f):            # "a thank you card, a box of chocolates, and a che
         Pr['squash'] = 1 + 0.07 * kk; Pr['air'] = 0.05 * max(0.0, kk); e = 'happy' if f < 1558 else 'shocked'
         if f >= 1580:                                                                    # double take: squints at the cheque (no still hold), then a 2nd jolt
             k2 = math.sin(math.pi * seg(f, 1580, 1594)); kk2 = RR.aoxs(f - 1594, 2, 4, 2, 6, -0.3, 0.12) if f >= 1594 else 0.0
-            Pr['lean'] = 7 * k2; Pr['squash'] = 1 + 0.07 * kk2; Pr['air'] = 0.05 * max(0.0, kk2)
+            j2 = math.sin(math.pi * seg(f, 1594, 1602)); Pr['lean'] = 7 * k2; Pr['squash'] = 1.07 + 0.05 * j2; Pr['air'] = 0.05 + 0.06 * j2   # continues from the 1st jump's settled pose (aoxs settles at 1.0)
             e = 'squint' if 1582 <= f < 1593 else 'shocked'
         for i in range(8):                                                               # coin sparkles round the cheque
             qq = seg(f, 1560 + 3 * i, 1574 + 3 * i)
