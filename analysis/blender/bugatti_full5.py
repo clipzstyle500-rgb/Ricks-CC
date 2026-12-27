@@ -578,8 +578,9 @@ def s24(u, t, f):            # "It said, thank you for an incredible first year.
 # ------------------------------------------------------------------ part 5 (shots 25-28): living room, laptop on her lap, stars, the one photo
 FC6 = [1666, 1735, 1794, 1840, 1892]; CUTS6 = [c / 30.0 for c in FC6]
 LV_N = V((math.cos(math.radians(-115)), math.sin(math.radians(-115)), 0))   # screen faces her (20 deg off) AND the side cameras at -75 deg
-LV_LP = V((-1.6, -0.08, 0.5))                           # laptop on her lap, at the sofa's seat front
-LV_GL = V((-1.86, -0.34, -0.33))                        # her sprite sunk into the sofa: the seat hides the dress below the hip (sitting)
+LV_DK = V((0.95, -0.55, 0.0)); LV_DH = 0.8               # a wooden desk on the open floor (she STANDS at it: whole body visible)
+LV_LP = LV_DK + V((0.0, 0.0, LV_DH + 0.01))             # laptop on the desk
+LV_GL = V((LV_LP.x + 0.55 * math.cos(math.radians(-140)), LV_LP.y + 0.55 * math.sin(math.radians(-140)), 0.0))   # standing at the desk corner, desk BEHIND/beside her (user: sofa cut her body = mistake)
 
 
 def make_screen5():
@@ -600,6 +601,10 @@ def make_screen5():
         im = Image.new('RGB', (800, 500), (246, 246, 248)); d = ImageDraw.Draw(im)
         d.rectangle([0, 0, 800, 70], fill=(22, 24, 32)); d.ellipse([24, 17, 60, 53], fill=(214, 166, 60))
         im.paste(car, (100, 100)); d.rectangle([97, 97, 703, 478], outline=(214, 166, 60), width=5); im.save(pp)
+    wd = bpy.data.materials.get('lv_panel') or B4.flat('lv_desk', (0.45, 0.27, 0.15), 0.5)
+    B4.box(tuple(LV_DK + V((0, 0, LV_DH - 0.025))), (0.9, 0.55, 0.05), wd)           # desk top
+    for sx in (-1, 1):
+        for sy in (-1, 1): B4.box(tuple(LV_DK + V((sx * 0.4, sy * 0.23, (LV_DH - 0.05) / 2))), (0.05, 0.05, LV_DH - 0.05), wd)
     lp = G['laptop']; lp.location = LV_LP; lp.rotation_euler.z = math.atan2(LV_N.y, LV_N.x) - math.radians(90) + math.radians(90 + 90)   # screen side towards LV_N
     bpy.context.scene.view_settings.exposure = -0.75; G['card_gain'] = 2 ** 0.75   # room was washed out; character cards are emission: lift them by the same stops so faces stay WHITE
     lp.scale = tuple(v * 1.45 for v in lp.scale)                         # cartoon-readable laptop
@@ -619,21 +624,21 @@ def make_screen5():
 
 
 
-LV_SCR = V((-1.527, 0.076, 0.704))                      # screen centre (measured: laptop scaled 1.45, facing -115 deg)
+LV_SCR = V((1.023, -0.394, 1.014))                      # screen centre (measured: laptop on the desk, scaled 1.45, facing -115 deg)
 LV_HD = V(head(tuple(LV_GL), 1.75)); LV_C = LV_HD.lerp(LV_SCR, 0.5)
 def dir_(a): return V((math.cos(math.radians(a)), math.sin(math.radians(a)), 0))
-LV_DS = dir_(-75); LV_DF = dir_(-95)                     # screen macros from -75 deg (she is out of frame, 40 deg off the screen normal); her face from -95 deg
-CAM6 = [  # (frame, cam, tgt, lens): ONE continuous camera through shots 25-28 (travel, never stuck, never through her, her WHOLE head always in frame)
-    (1650, LV_C + V((1.25, -1.15, 0.3)), LV_C + V((0, 0, 0.14)), 22),
-    (1700, LV_C + V((0.75, -1.35, 0.26)), LV_C + V((0.02, 0, 0.1)), 23),
-    (1734, LV_C + V((0.5, -1.45, 0.3)), LV_C + V((0.0, 0, 0.13)), 24),
-    (1762, LV_SCR + LV_DS * 1.85 + V((0, 0, 0.36)), LV_SCR.lerp(LV_HD, 0.56) + V((0, 0, 0.1)), 25),    # stars big on the right, her whole head on the left
-    (1793, LV_HD + LV_DF * 1.55 + V((0, 0, -0.1)), LV_HD + V((0, 0, -0.22)), 24),  # rack to her eyes, whole head
-    (1814, LV_C + V((0.3, -1.45, 0.14)), LV_C + V((0.04, 0, 0.02)), 24),            # finger on the trackpad + her face
-    (1840, LV_SCR + LV_DS * 1.55 + V((0, 0, 0.3)), LV_SCR.lerp(LV_HD, 0.42) + V((0, 0, 0.04)), 24),
-    (1858, LV_SCR + LV_DS * 1.65 + V((0, 0, 0.32)), LV_SCR.lerp(LV_HD, 0.54) + V((0, 0, 0.1)), 27),   # push into the photo, her whole head still in
-    (1874, LV_SCR + LV_DS * 1.5 + V((0, 0, 0.3)), LV_HD + V((0, 0, -0.16)), 25),  # pan onto her shocked face (no fast travel)
-    (1892, LV_SCR + LV_DS * 2.05 + V((0.15, 0, 0.38)), LV_C.lerp(LV_HD, 0.5) + V((0, 0, 0.0)), 22),   # slow pull back
+LV_DS = dir_(-75); LV_DF = dir_(-60)                     # screen macros from -75 deg (she is out of frame, 40 deg off the screen normal); her face from -95 deg
+CAM6 = [  # (frame, cam, tgt, lens): ONE continuous camera through shots 25-28 (never stuck, never through her or furniture, whole head always; window wall y -2.45)
+    (1650, LV_C + V((1.3, -1.55, 0.1)), LV_C + V((0, 0, -0.05)), 22),
+    (1700, LV_C + V((0.8, -1.6, 0.05)), LV_C.lerp(LV_HD, 0.15), 23),
+    (1734, LV_C + V((0.4, -1.5, 0.05)), LV_C.lerp(LV_HD, 0.2), 23),
+    (1762, LV_SCR + LV_DS * 1.55 + V((0, 0, 0.2)), LV_SCR.lerp(LV_HD, 0.74), 23),   # stars big, her whole head in
+    (1793, LV_HD + LV_DF * 1.55 + V((0, 0, -0.1)), LV_HD + V((0, 0, -0.2)), 24),   # rack to her eyes
+    (1814, LV_C + V((0.35, -1.5, 0.0)), LV_C.lerp(LV_HD, 0.2) + V((0, 0, -0.05)), 23),              # finger on the trackpad + her face
+    (1840, LV_SCR + LV_DS * 1.6 + V((0, 0, 0.2)), LV_SCR.lerp(LV_HD, 0.74), 23),
+    (1858, LV_SCR + LV_DS * 1.5 + V((0, 0, 0.22)), LV_SCR.lerp(LV_HD, 0.78) + V((0, 0, 0.04)), 24),   # push into the photo
+    (1874, LV_SCR + LV_DS * 1.6 + V((0, 0, 0.22)), LV_HD + V((0, 0, -0.16)), 25),    # pan onto her shocked face
+    (1892, LV_SCR + LV_DS * 1.8 + V((0.2, 0, 0.25)), LV_C + V((0, 0, -0.1)), 22),   # slow pull back
 ]
 
 
@@ -911,7 +916,7 @@ def apply(sc, s):
                 if n.type == 'EMISSION': n.inputs['Strength'].default_value = G['card_gain']
     if G.get('scr5_map') is not None:                                          # stars scroll up, screen flash on the click
         G['scr5_map'].inputs['Location'].default_value = (0, s.get('scroll', 0.0), 0)
-        for b in G['scr5_bsdf']: b.inputs['Emission Strength'].default_value = 1.2 + 6.0 * s.get('scr_flash', 0.0)
+        for b in G['scr5_bsdf']: b.inputs['Emission Strength'].default_value = 0.65 + 5.0 * s.get('scr_flash', 0.0)   # 1.2 burned the stars white
     if G.get('tyre') is not None:
         ty = s.get('tyre')
         for c in [G['tyre']] + list(G['tyre'].children_recursive): c.hide_render = ty is None
