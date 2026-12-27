@@ -677,6 +677,8 @@ def make_screen5():
     tc = nt.nodes.new('ShaderNodeTexCoord'); mp = nt.nodes.new('ShaderNodeMapping'); nt.links.new(tc.outputs['UV'], mp.inputs['Vector']); nt.links.new(mp.outputs['Vector'], tx.inputs['Vector'])
     G['scr5_map'] = mp; G['scr5_bsdf'] = [next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED')]
     G['scr5_wm'] = st.matrix_world.copy()
+    cf = B4.img_plane('heartcard_flat5', hp, 0.40, 0.30, emit=0.0)                     # the card she slapped down stays on the desk (no vanish)
+    cf.location = tuple(LV_DK + V((-0.3, -0.12, LV_DH + 0.004))); cf.rotation_euler = (0, 0, math.radians(-30)); cf.hide_render = True; G['cardflat5'] = cf
 
 
 LV_SCR = LV_LP + V((0.073, 0.156, 0.204))               # screen centre (measured offset: laptop scaled 1.45, facing -115 deg)
@@ -753,7 +755,8 @@ def act5(f, cam):            # her action + face for every frame of part 5 (big 
         Pr['squash'] = 1 - 0.07 * math.sin(math.pi * seg(f, 1695, 1703)); Pr['lean'] = 6 * k; e = 'confident'
         if f < 1695: prop = 'card'
     elif f < 1764:                                                                    # types fast, shoulders bounce, leans into the screen
-        Pr['arms'] = arms(r=typing5(f, 1), l=typing5(f, -1)); Pr['hip_dy'] = -0.012 * abs(math.sin(math.pi * f / 9.0))
+        k = E_(f, 1700, 1705); Pr['arms'] = arms(r=mix(k, FINGER_DN, typing5(f, 1)), l=mix(k, TYPE_DN[-1], typing5(f, -1))); Pr['hip_dy'] = -0.012 * abs(math.sin(math.pi * f / 9.0)) * k
+        Pr['squash'] = 1 - 0.07 * math.sin(math.pi * seg(f, 1695, 1703))                # finish the slap squash (no jump)
         Pr['lean'] = 6 + 6 * E_(f, 1748, 1760); e = 'confident' if f < 1712 else ('smug' if f < 1752 else 'squint')
     elif f < 1794:                                                                    # "five-star": jolts back, arms fly up, stars in her eyes
         j = RR.aoxs(f - 1764, 2, 4, 2, 6, -0.3, 0.12); up = E_(f, 1764, 1770) * (1 - E_(f, 1784, 1792))
@@ -784,7 +787,7 @@ def mk5(name):
     ks = CAMS6[name]; f0 = ks[0][0]; f1 = ks[-1][0]
     def shot(u, t, f):
         cam, tgt, lens = camk(f, ks); Pr, e, prop, sp = act5(f, cam)
-        return look(cam, tgt, lens, lerp(-1.5, 1.5, seg(f, f0, f1)), car=None, sparks=sp, actors=[lv_actor(f, cam, Pr, e, prop)], **page5(f))
+        return look(cam, tgt, lens, lerp(-1.5, 1.5, seg(f, f0, f1)), car=None, sparks=sp, cardflat5=f >= 1695, actors=[lv_actor(f, cam, Pr, e, prop)], **page5(f))
     return shot
 
 
@@ -986,6 +989,7 @@ def apply(sc, s):
         for c in G.get('cards', []):
             for n in c.data.materials[0].node_tree.nodes:
                 if n.type == 'EMISSION': n.inputs['Strength'].default_value = G['card_gain']
+    if G.get('cardflat5') is not None: G['cardflat5'].hide_render = not s.get('cardflat5', False)
     if G.get('scr5_map') is not None and s.get('page5'):                       # screen page: tall company/review page scrolls; fleet pages; flash on the click
         pg = s['page5']; G['scr5_tx'].image = G['scr5_img'][pg]; mp = G['scr5_map']
         if pg == 'tall':
