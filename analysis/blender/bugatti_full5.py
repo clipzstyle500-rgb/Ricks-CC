@@ -548,6 +548,10 @@ def s22(u, t, f):            # "a thank you card, a box of chocolates, and a che
         k = E_(f, 1550, 1556); kk = RR.aoxs(f - 1558, 2, 4, 2, 6, -0.3, 0.12) if f >= 1558 else 0.0
         Pr['arms'] = arms(r=mix(k, CUP_OUT1, CUP_RAISE), l=mix(E_(f, 1558, 1564), OUT_ARMS[-1], [(-0.4, 0.04, 0.22), (-0.62, -0.22, 0.3)]))
         Pr['squash'] = 1 + 0.07 * kk; Pr['air'] = 0.05 * max(0.0, kk); e = 'happy' if f < 1558 else 'shocked'
+        if f >= 1580:                                                                    # double take: squints at the cheque (no still hold), then a 2nd jolt
+            k2 = math.sin(math.pi * seg(f, 1580, 1594)); kk2 = RR.aoxs(f - 1594, 2, 4, 2, 6, -0.3, 0.12) if f >= 1594 else 0.0
+            Pr['lean'] = 7 * k2; Pr['squash'] = 1 + 0.07 * kk2; Pr['air'] = 0.05 * max(0.0, kk2)
+            e = 'squint' if 1582 <= f < 1593 else 'shocked'
         for i in range(8):                                                               # coin sparkles round the cheque
             qq = seg(f, 1560 + 3 * i, 1574 + 3 * i)
             if 0 < qq < 1:
