@@ -75,7 +75,18 @@ def build():
         a = set(bpy.data.objects); m = flat('mf', c, .5); g = flat('mfg', (.09, .36, .03), .6); sweep('mfs', [(0, 0, 0), (.01, 0, .26)], .010, g, 6); [ball((.055 * math.cos(k * 1.257), .055 * math.sin(k * 1.257), .27), .040, m, (1, 1, .5), 10) for k in range(5)]; ball((0, 0, .285), .030, flat('mfc', (.95, .55, .02) if c[1] != .62 else (.40, .16, .03), .6), seg=10); p3 = [o for o in bpy.data.objects if o not in a]; bpy.context.view_layer.update(); pl = []
         for _ in range(75): y = q.uniform(12, 33); t = (W.bend(y + .1) - W.bend(y - .1)) / .2; l = math.sqrt(1 + t * t); o_ = q.uniform(4.5, 9.0) * (1 if q.random() < .75 else -1); x_, y_ = W.bend(y) + o_ / l, y - o_ * t / l; (y_ > 17.8 or o_ < 0) and pl.append((x_, y_, -.03, q.uniform(0, 360), q.uniform(.9, 1.5)))
         W.dup_now(p3, pl)
-    bpy.context.view_layer.update(); return sc
+    bpy.context.view_layer.update()
+    for o in bpy.data.objects:                                                          # the parasol stood in front of the balloon seller: 1 m further from the road
+        if o.type == 'MESH' and o.name.split('.')[0] in ('pp', 'pr', 'tbl') and o.data.vertices:
+            c = sum((o.matrix_world @ v.co for v in o.data.vertices), V((0, 0, 0))) / len(o.data.vertices)
+            if abs(c.x - 4.05) < 1.3 and abs(c.y - 8.6) < 1.3: o.location.x += 1.0; G['para'] = G.get('para', 0) + 1
+    for o in [q for q in bpy.data.objects if q.type == 'MESH']:                          # Porsche: calm dark glass, no glowing scribbles behind it
+        for sl in o.material_slots:
+            nm = sl.material.name.lower() if sl.material else ''
+            if nm.startswith('interioremissive'): o.hide_render = True
+            if nm.startswith('dashpadscreen'): b = next(n for n in sl.material.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'); [sl.material.node_tree.links.remove(l) for l in list(b.inputs['Alpha'].links)]; b.inputs['Alpha'].default_value = .72; b.inputs['Base Color'].default_value = (.035, .10, .19, 1); G['glass'] = 1
+    print('GLASS', G.get('glass'))
+    print('PARASOL parts', G.get('para')); bpy.context.view_layer.update(); return sc
 
 
 def headz(n): return (RS.S[n]['legs_k'] - T.heady(n)) * HT.get(n, T.H[n]) / 2.69                          # height of the head's middle above the feet
@@ -126,10 +137,10 @@ def painter2(f, cam):
 def people2(f, cam, S):
     if S in 'AB': return _people(f, cam, S)
     out = _people(f, cam, 'B'); out = [(n, V((P_.x - W.bend(P_.y) + W.bend(P_.y + 9.5), P_.y + 9.5, 0)) if n == 'pt_stroll' else P_, a, Pr, e) for n, P_, a, Pr, e in out]; queue(f, S); M = G['M']; X['ph2at'] = []
-    if S == 'C' and 'pt_seller' in X['at']: at = X['at']['pt_seller']; X['at']['pt_seller'] = (V((2.68, 11.2, at[0].z)),) + tuple(at[1:])   # his balloons go with him
+    if S == 'C' and 'pt_seller' in X['at']: at = X['at']['pt_seller']; X['at']['pt_seller'] = (V((3.75, 10.5, at[0].z)),) + tuple(at[1:])   # his balloons go with him
     if S == 'D': out = [q for q in out if q[0] not in ('pt_post', 'pt_stroll', 'pt_baker')]                     # their heads would stick out over the bus roof
     act = ('phone', 'wave', 'phone', 'cheer', 'phone', 'wave'); side = -1 if S == 'C' else 1
-    if S == 'C': out = [q for q in out if q[0] not in ('pt_granny', 'pt_stroll') + (('pt_teen', 'pt_post', 'pt_lady') if f > 526 else ())]; out = [(n, V((2.68, 11.2, P_.z)) if n == 'pt_seller' else P_, a, Pr, e) for n, P_, a, Pr, e in out]   # nobody half behind the car or cut at the edge
+    if S == 'C': out = [q for q in out if q[0] not in ('pt_granny', 'pt_stroll') + (('pt_teen', 'pt_post', 'pt_lady') if f > 526 else ())]; out = [(n, V((3.75, 10.5, P_.z)) if n == 'pt_seller' else P_, a, Pr, e) for n, P_, a, Pr, e in out]   # nobody half behind the car or cut at the edge
     if S == 'C': out.append(driver(f, M['car']))
     for b, t0, st in ((1, 574 if S == 'C' else 560, 'bus1'), (2, 616, 'bus2')):
         if S == 'C' and (b == 2 or f < 500): continue
@@ -139,7 +150,7 @@ def people2(f, cam, S):
             q = rider(n, i, f, M[st], side, act[i], t0 + 3 * i); out.append(q); f > t0 + 3 * i + 5 and act[i] == 'phone' and S == 'D' and X['ph2at'].append((q, 2 * ((f + 7 * i) // 2) % (24, 28, 32, 20, 28, 24)[i] / (24, 28, 32, 20, 28, 24)[i]))
     if S == 'D':
         out.append(richcar(f, M['por']))
-        for n, s0, o_, a_, act_, L in (('jeer0', SC_ + 28.2, -2.75, 12, 'cheer', 24), ('jeer1', SC_ + 25.4, -2.65, 16, 'hop', 26), ('jeer2', SC_ + 26.7, -2.8, 20, 'wave', 28)):
+        for n, s0, o_, a_, act_, L in (('jeer0', SC_ + 21.0, -2.75, 12, 'cheer', 24), ('jeer1', SC_ + 21.75, -2.65, 16, 'hop', 26),):
             p, r = lane(s0), lane(s0 + .1) - lane(s0); r.normalize(); w = p + V((r.y, -r.x, 0)) * (o_ - OFF); P_, Pr = TW.pose(n, HT[n], (w.x, w.y), a_, act_, L, 9, f, 'D'); out.append((n, P_, a_, Pr, 'laughing' if f > 650 else 'glad'))
     return out
 def apply2(f, cam, S):
@@ -153,7 +164,7 @@ def apply2(f, cam, S):
 A.rich = rich2; A.painter = painter2; TW.people = people2; TW.apply = apply2
 def rc(s, o, z): p, d = lane(s), lane(s + .1) - lane(s - .1); d.normalize(); return (p.x + d.y * o, p.y - d.x * o, z)              # s along the lane, o metres to its right
 A.CAMS.update({
-    'C': [(443, (-.95, -3.9, .50), (.75, 8, 1.15), 27.5, 2.0), (474, (-.95, -1.7, .75), (.85, 8, 1.0), 27.5, 1.2), (504, (-1.00, 1.4, 1.40), (.70, 8.3, 1.00), 27.5, -.6), (536, (-1.40, 2.5, 2.00), (.72, 8.8, 1.00), 27.5, -1.4), (566, (-1.60, 1.9, 3.2), (.95, 10.2, 1.15), 27.5, -.4), (599, (-1.40, .8, 4.4), (1.05, 11.2, 1.20), 27.5, .8)],
+    'C': [(443, (-.95, -3.9, .50), (.75, 8, 1.15), 27.5, 2.0), (474, (-.95, -1.7, .75), (.85, 8, 1.0), 27.5, 1.2), (504, (-1.00, 1.4, 1.40), (.85, 8.3, 1.00), 27.5, -.6), (536, (-1.40, 2.5, 2.00), (.98, 8.8, 1.00), 27.5, -1.4), (566, (-1.60, 1.9, 3.2), (1.15, 10.2, 1.15), 27.5, -.4), (599, (-1.40, .8, 4.4), (1.25, 11.2, 1.20), 27.5, .8)],
     'D': [(588, rc(16.2, 3.0, 1.95), rc(15.2, 0, 1.80), 27.5, -1.6), (618, rc(17.0, 3.5, 2.6), rc(18.4, 0, 1.70), 27.5, -.8), (654, rc(19.0, 4.4, 3.9), rc(23.0, 0, 1.40), 27.5, .4), (682, rc(22.0, 4.6, 3.3), rc(27.0, .3, 1.25), 27.5, .8), (711, rc(24.9, 4.9, 1.9), rc(28.6, .6, 1.25), 27.5, -.6)]})
 
 
