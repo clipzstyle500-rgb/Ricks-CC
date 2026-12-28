@@ -107,6 +107,9 @@ def porsche(x, y, head):
             b = next((n for n in sl.material.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'), None); nm = sl.material.name.lower()
             if nm.startswith(('badge', 'w1mtl')) or (b and not b.inputs['Alpha'].links and b.inputs['Alpha'].default_value < 0.02): o.hide_render = True
             if b and nm.startswith(('paint11', 'secondary1', 'patterncolor1')): b.inputs['Base Color'].default_value = (0.72, 0.72, 0.70, 1); b.inputs['Roughness'].default_value = 0.18; b.inputs['Metallic'].default_value = 0.0
+    p11 = next(o.data.materials[0] for o in new if o.type == 'MESH' and o.data.materials[0].name.startswith('Paint11'))    # the model name on the doors is a cut-out layer in the second paint: same paint = no letters
+    for o in new:
+        if o.type == 'MESH' and o.data.materials[0].name.startswith('Secondary1'): o.data.materials[0] = p11
     root.matrix_world = M_; return root
 
 

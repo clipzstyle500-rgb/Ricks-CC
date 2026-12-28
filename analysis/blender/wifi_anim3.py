@@ -11,6 +11,10 @@ HT['jeer0'], HT['jeer1'] = 1.66, 1.2
 
 
 # ------------------------------------------------------------------ models
+def fade_mat(m):                                                                          # dust fades out by itself (object colour alpha), it never shrinks into bubbles
+    t = m.node_tree; n = t.nodes.new('ShaderNodeObjectInfo'); t.links.new(n.outputs['Alpha'], t.nodes['Principled BSDF'].inputs['Alpha'])
+
+
 def imp(u):
     a = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=os.path.join(B4.SF, u, 'model.glb')); bpy.context.view_layer.update(); return [o for o in bpy.data.objects if o not in a]
 def bake(o, M_, keep=None):
@@ -71,13 +75,14 @@ def build3():
     sc = Z.build(); G['truck'] = truck(); G['jet'] = jet(); G['horn'] = horn(); G['rings'] = ring(); y = flat('ldy', (.95, .60, .04), .35); mt = flat('wrm', (.62, .64, .68), .25, metal=.7)
     G['ladder'] = group('ladder', made(lambda: [sweep('ld', [(s * .24, 0, 0), (s * .24, 0, 1)], .030, y, 8) for s in S1] + [sweep('lr', [(-.24, 0, z), (.24, 0, z)], .020, y, 8) for z in [.07 + .096 * k for k in range(10)]]))
     G['wrench'] = group('wrench', made(lambda: [sweep('wr', [(0, 0, .06), (0, 0, .50)], .024, mt, 8), sweep('wj', [(.075 * math.cos(a), 0, .075 * math.sin(a)) for a in [math.radians(d) for d in range(-230, 51, 20)]], .026, mt, 8)]))
-    q = random.Random(9); du = [flat('du%d' % i, c, 1.) for i, c in enumerate(((.52, .40, .25), (.62, .50, .34)))]; [setattr(m.node_tree.nodes['Principled BSDF'].inputs['Alpha'], 'default_value', .30) for m in du]; G['dust'] = [(ball((0, 0, -60), 1, du[i % 2], (1, 1, .85), 16), q.uniform(0, 6.28), q.uniform(.7, 1.3), q.uniform(.22, .50)) for i in range(90)]; [setattr(o, 'visible_shadow', False) for o, *_ in G['dust']]
+    q = random.Random(9); du = [flat('du%d' % i, c, 1.) for i, c in enumerate(((.52, .40, .25), (.62, .50, .34)))]; [fade_mat(m) for m in du]; G['dust'] = [(ball((0, 0, -60), 1, du[i % 2], (1, 1, .85), 16), q.uniform(0, 6.28), q.uniform(.7, 1.3), q.uniform(.22, .50)) for i in range(90)]; [setattr(o, 'visible_shadow', False) for o, *_ in G['dust']]
     q = random.Random(21)                                                                # a real flower meadow in the empty grass before the truck
     def spots(n, lo=4.35, hi=7.6): return [(*rc(q.uniform(23.6, 31.5), q.uniform(lo, hi), -.03), q.uniform(0, 360), q.uniform(.9, 1.45)) for _ in range(n)]
     for i, c in enumerate(((.95, .93, .90), (.98, .62, .03), (.92, .16, .38), (.42, .20, .75))):
         def fl_(): g = flat('mfg3', (.09, .36, .03), .6); m = flat('mf3%d' % i, c, .5); sweep('mfs', [(0, 0, 0), (.01, 0, .24)], .010, g, 6); [ball((.055 * math.cos(k * 1.257), .055 * math.sin(k * 1.257), .25), .040, m, (1, 1, .5), 10) for k in range(5)]; ball((0, 0, .265), .030, flat('mfd%d' % i, (.95, .55, .02) if i != 1 else (.40, .16, .03), .6), seg=10)
         W.dup_now(made(fl_), spots(24))
     W.dup_now(made(W.tuft_), [(x, y, z, r, k * 1.3) for x, y, z, r, k in spots(170)]); W.dup_now(made(W.berry_), spots(9, 4.6, 7.4))
+    sc.cycles.transparent_max_bounces = 40                                                 # many see-through dust puffs in one line: fewer bounces turn them black
     bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); t = G['truck'][0]; t.location = (0, 0, 300); bpy.context.view_layer.update(); dg.update()
     for y_ in [-2.2 + .2 * k for k in range(23)]:
         h = sc.ray_cast(dg, V((0.12, y_, 320)), V((0, 0, -1))); print('ROOF %.1f %.2f' % (y_, h[1].z - 300) if h[0] and h[1].z > 290 else 'ROOF %.1f -' % y_)
@@ -168,7 +173,7 @@ def props(f, S):
         if S == 'G': t = (f - LAND) / 10.5; c = MT @ V((0, 0, 0)); d = 1.3 + 1.3 * (1 - (1 - min(1, max(0, t))) ** 2) * v
         elif S == 'F': t = (f - 766 - i * 1.1) / 11 if i < 17 else 9; c = G['jet'][0].matrix_world @ V(((-1) ** i * .85, 1.6, 0)); d = .15 + .5 * max(0, t)
         else: continue
-        if 0 < t < 1: s = r_ * (1.0 if S == 'G' else .55) * math.sin(math.pi * min(1, t * .8 + .2)) ** .8; o.location = c + V((d * math.cos(a), d * math.sin(a), (.06 + .75 * t * (i % 5) / 4) * v)); o.scale = (s, s, s * .85)
+        if 0 < t < 1: s = r_ * (1.0 if S == 'G' else .55) * min(1, .55 + .9 * t); o.color = (1, 1, 1, .30 * (1 - t) ** 1.4); o.location = c + V((d * math.cos(a), d * math.sin(a), (.06 + .75 * t * (i % 5) / 4) * v)); o.scale = (s, s, s * .85)
 
 
 # ------------------------------------------------------------------ hooks
