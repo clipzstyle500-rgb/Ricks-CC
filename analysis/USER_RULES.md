@@ -268,3 +268,4 @@ Read `library/animation/DIRECTION_actions.md` as the example. Write a DIRECTION 
 | KEEP night soup stand picture (user: "Ok pic", 2026-12-28): night town, bowl tower, wet stones, warm windows, 3 body shapes (`rio_clips/stills/night_soup_stand.png`). |
 | KEEP carrot video sounds (user: "Ok ... sounds", 2026-12-28): one real sound made for each on-screen action, voice noises without words, music ducks under every sound. Use this way for every video. |
 | KEEP script "Why He Painted a Wi-Fi Password on the Road" (user: "Ok script good", 2026-12-28): `rio_clips/wifi_road/script.txt`. Check every new script for lines shared with studied videos (no 5 words in a row). |
+| KEEP voice test A for the Wi-Fi road video (user: "A great ok", 2026-12-28): Rio Narrator, about 163 Hz, 3.7 words/s, no pitch change (`rio_clips/voice/check/wifi_voice_A.mp3`). The full take must sound like this one. |
