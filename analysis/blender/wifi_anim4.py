@@ -9,6 +9,9 @@ A = Y3.A; Z = Y3.Z
 
 
 # ------------------------------------------------------------------ models
+def soft(m):                                                                             # smoke: thick in the middle, no edge at all, so puffs melt into one cloud
+    t = m.node_tree; N_ = t.nodes; ob = N_.new('ShaderNodeObjectInfo'); lw = N_.new('ShaderNodeLayerWeight'); lw.inputs['Blend'].default_value = .5; mk = lambda op, v=None: (lambda n: (setattr(n, 'operation', op), v is not None and setattr(n.inputs[1], 'default_value', v), n)[-1])(N_.new('ShaderNodeMath'))
+    a, b, c = mk('SUBTRACT'), mk('POWER', 2.2), mk('MULTIPLY'); a.inputs[0].default_value = 1; a.use_clamp = True; t.links.new(lw.outputs['Facing'], a.inputs[1]); t.links.new(a.outputs[0], b.inputs[0]); t.links.new(b.outputs[0], c.inputs[0]); t.links.new(ob.outputs['Alpha'], c.inputs[1]); t.links.new(c.outputs[0], N_['Principled BSDF'].inputs['Alpha'])
 def leaf(r, az, top, m, seed, wide=.95):
     """One wavy leaf that wraps around a round lettuce head: from the root up to `top` degrees over it."""
     q = random.Random(seed); n, k = 9, 15; v = []; ph = q.uniform(0, 6); ca, sa = math.cos(az), math.sin(az)
@@ -59,7 +62,7 @@ def build4():
     G['pipes'] = [c[0] for c in cl if abs(c[0].x) > .25]; print('PIPES', [[round(x, 2) for x in p] for p in G['pipes']]); G['pfl'] = []
     for _ in G['pipes']:
         o = [sweep('pf%d' % j, [(0, 0, L_ * k_ / 10) for k_ in range(11)], lambda t, r=r: r * (.55 + 2.6 * t) * (1 - t) ** 1.15 + .002, flat('pf%d' % j, c, .5, emit=e_), 10) for j, (c, r, L_, e_) in enumerate((((1., .28, .02), .052, .30, 3.), ((1., .76, .20), .030, .19, 5.)))]; [setattr(x, 'visible_shadow', False) for x in o]; G['pfl'].append(group('pfg', o))
-    q = random.Random(17); sm = [flat('smk%d' % i, c, 1.) for i, c in enumerate(((.86, .85, .84), (.70, .69, .70)))]; [fade_mat(m) for m in sm]; pr = [ball((0, 0, -60), 1, m, (1, 1, .88), 16) for m in sm]
+    q = random.Random(17); sm = [flat('smk%d' % i, c, 1.) for i, c in enumerate(((.86, .85, .84), (.70, .69, .70)))]; [soft(m) for m in sm]; pr = [ball((0, 0, -60), 1, m, (1, 1, .88), 16) for m in sm]
     def cp(o): c = o.copy(); bpy.context.collection.objects.link(c); return c                # copies: bpy.ops is very slow in this big scene
     G['smoke'] = [(cp(pr[i % 2]), q.uniform(-1, 1), q.uniform(.6, 1.3), q.uniform(.26, .55), q.uniform(-1, 1)) for i in range(300)]; [setattr(o, 'visible_shadow', False) for o, *_ in G['smoke']]
     def sp(n, lo, hi, a=29.5, b=45): return [(*rc(q.uniform(a, b), q.uniform(lo, hi), -.03), q.uniform(0, 360), q.uniform(.9, 1.5)) for _ in range(n)]
@@ -117,11 +120,11 @@ def props4(f, S):
     u = f - FL; sp = 0 if S == 'H' or u < 0 else .42 * min(u, GO - FL) + (0 if f < GO else (S0 - s_trk(f)) / 1.055 + .10 * min(12, f - GO))
     for o in w.children: c = V((0, -1.33 if 'Tire1' in o.data.materials[0].name else 1.215, 1.055)); o.matrix_basis = Matrix.Translation(c) @ Matrix.Rotation(sp, 4, 'X') @ Matrix.Translation(-c)
     fl = 0 if S == 'H' else E_(f, FL, FL + 3) * (1 - E_(f, GO - 4, GO + 1))                               # only while he revs: later they would cover his face
-    for i, (e, p) in enumerate(zip(G['pfl'], G['pipes'])): q = fl * (.75 + .45 * math.sin(f * 2.4 + i * 2.1)); e.matrix_world = b.matrix_world @ Matrix.Translation(p) @ Matrix.Rotation(math.radians(62 * (1 if p.x > 0 else -1)), 4, 'Y') @ Matrix.Diagonal((max(.01, q), max(.01, q), max(.01, .72 * q), 1)) if q > .02 else Matrix.Translation(hide)
+    for i, (e, p) in enumerate(zip(G['pfl'], G['pipes'])): q = fl * (.75 + .45 * math.sin(f * 2.4 + i * 2.1)); e.matrix_world = b.matrix_world @ Matrix.Translation(p) @ Matrix.Rotation(math.radians(-40), 4, 'Y') @ Matrix.Diagonal((max(.01, q), max(.01, q), max(.01, .72 * q), 1)) if q > .02 else Matrix.Translation(hide)
     for i, (o, sx, v, r_, a) in enumerate(G['smoke']):                                    # tyre smoke: rolls out behind and beside the wheels, stays where it was born
         o.location = hide; t0 = FL + i * .225; t = (f - t0) / (17 + 6 * v)
         if S != 'I' or not 0 < t < 1: continue
-        ax = (1.215, 1.215, -1.33)[i % 3]; sd = (-1) ** i; p = truckM(t0)[0] @ V((sd * 1.25, ax + .5, .0)); p.z = 0; q = M.to_3x3() @ V((sd * (.35 + .55 * abs(a)), .9 + .5 * v, 0)); o.location = p + q * t * 1.7 + V((0, 0, .30 + 1.15 * t * v)); s = r_ * (1.0 + 1.3 * t); o.scale = (s, s, s * .88); o.color = (1, 1, 1, .17 * min(1, t * 6) * (1 - t) ** 1.2)
+        ax = (1.215, 1.215, -1.33)[i % 3]; sd = (-1) ** i; p = truckM(t0)[0] @ V((sd * 1.25, ax + .5, .0)); p.z = 0; q = M.to_3x3() @ V((sd * (.35 + .55 * abs(a)), .9 + .5 * v, 0)); o.location = p + q * t * 1.7 + V((0, 0, .30 + 1.15 * t * v)); s = r_ * (1.35 + 1.5 * t); o.scale = (s, s, s * .88); o.color = (1, 1, 1, .36 * min(1, t * 6) * (1 - t) ** 1.2)
     r0, c0, e0 = G['sun0']; G['sun'].data.color = (1, .80, .56) if S == 'I' else c0; G['sun'].rotation_euler = (math.radians(58), 0, r0.z) if S == 'I' else r0
 
 
