@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""Join the Wi-Fi road test (shots 1-6): one dissolve, untouched voice at one fixed gain + separate music and action sounds. After wifi_anim.py.
+"""Join the Wi-Fi road test (shots 1-11): short dissolves, untouched voice at one fixed gain + separate music and action sounds. After wifi_anim.py.
 python wifi_join.py [--draft]   frames from $GTFR"""
 import os, sys, re, subprocess, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); A = os.path.dirname(HERE); sys.path.insert(0, os.path.join(A, 'scripts')); sys.path.insert(0, HERE)
 DR = '--draft' in sys.argv; SP = '/tmp/claude-0/s/543218172822/scratchpad'; FR = os.environ.get('GTFR', SP + '/wifi'); SCR = FR + '_join'; OUT = SCR if DR else os.path.join(A, 'rio_clips/wifi_road/video'); [os.makedirs(d, exist_ok=True) for d in (OUT, SCR + '/g')]
-N = 453; FC = [0, 63, 158, 250, 316, 379, 453]; NAMES = ['shot01_paint', 'shot02_words', 'shot03_cars', 'shot04_laugh', 'shot05_icecream', 'shot06_speaks']; X0, X1 = 245, 255
+N = 701; FC = [0, 63, 158, 250, 316, 379, 453, 540, 564, 592, 642, 701]; NAMES = ['shot01_paint', 'shot02_words', 'shot03_cars', 'shot04_laugh', 'shot05_icecream', 'shot06_speaks', 'shot07_first_car', 'shot08_slows', 'shot09_bus', 'shot10_second_bus', 'shot11_race_car']
+TK = [('A', 0, 0), ('B', 245, 255), ('C', 443, 453), ('D', 588, 598)]                       # take, dissolve start, dissolve end
 # frame where the LOUDEST point must land, sound, gain, seconds before / after that point that are used
 PK = [(9, 'wifi/roller', .55, .25, .30, 1.7), (24, 'wifi/roller', .55, .22, .35, 1.7), (41, 'wifi/roller', .60, .25, .45, 1.7), (58, 'clang', .22, .0, .35, None),
       (178, 'wifi/pass_sport', 1.0, .85, .65, None), (198, 'wifi/pass_old', .9, .55, .45, None), (219, 'wifi/pass_old', .8, .55, .45, None), (183, 'wifi/hat_flap', .75, .10, 1.7, None), (237, 'garden/hat_land', .6, 0, .4, None),
-      (350, 'wifi/splat', 1.1, 0, .7, None), (376, 'wifi/cone_drop', .7, .03, .4, None), (412, 'garden/dust_hands', .0, 0, .1, None)]
+      (350, 'wifi/splat', 1.1, 0, .7, None), (376, 'wifi/cone_drop', .7, .03, .4, None), (501, 'wifi/car_brake', .80, 1.15, .45, None), (587, 'wifi/bus_stop', .62, .30, .75, None), (614, 'wifi/bus_stop', .42, .25, .70, None), (634, 'wifi/pass_sport', .50, .70, .50, None)]
 # frame where the sound starts, sound, gain, start inside the sound, length
-ST = [(250, 'wifi/rich_laugh', .70, .25, 2.45), (326, 'swing', .50, 0, .25), (331, 'gasp', .40, 0, .6), (334, 'wifi/steps', .55, .15, .55), (379, 'wifi/cloth', .55, 1.35, .75), (14, 'wifi/paint_drops', .32, .27, .5), (32, 'wifi/paint_drops', .24, .27, .4), (164, 'wifi/doves', .60, .33, 1.1), (180, 'wifi/crowd_whoa', .42, .1, 1.4)] + [(f, 'step', .28, 0, .22) for f in (75, 84, 93, 102, 111, 120, 129, 138)] + [(190, 'wifi/steps', .35, .15, .9)]
+ST = [(250, 'wifi/rich_laugh', .70, .25, 2.45), (326, 'swing', .50, 0, .25), (331, 'gasp', .40, 0, .6), (334, 'wifi/steps', .55, .15, .55), (379, 'wifi/cloth', .55, 1.35, .75), (14, 'wifi/paint_drops', .32, .27, .5), (32, 'wifi/paint_drops', .24, .27, .4), (164, 'wifi/doves', .60, .33, 1.1), (180, 'wifi/crowd_whoa', .42, .1, 1.4)] + [(f, 'step', .28, 0, .22) for f in (75, 84, 93, 102, 111, 120, 129, 138)] + [(190, 'wifi/steps', .35, .15, .9)] + [(484, 'wifi/window_down', .55, .05, .85), (594, 'wifi/bus_people', .34, .1, 1.7), (660, 'wifi/horn_angry', .42, 0, 1.12), (678, 'wifi/bus_people', .22, .4, .75)]
 SR = 48000
 def snd(nm, _c={}):
     if nm not in _c:
@@ -18,9 +19,8 @@ def snd(nm, _c={}):
     return _c[nm]
 def pic(f):
     import cv2; cv2.setNumThreads(1); rd = lambda S: cv2.imread('%s/%s%04d.png' % (FR, S, f)).astype(np.float32) / 255
-    if f < X0: a = rd('A')
-    elif f >= X1: a = rd('B')
-    else: t = (f - X0 + 1) / (X1 - X0 + 1); t = t * t * (3 - 2 * t); a = rd('A') * (1 - t) + rd('B') * t
+    k = max(i for i, q in enumerate(TK) if f >= q[1]); S, x0, x1 = TK[k]; a = rd(S)
+    if f < x1: t = (f - x0 + 1) / (x1 - x0 + 1); t = t * t * (3 - 2 * t); a = rd(TK[k - 1][0]) * (1 - t) + a * t
     l = cv2.cvtColor(a, cv2.COLOR_BGR2LAB); l[..., 2] += np.interp(l[..., 0], [0, 10, 25, 42, 60, 78, 92, 100], [0, -4, -5, -2, 0.5, 2.5, 1.5, 0]).astype(np.float32); o = cv2.cvtColor(l, cv2.COLOR_LAB2BGR)
     if not DR: o = cv2.resize(o, (1080, 1920), interpolation=cv2.INTER_LANCZOS4); b = cv2.GaussianBlur(o, (0, 0), 1.2); o = o + .35 * (o - b)
     cv2.imwrite(SCR + '/g/%04d.png' % f, (np.clip(o, 0, 1) * 255 + .5).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 1])
@@ -46,7 +46,7 @@ def main():
     if '--sound' not in sys.argv:
         from concurrent.futures import ProcessPoolExecutor
         with ProcessPoolExecutor(4) as ex: list(ex.map(pic, range(N), chunksize=8))
-    for i, nm in [(-1, 'wifi_test_15s')] + ([] if DR else list(enumerate(NAMES))):
+    for i, nm in [(-1, 'wifi_test_23s')] + ([] if DR else list(enumerate(NAMES))):
         a, b = (0, N) if i < 0 else (FC[i], FC[i + 1]); run('-framerate', 30, '-start_number', a, '-i', SCR + '/g/%04d.png', '-ss', a / 30, '-t', (b - a) / 30, '-i', SCR + '/final.wav', '-frames:v', b - a, '-c:v', 'libx264', '-crf', 17, '-preset', 'fast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', f'{OUT}/{nm}.mp4')
     print('ok', OUT)
 if __name__ == '__main__': main()
