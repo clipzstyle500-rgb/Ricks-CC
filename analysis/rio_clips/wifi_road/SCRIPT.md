@@ -1,7 +1,8 @@
 # The Wi-Fi password on the road (user pick: "WiFi password in road it's good", 2026-12-28)
 Checked 2026-12-28: 239 words, about 65 s, easy English; no 5 words in a row shared with the 7 studied scripts. Picture is on hold until the script is ok.
 Replaces the "fake hole" version. Own story: painted on the ROAD, the password is fake, the secret is a turtle. The studied video paints a house, fills a lawn and ends with a router bill: never use those parts.
-**Rule:** no letters or numbers on screen, so the password is painted as PICTURES: Wi-Fi sign + fish + sun + banana + star + snail.
+**On the road (user, 2026-12-28):** real painted words WIFI / PASSWORD / STRAWBERRY. The word is the hidden clue for the ending (the turtle eats his strawberries). Everything else stays without words or numbers.
+**Car:** white Porsche 911 GT3 RS with red wheels.
 
 **Titles:** 1. Why He Painted a Wi-Fi Password on the Road (best) / 2. The Wi-Fi Password That Slowed Down a Whole Street / 3. The Man Who Painted His Wi-Fi on the Road
 
