@@ -23,7 +23,7 @@ E['glad'] = dict(E['happy']); E['glad2'] = dict(E['smug']); E['jumpy'] = dict(E[
 # name, height, (x, y), body angle, action, loop length, start offset, takes, face
 CAST = [('pt_seller', 1.88, (3.02, 7.9), 330, 'sway', 36, 0, 'AB', 'glad'), ('pt_kid', 1.12, (2.66, 5.75), 330, 'hop', 28, 5, 'AB', 'glad'), ('pt_lady', 1.66, (-3.10, 8.8), 26, 'phone', 32, 8, 'AB', 'glad2'),
         ('pt_teen', 1.62, (-2.56, 11.2), 30, 'cheer', 24, 0, 'AB', 'glad'), ('pt_baker', 1.82, (-3.35, 13.0), 24, 'wave', 28, 10, 'AB', 'glad'), ('pt_granny', 1.55, (3.12, 10.2), 336, 'wave', 32, 4, 'AB', 'glad'),
-        ('pt_stroll', 1.86, (-2.8, 23.0), 12, 'stroll', 28, 0, 'AB', 'glad2'), ('pt_post', 1.76, (-2.45, 15.6), 22, 'wave', 32, 20, 'AB', 'glad2'), ('pt_girl', 1.40, (2.95, 17.6), 338, 'cheer', 24, 7, 'AB', 'glad')]
+        ('pt_stroll', 1.86, (-2.8, 23.0), 12, 'stroll', 28, 0, 'AB', 'glad2'), ('pt_post', 1.76, (-2.45, 15.6), 22, 'wave', 32, 20, 'AB', 'glad2')]
 for n, h, *_ in CAST: RS.S[n] = SP[n]; B5.SPEC[n] = n; T.DM[n] = h / 2.69; T.H[n] = h
 CARS = (178, 198, 219); JUMP = (170, 236)
 
@@ -79,7 +79,7 @@ def build():
         box((x - .62 + .62 * i, y - .36, .98), (.54, .56, .14), flat('crt', (.70, .46, .22), .7)); [ball((x - .62 + .62 * i + q.uniform(-.2, .2), y - .36 + q.uniform(-.22, .22), 1.07 + q.uniform(0, .06)), .062, (red, orn, yel)[i] if i else red, (1, 1, 1.15), 10) for _ in range(16)]
     # parasol + round table
     x, y = 4.05, 8.6; sweep('pp', [(x, y, 0), (x, y, 2.35)], .03, wht, 8); [mesh('pr', [(x, y, 2.45)] + [(x + 1.15 * math.cos(a), y + 1.15 * math.sin(a), 1.95) for a in (k * math.pi / 5, (k + 1) * math.pi / 5)], [(0, 1, 2)], (red, wht)[k % 2]) for k in range(10)]; o = lathe('tbl', [(0, .70), (.48, .70), (.50, .74), (.48, .77), (0, .77)], wht, 24); o.location = (x, y, 0)
-    for n, (cols, pl) in enumerate((((red, wht), [(2.78, -1.75, 1.0), (-2.75, 8.0, .95), (2.80, 4.45, .9), (-2.9, 14.9, 1.1)]), ((yel, pnk), [(-2.72, -1.55, 1.0), (2.82, 9.1, .95), (2.8, 11.2, 1.05)]), ((pur, wht), [(2.85, 1.15, .95), (-2.8, 10.1, .9)]))): dup(made(lambda: tub(cols, n)), [(a, b, 0, 40 * i, c) for i, (a, b, c) in enumerate(pl)])
+    for n, (cols, pl) in enumerate((((red, wht), [(2.78, -1.75, 1.0), (-2.75, 8.0, .95), (2.80, 4.45, .9), (-2.9, 14.9, 1.1)]), ((yel, pnk), [(-2.72, -1.55, 1.0), (2.82, 9.1, .95), (2.8, 11.2, 1.05)]), ((pur, wht), [(3.32, -.45, .95), (-2.8, 10.1, .9)]))): dup(made(lambda: tub(cols, n)), [(a, b, 0, 40 * i, c) for i, (a, b, c) in enumerate(pl)])
     # balloons of the seller
     X['bl'] = []; q = random.Random(9)
     for i, m in enumerate((red, yel, blu, pnk, tea, orn, wht)):
@@ -90,6 +90,8 @@ def build():
         b = [ball((0, 0, 0), .085, dv, (.85, 1.55, .85), 14), ball((0, -.125, .075), .05, dv, (1, 1, 1), 12), sweep('dt', [(0, .10, 0), (0, .24, .02)], lambda t: .045 + .02 * t, dv, 8), sweep('dk', [(0, -.165, .075), (0, -.205, .065)], lambda t: .016 * (1.05 - t), orn, 6)] + [ball((sx * .044, -.145, .085), .011, ey, seg=8) for sx in S1] + [sweep('dl', [(sx * .03, 0, -.06), (sx * .03, -.01, -.10)], .007, orn, 5) for sx in S1]; X['dove'].append(wings(dv, b, .30, .17))
     for e in [q_[0] for q_ in X['dove'] + X['bl']] + X['phone']: e.location = (0, 0, -60)
     X['fly'] = [wings((orn, yel, blu, pnk, wht, orn)[i], [ball((0, 0, 0), .012, flat('bfb', (.03, .02, .02), .5), (1, 4, 1), 8)], .085, .10) for i in range(6)]
+    for e, Ws in X['fly']:
+        for o in e.children: o.visible_shadow = False
 
 
 # ------------------------------------------------------------------ acting
@@ -131,7 +133,7 @@ def apply(f, cam, S):
         P_, Pr, D, a = q; ang = next(c[3] for c in CAST if c[0] == n); el, hd = Pr['arms'][1]; o.location = off_(P_, D, cam, .52 if ang < 180 else .52, 1.62 + .10 + .05 * math.sin(2 * math.pi * (((2 * ((f + next(c[6] for c in CAST if c[0] == n)) // 2)) % 32) / 32)), .10); o.rotation_euler = (0, math.radians(8), math.atan2(cam[1] - P_.y, cam[0] - P_.x) + math.pi / 2)
     # doves peck on the road, then burst up when the first car comes
     for i, (e, Ws) in enumerate(X['dove']):
-        q = random.Random(i + 5); g = V(((1.55, 1.98, 1.78, -1.62, -1.92, 1.42)[i], (2.78, 2.62, 3.55, 3.7, 4.5, 6.95)[i], .10)); t0 = 172 - (g.y - 3.3) / .53 * .8 - 7 + q.randint(-3, 3)
+        q = random.Random(i + 5); g = V(((1.55, 1.98, 1.78, -1.62, -1.92, 1.42)[i], (2.78, 2.62, 3.55, 3.7, 4.5, 6.95)[i], .10)); t0 = 172 - (g.y - 3.3) / .53 * .8 - 7 + q.randint(-3, 3) - 9 * (i == 5)
         if S != 'A': e.location = HID; continue
         yaw = (1.2, -1.0, 1.5, -1.3, 1.1, -1.5)[i] + q.uniform(-.2, .2)
         if f < t0:

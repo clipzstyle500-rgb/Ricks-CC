@@ -51,14 +51,14 @@ def streetcars():
         for o in body + wh: q = bpy.data.objects.new('sc', o.data); bpy.context.collection.objects.link(q); q.matrix_world = M_ @ o.matrix_world; cp.append(q)
         bpy.context.view_layer.update(); print('CAR', nm, len(body), len(wh)); out.append(group(nm, cp))
     HUE = {}
-    for g, hu in zip(out, (.12, .5, .0)):                                             # blue sport car, yellow, orange wagon: no red car on the red words
+    for g, hu in zip(out, (.12, .5, .04)):                                             # blue sport car, yellow, orange wagon: no red car on the red words
         for o in g.children:
             for sl in o.material_slots:
                 if sl.material and sl.material.name.startswith('Body'): HUE[sl.material.name] = hu
     print('HUE', HUE)
     for m in {s.material for g in out for o in g.children for s in o.material_slots if s.material and s.material.name.startswith('Body')}:
         nt = m.node_tree; b = nt.nodes.get('Principled BSDF') or next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'); i = b.inputs['Base Color']; b.inputs['Roughness'].default_value = .32; [nt.links.remove(l) for l in list(b.inputs['Metallic'].links)]; b.inputs['Metallic'].default_value = 0
-        h = nt.nodes.new('ShaderNodeHueSaturation'); h.inputs['Saturation'].default_value = 1.25; h.inputs['Value'].default_value = 1.9; h.inputs['Hue'].default_value = HUE.get(m.name, .5)
+        h = nt.nodes.new('ShaderNodeHueSaturation'); h.inputs['Saturation'].default_value = 2.0 if HUE.get(m.name) == .04 else 1.25; h.inputs['Value'].default_value = 1.9; h.inputs['Hue'].default_value = HUE.get(m.name, .5)
         if i.links: nt.links.new(i.links[0].from_socket, h.inputs['Color'])
         else: h.inputs['Color'].default_value = i.default_value
         nt.links.new(h.outputs['Color'], i)
