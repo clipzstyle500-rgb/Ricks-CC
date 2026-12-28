@@ -435,7 +435,7 @@ def face(cv, sp, X, Y, D, view, expr):
             dr.ellipse([ex - ew * 0.75, ey - eh * 1.2, ex + ew * 0.75, ey + eh * 1.2], fill=eyecol + (255,))
         elif kind == 'wide':
             r = 0.085 * D; dr.ellipse([ex - r, ey - r, ex + r, ey + r], fill=(255, 255, 255, 255), outline=K + (255,), width=int(ol * 0.8))
-            p = 0.032 * D; dr.ellipse([ex - p, ey - p, ex + p, ey + p], fill=eyecol + (255,))
+            p = 0.032 * D; qx, qy = (0.045 * D * v_ for v_ in e.get('pupil', (0, 0))); dr.ellipse([ex + qx - p, ey + qy - p, ex + qx + p, ey + qy + p], fill=eyecol + (255,))      # pupil = where he looks (-1..1)
         elif kind == 'happy':
             dr.arc([ex - ew, ey - eh * 0.9, ex + ew, ey + eh * 1.3], 200, 340, fill=K + (255,), width=int(ol))
         elif kind == 'closed':
