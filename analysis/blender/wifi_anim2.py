@@ -36,9 +36,10 @@ def drive(f, end, v, n, stop, creep=.012):
     return end + (0 if u <= 0 else v * u * u / (2 * n) if u < n else v * n / 2 + v * (u - n)) - creep * max(0, f - stop)
 def nod(f, stop, a=1.0): t = f - stop; return a * (math.exp(-t / 7) * math.cos(t * .55) if t >= 0 else seg(f, stop - 14, stop))    # nose dips while braking, then springs back
 SB = .92; SC_ = 8.8                                                                   # the car stops BEHIND the painted words, the queue behind it
-def s_car(f): return drive(f, SC_, .62, 34, 504)
-def s_bus1(f): return drive(f, SC_ + 6.2, .36, 44, 588)
-def s_bus2(f): return drive(f, SC_ + 14.2, .36, 44, 614)
+BK = {'v': 0}                                                                         # take C: everything half a metre further back, so the nose leaves the letters free
+def s_car(f): return drive(f, SC_ + BK['v'], .62, 34, 504, .003 if BK['v'] else .012)
+def s_bus1(f): return drive(f, SC_ + 6.2 + 2 * BK['v'], .36, 44, 588)
+def s_bus2(f): return drive(f, SC_ + 14.2 + 2 * BK['v'], .36, 44, 614)
 def s_por(f): return drive(f, SC_ + 21.0, .46, 28, 652)
 
 def open_top(car):
@@ -122,6 +123,7 @@ def richcar(f, M):
     Pr['arms'] = {s: mixP(u, A1[s], B1[s]) for s in S1}; CROP[k] = -9; return k, P_, 340, Pr, blink(f, 672, 'grump', 'grump')
 def queue(f, S):
     dip = nod(f, 504, 1.5); jig = lambda st: .25 * math.sin(f * .9) if f > st else 0
+    BK['v'] = .45 if S == 'C' else 0
     G['M'] = dict(car=onlane(G['cars'][0], s_car(f), 1.2, 1, 0, dip), bus1=onlane(G['bus1'], s_bus1(f), 2.6, SB, .4 * math.sin(f * .21), nod(f, 588, .9)), bus2=onlane(G['bus2'], s_bus2(f), 2.6, SB, .4 * math.sin(f * .23 + 1), nod(f, 614, .9)))
     e = bpy.data.objects.get('porE') or bpy.data.objects.new('porE', None); G['M']['por'] = M = onlane(e, s_por(f), 1.25, 1, .5 * math.sin(f * 1.1) * (f > 652), nod(f, 652, 1.6)); G['car'].matrix_world = M @ G['porM']
 
@@ -150,7 +152,7 @@ def people2(f, cam, S):
             q = rider(n, i, f, M[st], side, act[i], t0 + 3 * i); out.append(q); f > t0 + 3 * i + 5 and act[i] == 'phone' and S == 'D' and X['ph2at'].append((q, 2 * ((f + 7 * i) // 2) % (24, 28, 32, 20, 28, 24)[i] / (24, 28, 32, 20, 28, 24)[i]))
     if S == 'D':
         out.append(richcar(f, M['por']))
-        for n, s0, o_, a_, act_, L in (('jeer0', SC_ + 21.0, -2.75, 12, 'cheer', 24), ('jeer1', SC_ + 21.75, -2.65, 16, 'hop', 26),):
+        for n, s0, o_, a_, act_, L in (('jeer0', SC_ + 21.0, -2.75, 12, 'cheer', 24), ('jeer1', SC_ + 22.35, -2.65, 16, 'hop', 26),):
             p, r = lane(s0), lane(s0 + .1) - lane(s0); r.normalize(); w = p + V((r.y, -r.x, 0)) * (o_ - OFF); P_, Pr = TW.pose(n, HT[n], (w.x, w.y), a_, act_, L, 9, f, 'D'); out.append((n, P_, a_, Pr, 'laughing' if f > 650 else 'glad'))
     return out
 def apply2(f, cam, S):

@@ -46,7 +46,7 @@ def parts():
     for z in (.78, 1.12, 1.42): box((0, y + .055, z), (2 * HW + .12, .035, .062), bk)
     [cyl((sx * x, y + .06, 1.27), .08, .05, m, 24, 'Y') for sx in S1 for x, m in ((.95, red), (.72, red))]; [cyl((sx * x, y + .06, 2.47), .075, .05, m, 24, 'Y') for sx in S1 for x, m in ((.95, red), (.72, orr))]; bev(box((0, y + .12, .60), (2.3, .16, .20), bk))
     # front wall and windscreen
-    y = Y0_; box((0, y, 2.46), (2 * HW + .07, .10, .22), ye); [box((sx * 1.075, y, 1.60), (.17, .12, 1.96), ye) for sx in S1]; box((0, y, 1.18), (2 * HW + .05, .10, .60), ye); box((0, y - .01, 1.93), (.05, .05, .84), bk)                         # open windscreen: glass made the driver a pale ghost
+    y = Y0_; box((0, y, 2.46), (2 * HW + .07, .10, .22), ye); [box((sx * 1.075, y, 1.60), (.17, .12, 1.96), ye) for sx in S1]; box((0, y, 1.18), (2 * HW + .05, .10, .60), ye)                         # open windscreen: glass made the driver a pale ghost, a middle post cut his face in two
     [box((sx * .5, y - .02, z), (.98, .05, .035), bk) for sx in S1 for z in (1.51, 2.34)]; [sweep('wp', [(sx * .12, y - .05, 1.54), (sx * .62, y - .05, 1.80)], .011, bk, 5) for sx in S1]
     bev(box((0, y - .10, 2.62), (1.16, .20, .24), bk), .04); bev(box((0, y - .19, 2.62), (1.04, .05, .16), ye), .015); [cyl((sx * x, y - .10, 2.60), .085, .12, m, 24, 'Y') for sx in S1 for x, m in ((.95, red), (.74, orr))]
     # bonnet
