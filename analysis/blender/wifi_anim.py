@@ -8,6 +8,7 @@ import os, sys, math, random, time, json
 A_ = sys.argv[1:]; OUT = os.environ.setdefault('GTFR', '/tmp/claude-0/s/543218172822/scratchpad/wifi'); os.makedirs(OUT, exist_ok=True); sys.argv = ['x', 'anim', os.path.join(OUT, 'x.png')]
 import wifi_road as W
 from wifi_road import *
+import wifi_town as TW
 opt = lambda n, d: A_[A_.index(n) + 1] if n in A_ else d
 seg, ease, lerp, E_, blink = B5.seg, B5.ease, B5.lerp, B5.E_, B5.blink
 VO = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../rio_clips/voice/wifi_road_dialogue.mp3')
@@ -49,9 +50,15 @@ def streetcars():
         M_ = Matrix.Rotation(math.pi / 2 - a, 4, 'Z') @ Matrix.Translation((-c.x, -c.y, 0)); cp = []
         for o in body + wh: q = bpy.data.objects.new('sc', o.data); bpy.context.collection.objects.link(q); q.matrix_world = M_ @ o.matrix_world; cp.append(q)
         bpy.context.view_layer.update(); print('CAR', nm, len(body), len(wh)); out.append(group(nm, cp))
+    HUE = {}
+    for g, hu in zip(out, (.12, .5, .0)):                                             # blue sport car, yellow, orange wagon: no red car on the red words
+        for o in g.children:
+            for sl in o.material_slots:
+                if sl.material and sl.material.name.startswith('Body'): HUE[sl.material.name] = hu
+    print('HUE', HUE)
     for m in {s.material for g in out for o in g.children for s in o.material_slots if s.material and s.material.name.startswith('Body')}:
         nt = m.node_tree; b = nt.nodes.get('Principled BSDF') or next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'); i = b.inputs['Base Color']; b.inputs['Roughness'].default_value = .32; [nt.links.remove(l) for l in list(b.inputs['Metallic'].links)]; b.inputs['Metallic'].default_value = 0
-        h = nt.nodes.new('ShaderNodeHueSaturation'); h.inputs['Saturation'].default_value = 1.25; h.inputs['Value'].default_value = 1.9
+        h = nt.nodes.new('ShaderNodeHueSaturation'); h.inputs['Saturation'].default_value = 1.25; h.inputs['Value'].default_value = 1.9; h.inputs['Hue'].default_value = HUE.get(m.name, .5)
         if i.links: nt.links.new(i.links[0].from_socket, h.inputs['Color'])
         else: h.inputs['Color'].default_value = i.default_value
         nt.links.new(h.outputs['Color'], i)
@@ -64,7 +71,7 @@ def hat_():
 
 
 def build():
-    sc, M = BS.new_scene(); BM.mats_med(M); late = W.LATE; street(sc); G['cars'] = streetcars(); yl = flat('ypaint', (0.96, 0.55, 0.03), 0.2); wdp = flat('pole', (0.60, 0.38, 0.18), 0.5); met = flat('met', (0.6, 0.6, 0.62), 0.25, metal=1)
+    sc, M = BS.new_scene(); BM.mats_med(M); late = W.LATE; street(sc); TW.build(); G['cars'] = streetcars(); yl = flat('ypaint', (0.74, 0.012, 0.014), 0.2); wdp = flat('pole', (0.60, 0.38, 0.18), 0.5); met = flat('met', (0.6, 0.6, 0.62), 0.25, metal=1)
     # last letter: its own strip that grows with the roller
     PW_, PL_, Y_ = W.PW, W.PL, W.Y0; G['yx'] = (1.375, 1.78); G['yy'] = (-2.80, -0.60); x0, x1 = G['yx']; y0, y1 = G['yy']; me = G['wp'].data; me.clear_geometry() if hasattr(me, 'clear_geometry') else None
     xs, ys = [-PW_ / 2, x0, x1, PW_ / 2], [Y_, y0, y1, Y_ + PL_]; v = [(x, y, 0.006) for y in ys for x in xs]; f = [(j * 4 + i, j * 4 + i + 1, j * 4 + i + 5, j * 4 + i + 4) for j in range(3) for i in range(3) if (i, j) != (1, 1)]
@@ -75,6 +82,7 @@ def build():
     def bk():
         o = lathe('bkt', [(0, 0.01), (0.15, 0.0), (0.19, 0.34), (0.205, 0.345), (0.205, 0.37), (0.18, 0.37), (0.175, 0.30), (0, 0.30)], flat('bk', (0.72, 0.74, 0.76), 0.3, metal=0.8)); o = lathe('bp', [(0.178, 0), (0.0, 0.003)], yl); o.location.z = .315
         for q, l in ((3.9, 0.20), (4.6, 0.28), (5.2, 0.15)): x, y = 0.198 * math.cos(q), 0.198 * math.sin(q); sweep('dp', [(x, y, 0.36), (x * 1.002, y - 0.004, 0.36 - l)], 0.017, yl, 10)
+    G['drops'] = [ball((0, 0, -5), R.uniform(.012, .030), yl, seg=10) for _ in range(22)]
     G['bucket'] = group('bkg', made(bk)); G['bucket'].location = (*BKT, 0)
     def tt():
         sk = flat('tsk', (0.36, 0.50, 0.20), 0.6); sh = BS.tex_mat('shell', 'noise', (0.16, 0.13, 0.05), (0.42, 0.29, 0.10), scale=16, bump=0.5); ball((0, 0, 0.10), 0.20, sh, (1.15, 1.0, 0.75)); sweep('tr', [(0.235 * math.cos(q), 0.205 * math.sin(q), 0.085) for q in [i * 2 * math.pi / 40 for i in range(41)]], 0.022, sk, 10, cap=False); [ball((sx * 0.15, -0.13, 0.045), 0.055, sk, (1.2, 0.8, 0.9), 16) for sx in S1]
@@ -164,8 +172,8 @@ def rich(f, cam, S):
             m_ = talk(f, 'sneer' if f < 402 else 'smirk'); e = 'freeze' if f < 370 else blink(f, 370, 'freeze', 'cry_' + m_) if f < 374 else ('cry_' if f < 402 else 'say_') + m_
         return k, P_, ang, Pr, e, h
 # ------------------------------------------------------------------ camera: (frame, position, look at, lens, roll)
-CAMS = {'A': [(0, (.50, -4.30, 1.25), (1.32, -1.2, .80), 27.5, -2.2), (26, (.38, -4.75, 1.75), (1.12, -1.0, .80), 27.5, -1.6), (62, (.08, -6.55, 4.10), (.28, -.2, 1.85), 27.5, -.8), (84, (.12, -6.45, 4.85), (.38, .7, 1.75), 27.5, -.3), (116, (.20, -4.85, 4.75), (.98, 2.7, 1.05), 27.5, .6), (146, (-.55, -2.10, 3.50), (1.30, 4.2, .95), 27.5, 1.2), (174, (-1.20, -.55, 2.42), (1.95, 4.5, 1.08), 27.5, .8), (214, (-1.30, -.75, 2.05), (1.95, 4.2, 1.35), 27.5, -.4), (255, (-.80, -.15, 1.85), (2.05, 4.0, 1.18), 27.5, -1.2)],
-        'B': [(245, (.40, -2.75, 1.25), (-1.62, 1.2, 1.12), 27.5, 1.6), (285, (-.12, -1.85, 1.14), (-1.60, 1.3, 1.16), 27.5, .4), (318, (-.38, -1.32, 1.34), (-1.66, 1.6, 1.26), 27.5, -.5), (350, (-.20, -.95, 1.95), (-2.36, 3.2, 1.02), 27.5, -1.2), (378, (-.70, -.20, 1.72), (-2.42, 3.3, 1.05), 27.5, -.6), (408, (-1.22, .30, 1.50), (-2.62, 3.2, 1.14), 27.5, .5), (453, (-1.72, .74, 1.34), (-2.80, 3.2, 1.22), 27.5, 1.4)]}
+CAMS = {'A': [(0, (1.02, -4.25, .52), (1.42, -1.2, .78), 27.5, -3.0), (24, (.86, -4.70, .95), (1.30, -1.0, .80), 27.5, -2.2), (62, (-.35, -6.75, 4.35), (.22, .2, 1.80), 27.5, -.6), (84, (-.55, -6.45, 5.05), (.30, 1.6, 1.75), 27.5, .4), (116, (-.35, -4.55, 4.60), (.72, 4.0, 1.10), 27.5, 1.2), (146, (-.75, -2.10, 3.00), (1.58, 4.6, 1.05), 27.5, 1.2), (174, (-1.15, -.70, 1.95), (2.02, 4.6, 1.16), 27.5, .4), (214, (-1.50, -.40, 1.66), (1.95, 4.2, 1.45), 27.5, -.8), (255, (-.95, .35, 1.50), (2.05, 4.0, 1.28), 27.5, -1.6)],
+        'B': [(245, (.95, -2.55, 1.80), (-1.52, 1.4, 1.16), 27.5, 1.8), (285, (.25, -1.95, 1.28), (-1.72, 1.3, 1.16), 27.5, .6), (318, (-.24, -1.50, 1.24), (-1.88, 1.6, 1.28), 27.5, -.5), (350, (-.02, -.95, 2.15), (-2.30, 3.2, 1.02), 27.5, -1.4), (378, (-.60, -.30, 1.80), (-2.40, 3.3, 1.05), 27.5, -.6), (408, (-1.22, .22, 1.35), (-2.62, 3.2, 1.18), 27.5, .6), (453, (-1.90, .66, 1.06), (-2.78, 3.2, 1.30), 27.5, 1.6)]}
 def camera(S, f):
     K = CAMS[S]; i = max(0, min(len(K) - 2, next((j for j in range(len(K) - 1) if f < K[j + 1][0]), len(K) - 2))); a, b = K[i], K[i + 1]; pa, nb = K[max(0, i - 1)], K[min(len(K) - 1, i + 2)]; dt = b[0] - a[0]; t = (f - a[0]) / dt
     def he(p0, p1, p2, p3): m1 = (p2 - p0) / max(1, b[0] - pa[0]) * dt * .8; m2 = (p3 - p1) / max(1, nb[0] - a[0]) * dt * .8; return (2 * t ** 3 - 3 * t * t + 1) * p1 + (t ** 3 - 2 * t * t + t) * m1 + (-2 * t ** 3 + 3 * t * t) * p2 + (t ** 3 - t * t) * m2
@@ -174,10 +182,10 @@ def camera(S, f):
 
 def apply(sc, S, f):
     cam, tgt, lens, roll = camera(S, f); c = G['cam']; c.location = cam; c.rotation_mode = 'XYZ'; c.rotation_euler = (tgt - cam).to_track_quat('-Z', 'Y').to_euler(); c.rotation_euler.rotate_axis('Z', math.radians(roll)); c.data.lens = lens; hide = V((0, 0, -50)); act = []
-    q = painter(f, cam); act.append(q[:5]); r_ = rich(f, cam, S); act.append(r_[:5]); RA = []
+    q = painter(f, cam); act.append(q[:5]); r_ = rich(f, cam, S); act.append(r_[:5]); RA = []; act += TW.people(f, cam, S)
     for k, P_, ang, Pr, e in act:
-        o = B5.R(k, tuple(P_), 0, dict(Pr), e, h=H[k]); o['pose']['rig'].pop('yaw'); o['pose']['rig']['ang'] = round(ang / 2) * 2 % 360; o['h'] = H[k] * B5.CROP / B5.CHAR_PX; o['P'] = (P_[0], P_[1], P_[2] - .07 * B5.D_OUT / B5.CHAR_PX * H[k]); o['rot'] = 0.0; RA.append(o)
-    B5._old_place(RA, tuple(cam))
+        o = B5.R(k, tuple(P_), 0, dict(Pr), e, h=T.H[k]); o['pose']['rig'].pop('yaw'); o['pose']['rig']['ang'] = round(ang / 2) * 2 % 360; o['h'] = T.H[k] * B5.CROP / B5.CHAR_PX; o['P'] = (P_[0], P_[1], P_[2] - .07 * B5.D_OUT / B5.CHAR_PX * T.H[k]); o['rot'] = 0.0; RA.append(o)
+    B5._old_place(RA, tuple(cam)); TW.apply(f, cam, S)
     # roller: on the ground, on the way up, then like a flag pole beside him
     P_, ang = q[1], q[2]
     if q[5]: tip, top = q[5]
@@ -185,6 +193,8 @@ def apply(sc, S, f):
         w = E_(f, 62, 72); hx = lerp(.62, .78, E_(f, W1 - 4, W1 + 8)); hy = lerp(1.28, 1.22, E_(f, W1 - 4, W1 + 8)); hp = off_card(P_, DQ, cam, hx, hy + q[3].get('air', 0) - q[3].get('hip_dy', 0) * .5, .09); sway = .03 * math.sin(f * .35); a = hp + V((.22 + sway, 0, .95)); b = hp + V((-.05, 0, -.72))
         tip, top = (tip.lerp(a, w), top.lerp(b, w)) if q[5] else (a, b)
     d = top - tip; pl = G['pole']; rot_to(pl, d); st = .12 / d.length; pl.location = tip + d * st; pl.scale = (1, 1, d.length * (1 - st) + (.05 if f < 60 else 0)); G['roll'].location = tip; up = E_(f, 56, 72); G['roll'].rotation_euler = (math.pi * up, 0, 0)
+    for i, o in enumerate(G['drops']):                                                 # wet paint flicks off the roller
+        q = random.Random(i); t0 = q.uniform(-4, 46); t = ((f - t0) % 100) / 30; b = V((1.60 + q.uniform(-.2, .2), pry(max(0, min(50, t0))), .10)); pz = b + V((q.uniform(-.9, .9), q.uniform(-1.5, .1), q.uniform(1.6, 3.0))) * t - V((0, 0, 4.9 * t * t)); o.location = pz if S == 'A' and f < 80 and pz.z > .02 else hide
     yb = min(pry(i) for i in range(0, min(f, 50) + 1)); y0, y1 = G['yy']; lo = y0 if f >= 50 else min(yb, y1 - .01); m = G['lastY'].data; u = m.uv_layers[0]
     for i in (0, 1): m.vertices[i].co.y = lo; u.data[i].uv[1] = (lo - W.Y0) / W.PL
     m.update()
