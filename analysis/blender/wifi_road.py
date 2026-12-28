@@ -23,7 +23,7 @@ def paint_png():
             g = im.resize((int(w_), int(h_)), Image.LANCZOS).rotate(rs.uniform(-2.2, 2.2), expand=True, resample=Image.BICUBIC); cx = X(-hw + (pos[q] + pos[q + 1]) / 2); g = np.array(g); yy = Y((y0 + y1) / 2 + rs.uniform(-.05, .05)) - g.shape[0] // 2; xx = cx - g.shape[1] // 2; xx = max(0, min(W - g.shape[1], xx)); a[yy:yy + g.shape[0], xx:xx + g.shape[1]] = np.maximum(a[yy:yy + g.shape[0], xx:xx + g.shape[1]], g)
     n = cv2.resize(rs.rand(H // 9, W // 9).astype(np.float32), (W, H), interpolation=cv2.INTER_CUBIC); n2 = cv2.resize(rs.rand(H // 40, W // 3).astype(np.float32), (W, H)); e = cv2.GaussianBlur(a, (0, 0), 3).astype(np.float32) / 255; al = np.clip((e + (n - 0.5) * 0.34 - 0.40) * 7, 0, 1) * np.clip(0.80 + 0.45 * n2, 0, 1)
     for _ in range(26): x_, y_ = rs.randint(0, W), rs.randint(0, H); cv2.circle(al, (int(x_), int(y_)), int(rs.randint(2, 7)), 1.0, -1, cv2.LINE_AA)                        # drips
-    p = os.path.join(T.OUT, 'wifipaint.png'); im = np.zeros((H, W, 4), np.uint8); im[..., :3] = (22, 12, 216); im[..., 3] = (np.clip(al, 0, 1) * 255).astype(np.uint8); cv2.imwrite(p, im); return p
+    p = os.path.join(T.OUT, 'wifipaint.png'); im = np.zeros((H, W, 4), np.uint8); im[..., :3] = (22, 12, 216); im[..., 3] = (np.clip(al, 0, 1) * 255).astype(np.uint8); q = p[:-4] + '_%d.png' % os.getpid(); cv2.imwrite(q, im); os.replace(q, p); return p  # atomic: two renders can start together
 
 
 def bend(y):

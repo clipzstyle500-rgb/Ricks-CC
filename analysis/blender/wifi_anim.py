@@ -139,7 +139,7 @@ CT = (178, 198, 219); HT0, HT1, HX = 180, 236, -.30                             
 
 
 # ------------------------------------------------------------------ acting: rich man
-RP0, RP1, RP2 = V((-2.04, 1.10, .035)), V((-2.78, 2.62, .035)), V((-2.80, 3.02, .035)); TH = 326; HIT = 350; DROP = 361
+RP0, RP1, RP2 = V((-2.04, 1.10, .035)), V((-2.78, 2.62, .035)), V((-2.80, 3.02, .035)); TH = 326; TL = TH + 3; HIT = 350; DROP = 361
 def cone_hand(k, Pr, ang, tx, ty): return T.reach(k, Pr, ang, 1, tx, ty, .10, .10)
 def rich(f, cam, S):
     k = KR; Pr = dict(RR.idle(f / 40)); P_ = RP0.copy(); ang = 30; e = 'smug'; cone = None; D = DR; Pr['breathe'] = 0
@@ -207,18 +207,18 @@ def apply(sc, S, f):
     if not hc.hide_render:
         t = seg(f, HT0, HT1); hz = lambda P: P[2] + (RS.S[KQ]['legs_k'] - T.heady(KQ) - G['hat']['cy']) * DQ; a = QP1 + V((-.05, -.06, hz(QP1))); b = QP1 + V((HX - .02, -.06, hz(QP1) + .10)); p = a.lerp(b, t); p.z += 4 * t * (1 - t) * .95; p.x += .55 * math.sin(math.pi * t) * math.cos(3 * t); ro = 360 * 2 * ease(t) + 14 * math.sin(f * .5) * (1 - t); dd = cam - p; hc.location = p; hc.scale = (G['hat']['w'] * DQ, 1, G['hat']['h'] * DQ); hc.rotation_euler = (0, math.radians(ro), math.atan2(dd.y, dd.x) + math.pi / 2)
     # ice cream
-    cn = G['cone']; h = r_[5]; fly = S == 'B' and f >= TH; cone_top = None
+    cn = G['cone']; h = r_[5]; fly = S == 'B' and f >= TL; cone_top = None
     if h:
         L = math.radians(r_[3].get('lean_side', 0)); hp = off_card(r_[1], DR, cam, h[0], h[1], .09); tl = .10 if S == 'A' else .28; dv = V((tl + math.sin(L) * .5, 0, 1)).normalized(); cn.location = hp + dv * .05; rot_to(cn, dv); cone_top = hp + dv * .22
-        if S == 'B' and f == TH - 1: G['p0'] = cone_top.copy()
     elif S == 'B':
         c0 = off_card(rich(DROP - 1, camera('B', DROP - 1)[0], 'B')[1], DR, camera('B', DROP - 1)[0], .82, 1.30, .09) + V((.02, 0, .05)); tt = (f - DROP) / 30; z = c0.z - 4.9 * tt * tt; ld = .10; b2 = max(0, .16 * math.sin(math.pi * seg(f, DROP + 14, DROP + 22))); cn.location = (c0.x + .25 * min(tt, .75), c0.y - .10 * min(tt, .75), max(z, ld + b2)); q = E_(f, DROP, DROP + 15); rot_to(cn, V((math.sin(1.55 * q), .2 * q, math.cos(1.55 * q))))
     else: cn.location = hide
-    if S == 'B' and f >= TH and 'p0t' not in G: cm = camera('B', TH - 1)[0]; rr = rich(TH - 1, cm, 'B'); G['p0t'] = off_card(rr[1], DR, cm, rr[5][0], rr[5][1], .09) + V((.06, 0, .22))
-    sA, sB = G['sc']; sp = G['splat']; t = seg(f, TH, HIT)
+    if fly and 'p0t' not in G:                                                        # the scoops leave from the cone at the top of the swing, never from below it
+        cm = camera('B', TL - 1)[0]; rr = rich(TL - 1, cm, 'B'); dv = V((.28 + math.sin(math.radians(rr[3].get('lean_side', 0))) * .5, 0, 1)).normalized(); G['p0t'] = off_card(rr[1], DR, cm, rr[5][0], rr[5][1], .09) + dv * .22 + V((.015, 0, .105))
+    sA, sB = G['sc']; sp = G['splat']; t = seg(f, TL - 1, HIT)
     if not fly: sA.location = cone_top + V((0, 0, .04)); sB.location = cone_top + V((.03, -.01, .17)); sA.scale = sB.scale = (1, 1, 1)
     elif S == 'B' and f < HIT:
-        p = G['p0t'].lerp(G['bon'], t); p.z += 4 * t * (1 - t) * 1.15; w = V((math.cos(9 * t), 0, math.sin(9 * t))) * .11; sA.location = p + w; sB.location = p - w; sA.scale = sB.scale = (1, 1, 1 + .12 * math.sin(18 * t))
+        p = G['p0t'].lerp(G['bon'], t); p.z += 4 * t * (1 - t) * 1.15; wa = 9 * t - math.pi / 2; w = V((math.cos(wa), 0, math.sin(wa))) * lerp(.065, .11, min(1, t * 6)); sA.location = p + w; sB.location = p - w; sA.scale = sB.scale = (1, 1, 1 + .12 * math.sin(18 * t))
     else: sA.location = sB.location = hide
     wipe = E_(f, 379, 398) if S == 'B' else 0; on = S == 'B' and f >= HIT and wipe < .97; s = E_(f, HIT - 1, HIT + 3) + .18 * math.exp(-(f - HIT) / 4) * math.cos((f - HIT) * .9) if on else 0
     sp.location = G['bon'] + V((0, 0, 0)) if on else hide; rot_to(sp, G['bn']); sp.scale = (max(.01, s * (1 - .75 * wipe)), max(.01, s * (1 - .65 * wipe)), max(.01, s * (1 - .8 * wipe)))
