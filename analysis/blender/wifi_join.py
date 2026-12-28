@@ -10,7 +10,7 @@ PK = [(9, 'wifi/roller', .55, .25, .30, 1.7), (24, 'wifi/roller', .55, .22, .35,
       (178, 'wifi/pass_sport', 1.0, .85, .65, None), (198, 'wifi/pass_old', .9, .55, .45, None), (219, 'wifi/pass_old', .8, .55, .45, None), (183, 'wifi/hat_flap', .75, .10, 1.7, None), (237, 'garden/hat_land', .6, 0, .4, None),
       (350, 'wifi/splat', 1.1, 0, .7, None), (376, 'wifi/cone_drop', .7, .03, .4, None), (412, 'garden/dust_hands', .0, 0, .1, None)]
 # frame where the sound starts, sound, gain, start inside the sound, length
-ST = [(250, 'wifi/rich_laugh', .70, .25, 2.45), (326, 'swing', .50, 0, .25), (331, 'gasp', .40, 0, .6), (334, 'wifi/steps', .55, .15, .55), (379, 'wifi/cloth', .55, 1.35, .75)] + [(f, 'step', .28, 0, .22) for f in (75, 84, 93, 102, 111, 120, 129, 138)] + [(190, 'wifi/steps', .35, .15, .9)]
+ST = [(250, 'wifi/rich_laugh', .70, .25, 2.45), (326, 'swing', .50, 0, .25), (331, 'gasp', .40, 0, .6), (334, 'wifi/steps', .55, .15, .55), (379, 'wifi/cloth', .55, 1.35, .75), (14, 'wifi/paint_drops', .32, .27, .5), (32, 'wifi/paint_drops', .24, .27, .4), (164, 'wifi/doves', .60, .33, 1.1), (180, 'wifi/crowd_whoa', .42, .1, 1.4)] + [(f, 'step', .28, 0, .22) for f in (75, 84, 93, 102, 111, 120, 129, 138)] + [(190, 'wifi/steps', .35, .15, .9)]
 SR = 48000
 def snd(nm, _c={}):
     if nm not in _c:
