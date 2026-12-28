@@ -106,20 +106,20 @@ def porsche(x, y, head):
         for sl in o.material_slots:
             b = next((n for n in sl.material.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'), None); nm = sl.material.name.lower()
             if nm.startswith(('badge', 'w1mtl')) or (b and not b.inputs['Alpha'].links and b.inputs['Alpha'].default_value < 0.02): o.hide_render = True
-            if b and nm.startswith('paint11'): b.inputs['Base Color'].default_value = (0.72, 0.72, 0.70, 1); b.inputs['Roughness'].default_value = 0.18; b.inputs['Metallic'].default_value = 0.0
+            if b and nm.startswith(('paint11', 'secondary1', 'patterncolor1')): b.inputs['Base Color'].default_value = (0.72, 0.72, 0.70, 1); b.inputs['Roughness'].default_value = 0.18; b.inputs['Metallic'].default_value = 0.0
     root.matrix_world = M_; return root
 
 
 def hook(sc):
     BS.sky(sc, [(0.5, (0.46, 0.76, 0.93)), (0.55, (0.16, 0.56, 0.88)), (0.72, (0.022, 0.31, 0.76))], 1.0); sun(42, -40, 4.3, (1, 0.93, 0.80), 0.7)
     mesh('grass', [(-400, -30, -.03), (400, -30, -.03), (400, 500, -.03), (-400, 500, -.03)], [(0, 1, 2, 3)], BS.tex_mat('grs', 'noise', (0.075, 0.30, 0.008), (0.145, 0.43, 0.016), scale=0.5, bump=0.1))
-    asp = BS.tex_mat('asp', 'noise', (0.088, 0.085, 0.120), (0.128, 0.124, 0.168), scale=38, bump=0.35); snd_ = BS.tex_mat('verge', 'noise', (0.36, 0.22, 0.09), (0.55, 0.36, 0.17), scale=14, bump=0.4); wh = flat('rline', (0.80, 0.80, 0.77), 0.6)
+    asp = BS.tex_mat('asp', 'noise', (0.108, 0.090, 0.098), (0.155, 0.130, 0.140), scale=38, bump=0.35); snd_ = BS.tex_mat('verge', 'noise', (0.36, 0.22, 0.09), (0.55, 0.36, 0.17), scale=14, bump=0.4); wh = flat('rline', (0.80, 0.74, 0.66), 0.6)
     ribbon(-2.35, 2.35, 0.0, asp); ribbon(-3.3, 3.3, -0.012, snd_); side = [(1.5 + 0.9 * i, 13.6 + 0.011 * (0.9 * i) ** 2) for i in range(60)]
     path(side, -2.5, 2.5, -0.008, snd_); path(side, -1.75, 1.75, 0.003, asp); [path(side[2:], a, a + 0.12, 0.007, wh) for a in (-1.58, 1.46)]                 # side road to the right
     ribbon(-2.18, -2.05, 0.005, wh); ribbon(2.05, 2.18, 0.005, wh, -12.0, 11.7); ribbon(2.05, 2.18, 0.005, wh, 15.5); [ribbon(-0.07, 0.07, 0.005, wh, y, y + 1.5, 6) for y in [8.2 + 3.4 * k for k in range(30)]]
     path([(-2.3, 5.2), (-4.5, 6.6), (-7, 8.0)], -1.6, 1.6, -0.006, snd_)                       # sandy drive of the rich man's house
     dup(made(berry_), [(-3.55 - .42 * (k % 2) + R.uniform(-.05, .05), -3.4 + .30 * k, -.02, 50 * k, R.uniform(.95, 1.3)) for k in range(22)]); dup(made(sunf_), [(3.62 + .36 * (k % 3) + R.uniform(-.06, .06), 0.2 + .27 * k, -.02, R.uniform(-14, 14), R.uniform(.9, 1.25)) for k in range(24)])
-    dup(made(tuft_), [(sd * R.uniform(3.35, 6.5) + bend(y), y, -.03, R.uniform(0, 360), R.uniform(.9, 1.7)) for sd, y in [(R.choice((-1, 1)), R.uniform(-4, 26)) for _ in range(620)]]); fence(4.75, 1.5, 11.0); fence(-4.75, -3.5, 3.6)
+    dup(made(tuft_), [(sd * R.uniform(3.35, 6.5) + bend(y), y, -.03, R.uniform(0, 360), R.uniform(.9, 1.7)) for sd, y in [(R.choice((-1, 1)), R.uniform(-4, 26)) for _ in range(620)] if not (sd > 0 and 10.6 < y < 17.5) and not (sd < 0 and 3.6 < y < 10)]); fence(4.75, 1.5, 11.0); fence(-4.75, -3.5, 3.6)
     field('berryL', 'berry', [(-46, 34), (-9, 30), (-2.0, 44), (-7, 62), (-50, 66)], 0.0, 14, 1.5); field('flowR', 'flower', [(12, 33), (44, 34), (52, 60), (14, 62), (17.5, 46)], 0.0, -20, 1.6); field('berryR', 'berry', [(4, 70), (60, 66), (66, 96), (6, 98)], 0.0, 30, 2.0); field('flowL', 'flower', [(-60, 72), (-12, 70), (-14, 97), (-66, 98)], 0.0, -35, 2.0)
     field('flowM', 'flower', [(-40, 25), (-9.5, 22.5), (-4.5, 27), (-10, 29.5), (-42, 32)], 0.0, 8, 1.3); field('flowF', 'flower', [(-20, 47), (-1, 47.5), (3, 58), (-22, 60)], 0.004, 12, 1.6)
     town(2, 128, 34, 46); windmill(-19, 74, 1.15, 25); windmill(27, 84, 1.25, 55); windmill(-40, 90, 1.2, 8)
