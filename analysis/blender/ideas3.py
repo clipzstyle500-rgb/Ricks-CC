@@ -8,7 +8,7 @@ from garden_test import mesh, dup, paint, P, cottage, box, flat, reach, mixP, B4
 from night_soup import lathe, light, acard
 opt = lambda n, d: ARG[ARG.index(n) + 1] if n in ARG else d
 R = random.Random(5); S1 = (1, -1)
-E = RD.EXPR; E['hot'] = dict(eyes='half', brow=0.0, tilt=-0.4, mouth='tongue'); E['proud'] = dict(eyes='happy', brow=0.0, tilt=0.0, mouth='grin')
+E = RD.EXPR; E['hot'] = dict(E['pain'], eyes='half', tilt=-0.4, mouth='tongue'); E['proud'] = dict(eyes='happy', brow=0.0, tilt=0.0, mouth='grin')
 
 
 def sweep(name, pts, r, mat, K=24, ribs=0, rd=0.0, cap=True):
@@ -41,7 +41,9 @@ def shoot(sc, cam, tgt, lens, roll, focus, fstop, halo=None):
     B5._old_place(RA, tuple(cam)); cd = bpy.data.cameras.new('cam'); c = bpy.data.objects.new('cam', cd); bpy.context.collection.objects.link(c); sc.camera = c; cd.sensor_fit = 'VERTICAL'; cd.sensor_height = 36; cd.lens = lens; cd.clip_end = 900; c.location = cam
     c.rotation_euler = (tgt - cam).to_track_quat('-Z', 'Y').to_euler(); c.rotation_euler.rotate_axis('Z', math.radians(roll)); cd.dof.use_dof = True; cd.dof.focus_distance = focus; cd.dof.aperture_fstop = fstop
     r = sc.render; k = float(opt('--scale', 100)) / 100; r.resolution_x, r.resolution_y = int(1080 * k), int(1920 * k); r.engine = 'CYCLES'; y = sc.cycles; y.device = 'CPU'; y.samples = int(opt('--samples', 80)); y.use_denoising = True; y.max_bounces = 4; y.diffuse_bounces = 2; y.glossy_bounces = 3; y.transparent_max_bounces = 12; y.caustics_reflective = y.caustics_refractive = False; y.sample_clamp_indirect = 4.0
-    sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'; sc.view_settings.exposure = float(opt('--exp', 0)); r.filepath = OUTP; bpy.ops.render.render(write_still=True)
+    sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'; sc.view_settings.exposure = float(opt('--exp', 0)); r.filepath = OUTP
+    if '--box' in ARG: x0, y0, x1, y1 = [float(v) for v in opt('--box', '').split(',')]; r.use_border = True; r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = x0 / 1080, x1 / 1080, 1 - y1 / 1920, 1 - y0 / 1920
+    bpy.ops.render.render(write_still=True)
 def sun(el, az, e, col, ang=1.0):
     bpy.ops.object.light_add(type='SUN', rotation=(math.radians(90 - el), 0, math.radians(az))); o = bpy.context.object; o.data.energy = e; o.data.color = col; o.data.angle = math.radians(ang)
 
@@ -107,15 +109,15 @@ def sea(sc):
     WX, WY = 0.92, 1.95
     def wz(x, y):
         r = math.hypot(x - WX, y - WY); th = math.atan2(y - WY, x - WX); fn = -1.7 / (1 + (r / 0.80) ** 2.4); sp = 0.075 * math.sin(3 * th + 5.2 * math.log(r + 0.12)) * math.exp(-((r - 1.1) / 1.5) ** 2)
-        return fn + sp + 0.045 * math.sin(1.3 * x + 0.8 * y) * min(1, r / 3) + 0.03 * math.sin(2.9 * x - 2.2 * y + 1) * min(1, r / 3)
+        ed = max(0, min(1, (7.6 - y) / 3.5)) * max(0, min(1, (6.8 - x) / 2)) * max(0, min(1, (x + 5.8) / 2)); return ed * (fn + sp + 0.045 * math.sin(1.3 * x + 0.8 * y) * min(1, r / 3) + 0.03 * math.sin(2.9 * x - 2.2 * y + 1) * min(1, r / 3))
     m = bpy.data.materials.new('water'); m.use_nodes = True; nt = m.node_tree; bs = nt.nodes['Principled BSDF']; bs.inputs['Roughness'].default_value = 0.10; at = nt.nodes.new('ShaderNodeVertexColor'); at.layer_name = 'c'; nt.links.new(at.outputs['Color'], bs.inputs['Base Color'])
     no = nt.nodes.new('ShaderNodeTexNoise'); no.inputs['Scale'].default_value = 5.0; no.inputs['Detail'].default_value = 4; bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.22; geo = nt.nodes.new('ShaderNodeNewGeometry'); nt.links.new(geo.outputs['Position'], no.inputs['Vector']); nt.links.new(no.outputs[0], bp.inputs['Height']); nt.links.new(bp.outputs[0], bs.inputs['Normal'])
     def col(o):
         ca = o.data.color_attributes.new('c', 'FLOAT_COLOR', 'POINT')
         for i, v in enumerate(o.data.vertices):
-            x, y = v.co.x, v.co.y; r = math.hypot(x - WX, y - WY); th = math.atan2(y - WY, x - WX); w = math.sin(3 * th + 5.2 * math.log(r + 0.12) + 0.5 * math.sin(9 * th + 7 * r)); f = max(0, min(1, (w - 0.62) / 0.25)) * math.exp(-((r - 1.15) / 1.45) ** 2); d = math.exp(-(r / 0.55) ** 2)
+            x, y = v.co.x, v.co.y; r = math.hypot(x - WX, y - WY); th = math.atan2(y - WY, x - WX); w = math.sin(3 * th + 5.2 * math.log(r + 0.12) + 0.5 * math.sin(9 * th + 7 * r)); f = max(0, min(1, (w - 0.45) / 0.5)) * math.exp(-((r - 1.15) / 1.45) ** 2); d = math.exp(-(r / 0.55) ** 2)
             c = [a * (1 - f) + b * f for a, b in zip((0.015, 0.20, 0.27), (0.80, 0.90, 0.90))]; c = [a * (1 - 0.85 * d) for a in c]; ca.data[i].color = (*c, 1)
-    col(grid('s1', -6, 7, -5, 8, 360, 360, wz, m)); col(grid('s2', -160, 160, 8, 330, 90, 90, lambda x, y: 0.0, m)); [col(grid('s3', a, b, -5, 8, 30, 30, lambda x, y: 0.0, m)) for a, b in ((-60, -6), (7, 60))]
+    col(grid('s1', -6, 7, -5, 8, 620, 620, wz, m)); col(grid('s2', -160, 160, 8, 330, 90, 90, lambda x, y: 0.0, m)); [col(grid('s3', a, b, -5, 8, 30, 30, lambda x, y: 0.0, m)) for a, b in ((-60, -6), (7, 60))]
     ball((-26, 300, 13), 17, flat('sunb', (1.0, 0.62, 0.28), 1.0, emit=1.1))
     cm = flat('cl', (0.95, 0.62, 0.52), 1.0, emit=0.12)
     for x, y, z, s in ((-52, 210, 62, 8), (38, 230, 74, 10), (6, 260, 104, 8), (70, 240, 48, 9), (-85, 250, 88, 10)): cloud(x, y, z, s, cm)
@@ -185,6 +187,7 @@ def sweater(sc):
     [box((cx + s * (w / 4 + 0.36), cy, 0.44), (w / 2 - 0.60, 4.14, 0.46), rb) for s in S1]; a = math.atan2(rh, w / 2); L = math.hypot(w / 2, rh)                                  # ribbed hem and ribbed neck band under the roof
     for s in S1: o = box((cx + s * w / 4, y0 - 0.06 + 0.006 * s, h_ + rh / 2 - 0.24), (L, 0.10, 0.30), rb); o.rotation_euler.y = s * a
     for s in S1: o = box((cx + s * (w / 4 + 0.16), cy - 0.02 + 0.012 * s, h_ + rh / 2 + 0.14), (L + 0.62, 4.95, 0.24), sn); o.rotation_euler.y = s * a
+    box((cx, y0 - 0.48, h_ + rh - 0.02), (0.44, 0.08, 0.34), tr)
     ball((cx, cy - 0.02, h_ + rh + 0.10), 0.30, sn, (1.15, 8.35, 0.62), 24)
     for i in range(26): t = i / 25; s = -1 if t < 0.5 else 1; u = abs(t - 0.5) * 2; x = cx + s * u * (w / 2 + 0.42); z = h_ + rh * (1 - u * (1 + 0.42 / (w / 2))) - 0.02; l = R.uniform(0.10, 0.34); sweep('ic', [(x, y0 - 0.44, z), (x, y0 - 0.44, z - l)], lambda q: 0.032 * (1 - q) + 0.002, flat('ice', (0.62, 0.80, 0.92), 0.08), 10)
     for s in S1:                                                                                                                      # two sleeves hanging from the walls
@@ -198,14 +201,14 @@ def sweater(sc):
             for j in range(-5, 6): t = j * 0.105; rr = math.sqrt(max(0.05, 1 - t * t)) * r * 0.985; pts = [V((x, y, z)) + qt @ V((rr * math.cos(b), rr * math.sin(b), t * r)) for b in [k * 2 * math.pi / 48 for k in range(49)]]; sweep('w', pts, 0.036 * r / 0.5, m, 8, cap=False)
         return m
     ym = yarn(-1.42, 0.75, 0.52, (0.72, 0.09, 0.08)); yarn(-0.92, 1.45, 0.36, (0.12, 0.42, 0.35)); yarn(1.42, -0.75, 0.24, (0.88, 0.76, 0.54)); yarn(0.42, -1.75, 0.15, (0.12, 0.42, 0.35))
-    k = 'sw_granny'; hh = 1.62; gx, gy = -0.52, -0.30; D = hh / 2.69; T.DM[k] = D; B5.SPEC[k] = k; Pr = dict(RR.idle(.25)); Pr['lean_side'] = -3; ha, hb = (0.42, 1.12), (-0.26, 1.12); Pr['arms'] = {1: reach(k, Pr, 24, 1, ha[0], ha[1], 0.26, 0.16), -1: reach(k, Pr, 24, -1, hb[0], hb[1], 0.26, 0.16)}; add(k, hh, gx, gy, 0.03, 24, Pr, 'proud')
+    k = 'sw_granny'; hh = 1.62; gx, gy = -0.52, -0.30; D = hh / 2.69; T.DM[k] = D; B5.SPEC[k] = k; Pr = dict(RR.idle(.25)); Pr['lean_side'] = -3; ha, hb = (0.70, 1.16), (-0.54, 1.16); Pr['arms'] = {1: reach(k, Pr, 24, 1, ha[0], ha[1], 0.26, 0.16), -1: reach(k, Pr, 24, -1, hb[0], hb[1], 0.26, 0.16)}; add(k, hh, gx, gy, 0.03, 24, Pr, 'proud')
     pa, pb = [V((gx + q[0] * D, gy - 0.07, 0.03 + q[1] * D)) for q in (ha, hb)]; nd = flat('nd', (0.80, 0.56, 0.20), 0.3, metal=0.6)
-    for p, s in ((pa, 1), (pb, -1)): d = V((-s * 0.74, 0, 0.66)).normalized(); sweep('ndl', [p - d * 0.20, p + d * 0.46], 0.019, nd, 10); ball(p - d * 0.21, 0.042, ym, seg=16)
+    for p, s in ((pa, 1), (pb, -1)): d = V((-s * 0.86, 0, 0.50)).normalized(); sweep('ndl', [p - d * 0.13, p + d * 0.44], 0.019, nd, 10); ball(p - d * 0.14, 0.036, ym, seg=16)
     mid = (pa + pb) / 2; v, f = [], []; nX, nZ = 14, 18
     for j in range(nZ + 1):
-        for i in range(nX + 1): v.append((mid.x + (i / nX - 0.5) * 0.44, gy - 0.10 - 0.04 * math.sin(i * 0.9) * j / nZ, mid.z + 0.13 - 0.46 * j / nZ))
+        for i in range(nX + 1): v.append((mid.x + (i / nX - 0.5) * 0.44, gy - 0.10 - 0.04 * math.sin(i * 0.9) * j / nZ, mid.z + 0.19 - 0.46 * j / nZ))
     mesh('piece', v, [(j * (nX + 1) + i, j * (nX + 1) + i + 1, (j + 1) * (nX + 1) + i + 1, (j + 1) * (nX + 1) + i) for j in range(nZ) for i in range(nX)], knit('kp', RED, lambda i, j: (CR if (j // 3) % 2 else RED), 0.040), True)
-    sweep('ln', bez((mid.x - 0.22, gy - 0.10, mid.z - 0.30), (-0.86, gy - 0.05, -0.12), (-1.22, 0.24, 0.30), 40), 0.013, ym, 8)
+    sweep('ln', bez((mid.x - 0.22, gy - 0.10, mid.z - 0.25), (-0.86, gy - 0.05, -0.12), (-1.22, 0.24, 0.30), 40), 0.013, ym, 8)
     k = 'sw_cold'; Pr = dict(RR.idle(.25)); Pr['lean_side'] = 4; Pr['hip_dy'] = 0.05; Pr['arms'] = {1: [(0.30, 0.34, 0.24), (-0.20, 0.36, 0.42)], -1: [(-0.30, 0.30, 0.24), (0.18, 0.28, 0.44)]}; Pr['legs'] = {s: [(-s * 0.07, 0.48, 0.06), (s * 0.03, 0.95, 0)] for s in S1}; add(k, 1.90, 0.98, 0.10, 0.03, 330, Pr, 'scared')
     fw = flat('fc', (0.50, 0.36, 0.24), 0.8); 
     for i in range(-24, 25):
