@@ -225,4 +225,5 @@ def sweater(sc):
     shoot(sc, V((0.14, -4.80, 0.80)), V((0.08, 0, 1.98)), 27, -1.4, 4.6, 2.6)
 
 
-sc, M = BS.new_scene(); dict(desert=desert, sea=sea, sweater=sweater)[WHICH](sc)
+if __name__ == "__main__":
+    sc, M = BS.new_scene(); dict(desert=desert, sea=sea, sweater=sweater)[WHICH](sc)
