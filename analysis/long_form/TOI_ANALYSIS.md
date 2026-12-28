@@ -34,7 +34,7 @@ A good idea is one sentence, needs no culture or language, and a child gets it a
 - 0–5 words. Often one number (1000 KG, 300 km/h, +1$) or a "day 1 → 20 years later" split.
 - Titles: "What if you...", "In this city, it is forbidden to...", "Everyone thinks... but...". Always YOU.
 
-## 5. Script (measured on 25 scripts; details from the two biggest)
+## 5. Script (speed and "you" count from 28 scripts; sentence length and details from the two biggest)
 - **About 220 words per minute.** 3,300–6,200 words for 15–26 minutes.
 - Short sentences: median 8 words. Only 2–4 % are over 20 words.
 - "You / your" is about 8 of every 100 words. Present tense. The viewer IS the hero.
