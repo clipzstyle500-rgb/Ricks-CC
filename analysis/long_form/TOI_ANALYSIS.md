@@ -1,5 +1,5 @@
 # TOI (@toi-histoire): why it works, and the long-video formula
-Checked 2026-12-28 with free public data. All 39 videos: titles, views, dates, thumbnails (`toi_videos.csv`). 28 opening and ending texts read. 2 full scripts read (42M and 26M). Not seen: the moving picture itself (download blocked), watch time, money, traffic sources.
+Checked 2026-12-28 with free public data. All 39 videos: titles, views, dates, thumbnails (`toi_videos.csv`). 28 opening and ending texts read. the 6 biggest videos with a transcript read in full (42M, 26M, 13M, 12M, 11M, 10M). Not seen: the moving picture itself (download blocked), watch time, money, traffic sources.
 Tags: **(measured)**, **(read)** = from the script or picture, **(guess)**.
 
 ## 1. The channel (measured)
@@ -50,7 +50,7 @@ A good idea is one sentence, needs no culture or language, and a child gets it a
 | 0:29–6:08 | 2–31 | Age 6 months, 5, 6, 7, 8, 9, 10...: each age = one chore = one joke | Ladder: each step bigger |
 | 2:05 | 10 | "Each new subscriber adds 1 kg to the bucket" | Subscribe line inside the joke |
 | 6:08–9:35 | 31–48 | School, a rival, lifting a bus | The world sees it |
-| 10:08–11:17 | 51–57 | The broom is weighed: 250 kg. The cellar | **Big reveal in the middle** |
+| 10:08–11:17 | 51–57 | The broom is weighed: 250 kg. The cellar | Reveal (early here; usually 70–80 %, see section 8) |
 | 12:56–14:43 | 65–74 | Village contest, then the national race | New goal, so the story does not stop after the reveal |
 | 15:52 | 80 | Cable car in danger, 3 m before the finish line | Hard choice: win or help |
 | 17:22 | 87 | Two small pulls on the rope: Grandma | **Emotional peak: an early joke comes back** |
@@ -80,10 +80,54 @@ Replays are highest at the start and low after. That is normal and is not watch 
 | 10 | Ask | Like/subscribe as a joke inside the story |
 | 10–35 | Ladder | 5–7 small scenes, each bigger. Each one: problem → strange fix → calm reaction → joke. Plant one useful thing in each |
 | 35–50 | World reacts | Rival, school, police or crowd finds out |
-| 50–57 | Reveal | The secret comes out, and it opens a new goal |
-| 57–78 | Goal | Contest or trip. Things look won |
-| 78–90 | Crisis | The power fails or has a price. Choose: win or help someone. Use the planted things |
-| 90–97 | Heart | What the story was really about, in one quiet scene |
+| 50–65 | Pressure | The secret gets harder to keep, or the power starts to hurt someone |
+| 65–80 | Crisis starts | Someone he loves is in danger |
+| 75–85 | Reveal or price | The secret comes out, or the power fails. He must choose. Use the planted things |
+| 83–94 | Heart | What the story was really about, in one quiet scene |
 | 97–100 | Last joke | An early thing comes back and teases the next video. Hard stop |
 
 **Check before voice:** can a 10-year-old retell the idea in one sentence? A joke or a turn every 20–30 s? At least 5 planted things that come back? Median sentence about 8 words? Works in any language, with no word jokes?
+
+## 8. High viral check: the 6 biggest side by side
+Same reading for all six (28 Dec). Times are measured; the choice of beat is by eye.
+| Video | Views | Minutes | Danger starts | Secret out / power has a price | Heart moment | Last twist |
+|---|---|---|---|---|---|---|
+| Grandma | 42M | 20 | 80 % | 57 % | 88 % | 98 % |
+| Speed | 26M | 16 | 81 % | 70 % | 88 % | 97 % |
+| Languages | 13M | 15 | none (a TV contest, 84 %) | 77 % | 83 % | 95 % |
+| Mum | 12M | 21 | 86 % | 79 % | 94 % | 98 % |
+| Weak but strong | 11M | 22 | 64 % | 50 % (first limit) | 90 % | 99 % |
+| Mafia boss | 10M | 22 | 66 % | 76 % | 82 % | 96 % |
+
+**Correction:** the first version said the big reveal is in the middle. That is true only for Grandma. In most it comes at about 70–80 %.
+
+### In all 6
+1. The idea is said in the first sentence or two, and the first scene starts inside 15 seconds.
+2. A huge power inside a **tiny normal problem**: milk, homework, bus ticket, rubbish bag, mayonnaise.
+3. The hero is kind and never shows off. Other people find out by accident.
+4. One person who matters: Grandma, little sister, Mum, best friend.
+5. Early small things come back at the end (soup tray, bell code, apple juice, fridge handle, "sorry" line, "close the door please").
+6. Median sentence 7–8 words. The last line is a joke or a small twist.
+
+### In most
+- **The power is not enough, or using it costs something (5 of 6):** speed is locked; he chooses not to listen to a private message; he loses his secret to save a friend. Mum's video is mostly strength.
+- **Family has the same power (4 of 6), as the last twist:** Grandpa, Grandpa with the bread, Mum speaks all languages, Mum lifts 4 tonnes. This also opens the next video.
+- **Subscribe line inside the story (4 of 6):** "each subscriber joins your team". Speed asks a comment question; Languages asks nothing.
+- **A rival who becomes decent (4 of 6).**
+
+### Why Grandma beat Mum with almost the same idea (guess)
+- Grandma + strength is a bigger surprise than Mum + strength.
+- Clear mystery from second 23 (she times the baby). Mum's video tells the trick at once.
+- Two real twists at the end (the carp was Grandma; why she trained him). Mum's has one.
+- It came first, and is 4 days older.
+
+## 9. Score an idea before writing (0–2 points each, 14 = best)
+1. Can a child say it in one sentence?
+2. Is it impossible, but in a normal life?
+3. Can ONE picture show it with no words?
+4. Is the person a surprise (weak, old, small, shy)?
+5. Is there a secret or one strict rule?
+6. Is there someone he loves, who can be in danger?
+7. Can it become a family of 3+ videos, and work in any language?
+
+Write it only at 11 or more. Our own tool from the patterns above; not proven to predict views.
