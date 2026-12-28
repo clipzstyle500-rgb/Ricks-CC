@@ -140,4 +140,4 @@ def main():
     sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'; sc.view_settings.exposure = float(opt('--exp', 0)); r.filepath = os.path.abspath(ARG[0])
     if '--box' in ARG: x0, y0, x1, y1 = [float(v) for v in opt('--box', '').split(',')]; r.use_border = True; r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = x0 / 1080, x1 / 1080, 1 - y1 / 1920, 1 - y0 / 1920      # patch one area
     print('tower top %.2f crate %.2f' % (z, cz)); bpy.ops.render.render(write_still=True)
-main()
+if __name__ == "__main__": main()
