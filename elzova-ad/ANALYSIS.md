@@ -55,3 +55,19 @@ Add these only if they are true for Elzova and you can prove them:
 - How long a tube lasts, and use on eyebrows
 - Longer or fuller-looking lashes
 - Sale, free shipping, delivery time
+
+## Version 2
+
+| File | Length | Use |
+|---|---|---|
+| `elzova-ad-v2-offer.mp4` | 46.8 s | Buy 2 Get 1 Free, £21.50. Stop using it after 31 December 2026 |
+| `elzova-ad-v2-no-offer.mp4` | 39.2 s | Same ad with the offer section cut out, no end date |
+
+- Voice: Jessica (ElevenLabs), a brighter and faster female read. Music underneath, no sound effects.
+- Hook: "Short, sparse lashes?" and a moving mascara wand on the first frame, STOP lands at 0.84 s, the mascaras are crossed out and swept away by 2.4 s.
+- Motion: 19 longer scenes with a moving camera and motion blur, replacing 33 short looping ones.
+- Transitions: mascara-brush wipe, Elzova-tube wipe, circle reveal, zoom-throughs and quick pushes.
+- Ending: a phone types Elzova.store and taps Shop now, then the product with a large Elzova.store button.
+- Product pictures come only from the supplied product photo. No store images are used.
+
+Source: `source/scenes2.js`, `index2.html` and `r2.js` build version 2.
