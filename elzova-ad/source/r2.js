@@ -1,2 +1,0 @@
-const{chromium}=require('playwright'),fs=require('fs');(async()=>{const[,,dir,ev,a,b,st,n]=process.argv;const br=await chromium.launch(),p=await br.newPage();p.on('pageerror',e=>console.log('ERR',e.message));
-await p.goto('http://localhost:8123/index2.html');const D=await p.evaluate(e=>init(e),+ev),N=Math.min(+b,Math.round(D*30));for(let f=+a;f<N;f+=+st)fs.writeFileSync(`${dir}/${String(f).padStart(5,'0')}.jpg`,Buffer.from(await p.evaluate(([t,n])=>shot(t,n),[f/30,+n]),'base64'));console.log('ok',N);await br.close()})()
