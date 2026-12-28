@@ -1,0 +1,24 @@
+# Camera travel plan, shots 7-32
+
+User (2026-12-28): "next all shot need high travel Camara moment look like ricks clips".
+Every shot has one big, clear travel. Numbers from PLAYBOOK: speed up about 18 frames, slow down about 18 frames, push-in about 15 % per second, pull-out about 1.7 times faster (for reveals). The camera moves in every frame. No slide, no whip, no blur, never through a person.
+Shots inside one take are ONE unbroken camera path. Takes are joined by a short dissolve on a sentence start, with the new camera already moving.
+
+| Take | Shots | Seconds | One camera path (start > middle > end) |
+|---|---|---|---|
+| C | 7-9 | 15.1-19.6 | wheel height in front of the blue car, travels back with it > rises and arcs to the driver's window as his head pops out > climbs over the car roof and finds the yellow bus coming in behind |
+| D | 10-11 | 19.6-23.4 | close on faces and phones on the bus glass > pulls out past the second bus > goes up high over the whole queue, comes down on the angry rich man in the Porsche |
+| E | 12-13 | 23.4-26.4 | starts at the horn bolt, low > arcs round to his face as he blows > pulls out fast but smooth as the jet car arrives |
+| F | 14-15 | 26.4-31.8 | on the ground by the giant wheel as the truck lands > climbs up the ladder with him > half circle round him on the roof, looking up |
+| G | 16-17 | 31.8-35.5 | high over the street and queue > comes down to the painter with his lettuce > ends close on his watch |
+| H | 18-19 | 35.5-39.0 | foot on the pedal > drops out to the spinning wheel and smoke > travels back in front of the racing truck, up to his face |
+| I | 20-21 | 39.0-43.8 | close on his eye > goes past his shoulder and out over the door > drops down to the red words he reads |
+| J | 22-24 | 43.8-49.5 | down the giant wheel to the ground > ground level round the turtle > rises to show the tiny turtle and the big man together |
+| K | 25 | 49.5-52.5 | arc round the spinning plain red sign as the cars race past |
+| L | 26-27 | 52.5-56.3 | high glide along the slow queue > comes down to the phones, one after another, and the sad faces |
+| M | 28 | 56.3-58.6 | from the candle, arc through the room > ends close on the turtle in its tiny bed |
+| N | 29-30 | 58.6-63.8 | from the step where he waits, up and out to the empty street > comes back down and pushes in to his soft face |
+| O | 31-32 | 63.8-66.4 | ground level behind the turtle, under the fence > strawberry bite close > rises to his shocked face |
+
+Check before each full render: a small preview of the take. Measure camera speed (no still frame, no jump), nobody cut in half, no camera through a person or car.
+Shots 1-6 stay as approved.
