@@ -30,7 +30,9 @@ def parts():
         for z in (.90, .95, 1.0): box((x + s * .037, ym, z), (.012, L - .1, .012), flat('bys', (.62, .24, .01), .5))
         for yy, r in ((2.55, .47), (-3.12, .47)):                                      # wheels
             cyl((s * .93, yy, r), r, .30, bk, 40); cyl((s * 1.085, yy, r), r * .60, .012, gy, 32); cyl((s * 1.09, yy, r), r * .25, .05, bk, 20); [cyl((s * 1.10, yy + .19 * math.cos(a), r + .19 * math.sin(a)), .028, .02, bk, 10) for a in [k * math.pi / 4 for k in range(8)]]
-        a = [math.pi * k / 16 for k in range(17)]; v = [(x + s * .058, 2.55 + rr * math.cos(q), .47 + rr * math.sin(q)) for rr in (.50, .60) for q in a]; mesh('ar', v, [(i, i + 1, i + 18, i + 17) for i in range(16)], bk); mesh('aw', [(x + s * .054, 2.55 + .51 * math.cos(q), .47 + .51 * math.sin(q)) for q in a], [tuple(range(17))], bk); cyl((s * 1.165, 2.55, .47), .465, .02, bk, 40); cyl((s * 1.18, 2.55, .47), .28, .015, gy, 32); cyl((s * 1.19, 2.55, .47), .115, .03, bk, 20)
+        a = [math.pi * k / 16 for k in range(17)]; q0 = math.asin(.16 / .53); b_ = [q0 + (math.pi - 2 * q0) * k / 20 for k in range(21)]    # rear: thin black lip over a round wheel, only above the body edge
+        mesh('ar', [(x + s * d, 2.55 + rr * math.cos(q), .47 + rr * math.sin(q)) for d, rr in ((.050, .44), (.050, .545)) for q in b_], [(i, i + 1, i + 22, i + 21) for i in range(20)], bk)
+        cyl((s * 1.165, 2.55, .47), .465, .03, bk, 40); cyl((s * 1.185, 2.55, .47), .28, .015, gy, 32); cyl((s * 1.195, 2.55, .47), .115, .05, bk, 20); [cyl((s * 1.20, 2.55 + .19 * math.cos(t), .47 + .19 * math.sin(t)), .028, .02, bk, 10) for t in [k * math.pi / 4 for k in range(8)]]
         # front wing, lamp, mirror
         P_ = [(-3.12 + .66 * math.cos(q), .50 + .68 * math.sin(q)) for q in a]; v = [(s * .72, y, z) for y, z in P_] + [(s * 1.10, y, z) for y, z in P_] + [(s * 1.10, -3.12 + .55 * math.cos(q), .50 + .56 * math.sin(q)) for q in a]; mesh('wg', v, [(17 * j + i, 17 * j + i + 1, 17 * j + i + 18, 17 * j + i + 17) for j in range(2) for i in range(16)], ye, True)
         cyl((s * .80, -3.93, .98), .135, .06, gy, 28, 'Y'); cyl((s * .80, -3.965, .98), .11, .03, lg, 28, 'Y'); cyl((s * .80, -3.95, .76), .055, .05, orr, 20, 'Y')
@@ -44,7 +46,7 @@ def parts():
     for z in (.78, 1.12, 1.42): box((0, y + .055, z), (2 * HW + .12, .035, .062), bk)
     [cyl((sx * x, y + .06, 1.27), .08, .05, m, 24, 'Y') for sx in S1 for x, m in ((.95, red), (.72, red))]; [cyl((sx * x, y + .06, 2.47), .075, .05, m, 24, 'Y') for sx in S1 for x, m in ((.95, red), (.72, orr))]; bev(box((0, y + .12, .60), (2.3, .16, .20), bk))
     # front wall and windscreen
-    y = Y0_; box((0, y, 2.46), (2 * HW + .07, .10, .22), ye); [box((sx * 1.075, y, 1.60), (.17, .12, 1.96), ye) for sx in S1]; box((0, y, 1.18), (2 * HW + .05, .10, .60), ye); box((0, y - .01, 1.93), (.05, .05, .84), bk); box((0, y, 1.93), (2.0, .02, .84), gl)
+    y = Y0_; box((0, y, 2.46), (2 * HW + .07, .10, .22), ye); [box((sx * 1.075, y, 1.60), (.17, .12, 1.96), ye) for sx in S1]; box((0, y, 1.18), (2 * HW + .05, .10, .60), ye); box((0, y - .01, 1.93), (.05, .05, .84), bk)                         # open windscreen: glass made the driver a pale ghost
     [box((sx * .5, y - .02, z), (.98, .05, .035), bk) for sx in S1 for z in (1.51, 2.34)]; [sweep('wp', [(sx * .12, y - .05, 1.54), (sx * .62, y - .05, 1.80)], .011, bk, 5) for sx in S1]
     bev(box((0, y - .10, 2.62), (1.16, .20, .24), bk), .04); bev(box((0, y - .19, 2.62), (1.04, .05, .16), ye), .015); [cyl((sx * x, y - .10, 2.60), .085, .12, m, 24, 'Y') for sx in S1 for x, m in ((.95, red), (.74, orr))]
     # bonnet
