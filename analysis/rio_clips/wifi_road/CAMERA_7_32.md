@@ -6,7 +6,7 @@ Shots inside one take are ONE unbroken camera path. Takes are joined by a short 
 
 | Take | Shots | Seconds | One camera path (start > middle > end) |
 |---|---|---|---|
-| C | 7-9 | 15.1-19.6 | wheel height in front of the blue car, travels back with it > rises and arcs to the driver's window as his head pops out > climbs over the car roof and finds the yellow bus coming in behind |
+| C | 7-9 | 15.1-19.6 | wheel height in front of the blue car, travels back with it > rises and arcs to the driver's window as his head pops out > climbs over the car roof and finds the orange school bus coming in behind |
 | D | 10-11 | 19.6-23.4 | close on faces and phones on the bus glass > pulls out past the second bus > goes up high over the whole queue, comes down on the angry rich man in the Porsche |
 | E | 12-13 | 23.4-26.4 | starts at the horn bolt, low > arcs round to his face as he blows > pulls out fast but smooth as the jet car arrives |
 | F | 14-15 | 26.4-31.8 | on the ground by the giant wheel as the truck lands > climbs up the ladder with him > half circle round him on the roof, looking up |
