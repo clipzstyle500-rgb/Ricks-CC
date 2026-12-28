@@ -21,8 +21,8 @@ Voice: `rio_clips/voice/wifi_road_dialogue.mp3` (66.4 s). 30 fps. Every cut sits
 | 16 | 31.84-34.63 | 2.8 | And the painter? He just sits by the road with a basket of lettuce, | roadside | painter sits on a box with a basket of lettuce | calm | slow push | birds, leaf crunch |
 | 17 | 34.63-35.50 | 0.9 | checking his watch. | roadside | close on his watch (hands only, no numbers), he nods | small smile | close | ticking |
 | 18 | 35.50-37.68 | 2.2 | One morning, the rich man floors it. | monster truck, morning | foot stamps the pedal, wheels spin, smoke | angry grin | low at the wheel | tyres scream |
-| 19 | 37.68-38.18 | 0.5 | Faster. | monster truck | races at us, cheeks pushed back by the wind | teeth | travels in front of the truck | engine climbs |
-| 20 | 38.18-41.75 | 3.6 | FASTER! But he can't help it. He takes one little look at the password, | cab | one eye slides down to the road, head follows | side eye | close on the eye | small ding |
+| 19 | 37.68-38.96 | 1.3 | Faster. FASTER! | monster truck | races at us, cheeks pushed back by the wind | teeth | travels in front of the truck | engine climbs |
+| 20 | 38.96-41.75 | 2.8 | But he can't help it. He takes one little look at the password, | cab | one eye slides down to the road, head follows | side eye | close on the eye | small ding |
 | 21 | 41.75-43.79 | 2.0 | and he slows down just to read the end. | street | he brakes, leans out, reads with his finger: star, snail... | curious | over his shoulder, down | brakes, springs |
 | 22 | 43.79-45.79 | 2.0 | Right there, in front of his giant wheels, | giant wheel | wheel stops; something small moves in its shadow | - | down the wheel to the ground | creak |
 | 23 | 45.79-48.03 | 2.2 | a tiny old turtle is crossing the road. | road | tiny old turtle walks between the giant wheels | turtle: calm | ground level | tiny steps |
@@ -30,12 +30,11 @@ Voice: `rio_clips/voice/wifi_road_dialogue.mp3` (66.4 s). 30 fps. Every cut sits
 | 25 | 49.50-52.46 | 3.0 | You see, nobody slows down for a sign that says slow. | other street | flashback: a plain red round road sign spins as cars race past | sign has no words | side travel | cars, sign spin |
 | 26 | 52.46-54.70 | 2.2 | But everybody slows down for free wifi. | street | the whole queue creeps, everyone reads and smiles | happy | high, slow glide | soft engines |
 | 27 | 54.70-56.32 | 1.6 | And the password? It never worked. | phones | phones up in the air: one sad grey Wi-Fi sign on each | confused | across the phones | sad beep |
-| 28 | 56.32-57.91 | 1.6 | The painter doesn't even have wifi. | painter's room | only a table, a candle, lettuce and a turtle bed | calm | slow turn | clock |
-| 29 | 57.91-58.64 | 0.7 | He has a turtle. | painter's room | he pats the turtle | warm smile | close | soft pat |
-| 30 | 58.64-61.63 | 3.0 | Now the rich man stops every morning, all by himself. | street, summer | monster truck stops alone, he sits on the step and waits | patient | pull out | engine off, birds |
-| 31 | 61.63-63.83 | 2.2 | Real drivers slow down for turtles. | street, summer | HE SPEAKS: hand on his heart, turtle passes his shoe | soft, wet eyes | slow push | sniff |
-| 32 | 63.83-64.90 | 1.1 | And where is she going? | rich man's garden | turtle goes under the fence | - | follows at ground level | grass |
-| 33 | 64.90-66.40 | 1.5 | Straight to his strawberries. | rich man's garden | turtle bites his best strawberry; he sees it, hat drops | turtle happy / shock | low, then up to his face | big juicy bite, gasp |
+| 28 | 56.32-58.64 | 2.3 | The painter doesn't even have wifi. He has a turtle. | painter's room | only a table, a candle and lettuce; he lifts a cloth: a turtle in a tiny bed, he pats it | calm, then warm smile | slow turn, ends close | clock, cloth, soft pat |
+| 29 | 58.64-61.63 | 3.0 | Now the rich man stops every morning, all by himself. | street, summer | monster truck stops alone, he sits on the step and waits | patient | pull out | engine off, birds |
+| 30 | 61.63-63.83 | 2.2 | Real drivers slow down for turtles. | street, summer | HE SPEAKS: hand on his heart, turtle passes his shoe | soft, wet eyes | slow push | sniff |
+| 31 | 63.83-64.90 | 1.1 | And where is she going? | rich man's garden | turtle goes under the fence | - | follows at ground level | grass |
+| 32 | 64.90-66.40 | 1.5 | Straight to his strawberries. | rich man's garden | turtle bites his best strawberry; he sees it, hat drops | turtle happy / shock | low, then up to his face | big juicy bite, gasp |
 
 **Rules:** no letters or numbers on screen; travels eased and slow; whole bodies in frame; faces white; one real sound for every action; mouths move only for the person who speaks (rich man, driver), the narrator is never on screen.
 **First test:** shots 1-6 (0 to 15.1 s).
