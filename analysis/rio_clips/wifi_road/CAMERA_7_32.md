@@ -23,4 +23,4 @@ Shots inside one take are ONE unbroken camera path. Takes are joined by a short 
 Check before each full render: a small preview of the take. Measure camera speed (no still frame, no jump), nobody cut in half, no camera through a person or car.
 Shots 1-6 stay as approved.
 
-**Built 2026-12-28:** shots 16-19 (takes H and I in `blender/wifi_anim4.py`): painter tosses lettuce and checks his watch; rich man floors the monster truck and shakes his fist. Joined in `video/wifi_test_39s.mp4`, waiting for the user.
+**Built 2026-12-28:** shots 16-19 (takes H and I in `blender/wifi_anim4.py`): painter tosses lettuce and checks his watch; rich man floors the monster truck and shakes his fist. Joined in `video/wifi_test_39s.mp4`, approved by the user ("Good").
