@@ -46,7 +46,7 @@ def streetcars():
     cen = lambda o: sum((o.matrix_world @ V(c) for c in o.bound_box), V()) / 8; out = []
     for nm in ('Sport body', 'Sedan Body', 'Wagon Body'):
         body = [o for o in ms if o.name.startswith(nm)]; c = cen(next(o for o in body if '_Body' in o.name or 'Body_' in o.name[len(nm):])); wh = [o for o in ms if o.name.startswith('Wheel') and (cen(o) - c).length < 2.4]; a = math.atan2(c.y, c.x)
-        M_ = Matrix.Rotation(-math.pi / 2 - a, 4, 'Z') @ Matrix.Translation((-c.x, -c.y, 0)); cp = []
+        M_ = Matrix.Rotation(math.pi / 2 - a, 4, 'Z') @ Matrix.Translation((-c.x, -c.y, 0)); cp = []
         for o in body + wh: q = bpy.data.objects.new('sc', o.data); bpy.context.collection.objects.link(q); q.matrix_world = M_ @ o.matrix_world; cp.append(q)
         bpy.context.view_layer.update(); print('CAR', nm, len(body), len(wh)); out.append(group(nm, cp))
     for m in {s.material for g in out for o in g.children for s in o.material_slots if s.material and s.material.name.startswith('Body')}:
@@ -136,7 +136,11 @@ def cone_hand(k, Pr, ang, tx, ty): return T.reach(k, Pr, ang, 1, tx, ty, .10, .1
 def rich(f, cam, S):
     k = KR; Pr = dict(RR.idle(f / 40)); P_ = RP0.copy(); ang = 30; e = 'smug'; cone = None; D = DR; Pr['breathe'] = 0
     if S == 'A':                                                                      # enjoys his ice cream and watches: lick every 40 frames
-        q = (f % 40); l = E_(q, 6, 14) * (1 - E_(q, 22, 30)); b = math.sin(f * .13); Pr['lean_side'] = 2.5 * b - 3 * l; Pr['hip_dy'] = .02 + .02 * b; h = (lerp(.80, .36, l), lerp(1.55, 1.52, l)); Pr['arms'] = {1: cone_hand(k, Pr, ang, *h), -1: [(-.36, .24, -.02), (-.22, .50, .06)]}; Pr['over'] = (1,); e = 'lick' if 12 < q < 24 else 'lookR'; return k, P_, ang, Pr, e, h
+        q = (f % 40); l = E_(q, 6, 14) * (1 - E_(q, 22, 30)); b = math.sin(f * .13); Pr['lean_side'] = 2.5 * b - 3 * l; Pr['hip_dy'] = .02 + .02 * b; h = (lerp(.80, .36, l), lerp(1.55, 1.52, l)); Pr['arms'] = {1: cone_hand(k, Pr, ang, *h), -1: [(-.36, .24, -.02), (-.22, .50, .06)]}; Pr['over'] = (1,); e = 'lick' if 12 < q < 24 and f < 80 else 'lookR'
+        if f >= 80:                                                                   # strolls out of the picture, so the frame edge never cuts him in half
+            w = E_(f, 82, 88); ang = lerp(30, -60, E_(f, 80, 87)); p = ((f - 82) % 14) / 14; Pr['legs'] = RR.walk(p)['legs'] if w > .3 else Pr.get('legs', {}); Pr['lean_side'] = -4 * w + 2 * math.sin(2 * math.pi * p) * w; Pr['hip_dy'] = .03 - .04 * abs(math.sin(2 * math.pi * p)) * w; P_.x -= .062 * max(0, f - 84); e = 'smug'
+            Pr['arms'] = {1: cone_hand(k, Pr, ang, lerp(.80, .62, w), 1.5), -1: [(-.34, .30, .02), (-.36, .62, .10)]}; h = (lerp(.80, .62, w), 1.5)
+        return k, P_, ang, Pr, e, h
     if S == 'B':
         amp = .55 + .45 * E_(f, 262, 285); r = math.sin((f - 245) * 2 * math.pi / 13); r2 = abs(r); wind = E_(f, TH - 11, TH - 3) * (1 - E_(f, TH - 2, TH + 2)); fl = E_(f, TH - 2, TH + 2); sh = E_(f, HIT + 3, HIT + 7)
         Pr['lean_side'] = amp * (-5 + 11 * r) * (1 - fl) + 9 * wind; Pr['hip_dy'] = .03 + amp * .085 * r2 * (1 - fl) + .06 * wind; Pr['head_dy'] = -.055 * r2 * amp * (1 - fl); e = 'laughing'
