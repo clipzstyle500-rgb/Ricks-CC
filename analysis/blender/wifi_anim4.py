@@ -113,7 +113,7 @@ def props4(f, S):
         R_ = (cam - X['wat']).to_track_quat('Z', 'Y').to_matrix().to_4x4(); s = max(.01, X['won']) * 1.75; M = Matrix.Translation(X['wat']) @ R_ @ Matrix.Rotation(.10, 4, 'Z') @ Matrix.Scale(s, 4); tk = f // 8; wb.matrix_world = M; h1.matrix_world = M @ Matrix.Rotation(-tk * math.pi / 15 - .4, 4, 'Z'); h2.matrix_world = M @ Matrix.Rotation(1.1, 4, 'Z')
     else: wb.location = h1.location = h2.location = hide
     for o in G['horn'] + (G['wrench'], G['ladder'], G['jet'][0], G['turtle']): o.location = hide
-    for o in G['rings'] + X['phone'] + [e for e, _ in X['fly']]: o.location = hide
+    for o in G['rings'] + X['phone'] + X['phone2'] + [e for e, _ in X['fly']]: o.location = hide
     for o, *_ in G['dust']: o.location = hide
     for e, _ in G['jet'][1]: e.location = hide
     bd, op, ex = G['cab']; bd.hide_render = True; op.hide_render = False; b, w = G['truck']; M = G['MT']; sh = G['shk']; b.matrix_world = Matrix.Translation((0, 0, sh)) @ M; w.matrix_world = M
