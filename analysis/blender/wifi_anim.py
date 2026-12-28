@@ -3,7 +3,7 @@
 A  0-254   shots 1-3 one camera travel: painter finishes the last letter -> up along the words -> cars, hat
 B  245-452 shots 4-6 one camera travel: rich man laughs, points with his cone, the ice cream flies on his car, he wipes it off and speaks
 (A and B overlap 10 frames = one live dissolve)
-python wifi_anim.py --frames A0,B300 | --range A 0 255  [--scale 66.67] [--samples 12]  -> $GTFR/<A0000>.png"""
+python wifi_anim.py --frames A0,B300 | --range A 0 255  [--scale 66.67] [--samples 6]  -> $GTFR/<A0000>.png"""
 import os, sys, math, random, time, json
 A_ = sys.argv[1:]; OUT = os.environ.setdefault('GTFR', '/tmp/claude-0/s/543218172822/scratchpad/wifi'); os.makedirs(OUT, exist_ok=True); sys.argv = ['x', 'anim', os.path.join(OUT, 'x.png')]
 import wifi_road as W
@@ -93,7 +93,7 @@ def build():
         hit = sc.ray_cast(bpy.context.evaluated_depsgraph_get(), V((SPX, SPY, zz)), V((0, 0, -1)))
     print('BONNET', hit[0], [round(v_, 2) for v_ in hit[1]], hit[4] and hit[4].name); G['bon'] = hit[1].copy() + V((0, 0, .012)); G['bn'] = hit[2].copy(); [dup_now(*q_) for q_ in late]
     cd = bpy.data.cameras.new('cam'); c = G['cam'] = bpy.data.objects.new('cam', cd); bpy.context.collection.objects.link(c); sc.camera = c; cd.sensor_fit = 'VERTICAL'; cd.sensor_height = 36; cd.clip_end = 900
-    r = sc.render; k = float(opt('--scale', 66.6667)) / 100; r.resolution_x, r.resolution_y = int(round(1080 * k)), int(round(1920 * k)); r.engine = 'CYCLES'; y = sc.cycles; y.device = 'CPU'; y.samples = int(opt('--samples', 12)); y.use_denoising = True; y.denoising_quality = 'FAST'; y.max_bounces = 3; y.diffuse_bounces = 2; y.glossy_bounces = 2; y.transparent_max_bounces = 10; y.caustics_reflective = y.caustics_refractive = False; y.sample_clamp_indirect = 4.0; y.use_adaptive_sampling = True; y.adaptive_threshold = .05
+    r = sc.render; k = float(opt('--scale', 66.6667)) / 100; r.resolution_x, r.resolution_y = int(round(1080 * k)), int(round(1920 * k)); r.engine = 'CYCLES'; y = sc.cycles; y.device = 'CPU'; y.samples = int(opt('--samples', 6)); y.use_denoising = True; y.denoising_quality = 'FAST'; y.max_bounces = 2; y.diffuse_bounces = 1; y.glossy_bounces = 1; y.transparent_max_bounces = 10; y.caustics_reflective = y.caustics_refractive = False; y.sample_clamp_indirect = 4.0; y.use_adaptive_sampling = True; y.adaptive_threshold = .08
     r.use_persistent_data = True; sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'; return sc
 SPX, SPY = -2.22, 4.32
 
@@ -153,7 +153,7 @@ def rich(f, cam, S):
         hh = h or (.82, 1.30 - .05 * E_(f, DROP, DROP + 3)); Pr['arms'][1] = cone_hand(k, Pr, ang, *hh)
         if f >= 366:                                                                  # one step to the bonnet, wipes, chest out, fist
             st = seg(f, 368, 378); P_ = RP1.lerp(RP2, st * st * (3 - 2 * st)); w = E_(f, 370, 377) * (1 - E_(f, 398, 405)); u = math.sin((f - 378) * 2 * math.pi / 9) * (f >= 376); ang = lerp(44, 36, E_(f, 368, 376)); ang = lerp(ang, 14, E_(f, 398, 408)); s0 = G['bon'] + V((.10 * u, -.05, .10)); tx, ty = on_card(P_, D, cam, s0); lk = P_.x
-            bt = [E_(f, a, a + 4) * (1 - E_(f, a + 6, a + 13)) for a in (406, 420, 434)]; pump = max(bt); ch = E_(f, 403, 412); ss = math.sin(math.pi * seg(f, 368, 378)); Pr['lean_side'] = 6 * w + 2 * u * w - 4 * ch + 6 * pump + 1.2 * math.sin(f * .15); Pr['hip_dy'] = .03 + .04 * w + .05 * pump + .015 * math.sin(f * .2); Pr['head_dy'] = .02 * pump; Pr['air'] = 0
+            bt = [E_(f, a, a + 4) * (1 - E_(f, a + 6, a + 13)) for a in (408, 421, 432)]; pump = max(bt); ch = E_(f, 403, 412); ss = math.sin(math.pi * seg(f, 368, 378)); Pr['lean_side'] = 6 * w + 2 * u * w - 4 * ch + 6 * pump + 1.2 * math.sin(f * .15); Pr['hip_dy'] = .03 + .04 * w + .05 * pump + .015 * math.sin(f * .2); Pr['head_dy'] = .02 * pump; Pr['air'] = 0
             Pr['legs'] = {s: [(s * .08, .48 - .10 * ss * (s > 0) - .04 * pump, .05 + .12 * ss * (s > 0)), (s * .07, 1. - .10 * ss * (s > 0) - Pr['hip_dy'] / .76, .10 * ss * (s > 0))] for s in S1}
             a0 = Pr['arms'][1]; wa = T.reach(k, Pr, ang, 1, tx, ty, .08, .05); pat = T.reach(k, Pr, ang, 1, .88, .98, .08, .06); Pr['arms'][1] = mixP(E_(f, 398, 406), mixP(E_(f, 369, 376), a0, wa), pat)
             Pr['arms'][-1] = mixP(E_(f, 400, 408), mixP(E_(f, 368, 376), Pr['arms'][-1], [(-.38, .22, -.02), (-.22, .50, .06)]), [(-.48, .04, .14), (-.56, -.44 - .20 * pump, .24)])

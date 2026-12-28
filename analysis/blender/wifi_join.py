@@ -1,0 +1,52 @@
+#!/usr/bin/env python3
+"""Join the Wi-Fi road test (shots 1-6): one dissolve, untouched voice at one fixed gain + separate music and action sounds. After wifi_anim.py.
+python wifi_join.py [--draft]   frames from $GTFR"""
+import os, sys, re, subprocess, numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__)); A = os.path.dirname(HERE); sys.path.insert(0, os.path.join(A, 'scripts')); sys.path.insert(0, HERE)
+DR = '--draft' in sys.argv; SP = '/tmp/claude-0/s/543218172822/scratchpad'; FR = os.environ.get('GTFR', SP + '/wifi'); SCR = FR + '_join'; OUT = SCR if DR else os.path.join(A, 'rio_clips/wifi_road/video'); [os.makedirs(d, exist_ok=True) for d in (OUT, SCR + '/g')]
+N = 453; FC = [0, 63, 158, 250, 316, 379, 453]; NAMES = ['shot01_paint', 'shot02_words', 'shot03_cars', 'shot04_laugh', 'shot05_icecream', 'shot06_speaks']; X0, X1 = 245, 255
+# frame where the LOUDEST point must land, sound, gain, seconds before / after that point that are used
+PK = [(9, 'wifi/roller', .55, .25, .30, 1.7), (24, 'wifi/roller', .55, .22, .35, 1.7), (41, 'wifi/roller', .60, .25, .45, 1.7), (58, 'clang', .22, .0, .35, None),
+      (178, 'wifi/pass_sport', 1.0, .85, .65, None), (198, 'wifi/pass_old', .9, .55, .45, None), (219, 'wifi/pass_old', .8, .55, .45, None), (183, 'wifi/hat_flap', .75, .10, 1.7, None), (237, 'garden/hat_land', .6, 0, .4, None),
+      (350, 'wifi/splat', 1.1, 0, .7, None), (376, 'wifi/cone_drop', .7, .03, .4, None), (412, 'garden/dust_hands', .0, 0, .1, None)]
+# frame where the sound starts, sound, gain, start inside the sound, length
+ST = [(250, 'wifi/rich_laugh', .70, .25, 2.45), (326, 'swing', .50, 0, .25), (331, 'gasp', .40, 0, .6), (334, 'wifi/steps', .55, .15, .55), (379, 'wifi/cloth', .55, 1.35, .75)] + [(f, 'step', .28, 0, .22) for f in (75, 84, 93, 102, 111, 120, 129, 138)] + [(190, 'wifi/steps', .35, .15, .9)]
+SR = 48000
+def snd(nm, _c={}):
+    if nm not in _c:
+        import librosa; y, _ = librosa.load(os.path.join(A, 'rio_clips/sfx', nm + '.mp3'), sr=SR); _c[nm] = y / (np.abs(y).max() + 1e-9)
+    return _c[nm]
+def pic(f):
+    import cv2; cv2.setNumThreads(1); rd = lambda S: cv2.imread('%s/%s%04d.png' % (FR, S, f)).astype(np.float32) / 255
+    if f < X0: a = rd('A')
+    elif f >= X1: a = rd('B')
+    else: t = (f - X0 + 1) / (X1 - X0 + 1); t = t * t * (3 - 2 * t); a = rd('A') * (1 - t) + rd('B') * t
+    l = cv2.cvtColor(a, cv2.COLOR_BGR2LAB); l[..., 2] += np.interp(l[..., 0], [0, 10, 25, 42, 60, 78, 92, 100], [0, -4, -5, -2, 0.5, 2.5, 1.5, 0]).astype(np.float32); o = cv2.cvtColor(l, cv2.COLOR_LAB2BGR)
+    if not DR: o = cv2.resize(o, (1080, 1920), interpolation=cv2.INTER_LANCZOS4); b = cv2.GaussianBlur(o, (0, 0), 1.2); o = o + .35 * (o - b)
+    cv2.imwrite(SCR + '/g/%04d.png' % f, (np.clip(o, 0, 1) * 255 + .5).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 1])
+def loud(p): e = subprocess.run(['ffmpeg', '-nostdin', '-hide_banner', '-i', p, '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr; return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', e)[-1]), float(re.findall(r'Peak:\s+(-?[\d.]+) dBFS', e)[-1])
+def run(*a): subprocess.run(['ffmpeg', '-nostdin', '-y', '-loglevel', 'error', *map(str, a)], check=True)
+def sound():
+    import librosa, pilots_video as PV; from scipy.io import wavfile
+    n = int(N / 30 * SR); v, _ = librosa.load(os.path.join(A, 'rio_clips/voice/wifi_road_dialogue.mp3'), sr=SR); v = v[:n].copy(); k = int(.02 * SR); v[-k:] *= np.linspace(1, 0, k); vr = np.sqrt((v[np.abs(v) > .02] ** 2).mean()); fx = np.zeros(n)
+    def put(x, t, g):
+        x = x.copy(); k = min(len(x) // 3, int(.04 * SR)); x[-k:] *= np.linspace(1, 0, k); q = min(len(x) // 6, int(.01 * SR)); x[:q] *= np.linspace(0, 1, q); s = int(t * SR); x = x[max(0, -s):]; s = max(0, s); e = min(n, s + len(x)); fx[s:e] += x[:e - s] * g
+    for f, nm, g, b, a, near in PK:
+        x = snd(nm); w = x if near is None else x[int((near - .35) * SR):int((near + .35) * SR)]; o = 0 if near is None else int((near - .35) * SR); p = o + int(np.argmax(np.convolve(np.abs(w), np.ones(960), 'same'))); i = max(0, p - int(b * SR)); put(x[i:p + int(a * SR)], f / 30 - (p - i) / SR, g)
+    for f, nm, g, a, l in ST: x = snd(nm); put(x[int(a * SR):int((a + l) * SR)], f / 30, g)
+    fx *= vr * 2.6; bed = PV.music(N / 30 + 3); bed = np.pad(bed, (0, max(0, n - len(bed))))[:n]; bed *= vr * 10 ** (-20 / 20) / np.sqrt((bed ** 2).mean()); env = np.convolve(np.abs(fx), np.ones(4800) / 4800, 'same'); bed *= 1 - .6 * np.clip(env / (vr * .3), 0, 1)
+    talk_ = np.convolve(np.abs(v), np.ones(4800) / 4800, 'same') > vr * .2; m = v + bed + fx * np.where(talk_, .75, 1.0)
+    from scipy.ndimage import uniform_filter1d
+    m = v + bed + fx * uniform_filter1d(np.where(talk_, .72, 1.0), 4800); g = 1.0; p = SCR + '/mix.wav'
+    for _ in range(4): wavfile.write(p, SR, (np.clip(np.stack([m, m], 1) * g, -1, 1) * 32767).astype(np.int16)); L, pk = loud(p); g *= 10 ** ((-14 - L) / 20)
+    pkv = np.abs(m * g).max(); print('LUFS %.1f peak %.1f' % (L, pk), 'over', round(float(pkv), 2))
+    run('-i', p, '-af', 'alimiter=limit=0.89:attack=2:release=60:level=false', '-ar', SR, SCR + '/final.wav') if pkv <= 1 else (wavfile.write(p, SR, np.stack([m, m], 1).astype(np.float32) * float(g)), run('-i', p, '-af', 'alimiter=limit=0.89:attack=2:release=60:level=false', '-ar', SR, SCR + '/final.wav')); print('final', loud(SCR + '/final.wav'))
+def main():
+    sound()
+    if '--sound' not in sys.argv:
+        from concurrent.futures import ProcessPoolExecutor
+        with ProcessPoolExecutor(4) as ex: list(ex.map(pic, range(N), chunksize=8))
+    for i, nm in [(-1, 'wifi_test_15s')] + ([] if DR else list(enumerate(NAMES))):
+        a, b = (0, N) if i < 0 else (FC[i], FC[i + 1]); run('-framerate', 30, '-start_number', a, '-i', SCR + '/g/%04d.png', '-ss', a / 30, '-t', (b - a) / 30, '-i', SCR + '/final.wav', '-frames:v', b - a, '-c:v', 'libx264', '-crf', 17, '-preset', 'fast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', f'{OUT}/{nm}.mp4')
+    print('ok', OUT)
+if __name__ == '__main__': main()
