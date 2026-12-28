@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Join the Wi-Fi road test (shots 1-19): short dissolves, untouched voice at one fixed gain + separate music and action sounds. After wifi_anim.py.
-python wifi_join.py [--draft]   frames from $GTFR"""
+"""Join the Wi-Fi road test (shots 1-24): short dissolves, untouched voice at one fixed gain + separate music and action sounds. After wifi_anim.py.
+python wifi_join.py [--draft] [--sound] [--from FRAME = keep the finished pictures before it]   frames from $GTFR"""
 import os, sys, re, subprocess, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); A = os.path.dirname(HERE); sys.path.insert(0, os.path.join(A, 'scripts')); sys.path.insert(0, HERE)
 DR = '--draft' in sys.argv; SP = '/tmp/claude-0/s/543218172822/scratchpad'; FR = os.environ.get('GTFR', SP + '/wifi'); SCR = FR + '_join'; OUT = SCR if DR else os.path.join(A, 'rio_clips/wifi_road/video'); [os.makedirs(d, exist_ok=True) for d in (OUT, SCR + '/g')]
-N = 1172; FC = [0, 63, 158, 250, 316, 379, 453, 540, 564, 592, 642, 701, 761, 796, 887, 960, 1040, 1069, 1134, 1172]; NAMES = ['shot01_paint', 'shot02_words', 'shot03_cars', 'shot04_laugh', 'shot05_icecream', 'shot06_speaks', 'shot07_first_car', 'shot08_slows', 'shot09_bus', 'shot10_second_bus', 'shot11_race_car', 'shot12_horn', 'shot13_jet_car', 'shot14_monster_truck', 'shot15_on_the_roof', 'shot16_lettuce', 'shot17_watch', 'shot18_floors_it', 'shot19_faster']
-TK = [('A', 0, 0), ('B', 245, 255), ('C', 443, 453), ('D', 588, 598), ('E', 701, 711), ('F', 756, 766), ('G', 790, 800), ('H', 955, 965), ('I', 1064, 1074)]                       # take, dissolve start, dissolve end
+N = 1485; FC = [0, 63, 158, 250, 316, 379, 453, 540, 564, 592, 642, 701, 761, 796, 887, 960, 1040, 1069, 1134, 1172, 1252, 1314, 1374, 1441, 1485]; NAMES = ['shot01_paint', 'shot02_words', 'shot03_cars', 'shot04_laugh', 'shot05_icecream', 'shot06_speaks', 'shot07_first_car', 'shot08_slows', 'shot09_bus', 'shot10_second_bus', 'shot11_race_car', 'shot12_horn', 'shot13_jet_car', 'shot14_monster_truck', 'shot15_on_the_roof', 'shot16_lettuce', 'shot17_watch', 'shot18_floors_it', 'shot19_faster', 'shot20_peek', 'shot21_reads', 'shot22_giant_wheel', 'shot23_turtle', 'shot24_very_slowly']
+TK = [('A', 0, 0), ('B', 245, 255), ('C', 443, 453), ('D', 588, 598), ('E', 701, 711), ('F', 756, 766), ('G', 790, 800), ('H', 955, 965), ('I', 1064, 1074), ('J', 1172, 1182)]                       # take, dissolve start, dissolve end
 # frame where the LOUDEST point must land, sound, gain, seconds before / after that point that are used
 PK = [(9, 'wifi/roller', .55, .25, .30, 1.7), (24, 'wifi/roller', .55, .22, .35, 1.7), (41, 'wifi/roller', .60, .25, .45, 1.7), (58, 'clang', .22, .0, .35, None),
       (178, 'wifi/pass_sport', 1.0, .85, .65, None), (198, 'wifi/pass_old', .9, .55, .45, None), (219, 'wifi/pass_old', .8, .55, .45, None), (183, 'wifi/hat_flap', .75, .10, 1.7, None), (237, 'garden/hat_land', .6, 0, .4, None),
@@ -13,7 +13,7 @@ PK = [(9, 'wifi/roller', .55, .25, .30, 1.7), (24, 'wifi/roller', .55, .22, .35,
       (778, 'wifi/jet_car', .85, .72, .60, None), (812, 'wifi/truck_land', .62, .05, .7, None), (812, 'boom', .48, .05, .8, None),
       (1001, 'wifi/lettuce', .50, .05, .25, None), (1023, 'wifi/lettuce', .50, .05, .25, None), (1145, 'wifi/truck_land', .45, .05, .5, None)]
 # frame where the sound starts, sound, gain, start inside the sound, length
-ST = [(250, 'wifi/rich_laugh', .70, .25, 2.45), (326, 'swing', .50, 0, .25), (331, 'gasp', .40, 0, .6), (334, 'wifi/steps', .55, .15, .55), (379, 'wifi/cloth', .55, 1.35, .75), (14, 'wifi/paint_drops', .32, .27, .5), (32, 'wifi/paint_drops', .24, .27, .4), (164, 'wifi/doves', .60, .33, 1.1), (180, 'wifi/crowd_whoa', .42, .1, 1.4)] + [(f, 'step', .28, 0, .22) for f in (75, 84, 93, 102, 111, 120, 129, 138)] + [(190, 'wifi/steps', .35, .15, .9)] + [(491, 'wifi/cloth', .60, 1.35, .60), (594, 'wifi/bus_people', .34, .1, 1.7), (683, 'wifi/grumble', .55, .42, .60), (690, 'wifi/bus_people', .20, .4, .35)] + [(f, 'step', .30, 0, .22) for f in (664, 671, 679)] + [(1104, 'wifi/truck_floor', .85, .05, 2.25), (1042, 'wifi/watch', .45, 0, 1.0), (1147, 'car_rev', .45, .3, .9)] + [(f, 'step', .16, 0, .2) for f in ()] + [(703, 'wifi/ratchet', .45, 0, .28), (717, 'wifi/ratchet', .45, .82, .36), (740, 'wifi/big_horn', .95, 0, .60), (742, 'gasp', .30, 0, .5), (827, 'wifi/ladder', .55, .38, .5), (837, 'wifi/ladder', 7.0, .95, .95), (860, 'wifi/ladder', 6.5, .95, .60)] + [(f, 'step', .60, 0, .22) for f in (822, 828, 834, 879, 884)]
+ST = [(250, 'wifi/rich_laugh', .70, .25, 2.45), (326, 'swing', .50, 0, .25), (331, 'gasp', .40, 0, .6), (334, 'wifi/steps', .55, .15, .55), (379, 'wifi/cloth', .55, 1.35, .75), (14, 'wifi/paint_drops', .32, .27, .5), (32, 'wifi/paint_drops', .24, .27, .4), (164, 'wifi/doves', .60, .33, 1.1), (180, 'wifi/crowd_whoa', .42, .1, 1.4)] + [(f, 'step', .28, 0, .22) for f in (75, 84, 93, 102, 111, 120, 129, 138)] + [(190, 'wifi/steps', .35, .15, .9)] + [(491, 'wifi/cloth', .60, 1.35, .60), (594, 'wifi/bus_people', .34, .1, 1.7), (683, 'wifi/grumble', .55, .42, .60), (690, 'wifi/bus_people', .20, .4, .35)] + [(f, 'step', .30, 0, .22) for f in (664, 671, 679)] + [(1104, 'wifi/truck_floor', .85, .05, 2.25), (1042, 'wifi/watch', .45, 0, 1.0), (1147, 'car_rev', .45, .3, .9)] + [(1171, 'wifi/truck_floor', .42, .6, 1.35), (1210, 'wifi/truck_floor', .60, 1.75, 1.7), (1203, 'ding', .22, 0, .7), (1264, 'wifi/cloth', .50, 1.35, .6), (1284, 'wifi/truck_stop', .70, 0, 2.9), (1301, 'creak', .22, 0, .6), (1338, 'wifi/turtle_steps', .60, 0, 3.4), (1445, 'gasp', .28, 0, .5), (1462, 'wifi/turtle_steps', .60, .55, .75)] + [(703, 'wifi/ratchet', .45, 0, .28), (717, 'wifi/ratchet', .45, .82, .36), (740, 'wifi/big_horn', .95, 0, .60), (742, 'gasp', .30, 0, .5), (827, 'wifi/ladder', .55, .38, .5), (837, 'wifi/ladder', 7.0, .95, .95), (860, 'wifi/ladder', 6.5, .95, .60)] + [(f, 'step', .60, 0, .22) for f in (822, 828, 834, 879, 884)]
 SR = 48000
 def snd(nm, _c={}):
     if nm not in _c:
@@ -47,8 +47,8 @@ def main():
     sound()
     if '--sound' not in sys.argv:
         from concurrent.futures import ProcessPoolExecutor
-        with ProcessPoolExecutor(4) as ex: list(ex.map(pic, range(N), chunksize=8))
-    for i, nm in [(-1, 'wifi_test_39s')] + ([] if DR else list(enumerate(NAMES))):
-        a, b = (0, N) if i < 0 else (FC[i], FC[i + 1]); run('-framerate', 30, '-start_number', a, '-i', SCR + '/g/%04d.png', '-ss', a / 30, '-t', (b - a) / 30, '-i', SCR + '/final.wav', '-frames:v', b - a, '-c:v', 'libx264', '-crf', 17, '-preset', 'fast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', f'{OUT}/{nm}.mp4')
+        with ProcessPoolExecutor(4) as ex: list(ex.map(pic, range(int(sys.argv[sys.argv.index('--from') + 1]) if '--from' in sys.argv else 0, N), chunksize=8))
+    for i, nm in [(-1, 'wifi_test_49s')] + ([] if DR else list(enumerate(NAMES))):
+        a, b = (0, N) if i < 0 else (FC[i], FC[i + 1]); run('-framerate', 30, '-start_number', a, '-i', SCR + '/g/%04d.png', '-ss', a / 30, '-t', (b - a) / 30, '-i', SCR + '/final.wav', '-frames:v', b - a, '-c:v', 'libx264', '-crf', 20 if i < 0 else 17, '-preset', 'fast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', f'{OUT}/{nm}.mp4')
     print('ok', OUT)
 if __name__ == '__main__': main()
