@@ -37,7 +37,7 @@ def sound():
     for f, nm, g, b, a, near in PK:
         x = snd(nm); w = x if near is None else x[int((near - .35) * SR):int((near + .35) * SR)]; o = 0 if near is None else int((near - .35) * SR); p = o + int(np.argmax(np.convolve(np.abs(w), np.ones(960), 'same'))); i = max(0, p - int(b * SR)); put(x[i:p + int(a * SR)], f / 30 - (p - i) / SR, g)
     for f, nm, g, a, l in ST: x = snd(nm); put(x[int(a * SR):int((a + l) * SR)], f / 30, g)
-    fx *= vr * 2.6; bed = PV.music(N / 30 + 3); bed = np.pad(bed, (0, max(0, n - len(bed))))[:n]; bed *= vr * 10 ** (-20 / 20) / np.sqrt((bed ** 2).mean()); env = np.convolve(np.abs(fx), np.ones(4800) / 4800, 'same'); bed *= 1 - .6 * np.clip(env / (vr * .3), 0, 1)
+    fx *= vr * 2.6; bed = PV.music((N / 30 + 3) * SR / PV.SR); bed = np.pad(bed, (0, max(0, n - len(bed))))[:n]; bed *= vr * 10 ** (-20 / 20) / np.sqrt((bed ** 2).mean()); env = np.convolve(np.abs(fx), np.ones(4800) / 4800, 'same'); bed *= 1 - .6 * np.clip(env / (vr * .3), 0, 1)
     talk_ = np.convolve(np.abs(v), np.ones(4800) / 4800, 'same') > vr * .2; m = v + bed + fx * np.where(talk_, .75, 1.0)
     from scipy.ndimage import uniform_filter1d
     m = v + bed + fx * uniform_filter1d(np.where(talk_, .72, 1.0), 4800); g = 1.0; p = SCR + '/mix.wav'
