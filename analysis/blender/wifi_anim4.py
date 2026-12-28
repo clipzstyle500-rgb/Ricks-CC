@@ -74,7 +74,7 @@ def place_(ob, x, y, z, a, s):
 
 
 # ------------------------------------------------------------------ acting
-PP = V((2.92, 2.75, 0)); BSK = V((2.28, 2.34, 0)); GO = 1118; S0 = 41.0; VT = .45; FL = 1103                      # crate, basket; the truck leaves on GO
+PP = V((2.92, 2.75, 0)); BSK = V((2.45, 3.20, 0)); GO = 1118; S0 = 41.0; VT = .45; FL = 1103                      # crate, basket; the truck leaves on GO
 def toss(f):
     """Lettuce: two throws with the right hand (screen left), then it rests in the hand. -> height above the hand, squash of the arm"""
     for a in (984, 1006):
@@ -85,10 +85,11 @@ def toss(f):
 def painter4(f, cam):
     k = KQ; D = DQ; b = math.sin(f * .17); P_ = PP.copy(); Pr = dict(RR.idle(0), breathe=0); ang = 330; h, dip, t = toss(f); w = E_(f, 1035, 1044); nd = sum(math.sin(math.pi * seg(f, a, a + 7)) for a in (1053, 1061)); Pr['hip_dy'] = .50 + .012 * b; Pr['lean_side'] = 2.2 * b + 3 * dip - 4 * w; Pr['head_dy'] = -.018 * b + .045 * nd
     tp = max(0, math.sin(f * .45)); Pr['legs'] = {1: [(.25, .16, .10), (.27, .54, .10)], -1: [(-.22, .15 - .03 * tp, .10), (-.27, .54 - .05 * tp, .10)]}
-    hd = off_card(P_, D, cam, -.84, .98 - .10 * dip + .06 * (h > 0), .09); X['let'] = hd + V((0, 0, .02 + h)); X['spin'] = (t or 0) * 2 * math.pi
+    hd = off_card(P_, D, cam, -.84, .98 - .10 * dip + .06 * (h > 0), .09); out_ = (off_card(P_, D, cam, -1, 0) - off_card(P_, D, cam, 0, 0)).normalized(); X['let'] = hd + out_ * (.02 + .30 * h) + V((0, 0, .02 + h))                # flies a little outwards, never over his cheek
+    X['spin'] = (t or 0) * 2 * math.pi
     up = off_card(P_, D, cam, .66, 1.16 + .01 * b, .09); X['wat'] = off_card(P_, D, cam, .655, .985 + .01 * b, .13); X['won'] = E_(f, 1037, 1043)
     Pr['arms'] = {-1: T.reach(k, Pr, ang, -1, *on_card(P_, D, cam, hd), .14, .06), 1: mixP(w, [(.36, .22, .04), (.30, .46, .10)], T.reach(k, Pr, ang, 1, *on_card(P_, D, cam, up), .10, .06))}
-    e = 'happy' if f < 984 else ('lookL' if h or dip else 'happy') if f < 1031 else blink(f, 1034, 'happy', 'lookR') if f < 1052 else blink(f, 1052, 'lookR', 'smug') if f < 1066 else 'happy'; CROP[k] = -9; return k, P_, ang, Pr, e, None
+    e = 'happy' if f < 984 else ('lookL' if h or dip else 'smug') if f < 1031 else blink(f, 1034, 'smug', 'lookR') if f < 1052 else blink(f, 1052, 'lookR', 'smug'); CROP[k] = -9; return k, P_, ang, Pr, e, None
 def s_trk(f):
     u = f - GO; return S0 - VT * (0 if u <= 0 else u * u / 28 if u < 14 else u - 7)
 def lift(f):                                                                           # front wheels go up when he floors it, come down with a bounce
