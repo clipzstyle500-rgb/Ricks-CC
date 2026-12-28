@@ -1,0 +1,16 @@
+# Packages for analysis/tool/*.py and the measuring scripts in analysis/scripts/ (Python 3.12, CPU only).
+# Setup, from the repo folder:
+#   uv venv --python 3.12 analysis/tool/.venv
+#   uv pip install --python analysis/tool/.venv/bin/python -r analysis/tool/requirements.txt
+# Also needed: ffmpeg. The Whisper small.en model downloads on the first scorecard run.
+# The reverse-video skill has its own list: .claude/skills/reverse-video/scripts/requirements.txt
+numpy
+scipy
+pillow
+opencv-python-headless
+librosa
+faster-whisper
+scikit-image
+scikit-learn
+pandas
+matplotlib

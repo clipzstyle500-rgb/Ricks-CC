@@ -1,0 +1,47 @@
+{
+  "name": "ricksclips-style",
+  "sources": [{"file": "14 local Shorts (11 originals + 3 extras)", "views": "10M+ each (user)", "duration_s": [39.2, 66.9]}],
+  "format": {"aspect": "9:16", "resolution": "720x1280 source (render 1080x1920)", "fps": 30, "duration_s": [45, 67], "median_s": 59.6},
+  "script": {
+    "archetype": "story explainer: odd event -> escalating fixes -> named reason -> twist/callback",
+    "hook": {"first_word_s": 0.0, "words_first_3s": 11, "visual": "the odd thing, already moving", "text": "caption only", "promise": "why does this happen"},
+    "cta": {"type": "none"},
+    "language": {"wpm_talking": 223, "talking_pct": 98.7, "longest_pause_s": 0.54, "pauses_per_min": 3, "words_per_sentence": 15.1, "you_per_100": 1.5, "i_per_100": 0, "questions": 1},
+    "template": ["Hook: If you [ordinary action], [absurd result] happens.", "Setup: [Person] tries [fix]; it backfires.", "Escalate x2: bigger fix, worse result.", "Reveal: It's called [named effect]. [Mechanism].", "Payoff: twist that reuses the opening object."]
+  },
+  "pacing": {"scene_changes_per_min_hand": 26, "skill_cuts_per_min": 11.05, "skill_cuts_note": "skill misses camera travels and 3-4 frame dissolves", "cuts_on_word_start_pct": 83.75},
+  "shots": {
+    "compositions": [{"name": "full-frame 3D set with flat 2D characters", "share_pct": 100}],
+    "framing_pct": {"medium": 48, "close": 41, "wide": 10},
+    "head_width_of_frame": 0.40,
+    "camera": {"type": "virtual 3D camera, never locked", "main_move": "push/pull drift (14/14)", "push_rate_pct_s": 4.4}
+  },
+  "editing": {
+    "cut_types_pct_skill": {"jump": 15.5, "punch": 2.25},
+    "transitions": [{"type": "cross-dissolve then pull-back", "frames": 3, "then_move_frames": 10, "easing": "ease-out"}, {"type": "camera travel (push/pull/whip)", "frames": [10, 17]}]
+  },
+  "motion": {"elements": [{"name": "caption word", "trigger": "each spoken word", "in": {"type": "cut", "frames": 0}, "hold_s": 0.33, "out": {"type": "cut"}}]},
+  "type": {
+    "captions": {
+      "font_match": "rounded heavy sans, closest free match Nunito Black / Montserrat ExtraBold (match, not confirmed)",
+      "case": "as spoken (all caps 0.6%)", "cap_height_px_1080w": 59, "height_pct_of_frame": 4.3,
+      "y_centre_pct": 70.5, "x_centre_pct": 50, "words": 1, "hold_s": 0.33, "sync_vs_voice_s": -0.13,
+      "fill": "#FBFAF9", "stroke": "#0A0707 thick", "shadow": "soft drop", "highlight": null, "entrance": "cut on",
+      "enabled_for_milo": false, "enabled_note": "user rule: captions off until the user asks"
+    },
+    "titles": []
+  },
+  "colour": {"grade": {"brightness": 0.44, "saturation": 0.41, "warmth": 0.04}, "palette": "changes per video (no house palette)", "grounds": ["3D rendered sets"]},
+  "sound": {
+    "voice": {"lufs_mix": -14.1, "speakers": "one male narrator"},
+    "music": {"bed": "always", "heard_music_pct": 100, "under_voice_db": -20.65, "style": "tense suspense, dreamy second (CLAP)", "tempo_bpm": "varies 80-208", "on_beat": false, "drops": "occasional 1-2 s stop at a story turn"},
+    "sfx": {"named_per_video_median": 3, "kinds": ["video game coin", "notification chime", "bubble pop", "punch impact"], "rule": "sparse accents, not on every cut"}
+  },
+  "confidence": {
+    "measured": ["script.language", "pacing.cuts_on_word_start_pct", "type.captions (position, size, hold, sync, colours)", "sound.voice", "sound.music.under_voice_db", "colour.grade"],
+    "heard": ["sound.music.style", "sound.music.drops", "sound.sfx"],
+    "seen": ["type.captions.entrance", "editing.transitions[0]"],
+    "ours_hand_checked": ["pacing.scene_changes_per_min_hand", "shots.framing_pct", "shots.head_width_of_frame"],
+    "inferred": ["type.captions.font_match", "shots.camera.type", "script.archetype"]
+  }
+}

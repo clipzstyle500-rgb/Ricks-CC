@@ -1,0 +1,9 @@
+tile_id,character,video,head_D_px_at_200grid,torso_w_D,torso_h_below_head_D,legs_D,leg_gap_D,eye_gap_D,eye_down_D,limb_thick_D,hand_D,note
+2,sheriff,Instinct,205,0.97,0.93,0.95,,,,0.045,,walking; legs to ~+2.4
+22,chef,Storm Oil,240,0.71,0.92,0.54,0.23,0.30,0.53,0.04,,high angle shortens legs
+41,inmate tie,Pink Prison,240,0.58,0.92,>=0.50,0.27,0.31,0.53,0.042,0.125,legs cropped by frame
+47,guard,Pink Prison,240,0.81,0.95,>=0.9,,,,0.045,,walking
+78,police,Cashiers,240,0.75,0.75,>=0.8,,,0.50,0.045,,legs cropped
+61,coaster inventor,Roller Coasters,236,0.85,0.95,>=1.0,0.34,0.28,0.51,0.055,0.12,overalls
+48,inmate calm,Pink Prison,211,1.09,0.90,>=1.0,,,0.27,0.045,,no hat: face sits high
+17,captain,Storm Oil,225,0.93,1.09,,,,,,,back view

@@ -1,0 +1,93 @@
+video,shot,frame,mouth,eyes,brows,face_slide,tilt_deg,note
+Cashiers,4,0,small,open,flat,0.0,0,cross-dissolve in
+Cashiers,4,1,small,open,flat,0.0,0,cross-dissolve in
+Cashiers,4,2,small,open,flat,0.0,0,cross-dissolve in
+Cashiers,4,3,small,open,flat,0.0,0,cross-dissolve in
+Cashiers,4,4,line,open,flat,0.0,0,
+Cashiers,4,5,flat,open,flat,0.0,0,
+Cashiers,4,6,flat,open,flat,0.0,0,
+Cashiers,4,7,open,open,flat,0.0,0,
+Cashiers,4,8,big,open,flat,0.0,0,
+Cashiers,4,9,big,open,flat,0.0,0,
+Cashiers,4,10,big,open,flat,0.0,0,
+Cashiers,4,11,open,open,flat,0.0,0,
+Cashiers,4,12,open,open,flat,0.0,0,
+Cashiers,4,13,flat,open,flat,0.0,0,
+Cashiers,4,14,line,open,flat,0.0,0,
+Cashiers,4,15,teeth,open,flat,0.0,0,
+Cashiers,4,16,flat,open,flat,0.0,0,
+Cashiers,4,17,line,open,flat,0.0,0,
+Cashiers,4,18,line,open,flat,0.0,0,
+Cashiers,4,19,teeth,open,flat,0.0,0,
+Cashiers,4,20,big,open,flat,0.0,0,
+Cashiers,4,21,big,open,flat,0.0,0,
+Cashiers,4,22,open,open,flat,0.0,0,
+Cashiers,4,23,teeth,open,flat,0.0,0,
+Cashiers,4,24,flat,open,flat,0.0,0,
+Cashiers,4,25,flat,open,flat,0.0,0,
+Cashiers,4,26,flat,open,flat,0.0,0,
+Cashiers,4,27,line,open,flat,0.0,0,
+Cashiers,4,28,open,open,flat,0.0,0,
+Cashiers,4,29,big,open,flat,0.0,0,
+Cashiers,4,30,teeth,open,flat,0.0,0,
+Cashiers,4,31,flat,open,flat,0.0,0,
+Cashiers,4,32,flat,squint,flat,0.0,0,
+Cashiers,4,33,small,closed,flat,0.0,0,arm up + size pop
+Cashiers,4,34,line,closed,flat,0.0,0,arm up + size pop
+Cashiers,4,35,line,open,flat,0.0,0,
+Cashiers,4,36,flat,open,flat,0.0,0,
+Cashiers,4,37,teeth,open,flat,0.0,0,
+Cashiers,4,38,teeth,open,flat,0.0,0,
+Cashiers,4,39,teeth,open,flat,0.0,0,
+Cashiers,4,40,flat,open,flat,0.0,0,
+Cashiers,4,41,flat,open,flat,0.0,0,
+Cashiers,4,42,flat,open,flat,0.0,0,
+Cashiers,4,43,flat,open,flat,0.0,0,
+Cashiers,4,44,flat,open,flat,0.0,0,
+Cashiers,4,45,flat,open,flat,0.0,0,
+Cashiers,4,46,flat,open,flat,0.0,0,
+Cashiers,4,47,line,open,flat,0.0,0,
+Cashiers,4,48,line,open,flat,0.0,0,
+Cashiers,4,49,line,open,flat,0.0,0,
+Cashiers,4,50,line,open,flat,0.0,0,
+Cashiers,4,51,line,open,flat,0.0,0,
+Cashiers,4,52,teeth,open,flat,0.0,0,cross-dissolve out
+Cashiers,4,53,teeth,open,flat,0.0,0,cross-dissolve out
+Cashiers,4,54,teeth,open,flat,0.0,0,cross-dissolve out
+Cashiers,25,0,smirk,open,one_up,0.12,0,cross-dissolve in
+Cashiers,25,1,smirk,open,one_up,0.12,0,cross-dissolve in
+Cashiers,25,2,smirk,open,one_up,0.12,0,cross-dissolve in
+Cashiers,25,3,smirk,open,one_up,0.12,0,
+Cashiers,25,4,smirk,open,one_up,0.12,0,
+Cashiers,25,5,smirk,open,one_up,0.12,0,
+Cashiers,25,6,smirk,open,one_up,0.12,0,
+Cashiers,25,7,smirk,open,one_up,0.12,0,
+Cashiers,25,8,smirk,open,one_up,0.12,0,
+Cashiers,25,9,smirk,open,one_up,0.12,0,
+Cashiers,25,10,smirk,squint,flat,0.12,0,blink hides expression swap
+Cashiers,25,11,smirk,closed,flat,0.12,0,blink hides expression swap
+Cashiers,25,12,smirk,squint,flat,0.12,0,blink hides expression swap
+Cashiers,25,13,smile,open,one_up,0.1,0,
+Cashiers,25,14,smile,open,none,0.0,0,instant swap to happy
+Cashiers,25,15,smile,open,none,0.0,0,
+Cashiers,25,16,smile,open,none,0.0,0,
+Cashiers,25,17,smile,open,none,0.0,0,
+Cashiers,25,18,smile,open,none,0.0,0,
+Cashiers,25,19,smile,open,none,0.0,0,
+Cashiers,25,20,smile,open,none,0.0,0,
+Cashiers,25,21,smile,open,none,0.0,0,
+Cashiers,25,22,smile,open,none,0.0,0,
+Cashiers,25,23,smile,open,none,0.0,0,
+Cashiers,25,24,smile,open,none,0.0,0,
+Cashiers,25,25,smile,open,none,0.0,0,
+Cashiers,25,26,smirk,open,one_up,0.08,0,
+Cashiers,25,27,smirk,open,one_up,0.08,0,
+Cashiers,25,28,smirk,squint,flat,0.08,0,blink hides expression swap
+Cashiers,25,29,smirk,closed,flat,0.08,0,blink hides expression swap
+Cashiers,25,30,smirk,squint,flat,0.08,0,blink hides expression swap
+Cashiers,25,31,smirk,look_r,one_up,0.12,-12,1-frame tilted in-between (smear)
+Cashiers,25,32,small,look_r,one_up,0.14,0,"camera push + pan, held face"
+Cashiers,25,33,small,look_r,one_up,0.14,0,"camera push + pan, held face"
+Cashiers,25,34,small,look_r,one_up,0.14,0,"camera push + pan, held face"
+Cashiers,25,35,small,look_r,one_up,0.14,0,"camera push + pan, held face"
+Cashiers,25,36,small,look_r,one_up,0.14,0,"camera push + pan, held face"

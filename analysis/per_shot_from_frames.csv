@@ -1,0 +1,381 @@
+video,shot,start_s,dur_s,frames,cam_pan_x,cam_pan_y,cam_zoom_pct,cam_speed,L,contrast,sat,warmth,colourful,main_colours,subj_x,subj_y,detail,sharp,words
+Brain,1,0.0,0.53,16,-0.4,-51.1,-35.4,5.99,27.8,22.1,35.9,9.8,15.4,#2b231d #514743 #e5c8b2,0.48,0.52,7.7,861,If you fall
+Brain,2,0.53,3.37,101,-1.0,34.9,19.0,1.86,24.1,21.4,37.9,10.2,14.9,#201814 #6e584a #e7c9b3,0.49,0.47,8.6,1008,"fall asleep holding two steel balls, you might wake up a genius."
+Brain,3,3.9,6.8,204,-2.0,58.0,68.4,0.75,24.8,20.6,35.2,9.8,15.4,#271f1a #735b4d #e2c2ab,0.49,0.45,9.0,879,"You see, first, you put two metal plates on the floor, sit down right above them, and hold a steel ball in each hand. Then, just let"
+Brain,4,10.7,1.03,31,-1.5,3.0,0.7,0.28,24.5,24.0,53.4,10.6,22.6,#11090d #c49d6e #c5a073,0.49,0.5,9.3,263,let yourself drift off.
+Brain,5,11.73,0.7,21,0.1,3.4,0.5,0.39,12.2,18.2,48.9,6.3,12.0,#10080b #573928 #bc9c77,0.49,0.48,5.0,38,"Now, here's the"
+Brain,6,12.43,5.27,158,6.8,3.2,6.1,0.35,20.4,23.6,50.2,2.3,16.5,#140c0d #89654c #5e92b4,0.47,0.49,9.6,1398,"the weird part. The second you fall asleep, your hands go limp, balls smash into plates, and noise"
+Brain,7,17.7,0.9,27,7.0,29.5,13.7,1.79,24.5,24.4,43.4,3.5,17.6,#1a1412 #705c4c #6392b2,0.48,0.49,11.7,1838,noise jolts you awake.
+Brain,8,18.6,2.6,78,4.2,13.6,-4.0,1.46,29.6,23.6,41.9,12.3,16.5,#2f251e #4b4447 #e5c7b1,0.5,0.52,7.4,938,awake. Sounds like the worst nap ever. But Thomas
+Brain,9,21.2,2.8,84,-3.3,-6.5,-28.2,1.33,20.8,19.1,75.4,22.6,18.3,#251006 #613619 #e2b079,0.49,0.4,7.2,931,Thomas Edison was rumored to do it on purpose. That's because right before
+Brain,10,24.0,3.0,90,11.2,-43.7,74.8,4.95,27.8,18.8,56.6,-14.2,17.1,#0d0c13 #244668 #477d8b,0.5,0.44,5.6,1787,"before deep sleep, your brain hits a strange halfway state called"
+Brain,11,27.0,1.33,40,33.3,43.0,38.0,2.26,44.5,20.6,39.6,-16.8,16.3,#293652 #9fb4ca #9fb4ca,0.49,0.55,17.0,2185,"called hypnagogia, where it"
+Brain,12,28.33,3.17,95,-63.4,-216.2,-36.6,4.5,50.7,17.6,59.1,33.8,20.7,#a76937 #7b4522 #eac79a,0.5,0.5,12.9,2439,it starts connecting ideas never would while you're awake.
+Brain,13,31.5,4.8,144,-16.7,-1.2,23.9,0.43,19.2,13.1,54.5,13.3,19.9,#191214 #402226 #e3dcdb,0.44,0.58,7.6,1410,"you sink right past it and forget everything, but the crash yanks out in middle of it, so"
+Brain,14,36.3,2.77,83,13.9,-27.8,-12.7,0.94,27.7,22.3,37.7,11.2,15.4,#241c19 #6c574e #e5c7b1,0.45,0.47,12.2,1518,you wake up holding the idea instead of balls.
+Burglar,1,0.0,1.8,54,45.8,11.9,-14.5,1.55,35.0,21.6,72.9,-32.2,39.3,#0a1d44 #091d45 #6a9fe2,0.51,0.45,8.5,2012,A man snuck into a family's house every
+Burglar,2,1.8,0.9,27,3.3,-17.8,11.3,1.22,40.8,12.9,56.6,-33.4,41.5,#5362d8 #23255c #795f74,0.5,0.54,7.5,1406,every night and moved
+Burglar,3,2.7,1.93,58,14.3,-31.1,43.7,1.73,33.3,18.8,64.0,-18.9,44.2,#4952ba #181f58 #c87f64,0.41,0.42,10.9,1579,moved every single thing one inch
+Burglar,4,4.63,1.07,32,7.3,-14.0,21.7,1.76,42.1,18.9,51.3,-1.0,39.9,#5f2c46 #4851a7 #c9a085,0.51,0.49,8.0,968,inch to the left. The first
+Burglar,5,5.7,3.3,99,39.3,-29.2,88.1,1.15,64.3,20.4,32.7,12.7,32.2,#c5b7c1 #613336 #dd902d,0.57,0.38,14.8,4630,"first night, nobody notices, because who measures their couch? But by the"
+Burglar,6,9.0,6.43,193,22.8,29.1,102.7,0.81,74.8,17.2,36.8,6.0,33.7,#d1d3dc #f5cf67 #ebc765,0.45,0.43,17.0,5695,"the end of week, fridge is blocking back door, and dad pretty sure he's losing his mind. So they call police. The officer"
+Burglar,7,15.43,2.27,68,12.1,23.1,29.7,1.11,76.9,21.2,25.4,16.1,33.3,#e3dacf #e65b31 #ad4f3d,0.65,0.37,9.6,4230,"officer looks at the couch, then dad, and goes,"
+Burglar,8,17.7,4.2,126,32.1,23.0,44.7,0.9,73.8,28.4,22.5,5.3,23.7,#eee6dc #2f3353 #ceab8a,0.58,0.45,11.5,4661,someone broke in to move your furniture an inch? He laughs all
+Burglar,9,21.9,1.5,45,2.3,-1.4,8.6,0.34,37.2,25.7,44.8,14.0,28.3,#231621 #826739 #d7b483,0.5,0.45,12.0,1308,all the way back to his car. They start
+Burglar,10,23.4,2.3,69,2.0,-5.5,-1.3,0.22,53.1,19.0,48.3,-1.3,39.3,#e0af8b #232659 #626dbd,0.47,0.51,11.0,2991,"start locking every door and window at night, but"
+Burglar,11,25.7,4.03,121,32.4,21.0,16.3,0.49,65.4,23.3,39.5,4.5,39.9,#e2d1d2 #444e9b #cf934a,0.43,0.53,12.7,2717,"every morning, everything has still crept a little further, until the bed is pressed up against"
+Burglar,12,29.73,1.0,30,22.2,6.6,26.9,1.5,57.1,24.0,51.6,10.9,45.4,#e3cccd #e3cccd #233175,0.41,0.4,13.4,3743,against the wall. At this
+Burglar,13,30.73,3.17,95,43.1,-51.0,-29.8,1.73,43.2,15.7,78.0,-44.6,60.3,#1939d1 #252e71 #294084,0.46,0.45,6.2,1865,"this point, their daughter swears she hears something sliding across the floor"
+Burglar,14,33.9,0.8,24,34.1,-22.8,142.8,10.25,49.4,13.4,76.2,-8.8,70.6,#2541d0 #183ed7 #1f1b3b,0.48,0.42,6.1,890,floor at 3am.
+Burglar,15,34.7,4.5,135,100.5,16.6,-53.7,1.77,45.7,20.5,56.1,-8.6,45.7,#2c2e5e #2d2f5f #d8d1d6,0.52,0.4,14.0,2768,"So the dad camps out on couch with a baseball bat, ready to catch whoever's doing this. He wakes"
+Burglar,16,39.2,0.9,27,-33.8,-27.8,5.9,2.63,62.8,25.6,40.6,1.8,36.8,#c8c8d6 #2c81ab #3884da,0.49,0.41,15.4,4063,"wakes up the next morning,"
+Burglar,17,40.1,1.9,57,-83.7,-140.6,120.0,5.43,53.3,26.0,52.2,20.3,37.0,#8d2e30 #e3d3c3 #22384c,0.49,0.38,8.3,1529,"and the couch is one inch to left,"
+Burglar,18,42.0,1.8,54,174.6,22.0,-86.1,7.2,53.2,26.0,48.7,17.1,35.0,#6d252e #0f876d #2379a3,0.5,0.35,9.1,1732,with him still on it. By the end of
+Burglar,19,43.8,2.13,64,-12.5,18.7,-46.9,1.88,68.9,19.6,34.9,19.2,31.7,#dcd4ca #836353 #e19e4b,0.49,0.42,16.8,5411,"month, the couch is halfway across living room,"
+Burglar,20,45.93,2.27,68,-46.6,30.0,-0.8,1.14,72.9,17.3,31.5,16.1,32.5,#d6ccd8 #dfa65e #765f59,0.49,0.48,15.0,5432,"room, and the family can't take it anymore. They sell"
+Burglar,21,48.2,3.83,115,126.7,8.6,110.2,1.82,66.2,18.8,36.1,16.6,34.8,#cdcab6 #666343 #ef6e41,0.52,0.5,17.0,3745,"the house for half what they paid, and buyer is him. You see, he'd sold them"
+Burglar,22,52.03,0.97,29,34.1,6.1,184.1,5.15,70.6,17.1,35.1,9.4,38.8,#c0d5da #7eb43a #ebe1e0,0.47,0.51,18.0,4806,them that house a year earlier
+Burglar,23,53.0,1.1,33,77.0,7.3,126.8,4.65,65.4,21.7,39.5,-1.8,39.9,#a8cfdb #86c1d4 #f1ebe6,0.44,0.56,17.4,4487,earlier and kept one key.
+Burglar,24,54.1,0.6,18,5.3,-9.1,11.0,1.27,64.3,21.6,36.1,0.8,37.4,#617549 #88bece #f2ece6,0.44,0.58,12.0,353,key. So all
+Burglar,25,54.7,0.43,13,-1.1,-12.6,-5.7,1.67,54.3,24.3,37.6,-14.4,32.8,#363865 #d3c8f4 #8780ac,0.46,0.52,13.8,534,all it took
+Burglar,26,55.13,1.67,50,-139.0,-20.4,-45.3,5.03,47.3,21.4,47.6,-19.7,38.3,#4555c2 #251e49 #cebfe7,0.48,0.43,12.0,2621,took was a month of sliding furniture to
+Burglar,27,56.8,1.57,47,-28.4,8.0,16.3,1.16,38.5,20.8,51.8,-5.7,35.1,#251b41 #907cb0 #9b5b46,0.46,0.39,15.0,3462,buy it back at half the price.
+Cart,1,0.0,1.3,39,-1.4,6.7,20.8,0.8,59.6,16.9,31.5,15.4,31.9,#b0aa9d #b1ab9e #554d4c,0.44,0.51,30.8,9526,He drilled 82 holes
+Cart,2,1.3,0.83,25,1.7,31.7,8.4,2.18,55.5,21.1,30.7,15.5,26.0,#c9ae83 #918466 #262b3a,0.54,0.41,18.3,2520,"holes into the wood,"
+Cart,3,2.13,1.07,32,60.3,24.8,-6.9,5.45,55.3,15.1,42.7,-2.5,38.1,#3b3837 #9fafcd #3f74cf,0.5,0.36,21.8,2812,"wood, because down the hill,"
+Cart,4,3.2,1.6,48,15.2,-6.6,15.7,0.98,61.9,14.6,39.7,4.2,35.2,#7d7b4b #776f46 #7199d9,0.48,0.33,16.6,4044,"hill, an army is marching straight"
+Cart,5,4.8,1.2,36,-8.4,2.1,5.7,0.44,56.5,16.9,36.7,0.4,31.4,#696d46 #b8bfc0 #427ed6,0.42,0.31,14.4,4167,"straight for his fort, and while everyone"
+Cart,6,6.0,1.83,55,143.4,27.4,44.1,3.34,40.0,17.3,23.9,-0.0,19.5,#3a3c42 #737375 #dfdce4,0.47,0.38,22.7,5604,"everyone else sharpens swords, he's"
+Cart,7,7.83,5.27,158,19.6,-5.9,-21.4,0.87,35.0,19.4,30.7,0.9,22.5,#3b3a38 #574f4a #a7a9c0,0.46,0.42,21.0,6076,"in the corner still drilling. His commander asks, we fighting them or grating cheese? But it"
+Cart,8,13.1,1.2,36,0.9,15.9,11.1,0.71,43.5,20.1,38.6,4.2,28.0,#3c3a28 #999fc7 #745841,0.46,0.37,17.2,6083,gets weirder. He bolts
+Cart,9,14.3,3.8,114,17.8,22.0,274.5,2.59,30.2,14.4,40.8,12.6,21.2,#262f28 #392e27 #9b805b,0.5,0.4,18.5,3694,"bolts the wood onto a cart, and into every hole goes something long thin,"
+Cart,10,18.1,1.33,40,17.9,-8.5,-11.7,5.61,40.0,15.9,46.6,23.8,20.9,#88693c #3c2d27 #372a26,0.46,0.28,16.9,2290,"thin, wrapped in paper, each"
+Cart,11,19.43,1.4,42,-71.6,-91.2,-56.4,9.49,33.3,14.1,41.6,14.7,16.7,#2b351f #202e18 #72624f,0.5,0.41,26.9,5200,each with a string. Then he twists
+Cart,12,20.83,1.37,41,-99.4,-21.7,-51.7,5.01,34.7,18.8,38.3,11.4,24.5,#393932 #95764d #f2edec,0.53,0.4,24.5,5578,twists all the strings into one
+Cart,13,22.2,1.7,51,-71.9,-16.9,-32.6,2.45,39.7,18.8,37.8,12.1,25.0,#6f6a50 #2b3a21 #e2dede,0.48,0.4,28.3,8493,one rope nobody's allowed to touch.
+Cart,14,23.9,1.2,36,-18.1,-1.4,9.4,2.11,44.9,21.8,31.8,7.3,21.7,#26371e #283621 #766f55,0.52,0.4,22.0,7561,touch. One soldier reaches for
+Cart,15,25.1,1.2,36,10.7,-5.7,-12.5,3.16,41.6,22.2,26.7,2.9,17.8,#343224 #b6a2b6 #6d5e5f,0.52,0.4,16.1,5332,"for it, and he slaps his"
+Cart,16,26.3,0.53,16,45.3,-8.4,-6.7,3.47,47.7,17.8,28.1,2.6,23.3,#465538 #797482 #394832,0.48,0.4,18.2,5727,his hand so
+Cart,17,26.83,2.17,65,1.7,10.5,28.7,2.27,43.7,18.0,33.0,1.9,23.9,#32412f #7b7280 #b4a4b1,0.46,0.39,21.0,6357,"hard the whole fort hears it. That night,"
+Cart,18,29.0,1.23,37,12.5,-0.1,29.8,1.88,28.7,19.0,44.2,-11.2,22.0,#46496e #291f30 #ebd1c1,0.46,0.49,11.7,2396,"night, it pours, so"
+Cart,19,30.23,3.87,116,160.5,6.4,-10.6,2.16,25.7,15.6,38.4,-8.8,17.1,#241f32 #282334 #d7c0aa,0.47,0.44,15.0,3077,so he throws his coat over the cart and lies on top of it like a human umbrella.
+Cart,20,34.1,2.7,81,20.8,-2.3,19.4,0.69,38.5,15.8,29.6,-2.0,18.1,#5f576c #36262e #c8ac9d,0.58,0.51,11.9,3547,"One drop gets in there, and we're all dead. The next"
+Cart,21,36.8,2.3,69,-0.9,0.2,6.2,0.32,45.6,25.8,27.6,6.4,16.5,#443541 #ecd5ca #946f66,0.54,0.29,17.7,3273,"morning, ladders slam against the walls, and"
+Cart,22,39.1,1.33,40,11.8,-5.1,52.7,1.82,50.5,24.2,36.5,2.8,27.0,#3b442b #28351d #dfcabf,0.49,0.4,16.6,5908,the army charges. Everyone
+Cart,23,40.43,3.0,90,-1.9,18.0,83.6,1.0,53.7,18.5,44.4,-7.6,36.5,#4c85d9 #4784d7 #4e4741,0.49,0.35,18.7,4705,"Everyone screams at him to do something, but he just watches them get"
+Cart,24,43.43,1.67,50,-0.2,5.3,13.5,0.34,53.7,12.5,42.4,16.8,32.2,#718b49 #456748 #b8a177,0.51,0.5,17.5,5188,"get closer and closer, until they're"
+Cart,25,45.1,1.83,55,-111.7,10.7,-3.0,2.21,46.9,19.3,42.6,2.2,30.1,#233e27 #8fa0b9 #94a8cb,0.54,0.36,25.1,11020,"they're packed shoulder to shoulder, close enough"
+Cart,26,46.93,1.4,42,-29.4,3.3,53.3,1.63,52.1,24.3,37.0,-10.0,28.3,#2f4633 #698ec8 #678dc6,0.53,0.45,17.4,6240,enough to see their teeth. That's
+Cart,27,48.33,2.47,74,-4.5,-1.4,10.4,0.25,59.3,16.8,49.9,-7.6,42.4,#4883da #d1b38d #5c5344,0.51,0.38,16.6,3919,That's when he rips off the coat and lights rope. The spark
+Cart,28,50.8,1.13,34,1.8,24.4,-3.8,0.84,50.6,17.3,42.8,24.1,25.4,#605651 #503f32 #46382f,0.42,0.36,21.0,4482,spark races down it
+Cart,29,51.93,1.8,54,-50.5,90.4,18.8,2.72,65.1,19.8,51.2,31.4,41.7,#ddb96e #70543c #4773c8,0.49,0.31,23.1,4295,it and splits into 82 tiny
+Cart,30,53.73,2.07,62,-0.8,18.8,9.1,1.48,63.1,19.7,44.7,14.1,37.7,#a1b4dc #73552b #6d522c,0.55,0.35,21.5,4379,"tiny flames, and each one hits a tube of"
+Cart,31,55.8,2.73,82,-19.3,-71.0,6.0,1.7,58.2,18.4,42.6,6.8,34.5,#a1b3d6 #415f69 #c48b3f,0.55,0.41,18.2,2552,"of gunpowder strapped to an arrow, turning every one"
+Cart,32,58.53,1.87,56,2.8,16.2,10.6,0.49,60.4,17.1,53.5,-10.3,47.0,#3977d9 #d2b992 #5e5846,0.5,0.39,15.8,2802,of them into a rocket. All 82
+Cart,33,60.4,0.8,24,10.6,8.5,3.1,0.87,60.4,18.1,39.0,-3.6,31.4,#4e7243 #435f76 #5b8bd3,0.57,0.38,16.0,1214,blast off
+Cart,34,61.2,1.4,42,33.1,20.8,134.3,3.27,63.8,22.2,30.6,-2.1,29.0,#d4d0d5 #597046 #5a87d5,0.54,0.46,16.8,3686,"the cart at once, flying every"
+Cart,35,62.6,1.1,33,-4.6,21.5,14.7,1.07,67.1,19.1,28.7,-6.4,31.4,#d2cfd7 #607553 #3a72d6,0.54,0.45,15.2,1062,every which way. But with the
+Cart,36,63.7,0.63,19,-0.4,-0.1,9.3,0.49,56.4,14.3,28.2,11.3,22.8,#526a43 #49643f #3c583c,0.5,0.43,25.9,3259,the army packed
+Cart,37,64.33,0.5,15,-0.0,25.6,-30.9,3.89,53.3,18.9,35.3,14.1,29.8,#3c4f49 #3c4d4c #cead8a,0.51,0.39,19.6,1509,"that tight,"
+Cart,38,64.83,0.57,17,-2.1,11.0,-21.4,3.76,59.2,17.9,40.8,12.2,39.1,#8c8095 #3a4f60 #675545,0.57,0.31,13.4,571,"tight, not a"
+Cart,39,65.4,1.43,43,-0.4,-57.7,61.5,2.42,59.6,22.2,41.5,12.6,42.3,#445b82 #dbccc9 #e6ded1,0.52,0.33,9.2,1098,a single one misses.
+Cashiers,1,0.0,1.63,49,-3.1,-77.3,168.0,3.95,53.0,20.1,46.6,26.5,31.2,#a3864f #5b3d1e #cdb08e,0.49,0.48,15.0,2394,"He scanned a customer's lottery ticket,"
+Cashiers,2,1.63,0.77,23,2.7,-1.8,26.3,2.39,64.8,15.9,39.7,23.9,49.6,#c3bbb9 #727685 #2e71a5,0.49,0.27,12.5,2925,"ticket, saw it had"
+Cashiers,3,2.4,1.7,51,33.4,98.6,-64.2,4.14,56.7,20.2,35.5,19.6,35.5,#71725c #ded2d0 #f0e9e8,0.51,0.42,15.2,1539,"won a million dollars, and said,"
+Cashiers,4,4.1,1.9,57,-7.5,28.1,21.0,0.83,60.2,21.1,33.2,17.4,30.5,#958d5e #d3c8c6 #f5f0ee,0.5,0.48,16.6,1614,"said, sorry man, not a winner. The guy"
+Cashiers,5,6.0,4.6,138,-3.4,9.4,14.8,0.26,58.8,23.7,37.4,17.8,27.9,#dac4a7 #878366 #492923,0.44,0.5,12.3,909,"guy just shrugs, says, story of my life, and walks out. The second the door closes,"
+Cashiers,6,10.6,1.8,54,10.0,-32.6,44.1,1.54,45.9,22.8,46.2,22.9,37.5,#97793f #292229 #271f27,0.52,0.49,15.1,1938,the cashier is elbow deep in
+Cashiers,7,12.4,2.0,60,1.9,4.2,57.4,1.06,29.0,31.2,36.8,-0.1,16.0,#161420 #eae2dc #533c4b,0.49,0.45,8.5,1754,"trash can, fishing the ticket back out and"
+Cashiers,8,14.4,2.03,61,14.1,109.9,-13.5,2.4,48.7,21.4,43.1,23.2,40.6,#969398 #bf5021 #2f2031,0.51,0.34,11.3,2274,and tucking it into his wallet like it's been all
+Cashiers,9,16.43,0.67,20,2.9,26.0,-0.7,1.62,56.5,22.7,41.9,21.1,34.1,#978f50 #5a362f #ead5c3,0.5,0.52,16.5,1222,all along.
+Cashiers,10,17.1,4.93,148,-45.7,-19.9,-58.9,2.07,47.0,21.5,61.8,-26.8,46.3,#404aad #8147cb #f5d0de,0.47,0.38,9.4,1976,"By midnight, he's already bought a boat, mansion, and whole new set of friends, at least in"
+Cashiers,11,22.03,1.07,32,-45.5,-2.8,-35.6,3.46,40.7,11.6,64.1,-39.2,45.6,#3447dc #323ba2 #aa91b3,0.42,0.38,6.0,1177,"in his head. So, the"
+Cashiers,12,23.1,0.63,19,-52.6,86.3,83.3,10.73,66.7,13.9,31.0,13.6,23.4,#9a72b9 #e7ccbd #624155,0.48,0.42,6.2,983,"next morning, he"
+Cashiers,13,23.73,0.57,17,-6.0,-57.0,77.2,6.47,55.8,23.0,43.9,-4.8,41.5,#f3acdf #5d3248 #5b324b,0.51,0.39,7.4,905,he drives two
+Cashiers,14,24.3,1.33,40,-11.8,-3.1,62.0,1.83,58.5,27.3,38.5,4.8,35.0,#cbdaea #422e42 #342d40,0.51,0.43,12.3,1860,"two hours to the lottery office,"
+Cashiers,15,25.63,2.37,71,7.2,5.8,48.1,0.65,51.1,20.8,60.3,-12.8,32.6,#79b6cb #114f7a #7f5b2c,0.53,0.37,18.7,3873,"office, slides the ticket under glass, and lady at"
+Cashiers,16,28.0,4.6,138,5.8,3.9,48.8,0.39,66.7,16.8,44.5,-14.5,25.8,#47adc6 #cccdcd #5d5048,0.51,0.45,13.8,3494,"at the counter smiles and says, wow, just wait right here. So,"
+Cashiers,17,32.6,11.13,334,4.9,20.7,-14.7,0.35,74.3,18.7,36.1,16.3,41.2,#d2d3db #deb929 #53555d,0.52,0.38,16.6,4127,"So, he waits. Five minutes go by, then ten, until finally, a door opens behind him. In walks the guy from store, except now he's wearing suit with badge on his belt, followed by two police officers."
+Cashiers,18,43.73,1.7,51,-113.6,30.6,-74.9,4.83,53.2,15.8,35.8,-0.5,32.3,#6e5c6f #ac8365 #98a6dd,0.46,0.41,23.2,2915,"You see, in real life, lotteries noticed"
+Cashiers,19,45.43,1.87,56,-15.8,19.2,-30.5,1.11,51.7,13.8,50.4,-31.5,44.0,#5d7ff2 #978492 #372f45,0.52,0.45,16.6,2204,noticed that store clerks were winning way
+Cashiers,20,47.3,1.43,43,-51.7,-79.8,92.6,4.19,52.5,11.5,38.8,-14.1,37.7,#9f7e73 #768ce5 #5c587c,0.53,0.52,21.7,1754,"way more often than everyone else,"
+Cashiers,21,48.73,0.87,26,65.4,205.6,68.1,10.12,49.4,11.9,44.3,-20.0,41.4,#5b7ae8 #4067e6 #977b76,0.55,0.42,21.3,2398,which is statistically
+Cashiers,22,49.6,1.7,51,43.3,162.8,55.8,4.1,54.8,14.6,55.6,-40.9,36.9,#849ef8 #3c61dc #2e2f55,0.51,0.53,11.5,1824,"statistically a little suspicious. So,"
+Cashiers,23,51.3,3.6,108,-0.5,-99.1,-22.8,2.56,36.4,13.3,47.8,4.9,27.4,#884730 #3f4143 #c0916c,0.52,0.45,14.5,2525,"So, they started printing winning tickets as bait and sending undercover agents"
+Cashiers,24,54.9,0.9,27,-16.0,-9.6,-38.7,2.35,40.5,23.8,65.3,-25.5,40.3,#101e71 #2d5eae #d5ccc2,0.53,0.49,10.6,1639,agents into stores
+Cashiers,25,55.8,1.3,39,-10.7,14.1,-7.4,0.77,53.0,21.2,56.5,32.8,32.4,#9c7a2e #dcba8d #d8b68f,0.5,0.47,17.7,1900,pretending to be regular customers.
+Cashiers,26,57.1,0.63,19,-4.7,6.7,-6.8,0.82,52.6,21.6,54.6,32.3,28.0,#482d14 #5e401e #432e17,0.5,0.49,16.6,1645,customers.
+Grave Bell,1,0.0,0.6,18,16.8,-52.9,68.3,6.41,51.1,16.9,55.0,23.8,40.8,#875b37 #f6afcd #6b3f28,0.5,0.27,11.6,1696,They buried
+Grave Bell,2,0.6,1.7,51,-14.9,111.6,145.1,7.14,43.1,15.6,66.1,40.1,33.1,#a54a1d #c69bac #e3b8bf,0.46,0.52,11.7,2335,buried a man alive with bell tied
+Grave Bell,3,2.3,2.2,66,-31.9,146.7,-59.9,5.82,42.2,15.0,57.9,25.4,36.0,#473442 #382a3d #33273b,0.51,0.41,16.0,2081,"tied to his finger. You see, were so scared"
+Grave Bell,4,4.5,4.3,129,15.2,-41.9,32.5,0.71,38.7,18.1,55.9,1.7,42.3,#2a2d4a #976839 #8174bc,0.48,0.42,15.6,1889,"scared of waking up in a coffin that graves came with little bell on top, tied by string"
+Grave Bell,5,8.8,1.93,58,17.5,-2.9,21.0,2.29,41.9,17.9,54.2,-6.7,40.4,#3e3959 #c35e2e #cfb1a4,0.52,0.41,11.4,2486,string to the body's finger. Except when his
+Grave Bell,6,10.73,2.57,77,-65.9,39.2,-39.6,1.95,36.4,18.8,68.3,-35.9,41.6,#102682 #4064e3 #9795b3,0.5,0.47,11.9,2869,"his bell starts ringing at 2 in the morning, guy next"
+Grave Bell,7,13.3,2.1,63,15.8,-3.9,81.1,1.42,29.8,22.0,50.6,8.8,27.4,#331f31 #a9644a #e0c3b8,0.5,0.42,13.4,1825,next door decides it's probably the wind.
+Grave Bell,8,15.4,1.33,40,-36.0,40.5,122.0,3.32,36.8,21.1,50.2,10.5,34.7,#442a45 #b47349 #2e1e35,0.51,0.46,13.2,1874,"Then it rings faster,"
+Grave Bell,9,16.73,0.6,18,-23.2,12.2,101.3,5.05,50.2,18.9,38.7,-13.0,27.3,#583f63 #54426d #3c2d4e,0.5,0.46,18.8,2209,and now the whole
+Grave Bell,10,17.33,1.67,50,1.8,-16.7,-37.6,1.33,48.6,16.8,61.2,-36.6,38.7,#1a3996 #17379a #193899,0.53,0.36,11.7,1841,"whole street is out on their porches,"
+Grave Bell,11,19.0,3.0,90,-14.1,7.5,20.9,0.63,49.4,18.0,41.7,10.4,32.2,#757a93 #753c3e #e0a484,0.48,0.41,16.7,3075,"going, you go check. No, check! Somebody"
+Grave Bell,12,22.0,1.8,54,42.4,7.8,29.6,1.24,39.0,15.9,67.6,-31.6,45.9,#16359f #3256d9 #9595d0,0.61,0.49,11.1,2085,"drags the doctor out of bed, and he goes,"
+Grave Bell,13,23.8,3.5,105,-23.8,-1.2,14.4,0.44,56.2,19.3,41.6,5.8,39.2,#dca886 #53415c #576ddb,0.41,0.48,17.2,2337,"goes, body's twitch. He's dead. I signed the paper myself. But his"
+Grave Bell,14,27.3,1.43,43,107.1,-27.4,238.0,5.43,31.4,15.3,73.6,-38.8,41.0,#3b52db #3a53e1 #090d3d,0.55,0.53,13.4,1694,his wife isn't on her porch. She's
+Grave Bell,15,28.73,3.2,96,39.6,20.5,297.0,3.14,23.2,16.1,63.7,-24.4,33.5,#1e143b #383398 #9298e9,0.42,0.35,8.1,449,"She's sitting in the dark with a shovel by door, because she knows"
+Grave Bell,16,31.93,4.57,137,-84.7,104.5,206.5,2.84,34.9,24.0,51.2,-18.5,29.2,#3c2149 #5556b7 #bbb6f3,0.47,0.43,13.3,568,"knows that ring. Three short, one long. The exact signal they practiced. Wait,"
+Grave Bell,17,36.5,0.83,25,1.0,6.8,77.7,2.41,35.7,16.1,51.3,-26.9,30.9,#6e73cf #311e40 #4b4fb6,0.58,0.39,7.7,416,"practiced? Well,"
+Grave Bell,18,37.33,1.57,47,50.5,7.3,-32.4,4.05,44.6,20.1,36.3,5.4,23.1,#45302b #4b3530 #9eadb4,0.45,0.39,19.1,1039,he was never dead. He owed money
+Grave Bell,19,38.9,1.83,55,-23.5,102.1,2.8,4.41,62.3,21.3,43.2,10.2,38.7,#64902b #2e1e24 #291d24,0.46,0.43,22.2,5009,"money to half the town, so he faked his"
+Grave Bell,20,40.73,0.47,14,0.7,48.2,-31.1,5.8,60.1,26.4,32.6,20.6,23.5,#ead6b4 #eed8b1 #322226,0.44,0.51,17.4,3987,his death.
+Grave Bell,21,41.2,4.2,126,36.9,23.6,-49.1,1.3,48.8,20.7,55.5,13.6,40.8,#704d3b #b3bbbf #2f92f0,0.42,0.38,18.6,5395,"And the second that bell rang, she was supposed to grab shovel, dig him up, and skip town"
+Grave Bell,22,45.4,0.9,27,13.4,10.4,11.1,1.01,54.7,18.0,54.9,3.3,45.8,#4e4d37 #b7bcbc #2a92f2,0.42,0.41,20.0,5718,"town with him. Instead,"
+Grave Bell,23,46.3,0.7,21,47.7,11.8,-34.7,4.15,23.5,17.3,55.9,-17.8,27.6,#1e1336 #383764 #3260b2,0.36,0.32,9.4,435,"Instead, she just sits"
+Grave Bell,24,47.0,0.9,27,25.5,7.0,-16.8,1.66,26.7,17.3,59.1,-19.9,33.7,#351c41 #41389b #a992c9,0.41,0.37,8.0,277,"sits there all night,"
+Grave Bell,25,47.9,1.1,33,0.1,0.8,12.6,0.42,32.7,20.9,54.5,-18.8,28.8,#371f4f #6858ac #b3aef4,0.49,0.48,15.1,383,"night, listening to it ring fast,"
+Grave Bell,26,49.0,3.7,111,-7.0,6.1,25.5,0.37,30.8,17.4,56.2,-16.1,29.6,#2c1d4f #574fb0 #abacf7,0.5,0.38,11.8,479,"fast, then slow, once every few minutes, until sunrise, when"
+Grave Bell,27,52.7,1.2,36,-22.8,2.4,-49.5,2.42,64.4,18.7,33.4,11.4,30.2,#d8afc6 #b97c56 #4c2d35,0.46,0.33,14.1,3589,when it finally stops.
+Grave Bell,28,53.9,1.4,42,-41.2,-8.2,-35.3,3.0,68.3,15.4,36.0,-0.2,39.0,#e4b2bd #687ff2 #87564f,0.5,0.26,8.6,3105,"You see, with him in the ground,"
+Grave Bell,29,55.3,3.23,97,-2.7,31.6,24.0,1.44,71.9,17.7,30.0,16.8,23.4,#edbbb3 #f3cfbd #5b2b39,0.5,0.34,10.2,3818,"ground, every debt got buried right along with him, and the house was"
+Grave Bell,30,58.53,0.97,29,0.3,22.6,6.4,1.06,65.2,17.1,39.5,-0.1,41.1,#e3afb6 #6c80f1 #7a4449,0.48,0.29,10.7,3412,was all hers.
+Instinct,1,0.0,1.0,30,-2.5,23.0,-2.8,2.05,56.1,21.6,27.6,7.1,24.1,#c7c8cd #415e30 #768e5b,0.49,0.38,9.0,2036,If you plant a tree
+Instinct,2,1.0,2.6,78,-26.2,39.2,-45.9,2.15,45.3,20.1,34.3,7.3,24.7,#3f4a2c #7e8462 #a2b2c8,0.53,0.44,20.6,3420,"tree beside an empty road, cars will steer right into"
+Instinct,3,3.6,1.9,57,14.3,-6.4,8.7,1.73,51.1,24.1,34.9,12.6,31.5,#67873a #32382b #caccc1,0.52,0.41,21.0,3898,"into it. You see, the road runs dead"
+Instinct,4,5.5,2.8,84,9.2,10.2,16.5,2.89,61.3,21.0,25.5,-0.7,21.5,#b0bed4 #3d463b #968f68,0.5,0.48,9.0,760,dead straight for miles. And the only thing beside it is this
+Instinct,5,8.3,1.2,36,6.2,-18.0,32.9,1.29,62.2,20.3,19.4,-0.4,18.4,#bec5d4 #7b7b72 #404c29,0.47,0.43,11.0,2538,"this one tree. But somehow,"
+Instinct,6,9.5,1.73,52,-33.7,28.4,-46.9,7.49,44.1,21.9,31.9,5.6,25.9,#2b3625 #899f3e #8a98a4,0.5,0.42,22.6,5466,"somehow, somebody hits it every"
+Instinct,7,11.23,0.9,27,35.0,-50.8,79.7,4.3,55.4,21.8,19.6,2.5,18.9,#867d7b #c3c7ca #33392f,0.43,0.34,15.6,3279,every week. So the
+Instinct,8,12.13,0.67,20,51.0,3.0,-19.9,4.24,51.8,20.7,32.2,12.1,27.7,#8c894d #3c3c2f #b6bac0,0.57,0.45,23.3,4067,the town nails
+Instinct,9,12.8,1.3,39,22.5,-1.0,-9.7,2.42,52.4,21.3,28.2,10.6,25.7,#867d65 #35372b #35372b,0.46,0.35,24.2,4900,nails a giant flashing arrow
+Instinct,10,14.1,0.7,21,-5.0,-7.2,2.9,0.55,54.7,20.4,34.8,17.9,28.8,#534739 #cbc1bb #3f3d2c,0.45,0.34,24.9,4367,to it so nobody
+Instinct,11,14.8,0.8,24,-1.5,-6.6,-15.0,1.56,33.5,17.7,34.7,15.3,24.0,#2b2622 #2b2620 #b08669,0.43,0.39,18.9,2720,nobody can miss it.
+Instinct,12,15.6,1.7,51,-34.3,-27.5,-37.1,2.03,24.8,15.1,25.5,8.4,17.3,#24221f #4f443b #ac7f5c,0.44,0.45,13.1,1734,it. Yet the crashes double. The tow
+Instinct,13,17.3,4.7,141,185.3,-54.3,-52.9,2.37,53.9,22.7,26.9,9.1,23.7,#9b806a #464437 #cac4c8,0.52,0.38,20.5,4087,"tow truck guy starts parking out there with a lawn chair. And he's never made more money in his life. Eventually,"
+Instinct,14,22.0,0.8,24,-1.0,-0.2,10.8,0.59,43.4,19.5,42.2,-8.5,27.8,#324740 #6c9fd5 #b0915f,0.46,0.41,14.0,2445,"Eventually, the sheriff"
+Instinct,15,22.8,1.7,51,5.0,10.8,35.2,1.15,61.4,14.0,31.4,-14.3,26.2,#6999d0 #699bd3 #5b616d,0.58,0.49,9.1,1222,sheriff drives out to see what's going on. He
+Instinct,16,24.5,1.23,37,-2.0,-9.6,170.4,3.28,63.1,19.1,22.9,-8.0,21.3,#7a92ae #c7ced1 #424646,0.46,0.37,11.0,2558,goes 15 miles an hour
+Instinct,17,25.73,1.27,38,-7.6,-2.9,73.7,1.76,52.6,24.9,24.5,4.2,19.0,#3e4037 #3e4036 #867a69,0.48,0.48,18.0,3689,hour with both hands on the wheel
+Instinct,18,27.0,2.9,87,29.9,-64.5,84.3,2.15,46.9,22.3,34.6,14.0,28.4,#2d3622 #949c36 #98989a,0.47,0.4,23.6,5858,"wheel and slams right into it. He climbs out furious,"
+Instinct,19,29.9,1.3,39,72.4,-1.8,-11.0,3.54,44.1,19.7,24.8,9.5,21.3,#705a4e #a69b9d #2d2b1f,0.54,0.32,18.2,3378,"furious, grabs an ax off the tow"
+Instinct,20,31.2,1.2,36,4.3,-3.2,-8.7,2.92,34.7,16.9,34.9,9.5,20.4,#463525 #392d24 #2c281d,0.54,0.46,16.8,2145,"tow truck, and chops the thing"
+Instinct,21,32.4,1.73,52,-10.2,-89.3,223.7,5.03,65.1,20.4,33.4,-13.3,26.7,#83b9ea #3f3932 #413d36,0.49,0.61,9.5,1239,down. While the tow truck guy watches his
+Instinct,22,34.13,1.3,39,1.3,-89.1,87.6,4.52,70.3,13.8,29.7,-2.7,30.3,#aac3de #72706f #a8be56,0.48,0.57,8.1,2004,his whole business fall over.
+Instinct,23,35.43,1.77,53,-3.3,0.3,17.9,0.53,48.7,19.6,19.3,6.6,13.4,#7f6d67 #393434 #e9d8c8,0.48,0.36,10.0,1689,"over. The second his cruiser's fixed,"
+Instinct,24,37.2,1.0,30,-7.6,17.2,-20.5,2.18,56.9,22.4,24.5,9.6,23.2,#7f6e6a #5b4b47 #e6dad4,0.46,0.42,10.6,1709,the sheriff drives back out
+Instinct,25,38.2,5.3,159,-3.4,45.3,622.5,4.07,59.5,18.2,30.9,5.7,28.4,#a4aac0 #5f524a #63524e,0.48,0.43,10.1,1131,out to enjoy his nice empty road and plows straight into the stump. So how does this keep happening?
+Instinct,26,43.5,2.0,60,-0.9,14.1,31.4,0.8,31.8,20.4,21.4,-6.0,10.9,#1b1a1f #1c1c21 #8e9399,0.49,0.48,7.5,1017,"Well, it's called target fixation."
+Instinct,27,45.5,3.8,114,44.5,99.7,0.5,2.05,31.2,11.0,25.4,-6.0,11.5,#4e5466 #363340 #332933,0.48,0.6,4.4,318,"After miles of nothing, that tree sticks out like a lighthouse. Especially"
+Instinct,28,49.3,2.6,78,12.1,-4.8,30.1,0.5,31.6,21.9,20.1,0.8,12.8,#212125 #616166 #715140,0.49,0.46,8.9,1107,Especially with a giant flashing arrow pointing at it. So every
+Instinct,29,51.9,0.93,28,-1.0,-1.6,64.7,1.71,38.6,23.3,36.9,15.3,19.8,#362f32 #d6b183 #725240,0.48,0.55,9.3,965,every driver's eyes lock
+Instinct,30,52.83,1.97,59,-0.5,0.4,5.9,0.28,19.6,21.1,32.1,9.2,14.7,#1b1615 #5a3822 #ecb587,0.48,0.43,5.5,1357,lock onto it and won't let go. And
+Instinct,31,54.8,3.83,115,-33.3,10.9,56.0,0.92,23.0,16.6,19.9,1.9,11.8,#1d1b1d #474549 #b0916e,0.55,0.42,7.1,941,"while they stare, their hands slowly turn the wheel toward it. Even when it's just a"
+Instinct,32,58.63,0.8,24,1.6,0.5,-0.0,0.22,20.6,7.4,29.1,-7.3,8.4,#20242e #393e4d #434554,0.46,0.47,2.9,270,a stump.
+Job Japan,1,0.0,0.23,7,-0.5,-3.9,48.2,10.4,37.0,18.7,58.2,-10.9,38.4,#193573 #6c82d7 #647dd4,0.47,0.41,10.8,309,It's
+Job Japan,2,0.23,0.77,23,-3.1,19.1,25.9,2.42,39.8,19.6,54.7,-5.3,36.1,#2b3c5c #4d5794 #aaa5cf,0.47,0.37,13.6,1189,It's impossible to
+Job Japan,3,1.0,1.43,43,-0.6,-9.7,-6.9,8.77,42.8,16.1,65.7,-31.8,44.4,#4876f0 #24367b #453651,0.49,0.46,10.6,859,"to get fired in Japan, but companies"
+Job Japan,4,2.43,0.6,18,-6.1,96.5,-30.6,7.28,34.3,18.8,51.4,14.0,28.9,#3d2e44 #8e4335 #8c7f9b,0.48,0.37,11.6,941,companies found
+Job Japan,5,3.03,1.6,48,-10.5,12.5,36.8,1.44,39.4,22.6,55.0,23.7,29.3,#793a21 #332c34 #e0c4ac,0.46,0.47,13.9,3264,found something way worse. Imagine
+Job Japan,6,4.63,1.6,48,74.4,-23.5,-31.4,3.05,74.9,24.1,20.6,-6.8,30.7,#e8e8eb #2247a1 #114ede,0.44,0.6,12.1,3778,Imagine your boss walks you past desk
+Job Japan,7,6.23,0.97,29,79.3,15.5,79.8,5.45,73.8,24.3,27.3,-15.6,40.2,#ebebee #1250df #1e4cc2,0.51,0.67,11.0,3967,desk to a tiny room
+Job Japan,8,7.2,0.8,24,-7.0,-9.1,48.4,3.23,72.5,13.2,27.4,-11.0,28.6,#bcc8dd #77b373 #1f4dc0,0.53,0.58,13.2,3672,room with no computer
+Job Japan,9,8.0,1.5,45,-68.2,-0.3,85.7,3.13,62.3,14.9,33.9,-3.4,33.1,#85b37f #708fbf #384156,0.51,0.49,10.9,3737,computer and no work. Just a
+Job Japan,10,9.5,0.53,16,1.8,-29.7,-10.1,3.27,66.6,13.4,29.6,5.5,27.8,#72a87d #e4e3e2 #776352,0.51,0.47,10.2,3173,a ticking clock
+Job Japan,11,10.03,3.77,113,-33.6,-185.0,-76.0,3.47,62.7,15.7,41.5,8.3,38.9,#719e91 #d4c144 #d5c345,0.5,0.53,10.3,2753,"clock and a guy with his feet up, scrolling on phone like he's vacation. Your new"
+Job Japan,12,13.8,2.4,72,-1.5,-32.9,34.7,0.89,62.5,20.1,34.2,-11.9,36.9,#c7cddd #ccd3e1 #5d2b34,0.44,0.53,12.6,3689,"new job, your boss says, is nothing. Just"
+Job Japan,13,16.2,1.33,40,-1.2,7.7,22.4,0.65,61.5,17.7,28.8,-5.7,29.5,#719d83 #afb7c8 #1e1e30,0.49,0.49,10.5,3221,"Just sit here until 6, and you're"
+Job Japan,14,17.53,1.77,53,0.4,-13.9,223.4,2.29,65.4,11.3,31.4,-7.9,29.2,#6c8cbf #669877 #b8b8b2,0.45,0.4,5.9,1441,"you're thinking, wait, I'm getting paid for"
+Job Japan,15,19.3,0.83,25,0.8,3.0,10.6,0.51,59.1,23.3,32.1,-0.4,32.1,#7da68b #31303f #e0dfe3,0.46,0.52,10.6,1906,"for this? At first,"
+Job Japan,16,20.13,1.3,39,0.0,-0.2,22.0,0.48,60.5,14.0,39.5,-13.8,31.9,#6c93cb #587f6b #c7bc9d,0.49,0.4,12.9,4633,"first, it's paradise."
+Job Japan,17,21.43,3.07,92,-48.7,-12.2,373.9,2.64,70.6,25.8,29.6,-14.2,42.1,#dee0e8 #164fdc #1a55e0,0.47,0.61,11.3,3966,"Then, your co -workers start staring when you walk past."
+Job Japan,18,24.5,1.1,33,-0.5,64.8,202.4,6.71,81.3,26.0,11.0,-3.6,17.1,#f7f6f8 #433843 #9096a4,0.46,0.56,8.7,1847,"The emails stop, and"
+Job Japan,19,25.6,3.1,93,86.4,15.3,-86.2,3.02,71.1,25.0,29.0,-6.5,39.0,#e2e4ea #1552df #805c5b,0.48,0.62,10.8,3719,your old desk already has someone else's family photos on it. Every
+Job Japan,20,28.7,1.0,30,-92.7,-13.1,-30.1,5.86,64.9,12.7,46.2,29.9,35.7,#8c9847 #f7dcc8 #f74322,0.53,0.48,8.3,1023,"Every Friday, your boss"
+Job Japan,21,29.7,3.7,111,-40.5,4.3,51.6,1.7,63.1,22.3,40.0,12.8,37.2,#e5c3b0 #e5c3b0 #17276b,0.53,0.66,8.7,2445,"pops his head in with a big smile to ask how you're enjoying your new role. Still,"
+Job Japan,22,33.4,3.1,93,19.0,-19.2,-38.6,2.53,57.7,13.2,46.8,26.6,37.1,#9b9b43 #72656f #2d423e,0.56,0.51,7.2,1603,"Still, the guy in corner has been doing this for three years and looks happier"
+Job Japan,23,36.5,3.1,93,7.6,-10.9,-68.5,2.51,33.6,16.2,75.9,-36.2,39.5,#162c85 #2966d7 #2886ea,0.55,0.36,15.6,1345,"happier than anyone in the building. So, if they want to pay you do"
+Job Japan,24,39.6,1.8,54,-15.5,-3.8,101.5,1.51,55.9,13.6,38.0,-3.5,35.3,#94a172 #757fd1 #485f86,0.47,0.54,8.3,2336,"nothing, fine, you kick your feet up"
+Job Japan,25,41.4,1.2,36,-3.1,0.6,20.4,0.69,52.1,20.5,29.0,-1.7,20.6,#7b8e89 #35293f #d9c2ca,0.44,0.5,13.7,3419,"up right next to him. Then,"
+Job Japan,26,42.6,1.83,55,-61.9,-21.7,21.9,1.73,61.1,13.6,45.0,-24.2,31.6,#90b0e4 #9cb8e7 #4669af,0.49,0.52,8.7,2178,"Then, one Monday, you walk in, and"
+Job Japan,27,44.43,0.8,24,-81.7,-7.0,13.1,5.52,56.7,11.9,50.4,-22.7,32.0,#4d948b #4974c2 #22365b,0.5,0.51,7.2,1561,and he's gone. His
+Job Japan,28,45.23,2.37,71,9.8,3.2,78.8,0.97,49.2,17.2,49.2,-21.9,30.9,#4d879f #35436b #a0b5d8,0.54,0.39,13.3,3136,"His chair is pushed in, his desk cleared, and"
+Job Japan,29,47.6,0.93,28,4.5,-0.8,124.6,2.95,71.1,26.2,28.7,-15.2,40.7,#e3e5ea #134cd5 #38303c,0.52,0.67,11.0,3741,and nobody will tell you
+Job Japan,30,48.53,1.07,32,-24.4,0.7,-23.1,4.26,76.7,15.9,23.1,-13.5,25.2,#a3bcd5 #e5e5e9 #1440bb,0.55,0.61,13.9,4043,"you where he went. You see,"
+Job Japan,31,49.6,0.8,24,-29.9,-5.0,18.8,4.09,39.9,18.1,63.8,-28.7,49.4,#0c25a7 #5a5ca3 #b7959e,0.62,0.45,5.9,1396,law
+Job Japan,32,50.4,1.13,34,-36.2,-23.0,245.4,4.69,52.3,20.3,42.5,-0.7,37.2,#897aad #867ab2 #24286d,0.56,0.49,7.7,1417,law makes it almost impossible
+Job Japan,33,51.53,0.57,17,4.9,19.2,-46.4,4.47,45.5,25.9,45.3,2.2,33.6,#9080b0 #231b34 #dba383,0.59,0.43,8.7,1689,impossible to fire
+Job Japan,34,52.1,1.8,54,-55.2,13.1,-53.9,3.36,43.7,22.2,52.4,-13.5,44.0,#c39b93 #0e1876 #6563af,0.52,0.49,8.2,1937,"fire someone, but there's no law against making"
+Job Japan,35,53.9,1.4,42,-21.1,-6.2,0.0,1.4,50.9,24.3,41.6,-4.2,38.3,#d9b89e #dab99e #2b2334,0.42,0.53,10.0,3073,"making them miserable. So,"
+Job Japan,36,55.3,3.9,117,118.4,28.6,85.3,2.88,40.1,21.6,58.2,-21.4,48.6,#112185 #b199a3 #342a3b,0.49,0.44,8.9,2363,"So, they take away your work, and friends, just wait, because nobody can"
+Job Japan,37,59.2,1.3,39,21.7,24.4,42.8,1.97,38.4,10.4,56.1,-30.1,39.3,#3246aa #7b739a #463d57,0.44,0.42,7.8,1052,can do nothing forever.
+Pink Prison,1,0.0,2.2,66,16.5,-0.9,25.4,0.63,36.9,16.0,42.5,-13.6,13.9,#30495c #7f8894 #ece4ea,0.55,0.47,6.2,1381,"They painted the jail cell pink, and not"
+Pink Prison,2,2.2,1.5,45,162.8,3.7,289.9,6.42,36.0,11.6,50.7,-16.8,13.1,#2e566a #264358 #9ea2b3,0.51,0.48,3.6,993,not just any pink. A scientist
+Pink Prison,3,3.7,2.23,67,2.6,-13.6,214.0,1.83,49.8,19.3,19.4,0.2,13.1,#82827c #474f55 #e0dfdb,0.49,0.53,12.0,2544,scientist mixes exactly one pint of red into
+Pink Prison,4,5.93,2.27,68,-11.1,2.9,47.4,1.32,60.2,20.9,29.4,5.3,26.6,#567f76 #514137 #e4e2df,0.46,0.46,15.1,2827,"into a gallon of white, and makes the guards repaint"
+Pink Prison,5,8.2,1.7,51,10.0,9.1,226.0,2.57,57.2,13.6,41.8,12.6,39.8,#e65898 #96919c #4d384f,0.5,0.52,9.9,2598,repaint the whole thing because first coat
+Pink Prison,6,9.9,1.43,43,2.1,3.8,48.2,0.97,61.3,21.2,46.7,12.3,43.0,#d73b93 #e4c9d6 #41202b,0.55,0.41,13.3,3101,coat was the wrong shade. The guards
+Pink Prison,7,11.33,2.67,80,-17.6,7.2,60.4,0.79,63.9,16.6,27.6,-15.3,14.0,#8aa6bf #516c8e #394660,0.48,0.6,15.8,2739,guards are thrilled. Barbie's gonna love it in here.
+Pink Prison,8,14.0,1.1,33,-39.0,15.3,98.7,3.24,65.3,15.3,28.3,-15.4,14.8,#8ea7c2 #577392 #546f8d,0.49,0.39,13.2,748,"here. Then, he gives them"
+Pink Prison,9,15.1,4.03,121,-5.4,0.4,40.5,1.01,57.4,21.7,32.8,-10.0,21.8,#c3bfc4 #5a7b92 #34475c,0.46,0.49,12.3,2067,them one strange rule. Every prisoner who goes in comes out after exactly
+Pink Prison,10,19.13,1.27,38,-113.2,20.7,223.6,6.24,59.0,24.7,35.9,-13.4,18.6,#48647a #68b0cc #2f2f3f,0.37,0.42,13.9,1980,"exactly 15 minutes, and he"
+Pink Prison,11,20.4,1.6,48,-3.6,3.1,23.5,0.52,51.8,21.2,36.3,-14.7,14.5,#2f465e #bccbd2 #5b7e94,0.51,0.51,15.3,2052,he waits at the door with a stopwatch.
+Pink Prison,12,22.0,1.4,42,-47.4,7.1,45.2,2.3,55.6,22.4,33.9,-14.7,14.4,#beced5 #314d68 #597a93,0.48,0.43,16.3,2548,So the first guy they throw in
+Pink Prison,13,23.4,0.9,27,7.7,2.9,189.2,5.16,44.7,18.1,35.0,-5.8,23.3,#384159 #2e354d #627c93,0.53,0.48,9.8,1600,in is the biggest inmate
+Pink Prison,14,24.3,4.4,132,12.4,0.5,16.1,1.3,54.7,13.4,45.1,16.7,32.1,#d95584 #787787 #ee91b4,0.45,0.45,8.5,2038,"inmate in the building, 300 pounds of tattoos, laughing at walls. But when"
+Pink Prison,15,28.7,1.8,54,-9.4,-5.2,-13.6,0.46,56.5,21.6,30.0,-9.7,19.2,#c2c5c6 #5c788e #32465d,0.48,0.52,13.0,2347,"when they pull him out 15 minutes later,"
+Pink Prison,16,30.5,8.6,258,-10.6,-15.0,13.2,0.58,51.0,18.5,33.4,-13.5,15.0,#3d5b78 #a1a6b2 #1d2c49,0.48,0.44,15.1,3259,"the scientist asks skinniest guard there to arm wrestle him, and slams his hand down in two seconds. Wait, what? Well, nobody can explain it. But within a year,"
+Pink Prison,17,39.1,2.23,67,-44.8,43.8,-31.2,5.13,75.4,13.0,43.2,20.9,39.9,#b7cbbf #309941 #5da65e,0.49,0.46,15.3,1080,"year, jails all over the country are painting their"
+Pink Prison,18,41.33,1.67,50,0.8,5.4,93.5,1.71,68.7,20.2,27.2,-5.3,28.3,#79726f #e5e5e7 #6aafed,0.49,0.42,10.4,1771,their cells by the truckload. Until
+Pink Prison,19,43.0,2.03,61,96.2,-85.8,304.0,5.05,36.6,17.8,53.0,-18.8,24.7,#061a54 #080b2b #0b0e2e,0.5,0.47,10.6,1377,"one night, a guard forgets about the guy in"
+Pink Prison,20,45.03,1.27,38,-17.4,19.3,69.1,2.0,49.0,27.8,45.1,4.9,30.3,#cebfbe #ac7f71 #1f2e49,0.55,0.49,16.1,2663,in the pink cell. At 15
+Pink Prison,21,46.3,4.1,123,20.4,-19.7,59.9,1.05,57.0,12.2,53.5,11.9,36.2,#d05d8c #dd85d2 #686aa4,0.52,0.37,8.0,1601,"minutes, he's sitting quietly. At 20, pacing. And by the time they open door,"
+Pink Prison,22,50.4,1.1,33,-0.5,19.9,7.3,1.04,53.5,17.1,57.8,10.3,40.2,#e354a7 #67254c #e1b9e0,0.51,0.36,9.6,2029,he's trying to rip the bench
+Pink Prison,23,51.5,3.63,109,-14.5,4.7,-43.3,1.78,49.8,17.1,33.4,-8.5,21.3,#475372 #8b8baa #e2afcc,0.46,0.42,15.0,2883,"bench out of the floor. You see, scientist swore this pink drained"
+Pink Prison,24,55.13,2.17,65,3.5,4.8,51.3,0.74,58.5,18.9,28.4,-1.1,23.4,#daa6c8 #e9b1d2 #3f3651,0.41,0.37,17.1,2977,the fight out of anyone in 15 minutes. So
+Pink Prison,25,57.3,7.23,217,-16.1,106.5,74.9,1.65,66.3,13.7,30.6,10.9,27.1,#f09dbb #d25e88 #948e97,0.51,0.46,8.9,2944,"So jails used it to calm their most violent prisoners. But only works for 15 minutes. Leave someone in any longer, and does the exact"
+Pink Prison,26,64.53,0.7,21,0.5,3.8,-43.3,3.13,54.5,16.6,43.9,17.3,28.8,#a95774 #e688a8 #513341,0.52,0.45,12.8,2840,exact opposite.
+Railroads,1,0.0,2.3,69,18.2,8.5,101.3,2.11,32.8,17.9,51.8,14.8,27.0,#3c1f34 #302139 #9e949b,0.51,0.41,13.0,2445,He sawed gaps into a railroad every 39
+Railroads,2,2.3,1.2,36,11.7,12.5,9.0,1.63,49.7,17.0,54.9,22.5,43.5,#84a0d7 #704451 #d7663d,0.54,0.41,18.7,3011,39 feet. You
+Railroads,3,3.5,4.13,124,152.3,30.2,407.8,3.47,47.0,17.2,58.7,-26.5,37.0,#6691d6 #122b97 #999cca,0.55,0.51,7.4,1217,"see, two companies are racing to build a railroad along canyon so deep you can't"
+Railroads,4,7.63,0.97,29,4.5,14.7,-25.9,7.66,25.5,10.6,64.9,-26.1,32.7,#32265c #0f2892 #a38982,0.52,0.48,1.9,318,can't see the bottom.
+Railroads,5,8.6,1.8,54,-10.5,44.0,265.2,5.74,60.3,16.2,40.7,-7.3,30.8,#97b0df #76a2e2 #769edd,0.5,0.47,3.6,165,And whoever finishes first gets the whole
+Railroads,6,10.4,1.3,39,-18.9,-23.4,142.6,3.42,36.1,20.0,48.5,-2.4,32.4,#312139 #77729a #cf292b,0.52,0.47,14.2,2155,whole country's business.
+Railroads,7,11.7,1.9,57,8.0,5.3,7.4,0.4,48.6,14.7,59.5,3.7,48.1,#ad4d51 #598cd7 #2d2d83,0.53,0.43,18.7,4177,"He's the youngest engineer on job, and when"
+Railroads,8,13.6,0.9,27,59.4,-113.2,54.1,8.07,57.9,22.3,29.5,-6.3,24.5,#654d57 #7c6570 #372b3c,0.51,0.43,14.2,3247,when his boss sees a finger
+Railroads,9,14.5,1.1,33,-70.7,56.0,31.7,5.23,55.6,24.3,31.1,-5.8,27.4,#9bb2e2 #d2d4e8 #638dd9,0.51,0.39,14.1,3693,finger -wide gap between
+Railroads,10,15.6,1.33,40,-57.2,53.1,6.6,3.66,60.0,23.9,30.8,-5.9,26.1,#b0bee6 #d0d5ee #2f2539,0.51,0.48,13.6,3115,"every single rail, his"
+Railroads,11,16.93,1.87,56,40.3,-24.7,-9.5,4.92,46.1,17.6,59.5,35.1,47.0,#e45c23 #63353d #8090d2,0.52,0.42,25.1,3695,his face goes purple. You're wrecking my
+Railroads,12,18.8,2.5,75,213.7,-32.7,6.4,3.52,57.0,22.6,30.1,-9.3,24.2,#b8c3e2 #6e5c74 #3e2e3c,0.52,0.46,13.5,3509,my railroad! But he won't close a single one.
+Railroads,13,21.3,2.9,87,149.6,-16.7,181.7,4.74,46.1,19.0,47.9,-6.3,34.0,#3d2b39 #3e262d #adaac8,0.49,0.38,14.6,2623,"one. The other company lays their rails end -to -end, perfectly"
+Railroads,14,24.2,2.4,72,-197.1,13.8,-11.4,6.35,47.7,17.4,48.1,-9.7,35.1,#4581da #684443 #32283f,0.51,0.4,13.9,2422,"perfectly smooth, and finishes first. Their trains glide"
+Railroads,15,26.6,1.9,57,-2.9,2.0,166.5,1.72,30.2,18.3,68.6,25.1,41.9,#ab2f21 #301b33 #ddd8d9,0.49,0.41,12.0,1167,"glide across the canyon without a sound,"
+Railroads,16,28.5,0.5,15,-10.2,4.1,120.6,9.1,41.5,17.2,55.0,-10.9,39.1,#4c2f42 #362d5d #222a7a,0.48,0.49,10.3,1526,"sound, while his"
+Railroads,17,29.0,2.3,69,15.8,4.0,126.0,3.97,28.3,14.9,56.0,18.3,24.9,#562927 #3b282f #c7c9d6,0.52,0.4,8.5,1357,his go clickety -clack over every gap.
+Railroads,18,31.3,4.8,144,280.9,-1.1,-16.3,2.46,47.6,18.7,38.6,13.9,24.7,#6f4738 #52322d #bfb6c4,0.51,0.34,22.2,3432,"The newspapers start calling it the clickety -clack line, and everyone switches to quiet trains. Then"
+Railroads,19,36.1,0.5,15,19.4,16.8,-39.3,6.49,48.5,20.3,55.8,30.1,38.9,#434f3c #2d5f4a #2c644d,0.52,0.44,16.6,958,Then summer
+Railroads,20,36.6,1.63,49,77.3,-5.0,-23.6,5.87,55.0,15.1,65.1,52.7,44.3,#b1361b #b19386 #a78f88,0.49,0.44,22.0,2769,"summer comes, and something weird happens."
+Railroads,21,38.23,5.97,179,-21.2,20.4,40.6,0.74,56.0,18.7,59.5,43.5,43.2,#da7630 #592f30 #5d3d3a,0.5,0.43,21.2,2026,"happens. His gaps start shrinking. In May, you can fit a coin in them. By July, barely sheet of paper, and his"
+Railroads,22,44.2,3.8,114,7.8,66.2,-54.0,2.41,56.1,19.0,51.5,37.3,42.1,#c96231 #d2baaf #ede6e7,0.48,0.34,24.3,4643,"his boss is thrilled. See? Even your gaps know you were wrong. Meanwhile,"
+Railroads,23,48.0,2.73,82,173.3,-65.0,55.2,3.32,41.8,21.5,42.2,-8.2,25.9,#638fda #6692dc #9c6a82,0.49,0.39,13.4,2042,"Meanwhile, on the perfect railroad, rails have started groaning"
+Railroads,24,50.73,0.5,15,-27.4,16.8,6.2,4.75,48.6,24.8,39.2,13.7,29.0,#412734 #442a35 #3f2834,0.5,0.45,16.7,2731,groaning in
+Railroads,25,51.23,3.27,98,-180.7,101.6,237.1,3.53,46.8,20.0,44.9,-9.0,32.0,#6d3a3c #4a2c3b #b89db4,0.5,0.42,11.5,1868,"the afternoon sun, pushing against each other like they want to get out. On"
+Railroads,26,54.5,2.13,64,16.7,-19.4,42.8,1.48,59.1,18.7,51.1,38.1,41.4,#d3ae9a #da692c #554443,0.51,0.34,25.1,3993,"the hottest day anyone can remember, his"
+Railroads,27,56.63,1.07,32,45.7,-0.2,-1.1,1.78,59.5,19.7,41.1,20.8,36.4,#b9b7c6 #cc7b54 #723e42,0.56,0.36,23.4,3333,gaps finally close.
+Railroads,28,57.7,1.7,51,-10.6,16.5,-16.7,1.61,56.9,15.5,46.1,6.3,38.9,#ca8a6f #658ed6 #6c3240,0.53,0.33,18.7,3747,close. Rail touching rail.
+Railroads,29,59.4,3.6,108,-69.7,18.9,112.8,1.84,58.1,23.3,38.7,18.3,32.0,#d9c4bb #dbc3b4 #3c29a5,0.49,0.49,11.6,1704,"And halfway across the canyon, perfect railroad kicks sideways like a snake,"
+Railroads,30,63.0,1.53,46,-11.2,-142.2,-1.4,4.23,72.3,17.4,25.3,15.1,21.6,#e5d9d4 #8c5d74 #7c4e5d,0.49,0.53,7.5,901,"snake, right as a train rolls onto"
+Railroads,31,64.53,0.63,19,11.6,-29.8,-52.1,7.77,58.6,14.5,46.9,15.2,38.5,#869cdf #5d83e1 #6a4e5a,0.49,0.33,8.6,669,onto it.
+Random Numbers,1,0.0,0.4,12,22.3,58.4,-41.1,10.86,50.9,20.3,41.9,19.5,27.5,#643e2c #57392c #281e22,0.5,0.37,10.8,1606,If you ever
+Random Numbers,2,0.4,3.13,94,14.9,114.4,-46.0,2.33,51.3,23.4,40.4,14.2,24.7,#5c382a #d9cbc3 #4d7c7d,0.46,0.45,19.0,2763,"ever fake a number, there's way to tell human made it up."
+Random Numbers,3,3.53,2.77,83,-6.2,-98.2,253.2,2.71,68.4,17.3,30.4,4.6,20.5,#99c6dd #89b9d5 #6a5e53,0.48,0.42,15.9,4349,"A man stole 2 million dollars with fake checks,"
+Random Numbers,4,6.3,1.2,36,-2.0,-78.3,43.9,3.54,62.8,19.3,33.3,18.8,23.9,#b8b6b0 #7b8c88 #553930,0.53,0.44,13.4,2680,"checks, made every amount look"
+Random Numbers,5,7.5,1.03,31,-16.3,25.7,-35.5,2.34,63.7,19.7,33.4,18.7,23.9,#c49476 #d1cec1 #5d463b,0.53,0.47,14.2,2756,"look totally random,"
+Random Numbers,6,8.53,1.47,44,-28.9,5.3,7.2,1.66,62.5,18.6,31.7,13.3,22.8,#d5c6b5 #555254 #535049,0.52,0.53,19.7,3383,and still got caught.
+Random Numbers,7,10.0,1.5,45,-85.5,14.2,37.0,2.59,66.3,23.0,18.8,8.1,14.9,#f2e4ce #4c4a54 #30303a,0.49,0.59,9.1,1720,"But how? Well, a"
+Random Numbers,8,11.5,2.6,78,-5.1,-138.3,145.6,2.86,62.6,13.2,34.4,2.8,27.0,#4f81be #5788bb #6693b2,0.49,0.33,17.7,4491,a building with 19 floors. Step into the elevator
+Random Numbers,9,14.1,10.53,316,-37.0,16.8,99.5,0.63,67.6,17.3,35.3,17.3,26.3,#d0bca1 #845a3c #6fb1b2,0.5,0.4,18.8,5062,"and look at the buttons. Floors 2 through 9 each start with a different number, but floor 1 10 all way up to 19 1. That's more than half Real"
+Random Numbers,10,24.63,1.27,38,20.2,24.0,-81.1,6.92,69.4,11.6,41.3,30.5,30.4,#d6977a #848980 #628e7f,0.48,0.49,22.4,2532,"Real numbers work like that elevator,"
+Random Numbers,11,25.9,3.2,96,-41.7,-67.9,-79.5,2.53,71.8,14.2,40.8,33.6,24.2,#f5c98b #f6c98c #946a5a,0.47,0.48,10.9,1489,"elevator, so 1s show up way more than anything else. On"
+Random Numbers,12,29.1,2.63,79,4.5,11.1,44.0,0.89,61.3,22.6,45.8,31.8,23.1,#f4cca5 #b77a59 #6a3f30,0.47,0.55,12.2,1731,"top of that, real randomness is streaky."
+Random Numbers,13,31.73,3.6,108,11.2,0.0,92.8,1.84,49.8,15.3,46.3,27.6,29.6,#58614a #86552f #e5bb64,0.51,0.5,16.8,2419,"Flip a coin 100 times, and you'll usually get 6 heads in row."
+Random Numbers,14,35.33,3.07,92,83.0,-5.4,3.5,1.5,70.7,15.8,40.7,30.1,29.3,#f3c4a1 #ae6b5e #f7e4b8,0.51,0.42,9.6,1294,"His checks mostly began with a 7, 8, or 9, and"
+Random Numbers,15,38.4,2.1,63,66.1,9.2,-3.2,3.11,65.4,20.9,46.9,33.6,26.5,#f3c190 #6c3a2e #30a3a7,0.46,0.54,10.1,1701,"he avoided doubles to make them look random, but"
+Random Numbers,16,40.5,2.5,75,-108.9,5.8,-8.2,1.79,68.5,15.5,41.4,29.7,29.6,#f3bf9d #b2684e #a47b98,0.53,0.46,8.1,616,but truly random numbers are the opposite. So
+Random Numbers,17,43.0,4.1,123,8.6,24.3,20.0,0.49,48.9,19.5,35.8,20.6,22.7,#976e55 #4f4144 #e3ba90,0.46,0.42,27.5,4918,"So no matter how random you try to make yours, there's almost always a way tell."
+Roller Coasters,1,0.0,3.73,112,34.0,117.6,-75.0,3.9,48.0,13.5,59.3,-21.5,44.7,#437bcf #4e682b #5890dc,0.51,0.46,9.9,2513,"He bent the rollercoaster's loop out of shape. You see, it's first ride ever"
+Roller Coasters,2,3.73,1.47,44,-31.9,-37.1,82.6,4.12,50.7,16.3,64.4,-26.3,49.8,#2169d0 #486554 #cec4b2,0.5,0.47,10.2,2722,"ever to go upside down,"
+Roller Coasters,3,5.2,1.8,54,-16.0,-29.3,42.4,1.42,56.3,24.0,41.5,-2.6,36.5,#555b41 #3779c3 #e3d9d0,0.53,0.37,16.6,4455,"down, and it cost him everything. So"
+Roller Coasters,4,7.0,3.0,90,11.6,-34.2,57.1,1.22,51.6,14.5,60.2,-18.3,47.2,#386fce #826443 #bfc3d0,0.5,0.46,11.7,3707,So of course his rival copies it bolt for bolt. But the
+Roller Coasters,5,10.0,3.6,108,9.0,9.2,81.9,1.08,26.6,19.9,48.2,-5.9,19.0,#171927 #10101b #7c788b,0.5,0.38,22.3,8974,"the night before opening, his test dummy comes back crushed like a soda can."
+Roller Coasters,6,13.6,2.5,75,51.2,53.6,85.9,2.03,36.9,18.0,41.1,0.8,23.3,#3c3447 #67555d #f2eae4,0.56,0.4,18.2,6862,"can. But he can't miss the opening, so grabs a hammer"
+Roller Coasters,7,16.1,3.5,105,32.1,-17.0,92.7,1.91,30.1,15.2,61.0,-20.1,31.7,#253b79 #2a458f #121929,0.5,0.49,9.9,1277,"and beats the bottom into a long, lazy curve. Does he know what"
+Roller Coasters,8,19.6,1.6,48,-2.8,-7.0,46.9,1.06,32.2,19.0,54.4,-18.0,29.9,#344e89 #212234 #bcaca3,0.49,0.44,17.6,3038,what he's doing? Not really. His rival
+Roller Coasters,9,21.2,1.0,30,-14.8,11.1,19.8,1.19,33.2,19.0,52.8,-14.3,33.0,#1f2f61 #5d7260 #d2c7c1,0.45,0.55,17.0,4081,"rival laughs, then"
+Roller Coasters,10,22.2,4.63,139,5.3,21.0,21.0,1.28,23.1,11.6,64.8,-23.7,24.7,#213878 #1a2646 #a4b3cd,0.49,0.46,9.9,2232,"then sneaks in and cranks the sides together until loop is tall skinny, so first cart"
+Roller Coasters,11,26.83,1.77,53,6.2,-86.5,28.2,2.28,31.2,17.7,51.5,-16.9,25.7,#1e2d5e #5c5678 #a89ead,0.5,0.49,15.8,3818,cart will snap like a twig. The next
+Roller Coasters,12,28.6,1.5,45,-1.3,9.3,65.5,1.25,44.3,15.9,67.5,-7.4,51.5,#1b55b4 #982333 #a1afba,0.47,0.43,15.0,6112,"next morning, the town lines up at"
+Roller Coasters,13,30.1,1.5,45,-1.6,14.8,15.1,0.62,49.1,18.0,55.7,-17.1,44.6,#1d63c7 #a2aaaf #524a49,0.47,0.39,17.8,7085,"at the rival's perfect circle,"
+Roller Coasters,14,31.6,1.5,45,-19.0,17.7,60.0,1.54,51.1,17.6,56.2,-13.3,47.9,#2868c1 #5e6e43 #c8cace,0.47,0.44,16.7,4912,"circle, and the rival climbs in front to"
+Roller Coasters,15,33.1,1.0,30,-2.0,2.7,5.6,0.29,50.9,19.5,49.2,-11.6,42.6,#2863ba #1b5ec0 #dbd6d5,0.49,0.39,17.6,5482,to show off. The owner
+Roller Coasters,16,34.1,1.2,36,-21.6,-5.0,1.0,1.05,37.1,17.4,43.7,9.0,35.8,#2b343a #668768 #d23c2f,0.54,0.58,21.1,6912,"owner climbs into his, and"
+Roller Coasters,17,35.3,1.2,36,-63.2,23.6,-10.2,6.22,47.2,17.7,51.2,0.4,41.0,#2d71cc #233931 #2d383d,0.51,0.49,14.9,4206,as his cart tips over the
+Roller Coasters,18,36.5,1.1,33,-69.8,-82.0,27.4,5.4,56.0,27.0,29.2,-2.2,22.5,#c4cee4 #351e1f #341b1c,0.47,0.55,9.5,2089,"the first hill, he finally"
+Roller Coasters,19,37.6,2.63,79,3.5,-66.4,37.5,2.27,47.6,15.2,35.1,9.0,29.7,#709171 #344b38 #9c5d43,0.48,0.57,16.7,4510,"finally sees the tall, loop ahead. But it's"
+Roller Coasters,20,40.23,1.17,35,-4.7,77.4,-20.8,3.38,49.8,15.7,33.4,1.6,26.1,#668564 #2e5236 #8e9e8e,0.49,0.46,17.2,4663,"it's too late. You see,"
+Roller Coasters,21,41.4,1.9,57,-31.2,6.2,84.3,1.56,48.8,12.6,49.6,-21.5,41.5,#2a72cf #5a6762 #bdb49f,0.48,0.34,7.6,1474,a car can creep around hairpin turn at
+Roller Coasters,22,43.3,1.03,31,-44.0,13.8,89.6,3.46,54.5,14.0,41.9,-13.0,35.4,#57745e #3e8dd3 #bbc5bd,0.53,0.33,10.3,2439,"at 5, but take it"
+Roller Coasters,23,44.33,1.8,54,17.6,-2.4,194.4,3.62,58.7,20.6,18.0,-2.2,14.9,#849683 #4f4d58 #3c4138,0.51,0.4,13.1,3849,it at 60 and flips. A cart
+Roller Coasters,24,46.13,6.27,188,-108.4,-78.4,164.3,1.42,57.1,12.4,55.0,-11.2,49.0,#2b73d0 #49913a #b8bfc2,0.49,0.39,11.0,4764,"cart is fastest at the bottom of a loop, and perfect circle puts hairpin right there, which what crushed dummy. But his hammer"
+Roller Coasters,25,52.4,4.33,130,-18.4,312.4,117.6,3.56,50.0,15.5,51.3,-19.0,39.9,#3874d1 #436553 #393a3d,0.45,0.43,12.1,3314,"hammer made the bottom gentle, and rival's squeeze moved hairpin up top, where cart"
+Roller Coasters,26,56.73,2.2,66,65.2,-116.1,-37.7,4.56,45.9,23.1,33.8,-5.7,25.3,#302023 #302022 #1d222d,0.47,0.41,17.5,6424,cart is crawling. So he floats over without
+Roller Coasters,27,58.93,2.77,83,27.4,-116.1,146.6,7.52,63.8,16.9,24.1,-7.5,20.4,#b9c8e5 #97a9ac #607c64,0.46,0.48,10.7,2394,"without a scratch, just as the rival's cart hits bottom"
+Roller Coasters,28,61.7,1.47,44,5.9,11.8,-30.1,1.71,58.5,20.3,37.6,1.8,31.8,#a8b3d6 #708cca #d5c9ce,0.4,0.5,7.6,713,bottom of that perfect circle.
+Second Draw,1,0.0,0.93,28,1.9,1.1,7.1,0.78,58.4,18.2,37.1,-3.8,32.8,#ab9081 #69b2f9 #483a49,0.49,0.28,10.6,1829,The fastest gun in
+Second Draw,2,0.93,0.67,20,-45.1,30.3,18.1,5.89,55.0,18.2,35.4,2.2,29.3,#5a5670 #37395d #3488ee,0.51,0.28,12.2,336,in the west had one
+Second Draw,3,1.6,1.1,33,-43.3,18.7,26.5,5.15,60.2,15.7,46.2,-8.2,39.7,#c9ab8f #3b92f6 #4c4c6c,0.5,0.31,10.7,349,one rule. Never
+Second Draw,4,2.7,1.63,49,34.1,-29.3,59.7,4.43,44.6,19.9,37.5,-2.5,26.0,#3b5c8f #3d5c90 #43343f,0.47,0.38,14.9,1375,draw first. Imagine you're standing
+Second Draw,5,4.33,4.1,123,-20.4,11.2,-65.1,2.89,63.1,16.3,46.3,-9.8,37.9,#4fa7fb #ccaf96 #5b4957,0.5,0.33,9.5,927,"standing in the street at noon, staring down a guy everyone calls slow Eddie. His"
+Second Draw,6,8.43,1.2,36,-1.4,52.9,-23.7,2.22,55.0,19.6,35.9,1.5,27.9,#5f4b54 #c5a990 #3ba4ce,0.58,0.35,16.7,1536,"His hands are at his sides,"
+Second Draw,7,9.63,4.87,146,-31.5,68.2,-30.6,1.3,57.8,18.0,51.9,-13.2,44.8,#2889f8 #cbaf96 #5f4452,0.51,0.38,11.7,1597,"he hasn't even looked at his gun, and just nods you says, you. So grab for your gun"
+Second Draw,8,14.5,0.5,15,1.2,0.1,2.1,0.48,52.2,20.7,43.7,26.0,40.6,#bea991 #473740 #e64741,0.52,0.33,9.9,1166,gun faster than
+Second Draw,9,15.0,2.0,60,-31.0,2.8,-56.8,2.67,66.2,15.7,45.0,10.9,39.4,#d4af82 #3897f4 #916b4e,0.52,0.27,13.1,2021,"than you've ever moved in your life, yet"
+Second Draw,10,17.0,2.8,84,-31.1,-116.4,-26.0,2.17,61.3,17.3,43.6,-4.4,37.3,#99766d #3d99f9 #469ef9,0.5,0.31,12.5,1872,yet you're face down in the dirt before it clears holster. How
+Second Draw,11,19.8,1.23,37,-27.0,-32.6,9.3,1.85,62.7,18.5,33.7,21.0,23.3,#c39e7f #593445 #3b2d40,0.37,0.37,13.5,2581,How is that possible? Eddie
+Second Draw,12,21.03,4.67,140,-193.6,-9.1,-40.3,1.82,46.2,20.6,43.6,19.8,26.9,#c49b74 #442c37 #e6caa5,0.49,0.39,15.8,3126,Eddie isn't even fast. He'd lose a race to the saloon against guy carrying two beers. But men
+Second Draw,13,25.7,1.0,30,27.5,4.9,-8.6,1.23,49.1,16.7,42.1,2.9,33.7,#4c3f59 #697bb1 #d29a6b,0.48,0.4,10.9,982,men ride in from three
+Second Draw,14,26.7,4.5,135,-27.0,-54.6,25.3,1.75,48.7,18.4,43.5,9.3,34.6,#d7985f #503f55 #362b3e,0.49,0.42,11.1,1640,"three states away to duel him, and every one of them goes down the exact same way. only"
+Second Draw,15,31.2,4.3,129,3.2,-39.6,50.1,0.73,44.9,18.8,41.0,5.5,30.5,#4e3e59 #bb7e55 #7576a0,0.46,0.43,17.2,2339,"only weird thing anyone ever notices is that Eddie never looks at your face, he just stares"
+Second Draw,16,35.5,1.3,39,-1.5,-32.4,13.9,1.18,42.6,24.3,45.9,13.7,32.2,#362d4b #97514a #e6b98c,0.44,0.42,19.1,3854,"stares at your hand. see,"
+Second Draw,17,36.8,0.7,21,-109.7,16.8,-4.4,5.85,30.7,25.2,57.5,18.8,29.0,#341627 #7c382e #f5cdac,0.44,0.37,11.5,1983,think about the last
+Second Draw,18,37.5,1.63,49,106.4,3.9,-19.8,5.33,27.6,22.1,58.6,17.9,27.8,#321625 #813c2f #f5d1b8,0.5,0.37,10.0,2130,last time your phone slid off a table.
+Second Draw,19,39.13,1.17,35,27.6,8.4,-8.3,2.02,27.4,23.3,61.5,21.6,27.4,#351525 #7d2722 #f5ceaf,0.56,0.4,7.4,1950,table. You caught it before you
+Second Draw,20,40.3,2.5,75,-24.8,29.2,-7.0,3.29,25.2,21.9,55.1,9.3,23.8,#36182d #925448 #e5bfb5,0.53,0.45,10.0,2417,"even realized it was falling, because you never decided"
+Second Draw,21,42.8,1.1,33,10.4,-2.2,86.0,2.95,32.3,29.1,50.6,11.1,21.4,#301425 #f0ccb9 #f0ccba,0.5,0.46,9.1,2131,"to catch it, your body just"
+Second Draw,22,43.9,0.7,21,76.4,38.7,1084.3,17.11,62.8,34.3,32.2,15.3,18.8,#fbdeb9 #2a1927 #2c1a29,0.5,0.44,6.0,2031,just did.
+Second Draw,23,44.6,2.83,85,-17.4,-53.5,-47.4,4.17,36.2,22.2,44.2,6.0,21.0,#382c34 #7d6985 #dec0a4,0.49,0.42,14.1,1809,"But when you went for your gun, had to decide the exact"
+Second Draw,24,47.43,1.07,32,-1.0,-2.9,6.2,0.43,42.8,25.2,46.2,8.8,25.5,#343234 #8e675e #cdc6c2,0.47,0.45,20.5,3348,"exact moment to draw, and"
+Second Draw,25,48.5,1.3,39,7.8,1.3,-8.2,0.65,47.4,28.9,43.7,8.3,24.6,#443732 #dcbba0 #a4d4f9,0.5,0.43,16.5,3786,and that tiny decision slowed
+Second Draw,26,49.8,1.7,51,13.0,5.6,-32.4,1.05,32.9,20.8,57.0,9.0,27.3,#362f2a #a66e47 #224b46,0.52,0.45,14.5,1866,slowed your hand down. Eddie never
+Second Draw,27,51.5,1.8,54,6.0,10.8,7.2,3.34,20.8,18.0,76.5,-27.4,28.0,#0a1240 #132b84 #7984ba,0.46,0.37,8.0,229,"decides anything, he just waits for"
+Second Draw,28,53.3,0.8,24,-4.6,2.3,30.1,1.35,34.5,22.0,59.2,-24.5,26.5,#121e50 #4960a6 #9896c1,0.48,0.38,12.8,733,for your hand to twitch
+Second Draw,29,54.1,1.97,59,-12.6,24.0,-12.6,0.9,26.2,18.6,69.5,-19.9,37.7,#0d1c68 #7f5a71 #f2d2ad,0.48,0.47,11.1,1914,and lets his body react on its own.
+Storm Oil,1,0.0,1.0,30,34.0,-107.9,-33.0,5.41,55.6,25.8,59.0,0.4,57.8,#984d2b #276be9 #dee7ec,0.47,0.42,18.5,5090,He poured cooking oil
+Storm Oil,2,1.0,1.23,37,92.4,-98.2,-17.8,6.25,50.9,24.9,69.6,12.8,54.5,#89331a #bb481f #351c1a,0.51,0.44,14.4,2913,oil into the sea. With a pirate
+Storm Oil,3,2.23,1.17,35,94.8,36.6,360.3,7.74,58.6,21.3,62.1,-4.1,55.4,#1e72ec #301a20 #4d2d30,0.52,0.38,18.7,4040,pirate ship so close behind
+Storm Oil,4,3.4,2.6,78,0.1,-0.6,205.5,1.41,40.0,28.2,60.1,30.8,42.1,#321c22 #ce682d #e7e3e2,0.43,0.4,18.6,6125,"behind them, he could hear the pirates laughing. His captain"
+Storm Oil,5,6.0,4.3,129,-89.6,0.9,39.5,1.12,54.5,29.7,47.9,11.4,34.5,#422926 #b39b6f #ddecf1,0.51,0.45,16.7,5282,"grabs him by the collar and goes, We're about to get boarded, you're making soup? But he doesn't"
+Storm Oil,6,10.3,1.2,36,-15.5,31.8,11.0,2.08,56.3,28.3,45.9,14.3,40.4,#47485f #dbe1e6 #3c3233,0.48,0.49,17.3,6214,doesn't even look up. He just points
+Storm Oil,7,11.5,1.23,37,-29.1,120.8,-59.8,5.55,41.6,24.9,55.7,-1.6,40.6,#24336a #784025 #1b54c7,0.49,0.55,15.6,4810,points at the black clouds.
+Storm Oil,8,12.73,3.77,113,11.0,0.5,15.9,0.39,47.1,26.2,51.5,7.3,44.3,#373b62 #cd6127 #f1f0f3,0.49,0.5,13.5,5175,Steer into the storm. The captain yells that they'll never survive it. And
+Storm Oil,9,16.5,1.9,57,-0.4,9.9,36.4,0.8,55.8,26.5,54.9,21.7,39.9,#c8863c #2d312e #c5deee,0.49,0.42,18.0,5989,"all he gets back is, trust the oil."
+Storm Oil,10,18.4,0.43,13,-60.9,-122.7,-22.7,13.38,50.8,23.3,64.4,16.7,48.6,#146be0 #0f67e1 #0c67e2,0.52,0.49,16.8,5386,"oil. But then,"
+Storm Oil,11,18.83,0.97,29,-61.2,-21.1,130.4,8.39,43.4,25.1,55.8,-6.5,37.0,#161839 #1c3c7c #1a7bea,0.5,0.46,15.7,3582,"then, a grappling hook"
+Storm Oil,12,19.8,0.8,24,88.4,8.7,13.6,10.88,63.4,22.1,46.5,0.3,33.5,#a1d1f7 #bd8542 #3e4435,0.5,0.5,21.7,4440,hook clangs off the
+Storm Oil,13,20.6,2.13,64,76.7,24.4,-47.3,3.06,42.0,27.2,55.2,9.2,34.1,#211e34 #1a1933 #b7d2e4,0.47,0.39,17.0,4780,"the railing. So captain turns wheel, and pirates"
+Storm Oil,14,22.73,0.67,20,-1.0,-4.3,36.9,1.71,35.5,26.3,58.5,6.7,33.8,#302437 #1e1c36 #a3a1b9,0.5,0.42,15.2,4806,pirates couldn't
+Storm Oil,15,23.4,3.13,94,28.4,83.6,224.7,2.4,47.0,26.8,53.9,17.2,41.8,#3b2b44 #d18445 #c5cee3,0.48,0.41,15.9,5847,couldn't be happier. Why waste a cannonball when the storm will do it for free?
+Storm Oil,16,26.53,2.57,77,-1.3,17.5,19.5,1.28,36.5,11.0,74.0,-43.6,34.1,#2344cc #132195 #7492ea,0.49,0.49,4.5,673,"free? Deeper in, the waves get taller than mast."
+Storm Oil,17,29.1,0.8,24,-3.3,-0.3,4.6,0.34,33.7,13.0,80.2,-47.1,35.9,#121f8e #202b9c #0b177b,0.5,0.39,5.8,620,mast. And the crew is
+Storm Oil,18,29.9,0.9,27,0.5,3.2,37.3,1.2,44.3,17.3,62.2,-13.0,56.5,#314ed1 #d78e76 #44394a,0.5,0.37,16.9,4477,is tying themselves to
+Storm Oil,19,30.8,0.6,18,11.5,-1.5,0.9,0.72,41.0,20.7,57.6,-4.4,51.6,#512e35 #3251da #d4978a,0.42,0.36,15.9,3786,to anything bolted
+Storm Oil,20,31.4,0.9,27,33.5,0.7,1.4,1.61,40.0,22.4,62.1,-5.8,53.8,#5e3129 #2f55d9 #e7e2e1,0.43,0.36,14.1,4204,bolted down. But
+Storm Oil,21,32.3,2.2,66,-18.0,8.9,-11.2,1.24,32.8,26.6,59.1,-3.0,42.1,#361d26 #1d2e98 #dcd0c5,0.45,0.48,19.7,7439,he's still pouring. A little at a time.
+Storm Oil,22,34.5,2.2,66,61.7,52.9,-66.4,3.26,36.5,13.7,74.2,-36.3,50.7,#2345cf #502c44 #9598c8,0.6,0.48,11.7,2925,Always on the side wind is coming from.
+Storm Oil,23,36.7,2.5,75,-91.7,47.4,153.0,3.14,24.7,16.1,81.2,-36.0,41.4,#162284 #0d052a #0f062f,0.49,0.53,12.1,1870,"Then the pirates swing into board. And up ahead,"
+Storm Oil,24,39.2,1.63,49,-11.4,15.7,9.7,0.65,37.7,8.8,73.5,-48.9,31.5,#3146cb #1e2c97 #182890,0.49,0.35,2.5,120,a wave big enough to swallow both
+Storm Oil,25,40.83,1.97,59,-10.1,4.2,18.6,0.55,33.5,9.8,75.8,-47.2,33.6,#3141c8 #1a288e #618ef4,0.51,0.37,2.9,107,both ships rises out of the dark.
+Storm Oil,26,42.8,2.83,85,-104.8,-55.0,-59.6,2.86,44.8,26.7,60.6,28.1,33.4,#612917 #b46a46 #edc69d,0.52,0.38,15.2,3369,"You see, really carried oil just for this."
+Storm Oil,27,45.63,4.2,126,-4.3,26.1,89.8,1.41,57.5,30.2,53.4,32.0,34.1,#f1be7e #df9f6e #f9f4dd,0.49,0.45,16.0,4474,They called it storm oil. Ever blown on a bowl of soup? The broth ripples. But
+Storm Oil,28,49.83,1.87,56,-6.6,-28.0,148.7,2.05,78.7,12.2,65.6,64.2,39.4,#f79b3c #fee95a #fdfabb,0.48,0.41,10.6,2949,But the oily spots stay perfectly smooth.
+Storm Oil,29,51.7,0.8,24,-0.6,0.4,26.5,3.77,88.8,6.4,55.3,54.3,36.7,#fed73d #fdfcc1 #fefab4,0.49,0.41,4.9,1441,smooth. Because your
+Storm Oil,30,52.5,8.2,246,-29.8,64.0,-37.8,1.57,36.8,12.4,75.3,-45.3,37.1,#2241c4 #26298b #292479,0.47,0.44,8.2,1230,"breath can't grab them. And a wave crash if the wind it. So when reaches their oily patch of sea, it just lifts ship and sets down. 50"
+Storm Oil,31,60.7,3.87,116,28.8,35.6,-36.8,1.2,37.2,16.0,77.6,-46.4,39.6,#0f1e9d #1222a1 #7d96f5,0.5,0.39,9.9,1447,"50 yards behind, it curls over and drops straight onto the pirate's deck."
+Window,1,0.0,1.93,58,-1.2,0.6,104.4,1.19,27.4,21.1,51.8,-8.1,26.2,#222248 #836874 #decab7,0.49,0.48,9.7,1371,"Gambling is illegal in Japan, yet"
+Window,2,1.93,2.77,83,2.3,7.7,-77.8,2.31,26.5,18.1,60.9,-14.6,25.9,#294984 #111b38 #9b7f91,0.54,0.44,12.7,2082,yet there's a gambling hall on almost every street.
+Window,3,4.7,3.43,103,8.6,52.5,779.0,2.64,43.2,22.7,46.9,24.0,24.6,#50221f #916c56 #cbbeb1,0.48,0.48,14.6,3098,"Inside, thousands of machines are flashing and screaming while people"
+Window,4,8.13,2.37,71,-18.3,34.9,151.7,1.78,44.1,25.5,47.4,24.2,25.5,#916f56 #431b17 #e8c9a7,0.49,0.5,13.5,2556,carry out buckets full of steel balls. Police
+Window,5,10.5,3.33,100,60.1,-3.0,2.6,0.69,27.7,20.6,58.2,-0.7,30.8,#27192b #483966 #d9ad85,0.5,0.45,14.4,2101,"Police stroll right past the door, but nobody ever gets arrested. So,"
+Window,6,13.83,2.6,78,-64.2,-16.2,-15.2,1.07,35.3,26.3,47.0,18.9,24.2,#2b1614 #85684e #e2d0b1,0.48,0.44,18.9,3262,"So, you win a bucket yourself and try to cash it in, but"
+Window,7,16.43,7.57,227,-23.0,1.7,227.7,0.62,59.5,24.2,42.5,25.9,25.7,#dbc0a9 #683724 #ad7f5f,0.51,0.52,21.1,4317,"but the counter won't give you a single yen. Instead, can pick cookies, chocolate, bottle of shampoo, or few tiny plastic tokens. The"
+Window,8,24.0,1.63,49,14.1,6.8,19.4,0.66,58.7,28.2,40.7,22.0,22.8,#e2cbb5 #531e15 #af7f70,0.51,0.53,17.6,3519,The guy in front of you takes the tokens and
+Window,9,25.63,1.3,39,10.0,4.9,13.9,0.59,55.3,22.6,40.4,14.2,30.9,#d5b6a7 #905546 #373c7a,0.51,0.4,16.7,3710,heads straight outside. You
+Window,10,26.93,10.1,303,-57.2,-2.1,501.3,0.88,25.9,17.1,52.2,-12.1,25.7,#1f2038 #1c192d #c9b49f,0.5,0.53,8.8,822,"follow him around the corner to a little window in wall with no sign. see, that isn't part of gambling hall. It's technically separate shop just happens buy those exact tokens. So,"
+Window,11,37.03,3.7,111,-20.2,-1.9,28.7,0.4,23.3,15.5,58.9,-6.4,29.8,#1d1e46 #68343d #9b7d8e,0.51,0.46,10.1,994,"So, the hall only ever gives out prizes and shop is just buying one."
+Window,12,40.73,2.8,84,0.1,1.2,30.3,0.4,32.7,25.8,49.0,-6.6,25.4,#1d2545 #9c7c73 #dfc3aa,0.54,0.47,11.1,1547,"He slides the tokens through, a hand over cash, and"
+Window,13,43.53,1.5,45,2.1,0.4,-6.3,0.22,21.7,12.4,57.2,-18.2,23.6,#1c1d41 #3b356b #6e7ad0,0.4,0.57,8.3,958,"and on paper, nobody gambles."
