@@ -84,13 +84,13 @@ def room6():
     for a in range(9): d = V((math.cos(a * 2.4), math.sin(a * 2.4), 0)); p = V((-2.0, .95, .27)); sweep('lf6', bez(p, p + d * .10 + V((0, 0, .30)), p + d * .27 + V((0, 0, .20 + .05 * (a % 3))), 10), lambda t: .006 + .024 * math.sin(math.pi * t), gn, 8)
 def flame6(): return [sweep('fl6', [(0, 0, .0), (0, 0, .03), (0, 0, .06), (0, 0, .12)], lambda t: .024 * math.sin(math.pi * min(1, .15 + t * .85)) ** .9 + .001, flat('fl6', (1., .55, .10), .5, emit=6.), 14), ball((0, -.012, .035), .011, flat('fi6', (1., .92, .62), .5, emit=10.), (1, 1, 1.9), 12)]
 def light6(kind, p, t, e, col, size=1.):
-    l = bpy.data.lights.new('L6', kind); l.energy = e; l.color = col; o = bpy.data.objects.new('L6', l); bpy.context.collection.objects.link(o); o.location = RO + V(p)
+    l = bpy.data.lights.new('L6', kind); l.energy = e; l.color = col; o = bpy.data.objects.new('L6', l); bpy.context.collection.objects.link(o); o.location = RO + V(p); o.visible_camera = False
     if kind == 'AREA': l.size = size; o.rotation_euler = (V(t) - V(p)).to_track_quat('-Z', 'Y').to_euler()
     else: l.shadow_soft_size = size
     return o
 def rooms():
     G['room'] = group('room6', made(room6)); G['bed'] = group('bed6', made(bed6)); G['blk'] = blanket(); G['flm'] = group('flm6', made(flame6)); G['room'].location = RO; G['bed'].location = RO + BED
-    G['L6'] = [light6('POINT', G['cdl'] + V((0, -.10, .10)), 0, 16, (1, .62, .26), .05), light6('AREA', (-1.3, -1.6, 2.5), (.2, 1.5, .6), 88, (1, .82, .60), 1.4), light6('AREA', (2.0, -1.4, 1.9), (.2, 1.6, .8), 34, (.62, .76, 1.), 1.6), light6('AREA', (.6, 2.45, 2.3), (.3, 1.3, .3), 11, (.55, .70, 1.), .8)]
+    G['L6'] = [light6('POINT', G['cdl'] + V((0, -.10, .10)), 0, 16, (1, .62, .26), .05), light6('AREA', (-1.3, -1.6, 2.5), (.2, 1.5, .6), 72, (1, .82, .60), 1.4), light6('AREA', (2.0, -1.4, 1.9), (.2, 1.6, .8), 34, (.62, .76, 1.), 1.6), light6('AREA', (.6, 2.45, 2.3), (.3, 1.3, .3), 11, (.55, .70, 1.), .8)]
     cs = made(cap6); t = G['t5']['head']; G['cap'] = cs
     for o in cs: mw = o.matrix_world.copy(); o.parent = t; o.matrix_parent_inverse = Matrix(); o.matrix_basis = mw
 def build6():
@@ -104,7 +104,7 @@ def build6():
 hide6 = V((0, 0, -60)); SG = (31.0, 2.80)                                                  # the sign: place along the lane, metres to the right
 PASSING = ((1513, .62), (1534, .80), (1554, .70)); QT = 640
 def sk(i, f): t, v = PASSING[i]; return SG[0] - v * (f - t)
-E['sadw'] = dict(eyes='wide', brow=.06, tilt=1.0, mouth='frown'); E['hope'] = dict(E['happy']); E['tender'] = dict(E['happy'], mouth='smile'); E['whisper'] = dict(eyes='half', brow=.05, tilt=.5, mouth='smile')
+E['sadw'] = dict(eyes='wide', brow=.06, tilt=-1.0, mouth='frown'); E['hope'] = dict(E['happy']); E['tender'] = dict(E['happy'], mouth='smile'); E['lookbed'] = dict(eyes='wide', brow=.04, tilt=-.3, mouth='smile', pupil=(-.7, .8)); E['whisper'] = dict(eyes='half', brow=.05, tilt=.5, mouth='smile')
 def signM(f):
     a = lane(SG[0] - .5); b = lane(SG[0] + .5); yaw = -math.atan2((b - a).x, (b - a).y); th = 0; tl = 0; dr = 0
     for (t, v), turns in zip(PASSING, (1.5, 2.5, 3.0)):
@@ -117,14 +117,14 @@ def people_k(f, cam):
     out = []; Mc = mat6(G['cars'][0], sk(0, f), 1.2, .5 * math.sin(f * 1.5)); Mj = mat6(G['jet'][0], sk(1, f), 1.45, .5 * math.sin(f * 1.3))
     k, P_, a, Pr, e = driver(570 + (f - 1485), Mc); out.append((k, P_, a, Pr, 'happy')); out.append(Y5.Y4.Y3.f_rich(700 + (f - 1485) % 50, cam, Mj)); return out
 # --- take L
-def sl(f): return 10.35 - .013 * (f - 1574)
+def sl(f): return 9.75 - .004 * (f - 1574)
 def queue6(f):
     s = sl(f); G['M'] = dict(car=onlane(G['cars'][0], s, 1.2, 1, .3 * math.sin(f * .3)), bus1=onlane(G['bus1'], s + 6.3, 2.6, SB, .5 * math.sin(f * .21)), bus2=onlane(G['bus2'], s + 14.4, 2.6, SB, .5 * math.sin(f * .23 + 1)))
-WHO = (('pt_granny', 1.55, (-3.55, 7.05)), ('pt_kid', 1.12, (-2.62, 6.75)), ('pt_teen', 1.62, (-1.72, 7.15)), ('pt_lady', 1.66, (-.72, 6.95))); FLIP = (1676, 1673, 1669, 1665)
+WHO = (('pt_lady', 1.66, (-2.90, 6.95)), ('pt_teen', 1.62, (-1.90, 7.15)), ('pt_kid', 1.12, (-1.00, 6.60))); FLIP = (1674, 1670, 1666)
 def phoner(i, f, cam):
     n, h, xy = WHO[i]; D = h / 2.69; t = FLIP[i]; b = math.sin(f * .21 + i * 1.7); u = E_(f, t, t + 7); an = math.sin(math.pi * seg(f, t - 5, t)); jl = math.sin(math.pi * seg(f, t + 5, t + 13)); P_ = V((*xy, 0)); Pr = dict(RR.idle(0), breathe=0); hz = headz(n) / D
-    Pr['lean_side'] = 3 * b - 5 * an + 4 * jl; Pr['hip_dy'] = .03 + .025 * b + .05 * an; Pr['air'] = .05 * abs(b) * (1 - u) * (i == 1); Pr['head_dy'] = .03 * u; tx, ty = .80, hz - .10 + .04 * b + .16 * u - .05 * an
-    Pr['arms'] = {1: T.reach(n, Pr, 10, 1, tx - .02, ty - .10, .10, .06), -1: mixP(u, [(-.34, .24, .02), (-.30, .48 + .04 * b, .08)], [(-.44, .14, .06), (-.72, -.04 - .06 * b, .12)])}; X['ph6'][i] = (P_, D, tx, ty, u, an); CROP[n] = -9
+    Pr['lean_side'] = 3 * b - 5 * an + 4 * jl; Pr['hip_dy'] = .03 + .025 * b + .05 * an; Pr['air'] = .05 * abs(b) * (1 - u) * (n == 'pt_kid'); Pr['head_dy'] = .03 * u; tx, ty = -.86, hz - .10 + .04 * b + .16 * u - .05 * an
+    Pr['arms'] = {-1: T.reach(n, Pr, 10, -1, tx + .02, ty - .10, .10, .06), 1: mixP(u, [(.34, .24, .02), (.30, .48 + .04 * b, .08)], [(.42, .16, .06), (.60, -.04 - .06 * b, .12)])}; X['ph6'][i] = (P_, D, tx, ty, u, an); CROP[n] = -9
     return n, P_, 10, Pr, ('glad' if i % 2 else 'glad2') if f < t - 5 else blink(f, t + 1, 'jumpy', 'sadw') if f >= t - 2 else 'jumpy'
 def people_l(f, cam):
     queue6(f); M = G['M']; out = []; q = QT + f - 1574; k, P_, a, Pr, e = driver(q, M['car']); out.append((k, P_, a, Pr, 'happy')); act = ('phone', 'wave', 'phone', 'cheer', 'phone', 'wave')
@@ -133,13 +133,13 @@ def people_l(f, cam):
         for i, n in enumerate(PASS[b]):
             if b == 2 and n in ('ps0', 'ps1', 'ps2'): n = {'ps0': 'ps5', 'ps1': 'ps3', 'ps2': 'ps4'}[n]
             r = rider(n, i, q, M[st], -1, act[i], 560); out.append(r); act[i] == 'phone' and X['ph2at'].append((r, 2 * ((q + 7 * i) // 2) % (24, 28, 32, 20, 28, 24)[i] / (24, 28, 32, 20, 28, 24)[i]))
-    if f > 1628: out += [phoner(i, f, cam) for i in range(4)]
+    if f > 1600: out += [phoner(i, f, cam) for i in range(len(WHO))]
     return out
 # --- take M
-PM = RO + V((.83, 1.32, 0)); UP = 1737
+PM = RO + V((.76, 1.32, 0)); UP = 1737
 def edge(f): return lerp(.445, -.10, E_(f, UP, UP + 15)), .11 * math.sin(math.pi * seg(f, UP - 2, UP + 15))
 def lump(x, y, br):
-    a = 1 - ((x + .05) / .29) ** 2 - (y / .235) ** 2; b = 1 - ((x - .25) / .185) ** 2 - ((y + .06) / .18) ** 2; p = (.250 + br) * math.sqrt(a) if a > 0 else 0; q = .345 * math.sqrt(b) if b > 0 else 0; return (p ** 6 + q ** 6) ** (1 / 6)
+    a = 1 - ((x + .03) / .32) ** 2 - (y / .275) ** 2; b = 1 - ((x - .25) / .185) ** 2 - ((y + .06) / .20) ** 2; p = (.250 + br) * math.sqrt(a) if a > 0 else 0; q = .345 * math.sqrt(b) if b > 0 else 0; return (p ** 6 + q ** 6) ** (1 / 6)
 def blanketpose(f):
     xe, li = edge(f); pl = E_(f, UP, UP + 15); br = .012 * math.sin(f * .16); me = G['blk'].data; c = []
     for i in range(BN):
@@ -154,9 +154,9 @@ def turtlebed(f):
 def painter_m(f, cam):
     k = KQ; D = DQ; b = math.sin(f * .16); P_ = PM.copy(); Pr = dict(RR.idle(0), breathe=0); ang = 330; sh = E_(f, 1709, 1717) * (1 - E_(f, 1725, 1733)); ov = math.sin(math.pi * seg(f, 1716, 1728)); go = E_(f, UP - 9, UP); pt = E_(f, UP + 17, UP + 23); pa = math.sin((f - UP - 20) * .42)
     Pr['hip_dy'] = .50 + .010 * b; Pr['lean_side'] = 1.8 * b - 8 * go + 3 * sh; Pr['head_dy'] = -.015 * b - .05 * sh + .05 * go; Pr['legs'] = {1: [(.25, .16, .10), (.27, .54, .10)], -1: [(-.16, .15, .10), (-.18, .54, .10)]}
-    xe, li = edge(f); hw = RO + BED + V((xe - .02, -.20, MT_ + .05 + lump(max(-.05, xe - .06), -.1, 0) * .9 + li)); hp = RO + BED + V((-.02, -.22, MT_ + .285 + .028 * pa)); hw = hw.lerp(hp, pt); rest = [(-.30, .22, .10), (-.12, .42, .12)]; shr = lambda s: [(s * .40, .10, .08), (s * .74, -.06 - .05 * ov, .12)]
-    Pr['arms'] = {-1: mixP(go, mixP(sh, rest, shr(-1)), T.reach(k, Pr, ang, -1, *on_card(P_, D, cam, hw), .12, .06)), 1: mixP(sh, [(.32, .24, .06), (.20, .46, .12)], shr(1))}; CROP[k] = -900
-    return k, P_, ang, Pr, ('smug' if f < 1708 else blink(f, 1708, 'smug', 'whisper') if f < UP - 4 else blink(f, UP - 4, 'whisper', 'lookL') if f < UP + 14 else blink(f, UP + 14, 'lookL', 'tender')), None
+    xe, li = edge(f); hw = RO + BED + V((xe - .02, -.20, MT_ + .05 + lump(max(-.05, xe - .06), -.1, 0) * .9 + li)); hp = RO + BED + V((.09, -.06, MT_ + .225 + .028 * pa)); hw = hw.lerp(hp, pt); rest = [(-.30, .22, .10), (-.12, .42, .12)]; shr = lambda s: [(s * .40, .10, .08), (s * .74, -.06 - .05 * ov, .12)]
+    ra = [tuple(q) for q in T.reach(k, Pr, ang, -1, *on_card(P_, D, cam, hw), .12, .06)]; ra[0] = (ra[0][0], ra[0][1] - .17 * pt, *ra[0][2:]); Pr['arms'] = {-1: mixP(go, mixP(sh, rest, shr(-1)), ra), 1: mixP(sh, [(.36, .22, .06), (.33, .47, .12)], shr(1))}; CROP[k] = -900
+    return k, P_, ang, Pr, ('smug' if f < 1708 else blink(f, 1708, 'smug', 'whisper') if f < UP - 4 else blink(f, UP - 4, 'whisper', 'lookbed') if f < UP + 14 else blink(f, UP + 14, 'lookbed', 'tender')), None
 
 
 # ------------------------------------------------------------------ hooks
@@ -172,13 +172,13 @@ def painter6(f, cam):
     return (KQ, hide6.copy(), 330, dict(RR.idle(0), breathe=0), 'happy', None) if S in ('K', 'L') else _ptr6(f, cam)
 TW.people = people6; TW.apply = apply6p; A.painter = painter6; ro = lambda x, y, z: tuple(RO + V((x, y, z)))
 A.CAMS.update({
-    'K': [(1485, rc(29.35, 3.75, 1.75), rc(31.0, 2.35, 1.72), 27.5, 1.6), (1505, rc(28.3, 3.55, 1.45), rc(31.3, 1.95, 1.66), 27.5, .8), (1530, rc(26.7, 2.75, 1.00), rc(31.2, 1.60, 1.55), 27.5, -1.0), (1556, rc(27.6, 2.45, 1.20), rc(31.2, 2.05, 1.60), 27.5, -.4), (1587, rc(28.9, 2.75, 1.60), rc(31.0, 2.60, 1.74), 27.5, 1.2)],
-    'L': [(1574, rc(19.0, -3.6, 2.7), rc(23.5, -.2, 1.7), 27.5, 1.4), (1596, rc(14.6, -3.2, 3.0), rc(19.5, -.2, 1.6), 27.5, .4), (1620, rc(7.6, -2.6, 3.3), rc(13.0, -.4, 1.4), 27.5, -.8), (1642, (-1.35, 1.9, 2.35), (-1.35, 7.4, 1.25), 27.5, -.2), (1664, (-1.35, 2.75, 1.62), (-1.65, 7.0, 1.22), 27.5, .4), (1698, (-1.90, 3.75, 1.38), (-2.15, 7.0, 1.12), 27.5, 1.0)],
-    'M': [(1686, ro(-1.72, .55, 1.20), ro(-1.05, 2.0, 1.12), 27.5, -1.4), (1706, ro(-1.15, -.75, 1.36), ro(-.25, 1.6, 1.02), 27.5, -.4), (1728, ro(-.35, -1.15, 1.34), ro(.28, 1.4, .92), 27.5, .4), (1750, ro(.20, -.55, 1.12), ro(.36, 1.4, .82), 27.5, .4), (1775, ro(.42, .02, .92), ro(.34, 1.4, .74), 27.5, -.8)]})
+    'K': [(1485, rc(29.35, 3.75, 1.75), rc(31.0, 2.35, 1.72), 27.5, 1.6), (1505, rc(28.3, 3.55, 1.45), rc(31.3, 2.10, 1.66), 27.5, .8), (1530, rc(26.7, 2.75, 1.00), rc(31.2, 1.95, 1.55), 27.5, -1.0), (1556, rc(27.6, 2.45, 1.20), rc(31.2, 2.30, 1.60), 27.5, -.4), (1587, rc(28.9, 2.75, 1.60), rc(31.0, 2.60, 1.74), 27.5, 1.2)],
+    'L': [(1574, rc(19.0, -3.6, 2.7), rc(23.5, -.2, 1.7), 27.5, 1.4), (1596, rc(14.6, -3.2, 3.0), rc(19.5, -.2, 1.6), 27.5, .4), (1620, rc(7.6, -2.6, 3.3), rc(13.0, -.4, 1.4), 27.5, -.8), (1643, (-1.75, 1.0, 2.35), (-1.75, 7.0, 1.25), 27.5, -.2), (1666, (-2.0, 1.85, 1.62), (-2.0, 7.0, 1.20), 27.5, .4), (1698, (-2.25, 2.70, 1.36), (-2.06, 7.0, 1.16), 27.5, 1.0)],
+    'M': [(1686, ro(-1.72, .55, 1.20), ro(-1.05, 2.0, 1.12), 27.5, -1.4), (1704, ro(-1.00, -1.15, 1.42), ro(.18, 1.5, 1.02), 27.5, -.4), (1726, ro(-.15, -1.62, 1.38), ro(.36, 1.4, .98), 27.5, .4), (1750, ro(.28, -1.50, 1.20), ro(.46, 1.4, .92), 27.5, .4), (1775, ro(.56, -1.05, 1.02), ro(.50, 1.4, .84), 27.5, -.8)]})
 def petals(f):
     for o, c, a, b, h, ph in G['pet']:
         t = (f - PASSING[c][0] + 3 - 5 * a) / 34; o.location = hide6
-        if G['S'] == 'K' and 0 < t < 1: s = SG[0] + 3 - 4.5 * a - 5.5 * (1 - (1 - t) ** 2); o.location = V(rc(s, 1.7 + .9 * b + .5 * math.sin(5 * t + ph), .05 + (1.1 + 1.1 * h) * math.sin(math.pi * min(1, t * 1.02)) ** .8)); o.rotation_euler = (9 * t + ph, 7 * t, ph + 5 * t)
+        if G['S'] == 'K' and 0 < t < 1: s = SG[0] + 3 - 4.5 * a - 5.5 * (1 - (1 - t) ** 2); o.location = V(rc(s, 1.7 + .9 * b + .5 * math.sin(5 * t + ph), .05 + (1.1 + 1.1 * h) * math.sin(math.pi * min(1, t * 1.02)) ** .8)); o.rotation_euler = (9 * t + ph, 7 * t, ph + 5 * t); (o.location - G['cam'].location).length < 2.3 and setattr(o, 'location', hide6)
 def apply(sc, S, f):
     G['S'] = S; M_ = S == 'M'; [setattr(o, 'hide_render', not M_) for o in G['L6'] + G['cap']]; p, d = G['sign']
     if S not in 'KLM':
@@ -198,7 +198,7 @@ def apply(sc, S, f):
     elif S == 'L':
         queue6(f)
         for i, (P_, D, tx, ty, u, an) in X['ph6'].items():
-            e = G['ph6'][i]; c = G['cam'].location; e.location = off_card(P_, D, c, tx, ty, .12); k = .5 * (1 + math.cos(math.pi * u)); e.rotation_euler = (0, math.radians(-7 + 5 * math.sin(f * .2 + i)), math.atan2(c.y - P_.y, c.x - P_.x) - math.pi / 2 + math.pi * (1 - k) - .5 * an); e.scale = (1.95,) * 3
+            e = G['ph6'][i]; c = G['cam'].location; e.location = off_card(P_, D, c, tx, ty, .12); k = .5 * (1 + math.cos(math.pi * u)); e.rotation_euler = (0, math.radians(7 + 5 * math.sin(f * .2 + i)), math.atan2(c.y - P_.y, c.x - P_.x) - math.pi / 2 + math.pi * (1 - k) - .5 * an); e.scale = (2.35,) * 3
     else:
         fl = 1 + .10 * math.sin(f * .9) + .06 * math.sin(f * 2.3); G['flm'].location = RO + G['cdl']; G['flm'].scale = (1, 1, fl); G['flm'].rotation_euler = (0, .10 * math.sin(f * .35), 0); G['L6'][0].data.energy = 16 * fl; blanketpose(f); turtlebed(f)
         G['crate'].location = PM + V((.13, .245, 0)); G['crate'].rotation_euler = (0, 0, -.25); G['let'].location = RO + V((-1.70, 1.50, .755)); G['let'].rotation_euler = (0, 0, .4)
