@@ -109,7 +109,7 @@ def main():
         lean = 0.15 * math.sin(k * 0.17 - 0.2) + 0.05 * math.sin(k * 0.55) + 0.0035 * k; b = dup(B, (x + lean, 0.05 + 0.03 * math.sin(k * 0.4), z), R.uniform(0, 6), 1.12); b.rotation_euler.y = 0.10 * math.cos(k * 0.17 - 0.2) + R.uniform(-0.05, 0.05); b.rotation_euler.x = R.uniform(-0.05, 0.05); z += 0.074
     G['top'] = z
     for bx, by, r_ in ((-0.30, -0.22, 0.4), (0.38, -0.12, 0.2)): dup(B, (bx, by, 0.75), r_, 0.95)
-    b = dup(B, (0.30, -1.05, 0.10), 0.5, 1.12); b.rotation_euler = (math.radians(68), 0.2, 0.7); dup(B, (0.72, -0.82, 0.0), 1.0, 1.12)      # two that already fell
+    b = dup(B, (0.30, -1.05, 0.172), 0.5, 1.12); b.rotation_euler = (math.radians(68), 0.2, 0.7); dup(B, (0.72, -0.82, 0.0), 1.0, 1.12)      # two that already fell
     B4.inst('wooden_crate_01', [(-0.86, -0.12, 8, 1.0), (-3.0, 3.2, 20, 1.3), (-2.6, 4.1, 50, 1.1)]); B4.inst('barrel_03', [(3.25, 2.7, 10, 1.0), (3.3, 3.5, 70, 1.0), (-2.35, 5.0, 0, 1.0)]); B4.inst('street_lamp_01', [(-2.75, 4.6, 0, 1.0)]); B4.inst('potted_plant_04', [(-3.5, 5.6, 0, 1.8), (2.6, 5.7, 40, 1.8)])
     lamp = [o for o in bpy.data.objects if 'street_lamp' in o.name and o.type == 'MESH' and o.location.length < 900]
     light('POINT', (-2.75, 4.35, 3.4), 260, (1.0, 0.66, 0.34), 0.15)
@@ -137,5 +137,7 @@ def main():
     sp = steam_png(); acard(sp, (cx - 0.42, cy - 0.15, 1.45), 1.2, 2.3, CAM, 0.95); acard(sp, (cx - 0.25, cy - 0.35, 1.5), 0.9, 1.5, CAM, 0.85)
     cd = bpy.data.cameras.new('cam'); c = bpy.data.objects.new('cam', cd); bpy.context.collection.objects.link(c); sc.camera = c; cd.sensor_fit = 'VERTICAL'; cd.sensor_height = 36; cd.lens = LENS; cd.clip_end = 600; c.location = CAM; c.rotation_euler = (TGT - CAM).to_track_quat('-Z', 'Y').to_euler(); c.rotation_euler.rotate_axis('Z', math.radians(1.6)); cd.dof.use_dof = True; cd.dof.focus_distance = 5.2; cd.dof.aperture_fstop = 1.6
     r = sc.render; k = float(opt('--scale', 100)) / 100; r.resolution_x, r.resolution_y = int(1080 * k), int(1920 * k); r.engine = 'CYCLES'; y = sc.cycles; y.device = 'CPU'; y.samples = int(opt('--samples', 128)); y.use_denoising = True; y.max_bounces = 5; y.diffuse_bounces = 3; y.glossy_bounces = 3; y.transparent_max_bounces = 14; y.caustics_reflective = y.caustics_refractive = False; y.sample_clamp_indirect = 4.0
-    sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'; sc.view_settings.exposure = float(opt('--exp', 0)); r.filepath = os.path.abspath(ARG[0]); print('tower top %.2f crate %.2f' % (z, cz)); bpy.ops.render.render(write_still=True)
+    sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'; sc.view_settings.exposure = float(opt('--exp', 0)); r.filepath = os.path.abspath(ARG[0])
+    if '--box' in ARG: x0, y0, x1, y1 = [float(v) for v in opt('--box', '').split(',')]; r.use_border = True; r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = x0 / 1080, x1 / 1080, 1 - y1 / 1920, 1 - y0 / 1920      # patch one area
+    print('tower top %.2f crate %.2f' % (z, cz)); bpy.ops.render.render(write_still=True)
 main()
