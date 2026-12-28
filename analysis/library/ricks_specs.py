@@ -63,3 +63,7 @@ S['gt_farmer'] = dict(main=(214, 74, 48), sec=(46, 92, 150), top='overalls', acc
 S['gt_farmer_nohat'] = dict(S['gt_farmer'], hat=None)
 S['gt_granny'] = dict(main=(122, 58, 142), sec=(244, 232, 206), accent=(214, 172, 226), top='apron', shoe_col=(236, 176, 48), shape='bell', build=1.12, tall=1.0, legs_k=0.74, bendy=True, hair='curly', hair_col=(226, 222, 232), glasses=True, brow_col=(150, 146, 156))
 S['gt_tube'] = dict(main=(56, 158, 122), top='sweater', collar=(240, 240, 232), shape='tube', build=0.66, tall=1.12, legs_k=1.36, bendy=True, shoe_col=(206, 60, 52), hair='quiff', hair_col=(48, 38, 40))
+# night soup stand (2026-12-28): own characters, one body shape each
+S['ns_cook'] = dict(main=(244, 240, 230), sec=(176, 40, 44), accent=(176, 40, 44), top='apron', shape='egg', build=1.46, tall=1.10, legs_k=0.74, bendy=True, shoe_col=(60, 44, 40), hat='bandana', hat_col=(196, 44, 48), mustache='curly', must_col=(44, 32, 34), hair='tufts', hair_col=(44, 32, 34))
+S['ns_kid'] = dict(main=(244, 186, 44), top='raincoat', shape='bell', build=1.02, tall=0.80, legs_k=0.46, bendy=True, shoe_col=(206, 56, 52), hair='cowlick', hair_col=(150, 84, 46), blush=True)
+S['ns_tall'] = dict(main=(54, 74, 128), accent=(224, 188, 92), top='coat', shape='tube', build=0.70, tall=1.18, legs_k=1.30, bendy=True, shoe_col=(120, 78, 50), hat='bowler', hat_col=(74, 60, 92), glasses=True)
