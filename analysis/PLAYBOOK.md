@@ -213,3 +213,8 @@ This file merges all 15 analysis passes, the outside research report and every c
 - Story: repeated line with a new meaning at the end, 3 growing steps, early clue, 2-7 word last joke.
 - Effects land on actions, not on scene changes (agrees with our rule).
 - 5 of 7 use more fast camera travel than Ricks, 4 with clear blur. Our rules forbid that; keep our rule.
+
+## Pass 46: 4 more Shorts, bright outdoor look (`new_videos_3/ANALYSIS.md`)
+- ★★ Day scenes: saturation 31-45, lightness 60-72, sky about #2fa5e5, grass about #4fa51d, road violet grey, navy shadows. Check every outdoor picture against this before sending.
+- ★★ Clouds are huge with one flat bottom. Trees are round. A road always leads to a whole town.
+- ★ Repeat the main place at night for the "why" part (shield video).
