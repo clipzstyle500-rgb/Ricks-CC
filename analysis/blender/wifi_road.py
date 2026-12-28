@@ -110,7 +110,7 @@ def porsche(x, y, head):
     root.matrix_world = M_; return root
 
 
-def hook(sc):
+def street(sc):
     BS.sky(sc, [(0.5, (0.46, 0.76, 0.93)), (0.55, (0.16, 0.56, 0.88)), (0.72, (0.022, 0.31, 0.76))], 1.0); sun(42, -40, 4.3, (1, 0.93, 0.80), 0.7)
     mesh('grass', [(-400, -30, -.03), (400, -30, -.03), (400, 500, -.03), (-400, 500, -.03)], [(0, 1, 2, 3)], BS.tex_mat('grs', 'noise', (0.075, 0.30, 0.008), (0.145, 0.43, 0.016), scale=0.5, bump=0.1))
     asp = BS.tex_mat('asp', 'noise', (0.108, 0.090, 0.098), (0.155, 0.130, 0.140), scale=38, bump=0.35); snd_ = BS.tex_mat('verge', 'noise', (0.36, 0.22, 0.09), (0.55, 0.36, 0.17), scale=14, bump=0.4); wh = flat('rline', (0.80, 0.74, 0.66), 0.6)
@@ -122,9 +122,9 @@ def hook(sc):
     dup(made(tuft_), [(sd * R.uniform(3.35, 6.5) + bend(y), y, -.03, R.uniform(0, 360), R.uniform(.9, 1.7)) for sd, y in [(R.choice((-1, 1)), R.uniform(-4, 26)) for _ in range(620)] if not (sd > 0 and 10.6 < y < 17.5) and not (sd < 0 and 3.6 < y < 10)]); fence(4.75, 1.5, 11.0); fence(-4.75, -3.5, 3.6)
     field('berryL', 'berry', [(-46, 34), (-9, 30), (-2.0, 44), (-7, 62), (-50, 66)], 0.0, 14, 1.5); field('flowR', 'flower', [(12, 33), (44, 34), (52, 60), (14, 62), (17.5, 46)], 0.0, -20, 1.6); field('berryR', 'berry', [(4, 70), (60, 66), (66, 96), (6, 98)], 0.0, 30, 2.0); field('flowL', 'flower', [(-60, 72), (-12, 70), (-14, 97), (-66, 98)], 0.0, -35, 2.0)
     field('flowM', 'flower', [(-40, 25), (-9.5, 22.5), (-4.5, 27), (-10, 29.5), (-42, 32)], 0.0, 8, 1.3); field('flowF', 'flower', [(-20, 47), (-1, 47.5), (3, 58), (-22, 60)], 0.004, 12, 1.6)
-    town(2, 128, 34, 46); windmill(-19, 74, 1.15, 25); windmill(27, 84, 1.25, 55); windmill(-40, 90, 1.2, 8)
+    town(2, 128, 34, 46); G['mills'] = [(x_, y_, s_, made(lambda: windmill(x_, y_, s_, a_))) for x_, y_, s_, a_ in ((-19, 74, 1.15, 25), (27, 84, 1.25, 55), (-40, 90, 1.2, 8))]
     p = paint_png(); m = bpy.data.materials.new('wp'); m.use_nodes = True; nt = m.node_tree; b = nt.nodes['Principled BSDF']; b.inputs['Roughness'].default_value = 0.22; t = nt.nodes.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(p); nt.links.new(t.outputs['Color'], b.inputs['Base Color']); nt.links.new(t.outputs['Alpha'], b.inputs['Alpha'])
-    me = bpy.data.meshes.new('wp'); me.from_pydata([(-PW / 2, Y0, 0.006), (PW / 2, Y0, 0.006), (PW / 2, Y0 + PL, 0.006), (-PW / 2, Y0 + PL, 0.006)], [], [(0, 1, 2, 3)]); uv = me.uv_layers.new(); [setattr(uv.data[k], 'uv', c) for k, c in enumerate(((0, 0), (1, 0), (1, 1), (0, 1)))]; me.materials.append(m); o = bpy.data.objects.new('wp', me); bpy.context.collection.objects.link(o)
+    G['wpm'] = m; me = bpy.data.meshes.new('wp'); me.from_pydata([(-PW / 2, Y0, 0.006), (PW / 2, Y0, 0.006), (PW / 2, Y0 + PL, 0.006), (-PW / 2, Y0 + PL, 0.006)], [], [(0, 1, 2, 3)]); uv = me.uv_layers.new(); [setattr(uv.data[k], 'uv', c) for k, c in enumerate(((0, 0), (1, 0), (1, 1), (0, 1)))]; me.materials.append(m); o = bpy.data.objects.new('wp', me); bpy.context.collection.objects.link(o); G['wp'] = o
     # ---- the quiet man's small green house, the neighbour's big house, more street behind
     lit = flat('winw', (0.95, 0.70, 0.36), 0.2, emit=0.25); tr = flat('trw', (0.66, 0.62, 0.53), 0.6); rs, rr = P('rs', 'clay_roof_tiles_02', 1.3, (0.40, 0.46, 0.58), 0.9), P('rr', 'clay_roof_tiles_02', 1.3, (1.0, 0.56, 0.42), 0.9)
     cottage(7.3, 7.9, 4.2, 4.0, 2.5, paint('w1', (0.20, 0.58, 0.36)), rr, tr, flat('s1', (0.55, 0.20, 0.07), 0.5), flat('d1', (0.72, 0.30, 0.06), 0.45), lit); cottage(-6.9, 10.4, 5.6, 4.6, 4.4, paint('w2', (0.86, 0.26, 0.30)), rs, tr, flat('s2', (0.10, 0.12, 0.28), 0.5), flat('d2', (0.10, 0.12, 0.28), 0.45), lit)
@@ -133,7 +133,11 @@ def hook(sc):
     dup(made(tree_), [(-10.8, 15.5, 0, 0, 1.25), (11.5, 24, 0, 80, 1.35), (-8.6, 26, 0, 200, 1.15), (21, 28, 0, 30, 1.3), (-12, 29, 0, 100, 1.3), (-9, 67, 0, 9, 1.6), (13, 65, 0, 120, 1.5), (16.5, 66.5, 0, 220, 1.7), (-27, 69, 0, 60, 1.7), (44, 64, 0, 0, 1.8), (-46, 68, 0, 70, 1.8)] + [(-70 + 7.4 * k + R.uniform(-2.5, 2.5), 106 + R.uniform(-3, 3), 0, 40 * k, R.uniform(1.3, 1.9)) for k in range(20) if abs(-70 + 7.4 * k) > 5])
     hill = BS.tex_mat('hill', 'noise', (0.12, 0.38, 0.07), (0.18, 0.48, 0.10), scale=0.05); [ball((x, y, -6), r, hill, (1, 1, 0.26), 48) for x, y, r in ((-90, 215, 80), (20, 250, 95), (120, 220, 80))]; cl = flat('cl', (0.60, 0.55, 0.47), 1.0); cb = cl.node_tree.nodes['Principled BSDF']; cb.inputs['Emission Color'].default_value = (0.36, 0.41, 0.60, 1); cb.inputs['Emission Strength'].default_value = 1.0
     for i, (x, y, z, s) in enumerate(((-52, 230, 62, 17), (50, 240, 70, 20), (4, 300, 128, 17), (-14, 330, 40, 12), (92, 300, 34, 16), (-105, 300, 34, 17))): puff(x, y, z, s, cl, i + 3)
-    porsche(-3.40, 5.60, float(opt('--crot', -48)))                                # the rich man's white 911 GT3 RS, front to us
+    G['car'] = porsche(-3.40, 5.60, float(opt('--crot', -48)))                                # the rich man's white 911 GT3 RS, front to us
+
+
+def hook(sc):
+    street(sc)
     # ---- the quiet man with a long paint roller, bucket; the rich neighbour laughs, his ice cream lands on the car
     k = 'wr_quiet'; hh = 1.86; mx, my, D = 1.62, -0.55, 1.86 / 2.69; T.DM[k] = D; B5.SPEC[k] = k; Pr = dict(RR.idle(.25)); Pr['lean_side'] = -9; Pr['hip_dy'] = 0.10
     tip = V((1.56, -2.55, 0.09)); top = V((1.30, my - 0.07, 0.98)); C_ = V((0.0, -6.9, 4.7)); h1, h2 = [((q.x - mx) / D, q.z / D) for q in [C_ + (P_ - C_) * ((my - C_.y) / (P_.y - C_.y)) for P_ in (tip.lerp(top, 0.97), tip.lerp(top, 0.84))]]
@@ -153,4 +157,4 @@ def hook(sc):
     shoot(sc, V((0.0, -6.9, 4.7)), V((0.0, 0, 2.55)), 27.5, -0.6, 7.2, 8.0)
 
 
-sc, I_M = BS.new_scene(); BM.mats_med(I_M); hook(sc)
+if __name__ == '__main__': sc, I_M = BS.new_scene(); BM.mats_med(I_M); hook(sc)
