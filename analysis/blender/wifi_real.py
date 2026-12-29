@@ -55,8 +55,8 @@ def install(W, TW, A):
             a = k * 2.4 + .3; z0 = 1.35 + .13 * k; rr = 1.25 + .35 * math.sin(k * 1.7); z1 = 2.75 + 1.75 * (k / 8) ** .8; e = V((rr * math.cos(a) * (1.1 - .55 * k / 8), rr * math.sin(a) * (1.1 - .55 * k / 8), z1)); s = V((0, 0, z0)); sweep('bh', [s, s.lerp(e, .45) + V((0, 0, .10)), s.lerp(e, .8) + V((0, 0, .02)), e], lambda t: .105 * (1 - .72 * t), b, 8)
             H_ += [(e, .82 + .16 * math.sin(k * 2.3))]
         H_ += [((0, 0, 4.35), .85), ((.45, -.55, 3.5), .8), ((-.6, -.45, 3.3), .75)]
-        for c, r in H_: ball(c, r * .46, M['dk'], (1, 1, .85), 14)
-        crown(mesh, H_, 620, .235, M['g'], None, 5)
+        for c, r in H_: ball(c, r * .24, M['dk'], (1, 1, .85), 14)
+        crown(mesh, H_ + [(c, r * .6) for c, r in H_], 620, .235, M['g'], None, 5)
     def berry_():
         """Strawberry plant: stalks with three round-pointed leaves, berries hanging at the edge, white flowers."""
         q = random.Random(4); M = mats(); st = flat('bst', (.12, .30, .05), .7); rd = flat('bry', (.62, .012, .016), .28); v = [[], []]; f = [[], []]
