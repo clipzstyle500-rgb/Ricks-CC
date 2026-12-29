@@ -16,7 +16,7 @@ KF, KL, KM = 'zf_farmer2', 'zf_lady2', 'zf_ladym'; HT = {KF: 1.74, KL: 1.72, KM:
 for k_, h_ in HT.items(): B5.SPEC[k_] = k_; T.DM[k_] = h_ / 2.69; T.H[k_] = h_
 FA = V((-1.10, .22, 0)); LY = 9.6; LP = V((6.62, -.25, 0)); TUB = V((7.98, -.12, 0)); TS = 1.34; MILK = .315 * TS
 CAST = (('pt_teen', (1.95, 3.15), 330, 'point', 0), ('pt_granny', (2.66, 2.74), 334, 'belly', 9), ('pt_baker', (3.40, 3.12), 330, 'slap', 4), ('pt_lady', (4.08, 2.72), 326, 'hop', 14))
-COWS = [('zebra', 150, -.02, .98, 34, 0, 1.56, .30), ('zebra', 95, -5.6, 6.6, 60, 3, 1.40, .42), ('zebra', 200, -2.75, 7.0, -68, 1, 1.40, .4), ('zebra', 95, .30, 6.6, 60, 2, 1.36, .4), ('brown', 95, 5.50, 1.05, 40, 5, 1.50, .22), ('zebra', 95, 1.75, 8.4, 20, 6, .92, .3)]
+COWS = [('zebra', 150, -.02, .98, 34, 0, 1.56, .30), ('zebra', 95, -5.6, 6.6, 60, 3, 1.40, .42), ('zebra', 200, -2.75, 7.0, -68, 1, 1.40, .4), ('zebra', 95, .30, 6.6, 60, 2, 1.36, .4), ('brown', 95, 5.62, 1.10, 24, 5, 1.50, .22)]
 
 
 def hz(x, y): return 2.3 * ss(2.4, 9.0, y) * (1 + .05 * sin(x * .35 + 1)) + 3.2 * ss(12.5, 55, y) * (.75 + .25 * sin(x * .07 + 2)) + .02 * sin(x * 1.1) * sin(y * .9) * ss(1, 3, y)
@@ -31,7 +31,7 @@ def draw_rig(sp, ang, P_, expr, size, *a, **k):
     if not sp.get('milk'): return im
     A = np.array(im).astype(np.float32); H_, W_ = A.shape[:2]; D = .42 * W_ * .62; r, g, b, al = [A[..., i] for i in range(4)]; red = (r > 120) & (g < 95) & (b < 105) & (al > 200); cut = int(np.where(red.any(1))[0].min() + .62 * D); mk = np.zeros((H_, W_), bool); rs = np.random.RandomState(3); xs = np.arange(W_)
     lab = lambda n, a0: sum(a_ * np.sin(xs / D * w + p) for a_, w, p in zip((.5, .3, .35), (7 * n, 13 * n, 23 * n), (rs.rand(3) * 6))) * a0
-    for y0, y1, base, amp in ((0, cut, .13, .07), (cut, H_, .17, .11)):
+    for y0, y1, base, amp in ((0, cut, .16, .12), (cut, H_, .20, .15)):
         s = red[y0:y1]; has = s.sum(0) > 6; top = np.where(has, s.argmax(0), 10 ** 6) + y0
         if y0: hh = top < np.percentile(top[has], 45) if has.any() else has; has = has & hh
         L = (base + lab(1.0, amp)).clip(.03, .34) * D; yy = np.arange(H_)[:, None]; mk |= has[None] & (yy >= top[None] - .03 * D) & (yy <= top[None] + L[None]) & (al > 200) & ((yy < y1) if y1 < H_ else True)
@@ -106,12 +106,12 @@ def build():
     sc, I_M = BS.new_scene(); BM.mats_med(I_M); G['cows'] = [bakecow(i, k, f, x, y, rz, sd, h, l) for i, (k, f, x, y, rz, sd, h, l) in enumerate(COWS)]; G['zb'] = wet_stripe(FC.MT[('zebra', 0)]); bpy.context.view_layer.update(); G['sp'] = stroke_path()
     K['sky'](sc, None); W.sun(0, 0, 0, 0); M = K['mats'](); W.grid('gr', -75, 85, -12, 130, 190, 200, hz, BS.tex_mat('grs', 'noise', (.05, .2, .01), (.1, .3, .02), scale=1))
     pw = W.paint('pwf', (.90, .86, .76)); zn = flat('znc', (.50, .53, .56), .34, metal=.85); blk = flat('bpt', (.010, .010, .012), .12); wht = flat('wpt', (.90, .88, .83), .22); mil = flat('milk', (.95, .93, .87), .10)
-    done = set(); pst = flat('pstw', (.80, .75, .64), .7)
-    def fence(pts, hs=(.36, .72), ph=.95):
+    pst = flat('pstw', (.80, .75, .64), .7)
+    def fence(pts, hs=(.36, .72), ph=.95, done=set()):
         for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
             for x, y in ((x0, y0), (x1, y1)):
-                if (x, y) in done: continue                                              # two posts in one place turn black
-                done.add((x, y)); o = box((x, y, hz(x, y) + ph / 2 - .03), (.11, .11, ph + .05), pst); mesh('cap', [(x + a * .07, y + b * .07, hz(x, y) + ph) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))] + [(x, y, hz(x, y) + ph + .10)], [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4)], pst)
+                if (round(x, 2), round(y, 2)) in done: continue                                              # two posts in one place turn black
+                done.add((round(x, 2), round(y, 2))); o = box((x, y, hz(x, y) + ph / 2 - .03), (.11, .11, ph + .05), pst); mesh('cap', [(x + a * .07, y + b * .07, hz(x, y) + ph) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))] + [(x, y, hz(x, y) + ph + .10)], [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4)], pst)
             for h in hs: a, b = V((x0, y0 - .06, hz(x0, y0) + h + q.uniform(-.02, .02))), V((x1, y1 - .06, hz(x1, y1) + h + q.uniform(-.02, .02))); o = box((a + b) / 2, ((b - a).length - .004, .035, .12), pw); o.rotation_euler = ((b - a).to_track_quat('X', 'Z')).to_euler()
     fence([(-9.6 + 1.58 * i, 3.9) for i in range(8)]); fence([(1.46, 3.9), (1.46, 2.95), (1.46, 2.05)], (.28, .56), .74); fence([(1.46, 2.05), (2.98, 2.05), (4.5, 2.05)], (.24, .50), .68); fence([(4.5, 2.05), (4.5, 2.95), (4.5, 3.9)], (.28, .56), .74); fence([(4.5 + 1.58 * i, 3.9) for i in range(8)])
     path_m = BS.tex_mat('verge', 'noise', (.3, .2, .1), (.5, .36, .2), scale=10); W.grid('lane', -32, 45, LY - 1.4, LY + 1.5, 140, 8, lambda x, y: hz(x, y) + .03, path_m)
@@ -149,7 +149,7 @@ def build():
         o = lathe('tub', [(0, 0), (.40, 0), (.41, .02), (.47, .34), (.485, .36), (.47, .37), (.445, .35), (.44, .30)], zn, 56); [lathe('trb', [(.405 + z * .19, z - .012), (.418 + z * .19, z), (.405 + z * .19, z + .012)], zn, 56) for z in (.09, .25)]; [sweep('thd', [(s * (.462 + b), -.02, z) for b, z in ((-.01, .30), (.055, .30), (.065, .24), (.0, .22))], .012, zn, 8) for s in S1]
     G['tub'] = grp('tub', made(tub_)); G['tub'].location = TUB; G['tub'].scale = (TS,) * 3; n, m_ = 26, 72; v = [(0, 0, 0)] + [(.44 * i / n * cos(j * 2 * pi / m_), .44 * i / n * sin(j * 2 * pi / m_), 0) for i in range(1, n + 1) for j in range(m_)]; f = [(0, 1 + j, 1 + (j + 1) % m_) for j in range(m_)] + [(1 + i * m_ + j, 1 + (i + 1) * m_ + j, 1 + (i + 1) * m_ + (j + 1) % m_, 1 + i * m_ + (j + 1) % m_) for i in range(n - 1) for j in range(m_)]; G['mlk'] = mesh('mlk', v, f, mil, True); G['mlk'].location = TUB + V((0, 0, MILK)); G['mlk'].scale = (TS, TS, 1); G['mv'] = np.array(v)
     [recol(t, (.46, .49, .50), .42) for _, m in LIB.setdefault('churn', load(S_['churn'])) for t in m.materials]; place('churn', .74, 8.98, .95, 0, 20); place('churn', .66, 9.50, .55, 0, 110)
-    G['cup'] = grp('cup', made(trophy)); G['ros'] = grp('ros', made(rosette)); G['drops'] = [ball(HID[:], q.uniform(.016, .060), mil, seg=12) for i in range(90)]; G['dv'] = [(q.uniform(0, 6.28), q.uniform(.25, 1.9), q.uniform(1.4, 4.6), q.uniform(0, 5)) for _ in G['drops']]; G['drip'] = [ball(HID[:], q.uniform(.010, .018), mil, (1, 1, 1.5), 10) for _ in range(26)]; G['pdr'] = [ball(HID[:], q.uniform(.007, .013), blk, (1, 1, 1.4), 10) for _ in range(8)]
+    G['cup'] = grp('cup', made(trophy)); G['ros'] = grp('ros', made(rosette)); G['drops'] = [ball(HID[:], q.uniform(.014, .046), mil, seg=12) for i in range(90)]; G['dv'] = [(q.uniform(0, 6.28), q.uniform(.25, 1.9), q.uniform(1.3, 3.9), q.uniform(0, 5)) for _ in G['drops']]; G['drip'] = [ball(HID[:], q.uniform(.010, .018), mil, (1, 1, 1.5), 10) for _ in range(26)]; G['pdr'] = [ball(HID[:], q.uniform(.007, .013), blk, (1, 1, 1.4), 10) for _ in range(8)]
     def crown():
         N_ = 72; prof = ((.0, 0), (.06, .30), (.16, .62), (.30, .86), (.33, .88), (.30, .80), (.10, .28), (.05, 0)); vv = []
         for r, z in prof:
@@ -179,6 +179,7 @@ def build():
         x, y = q.uniform(-4, 11.5), q.uniform(-2.2, 3.6)
         if any((x - a) ** 2 + (y - b) ** 2 < (r + .16) ** 2 for a, b, r in clear): continue
         FL[q.randrange(2)].append((x, y, hz(x, y), q.uniform(0, 360), q.uniform(.8, 1.25)))
+    for i in range(330): x, y = q.uniform(5.5, 14), q.uniform(4.3, 8.3); FL[i % 2].append((x, y, hz(x, y) + .10, q.uniform(0, 360), q.uniform(1.2, 1.8)))
     for p, l in zip(prf, FL): dup(p, l)
     ar = bpy.data.lights.new('fill', 'AREA'); ar.energy = 60; ar.size = 5; ar.color = (1, .88, .70); G['fill'] = o = bpy.data.objects.new('fill', ar); bpy.context.collection.objects.link(o); o.location = (-1.5, -5.5, 4.4); o.rotation_euler = (V((0, 1.2, .8)) - o.location).to_track_quat('-Z', 'Y').to_euler()
     bpy.context.view_layer.update(); Q.finish(sc); cd = bpy.data.cameras.new('cam'); c = G['cam'] = bpy.data.objects.new('cam', cd); bpy.context.collection.objects.link(c); sc.camera = c; cd.sensor_fit = 'VERTICAL'; cd.sensor_height = 36; cd.clip_start = .05; cd.clip_end = 900; cd.lens = 28; cd.dof.use_dof = True; cd.dof.aperture_fstop = 9
@@ -186,7 +187,7 @@ def build():
 
 
 # ------------------------------------------------------------------ camera: ONE smooth path (frame, place, looks at, roll, focus)
-CAM_ = [(0, (-.18, -.42, 1.24), (-.46, .80, 1.06), 1.5, 1.2), (28, (.02, -1.75, 1.30), (-.66, .80, 1.10), 1.0, 2.5), (56, (.86, -3.00, 1.48), (-.05, 1.8, 1.22), .2, 4.8), (84, (2.35, -2.45, 1.42), (2.75, 3.0, 1.08), -.7, 5.3), (112, (4.35, -2.75, 1.30), (5.50, 1.2, 1.00), -.8, 4.2), (142, (5.85, -3.42, 1.22), (6.40, 0, 1.00), -.2, 3.3), (178, (6.62, -3.45, 1.12), (6.90, 0, .95), .5, 3.4), (212, (7.35, -3.40, 1.02), (7.72, 0, .87), .9, 3.4), (246, (7.86, -3.10, 1.08), (7.98, 0, .95), .4, 3.1), (284, (7.90, -2.62, 1.38), (7.78, 0, 1.30), -.3, 2.6), (312, (8.35, -2.20, 1.70), (8.10, 1.2, 1.74), -.9, 3.0), (342, (9.55, .75, 2.60), (9.35, 7.4, 3.30), -.6, 8.0), (371, (10.05, 3.75, 3.05), (9.98, 9.6, 3.72), .4, 5.8), (384, (10.10, 4.30, 3.10), (10.05, 9.6, 3.78), .6, 5.2)]
+CAM_ = [(0, (-.18, -.42, 1.24), (-.46, .80, 1.06), 1.5, 1.2), (12, (-.20, -1.02, 1.28), (-.76, .80, 1.10), 1.3, 1.8), (30, (.02, -1.88, 1.32), (-.72, .80, 1.10), 1.0, 2.6), (54, (.86, -2.98, 1.48), (-.02, 1.8, 1.22), .2, 4.8), (79, (2.25, -2.55, 1.42), (2.62, 3.0, 1.08), -.7, 5.3), (98, (3.20, -2.60, 1.36), (3.92, 2.6, 1.04), -.8, 5.0), (120, (4.75, -3.05, 1.27), (5.85, .8, 1.00), -.6, 4.0), (142, (5.75, -3.42, 1.22), (6.32, 0, 1.00), -.2, 3.4), (178, (6.50, -3.50, 1.12), (6.82, 0, .96), .4, 3.4), (203, (7.00, -3.50, 1.04), (7.12, 0, .90), .8, 3.4), (224, (7.52, -3.38, 1.02), (8.04, 0, .90), .8, 3.4), (246, (7.86, -3.10, 1.08), (8.02, 0, .95), .4, 3.1), (284, (7.90, -2.62, 1.38), (7.78, 0, 1.30), -.3, 2.6), (312, (8.35, -2.20, 1.70), (8.10, 1.2, 1.74), -.9, 3.0), (342, (9.55, .75, 2.60), (9.35, 7.4, 3.30), -.6, 8.0), (371, (10.05, 3.75, 3.05), (9.98, 9.6, 3.72), .4, 5.8), (384, (10.10, 4.30, 3.10), (10.05, 9.6, 3.78), .6, 5.2)]
 _t = np.array([k[0] for k in CAM_]); SPL = [CubicSpline(_t, np.array([np.atleast_1d(k[i]) for k in CAM_]), bc_type='natural') for i in (1, 2, 3, 4)]
 def camera(f): return V(SPL[0](f)), V(SPL[1](f)), float(SPL[2](f)[0]), float(SPL[3](f)[0])
 def measure():
@@ -200,7 +201,7 @@ def measure():
 
 # ------------------------------------------------------------------ acting
 for m_ in ('o', 'grin_open', 'laugh', 'teeth', 'line', 'smile', 'smirk', 'grin'): E['mean_' + m_] = dict(E['smug'], eyes='half', mouth=m_, brow=.0, one_up=True, look=-.5, tilt=.0)
-E['busy'] = dict(E['happy'], eyes='wide', mouth='tongue', brow=.02, pupil=(.75, .25)); E['busy2'] = dict(E['busy'], pupil=(.75, -.45)); E['haa'] = dict(E['laughing'], brow=-.02, mouth='laugh'); E['hab'] = dict(E['laughing'], brow=.03, mouth='grin_open'); E['hac'] = dict(E['laughing'], brow=.05, mouth='grin'); E['kiss'] = dict(E['happy'], eyes='closed', mouth='o'); E['prou'] = dict(E['smug'], eyes='closed', mouth='smirk', brow=.05); E['proud2'] = dict(E['happy'], mouth='smile', brow=.05)
+E['busy'] = dict(E['happy'], eyes='wide', mouth='tongue', brow=.02, pupil=(.75, .25)); E['busy2'] = dict(E['busy'], pupil=(.75, -.45)); E['haa'] = dict(E['laughing'], brow=-.02, mouth='laugh'); E['hab'] = dict(E['laughing'], brow=.03, mouth='grin_open'); E['hac'] = dict(E['laughing'], brow=.05, mouth='grin'); E['kiss'] = dict(E['happy'], eyes='closed', mouth='o'); E['prou'] = dict(E['smug'], eyes='closed', mouth='smile', brow=.05); E['proud2'] = dict(E['happy'], mouth='smile', brow=.05)
 E['slip'] = dict(E['shocked'], mouth='o', brow=.10, tilt=-.7); E['dip'] = dict(E['shocked'], mouth='wavy', brow=.08, tilt=-.8); E['wowd'] = dict(E['shocked'], mouth='o', brow=.05, tilt=-.8, pupil=(-.7, .5)); E['drvn'] = dict(E['deadpan'], mouth='line'); E['calm'] = dict(E['happy'], mouth='smile')
 def ha(f, o=0): return ('haa', 'hab', 'haa', 'hac')[((f + o) // 3) % 4]
 def zbrush(f): return float(np.interp(f, [0, 6, 36], [1.10, 1.045, .66])) if f < 6 else 1.045 + (.66 - 1.045) * (lambda t: .5 * t + .5 * ease(t))(seg(f, 6, 38))
@@ -222,17 +223,17 @@ def lady(f, cam):
     """Holds up the cup, kisses her cow, laughs at the neighbour, slips, falls into the milk, stands up and speaks."""
     k = KL if f < HIT_ else KM; D = HT[k] / 2.69; lk = .84; b = sin(f * .19); P_ = LP.copy(); ang = 330; rot = 0.; Pr = dict(RR.idle(0), breathe=0); lg = lambda hd, a=.11, z=.08: {s: [(s * a, .47 - .5 * hd, z), (s * (a + .03), 1 - hd / lk, 0)] for s in S1}
     if f < SLIP:
-        ks = E_(f, 128, 138) * (1 - E_(f, 147, 156)); la = E_(f, 168, 180); w = 2 * pi * (f - 172) / 14; s_ = sin(w) * la; hp = .03 + .012 * b + .03 * ks + .05 * abs(s_) + .03 * la
-        Pr['lean_side'] = 1.5 * b - 13 * ks + la * (4 + 5 * s_) - 5 * la * (1 - E_(f, 184, 192)); Pr['hip_dy'] = hp; Pr['head_dy'] = -.02 * b - .04 * abs(s_); Pr['legs'] = lg(hp); cu = (.84, 1.62 + .03 * b + .10 * E_(f, 112, 122) - .06 * ks); cu = (lerp(cu[0], .92, la), lerp(cu[1], 1.42 + .06 * s_, la)); G['cp'] = cu
+        ks = E_(f, 128, 138) * (1 - E_(f, 147, 156)); P_.x -= .17 * ks; la = E_(f, 168, 180); w = 2 * pi * (f - 172) / 14; s_ = sin(w) * la; hp = .03 + .012 * b + .03 * ks + .05 * abs(s_) + .03 * la
+        Pr['lean_side'] = 1.5 * b + 15 * ks + la * (4 + 5 * s_) - 5 * la * (1 - E_(f, 184, 192)); Pr['hip_dy'] = hp; Pr['head_dy'] = -.02 * b - .04 * abs(s_); Pr['legs'] = lg(hp); cu = (.84 + .12 * ks, 1.62 + .03 * b + .10 * E_(f, 112, 122) - .06 * ks); cu = (lerp(cu[0], .92, la), lerp(cu[1], 1.42 + .06 * s_, la)); G['cp'] = cu
         near = rch(k, Pr, ang, 1, -.58, .98, .10, .06); pt = rch(k, Pr, ang, 1, -1.0, 1.42 + .05 * s_, .10, .05); hp_ = rch(k, Pr, ang, 1, -.30, .80 + .05 * s_, .12, .22); mid = B5.mix(la, near, pt); Pr['arms'] = {1: B5.mix(E_(f, 188, 195), mid, hp_), -1: rch(k, Pr, ang, -1, *cu, .12, .06)}
         e = 'prou' if f < 124 else blink(f, 124, 'prou', 'proud2') if f < 134 else 'kiss' if f < 146 else blink(f, 146, 'kiss', 'proud2') if f < 177 else ha(f, 1)
     elif f < HIT_:                                                                          # heel slips forward, arms wheel, she tips over backwards (to the right) into the tub
-        t = seg(f, SLIP, HIT_); a = E_(f, SLIP, SLIP + 7); u = seg(f, SLIP + 4, HIT_); rot = 62 * u ** 1.6; P_ = LP.lerp(V((TUB.x - .47, TUB.y, 0)), ease(t)); P_.z = .62 * sin(pi * min(1, u * .62)) * (u > 0); wh = f * .75; Pr['hip_dy'] = .04; Pr['lean_side'] = 4 + 8 * a
+        t = seg(f, SLIP, HIT_); a = E_(f, SLIP, SLIP + 7); u = seg(f, SLIP + 4, HIT_); rot = 62 * u ** 1.6; P_ = LP.lerp(V((TUB.x - .47, TUB.y, 0)), ease(t)); P_.z = .62 * sin(pi * min(1, u * .62)) * (u > 0); wh = f * .75; Pr['hip_dy'] = .04; Pr['lean_side'] = 4 - 14 * a
         Pr['legs'] = {1: [(.18 * a + .10, .40 - .10 * a, .16), (.44 * a + .12, .92 - .34 * a, .14)], -1: [(-.06 + .10 * a * u, .44, .08), (-.10 + .36 * u, .96 - .16 * u, .05)]}; Pr['arms'] = {s: [(s * .40, -.06 + .10 * sin(wh + s), .06), (s * .66, -.32 + .22 * sin(wh + s), .08)] for s in S1}; e = blink(f, SLIP, 'hab', 'slip') if f < SLIP + 3 else 'slip'
     else:
         st = E_(f, UP, UP + 13); d_ = f - HIT_; bob = math.exp(-d_ / 9) * cos(d_ * .55); rot = 62 * (1 - E_(f, HIT_ - 1, HIT_ + 8)) + 16 * E_(f, HIT_, HIT_ + 6) * (1 - st); sit = 1 - st; hipz = lerp(.24, .90, st) - .16 * max(0, bob) * sit; Pr['hip_dy'] = .04 * st; ra = math.radians(rot); P_ = V((TUB.x + .02 - lk * D * sin(ra), TUB.y, 0)); P_.z = hipz - (lk - .04 * st) * D * cos(ra) + .10 * sin(pi * seg(f, UP + 7, UP + 17)) * .4
         kc = sin(f * .9) * math.exp(-max(0, d_ - 4) / 16); stand = {s: [(s * .10, .47, .06), (s * .12, .98, 0)] for s in S1}; up_ = {1: [(.52, .02 - .05 * kc, .10), (1.02, .02 - .16 * kc, .10)], -1: [(.38, -.12 + .05 * kc, .10), (.84, -.32 + .14 * kc, .10)]}; Pr['legs'] = {s: B5.mix(st, up_[s], stand[s]) for s in S1}
-        tk = rms()[f] if f < len(rms()) else 0; nod = sin(pi * seg(f, 248, 258)) + sin(pi * seg(f, 262, 276)) * .8 + sin(pi * seg(f, 288, 302)); la = E_(f, 296, 302) * (1 - E_(f, 318, 326)); s_ = sin(2 * pi * (f - 296) / 11); Pr['lean_side'] = lerp(4, -4 + 1.5 * b - 3 * nod + 3 * la * s_, st); Pr['head_dy'] = .03 * nod - .04 * la * abs(s_)
+        tk = rms()[f] if f < len(rms()) else 0; nod = sin(pi * seg(f, 248, 258)) + sin(pi * seg(f, 262, 276)) * .8 + sin(pi * seg(f, 288, 302)); la = E_(f, 296, 302) * (1 - E_(f, 318, 326)); s_ = sin(2 * pi * (f - 296) / 11); Pr['lean_side'] = lerp(-10, 3 + 1.5 * b + 3 * nod + 3 * la * s_, st); Pr['head_dy'] = .03 * nod - .04 * la * abs(s_)
         rim = {s: [(s * .42, .24, .06), (s * .74, .40 + .04 * kc, .06)] for s in S1}; pt = rch(k, Pr, ang, 1, -1.06, 1.64 + .05 * nod + .02 * b, .08, .05); hip = [(-.46, .24, .06), (-.22, .46, .14)]; pp = E_(f, 246, 256); Pr['arms'] = {1: B5.mix(pp, B5.mix(st, rim[1], [(.40, .22, .06), (.30, .52, .10)]), pt), -1: B5.mix(E_(f, 250, 262), B5.mix(st, rim[-1], [(-.42, .24, .06), (-.34, .54, .10)]), hip)}
         r_ = ('o', 'teeth', 'line') if tk < .4 else ('grin_open', 'teeth', 'o') if tk < .8 else ('laugh', 'grin_open', 'laugh'); sp_ = 248 <= f < 321 and tk > .13; e = 'slip' if f < HIT_ + 9 else 'dip' if f < UP + 2 else blink(f, UP + 2, 'dip', 'mean_grin') if f < 248 else 'mean_' + (r_[(f // 2 * 7) % 3] if sp_ else 'grin'); ang = lerp(330, 334, st)
     return k, P_, ang, Pr, e, rot
