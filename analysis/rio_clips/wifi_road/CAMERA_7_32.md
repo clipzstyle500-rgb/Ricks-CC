@@ -28,3 +28,5 @@ Shots 1-6 stay as approved.
 **Shots 20-24 built (take J, one camera travel, 38.96-49.50 s). Sent as wifi_test_49s.mp4, approved by the user ("Ok good").** Bunting, balloon seller and balloons are away in this take. Join file is CRF 20 to stay under 100 MB.
 
 **Shots 29-32 built (takes N and O in `blender/wifi_anim7.py`, 58.64-67.0 s). Full video: `video/wifi_full_67s.mp4`, sent 2026-12-29, waiting for the user's OK.** The picture runs 0.6 s longer than the voice for his shocked face.
+
+**New background test (2026-12-29, `blender/wifi_real.py`), waiting for the user's OK.** Leafy trees, plants and sunflowers with real leaf shapes, sky painted from a CC0 photo (Poly Haven kloofendal_48d_partly_cloudy_puresky), stones and grass at the road edge, worn house paint, dark window glass, lower warm sun with leaf shadow, one balloon, no bunting. Pictures: `background_old_new_1.jpg`, `background_old_new_2.jpg`. Not yet checked with the later takes (C to O, night room, garden).
