@@ -9,3 +9,5 @@ Rejected takes: no tag = 203-233 Hz (too high); "[calm, dry, low voice]" = 102-1
 | 3 sassy | Kathie o9B86nZP8mMLaT5FBEzP | `voice/check/zebra_lady3_sassy.mp3` |
 
 Built with `scripts/zebra_voice_test.py`. The quiet second "Nice zebras" is recorded but not in the test clips.
+
+Faster version (user: "Ok but can you increase little speed", 2026-12-29): narrator tempo x1.24, lady x1.10, files `voice/check/zebra_fast_lady*.mp3`. Lady not picked yet.

@@ -304,3 +304,4 @@ Read `library/animation/DIRECTION_actions.md` as the example. Write a DIRECTION 
 - Script ideas (user, 2026-12-29: "Not airport idea find high viral ideas anything but my content like"): NEVER keep the ideas to one place or to the last picture. Give ideas from any topic, each with a real viral video as proof, in our funny clever-trick style.
 - NEVER spend vidIQ credits without asking first (done once on 2026-12-29, 25 credits).
 - KEEP zebra cows script (user: "Ok script good", 2026-12-29): `rio_clips/zebra_cows/script.txt`.
+- Zebra cows voice (user: "Ok but can you increase little speed", 2026-12-29): narrator take ok, but a little faster than the Wi-Fi voice: tempo x1.24, about 4.2 words/s, no pitch change.
