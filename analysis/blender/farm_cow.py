@@ -62,18 +62,18 @@ def eyes(me, P, kind, lid, look):
     HM = Matrix.Translation(V(cb)) @ Matrix(r.tolist()).to_4x4() @ Matrix.Translation(-V(ca)); bm = bmesh.new(); bm.from_mesh(me); n0 = len(me.materials)
     for m in (flat_('ceye', (.93, .92, .88), .15), flat_('cpup', (.008, .007, .008), .08), flat_('clid_' + kind, (.30, .10, .032) if kind == 'brown' else (.013, .012, .014), .5)): me.materials.append(m)
     for s in (-1, 1):
-        h, n, *_ = C['bvh'].ray_cast(V((s * .6, EY, EZ)), V((-s, 0, 0))); c = h - V((s * .020, 0, 0)); d = V((s * .50, -.86, -.04 + look)).normalized(); q = d.to_track_quat('Z', 'Y').to_matrix().to_4x4(); q = Matrix.Translation(c) @ q
+        h, n, *_ = C['bvh'].ray_cast(V((s * .6, EY, EZ)), V((-s, 0, 0))); c = h - V((s * .020, 0, 0)); d = V((s * PUP[0], -PUP[1], -.04 + look)).normalized(); q = d.to_track_quat('Z', 'Y').to_matrix().to_4x4(); q = Matrix.Translation(c) @ q
         def part(M4, idx, cut=None):
             g = bmesh.ops.create_uvsphere(bm, u_segments=36, v_segments=24, radius=1, matrix=Matrix()); vs = g['verts']; fs = {f for v in vs for f in v.link_faces}
             if cut is not None: kill = [v for v in vs if v.co.z < cut]; bmesh.ops.delete(bm, geom=kill, context='VERTS'); vs = [v for v in vs if v.is_valid]; fs = {f for v in vs for f in v.link_faces}
             for v in vs: v.co = HM @ (M4 @ (v.co if cut is None else V((v.co.x, v.co.z, -v.co.y))))
             for f in fs: f.material_index = idx; f.smooth = True
         up = V((0, 0, 1)); z_ = d; x_ = up.cross(z_).normalized(); y_ = z_.cross(x_); B = Matrix((x_, y_, z_)).transposed().to_4x4(); B = Matrix.Translation(c) @ B; rr = .066
-        part(B @ Matrix.Diagonal((rr, rr, rr, 1)), n0); part(B @ Matrix.Translation((0, -.006, rr * .72)) @ Matrix.Diagonal((.026, .028, .020, 1)), n0 + 1); part(B @ Matrix.Diagonal((rr * 1.10, rr * 1.10, rr * 1.10, 1)), n0 + 2, 1 - 2 * lid * .98)
+        part(B @ Matrix.Diagonal((rr, rr, rr, 1)), n0); part(B @ Matrix.Translation((0, -.006, rr * .72)) @ Matrix.Diagonal((.026 * PUP[2], .028 * PUP[2], .020 * min(PUP[2], 1.15), 1)), n0 + 1); part(B @ Matrix.Diagonal((rr * 1.10, rr * 1.10, rr * 1.10, 1)), n0 + 2, 1 - 2 * lid * .98)
     bm.to_mesh(me); bm.free()
 
 
-EY, EZ = -1.03, .99
+EY, EZ = -1.03, .99; PUP = [.50, .86, 1.]                                     # eyes look out / forward, pupil size
 C.update(muz=-1.19, face=-1.16, neck=-.70); MT = {}
 def cow(kind, f, x, y, z=0., rz=0., h=1.5, seed=0, lid=.5, look=0.):
     """Cow standing on z, back height h, turned rz (0 = looks at the camera, -Y)."""
