@@ -15,7 +15,7 @@ PK = [(142, 'zebra/kiss', 1.2, .12, .35), (221, 'zebra/milk_splash', 1.9, .10, 1
 # start: (frame, sound, gain, start inside the sound, length)
 ST = [(0, 'zebra/wet_brush', .80, .15, 1.35), (40, 'zebra/moo_bell', .42, .45, 1.0), (52, 'zebra/village_laugh', .75, .10, 2.1), (177, 'zebra/lady_laugh', .95, .0, .95), (208, 'gasp', .48, 0, .45), (238, 'zebra/milk_drips', .60, .55, 1.6), (312, 'zebra/old_truck', 1.15, .35, 2.0),
       (366, 'zebra/flies_come', .62, .25, 4.0), (427, 'gasp', .42, 0, .5), (510, 'zebra/cows_run', .85, .90, 1.0), (536, 'zebra/cows_run', .75, .95, .95), (519, 'zebra/rope_wind', 1.60, .30, 1.4), (624, 'zebra/cow_chew', 1.0, .08, 2.2),
-      (681, 'zebra/lady_chuckle', .8, 0, 1.1), (704, 'zebra/fan_start', .60, .30, 3.6), (757, 'zebra/hens_fly', 1.1, .40, 1.2), (777, 'zebra/hens_fly', 1.0, .50, .9)]
+      (681, 'zebra/lady_chuckle', .45, 0, 1.1), (704, 'zebra/fan_start', .60, .30, 3.6), (757, 'zebra/hens_fly', 1.1, .40, 1.2), (777, 'zebra/hens_fly', 1.0, .50, .9)]
 def pic(f):
     import cv2; cv2.setNumThreads(1); rd = lambda S: cv2.imread('%s/%s%04d.png' % (FR, S, f)).astype(np.float32) / 255; k = max(i for i, t in enumerate(TK) if f >= t[1]); S, x0, x1 = TK[k]; a = rd(S)
     if f < x1: t = (f - x0 + 1) / (x1 - x0 + 1); t = t * t * (3 - 2 * t); a = rd(TK[k - 1][0]) * (1 - t) + a * t

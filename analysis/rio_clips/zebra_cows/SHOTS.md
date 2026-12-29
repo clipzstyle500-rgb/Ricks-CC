@@ -6,6 +6,8 @@ Test video, shots 1-6 (12.4 s, one take, no cut): `video/zebra_test_12s.mp4`, ma
 
 Shots 1-10 (22.6 s): `video/zebra_23s.mp4`; take C made with `blender/zebra_anim2.py`. User: "Ok" (2026-12-29) = approved. Checks: no jumps, no still frames, -14 LUFS. Measured zoom: shot 7 out 1.26 %/frame; shots 8-9 read lower (0.2-0.6 in) because the tool is confused by the cows crossing. style_check: warmer and more zoom out than Ricks (sunny farm look and camera are user-approved). Next: take D, shots 11-12.
 
+Shots 1-12 (26.3 s): `video/zebra_26s.mp4`; take D (shots 11-12) made with `blender/zebra_anim3.py`. Sent, waiting for the user. Changes from the plan: she holds the lever (not a post), and one chicken catches her hat and wears it.
+
 ## Camera (user, 2026-12-29: "Camara moment and travel need high smoothly and ricks clips style")
 10 takes, 30 shots. Inside a take there is ONE unbroken camera path: shots flow into each other with no cut. Takes join by a live dissolve (both sides moving), or by a match (the camera ends close on a thing and the next take starts close on a similar thing).
 1. One smooth curve per take: speed-up about 18 frames, slow-down about 18 frames, never a sharp corner, never a stop.
@@ -83,8 +85,10 @@ A+B and I+J are filmed as one path each, so there are only 8 joins in the whole 
 | Zoo truck (repainted) | 1938 Vairogs V8 flatbed truck | robinmikart | 1986239266ee44c788fd6effe4055704 |
 | Barn (recoloured) | Red Barn | volvor | 906b74a1b8d7443eb66545dcc8a1b1c7 |
 | Milk can (repainted, no letters) | Milk churn | Teemu_D | 19cc737aa275493885465828473a8e25 |
+| Giant fan | Vintage Fan | donnichols | 75aef1cc5aca4330bc7eaa26754b87fd |
+| Chickens (own movements) | Chicken Character | JordanBrayne | 000d148dfb07452eb890dccd2b2552aa |
 
-Still to pick: frog, dog, chickens, fan, bathtub. No windmill in the look picture (its sails looked strange behind the truck): shot 23 needs a better one.
+Still to pick: frog, dog, bathtub. No windmill in the look picture (its sails looked strange behind the truck): shot 23 needs a better one.
 
 ## Order of work
 1. One still picture of the farm with the farmer, lady, cows and zebra truck, for the user's OK.
