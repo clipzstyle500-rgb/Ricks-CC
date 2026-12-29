@@ -7,7 +7,7 @@ A_ = sys.argv[1:]; OUT = os.environ.setdefault('GTFR', '/tmp/claude-0/s/54321817
 import zebra_farm as Z
 from zebra_farm import *
 import wifi_town as TW2, bugatti_anim as BA
-from scipy.interpolate import CubicSpline
+from scipy.interpolate import CubicSpline, PchipInterpolator
 opt = lambda n, d: A_[A_.index(n) + 1] if n in A_ else d
 seg, ease, lerp, E_, blink = B5.seg, B5.ease, B5.lerp, B5.E_, B5.blink; G = {}; q = random.Random(5); pi = math.pi; sin, cos = math.sin, math.cos
 VO = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../rio_clips/voice/zebra_cows_dialogue.mp3')
@@ -189,6 +189,7 @@ def build():
 # ------------------------------------------------------------------ camera: ONE smooth path (frame, place, looks at, roll, focus)
 CAM_ = [(0, (-.18, -.42, 1.24), (-.46, .80, 1.06), 1.5, 1.2), (10, (-.22, -1.10, 1.29), (-.80, .80, 1.10), 1.3, 1.9), (26, (-.02, -2.25, 1.36), (-.66, .80, 1.10), 1.0, 3.0), (42, (.32, -2.60, 1.40), (-.35, 1.1, 1.12), .6, 3.9), (56, (1.12, -2.72, 1.46), (.62, 2.2, 1.18), .0, 4.8), (71, (2.15, -2.40, 1.42), (2.35, 3.0, 1.12), -.5, 5.2), (90, (2.85, -1.45, 1.34), (2.95, 3.0, 1.14), -.8, 4.4), (108, (3.85, -2.45, 1.30), (4.50, 1.8, 1.02), -.8, 4.3), (125, (5.10, -3.25, 1.24), (6.02, .4, 1.00), -.5, 3.7), (145, (6.04, -2.62, 1.20), (6.40, 0, 1.06), -.1, 2.7), (158, (6.30, -2.52, 1.18), (6.60, 0, 1.06), .1, 2.5), (181, (6.60, -3.35, 1.12), (6.84, 0, .96), .4, 3.4), (203, (7.00, -3.62, 1.04), (7.14, 0, .90), .8, 3.5), (222, (7.50, -3.42, 1.02), (8.00, 0, .90), .8, 3.4), (236, (7.80, -3.10, 1.07), (8.02, 0, .96), .6, 3.1), (257, (7.90, -2.20, 1.34), (7.84, 0, 1.34), .1, 2.2), (284, (7.96, -2.02, 1.48), (7.80, 0, 1.44), -.4, 2.1), (308, (8.25, -1.98, 1.68), (8.02, .9, 1.68), -.8, 2.6), (338, (9.50, .90, 2.55), (9.35, 7.4, 3.20), -.6, 8.0), (358, (9.95, 3.55, 3.00), (9.84, 9.4, 3.66), .1, 6.0), (371, (10.00, 4.50, 3.12), (9.84, 9.6, 3.78), .4, 5.0), (384, (10.02, 5.00, 3.18), (9.82, 9.6, 3.84), .6, 4.6)]
 _t = np.array([k[0] for k in CAM_]); SPL = [CubicSpline(_t, np.array([np.atleast_1d(k[i]) for k in CAM_]), bc_type='natural') for i in (1, 2, 3, 4)]
+LENS = PchipInterpolator([0, 40, 66, 90, 116, 128, 147, 157, 178, 234, 257, 300, 332, 371, 384], [1, 1, .93, 1.07, .89, .89, 1.07, 1.08, .90, .90, 1.03, 1.05, .97, 1.0, 1.0])            # small lens zoom on top of the travel (Ricks speed: in ~.8, out ~1.4 % a frame)
 def camera(f): return V(SPL[0](f)), V(SPL[1](f)), float(SPL[2](f)[0]), float(SPL[3](f)[0])
 def measure():
     P_, D_, S_p, S_t = None, None, [], []
@@ -243,7 +244,7 @@ def driver(f, cam):
 
 
 def apply(sc, f):
-    cam, tgt, roll, foc = camera(f); c = G['cam']; c.location = cam; c.rotation_mode = 'XYZ'; c.rotation_euler = (tgt - cam).to_track_quat('-Z', 'Y').to_euler(); c.rotation_euler.rotate_axis('Z', math.radians(roll)); c.data.dof.focus_distance = foc; G['fill'].location = (cam.x - 1.4, -5.5, 4.4)
+    cam, tgt, roll, foc = camera(f); c = G['cam']; c.location = cam; c.rotation_mode = 'XYZ'; c.rotation_euler = (tgt - cam).to_track_quat('-Z', 'Y').to_euler(); c.rotation_euler.rotate_axis('Z', math.radians(roll)); c.data.dof.focus_distance = foc; c.data.lens = 28 * float(LENS(f)); G['fill'].location = (cam.x - 1.4, -5.5, 4.4)
     # cows: breathe, swing the tail, turn the head
     look0 = -.34 * E_(f, 24, 44) * 1.0 + .05 * sin(f * .09); H_ = [(look0, .05 * sin(f * .21), sin(f * .16)), (.25 * sin(f * .05 + 1), .06 * sin(f * .23), sin(f * .14 + 1)), (.2 * sin(f * .045), .05 * sin(f * .2 + 2), sin(f * .15 + 2)), (.18 * sin(f * .05 + 3), .05 * sin(f * .22 + 1), sin(f * .17 + 4)), (.10 * sin(f * .06) - .10 * E_(f, 150, 170) + .40 * E_(f, HIT_ + 2, HIT_ + 12), .05 * sin(f * .24) + .05 * math.exp(-max(0, f - 141) / 5) * (f >= 141), sin(f * .15 + 3)), (.2 * sin(f * .07), .06 * sin(f * .25), sin(f * .2))]
     for i, (cw, (ya, pi_, tl)) in enumerate(zip(G['cows'], H_)):
