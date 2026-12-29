@@ -90,7 +90,7 @@ def draw_rig(sp, ang=0.0, P=None, expr='deadpan', size=(600, 1000), vol=True):
     up = RD.Canvas(W, H); up.D = D; up.ol = cv.ol; up.round = cv.round; ud = up.d()
 
     def arm(s):
-        el, hd = arms.get(s, default_arm(s)); su = s * tw / D * 0.36
+        el, hd = arms.get(s, default_arm(s)); su = s * tw / D * sp.get('sho_k', 0.36)
         x0, _ = _proj(X, D, ca, sa, su, 0); ex, _ = _proj(X, D, ca, sa, su + el[0], el[2]); hx, _ = _proj(X, D, ca, sa, su + hd[0], hd[2])
         pts = [(x0, sh_y), (ex, sh_y + el[1] * D), (hx, sh_y + hd[1] * D)]
         if P.get('halo'): _halo(up.d(), pts, lw * 0.9, P['halo'])
@@ -104,7 +104,7 @@ def draw_rig(sp, ang=0.0, P=None, expr='deadpan', size=(600, 1000), vol=True):
         return pts
 
     def arm_depth(s):
-        el, hd = arms.get(s, default_arm(s)); su = s * tw / D * 0.36
+        el, hd = arms.get(s, default_arm(s)); su = s * tw / D * sp.get('sho_k', 0.36)
         return _proj(X, D, ca, sa, su + hd[0] * 0.5, hd[2] * 0.7 + el[2] * 0.3)[1]
     back_arms = [s for s in (-1, 1) if arm_depth(s) < -0.06]; front_arms = [s for s in (-1, 1) if s not in back_arms]
     for s in sorted(back_arms, key=arm_depth): arm(s)

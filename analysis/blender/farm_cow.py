@@ -35,7 +35,7 @@ def mat(kind, seed=0):
     # the brown cow: chestnut, darker on the back, cream belly and muzzle, dark hooves
     fur = N('ShaderNodeTexNoise'); fur.inputs['Scale'].default_value = 60; fur.inputs['Detail'].default_value = 4; mp = N('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1, .35, .35); L(P, mp.inputs[0]); L(mp.outputs[0], fur.inputs['Vector'])
     br = mix(fur.outputs[0], (.20, .062, .020), (.46, .175, .058)); br = mix(step(noise(2.2), .06, .16), br, (.30, .10, .032)); zz = M_('ADD', Z, M_('MULTIPLY', noise(9), .10)); br = mix(step(zz, .13, .02), (.055, .038, .030), br)
-    yy = M_('ADD', Y, M_('MULTIPLY', noise(8), .05)); muz = M_('SUBTRACT', 1., step(yy, C['muz'], .03)); br = mix(muz, br, (.62, .30, .24)); hornm = M_('MULTIPLY', step(M_('ADD', Z, M_('MULTIPLY', M_('ABSOLUTE', X), .7)), 1.31, .010), M_('SUBTRACT', 1., step(Y, -.80, .02))); hcol = mix(step(Z, 1.34, .05), (.74, .62, .42), (.10, .07, .05)); br = mix(hornm, br, hcol); col = br
+    yy = M_('ADD', Y, M_('MULTIPLY', noise(8), .05)); muz = M_('SUBTRACT', 1., step(yy, C['muz'], .03)); br = mix(muz, br, (.62, .30, .24)); hornm = M_('MULTIPLY', step(M_('ADD', Z, M_('MULTIPLY', M_('ABSOLUTE', X), .7)), 1.375, .010), M_('SUBTRACT', 1., step(Y, -.80, .02))); hcol = mix(step(Z, 1.34, .05), (.74, .62, .42), (.10, .07, .05)); br = mix(hornm, br, hcol); col = br
     if kind == 'zebra':
         wob = M_('ADD', M_('MULTIPLY', noise(2.4, 2, 3.), .55), M_('MULTIPLY', noise(9, 2, 5.), .10)); leg = M_('SUBTRACT', 1., step(Z, .60, .16)); hd = M_('SUBTRACT', 1., step(Y, C['neck'], .10))
         ph = N('ShaderNodeMix'); ph.inputs[2].default_value = 0; body = M_('ADD', M_('MULTIPLY', Y, 5.0), M_('MULTIPLY', M_('ABSOLUTE', X), .9)); lg = M_('MULTIPLY', Z, 8.0)
@@ -64,9 +64,9 @@ def eyes(me, P, kind, lid, look):
     for s in (-1, 1):
         h, n, *_ = C['bvh'].ray_cast(V((s * .6, EY, EZ)), V((-s, 0, 0))); c = h - V((s * .020, 0, 0)); d = V((s * .50, -.86, -.04 + look)).normalized(); q = d.to_track_quat('Z', 'Y').to_matrix().to_4x4(); q = Matrix.Translation(c) @ q
         def part(M4, idx, cut=None):
-            g = bmesh.ops.create_uvsphere(bm, u_segments=24, v_segments=16, radius=1, matrix=Matrix()); vs = g['verts']; fs = {f for v in vs for f in v.link_faces}
-            if cut is not None: kill = [v for v in vs if v.co.y < cut]; bmesh.ops.delete(bm, geom=kill, context='VERTS'); vs = [v for v in vs if v.is_valid]; fs = {f for v in vs for f in v.link_faces}
-            for v in vs: v.co = HM @ (M4 @ v.co)
+            g = bmesh.ops.create_uvsphere(bm, u_segments=36, v_segments=24, radius=1, matrix=Matrix()); vs = g['verts']; fs = {f for v in vs for f in v.link_faces}
+            if cut is not None: kill = [v for v in vs if v.co.z < cut]; bmesh.ops.delete(bm, geom=kill, context='VERTS'); vs = [v for v in vs if v.is_valid]; fs = {f for v in vs for f in v.link_faces}
+            for v in vs: v.co = HM @ (M4 @ (v.co if cut is None else V((v.co.x, v.co.z, -v.co.y))))
             for f in fs: f.material_index = idx; f.smooth = True
         up = V((0, 0, 1)); z_ = d; x_ = up.cross(z_).normalized(); y_ = z_.cross(x_); B = Matrix((x_, y_, z_)).transposed().to_4x4(); B = Matrix.Translation(c) @ B; rr = .066
         part(B @ Matrix.Diagonal((rr, rr, rr, 1)), n0); part(B @ Matrix.Translation((0, -.006, rr * .72)) @ Matrix.Diagonal((.026, .028, .020, 1)), n0 + 1); part(B @ Matrix.Diagonal((rr * 1.10, rr * 1.10, rr * 1.10, 1)), n0 + 2, 1 - 2 * lid * .98)

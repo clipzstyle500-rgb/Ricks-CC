@@ -1,6 +1,6 @@
 # Shot plan: The farmer who painted his cows like zebras
 Voice: `rio_clips/voice/zebra_cows_dialogue.mp3` (63.6 s). 30 fps. Every shot change sits between two words. Picture runs to 64.2 s.
-Status: plan approved ("Ok start the farm picture", 2026-12-29). Look picture `rio_clips/stills/zebra_farm.png` (`blender/zebra_farm.py`, painted cow in `blender/farm_cow.py`) sent, waiting for the user's OK.
+Status: plan approved ("Ok start the farm picture", 2026-12-29). Look picture `rio_clips/stills/zebra_farm.png` (`blender/zebra_farm.py`, painted cow in `blender/farm_cow.py`) approved ("Great but check mistakes", 2026-12-29); mistakes fixed and sent again.
 
 ## Camera (user, 2026-12-29: "Camara moment and travel need high smoothly and ricks clips style")
 10 takes, 30 shots. Inside a take there is ONE unbroken camera path: shots flow into each other with no cut. Takes join by a live dissolve (both sides moving), or by a match (the camera ends close on a thing and the next take starts close on a similar thing).
