@@ -26,3 +26,5 @@ Shots 1-6 stay as approved.
 **Built 2026-12-28:** shots 16-19 (takes H and I in `blender/wifi_anim4.py`): painter tosses lettuce and checks his watch; rich man floors the monster truck and shakes his fist. Joined in `video/wifi_test_39s.mp4`, approved by the user ("Good").
 
 **Shots 20-24 built (take J, one camera travel, 38.96-49.50 s). Sent as wifi_test_49s.mp4, approved by the user ("Ok good").** Bunting, balloon seller and balloons are away in this take. Join file is CRF 20 to stay under 100 MB.
+
+**Shots 29-32 built (takes N and O in `blender/wifi_anim7.py`, 58.64-67.0 s). Full video: `video/wifi_full_67s.mp4`, sent 2026-12-29, waiting for the user's OK.** The picture runs 0.6 s longer than the voice for his shocked face.

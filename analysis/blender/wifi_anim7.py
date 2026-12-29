@@ -139,7 +139,7 @@ def apply(sc, S, f):
     if S == 'N':
         G['st7'].matrix_world = M @ Matrix.Translation(SP_); p = hand7(X['lt7'], cam, 1); G['let'].location = p + V((-.01, 0, .09)); G['let'].rotation_euler = (.2, .15 * math.sin(f * .15), .4); G['let'].scale = (.8,) * 3
         t = seg(f, 1880, 1912)
-        if 0 < t < 1: P_, D, Pr = X['lt7']; ex, ey = G.get('eye7', (.27, 1.70)); G['tear'].location = off_card(P_, D, cam, ex - .05 * t, ey - .24 * t * t, .06); G['tear'].scale = (min(1, t * 5),) * 3
+        if 0 < t < 1: P_, D, Pr = X['lt7']; ex, ey = G.get('eye7', (.27, 1.70)); G['tear'].location = off_card(P_, D, cam, ex - .04 * t + 1.25 * math.sin(math.radians(Pr['lean_side'] + 3.7)), ey - .24 * t * t - Pr['head_dy'], .06); G['tear'].scale = (min(1, t * 5),) * 3
     else:
         G['let'].scale = (1,) * 3; G['car'].matrix_world = G['car0']; bt = f >= BI; g = G['b7'][int(bt)]; wb = .16 * math.exp(-max(0, f - BI) / 7) * math.sin((f - BI) * .9) * bt; g.location = HB; g.rotation_euler = (.04, .10 - wb, 0)
         src = HB + V((.13, -.03, .17))
