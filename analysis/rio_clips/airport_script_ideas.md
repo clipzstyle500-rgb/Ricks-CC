@@ -1,5 +1,7 @@
 # Airport script ideas (2026-12-29)
 
+PARKED: the user said "Not airport idea" (2026-12-29). See viral_script_ideas.md.
+
 Picture: `stills/airport_home.png` (approved). Status: waiting for the user to pick a number. No full script yet.
 
 ## What the search showed
