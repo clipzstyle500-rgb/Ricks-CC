@@ -305,3 +305,4 @@ Read `library/animation/DIRECTION_actions.md` as the example. Write a DIRECTION 
 - NEVER spend vidIQ credits without asking first (done once on 2026-12-29, 25 credits).
 - KEEP zebra cows script (user: "Ok script good", 2026-12-29): `rio_clips/zebra_cows/script.txt`.
 - Zebra cows voice (user: "Ok but can you increase little speed", 2026-12-29): narrator take ok, but a little faster than the Wi-Fi voice: tempo x1.24, about 4.2 words/s, no pitch change.
+- KEEP zebra cows lady voice 1 "spoiled" and the faster speed (user: "1ok", 2026-12-29): `rio_clips/voice/check/zebra_fast_lady1_spoiled.mp3`.

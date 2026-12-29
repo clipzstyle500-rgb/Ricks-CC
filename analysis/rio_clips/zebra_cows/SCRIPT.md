@@ -1,5 +1,5 @@
 # The farmer who painted his cows like zebras (user pick, 2026-12-29)
-Status: script approved ("Ok script good", 2026-12-29). Voice test sent, waiting for the pick (`VOICES.md`).
+Status: script and voices approved (lady 1, faster speed). Full voice sent, waiting for the OK (`VOICES.md`).
 234 words, about 63 s at 3.7 words/s. Text: `script.txt`. No 5 words in a row shared with the stored hit scripts or our Wi-Fi script. The three existing zebra-cow Shorts were NOT read, so that check is still open.
 
 **Voices:** narrator + the lady next door (she says "Nice zebras!" twice and "Nice zebra." at the end).
