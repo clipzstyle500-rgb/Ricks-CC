@@ -291,6 +291,13 @@ def clothes(cv, m, sp, cx, y0, w, h, view):
         for k_ in range(-8, 9): seam((cx + k_ * 0.05 * D, y0 + 0.87 * h), (cx + k_ * 0.05 * D, y0 + h), dk(main, 0.6), max(2, lw // 2))
         dr.arc([cx2 - 0.2 * D, ch - 0.24 * D, cx2 + 0.2 * D, ch + 0.06 * D], 0, 180, fill=dk(main, 0.6) + (255,), width=lw)
         if sp.get('collar'): dr.polygon([(cx2 - 0.14 * D, ch - 0.06 * D), (cx2, ch + 0.04 * D), (cx2 + 0.14 * D, ch - 0.06 * D), (cx2, ch - 0.02 * D)], fill=sp['collar'] + (255,), outline=K + (255,))
+    if top == 'robe':                     # soft bathrobe: wide light collar, tied belt with two ends, fluffy hem
+        sub(lambda d_: d_.rectangle([0, y0 + 0.88 * h, cv.W, cv.H]), tuple(sec))
+        seam((cx2 - 0.02 * D, y0 + 0.44 * h), (cx2 - 0.06 * D, y0 + 0.88 * h))
+        for s_ in (1, -1): dr.polygon([(cx2 + s_ * 0.21 * D, y0 - 0.02 * h), (cx2 + s_ * 0.08 * D, y0 - 0.02 * h), (cx2 - s_ * 0.03 * D, y0 + 0.42 * h), (cx2 + s_ * 0.06 * D, y0 + 0.42 * h), (cx2 + s_ * 0.22 * D, y0 + 0.16 * h)], fill=tuple(sec) + (255,), outline=K + (255,))
+        sub(lambda d_: d_.rectangle([0, y0 + 0.42 * h, cv.W, y0 + 0.52 * h]), tuple(sec))
+        for s_ in (1, -1): dr.polygon([(cx2 - 0.01 * D, y0 + 0.47 * h), (cx2 + s_ * 0.05 * D + 0.03 * D, y0 + 0.74 * h), (cx2 + s_ * 0.05 * D - 0.03 * D, y0 + 0.74 * h)], fill=tuple(sec) + (255,), outline=K + (255,))
+        dr.ellipse([cx2 - 0.055 * D, y0 + 0.42 * h, cx2 + 0.055 * D, y0 + 0.53 * h], fill=tuple(sec) + (255,), outline=K + (255,), width=lw)
     if top == 'raincoat':
         seam((cx2, ch - 0.05 * D), (cx2, y0 + h)); buttons(cx2 - 0.04 * D, [ch + 0.1 * D, ch + 0.28 * D, ch + 0.46 * D], dk(main, 0.6), 0.024)
         for s_ in (-1, 1): dr.rounded_rectangle([cx2 + s_ * 0.22 * D - 0.1 * D, y0 + 0.6 * h, cx2 + s_ * 0.22 * D + 0.1 * D, y0 + 0.75 * h], int(0.015 * D), outline=dk(main, 0.55) + (255,), width=lw)
