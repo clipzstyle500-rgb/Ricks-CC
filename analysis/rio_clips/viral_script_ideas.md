@@ -1,7 +1,7 @@
 # Viral script ideas, any topic (2026-12-29)
 
 User: "Not airport idea find high viral ideas anything but my content like". The airport ideas are parked.
-About 65 more free YouTube searches; views as shown by YouTube (rounded). Status: waiting for a pick.
+About 65 more free YouTube searches; views as shown by YouTube (rounded). Status: the user picked number 1 (script in `zebra_cows/`).
 Views belong to the topic's existing videos. They are not a promise for ours.
 
 1. **The Farmer Who Painted His Cows Like Zebras** (recommended)
