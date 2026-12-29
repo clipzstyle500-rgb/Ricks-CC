@@ -166,6 +166,8 @@ def install(W, TW, A):
         return r
     TW.hotair = hot; TW.flag = lambda *a, **k: None; TW.X.setdefault('flags', [])
 
+    globals()['K'] = dict(mats=mats, blades=blades, petals=petals, bark=bark, tub=tub, sky=sky, tree_=tree_, sunf_=sunf_, berry_=berry_, paint=paint)          # for other scenes
+
 
 def finish(sc):
     """After build(): new road, sand and meadow surface (same material names)."""

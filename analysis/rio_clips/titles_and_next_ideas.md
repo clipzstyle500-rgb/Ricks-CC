@@ -1,0 +1,1 @@
+- Story picture 'The tree house' (2026-12-29, `blender/tree_house.py`, `rio_clips/stills/tree_house.png`): granny built her house around a giant tree so nobody could cut it. New background style. Waiting for the user's OK.
