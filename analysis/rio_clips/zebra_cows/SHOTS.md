@@ -6,7 +6,7 @@ Test video, shots 1-6 (12.4 s, one take, no cut): `video/zebra_test_12s.mp4`, ma
 
 Shots 1-10 (22.6 s): `video/zebra_23s.mp4`; take C made with `blender/zebra_anim2.py`. User: "Ok" (2026-12-29) = approved. Checks: no jumps, no still frames, -14 LUFS. Measured zoom: shot 7 out 1.26 %/frame; shots 8-9 read lower (0.2-0.6 in) because the tool is confused by the cows crossing. style_check: warmer and more zoom out than Ricks (sunny farm look and camera are user-approved). Next: take D, shots 11-12.
 
-Shots 1-12 (26.3 s): `video/zebra_26s.mp4`; take D (shots 11-12) made with `blender/zebra_anim3.py`. Sent, waiting for the user. Changes from the plan: she holds the lever (not a post), and one chicken catches her hat and wears it.
+Shots 1-12 (26.3 s): `video/zebra_26s.mp4`; take D (shots 11-12) made with `blender/zebra_anim3.py`. Sent, waiting for the user. Changes from the plan: she holds the lever (not a post), and one chicken catches her hat and wears it. Checks: 790 frames, no jumps, no still frames, -14 LUFS. Zoom tool: shot 11 out 0.92 %/frame; shot 12 in reads low (0.35-0.38) because it follows the far background, while the lady herself grows faster. style_check: 7 pass, 6 fail (warmth, clipped, split tone, moving, pull out, pan), the same six as at 22.6 s.
 
 ## Camera (user, 2026-12-29: "Camara moment and travel need high smoothly and ricks clips style")
 10 takes, 30 shots. Inside a take there is ONE unbroken camera path: shots flow into each other with no cut. Takes join by a live dissolve (both sides moving), or by a match (the camera ends close on a thing and the next take starts close on a similar thing).
