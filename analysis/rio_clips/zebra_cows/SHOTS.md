@@ -4,7 +4,7 @@ Status: plan approved ("Ok start the farm picture", 2026-12-29). Look picture `r
 
 Test video, shots 1-6 (12.4 s, one take, no cut): `video/zebra_test_12s.mp4`, made with `blender/zebra_anim.py` + `blender/zebra_join.py`; sounds in `rio_clips/sfx/zebra/`. User on version 1: "Good good", but zooms a little too slow. Version 2 has quicker zooms, measured on the finished video: in 0.98 %/frame (Ricks 0.81), out 0.76 (Ricks 1.41; our first one 1.92). User on version 2: "Ok great" (2026-12-29) = approved, start the next part (take C, shots 7-10).
 
-Shots 1-10 (22.6 s): `video/zebra_23s.mp4`; take C made with `blender/zebra_anim2.py`. Sent 2026-12-29, waiting for the user's OK. Checks: no jumps, no still frames, -14 LUFS. Measured zoom: shot 7 out 1.26 %/frame; shots 8-9 read lower (0.2-0.6 in) because the tool is confused by the cows crossing. style_check: warmer and more zoom out than Ricks (sunny farm look and camera are user-approved). Next: take D, shots 11-12.
+Shots 1-10 (22.6 s): `video/zebra_23s.mp4`; take C made with `blender/zebra_anim2.py`. User: "Ok" (2026-12-29) = approved. Checks: no jumps, no still frames, -14 LUFS. Measured zoom: shot 7 out 1.26 %/frame; shots 8-9 read lower (0.2-0.6 in) because the tool is confused by the cows crossing. style_check: warmer and more zoom out than Ricks (sunny farm look and camera are user-approved). Next: take D, shots 11-12.
 
 ## Camera (user, 2026-12-29: "Camara moment and travel need high smoothly and ricks clips style")
 10 takes, 30 shots. Inside a take there is ONE unbroken camera path: shots flow into each other with no cut. Takes join by a live dissolve (both sides moving), or by a match (the camera ends close on a thing and the next take starts close on a similar thing).

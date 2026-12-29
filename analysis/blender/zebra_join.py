@@ -6,14 +6,16 @@ HERE = os.path.dirname(os.path.abspath(__file__)); A = os.path.dirname(HERE); sy
 SP = '/tmp/claude-0/s/543218172822/scratchpad'; os.environ.setdefault('GTFR', SP + '/zebra')
 import wifi_join as J
 DR = J.DR; FR = J.FR; SCR = J.SCR; OUT = SCR if DR else os.path.join(A, 'rio_clips/zebra_cows/video'); [os.makedirs(d, exist_ok=True) for d in (OUT, SCR + '/g')]
-N = 679; FC = [0, 61, 111, 177, 245, 322, 372, 455, 541, 600, 679]; NAMES = ['shot01_brush', 'shot02_village_laughs', 'shot03_best_cow', 'shot04_into_the_milk', 'shot05_nice_zebras', 'shot06_zoo_truck', 'shot07_flies', 'shot08_cows_run', 'shot09_one_drop', 'shot10_chewing']; SR = J.SR
-TK = [('A', 0, 0), ('C', 367, 378)]                                                          # take, dissolve start, dissolve end
+N = 790; FC = [0, 61, 111, 177, 245, 322, 372, 455, 541, 600, 679, 733, 790]; NAMES = ['shot01_brush', 'shot02_village_laughs', 'shot03_best_cow', 'shot04_into_the_milk', 'shot05_nice_zebras', 'shot06_zoo_truck', 'shot07_flies', 'shot08_cows_run', 'shot09_one_drop', 'shot10_chewing', 'shot11_giant_fan', 'shot12_hat_and_chickens']; SR = J.SR
+TK = [('A', 0, 0), ('C', 367, 378), ('D', 676, 688)]                                                          # take, dissolve start, dissolve end
 # loudest point on this frame: (frame, sound, gain, seconds before, seconds after)
 PK = [(142, 'zebra/kiss', 1.2, .12, .35), (221, 'zebra/milk_splash', 1.9, .10, 1.3), (234, 'zebra/cup_drop', 1.35, .05, .9), (362, 'zebra/zebra_snort', .65, .12, .55), (205, 'garden/hands_slip', .80, .05, .4),
-      (468, 'zebra/cow_kick', .55, .25, .5), (493, 'zebra/cow_kick', .95, .30, .6), (517, 'zebra/cow_land', 1.1, .12, .5), (567, 'zebra/bucket_up', 1.15, .35, .35), (596, 'zebra/one_drop', 1.25, .06, .4)]
+      (468, 'zebra/cow_kick', .55, .25, .5), (493, 'zebra/cow_kick', .95, .30, .6), (517, 'zebra/cow_land', 1.1, .12, .5), (567, 'zebra/bucket_up', 1.15, .35, .35), (596, 'zebra/one_drop', 1.25, .06, .4),
+      (701, 'zebra/lever_clunk', 1.0, .12, .5), (742, 'zebra/dress_flap', 1.0, .20, .9), (756, 'zebra/hat_pop', .9, .10, .8)]
 # start: (frame, sound, gain, start inside the sound, length)
 ST = [(0, 'zebra/wet_brush', .80, .15, 1.35), (40, 'zebra/moo_bell', .42, .45, 1.0), (52, 'zebra/village_laugh', .75, .10, 2.1), (177, 'zebra/lady_laugh', .95, .0, .95), (208, 'gasp', .48, 0, .45), (238, 'zebra/milk_drips', .60, .55, 1.6), (312, 'zebra/old_truck', 1.15, .35, 2.0),
-      (366, 'zebra/flies_come', .62, .25, 4.0), (427, 'gasp', .42, 0, .5), (510, 'zebra/cows_run', .85, .90, 1.0), (536, 'zebra/cows_run', .75, .95, .95), (519, 'zebra/rope_wind', 1.60, .30, 1.4), (624, 'zebra/cow_chew', 1.0, .08, 2.2)]
+      (366, 'zebra/flies_come', .62, .25, 4.0), (427, 'gasp', .42, 0, .5), (510, 'zebra/cows_run', .85, .90, 1.0), (536, 'zebra/cows_run', .75, .95, .95), (519, 'zebra/rope_wind', 1.60, .30, 1.4), (624, 'zebra/cow_chew', 1.0, .08, 2.2),
+      (681, 'zebra/lady_chuckle', .8, 0, 1.1), (704, 'zebra/fan_start', .60, .30, 3.6), (757, 'zebra/hens_fly', 1.1, .40, 1.2), (777, 'zebra/hens_fly', 1.0, .50, .9)]
 def pic(f):
     import cv2; cv2.setNumThreads(1); rd = lambda S: cv2.imread('%s/%s%04d.png' % (FR, S, f)).astype(np.float32) / 255; k = max(i for i, t in enumerate(TK) if f >= t[1]); S, x0, x1 = TK[k]; a = rd(S)
     if f < x1: t = (f - x0 + 1) / (x1 - x0 + 1); t = t * t * (3 - 2 * t); a = rd(TK[k - 1][0]) * (1 - t) + a * t
@@ -36,7 +38,7 @@ def main():
     if '--sound' in sys.argv: return
     from concurrent.futures import ProcessPoolExecutor
     with ProcessPoolExecutor(3) as ex: list(ex.map(pic, range(N), chunksize=8))
-    for i, nm in [(-1, 'zebra_23s')] + ([] if DR else list(enumerate(NAMES))):
+    for i, nm in [(-1, 'zebra_26s')] + ([] if DR else list(enumerate(NAMES))):
         a, b = (0, N) if i < 0 else (FC[i], FC[i + 1]); J.run('-framerate', 30, '-start_number', a, '-i', SCR + '/g/%04d.png', '-ss', a / 30, '-t', (b - a) / 30, '-i', SCR + '/final.wav', '-frames:v', b - a, '-c:v', 'libx264', "-crf", 25, '-preset', 'fast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', f'{OUT}/{nm}.mp4')
     print('ok', OUT)
 if __name__ == '__main__': main()
