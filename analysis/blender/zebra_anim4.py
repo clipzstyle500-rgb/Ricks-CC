@@ -9,11 +9,17 @@ from zebra_anim3 import *
 import frog_kit as FK
 TAKE = opt('--take', 'E'); q = random.Random(33)
 KR = 'zf_lady_robe'; RS.S[KR] = dict(RS.S[KN], top='robe', main=(250, 150, 180), sec=(255, 246, 240)); HT[KR] = HT[KL]; B5.SPEC[KR] = KR; T.DM[KR] = HT[KR] / 2.69; T.H[KR] = HT[KR]
-CR = V((10.0, -.55, 0)); CW, CD, CH = 1.20, .86, .72; LA_ = V((11.0, -.42, 0)); TB = V((6.95, -.10, 0)); TRZ = 28.; LB_ = V((5.72, -.42, 0)); LC_ = V((4.98, -.42, 0)); FC_ = V((3.02, -.22, 0)); SC_ = V((7.35, 1.00, 0))
+CR = V((10.0, -.55, 0)); CW, CD, CH = 1.20, .86, .72; LA_ = V((11.0, -.42, 0)); TB = V((6.95, -.10, 0)); TRZ = 28.; LB_ = V((5.72, -.42, 0)); LC_ = V((4.92, -.42, 0)); FC_ = V((3.20, -.25, 0)); SC_ = V((7.35, 1.00, 0))
 OPEN0, OPEN1 = 795, 808; HF = .30                                                         # words: buys 806, hundred 814, frogs 821, They 841, move 851, bathtub 864, Nice 884-922, again 934, loud 964-972
 
 
 # ------------------------------------------------------------------ models
+_ball, _box, MC = ball, box, {}
+def _copy(k, fn, mat):                                                                     # one mesh, many copies: much faster than the add operator in a full scene
+    if k not in MC: o = fn(); MC[k] = o.data.copy(); MC[k].materials.clear(); bpy.data.objects.remove(o)
+    m = MC[k].copy(); m.materials.append(mat); o = bpy.data.objects.new(m.name, m); bpy.context.collection.objects.link(o); return o
+def ball(loc, r, mat, s=(1, 1, 1), seg=32): o = _copy(seg, lambda: _ball((0, 0, 0), 1, mat, (1, 1, 1), seg), mat); o.location = loc; o.scale = [r * v for v in s]; return o
+def box(c, size, mat): o = _copy('b', lambda: _box((0, 0, 0), (1, 1, 1), mat), mat); o.location = c; o.scale = size; return o
 def crate():
     wd, dk = P('crw', 'wood_planks', .5, (1.0, .74, .44), .5), flat('crd', (.035, .05, .02), .8); w, d, h = CW / 2, CD / 2, CH
     box((0, 0, .03), (CW, CD, .05), wd); [box((x, y, h / 2), (.08, .08, h), wd) for x in (-w, w) for y in (-d, d)]
@@ -30,8 +36,8 @@ def bath():
 def screen():
     wd, a, b = P('scw', 'wood_planks', .4, (1.0, .70, .40), .4), flat('sca', (.95, .60, .68), .7), flat('scb', (.96, .90, .82), .7); W_, H_ = .62, 1.62
     for i, (x0, y0, x1, y1) in enumerate(((-.95, .16, -.36, 0), (-.36, 0, .24, .18), (.24, .18, .84, .02))):
-        p, r = V((x0, y0, 0)), V((x1, y1, 0)); d = (r - p); L = d.length; an = math.atan2(d.y, d.x); M_ = Matrix.Translation(p) @ Matrix.Rotation(an, 4, 'Z')
-        for c, s, m in [((.03, 0, H_ / 2 + .03), (.05, .04, H_), wd), ((L - .03, 0, H_ / 2 + .03), (.05, .04, H_), wd), ((L / 2, 0, H_ + .01), (L, .05, .06), wd), ((L / 2, 0, .16), (L, .04, .05), wd)] + [((.06 + (L - .12) * (k + .5) / 6, 0, H_ / 2 + .09), ((L - .12) / 6, .016, H_ - .16), (a, b)[k % 2]) for k in range(6)]: o = box(c, s, m); o.matrix_world = M_ @ o.matrix_world
+        p, r = V((x0, y0, 0)), V((x1, y1, 0)); d = (r - p); L = d.length; an = math.atan2(d.y, d.x); R_ = Matrix.Rotation(an, 3, 'Z')
+        for c, s, m in [((.03, 0, H_ / 2 + .03), (.05, .04, H_), wd), ((L - .03, 0, H_ / 2 + .03), (.05, .04, H_), wd), ((L / 2, 0, H_ + .01), (L, .05, .06), wd), ((L / 2, 0, .16), (L, .04, .05), wd)] + [((.06 + (L - .12) * (k + .5) / 6, 0, H_ / 2 + .09), ((L - .12) / 6, .016, H_ - .16), (a, b)[k % 2]) for k in range(6)]: o = box(p + R_ @ V(c), s, m); o.rotation_euler.z = an
 def stool():
     wd, t1, t2 = P('stw', 'wood_planks', .4, (1.0, .74, .46), .4), flat('tw1', (.97, .93, .88), .85), flat('tw2', (.95, .55, .66), .85); lathe('sto', [(0, .40), (.19, .40), (.20, .42), (.20, .45), (.18, .465), (0, .465)], wd, 40); [sweep('stl', [(.12 * cos(a), .12 * sin(a), .41), (.17 * cos(a), .17 * sin(a), 0)], .020, wd, 10) for a in (.5, 2.6, 4.7)]; [ball((0, 0, .50 + .065 * i), .15, t, (1.05, .85, .24), 28) for i, t in enumerate((t1, t2, t1))]
 def mat_():
@@ -52,20 +58,20 @@ def frogs_():
     for lay, (n, z) in enumerate(((15, .52), (13, .635), (7, .75))):                       # places in the tub, three layers of frogs
         for i in range(n): a = i * 2.4 + lay; r = ((i + .5) / n) ** .5 * (1 - .20 * lay); slots.append((tubw(.60 * r * cos(a), .21 * r * sin(a), z), lay))
     rim = [(tubw(x, y, z), 9) for x, y, z in ((.80, 0, .755), (-.42, -.315, .60), (.12, -.335, .575), (-.80, .05, .755))]; order = slots[:12] + [s for s in slots[12:]] + rim
-    spots = [V((x, y, 0)) for x, y in ((6.15, -.95), (6.60, -1.15), (7.55, -1.05), (8.05, -.60), (8.35, -1.3), (7.95, .35), (8.6, .15), (5.35, .35), (6.10, .55), (8.9, -.75))] + [V((SC_.x + .52, SC_.y + .10, 1.65)), V((6.18, .02, .67))]
+    spots = [V((x, y, 0)) for x, y in ((6.15, -.95), (6.60, -1.15), (7.55, -1.05), (8.05, -.60), (8.35, -1.3), (7.95, .35), (8.6, .15), (5.35, .35), (6.10, .55), (8.9, -.75))] + [V((SC_.x + .52, SC_.y + .10, 1.65)), V((8.02, -.12, .67))]
     for i in range(100):
         s = rr.uniform(.85, 1.12); c = cols[i % 4]; j = []; pre = i < 12; ground = i >= len(order) and i < len(order) + len(spots); st = V((CR.x + rr.uniform(-.42, .42), CR.y + rr.uniform(-.24, .24), rr.uniform(.42, .62)))
         if pre: L.append(dict(p=order[i][0], j=[], s=s, c=c, ph=rr.uniform(0, 6.28), slot=1, rz=rr.uniform(-.7, .7))); continue
         end = order[i][0] if i < len(order) else spots[i - len(order)] if ground else V((rr.uniform(5.0, 9.4), rr.uniform(-1.7, 1.9), 0)); t0 = 806 + (i - 12) * .62 + rr.uniform(-1, 1); p = st; k = 0
         if i >= len(order) + len(spots):                                                    # the rest: everywhere on the lawn, some come past the camera
             w = i % 4; end = V((rr.uniform(8.3, 9.3), rr.uniform(-3.4, -2.6), 0)) if w == 0 else V((rr.uniform(10.6, 11.6), rr.uniform(-2.7, -1.5), 0)) if w == 1 else V((rr.uniform(8.2, 9.3), rr.uniform(.6, 2.2), 0)) if w == 2 else V((rr.uniform(6.9, 8.6), rr.uniform(-2.3, -1.4), 0)); t0 = 806 + (i - len(order) - len(spots)) * .95 + rr.uniform(-1, 1)
-        intub = i < len(order); last = V((end.x, end.y, 0)) + (V((rr.uniform(.35, .75), -rr.uniform(.55, .85), 0)) if intub or end.z > .3 else V((0, 0, 0))); d = V((last.x - p.x, last.y - p.y, 0)); n = max(1, round(d.length / rr.uniform(.78, .98)))
+        intub = i < len(order); last = V((end.x, end.y, 0)) + (V((rr.uniform(.35, .75), -rr.uniform(.62, 1.05), 0)) if intub or end.z > .3 else V((0, 0, 0))); d = V((last.x - p.x, last.y - p.y, 0)); n = max(1, round(d.length / rr.uniform(.78, .98)))
         for h in range(n):
-            u = (h + 1) / n; g = V((lerp(st.x, last.x, u), lerp(st.y, last.y, u), 0)) + (V((rr.uniform(-.12, .12), rr.uniform(-.16, .16), 0)) if h < n - 1 else V((0, 0, 0))); g.z = hz(g.x, g.y) + .03; T_ = rr.uniform(9.5, 11.5) + (4 if h == 0 else 0); j.append((t0, t0 + T_, p.copy(), g, .85 + rr.uniform(0, .35) if h == 0 else rr.uniform(.30, .46))); t0 += T_ + rr.uniform(1.5, 3.); p = g
-        if intub or end.z > .3: j.append((t0, t0 + 11.5, p.copy(), end.copy(), .55 + end.z * .35)); p = end
+            u = (h + 1) / n; g = V((lerp(st.x, last.x, u), lerp(st.y, last.y, u), 0)) + (V((rr.uniform(-.12, .12), rr.uniform(-.40, .34), 0)) if h < n - 1 else V((0, 0, 0))); g.z = hz(g.x, g.y) + .03; T_ = rr.uniform(9.5, 11.5) + (4 if h == 0 else 0); j.append((t0, t0 + T_, p.copy(), g, .85 + rr.uniform(0, .35) if h == 0 else rr.uniform(.30, .46))); t0 += T_ + rr.uniform(1.5, 3.); p = g
+        if intub or end.z > .3: j.append((t0, t0 + 11.5, p.copy(), end.copy(), .72 + end.z * .35)); p = end
         L.append(dict(p=st, j=j, s=s, c=c, ph=rr.uniform(0, 6.28), slot=int(intub), rz=rr.uniform(-.8, .8)))
     return L
-FR_ = frogs_()
+FR_ = frogs_(); GSP = [V((x, y, 0)) for x, y in ((6.15, -.95), (6.60, -1.15), (7.55, -1.05), (8.05, -.60), (8.35, -1.3), (6.10, .55)) + (((3.55, -1.9), (4.50, -1.75), (4.05, -1.55), (5.15, -1.5), (3.45, -1.1), (4.62, -1.1), (5.55, -.9)) if TAKE == 'F' else ())]
 def croak(f, ph, per=46): t = (f + ph * 40) % per; return sin(pi * t / 12) if t < 12 else 0.
 def frog(i, f):
     """place, turn (x, z), size, mesh of frog i in take E."""
@@ -98,13 +104,15 @@ def build4():
     for o in bpy.data.objects:
         if o.type == 'MESH' and o.data.name.startswith(('gp', 'ball', 'st', 'Sphere')) and max(o.dimensions) < 1.2 and -.05 < o.matrix_world.translation.z < .3:
             r = o.matrix_world.translation - TB; a = D2R(-TRZ); x, y = r.x * cos(a) - r.y * sin(a), r.x * sin(a) + r.y * cos(a)
-            if (x / .95) ** 2 + (y / .52) ** 2 < 1 or (o.matrix_world.translation - V((6.1, -.02, 0))).xy.length < .30: o.hide_render = True
-    G['cr'] = grp('crate', made(crate)); G['cr'].location = CR; G['ld'] = grp('lid', made(lid)); G['tb'] = grp('bath', made(bath)); G['tb'].location = TB; G['tb'].rotation_euler = (0, 0, D2R(TRZ)); G['sc'] = grp('screen', made(screen)); G['sc'].location = SC_; G['sto'] = grp('stool', made(stool)); G['sto'].location = (6.18, .02, 0); G['mt'] = grp('mat', made(mat_)); G['mt'].location = (LB_.x + .02, LB_.y - .04, 0); G['mt'].scale = (1.15, .9, 1); G['cap'] = grp('cap', made(cap_)); G['bb'] = grp('bbrush', made(brush_))
+            if (x / .95) ** 2 + (y / .52) ** 2 < 1 or (o.matrix_world.translation - V((8.02, -.12, 0))).xy.length < .28 or (o.matrix_world.translation - LB_).xy.length < .58 or (not o.data.name.startswith('gp') and any((o.matrix_world.translation - w).xy.length < .34 for w in GSP)): o.hide_render = True
+    G['cr'] = grp('crate', made(crate)); G['cr'].location = CR; G['ld'] = grp('lid', made(lid)); G['tb'] = grp('bath', made(bath)); G['tb'].location = TB; G['tb'].rotation_euler = (0, 0, D2R(TRZ)); G['sc'] = grp('screen', made(screen)); G['sc'].location = SC_; G['sto'] = grp('stool', made(stool)); G['sto'].location = (8.02, -.12, 0); G['mt'] = grp('mat', made(mat_)); G['mt'].location = (LB_.x + .02, LB_.y - .04, 0); G['mt'].scale = (1.15, .9, 1); G['cap'] = grp('cap', made(cap_)); G['bb'] = grp('bbrush', made(brush_))
     G['fb'] = FK.bakes(); G['fr'] = []
     for i in range(108): o = put(G['fb']['sit'][0]); c = FR_[i % 100]['c']; o.color = (*c, 1); o.location = HID; G['fr'].append(o)
-    bm = bpy.data.materials.new('bub'); bm.use_nodes = True; b = bm.node_tree.nodes['Principled BSDF']; b.inputs['Base Color'].default_value = (.80, .90, 1, 1); b.inputs['Alpha'].default_value = .30; b.inputs['Roughness'].default_value = .05; G['bub'] = [ball(HID[:], q.uniform(.022, .060), bm, seg=20) for _ in range(34)]; G['bbv'] = [(q.uniform(-.7, .7), q.uniform(-.25, .25), q.uniform(0, 1), q.uniform(.012, .02), q.uniform(0, 6)) for _ in G['bub']]
+    bm = bpy.data.materials.new('bub'); bm.use_nodes = True; nt = bm.node_tree; nt.nodes.clear(); N_ = nt.nodes.new; lw, rp, tr, em, mx, ot = [N_('ShaderNode' + k) for k in ('LayerWeight', 'ValToRGB', 'BsdfTransparent', 'Emission', 'MixShader', 'OutputMaterial')]; lw.inputs['Blend'].default_value = .5
+    e = rp.color_ramp.elements; e[0].position, e[0].color, e[1].position, e[1].color = .55, (.03, .03, .03, 1), .95, (.85, .85, .85, 1); em.inputs['Color'].default_value = (.80, .93, 1, 1); em.inputs['Strength'].default_value = .95; [nt.links.new(a, b) for a, b in ((lw.outputs['Facing'], rp.inputs['Fac']), (rp.outputs['Color'], mx.inputs[0]), (tr.outputs[0], mx.inputs[1]), (em.outputs[0], mx.inputs[2]), (mx.outputs[0], ot.inputs['Surface']))]
+    G['bub'] = [ball(HID[:], 1, bm, seg=24) for _ in range(22)]; G['bbr'] = [q.uniform(.020, .048) for _ in G['bub']]; G['bbv'] = [(q.uniform(-.7, .7), q.uniform(-.25, .25), q.uniform(0, 1), q.uniform(.012, .02), q.uniform(0, 6)) for _ in G['bub']]
     wa = flat('wat', (.75, .88, .96), .05); G['sps'] = [ball(HID[:], q.uniform(.012, .026), wa, seg=10) for _ in range(90)]
-    pw, ps = bpy.data.materials['pwf'], bpy.data.materials['pstw']; pts = [(4.44, 1.15), (4.24, .10), (4.05, -.95)]; G['fence'] = made(lambda: [box((x, y, .45), (.11, .11, .96), ps) for x, y in pts] + [mesh('cap', [(x + a * .07, y + b * .07, .93) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))] + [(x, y, 1.03)], [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4)], ps) for x, y in pts])
+    pw, ps = bpy.data.materials['pwf'], bpy.data.materials['pstw']; pts = [(4.44, 1.15), (4.24, .10), (4.05, -.95)]; G['mt'].location = HID if TAKE == 'F' else G['mt'].location; G['fence'] = made(lambda: [box((x, y, .45), (.11, .11, .96), ps) for x, y in pts] + [mesh('cap', [(x + a * .07, y + b * .07, .93) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))] + [(x, y, 1.03)], [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4)], ps) for x, y in pts])
     for (x0, y0), (x1, y1) in zip([(4.5, 2.0)] + pts, pts):
         for h in (.30, .66): a, b = V((x0 - .07, y0, h)), V((x1 - .07, y1, h)); o = box((a + b) / 2, ((b - a).length - .004, .035, .12), pw); o.rotation_euler = (b - a).to_track_quat('X', 'Z').to_euler(); G['fence'].append(o)
     if TAKE == 'E': [setattr(o, 'hide_render', True) for o in G['fence']]
@@ -112,8 +120,8 @@ def build4():
 
 
 # ------------------------------------------------------------------ camera: one smooth path per take
-KEYS = {'E': [(774, (10.02, -2.40, .74), (10.42, -.5, .96), 1.0, 2.0, 1.12), (790, (9.98, -2.66, .74), (10.40, -.5, 1.00), .8, 2.2, 1.06), (804, (9.86, -3.25, .80), (10.36, -.5, 1.08), .4, 2.8, .98), (818, (9.52, -3.85, .92), (10.02, -.5, 1.10), -.2, 3.4, .94), (832, (8.75, -4.02, 1.02), (9.02, -.45, .98), -.8, 3.6, .94), (846, (7.62, -3.75, 1.10), (7.72, -.35, .90), -.6, 3.5, .96), (860, (6.72, -3.35, 1.18), (6.72, -.2, .90), 0, 3.2, 1.0), (876, (6.30, -2.85, 1.26), (6.50, -.2, .92), .5, 2.7, 1.04), (892, (6.12, -2.45, 1.32), (6.42, -.2, .96), .8, 2.4, 1.08), (902, (6.04, -2.25, 1.34), (6.38, -.2, .98), .9, 2.2, 1.10)],
-        'F': [(864, (4.60, -2.86, 1.30), (4.94, -.4, 1.30), .8, 2.5, 1.04), (882, (4.66, -2.50, 1.38), (4.94, -.4, 1.38), .6, 2.1, 1.08), (902, (4.72, -2.14, 1.44), (4.96, -.4, 1.45), .3, 1.8, 1.12), (920, (4.68, -2.02, 1.46), (4.90, -.4, 1.46), 0, 1.7, 1.12), (936, (4.46, -2.55, 1.40), (4.55, -.3, 1.36), -.4, 2.4, 1.04), (952, (4.16, -3.45, 1.32), (4.16, -.2, 1.20), -.5, 3.3, .98), (968, (3.96, -4.10, 1.28), (4.00, -.2, 1.12), -.3, 3.9, .96), (984, (3.84, -4.45, 1.26), (3.98, -.2, 1.08), 0, 4.2, .95), (998, (3.78, -4.65, 1.25), (3.96, -.2, 1.06), .1, 4.4, .95)]}
+KEYS = {'E': [(774, (10.38, -2.78, .78), (10.76, -.5, .98), 1.0, 2.2, 1.08), (790, (10.33, -3.04, .80), (10.70, -.5, 1.02), .8, 2.5, 1.03), (804, (10.14, -3.46, .86), (10.56, -.5, 1.08), .4, 2.9, .97), (818, (9.72, -3.92, .94), (10.12, -.5, 1.10), -.2, 3.4, .94), (832, (8.82, -4.06, 1.02), (9.05, -.45, .98), -.8, 3.6, .94), (846, (7.60, -3.88, 1.10), (7.62, -.35, .92), -.6, 3.6, .96), (860, (6.66, -3.58, 1.18), (6.54, -.2, .92), 0, 3.4, .99), (876, (6.16, -3.26, 1.25), (6.22, -.2, .94), .5, 3.0, 1.03), (892, (5.97, -2.96, 1.30), (6.15, -.2, .97), .8, 2.7, 1.07), (902, (5.90, -2.80, 1.32), (6.13, -.2, .99), .9, 2.5, 1.09)],
+        'F': [(864, (4.54, -2.86, 1.30), (4.86, -.4, 1.30), .8, 2.5, 1.04), (882, (4.60, -2.50, 1.38), (4.86, -.4, 1.38), .6, 2.1, 1.08), (902, (4.66, -2.16, 1.44), (4.88, -.4, 1.45), .3, 1.8, 1.12), (920, (4.63, -2.05, 1.46), (4.84, -.4, 1.46), 0, 1.7, 1.12), (936, (4.44, -2.48, 1.41), (4.58, -.3, 1.39), -.4, 2.3, 1.04), (952, (4.22, -3.22, 1.34), (4.24, -.2, 1.25), -.5, 3.0, .98), (968, (4.06, -3.86, 1.29), (4.08, -.2, 1.17), -.3, 3.4, .96), (984, (3.97, -4.24, 1.27), (4.05, -.2, 1.14), 0, 3.7, .95), (998, (3.92, -4.46, 1.26), (4.04, -.2, 1.13), .1, 3.9, .95)]}
 def path(k): t = np.array([x[0] for x in KEYS[k]]); return [CubicSpline(t, np.array([np.atleast_1d(x[i]) for x in KEYS[k]]), bc_type='natural') for i in (1, 2, 3, 4)], PchipInterpolator(t, [x[5] for x in KEYS[k]])
 SP4 = {k: path(k) for k in KEYS}
 def camera4(f): S, _ = SP4[TAKE]; return V(S[0](f)), V(S[1](f)), float(S[2](f)[0]), float(S[3](f)[0])
@@ -127,21 +135,21 @@ def cratepos(f): s = shake(f); return CR + V((.014 * s * sin(f * 1.7), 0, .018 *
 def lady_a(f, cam):
     k = KN; D = HT[k] / 2.69; b = sin(f * .19); ang = 332.; Pr = dict(RR.idle(0), breathe=0); jo = E_(f, 809, 817); hop = abs(sin((f - 812) * .30)) * jo; hd = .04 + .012 * b + .05 * bump(f, 794, 8) + .06 * jo * (1 - hop); Pr['hip_dy'] = hd; Pr['lean_side'] = -9 * (1 - E_(f, 797, 808)) + 2 * b + 4 * jo * sin(f * .3); Pr['head_dy'] = -.02 * b - .03 * hop
     Pr['legs'] = {s: [(s * .12, .47 - .5 * hd, .08), (s * .15, 1 - hd / .84, 0)] for s in S1}; P0 = LA_.copy(); P0.z = .13 * hop; a = lidang(f); cp, _ = cratepos(f); e = cp + V((CW / 2 - .02, CD / 2 - CD * cos(a), CH + .06 + CD * sin(a))); hx, hy = on_card(P0, D, cam, e); hx = max(-1.05, min(-.35, hx)); hy = max(.75, min(1.9, hy))
-    up = {s: rch(k, Pr, ang, s, s * .72 + .08 * sin(f * .5 + s), 1.86 + .10 * hop, .06, .05) for s in S1}; hold = rch(k, Pr, ang, -1, hx, hy, .08, .06); hip = [(.44, .24, .06), (.24, .50, .14)]; Pr['arms'] = {-1: B5.mix(jo, hold, up[-1]), 1: B5.mix(jo, hip, up[1])}
+    up = {s: rch(k, Pr, ang, s, -s * .72 + .08 * sin(f * .5 + s), 1.86 + .10 * hop, .06, .05) for s in S1}; hold = rch(k, Pr, ang, 1, hx, hy, .08, .06); hip = [(-.44, .24, .06), (-.24, .50, .14)]; Pr['arms'] = {1: B5.mix(jo, hold, up[1]), -1: B5.mix(jo, hip, up[-1])}
     ex = 'hope' if f < 806 else blink(f, 806, 'hope', 'yay') if f < 812 else ('yay', 'yay2')[(f // 5) % 2]; return k, P0, ang, Pr, ex, 0.
 def lady_b(f, cam):
     """Frozen: one foot up over the tub, bath brush in the hand, only small shaking and the eyes move."""
     k = KR; b = sin(f * .21); sh = .010 * sin(f * 1.6); Pr = dict(RR.idle(0), breathe=0); Pr['hip_dy'] = .03 + .008 * b; Pr['lean_side'] = -5 + 1.2 * b + .5 * sin(f * 1.6); Pr['head_dy'] = -.015 * b; Pr['legs'] = {-1: [(-.10, .45, .06), (-.12, 1 - Pr['hip_dy'] / .84, 0)], 1: [(.34, .10 + .02 * b, .12), (.50 + sh, .52 + .03 * b, .10)]}
-    G['brt'] = (-.62 + sh, 1.62 + .02 * b); Pr['arms'] = {-1: rch(k, Pr, 28, -1, *G['brt'], .06, .06), 1: rch(k, Pr, 28, 1, .74 + sh, 1.40 + .03 * b, .10, .06)}; return k, LB_, 28., Pr, 'frz' if f < 868 else blink(f, 868, 'frz', 'frz2'), 0.
+    G['brt'] = (.80 + sh, 1.36 + .02 * b); Pr['arms'] = {1: rch(k, Pr, 28, 1, *G['brt'], .10, .06), -1: [(-.46, .24, .06), (-.24, .50 + .01 * b, .14)]}; return k, LB_, 28., Pr, 'frz' if f < 868 else blink(f, 868, 'frz', 'frz2'), 0.
 def rms4():
     if 'rm4' not in G: import librosa; y, sr = librosa.load(VO, sr=24000, offset=29.0, duration=2.2); n = sr // 30; v = np.array([np.sqrt((y[i * n:(i + 1) * n] ** 2).mean()) for i in range(len(y) // n)]); G['rm4'] = v / np.percentile(v[14:52], 95)
     return G['rm4']
 def lady_c(f, cam):
     k = KN; b = sin(f * .2); ang = 330.; Pr = dict(RR.idle(0), breathe=0); i = f - 870; tk = rms4()[i] if 0 <= i < len(rms4()) else 0; nod = sin(pi * seg(f, 884, 896)) + .8 * sin(pi * seg(f, 900, 918)); Pr['hip_dy'] = .03 + .01 * b; Pr['lean_side'] = -5 + 1.2 * b - 3 * nod; Pr['head_dy'] = .03 * nod - .012 * b; Pr['legs'] = {s: [(s * .12, .455, .08), (s * .15, 1 - Pr['hip_dy'] / .84, 0)] for s in S1}
-    fold = {1: [(.46, .24, .06), (.22, .48, .14)], -1: rch(k, Pr, ang, -1, -.72, .98 + .02 * b, .10, .06)}; Pr['arms'] = fold; r_ = ('o', 'teeth', 'line') if tk < .55 else ('grin_open', 'teeth', 'o'); sp_ = 884 <= f < 923 and tk > .13
+    fold = {-1: [(-.46, .24, .06), (-.22, .48, .14)], 1: rch(k, Pr, ang, 1, -.72, .98 + .02 * b, .10, .06)}; Pr['arms'] = fold; r_ = ('o', 'teeth', 'line') if tk < .55 else ('grin_open', 'teeth', 'o'); sp_ = 884 <= f < 923 and tk > .13
     ex = 'mean_' + (r_[(f // 2 * 7) % 3] if sp_ else 'teeth') if f < 960 else blink(f, 960, 'mean_teeth', 'rol'); return k, LC_, ang, Pr, ex, 0.
 def farmer_c(f, cam):
-    k = KF; b = sin(f * .17); ang = 28.; Pr = dict(RR.idle(0), breathe=0); Pr['hip_dy'] = .04 + .012 * b; Pr['lean_side'] = 3 + 1.5 * b; Pr['head_dy'] = -.012 * b; Pr['legs'] = {s: [(s * .12, .455, .10), (s * .15, 1 - Pr['hip_dy'] / .82, 0)] for s in S1}; w = sin((f - 930) * .62) * E_(f, 928, 938); Pr['arms'] = {1: rch(k, Pr, ang, 1, .78 + .20 * w, 1.92 - .04 * abs(w), .10, .10), -1: [(-.46, .24, .06), (-.30, .52, .12)]}; return k, FC_, ang, Pr, 'kind2' if f < 958 else blink(f, 958, 'kind2', 'kind'), 0.
+    k = KF; b = sin(f * .17); ang = 28.; Pr = dict(RR.idle(0), breathe=0); Pr['hip_dy'] = .04 + .012 * b; Pr['lean_side'] = 3 + 1.5 * b; Pr['head_dy'] = -.012 * b; Pr['legs'] = {s: [(s * .12, .455, .10), (s * .15, 1 - Pr['hip_dy'] / .82, 0)] for s in S1}; w = sin((f - 930) * .62) * E_(f, 928, 938); Pr['arms'] = {1: rch(k, Pr, ang, 1, .88 + .12 * w, 1.70 - .05 * abs(w), -.12, .10), -1: [(-.46, .24, .06), (-.30, .52, .12)]}; return k, FC_, ang, Pr, 'kind2' if f < 958 else blink(f, 958, 'kind2', 'kind'), 0.
 
 
 def apply4(sc, f):
@@ -171,11 +179,11 @@ def apply4(sc, f):
         i = 24; p, ro, s, m = frog(i, f); M_ = Matrix.Translation(p) @ Euler(ro).to_matrix().to_4x4(); G['cap'].matrix_world = M_ @ Matrix.Translation((0, -.10 * s[1], .665 * s[2])) @ Matrix.Rotation(.22, 4, 'X') @ Matrix.Scale(HF * 1.02, 4)
     else:
         L_ = act[1]; tp = head_top(L_, cam, 2.40); k = .55 * bump(f, 896, 6) + 1.0 * (bump(f, 976, 7) + bump(f, 944, 5) * .5); G['cap'].location = HID; ho = .035 * bump(f, 976, 5); yw = .18 * sin(f * .07)
-        L4 = [(tp + V((0, .02, -.02 + ho)), (0, 0, yw), 1.22, min(1, k)), (V((4.24, .10, 1.00)), (0, 0, .5 + .2 * sin(f * .05)), 1.0, croak(f, 1.)), (V((4.05, -.95, 1.00)), (0, 0, 1.0 + .2 * sin(f * .06)), .95, croak(f, .4)), (V((5.55, -.75, .02)), (0, 0, -.5), 1.0, croak(f, 2.)), (V((5.75, .15, .02)), (0, 0, .2), 1.1, croak(f, .8)), (V((4.62, -.95, .02)), (0, 0, .4), .95, croak(f, 1.6)), (V((3.45, -.95, .02)), (0, 0, -.6), 1.0, croak(f, .1))]
+        L4 = [(tp + V((0, .02, -.02 + ho)), (0, 0, yw), 1.22, min(1, k)), (V((4.05, -.95, 1.00)), (0, 0, 1.0 + .2 * sin(f * .06)), .95, croak(f, .4)), (V((5.55, -.75, .02)), (0, 0, -.5), 1.0, croak(f, 2.)), (V((5.75, .15, .02)), (0, 0, .2), 1.1, croak(f, .8)), (V((4.62, -.95, .02)), (0, 0, .4), .95, croak(f, 1.6)), (V((3.45, -.95, .02)), (0, 0, -.6), 1.0, croak(f, .1)), (V((3.55, -1.75, .02)), (0, 0, .5), 1.05, croak(f, .9)), (V((4.50, -1.60, .02)), (0, 0, -.4), 1.1, croak(f, .3)), (V((4.05, -1.42, .02)), (0, 0, .1), .9, croak(f, 1.3)), (V((5.15, -1.35, .02)), (0, 0, .7), 1.0, croak(f, 1.9))]
         for o in G['fr']: o.location = HID
         for o, (p, ro, s, k) in zip(G['fr'], L4): h = HF * s; b = .01 * sin(f * .33 + p.x * 9); set_frog(o, (p, ro, (h * (1 - b), h * (1 - b), h * (1 + b)), G['fb']['sit'][int(round(3 * min(1, k)))]))
     # bubbles over the tub, drops when a frog lands in it, bath brush in her hand
-    for o, (x, y, t0, v, ph) in zip(G['bub'], G['bbv']): u = (t0 + f * v) % 1; o.location = tubw(x + .06 * sin(f * .1 + ph), y, .80 + 1.25 * u) if TAKE == 'E' and f > 826 else HID; s = min(1, u * 6, (1 - u) * 10); o.scale = (s,) * 3
+    for o, (x, y, t0, v, ph), br in zip(G['bub'], G['bbv'], G['bbr']): u = (t0 + f * v) % 1; o.location = tubw(x + .06 * sin(f * .1 + ph), y, .80 + 1.25 * u) if TAKE == 'E' and f > 826 else HID; s = br * min(1, u * 6, (1 - u) * 10); o.scale = (s,) * 3
     for o in G['sps']: o.location = HID
     n = 0
     if TAKE == 'E':
@@ -184,7 +192,7 @@ def apply4(sc, f):
                 t = (f - a['j'][-1][1]) / 30; p = a['j'][-1][3]
                 for w in range(7):
                     if n < 90: an = w * .9 + a['ph']; G['sps'][n].location = p + V((.75 * cos(an) * t, .6 * sin(an) * t, .05 + 1.9 * t * (.7 + .3 * sin(w * 2)) - 4.9 * t * t)); n += 1
-    if TAKE == 'E' and f >= 846: L_ = act[0]; D = HT[KR] / 2.69; G['bb'].location = off_card(L_[1], D, cam, *G['brt'], -.04); G['bb'].rotation_euler = (0, -.35 + .03 * sin(f * 1.6), 0)
+    if TAKE == 'E' and f >= 846: L_ = act[0]; D = HT[KR] / 2.69; G['bb'].location = off_card(L_[1], D, cam, *G['brt'], -.04); G['bb'].rotation_euler = (0, .30 + .03 * sin(f * 1.6), 0)
     else: G['bb'].location = HID
 
 
