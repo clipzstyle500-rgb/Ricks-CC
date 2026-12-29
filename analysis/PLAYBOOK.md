@@ -218,3 +218,8 @@ This file merges all 15 analysis passes, the outside research report and every c
 - ★★ Day scenes: saturation 31-45, lightness 60-72, sky about #2fa5e5, grass about #4fa51d, road violet grey, navy shadows. Check every outdoor picture against this before sending.
 - ★★ Clouds are huge with one flat bottom. Trees are round. A road always leads to a whole town.
 - ★ Repeat the main place at night for the "why" part (shield video).
+
+## Backgrounds (pass 47, 26 videos, 312 frames; `deep_dive_pass47_backgrounds.md`)
+- ★★ Calm area is 28 % of a Ricks frame (others 22 %); our story pictures had only 5-8 %. Detail goes in ONE zone, the rest is a coloured calm wall, sky or floor with a light patch (never blank white).
+- ★★ Bright parts are warmer than dark parts (+9 b). Shade is blue or violet. Night = one blue + one warm light.
+- ★ 2-3 main colours + 1 accent on the story object. 3 depth layers, far things pale and soft. Tilted room, not a flat front view.
