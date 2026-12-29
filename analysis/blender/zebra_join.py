@@ -8,9 +8,9 @@ import wifi_join as J
 DR = J.DR; FR = J.FR; SCR = J.SCR; OUT = SCR if DR else os.path.join(A, 'rio_clips/zebra_cows/video'); [os.makedirs(d, exist_ok=True) for d in (OUT, SCR + '/g')]
 N = 372; FC = [0, 61, 111, 177, 245, 322, 372]; NAMES = ['shot01_brush', 'shot02_village_laughs', 'shot03_best_cow', 'shot04_into_the_milk', 'shot05_nice_zebras', 'shot06_zoo_truck']; SR = J.SR
 # loudest point on this frame: (frame, sound, gain, seconds before, seconds after)
-PK = [(142, 'zebra/kiss', 1.2, .12, .35), (221, 'zebra/milk_splash', 1.9, .10, 1.3), (234, 'zebra/cup_drop', 1.0, .05, .9), (362, 'zebra/zebra_snort', .65, .12, .55), (205, 'garden/hands_slip', .55, .05, .4)]
+PK = [(142, 'zebra/kiss', 1.2, .12, .35), (221, 'zebra/milk_splash', 1.9, .10, 1.3), (234, 'zebra/cup_drop', 1.35, .05, .9), (362, 'zebra/zebra_snort', .65, .12, .55), (205, 'garden/hands_slip', .80, .05, .4)]
 # start: (frame, sound, gain, start inside the sound, length)
-ST = [(0, 'zebra/wet_brush', .80, .15, 1.35), (40, 'zebra/moo_bell', .42, .45, 1.0), (52, 'zebra/village_laugh', .75, .10, 2.1), (177, 'zebra/lady_laugh', .95, .0, .95), (208, 'gasp', .30, 0, .45), (238, 'zebra/milk_drips', .60, .55, 1.6), (312, 'zebra/old_truck', 1.15, .35, 2.2)]
+ST = [(0, 'zebra/wet_brush', .80, .15, 1.35), (40, 'zebra/moo_bell', .42, .45, 1.0), (52, 'zebra/village_laugh', .75, .10, 2.1), (177, 'zebra/lady_laugh', .95, .0, .95), (208, 'gasp', .48, 0, .45), (238, 'zebra/milk_drips', .60, .55, 1.6), (312, 'zebra/old_truck', 1.15, .35, 2.2)]
 def pic(f):
     import cv2; cv2.setNumThreads(1); a = cv2.imread('%s/A%04d.png' % (FR, f)).astype(np.float32) / 255; l = cv2.cvtColor(a, cv2.COLOR_BGR2LAB); l[..., 2] += np.interp(l[..., 0], [0, 10, 25, 42, 60, 78, 92, 100], [0, -4, -5, -2, 0.5, 2.5, 1.5, 0]).astype(np.float32); o = cv2.cvtColor(l, cv2.COLOR_LAB2BGR)
     if not DR: o = cv2.resize(o, (1080, 1920), interpolation=cv2.INTER_LANCZOS4); b = cv2.GaussianBlur(o, (0, 0), 1.2); o = o + .35 * (o - b)
