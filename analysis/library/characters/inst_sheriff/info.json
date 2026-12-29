@@ -1,0 +1,395 @@
+{
+ "id": "inst_sheriff",
+ "video": "Instinct",
+ "role": "sheriff",
+ "hair": "hidden by brown ranger hat",
+ "head": "standard",
+ "eyes": "round glasses; red glowing eyes when angry; spiral hypnotised eyes",
+ "brows": "angry",
+ "mouth": "black mustache",
+ "extras": "ranger hat, orange aviator sunglasses on brim, axe",
+ "dress": "khaki uniform with pockets",
+ "colours": [
+  "#8a7a4a khaki",
+  "#6a4a2a brown hat"
+ ],
+ "body": "standard",
+ "expr": [
+  "deadpan",
+  "angry red eyes",
+  "hypnotised"
+ ],
+ "actions": [
+  "drives cruiser",
+  "chops tree with axe"
+ ],
+ "fx": [
+  "red glowing eyes",
+  "spiral eyes",
+  "flying debris",
+  "dark storm grade"
+ ],
+ "video_title": "The Instinct That Makes You Crash",
+ "head_shared": "white ball head, wider than tall (about 1.1:1), thick dark outline (~3.5% of head width), soft lilac shade on the side away from the light, no nose, no ears",
+ "eyes_shared": "two small solid black ovals, set at mid-head, close together; half-lid (flat top line) for deadpan/smug; big white circles with a black dot for shock; upturned arcs for happy; flat lines for closed",
+ "mouth_shared": "small short line by default; smirk = one-side curve; grin = wide white teeth grid with black lines; shock = small black O; anger = teeth grid with brows down",
+ "body_shared": "soft bean/pill torso (narrow at shoulders, wider at hip), clothes painted on the torso, thin black stick arms with an elbow bend, black ball hands, thin black legs, small black oval shoes",
+ "n_shots": 9,
+ "screen_time_s": 15.0,
+ "shots": [
+  {
+   "shot": 14,
+   "start_s": 22.0,
+   "dur_s": 0.8,
+   "on_screen": "sheriff (hat, sunglasses, mustache) in cruiser",
+   "setting": "town street",
+   "light": "day",
+   "props": [
+    "sheriff cruiser"
+   ],
+   "effects": [],
+   "foreground": "cruiser close",
+   "camera": "push-in 11%",
+   "colours": "#324740 #6c9fd5 #b0915f",
+   "narration": "Eventually, the sheriff",
+   "expression": "angry/determined",
+   "sfx": []
+  },
+  {
+   "shot": 16,
+   "start_s": 24.5,
+   "dur_s": 1.23,
+   "on_screen": "sheriff in cruiser; old lady crossing",
+   "setting": "road",
+   "light": "day",
+   "props": [
+    "cruiser",
+    "YOUR SPEED sign 15"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 170%",
+   "colours": "#7a92ae #c7ced1 #424646",
+   "narration": "goes 15 miles an hour",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 24.76,
+     "kind": "hit/pop",
+     "sounds_like": "a short beep",
+     "sure": false,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 17,
+   "start_s": 25.73,
+   "dur_s": 1.27,
+   "on_screen": "sheriff at wheel",
+   "setting": "in car close",
+   "light": "day",
+   "props": [
+    "steering wheel",
+    "dashboard turtle toy"
+   ],
+   "effects": [],
+   "foreground": "car door star close",
+   "camera": "push-in 74%",
+   "colours": "#3e4037 #3e4036 #867a69",
+   "narration": "hour with both hands on the wheel",
+   "expression": "shocked/worried",
+   "sfx": []
+  },
+  {
+   "shot": 19,
+   "start_s": 29.9,
+   "dur_s": 1.3,
+   "on_screen": "sheriff angry with red glowing eyes, axe",
+   "setting": "road crash",
+   "light": "stormy day",
+   "props": [
+    "axe",
+    "wrecked cars",
+    "arrow sign"
+   ],
+   "effects": [
+    "red eye glow",
+    "flying debris"
+   ],
+   "foreground": "-",
+   "camera": "pull-out 11%, pan right",
+   "colours": "#705a4e #a69b9d #2d2b1f",
+   "narration": "furious, grabs an ax off the tow",
+   "expression": "angry/determined",
+   "sfx": [
+    {
+     "t": 30.4,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 30.93,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": true,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 20,
+   "start_s": 31.2,
+   "dur_s": 1.2,
+   "on_screen": "sheriff chopping tree; tow guy in background",
+   "setting": "tree",
+   "light": "day",
+   "props": [
+    "axe",
+    "sign falling"
+   ],
+   "effects": [
+    "wood chips",
+    "red flash"
+   ],
+   "foreground": "-",
+   "camera": "pull-out 9%",
+   "colours": "#463525 #392d24 #2c281d",
+   "narration": "tow truck, and chops the thing",
+   "expression": "angry/determined",
+   "sfx": [
+    {
+     "t": 31.8,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 32.37,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 24,
+   "start_s": 37.2,
+   "dur_s": 1.0,
+   "on_screen": "sheriff driving cruiser",
+   "setting": "road",
+   "light": "day",
+   "props": [
+    "cruiser"
+   ],
+   "effects": [],
+   "foreground": "cruiser close",
+   "camera": "pull-out 20%, tilt down",
+   "colours": "#7f6e6a #5b4b47 #e6dad4",
+   "narration": "the sheriff drives back out",
+   "expression": "angry/determined",
+   "sfx": []
+  },
+  {
+   "shot": 25,
+   "start_s": 38.2,
+   "dur_s": 5.3,
+   "on_screen": "sheriff in cruiser; tree stump",
+   "setting": "road",
+   "light": "day",
+   "props": [
+    "arrow sign",
+    "stump"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 622%, tilt down",
+   "colours": "#a4aac0 #5f524a #63524e",
+   "narration": "out to enjoy his nice empty road and plows straight into the stump. So how does this keep happening?",
+   "expression": "-",
+   "sfx": [
+    {
+     "t": 40.94,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 41.18,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 41.5,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 41.95,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": false,
+     "on_cut": true
+    }
+   ]
+  },
+  {
+   "shot": 29,
+   "start_s": 51.9,
+   "dur_s": 0.93,
+   "on_screen": "sheriff at wheel",
+   "setting": "in cruiser",
+   "light": "warm dash light",
+   "props": [
+    "air freshener tree",
+    "light bar"
+   ],
+   "effects": [],
+   "foreground": "door close",
+   "camera": "push-in 65%",
+   "colours": "#362f32 #d6b183 #725240",
+   "narration": "every driver's eyes lock",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 52.49,
+     "kind": "click/tick",
+     "sounds_like": "a punch impact",
+     "sure": false,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 30,
+   "start_s": 52.83,
+   "dur_s": 1.97,
+   "on_screen": "sheriff with spiral hypnotised eyes",
+   "setting": "in cruiser close",
+   "light": "warm dash light",
+   "props": [],
+   "effects": [
+    "spiral eyes"
+   ],
+   "foreground": "-",
+   "camera": "push-in 6%",
+   "colours": "#1b1615 #5a3822 #ecb587",
+   "narration": "lock onto it and won't let go. And",
+   "expression": "shocked/worried",
+   "sfx": [
+    {
+     "t": 52.95,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 54.1,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 54.31,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    }
+   ]
+  }
+ ],
+ "props_seen": [
+  "YOUR SPEED sign 15",
+  "air freshener tree",
+  "arrow sign",
+  "axe",
+  "cruiser",
+  "dashboard turtle toy",
+  "light bar",
+  "sheriff cruiser",
+  "sign falling",
+  "steering wheel",
+  "stump",
+  "wrecked cars"
+ ],
+ "effects_seen": [
+  "flying debris",
+  "red eye glow",
+  "red flash",
+  "spiral eyes",
+  "wood chips"
+ ],
+ "camera_moves": [
+  "shot 14: push-in 11%",
+  "shot 16: push-in 170%",
+  "shot 17: push-in 74%",
+  "shot 19: pull-out 11%, pan right",
+  "shot 20: pull-out 9%",
+  "shot 24: pull-out 20%, tilt down",
+  "shot 25: push-in 622%, tilt down",
+  "shot 29: push-in 65%",
+  "shot 30: push-in 6%"
+ ],
+ "sounds": [
+  "16@24.76s hit/pop (a short beep)",
+  "19@30.4s hit/pop (a punch impact)",
+  "19@30.93s hit/pop (a punch impact)",
+  "20@31.8s hit/pop (a punch impact)",
+  "20@32.37s hit/pop (a video game coin sound)",
+  "25@40.94s hit/pop (a video game coin sound)",
+  "25@41.18s hit/pop (a notification chime)",
+  "25@41.5s hit/pop (a punch impact)",
+  "25@41.95s hit/pop (a punch impact)",
+  "29@52.49s click/tick (a punch impact)",
+  "30@52.95s hit/pop (a video game coin sound)",
+  "30@54.1s hit/pop (a video game coin sound)",
+  "30@54.31s hit/pop (a video game coin sound)"
+ ],
+ "music": {
+  "present_pct": 93.1,
+  "style": [
+   "phonk",
+   "chillhop"
+  ],
+  "mood": [
+   "tense music",
+   "dreamy music"
+  ],
+  "plays": [
+   [
+    0.0,
+    16.0
+   ],
+   [
+    17.0,
+    31.0
+   ],
+   [
+    32.0,
+    59.0
+   ]
+  ],
+  "stops": [
+   [
+    16.0,
+    17.0
+   ],
+   [
+    31.0,
+    32.0
+   ]
+  ]
+ }
+}

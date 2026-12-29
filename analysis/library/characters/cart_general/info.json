@@ -1,0 +1,161 @@
+{
+ "id": "cart_general",
+ "video": "Cart",
+ "role": "general on palanquin",
+ "hair": "hidden by helmet",
+ "head": "standard",
+ "eyes": "half-lid",
+ "brows": "thick angry",
+ "mouth": "mustache + line",
+ "extras": "samurai-style horned black helmet; big parasol; sword",
+ "dress": "black lacquered armour with red lacing",
+ "colours": [
+  "#1e1e22 black armour",
+  "#c8202a red",
+  "#e0a030 parasol"
+ ],
+ "body": "standard, sits high on a red palanquin",
+ "expr": [
+  "stern"
+ ],
+ "actions": [
+  "points sword",
+  "rides palanquin carried by soldiers"
+ ],
+ "fx": [
+  "dust clouds"
+ ],
+ "video_title": "How One Cart Stopped an Entire Army",
+ "head_shared": "white ball head, wider than tall (about 1.1:1), thick dark outline (~3.5% of head width), soft lilac shade on the side away from the light, no nose, no ears",
+ "eyes_shared": "two small solid black ovals, set at mid-head, close together; half-lid (flat top line) for deadpan/smug; big white circles with a black dot for shock; upturned arcs for happy; flat lines for closed",
+ "mouth_shared": "small short line by default; smirk = one-side curve; grin = wide white teeth grid with black lines; shock = small black O; anger = teeth grid with brows down",
+ "body_shared": "soft bean/pill torso (narrow at shoulders, wider at hip), clothes painted on the torso, thin black stick arms with an elbow bend, black ball hands, thin black legs, small black oval shoes",
+ "n_shots": 3,
+ "screen_time_s": 4.1,
+ "shots": [
+  {
+   "shot": 4,
+   "start_s": 3.2,
+   "dur_s": 1.6,
+   "on_screen": "general (samurai helmet) on palanquin under parasol; army rows",
+   "setting": "road through valley",
+   "light": "bright day",
+   "props": [
+    "parasol",
+    "palanquin",
+    "banners"
+   ],
+   "effects": [
+    "dust haze"
+   ],
+   "foreground": "soldier close",
+   "camera": "push-in 16%, pan right",
+   "colours": "#7d7b4b #776f46 #7199d9",
+   "narration": "hill, an army is marching straight",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 3.63,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 5,
+   "start_s": 4.8,
+   "dur_s": 1.2,
+   "on_screen": "general on palanquin, soldiers",
+   "setting": "road to fort",
+   "light": "day",
+   "props": [
+    "parasol",
+    "red palanquin",
+    "swords"
+   ],
+   "effects": [
+    "smoke cloud"
+   ],
+   "foreground": "-",
+   "camera": "push-in 6%",
+   "colours": "#696d46 #b8bfc0 #427ed6",
+   "narration": "straight for his fort, and while everyone",
+   "expression": "",
+   "sfx": []
+  },
+  {
+   "shot": 22,
+   "start_s": 39.1,
+   "dur_s": 1.33,
+   "on_screen": "general with parasol; army with shields",
+   "setting": "field",
+   "light": "bright day",
+   "props": [
+    "parasol",
+    "yellow shields",
+    "banners"
+   ],
+   "effects": [
+    "dust",
+    "sun flare"
+   ],
+   "foreground": "-",
+   "camera": "push-in 53%",
+   "colours": "#3b442b #28351d #dfcabf",
+   "narration": "the army charges. Everyone",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 40.08,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ]
+  }
+ ],
+ "props_seen": [
+  "banners",
+  "palanquin",
+  "parasol",
+  "red palanquin",
+  "swords",
+  "yellow shields"
+ ],
+ "effects_seen": [
+  "dust",
+  "dust haze",
+  "smoke cloud",
+  "sun flare"
+ ],
+ "camera_moves": [
+  "shot 4: push-in 16%, pan right",
+  "shot 5: push-in 6%",
+  "shot 22: push-in 53%"
+ ],
+ "sounds": [
+  "4@3.63s hit/pop (a notification chime)",
+  "22@40.08s hit/pop (a notification chime)"
+ ],
+ "music": {
+  "present_pct": 100.0,
+  "style": [
+   "tense suspense music",
+   "corporate upbeat background music"
+  ],
+  "mood": [
+   "tense music",
+   "dreamy music"
+  ],
+  "plays": [
+   [
+    0.0,
+    66.0
+   ]
+  ],
+  "stops": []
+ }
+}

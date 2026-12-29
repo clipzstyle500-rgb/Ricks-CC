@@ -1,0 +1,94 @@
+{
+ "name": "telegraph",
+ "videos": [
+  "Second Draw"
+ ],
+ "n_shots": 3,
+ "uses": [
+  {
+   "shot": 25,
+   "start_s": 48.5,
+   "dur_s": 1.3,
+   "on_screen": "operator",
+   "setting": "telegraph office",
+   "light": "warm",
+   "props": [
+    "telegraph",
+    "kettle"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 8%",
+   "colours": "#443732 #dcbba0 #a4d4f9",
+   "narration": "and that tiny decision slowed",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 49.75,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": true
+    }
+   ],
+   "video": "Second Draw"
+  },
+  {
+   "shot": 26,
+   "start_s": 49.8,
+   "dur_s": 1.7,
+   "on_screen": "operator face down asleep",
+   "setting": "telegraph office",
+   "light": "warm",
+   "props": [
+    "telegraph"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 32%",
+   "colours": "#362f2a #a66e47 #224b46",
+   "narration": "slowed your hand down. Eddie never",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 49.75,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": true
+    }
+   ],
+   "video": "Second Draw"
+  },
+  {
+   "shot": 27,
+   "start_s": 51.5,
+   "dur_s": 1.8,
+   "on_screen": "-",
+   "setting": "telegraph office night",
+   "light": "dark blue",
+   "props": [
+    "desk",
+    "telegraph"
+   ],
+   "effects": [
+    "moonlight"
+   ],
+   "foreground": "-",
+   "camera": "push-in 7%",
+   "colours": "#0a1240 #132b84 #7984ba",
+   "narration": "decides anything, he just waits for",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 53.19,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Second Draw"
+  }
+ ]
+}

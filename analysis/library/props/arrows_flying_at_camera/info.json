@@ -1,0 +1,39 @@
+{
+ "name": "arrows flying at camera",
+ "videos": [
+  "Cart"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 30,
+   "start_s": 53.73,
+   "dur_s": 2.07,
+   "on_screen": "-",
+   "setting": "arrows launching",
+   "light": "golden",
+   "props": [
+    "arrows flying at camera"
+   ],
+   "effects": [
+    "speed lines",
+    "glow"
+   ],
+   "foreground": "arrows past lens",
+   "camera": "push-in 9%, tilt down",
+   "colours": "#a1b4dc #73552b #6d522c",
+   "narration": "tiny flames, and each one hits a tube of",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 54.39,
+     "kind": "hit/pop",
+     "sounds_like": "a bubble pop",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Cart"
+  }
+ ]
+}

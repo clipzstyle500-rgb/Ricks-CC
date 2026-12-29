@@ -1,0 +1,47 @@
+{
+ "name": "bunny alarm clock (3:00)",
+ "videos": [
+  "Burglar"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 13,
+   "start_s": 30.73,
+   "dur_s": 3.17,
+   "on_screen": "woman under quilt in bed",
+   "setting": "bedroom night",
+   "light": "dark blue night",
+   "props": [
+    "bunny alarm clock (3:00)",
+    "nightstand"
+   ],
+   "effects": [
+    "clock glow",
+    "sparkles"
+   ],
+   "foreground": "-",
+   "camera": "pull-out 30%, pan right, tilt up",
+   "colours": "#1939d1 #252e71 #294084",
+   "narration": "this point, their daughter swears she hears something sliding across the floor",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 31.85,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 32.91,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Burglar"
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "name": "pot of green oil",
+ "videos": [
+  "Storm Oil"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 9,
+   "start_s": 16.5,
+   "dur_s": 1.9,
+   "on_screen": "cook pouring",
+   "setting": "ship deck",
+   "light": "day",
+   "props": [
+    "pot of green oil"
+   ],
+   "effects": [],
+   "foreground": "pot close",
+   "camera": "push-in 36%",
+   "colours": "#c8863c #2d312e #c5deee",
+   "narration": "all he gets back is, trust the oil.",
+   "expression": "neutral/deadpan",
+   "sfx": [],
+   "video": "Storm Oil"
+  }
+ ]
+}

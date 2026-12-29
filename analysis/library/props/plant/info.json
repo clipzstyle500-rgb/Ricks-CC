@@ -1,0 +1,38 @@
+{
+ "name": "plant",
+ "videos": [
+  "Job Japan"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 19,
+   "start_s": 25.6,
+   "dur_s": 3.1,
+   "on_screen": "worker standing; colleagues at desks",
+   "setting": "open office",
+   "light": "bright",
+   "props": [
+    "desk",
+    "plant",
+    "tablet"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 86%, pan right, tilt down",
+   "colours": "#e2e4ea #1552df #805c5b",
+   "narration": "your old desk already has someone else's family photos on it. Every",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 26.62,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Job Japan"
+  }
+ ]
+}

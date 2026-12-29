@@ -1,0 +1,31 @@
+{
+ "name": "glowing rail joint",
+ "videos": [
+  "Railroads"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 27,
+   "start_s": 56.63,
+   "dur_s": 1.07,
+   "on_screen": "-",
+   "setting": "rail macro",
+   "light": "hot",
+   "props": [
+    "glowing rail joint"
+   ],
+   "effects": [
+    "glow",
+    "light beam"
+   ],
+   "foreground": "rail close",
+   "camera": "pan right",
+   "colours": "#b9b7c6 #cc7b54 #723e42",
+   "narration": "gaps finally close.",
+   "expression": "-",
+   "sfx": [],
+   "video": "Railroads"
+  }
+ ]
+}

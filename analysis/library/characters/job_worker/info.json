@@ -1,0 +1,612 @@
+{
+ "id": "job_worker",
+ "video": "Job Japan",
+ "role": "office worker (lead, \"you\")",
+ "hair": "black, smooth cap with a side fringe",
+ "head": "standard",
+ "eyes": "round glasses (some shots), half-lid, sweat",
+ "brows": "thick",
+ "mouth": "line, big grin",
+ "extras": "ID badge on lanyard, phone, sunglasses when relaxing",
+ "dress": "light-blue shirt, dark trousers",
+ "colours": [
+  "#7ab0e0 light blue",
+  "#1e1e24 black hair"
+ ],
+ "body": "standard",
+ "expr": [
+  "nervous sweat",
+  "deadpan",
+  "grin",
+  "laughing"
+ ],
+ "actions": [
+  "sits at empty desk",
+  "feet up on desk",
+  "sunbathes with cocktail",
+  "holds phone"
+ ],
+ "fx": [
+  "sweat drop",
+  "blur depth of field"
+ ],
+ "video_title": "The Job Nobody Wants in Japan",
+ "head_shared": "white ball head, wider than tall (about 1.1:1), thick dark outline (~3.5% of head width), soft lilac shade on the side away from the light, no nose, no ears",
+ "eyes_shared": "two small solid black ovals, set at mid-head, close together; half-lid (flat top line) for deadpan/smug; big white circles with a black dot for shock; upturned arcs for happy; flat lines for closed",
+ "mouth_shared": "small short line by default; smirk = one-side curve; grin = wide white teeth grid with black lines; shock = small black O; anger = teeth grid with brows down",
+ "body_shared": "soft bean/pill torso (narrow at shoulders, wider at hip), clothes painted on the torso, thin black stick arms with an elbow bend, black ball hands, thin black legs, small black oval shoes",
+ "n_shots": 17,
+ "screen_time_s": 29.6,
+ "shots": [
+  {
+   "shot": 1,
+   "start_s": 0.0,
+   "dur_s": 0.23,
+   "on_screen": "worker (blue shirt) blurred behind button",
+   "setting": "office close",
+   "light": "blue office",
+   "props": [
+    "big red FIRE button"
+   ],
+   "effects": [
+    "depth blur",
+    "button glow"
+   ],
+   "foreground": "button close",
+   "camera": "push-in 48%",
+   "colours": "#193573 #6c82d7 #647dd4",
+   "narration": "It's",
+   "expression": "neutral/deadpan",
+   "sfx": []
+  },
+  {
+   "shot": 3,
+   "start_s": 1.0,
+   "dur_s": 1.43,
+   "on_screen": "worker (glasses) sweating in chair",
+   "setting": "office",
+   "light": "blue",
+   "props": [],
+   "effects": [
+    "sweat drop"
+   ],
+   "foreground": "-",
+   "camera": "pull-out 7%",
+   "colours": "#4876f0 #24367b #453651",
+   "narration": "to get fired in Japan, but companies",
+   "expression": "shocked/worried",
+   "sfx": [
+    {
+     "t": 1.29,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": true,
+     "on_cut": true
+    },
+    {
+     "t": 1.71,
+     "kind": "hit/pop",
+     "sounds_like": "a short beep",
+     "sure": false,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 6,
+   "start_s": 4.63,
+   "dur_s": 1.6,
+   "on_screen": "boss walking worker",
+   "setting": "office floor",
+   "light": "bright office",
+   "props": [
+    "desks",
+    "bookshelf",
+    "cork board"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 31%, pan right, tilt up",
+   "colours": "#e8e8eb #2247a1 #114ede",
+   "narration": "Imagine your boss walks you past desk",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 4.74,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": true
+    },
+    {
+     "t": 5.85,
+     "kind": "hit/pop",
+     "sounds_like": "a record scratch",
+     "sure": false,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 7,
+   "start_s": 6.23,
+   "dur_s": 0.97,
+   "on_screen": "worker and boss by door",
+   "setting": "corridor",
+   "light": "bright",
+   "props": [
+    "door with sign"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 80%, pan right, tilt down",
+   "colours": "#ebebee #1250df #1e4cc2",
+   "narration": "desk to a tiny room",
+   "expression": "shocked/worried",
+   "sfx": []
+  },
+  {
+   "shot": 11,
+   "start_s": 10.03,
+   "dur_s": 3.77,
+   "on_screen": "worker sitting on desk with phone",
+   "setting": "small room",
+   "light": "flat + beam",
+   "props": [
+    "desk",
+    "clock"
+   ],
+   "effects": [
+    "sunlight beam"
+   ],
+   "foreground": "-",
+   "camera": "pull-out 76%, pan left, tilt up",
+   "colours": "#719e91 #d4c144 #d5c345",
+   "narration": "clock and a guy with his feet up, scrolling on phone like he's vacation. Your new",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 11.63,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 12.8,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 13,
+   "start_s": 16.2,
+   "dur_s": 1.33,
+   "on_screen": "boss grinning in doorway; worker's head (back)",
+   "setting": "small room",
+   "light": "flat",
+   "props": [
+    "boxes",
+    "desk with tape outline"
+   ],
+   "effects": [],
+   "foreground": "worker head foreground",
+   "camera": "push-in 22%",
+   "colours": "#719d83 #afb7c8 #1e1e30",
+   "narration": "Just sit here until 6, and you're",
+   "expression": "happy/grin",
+   "sfx": [
+    {
+     "t": 16.23,
+     "kind": "hit/pop",
+     "sounds_like": "a short beep",
+     "sure": true,
+     "on_cut": true
+    },
+    {
+     "t": 16.47,
+     "kind": "low hit/boom",
+     "sounds_like": "a deep bass boom impact",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 17.4,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": true
+    }
+   ]
+  },
+  {
+   "shot": 14,
+   "start_s": 17.53,
+   "dur_s": 1.77,
+   "on_screen": "worker's hands",
+   "setting": "desk top-down",
+   "light": "flat",
+   "props": [
+    "phone showing payslip"
+   ],
+   "effects": [],
+   "foreground": "hands foreground",
+   "camera": "push-in 223%",
+   "colours": "#6c8cbf #669877 #b8b8b2",
+   "narration": "you're thinking, wait, I'm getting paid for",
+   "expression": "-",
+   "sfx": [
+    {
+     "t": 18.19,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": true,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 15,
+   "start_s": 19.3,
+   "dur_s": 0.83,
+   "on_screen": "worker grinning holding phone",
+   "setting": "small room close",
+   "light": "flat + beam",
+   "props": [
+    "phone",
+    "printer"
+   ],
+   "effects": [
+    "sunlight beam"
+   ],
+   "foreground": "phone close",
+   "camera": "push-in 11%",
+   "colours": "#7da68b #31303f #e0dfe3",
+   "narration": "for this? At first,",
+   "expression": "happy/grin",
+   "sfx": []
+  },
+  {
+   "shot": 16,
+   "start_s": 20.13,
+   "dur_s": 1.3,
+   "on_screen": "two workers sunbathing in sunglasses",
+   "setting": "floor top-down",
+   "light": "sunbeam",
+   "props": [
+    "boxes",
+    "cushions"
+   ],
+   "effects": [
+    "sun patch"
+   ],
+   "foreground": "-",
+   "camera": "push-in 22%",
+   "colours": "#6c93cb #587f6b #c7bc9d",
+   "narration": "first, it's paradise.",
+   "expression": "smug/side-eye",
+   "sfx": []
+  },
+  {
+   "shot": 17,
+   "start_s": 21.43,
+   "dur_s": 3.07,
+   "on_screen": "workers at desks; colleague (glasses, purple)",
+   "setting": "open office",
+   "light": "bright office",
+   "props": [
+    "coffee mug"
+   ],
+   "effects": [],
+   "foreground": "mug foreground",
+   "camera": "push-in 374%, pan left",
+   "colours": "#dee0e8 #164fdc #1a55e0",
+   "narration": "Then, your co -workers start staring when you walk past.",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 23.16,
+     "kind": "hit/pop",
+     "sounds_like": "a short beep",
+     "sure": true,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 19,
+   "start_s": 25.6,
+   "dur_s": 3.1,
+   "on_screen": "worker standing; colleagues at desks",
+   "setting": "open office",
+   "light": "bright",
+   "props": [
+    "desk",
+    "plant",
+    "tablet"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 86%, pan right, tilt down",
+   "colours": "#e2e4ea #1552df #805c5b",
+   "narration": "your old desk already has someone else's family photos on it. Every",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 26.62,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 22,
+   "start_s": 33.4,
+   "dur_s": 3.1,
+   "on_screen": "worker in office chair, feet up",
+   "setting": "small room",
+   "light": "flat",
+   "props": [
+    "desk",
+    "office chair"
+   ],
+   "effects": [
+    "sunbeam"
+   ],
+   "foreground": "desk close",
+   "camera": "pull-out 39%, pan right, tilt up",
+   "colours": "#9b9b43 #72656f #2d423e",
+   "narration": "Still, the guy in corner has been doing this for three years and looks happier",
+   "expression": "happy/grin",
+   "sfx": [
+    {
+     "t": 35.68,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 36.44,
+     "kind": "hit/pop",
+     "sounds_like": "a whoosh sound effect",
+     "sure": false,
+     "on_cut": true
+    }
+   ]
+  },
+  {
+   "shot": 24,
+   "start_s": 39.6,
+   "dur_s": 1.8,
+   "on_screen": "two workers on desk with drinks",
+   "setting": "small room",
+   "light": "flat",
+   "props": [
+    "cocktails",
+    "clock"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 102%, pan left",
+   "colours": "#94a172 #757fd1 #485f86",
+   "narration": "nothing, fine, you kick your feet up",
+   "expression": "smug/side-eye",
+   "sfx": [
+    {
+     "t": 39.92,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 40.46,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 40.75,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": false,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 25,
+   "start_s": 41.4,
+   "dur_s": 1.2,
+   "on_screen": "two workers laughing with cocktails",
+   "setting": "small room close",
+   "light": "flat",
+   "props": [
+    "cocktail glasses with umbrellas"
+   ],
+   "effects": [],
+   "foreground": "feet foreground",
+   "camera": "push-in 20%",
+   "colours": "#7b8e89 #35293f #d9c2ca",
+   "narration": "up right next to him. Then,",
+   "expression": "happy/grin",
+   "sfx": [
+    {
+     "t": 41.62,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 26,
+   "start_s": 42.6,
+   "dur_s": 1.83,
+   "on_screen": "worker in doorway",
+   "setting": "small room",
+   "light": "flat",
+   "props": [
+    "desk",
+    "boxes"
+   ],
+   "effects": [],
+   "foreground": "desk close",
+   "camera": "push-in 22%, pan left, tilt up",
+   "colours": "#90b0e4 #9cb8e7 #4669af",
+   "narration": "Then, one Monday, you walk in, and",
+   "expression": "neutral/deadpan",
+   "sfx": []
+  },
+  {
+   "shot": 29,
+   "start_s": 47.6,
+   "dur_s": 0.93,
+   "on_screen": "worker with boss and colleague at door",
+   "setting": "corridor",
+   "light": "bright",
+   "props": [
+    "door"
+   ],
+   "effects": [],
+   "foreground": "characters close",
+   "camera": "push-in 125%",
+   "colours": "#e3e5ea #134cd5 #38303c",
+   "narration": "and nobody will tell you",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 47.71,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": true,
+     "on_cut": true
+    }
+   ]
+  },
+  {
+   "shot": 37,
+   "start_s": 59.2,
+   "dur_s": 1.3,
+   "on_screen": "worker seen through door window sitting on desk",
+   "setting": "door window",
+   "light": "blue",
+   "props": [
+    "door sign"
+   ],
+   "effects": [],
+   "foreground": "door close",
+   "camera": "push-in 43%, pan right, tilt down",
+   "colours": "#3246aa #7b739a #463d57",
+   "narration": "can do nothing forever.",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 59.9,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    }
+   ]
+  }
+ ],
+ "props_seen": [
+  "big red FIRE button",
+  "bookshelf",
+  "boxes",
+  "clock",
+  "cocktail glasses with umbrellas",
+  "cocktails",
+  "coffee mug",
+  "cork board",
+  "cushions",
+  "desk",
+  "desk with tape outline",
+  "desks",
+  "door",
+  "door sign",
+  "door with sign",
+  "office chair",
+  "phone",
+  "phone showing payslip",
+  "plant",
+  "printer",
+  "tablet"
+ ],
+ "effects_seen": [
+  "button glow",
+  "depth blur",
+  "sun patch",
+  "sunbeam",
+  "sunlight beam",
+  "sweat drop"
+ ],
+ "camera_moves": [
+  "shot 1: push-in 48%",
+  "shot 3: pull-out 7%",
+  "shot 6: pull-out 31%, pan right, tilt up",
+  "shot 7: push-in 80%, pan right, tilt down",
+  "shot 11: pull-out 76%, pan left, tilt up",
+  "shot 13: push-in 22%",
+  "shot 14: push-in 223%",
+  "shot 15: push-in 11%",
+  "shot 16: push-in 22%",
+  "shot 17: push-in 374%, pan left",
+  "shot 19: pull-out 86%, pan right, tilt down",
+  "shot 22: pull-out 39%, pan right, tilt up",
+  "shot 24: push-in 102%, pan left",
+  "shot 25: push-in 20%",
+  "shot 26: push-in 22%, pan left, tilt up",
+  "shot 29: push-in 125%",
+  "shot 37: push-in 43%, pan right, tilt down"
+ ],
+ "sounds": [
+  "3@1.29s hit/pop (a punch impact)",
+  "3@1.71s hit/pop (a short beep)",
+  "6@4.74s hit/pop (a video game coin sound)",
+  "6@5.85s hit/pop (a record scratch)",
+  "11@11.63s hit/pop (a notification chime)",
+  "11@12.8s hit/pop (a notification chime)",
+  "13@16.23s hit/pop (a short beep)",
+  "13@16.47s low hit/boom (a deep bass boom impact)",
+  "13@17.4s hit/pop (a notification chime)",
+  "14@18.19s hit/pop (a video game coin sound)",
+  "17@23.16s hit/pop (a short beep)",
+  "19@26.62s hit/pop (a notification chime)",
+  "22@35.68s hit/pop (a punch impact)",
+  "22@36.44s hit/pop (a whoosh sound effect)",
+  "24@39.92s hit/pop (a notification chime)",
+  "24@40.46s hit/pop (a notification chime)",
+  "24@40.75s hit/pop (a punch impact)",
+  "25@41.62s hit/pop (a notification chime)",
+  "29@47.71s hit/pop (a punch impact)",
+  "37@59.9s hit/pop (a notification chime)"
+ ],
+ "music": {
+  "present_pct": 100.0,
+  "style": [
+   "tense suspense music",
+   "corporate upbeat background music"
+  ],
+  "mood": [
+   "tense music",
+   "dreamy music"
+  ],
+  "plays": [
+   [
+    0.0,
+    60.0
+   ]
+  ],
+  "stops": []
+ }
+}

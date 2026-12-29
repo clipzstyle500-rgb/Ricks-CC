@@ -1,0 +1,11 @@
+{
+ "type": "side_swoop",
+ "category": "hair",
+ "look": "Brown hair swept to one side with a little tuft.",
+ "refs": [
+  "ref_1_Burglar_006.0.jpg",
+  "ref_2_Burglar_011.0.jpg",
+  "ref_3_Burglar_013.0.jpg"
+ ],
+ "study_only": true
+}

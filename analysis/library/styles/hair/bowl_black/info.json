@@ -1,0 +1,10 @@
+{
+ "type": "bowl_black",
+ "category": "hair",
+ "look": "Shiny black bowl cut with a highlight line.",
+ "refs": [
+  "ref_1_Job_026.3.jpg",
+  "ref_2_Job_048.7.jpg"
+ ],
+ "study_only": true
+}

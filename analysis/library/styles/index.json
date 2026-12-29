@@ -1,0 +1,288 @@
+{
+ "eyes": {
+  "half_lid": {
+   "look": "Deadpan half-lid. The top half is covered by a flat lid line. The default face.",
+   "refs": 6
+  },
+  "sleepy_lines": {
+   "look": "Two flat dashes = =. Calm, sleeping or zoned out.",
+   "refs": 4
+  },
+  "dot": {
+   "look": "Small plain black dots, no lid. Simple happy or blank look.",
+   "refs": 4
+  },
+  "happy_arcs": {
+   "look": "Upside-down U arcs. Laughing, proud or pleased.",
+   "refs": 7
+  },
+  "closed_smile": {
+   "look": "Down-curved closed arcs plus pink blush. Calm, content.",
+   "refs": 4
+  },
+  "wide_pupil": {
+   "look": "Big white ring with a small dot pupil. Shocked or scared.",
+   "refs": 8
+  },
+  "googly": {
+   "look": "Wide rings with mismatched pupils. Crazy, drunk or confused.",
+   "refs": 5
+  },
+  "pain_squeeze": {
+   "look": "> < squeezed shut. Pain or strain.",
+   "refs": 1
+  },
+  "angry_slant": {
+   "look": "Half-lid slanted down to the middle, under heavy V brows.",
+   "refs": 6
+  },
+  "smug_one_brow": {
+   "look": "Half-lid with one brow raised. Smug or doubting.",
+   "refs": 4
+  },
+  "side_glance": {
+   "look": "Half-lid with the pupils pushed to one side. Suspicious.",
+   "refs": 3
+  },
+  "red_glow": {
+   "look": "Red glowing eyes with an evil grin. Villain or rage moment.",
+   "refs": 2
+  },
+  "electric_glow": {
+   "look": "Yellow glowing eyes with sparks. Shocked by power.",
+   "refs": 1
+  },
+  "macro_eye": {
+   "look": "Extreme close-up of one real-looking blue iris. Insert shot.",
+   "refs": 1
+  },
+  "glasses_round": {
+   "look": "Round wire glasses over half-lid or wide eyes.",
+   "refs": 4
+  },
+  "glasses_rect": {
+   "look": "Rectangle glasses. Office or nerd.",
+   "refs": 2
+  },
+  "sunglasses": {
+   "look": "Black shades. Cool or shady.",
+   "refs": 1
+  },
+  "eyepatch": {
+   "look": "Pirate patch over one eye.",
+   "refs": 1
+  }
+ },
+ "mouths": {
+  "line": {
+   "look": "Short flat dash. Deadpan.",
+   "refs": 2
+  },
+  "smirk": {
+   "look": "One-side curl. Smug.",
+   "refs": 3
+  },
+  "grin_open": {
+   "look": "Open D grin with a top row of teeth. Big happy.",
+   "refs": 5
+  },
+  "teeth_grid": {
+   "look": "Rounded box of teeth in a grid. Nervous or awkward grin.",
+   "refs": 7
+  },
+  "o_small": {
+   "look": "Small o. Surprise or talking.",
+   "refs": 4
+  },
+  "wavy": {
+   "look": "Wavy ~ line. Scared or uneasy.",
+   "refs": 4
+  },
+  "tongue": {
+   "look": "Tongue out. Silly or dazed.",
+   "refs": 2
+  },
+  "frown": {
+   "look": "Down curve. Unhappy or stern.",
+   "refs": 2
+  },
+  "laugh_open": {
+   "look": "Big open mouth. Shouting or laughing.",
+   "refs": 1
+  },
+  "sneer_fangs": {
+   "look": "Smirk with pointed teeth. Villain.",
+   "refs": 2
+  },
+  "held_item": {
+   "look": "Straw, toothpick or cigar in the mouth.",
+   "refs": 2
+  }
+ },
+ "face_extras": {
+  "sweat_drop": {
+   "look": "Blue drop at the side of the head. Nervous.",
+   "refs": 6
+  },
+  "blush": {
+   "look": "Pink ovals under the eyes.",
+   "refs": 2
+  },
+  "mustache_walrus": {
+   "look": "Thick brown mustache hiding the mouth.",
+   "refs": 3
+  },
+  "mustache_handlebar": {
+   "look": "Curled thin mustache.",
+   "refs": 1
+  },
+  "mustache_ginger_curly": {
+   "look": "Curly ginger mustache.",
+   "refs": 2
+  },
+  "beard_big": {
+   "look": "Big dark beard over the lower face.",
+   "refs": 3
+  },
+  "dirt_spots": {
+   "look": "Brown smudges on the face. Dirty or after a blast.",
+   "refs": 2
+  }
+ },
+ "hair": {
+  "bowl_bumpy": {
+   "look": "Brown helmet of hair with bumpy edges.",
+   "refs": 3
+  },
+  "side_swoop": {
+   "look": "Brown hair swept to one side with a little tuft.",
+   "refs": 3
+  },
+  "spiky_messy": {
+   "look": "Messy brown spikes sticking out.",
+   "refs": 3
+  },
+  "onion_cowlick": {
+   "look": "Smooth cap of hair rising to a curled point on top.",
+   "refs": 3
+  },
+  "bun_sticks": {
+   "look": "Dark bun on top with hair sticks, side parting.",
+   "refs": 3
+  },
+  "afro_curly": {
+   "look": "Big curly cloud. Ginger or brown.",
+   "refs": 3
+  },
+  "pompadour": {
+   "look": "Slick dark wave rising at the front. Rival or villain.",
+   "refs": 2
+  },
+  "combover": {
+   "look": "Grey hair with side stripes. Older boss.",
+   "refs": 2
+  },
+  "bowl_black": {
+   "look": "Shiny black bowl cut with a highlight line.",
+   "refs": 2
+  },
+  "short_neat": {
+   "look": "Short brown neat cut.",
+   "refs": 2
+  },
+  "bald": {
+   "look": "No hair. White head only.",
+   "refs": 2
+  },
+  "bob_back": {
+   "look": "Black bob seen from behind.",
+   "refs": 1
+  }
+ },
+ "hats": {
+  "police_peaked": {
+   "look": "Navy peaked cap with a gold star.",
+   "refs": 2
+  },
+  "ballcap_headlamp": {
+   "look": "Blue ball cap with a headlamp. Burglar.",
+   "refs": 2
+  },
+  "beanie": {
+   "look": "Grey knit beanie. Burglar or worker.",
+   "refs": 2
+  },
+  "samurai_helmet": {
+   "look": "Dark helmet with gold horns.",
+   "refs": 1
+  },
+  "plume_helmet": {
+   "look": "Steel helmet with a red plume.",
+   "refs": 2
+  },
+  "bucket_lures": {
+   "look": "Green bucket hat with fishing lures.",
+   "refs": 2
+  },
+  "cowboy": {
+   "look": "Tan or black cowboy hat with a curved brim.",
+   "refs": 3
+  },
+  "ranger": {
+   "look": "Brown ranger hat. Sheriff.",
+   "refs": 1
+  },
+  "trucker": {
+   "look": "White and red trucker cap.",
+   "refs": 2
+  },
+  "ballcap_red": {
+   "look": "Red ball cap.",
+   "refs": 2
+  },
+  "visor": {
+   "look": "Green dealer visor.",
+   "refs": 1
+  },
+  "chef": {
+   "look": "Tall white chef hat.",
+   "refs": 2
+  },
+  "bicorne": {
+   "look": "Navy captain bicorne with a cockade.",
+   "refs": 2
+  },
+  "bandana": {
+   "look": "Blue polka-dot bandana. Pirate.",
+   "refs": 1
+  },
+  "engineer_striped": {
+   "look": "Blue and white striped engineer cap.",
+   "refs": 2
+  },
+  "bowler": {
+   "look": "Black bowler hat.",
+   "refs": 2
+  },
+  "conductor": {
+   "look": "Navy peaked conductor cap.",
+   "refs": 1
+  },
+  "tophat": {
+   "look": "Tall black top hat.",
+   "refs": 2
+  },
+  "flatcap": {
+   "look": "Black flat cap.",
+   "refs": 1
+  },
+  "nightcap_striped": {
+   "look": "Red and white striped nightcap.",
+   "refs": 2
+  },
+  "kepi": {
+   "look": "Navy kepi with a peak.",
+   "refs": 1
+  }
+ }
+}

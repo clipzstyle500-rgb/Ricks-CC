@@ -1,0 +1,39 @@
+{
+ "name": "police car",
+ "videos": [
+  "Burglar"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 9,
+   "start_s": 21.9,
+   "dur_s": 1.5,
+   "on_screen": "police officer by cruiser",
+   "setting": "peephole/fisheye view of street",
+   "light": "sunset warm",
+   "props": [
+    "police car"
+   ],
+   "effects": [
+    "fisheye lens distortion",
+    "dark ring"
+   ],
+   "foreground": "door peephole frame",
+   "camera": "push-in 9%",
+   "colours": "#231621 #826739 #d7b483",
+   "narration": "all the way back to his car. They start",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 22.87,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Burglar"
+  }
+ ]
+}

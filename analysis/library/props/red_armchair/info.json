@@ -1,0 +1,28 @@
+{
+ "name": "red armchair",
+ "videos": [
+  "Burglar"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 7,
+   "start_s": 15.43,
+   "dur_s": 2.27,
+   "on_screen": "police officer leaning; man in background",
+   "setting": "living room low angle",
+   "light": "day",
+   "props": [
+    "red armchair"
+   ],
+   "effects": [],
+   "foreground": "officer head close to lens",
+   "camera": "push-in 30%, tilt down",
+   "colours": "#e3dacf #e65b31 #ad4f3d",
+   "narration": "officer looks at the couch, then dad, and goes,",
+   "expression": "eyes closed",
+   "sfx": [],
+   "video": "Burglar"
+  }
+ ]
+}

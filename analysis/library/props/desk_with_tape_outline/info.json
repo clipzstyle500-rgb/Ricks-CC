@@ -1,0 +1,51 @@
+{
+ "name": "desk with tape outline",
+ "videos": [
+  "Job Japan"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 13,
+   "start_s": 16.2,
+   "dur_s": 1.33,
+   "on_screen": "boss grinning in doorway; worker's head (back)",
+   "setting": "small room",
+   "light": "flat",
+   "props": [
+    "boxes",
+    "desk with tape outline"
+   ],
+   "effects": [],
+   "foreground": "worker head foreground",
+   "camera": "push-in 22%",
+   "colours": "#719d83 #afb7c8 #1e1e30",
+   "narration": "Just sit here until 6, and you're",
+   "expression": "happy/grin",
+   "sfx": [
+    {
+     "t": 16.23,
+     "kind": "hit/pop",
+     "sounds_like": "a short beep",
+     "sure": true,
+     "on_cut": true
+    },
+    {
+     "t": 16.47,
+     "kind": "low hit/boom",
+     "sounds_like": "a deep bass boom impact",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 17.4,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": true
+    }
+   ],
+   "video": "Job Japan"
+  }
+ ]
+}

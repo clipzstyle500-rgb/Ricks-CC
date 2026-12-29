@@ -1,0 +1,61 @@
+{
+ "name": "bed",
+ "videos": [
+  "Burglar"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 11,
+   "start_s": 25.7,
+   "dur_s": 4.03,
+   "on_screen": "man and woman in bed",
+   "setting": "bedroom top-down (bed)",
+   "light": "night blue + stripes",
+   "props": [
+    "bed",
+    "nightstand",
+    "alarm clock"
+   ],
+   "effects": [
+    "window-blind light stripes"
+   ],
+   "foreground": "-",
+   "camera": "push-in 16%, pan right, tilt down",
+   "colours": "#e2d1d2 #444e9b #cf934a",
+   "narration": "every morning, everything has still crept a little further, until the bed is pressed up against",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 27.29,
+     "kind": "hit/pop",
+     "sounds_like": "a fast swoosh transition",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 28.37,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 28.75,
+     "kind": "hit/pop",
+     "sounds_like": "a short beep",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 29.35,
+     "kind": "hit/pop",
+     "sounds_like": "a bubble pop",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Burglar"
+  }
+ ]
+}

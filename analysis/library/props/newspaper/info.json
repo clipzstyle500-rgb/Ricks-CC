@@ -1,0 +1,38 @@
+{
+ "name": "newspaper",
+ "videos": [
+  "Railroads"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 18,
+   "start_s": 31.3,
+   "dur_s": 4.8,
+   "on_screen": "man with glasses reading newspaper, sweating",
+   "setting": "station",
+   "light": "warm",
+   "props": [
+    "newspaper"
+   ],
+   "effects": [
+    "sweat drop"
+   ],
+   "foreground": "newspaper",
+   "camera": "pull-out 16%, pan right",
+   "colours": "#6f4738 #52322d #bfb6c4",
+   "narration": "The newspapers start calling it the clickety -clack line, and everyone switches to quiet trains. Then",
+   "expression": "shocked/worried",
+   "sfx": [
+    {
+     "t": 33.65,
+     "kind": "hit/pop",
+     "sounds_like": "a bubble pop",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Railroads"
+  }
+ ]
+}

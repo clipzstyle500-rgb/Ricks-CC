@@ -1,0 +1,13 @@
+check,ricks_median,ricks_range,ours_median,ours_inside
+Brightness L (mean),49.67,27.28..66.16,56.53,12/17
+Contrast (L std),21.25,15.33..26.75,26.92,6/17
+Saturation %,47.4,30.37..64.13,21.42,2/17
+Main colour share,0.5,0.39..0.63,0.51,11/17
+Black level (L p1),7.15,1.14..16.32,4.04,16/17
+Clipped white %,0.19,0.0..2.66,0.33,13/17
+Smooth-gradient pixels,0.47,0.39..0.57,0.53,10/17
+Hard-edge pixels,0.07,0.03..0.17,0.06,15/17
+Highlight warmth (b of L>75),5.27,-11.77..26.36,1.0,17/17
+Shadow warmth (b of L<25),-6.62,-26.41..8.24,-12.68,17/17
+Vignette (corner - centre L),-14.64,-36.11..3.42,-9.07,13/17
+"Grain (noise std, flat areas)",0.82,0.5..1.4,0.59,13/17

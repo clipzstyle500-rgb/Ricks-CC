@@ -1,0 +1,31 @@
+{
+ "name": "chair leg",
+ "videos": [
+  "Burglar"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 4,
+   "start_s": 4.63,
+   "dur_s": 1.07,
+   "on_screen": "burglar arm",
+   "setting": "floor macro",
+   "light": "pool of light",
+   "props": [
+    "measuring tape on carpet",
+    "chair leg"
+   ],
+   "effects": [
+    "depth blur"
+   ],
+   "foreground": "chair leg close to lens",
+   "camera": "push-in 22%",
+   "colours": "#5f2c46 #4851a7 #c9a085",
+   "narration": "inch to the left. The first",
+   "expression": "-",
+   "sfx": [],
+   "video": "Burglar"
+  }
+ ]
+}

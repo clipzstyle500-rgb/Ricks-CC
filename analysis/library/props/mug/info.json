@@ -1,0 +1,71 @@
+{
+ "name": "mug",
+ "videos": [
+  "Pink Prison",
+  "Second Draw"
+ ],
+ "n_shots": 2,
+ "uses": [
+  {
+   "shot": 20,
+   "start_s": 45.03,
+   "dur_s": 1.27,
+   "on_screen": "guard smirking",
+   "setting": "guard booth",
+   "light": "cool",
+   "props": [
+    "microwave",
+    "stopwatch",
+    "mug"
+   ],
+   "effects": [
+    "microwave glow"
+   ],
+   "foreground": "-",
+   "camera": "push-in 69%, pan left, tilt down",
+   "colours": "#cebfbe #ac7f71 #1f2e49",
+   "narration": "in the pink cell. At 15",
+   "expression": "smug/side-eye",
+   "sfx": [
+    {
+     "t": 45.2,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 46.14,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Pink Prison"
+  },
+  {
+   "shot": 18,
+   "start_s": 37.5,
+   "dur_s": 1.63,
+   "on_screen": "two card players (purple, yellow)",
+   "setting": "saloon table",
+   "light": "warm interior",
+   "props": [
+    "phone falling",
+    "poker chips",
+    "cards",
+    "beans",
+    "mug"
+   ],
+   "effects": [],
+   "foreground": "chips close",
+   "camera": "pull-out 20%, pan right",
+   "colours": "#321625 #813c2f #f5d1b8",
+   "narration": "last time your phone slid off a table.",
+   "expression": "",
+   "sfx": [],
+   "video": "Second Draw"
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "type": "pain_squeeze",
+ "category": "eyes",
+ "look": "> < squeezed shut. Pain or strain.",
+ "refs": [
+  "ref_1_Coaster_000.0.jpg"
+ ],
+ "study_only": true
+}

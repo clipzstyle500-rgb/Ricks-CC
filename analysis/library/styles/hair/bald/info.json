@@ -1,0 +1,10 @@
+{
+ "type": "bald",
+ "category": "hair",
+ "look": "No hair. White head only.",
+ "refs": [
+  "ref_1_Pink_024.0.jpg",
+  "ref_2_Pink_025.0.jpg"
+ ],
+ "study_only": true
+}

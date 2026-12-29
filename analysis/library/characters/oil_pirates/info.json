@@ -1,0 +1,256 @@
+{
+ "id": "oil_pirates",
+ "video": "Storm Oil",
+ "role": "pirates",
+ "hair": "blue/red bandanas, feathered pirate hat, top hat",
+ "head": "standard",
+ "eyes": "happy, half-lid",
+ "brows": "thick",
+ "mouth": "open laughing",
+ "extras": "parrot, cannon, mugs, yellow raincoat sailor",
+ "dress": "orange / red striped coats",
+ "colours": [
+  "#e8783a orange",
+  "#c82a2a red"
+ ],
+ "body": "standard",
+ "expr": [
+  "laughing",
+  "happy"
+ ],
+ "actions": [
+  "drink",
+  "fire cannon",
+  "fall overboard"
+ ],
+ "fx": [],
+ "video_title": "Why Sailors Carried Storm Oil",
+ "head_shared": "white ball head, wider than tall (about 1.1:1), thick dark outline (~3.5% of head width), soft lilac shade on the side away from the light, no nose, no ears",
+ "eyes_shared": "two small solid black ovals, set at mid-head, close together; half-lid (flat top line) for deadpan/smug; big white circles with a black dot for shock; upturned arcs for happy; flat lines for closed",
+ "mouth_shared": "small short line by default; smirk = one-side curve; grin = wide white teeth grid with black lines; shock = small black O; anger = teeth grid with brows down",
+ "body_shared": "soft bean/pill torso (narrow at shoulders, wider at hip), clothes painted on the torso, thin black stick arms with an elbow bend, black ball hands, thin black legs, small black oval shoes",
+ "n_shots": 7,
+ "screen_time_s": 11.7,
+ "shots": [
+  {
+   "shot": 4,
+   "start_s": 3.4,
+   "dur_s": 2.6,
+   "on_screen": "pirates (captain, bandana kid); shark-mouth figurehead; cat",
+   "setting": "pirate ship",
+   "light": "day",
+   "props": [
+    "ship"
+   ],
+   "effects": [],
+   "foreground": "cat close",
+   "camera": "push-in 206%",
+   "colours": "#321c22 #ce682d #e7e3e2",
+   "narration": "behind them, he could hear the pirates laughing. His captain",
+   "expression": "happy/grin",
+   "sfx": []
+  },
+  {
+   "shot": 11,
+   "start_s": 18.83,
+   "dur_s": 0.97,
+   "on_screen": "pirate ship with grappling hook line",
+   "setting": "sea",
+   "light": "day",
+   "props": [
+    "grappling hook",
+    "pirate ship"
+   ],
+   "effects": [],
+   "foreground": "hook rope",
+   "camera": "push-in 130%, pan left, tilt up",
+   "colours": "#161839 #1c3c7c #1a7bea",
+   "narration": "then, a grappling hook",
+   "expression": "-",
+   "sfx": [
+    {
+     "t": 19.34,
+     "kind": "click/tick",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 14,
+   "start_s": 22.73,
+   "dur_s": 0.67,
+   "on_screen": "pirates drinking (bandana, top hat, captain)",
+   "setting": "pirate ship deck",
+   "light": "storm grey",
+   "props": [
+    "mugs",
+    "belaying pins"
+   ],
+   "effects": [],
+   "foreground": "pins rail",
+   "camera": "push-in 37%",
+   "colours": "#302437 #1e1c36 #a3a1b9",
+   "narration": "pirates couldn't",
+   "expression": "happy/grin",
+   "sfx": []
+  },
+  {
+   "shot": 15,
+   "start_s": 23.4,
+   "dur_s": 3.13,
+   "on_screen": "pirate captain (feathered hat) with cannon; parrot; man",
+   "setting": "pirate deck",
+   "light": "storm",
+   "props": [
+    "cannon",
+    "cannonballs"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 225%, pan right, tilt down",
+   "colours": "#3b2b44 #d18445 #c5cee3",
+   "narration": "couldn't be happier. Why waste a cannonball when the storm will do it for free?",
+   "expression": "happy/grin",
+   "sfx": [
+    {
+     "t": 25.61,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": true,
+     "on_cut": true
+    },
+    {
+     "t": 25.85,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 18,
+   "start_s": 29.9,
+   "dur_s": 0.9,
+   "on_screen": "pirates at wheel; cannon",
+   "setting": "pirate deck storm",
+   "light": "storm + lanterns",
+   "props": [
+    "wheel",
+    "chest",
+    "lanterns"
+   ],
+   "effects": [
+    "rain"
+   ],
+   "foreground": "-",
+   "camera": "push-in 37%",
+   "colours": "#314ed1 #d78e76 #44394a",
+   "narration": "is tying themselves to",
+   "expression": "neutral/deadpan",
+   "sfx": []
+  },
+  {
+   "shot": 20,
+   "start_s": 31.4,
+   "dur_s": 0.9,
+   "on_screen": "cook and sailor (yellow raincoat)",
+   "setting": "ship deck storm",
+   "light": "storm blue",
+   "props": [
+    "life ring"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pan right",
+   "colours": "#5e3129 #2f55d9 #e7e2e1",
+   "narration": "bolted down. But",
+   "expression": "neutral/deadpan",
+   "sfx": []
+  },
+  {
+   "shot": 23,
+   "start_s": 36.7,
+   "dur_s": 2.5,
+   "on_screen": "pirate falling overboard",
+   "setting": "pirate ship storm",
+   "light": "dark storm",
+   "props": [
+    "mast",
+    "rigging"
+   ],
+   "effects": [
+    "rain",
+    "green light"
+   ],
+   "foreground": "-",
+   "camera": "push-in 153%, pan left, tilt down",
+   "colours": "#162284 #0d052a #0f062f",
+   "narration": "Then the pirates swing into board. And up ahead,",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 38.94,
+     "kind": "hit/pop",
+     "sounds_like": "a cinematic hit",
+     "sure": true,
+     "on_cut": false
+    }
+   ]
+  }
+ ],
+ "props_seen": [
+  "belaying pins",
+  "cannon",
+  "cannonballs",
+  "chest",
+  "grappling hook",
+  "lanterns",
+  "life ring",
+  "mast",
+  "mugs",
+  "pirate ship",
+  "rigging",
+  "ship",
+  "wheel"
+ ],
+ "effects_seen": [
+  "green light",
+  "rain"
+ ],
+ "camera_moves": [
+  "shot 4: push-in 206%",
+  "shot 11: push-in 130%, pan left, tilt up",
+  "shot 14: push-in 37%",
+  "shot 15: push-in 225%, pan right, tilt down",
+  "shot 18: push-in 37%",
+  "shot 20: pan right",
+  "shot 23: push-in 153%, pan left, tilt down"
+ ],
+ "sounds": [
+  "11@19.34s click/tick (a notification chime)",
+  "15@25.61s hit/pop (a punch impact)",
+  "15@25.85s hit/pop (a notification chime)",
+  "23@38.94s hit/pop (a cinematic hit)"
+ ],
+ "music": {
+  "present_pct": 100.0,
+  "style": [
+   "tense suspense music",
+   "corporate upbeat background music"
+  ],
+  "mood": [
+   "tense music",
+   "dreamy music"
+  ],
+  "plays": [
+   [
+    0.0,
+    64.0
+   ]
+  ],
+  "stops": []
+ }
+}

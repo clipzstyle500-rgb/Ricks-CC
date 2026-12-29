@@ -1,0 +1,37 @@
+{
+ "name": "form",
+ "videos": [
+  "Cashiers"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 16,
+   "start_s": 28.0,
+   "dur_s": 4.6,
+   "on_screen": "clerk woman cheering",
+   "setting": "lottery office close",
+   "light": "cool",
+   "props": [
+    "form",
+    "computer"
+   ],
+   "effects": [],
+   "foreground": "form foreground",
+   "camera": "push-in 49%",
+   "colours": "#47adc6 #cccdcd #5d5048",
+   "narration": "at the counter smiles and says, wow, just wait right here. So,",
+   "expression": "happy/grin",
+   "sfx": [
+    {
+     "t": 30.22,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Cashiers"
+  }
+ ]
+}

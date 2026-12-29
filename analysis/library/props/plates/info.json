@@ -1,0 +1,74 @@
+{
+ "name": "plates",
+ "videos": [
+  "Brain"
+ ],
+ "n_shots": 2,
+ "uses": [
+  {
+   "shot": 3,
+   "start_s": 3.9,
+   "dur_s": 6.8,
+   "on_screen": "sleeper smug, eyes open",
+   "setting": "dark lab room",
+   "light": "bare bulb",
+   "props": [
+    "chair",
+    "plates",
+    "stools"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 68%, tilt down",
+   "colours": "#271f1a #735b4d #e2c2ab",
+   "narration": "You see, first, you put two metal plates on the floor, sit down right above them, and hold a steel ball in each hand. Then, just let",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 4.61,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 4.97,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 6.54,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Brain"
+  },
+  {
+   "shot": 5,
+   "start_s": 11.73,
+   "dur_s": 0.7,
+   "on_screen": "hands, balls slipping",
+   "setting": "top-down macro",
+   "light": "top light",
+   "props": [
+    "steel balls",
+    "plates"
+   ],
+   "effects": [
+    "depth blur"
+   ],
+   "foreground": "hand close to lens",
+   "camera": "near still (slow drift)",
+   "colours": "#10080b #573928 #bc9c77",
+   "narration": "Now, here's the",
+   "expression": "neutral/deadpan",
+   "sfx": [],
+   "video": "Brain"
+  }
+ ]
+}

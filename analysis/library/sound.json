@@ -1,0 +1,3232 @@
+{
+ "Brain": {
+  "title": "Your Brain's Secret Idea Zone",
+  "music": {
+   "present_pct": 100.0,
+   "style": [
+    "tense suspense music",
+    "chillhop"
+   ],
+   "mood": [
+    "tense music",
+    "dreamy music"
+   ],
+   "plays": [
+    [
+     0.0,
+     39.0
+    ]
+   ],
+   "stops": []
+  },
+  "sfx": [
+   {
+    "t": 0.2,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 2.4,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 2.61,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 2.8,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 4.61,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 4.97,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 6.54,
+    "kind": "hit/pop",
+    "sounds_like": "a punch impact",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 16.17,
+    "kind": "hit/pop",
+    "sounds_like": "a guitar note",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 23.79,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": true
+   },
+   {
+    "t": 24.43,
+    "kind": "hit/pop",
+    "sounds_like": "a bubble pop",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 25.69,
+    "kind": "hit/pop",
+    "sounds_like": "a bubble pop",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 27.16,
+    "kind": "low hit/boom",
+    "sounds_like": "a short beep",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 27.33,
+    "kind": "low hit/boom",
+    "sounds_like": "a short beep",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 27.82,
+    "kind": "hit/pop",
+    "sounds_like": "a short beep",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 27.99,
+    "kind": "low hit/boom",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 33.91,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 34.3,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 35.23,
+    "kind": "hit/pop",
+    "sounds_like": "a punch impact",
+    "sure": false,
+    "on_cut": false
+   }
+  ]
+ },
+ "Burglar": {
+  "title": "The Burglar Who Only Moved Furniture",
+  "music": {
+   "present_pct": 94.7,
+   "style": [
+    "tense suspense music",
+    "phonk"
+   ],
+   "mood": [
+    "tense music",
+    "inspiring music"
+   ],
+   "plays": [
+    [
+     0.0,
+     18.0
+    ],
+    [
+     20.0,
+     58.0
+    ]
+   ],
+   "stops": [
+    [
+     18.0,
+     20.0
+    ]
+   ]
+  },
+  "sfx": [
+   {
+    "t": 0.17,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 1.22,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 2.26,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 2.53,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 3.03,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 3.33,
+    "kind": "hit/pop",
+    "sounds_like": "a bubble pop",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 3.82,
+    "kind": "hit/pop",
+    "sounds_like": "a cinematic hit",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 6.33,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 9.4,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 9.91,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 10.45,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 11.14,
+    "kind": "hit/pop",
+    "sounds_like": "a bubble pop",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 14.4,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 17.9,
+    "kind": "hit/pop",
+    "sounds_like": "a bubble pop",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 18.2,
+    "kind": "hit/pop",
+    "sounds_like": "a bubble pop",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 18.43,
+    "kind": "hit/pop",
+    "sounds_like": "a digital glitch",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 20.65,
+    "kind": "hit/pop",
+    "sounds_like": "a fast swoosh transition",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 21.82,
+    "kind": "hit/pop",
+    "sounds_like": "a cinematic hit",
+    "sure": false,
+    "on_cut": true
+   },
+   {
+    "t": 22.87,
+    "kind": "hit/pop",
+    "sounds_like": "a punch impact",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 23.94,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 24.27,
+    "kind": "low hit/boom",
+    "sounds_like": "a bubble pop",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 24.67,
+    "kind": "hit/pop",
+    "sounds_like": "a bubble pop",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 25.26,
+    "kind": "hit/pop",
+    "sounds_like": "a bubble pop",
+    "sure": true,
+    "on_cut": true
+   },
+   {
+    "t": 27.29,
+    "kind": "hit/pop",
+    "sounds_like": "a fast swoosh transition",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 28.37,
+    "kind": "hit/pop",
+    "sounds_like": "a punch impact",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 28.75,
+    "kind": "hit/pop",
+    "sounds_like": "a short beep",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 29.35,
+    "kind": "hit/pop",
+    "sounds_like": "a bubble pop",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 30.47,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 31.85,
+    "kind": "hit/pop",
+    "sounds_like": "a punch impact",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 32.91,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 36.28,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 38.07,
+    "kind": "hit/pop",
+    "sounds_like": "a short beep",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 38.77,
+    "kind": "hit/pop",
+    "sounds_like": "a cartoon boing",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 43.58,
+    "kind": "hit/pop",
+    "sounds_like": "a short beep",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 43.77,
+    "kind": "hit/pop",
+    "sounds_like": "a heartbeat",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 44.03,
+    "kind": "hit/pop",
+    "sounds_like": "a bubble pop",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 44.3,
+    "kind": "hit/pop",
+    "sounds_like": "a bubble pop",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 44.5,
+    "kind": "hit/pop",
+    "sounds_like": "a bubble pop",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 44.72,
+    "kind": "low hit/boom",
+    "sounds_like": "a punch impact",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 47.31,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 47.7,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 48.74,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 53.76,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 55.5,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 55.8,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 56.09,
+    "kind": "hit/pop",
+    "sounds_like": "a bass note",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 56.26,
+    "kind": "low hit/boom",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   }
+  ]
+ },
+ "Cart": {
+  "title": "How One Cart Stopped an Entire Army",
+  "music": {
+   "present_pct": 100.0,
+   "style": [
+    "tense suspense music",
+    "corporate upbeat background music"
+   ],
+   "mood": [
+    "tense music",
+    "dreamy music"
+   ],
+   "plays": [
+    [
+     0.0,
+     66.0
+    ]
+   ],
+   "stops": []
+  },
+  "sfx": [
+   {
+    "t": 0.16,
+    "kind": "click/tick",
+    "sounds_like": "a swipe sound",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 0.46,
+    "kind": "click/tick",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 1.48,
+    "kind": "click/tick",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 2.92,
+    "kind": "click/tick",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 3.63,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 9.15,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 12.26,
+    "kind": "hit/pop",
+    "sounds_like": "a bubble pop",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 14.28,
+    "kind": "hit/pop",
+    "sounds_like": "a cartoon boing",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 14.62,
+    "kind": "hit/pop",
+    "sounds_like": "a bubble pop",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 14.84,
+    "kind": "hit/pop",
+    "sounds_like": "a bass note",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 15.21,
+    "kind": "hit/pop",
+    "sounds_like": "a bass note",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 16.44,
+    "kind": "hit/pop",
+    "sounds_like": "a cinematic hit",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 17.87,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 18.58,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 18.99,
+    "kind": "hit/pop",
+    "sounds_like": "a bubble pop",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 21.07,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 21.27,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 21.6,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 22.45,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 25.16,
+    "kind": "hit/pop",
+    "sounds_like": "a whoosh sound effect",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 25.34,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 25.72,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 30.58,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 37.91,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": true
+   },
+   {
+    "t": 38.53,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 40.08,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 41.76,
+    "kind": "hit/pop",
+    "sounds_like": "a bass note",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 43.28,
+    "kind": "hit/pop",
+    "sounds_like": "a clock ticking",
+    "sure": true,
+    "on_cut": true
+   },
+   {
+    "t": 43.78,
+    "kind": "hit/pop",
+    "sounds_like": "a bubble pop",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 44.31,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 44.84,
+    "kind": "hit/pop",
+    "sounds_like": "a fast swoosh transition",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 45.11,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": true,
+    "on_cut": true
+   },
+   {
+    "t": 45.37,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 45.63,
+    "kind": "hit/pop",
+    "sounds_like": "a bass note",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 45.89,
+    "kind": "hit/pop",
+    "sounds_like": "a bass note",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 46.16,
+    "kind": "hit/pop",
+    "sounds_like": "a cinematic hit",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 46.43,
+    "kind": "hit/pop",
+    "sounds_like": "a punch impact",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 46.69,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 46.96,
+    "kind": "hit/pop",
+    "sounds_like": "a punch impact",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 47.22,
+    "kind": "hit/pop",
+    "sounds_like": "a punch impact",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 47.57,
+    "kind": "hit/pop",
+    "sounds_like": "a punch impact",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 48.69,
+    "kind": "hit/pop",
+    "sounds_like": "a punch impact",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 49.78,
+    "kind": "hit/pop",
+    "sounds_like": "a record scratch",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 51.33,
+    "kind": "hit/pop",
+    "sounds_like": "a cinematic hit",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 52.81,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 54.39,
+    "kind": "hit/pop",
+    "sounds_like": "a bubble pop",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 55.98,
+    "kind": "hit/pop",
+    "sounds_like": "a punch impact",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 56.57,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 59.16,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 59.98,
+    "kind": "hit/pop",
+    "sounds_like": "a cinematic hit",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 60.79,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 61.0,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 64.52,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": false,
+    "on_cut": false
+   }
+  ]
+ },
+ "Cashiers": {
+  "title": "Why Cashiers Keep Winning The Lottery",
+  "music": {
+   "present_pct": 96.4,
+   "style": [
+    "tense suspense music",
+    "phonk"
+   ],
+   "mood": [
+    "tense music",
+    "aggressive music"
+   ],
+   "plays": [
+    [
+     0.0,
+     57.0
+    ]
+   ],
+   "stops": []
+  },
+  "sfx": [
+   {
+    "t": 1.21,
+    "kind": "click/tick",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 2.86,
+    "kind": "hit/pop",
+    "sounds_like": "a bubble pop",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 6.14,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 10.24,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 10.48,
+    "kind": "whoosh/riser",
+    "sounds_like": "a video game coin sound",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 14.05,
+    "kind": "click/tick",
+    "sounds_like": "a punch impact",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 19.36,
+    "kind": "hit/pop",
+    "sounds_like": "a punch impact",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 19.51,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 20.22,
+    "kind": "hit/pop",
+    "sounds_like": "a bubble pop",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 20.58,
+    "kind": "hit/pop",
+    "sounds_like": "a punch impact",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 21.01,
+    "kind": "hit/pop",
+    "sounds_like": "silence",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 22.99,
+    "kind": "hit/pop",
+    "sounds_like": "a cartoon boing",
+    "sure": false,
+    "on_cut": true
+   },
+   {
+    "t": 25.07,
+    "kind": "hit/pop",
+    "sounds_like": "a fast swoosh transition",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 25.39,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 26.59,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 27.81,
+    "kind": "hit/pop",
+    "sounds_like": "a short beep",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 30.22,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 32.62,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 34.81,
+    "kind": "click/tick",
+    "sounds_like": "a punch impact",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 38.69,
+    "kind": "hit/pop",
+    "sounds_like": "a short beep",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 44.27,
+    "kind": "hit/pop",
+    "sounds_like": "a punch impact",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 47.09,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 49.43,
+    "kind": "hit/pop",
+    "sounds_like": "a bubble pop",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 53.96,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 54.35,
+    "kind": "click/tick",
+    "sounds_like": "a punch impact",
+    "sure": false,
+    "on_cut": false
+   }
+  ]
+ },
+ "Grave Bell": {
+  "title": "What the Grave Bell Really Meant",
+  "music": {
+   "present_pct": 100.0,
+   "style": [
+    "tense suspense music",
+    "a cinematic orchestral score"
+   ],
+   "mood": [
+    "tense music",
+    "dreamy music"
+   ],
+   "plays": [
+    [
+     0.0,
+     59.0
+    ]
+   ],
+   "stops": []
+  },
+  "sfx": [
+   {
+    "t": 0.86,
+    "kind": "hit/pop",
+    "sounds_like": "a kick drum",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 2.77,
+    "kind": "click/tick",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 10.74,
+    "kind": "click/tick",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 11.55,
+    "kind": "click/tick",
+    "sounds_like": "a sparkle chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 11.84,
+    "kind": "click/tick",
+    "sounds_like": "a sparkle chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 20.27,
+    "kind": "hit/pop",
+    "sounds_like": "a short beep",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 20.94,
+    "kind": "hit/pop",
+    "sounds_like": "a bubble pop",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 21.26,
+    "kind": "hit/pop",
+    "sounds_like": "a bass note",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 21.54,
+    "kind": "hit/pop",
+    "sounds_like": "a bass note",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 32.12,
+    "kind": "hit/pop",
+    "sounds_like": "a ding bell",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 38.52,
+    "kind": "click/tick",
+    "sounds_like": "a video game coin sound",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 38.8,
+    "kind": "click/tick",
+    "sounds_like": "a video game coin sound",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 49.28,
+    "kind": "click/tick",
+    "sounds_like": "a ding bell",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 49.7,
+    "kind": "click/tick",
+    "sounds_like": "a sparkle chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 57.72,
+    "kind": "hit/pop",
+    "sounds_like": "a short beep",
+    "sure": true,
+    "on_cut": false
+   }
+  ]
+ },
+ "Instinct": {
+  "title": "The Instinct That Makes You Crash",
+  "music": {
+   "present_pct": 93.1,
+   "style": [
+    "phonk",
+    "chillhop"
+   ],
+   "mood": [
+    "tense music",
+    "dreamy music"
+   ],
+   "plays": [
+    [
+     0.0,
+     16.0
+    ],
+    [
+     17.0,
+     31.0
+    ],
+    [
+     32.0,
+     59.0
+    ]
+   ],
+   "stops": [
+    [
+     16.0,
+     17.0
+    ],
+    [
+     31.0,
+     32.0
+    ]
+   ]
+  },
+  "sfx": [
+   {
+    "t": 0.44,
+    "kind": "hit/pop",
+    "sounds_like": "a kick drum",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 0.85,
+    "kind": "hit/pop",
+    "sounds_like": "a punch impact",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 1.34,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 3.19,
+    "kind": "hit/pop",
+    "sounds_like": "a punch impact",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 3.74,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 10.53,
+    "kind": "hit/pop",
+    "sounds_like": "a cartoon boing",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 10.93,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 11.41,
+    "kind": "hit/pop",
+    "sounds_like": "a bubble pop",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 12.6,
+    "kind": "hit/pop",
+    "sounds_like": "a punch impact",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 13.1,
+    "kind": "hit/pop",
+    "sounds_like": "a punch impact",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 13.47,
+    "kind": "hit/pop",
+    "sounds_like": "a punch impact",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 13.67,
+    "kind": "hit/pop",
+    "sounds_like": "a cartoon boing",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 13.84,
+    "kind": "hit/pop",
+    "sounds_like": "a cartoon boing",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 15.3,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 17.06,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 18.2,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 19.07,
+    "kind": "hit/pop",
+    "sounds_like": "a punch impact",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 19.4,
+    "kind": "hit/pop",
+    "sounds_like": "a punch impact",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 19.71,
+    "kind": "hit/pop",
+    "sounds_like": "a kick drum",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 20.44,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 20.77,
+    "kind": "hit/pop",
+    "sounds_like": "a punch impact",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 21.07,
+    "kind": "hit/pop",
+    "sounds_like": "a punch impact",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 21.24,
+    "kind": "hit/pop",
+    "sounds_like": "a finger tap on a desk",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 21.4,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 24.76,
+    "kind": "hit/pop",
+    "sounds_like": "a short beep",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 27.52,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 27.84,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 28.87,
+    "kind": "hit/pop",
+    "sounds_like": "a punch impact",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 29.27,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 29.65,
+    "kind": "hit/pop",
+    "sounds_like": "a bass note",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 30.4,
+    "kind": "hit/pop",
+    "sounds_like": "a punch impact",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 30.93,
+    "kind": "hit/pop",
+    "sounds_like": "a punch impact",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 31.8,
+    "kind": "hit/pop",
+    "sounds_like": "a punch impact",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 32.37,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 32.55,
+    "kind": "hit/pop",
+    "sounds_like": "a punch impact",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 34.65,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 35.27,
+    "kind": "hit/pop",
+    "sounds_like": "a kick drum",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 36.77,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 36.94,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 40.94,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 41.18,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 41.5,
+    "kind": "hit/pop",
+    "sounds_like": "a punch impact",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 41.95,
+    "kind": "hit/pop",
+    "sounds_like": "a punch impact",
+    "sure": false,
+    "on_cut": true
+   },
+   {
+    "t": 45.91,
+    "kind": "whoosh/riser",
+    "sounds_like": "a video game coin sound",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 50.1,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 50.44,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 50.9,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 51.17,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 52.49,
+    "kind": "click/tick",
+    "sounds_like": "a punch impact",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 52.95,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 54.1,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 54.31,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 56.31,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 57.35,
+    "kind": "hit/pop",
+    "sounds_like": "a punch impact",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 58.1,
+    "kind": "hit/pop",
+    "sounds_like": "a punch impact",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 58.63,
+    "kind": "hit/pop",
+    "sounds_like": "a punch impact",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 59.09,
+    "kind": "hit/pop",
+    "sounds_like": "a bubble pop",
+    "sure": false,
+    "on_cut": false
+   }
+  ]
+ },
+ "Job Japan": {
+  "title": "The Job Nobody Wants in Japan",
+  "music": {
+   "present_pct": 100.0,
+   "style": [
+    "tense suspense music",
+    "corporate upbeat background music"
+   ],
+   "mood": [
+    "tense music",
+    "dreamy music"
+   ],
+   "plays": [
+    [
+     0.0,
+     60.0
+    ]
+   ],
+   "stops": []
+  },
+  "sfx": [
+   {
+    "t": 1.29,
+    "kind": "hit/pop",
+    "sounds_like": "a punch impact",
+    "sure": true,
+    "on_cut": true
+   },
+   {
+    "t": 1.71,
+    "kind": "hit/pop",
+    "sounds_like": "a short beep",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 4.74,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": false,
+    "on_cut": true
+   },
+   {
+    "t": 5.85,
+    "kind": "hit/pop",
+    "sounds_like": "a record scratch",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 8.82,
+    "kind": "hit/pop",
+    "sounds_like": "a punch impact",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 11.63,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 12.8,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 13.93,
+    "kind": "hit/pop",
+    "sounds_like": "a short beep",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 15.08,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 16.23,
+    "kind": "hit/pop",
+    "sounds_like": "a short beep",
+    "sure": true,
+    "on_cut": true
+   },
+   {
+    "t": 16.47,
+    "kind": "low hit/boom",
+    "sounds_like": "a deep bass boom impact",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 17.4,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": true
+   },
+   {
+    "t": 18.19,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 23.16,
+    "kind": "hit/pop",
+    "sounds_like": "a short beep",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 26.62,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 29.7,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 29.96,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 32.39,
+    "kind": "hit/pop",
+    "sounds_like": "a ding bell",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 35.68,
+    "kind": "hit/pop",
+    "sounds_like": "a punch impact",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 36.44,
+    "kind": "hit/pop",
+    "sounds_like": "a whoosh sound effect",
+    "sure": false,
+    "on_cut": true
+   },
+   {
+    "t": 37.05,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 37.2,
+    "kind": "hit/pop",
+    "sounds_like": "a cinematic hit",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 39.32,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 39.92,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 40.46,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 40.75,
+    "kind": "hit/pop",
+    "sounds_like": "a punch impact",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 41.62,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 47.71,
+    "kind": "hit/pop",
+    "sounds_like": "a punch impact",
+    "sure": true,
+    "on_cut": true
+   },
+   {
+    "t": 49.17,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 49.41,
+    "kind": "hit/pop",
+    "sounds_like": "a bubble pop",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 49.66,
+    "kind": "hit/pop",
+    "sounds_like": "a bass note",
+    "sure": false,
+    "on_cut": true
+   },
+   {
+    "t": 49.88,
+    "kind": "hit/pop",
+    "sounds_like": "a sparkle chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 50.85,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 52.07,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 52.39,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 53.17,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 54.24,
+    "kind": "hit/pop",
+    "sounds_like": "silence",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 56.35,
+    "kind": "hit/pop",
+    "sounds_like": "a punch impact",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 57.06,
+    "kind": "hit/pop",
+    "sounds_like": "a bubble pop",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 57.72,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 58.04,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 59.9,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   }
+  ]
+ },
+ "Pink Prison": {
+  "title": "The Pink Prison Cell Experiment",
+  "music": {
+   "present_pct": 100.0,
+   "style": [
+    "tense suspense music",
+    "corporate upbeat background music"
+   ],
+   "mood": [
+    "tense music",
+    "dreamy music"
+   ],
+   "plays": [
+    [
+     0.0,
+     65.0
+    ]
+   ],
+   "stops": []
+  },
+  "sfx": [
+   {
+    "t": 0.31,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 0.46,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 4.02,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 7.65,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 8.62,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 9.61,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 9.78,
+    "kind": "whoosh/riser",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 11.78,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 12.4,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 13.06,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 14.21,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 18.04,
+    "kind": "click/tick",
+    "sounds_like": "a video game coin sound",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 22.06,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 22.27,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 22.47,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 23.01,
+    "kind": "hit/pop",
+    "sounds_like": "a digital glitch",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 25.44,
+    "kind": "low hit/boom",
+    "sounds_like": "a punch impact",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 25.59,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 26.45,
+    "kind": "low hit/boom",
+    "sounds_like": "a punch impact",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 27.3,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 27.88,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 28.07,
+    "kind": "whoosh/riser",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 32.47,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 33.01,
+    "kind": "hit/pop",
+    "sounds_like": "a sparkle chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 33.56,
+    "kind": "click/tick",
+    "sounds_like": "a video game coin sound",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 33.8,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 34.84,
+    "kind": "hit/pop",
+    "sounds_like": "a punch impact",
+    "sure": false,
+    "on_cut": true
+   },
+   {
+    "t": 35.33,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 35.6,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 38.73,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": true
+   },
+   {
+    "t": 39.3,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 40.12,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 43.84,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 45.2,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 46.14,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 48.64,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 49.96,
+    "kind": "click/tick",
+    "sounds_like": "a video game coin sound",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 50.2,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 50.59,
+    "kind": "hit/pop",
+    "sounds_like": "a punch impact",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 51.08,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 51.31,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 51.51,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": true
+   },
+   {
+    "t": 51.84,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 52.22,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 56.15,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 60.38,
+    "kind": "hit/pop",
+    "sounds_like": "a sparkle chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 61.2,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 64.33,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 64.62,
+    "kind": "hit/pop",
+    "sounds_like": "a punch impact",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 64.82,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   }
+  ]
+ },
+ "Railroads": {
+  "title": "Why Perfect Railroads Don't Work",
+  "music": {
+   "present_pct": 100.0,
+   "style": [
+    "tense suspense music",
+    "corporate upbeat background music"
+   ],
+   "mood": [
+    "tense music",
+    "dreamy music"
+   ],
+   "plays": [
+    [
+     0.0,
+     65.0
+    ]
+   ],
+   "stops": []
+  },
+  "sfx": [
+   {
+    "t": 0.31,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 0.83,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 1.02,
+    "kind": "whoosh/riser",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 23.65,
+    "kind": "hit/pop",
+    "sounds_like": "a sparkle chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 23.86,
+    "kind": "hit/pop",
+    "sounds_like": "a sparkle chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 28.57,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 29.29,
+    "kind": "hit/pop",
+    "sounds_like": "a bass note",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 29.59,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 30.92,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 33.65,
+    "kind": "hit/pop",
+    "sounds_like": "a bubble pop",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 46.63,
+    "kind": "hit/pop",
+    "sounds_like": "a sparkle chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 50.95,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 51.23,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 52.22,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 52.47,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 61.8,
+    "kind": "hit/pop",
+    "sounds_like": "a punch impact",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 63.59,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 64.38,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 64.59,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": true,
+    "on_cut": false
+   }
+  ]
+ },
+ "Roller Coasters": {
+  "title": "This Shape Saved Roller Coasters",
+  "music": {
+   "present_pct": 100.0,
+   "style": [
+    "tense suspense music",
+    "corporate upbeat background music"
+   ],
+   "mood": [
+    "tense music",
+    "dreamy music"
+   ],
+   "plays": [
+    [
+     0.0,
+     63.0
+    ]
+   ],
+   "stops": []
+  },
+  "sfx": [
+   {
+    "t": 0.58,
+    "kind": "hit/pop",
+    "sounds_like": "a cash register ka-ching",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 0.91,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 2.06,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 6.75,
+    "kind": "click/tick",
+    "sounds_like": "applause",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 8.76,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 12.03,
+    "kind": "click/tick",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 12.48,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 13.15,
+    "kind": "click/tick",
+    "sounds_like": "a punch impact",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 15.97,
+    "kind": "click/tick",
+    "sounds_like": "a record scratch",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 16.44,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 16.66,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 16.95,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 17.48,
+    "kind": "hit/pop",
+    "sounds_like": "a phone vibrating",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 23.08,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 23.81,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 24.01,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 24.24,
+    "kind": "click/tick",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 24.4,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 27.27,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 32.52,
+    "kind": "hit/pop",
+    "sounds_like": "a bass note",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 32.71,
+    "kind": "hit/pop",
+    "sounds_like": "a phone vibrating",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 34.84,
+    "kind": "hit/pop",
+    "sounds_like": "a sparkle chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 37.99,
+    "kind": "whoosh/riser",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 40.24,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 43.91,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 45.53,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 50.53,
+    "kind": "hit/pop",
+    "sounds_like": "a punch impact",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 51.34,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 56.8,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 57.18,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 58.12,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 59.55,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 59.99,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 61.24,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 61.44,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 62.03,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 62.23,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": true,
+    "on_cut": false
+   }
+  ]
+ },
+ "Second Draw": {
+  "title": "Why the Second Draw Always Wins",
+  "music": {
+   "present_pct": 100.0,
+   "style": [
+    "tense suspense music",
+    "corporate upbeat background music"
+   ],
+   "mood": [
+    "tense music",
+    "dreamy music"
+   ],
+   "plays": [
+    [
+     0.0,
+     56.0
+    ]
+   ],
+   "stops": []
+  },
+  "sfx": [
+   {
+    "t": 0.7,
+    "kind": "hit/pop",
+    "sounds_like": "a punch impact",
+    "sure": false,
+    "on_cut": true
+   },
+   {
+    "t": 0.96,
+    "kind": "whoosh/riser",
+    "sounds_like": "a punch impact",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 16.86,
+    "kind": "hit/pop",
+    "sounds_like": "a punch impact",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 17.39,
+    "kind": "hit/pop",
+    "sounds_like": "a punch impact",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 20.38,
+    "kind": "hit/pop",
+    "sounds_like": "a short beep",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 22.94,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 25.62,
+    "kind": "hit/pop",
+    "sounds_like": "a punch impact",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 26.65,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 26.87,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 27.31,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 29.01,
+    "kind": "click/tick",
+    "sounds_like": "a punch impact",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 29.57,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 30.13,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 39.74,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 40.86,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 41.95,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 43.1,
+    "kind": "hit/pop",
+    "sounds_like": "a bass note",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 49.75,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": true
+   },
+   {
+    "t": 53.19,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 55.07,
+    "kind": "hit/pop",
+    "sounds_like": "a punch impact",
+    "sure": false,
+    "on_cut": true
+   }
+  ]
+ },
+ "Storm Oil": {
+  "title": "Why Sailors Carried Storm Oil",
+  "music": {
+   "present_pct": 100.0,
+   "style": [
+    "tense suspense music",
+    "corporate upbeat background music"
+   ],
+   "mood": [
+    "tense music",
+    "dreamy music"
+   ],
+   "plays": [
+    [
+     0.0,
+     64.0
+    ]
+   ],
+   "stops": []
+  },
+  "sfx": [
+   {
+    "t": 0.19,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 1.49,
+    "kind": "hit/pop",
+    "sounds_like": "a heartbeat",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 6.22,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 7.56,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 9.08,
+    "kind": "hit/pop",
+    "sounds_like": "a digital glitch",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 9.81,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 10.52,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 12.07,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 12.3,
+    "kind": "hit/pop",
+    "sounds_like": "a short beep",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 19.34,
+    "kind": "click/tick",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 21.02,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 25.61,
+    "kind": "hit/pop",
+    "sounds_like": "a punch impact",
+    "sure": true,
+    "on_cut": true
+   },
+   {
+    "t": 25.85,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 38.94,
+    "kind": "hit/pop",
+    "sounds_like": "a cinematic hit",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 43.02,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 43.37,
+    "kind": "hit/pop",
+    "sounds_like": "a musical note from background music",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 45.35,
+    "kind": "hit/pop",
+    "sounds_like": "a bubble pop",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 51.11,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 57.52,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 62.61,
+    "kind": "hit/pop",
+    "sounds_like": "a sparkle chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 63.2,
+    "kind": "hit/pop",
+    "sounds_like": "a video game coin sound",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 63.51,
+    "kind": "whoosh/riser",
+    "sounds_like": "a video game coin sound",
+    "sure": false,
+    "on_cut": false
+   }
+  ]
+ },
+ "Window": {
+  "title": "The Window That Breaks Japan's Gambling Law",
+  "music": {
+   "present_pct": 100.0,
+   "style": [
+    "tense suspense music",
+    "corporate upbeat background music"
+   ],
+   "mood": [
+    "dreamy music",
+    "tense music"
+   ],
+   "plays": [
+    [
+     0.0,
+     45.0
+    ]
+   ],
+   "stops": []
+  },
+  "sfx": [
+   {
+    "t": 0.29,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 0.72,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 2.44,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 6.5,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 15.06,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 16.94,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 19.82,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 20.39,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   },
+   {
+    "t": 21.5,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": false,
+    "on_cut": false
+   },
+   {
+    "t": 23.9,
+    "kind": "hit/pop",
+    "sounds_like": "a notification chime",
+    "sure": true,
+    "on_cut": false
+   }
+  ]
+ }
+}

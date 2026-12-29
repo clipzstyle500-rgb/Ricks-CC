@@ -1,0 +1,38 @@
+{
+ "name": "card reader screen $1,000,000",
+ "videos": [
+  "Cashiers"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 3,
+   "start_s": 2.4,
+   "dur_s": 1.7,
+   "on_screen": "Kyle shocked, sweat drop",
+   "setting": "counter",
+   "light": "warm",
+   "props": [
+    "card reader screen $1,000,000"
+   ],
+   "effects": [
+    "sweat drop"
+   ],
+   "foreground": "reader close",
+   "camera": "pull-out 64%, pan right, tilt down",
+   "colours": "#71725c #ded2d0 #f0e9e8",
+   "narration": "won a million dollars, and said,",
+   "expression": "shocked/worried",
+   "sfx": [
+    {
+     "t": 2.86,
+     "kind": "hit/pop",
+     "sounds_like": "a bubble pop",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Cashiers"
+  }
+ ]
+}

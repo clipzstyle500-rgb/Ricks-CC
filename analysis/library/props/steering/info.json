@@ -1,0 +1,55 @@
+{
+ "name": "steering",
+ "videos": [
+  "Instinct"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 31,
+   "start_s": 54.8,
+   "dur_s": 3.83,
+   "on_screen": "-",
+   "setting": "driver POV",
+   "light": "night rain",
+   "props": [
+    "dashboard",
+    "steering",
+    "arrow sign"
+   ],
+   "effects": [
+    "rain",
+    "glow"
+   ],
+   "foreground": "dashboard",
+   "camera": "push-in 56%, pan left",
+   "colours": "#1d1b1d #474549 #b0916e",
+   "narration": "while they stare, their hands slowly turn the wheel toward it. Even when it's just a",
+   "expression": "-",
+   "sfx": [
+    {
+     "t": 56.31,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 57.35,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 58.1,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Instinct"
+  }
+ ]
+}

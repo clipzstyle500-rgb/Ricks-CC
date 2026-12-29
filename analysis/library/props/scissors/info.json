@@ -1,0 +1,29 @@
+{
+ "name": "scissors",
+ "videos": [
+  "Job Japan"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 5,
+   "start_s": 3.03,
+   "dur_s": 1.6,
+   "on_screen": "boss (grey hair) grinning, holds cut tag",
+   "setting": "boss office",
+   "light": "warm",
+   "props": [
+    "scissors",
+    "STORAGE tag"
+   ],
+   "effects": [],
+   "foreground": "button foreground",
+   "camera": "push-in 37%",
+   "colours": "#793a21 #332c34 #e0c4ac",
+   "narration": "found something way worse. Imagine",
+   "expression": "happy/grin",
+   "sfx": [],
+   "video": "Job Japan"
+  }
+ ]
+}

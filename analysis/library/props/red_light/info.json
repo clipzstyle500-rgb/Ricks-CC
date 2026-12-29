@@ -1,0 +1,37 @@
+{
+ "name": "red light",
+ "videos": [
+  "Job Japan"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 32,
+   "start_s": 50.4,
+   "dur_s": 1.13,
+   "on_screen": "-",
+   "setting": "wall close",
+   "light": "blue + warm",
+   "props": [
+    "FIRE pull-down alarm locked with LABOR LAW padlock",
+    "red light"
+   ],
+   "effects": [],
+   "foreground": "bench foreground",
+   "camera": "push-in 245%, pan left, tilt up",
+   "colours": "#897aad #867ab2 #24286d",
+   "narration": "law makes it almost impossible",
+   "expression": "-",
+   "sfx": [
+    {
+     "t": 50.85,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Job Japan"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "name": "bell on wall with rope",
+ "videos": [
+  "Grave Bell"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 17,
+   "start_s": 36.5,
+   "dur_s": 0.83,
+   "on_screen": "-",
+   "setting": "wall close",
+   "light": "lavender",
+   "props": [
+    "bell on wall with rope",
+    "calendar pages"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 78%",
+   "colours": "#6e73cf #311e40 #4b4fb6",
+   "narration": "practiced? Well,",
+   "expression": "-",
+   "sfx": [],
+   "video": "Grave Bell"
+  }
+ ]
+}

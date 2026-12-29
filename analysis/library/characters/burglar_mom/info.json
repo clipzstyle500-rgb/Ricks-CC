@@ -1,0 +1,271 @@
+{
+ "id": "burglar_mom",
+ "video": "Burglar",
+ "role": "homeowner woman",
+ "hair": "ginger, top bun",
+ "head": "standard",
+ "eyes": "happy arcs",
+ "brows": "thin",
+ "mouth": "smile",
+ "extras": "broom; sleep mask in bed",
+ "dress": "pink long top",
+ "colours": [
+  "#e98aa8 pink",
+  "#d47a40 ginger hair"
+ ],
+ "body": "standard",
+ "expr": [
+  "happy",
+  "calm",
+  "eyes closed"
+ ],
+ "actions": [
+  "holds broom",
+  "sleeps under quilt"
+ ],
+ "fx": [
+  "night blue tint"
+ ],
+ "video_title": "The Burglar Who Only Moved Furniture",
+ "head_shared": "white ball head, wider than tall (about 1.1:1), thick dark outline (~3.5% of head width), soft lilac shade on the side away from the light, no nose, no ears",
+ "eyes_shared": "two small solid black ovals, set at mid-head, close together; half-lid (flat top line) for deadpan/smug; big white circles with a black dot for shock; upturned arcs for happy; flat lines for closed",
+ "mouth_shared": "small short line by default; smirk = one-side curve; grin = wide white teeth grid with black lines; shock = small black O; anger = teeth grid with brows down",
+ "body_shared": "soft bean/pill torso (narrow at shoulders, wider at hip), clothes painted on the torso, thin black stick arms with an elbow bend, black ball hands, thin black legs, small black oval shoes",
+ "n_shots": 4,
+ "screen_time_s": 10.5,
+ "shots": [
+  {
+   "shot": 10,
+   "start_s": 23.4,
+   "dur_s": 2.3,
+   "on_screen": "woman (pink) with broom; man",
+   "setting": "living room",
+   "light": "warm evening",
+   "props": [
+    "broom",
+    "sofa",
+    "floor lamp",
+    "chair"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "near still (slow drift)",
+   "colours": "#e0af8b #232659 #626dbd",
+   "narration": "start locking every door and window at night, but",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 23.94,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 24.27,
+     "kind": "low hit/boom",
+     "sounds_like": "a bubble pop",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 24.67,
+     "kind": "hit/pop",
+     "sounds_like": "a bubble pop",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 25.26,
+     "kind": "hit/pop",
+     "sounds_like": "a bubble pop",
+     "sure": true,
+     "on_cut": true
+    }
+   ]
+  },
+  {
+   "shot": 11,
+   "start_s": 25.7,
+   "dur_s": 4.03,
+   "on_screen": "man and woman in bed",
+   "setting": "bedroom top-down (bed)",
+   "light": "night blue + stripes",
+   "props": [
+    "bed",
+    "nightstand",
+    "alarm clock"
+   ],
+   "effects": [
+    "window-blind light stripes"
+   ],
+   "foreground": "-",
+   "camera": "push-in 16%, pan right, tilt down",
+   "colours": "#e2d1d2 #444e9b #cf934a",
+   "narration": "every morning, everything has still crept a little further, until the bed is pressed up against",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 27.29,
+     "kind": "hit/pop",
+     "sounds_like": "a fast swoosh transition",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 28.37,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 28.75,
+     "kind": "hit/pop",
+     "sounds_like": "a short beep",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 29.35,
+     "kind": "hit/pop",
+     "sounds_like": "a bubble pop",
+     "sure": true,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 12,
+   "start_s": 29.73,
+   "dur_s": 1.0,
+   "on_screen": "man worried, woman smiling in bed",
+   "setting": "bedroom top-down close",
+   "light": "night",
+   "props": [
+    "headboard",
+    "pillows"
+   ],
+   "effects": [
+    "sweat drop",
+    "blind stripes"
+   ],
+   "foreground": "-",
+   "camera": "push-in 27%, pan right",
+   "colours": "#e3cccd #e3cccd #233175",
+   "narration": "against the wall. At this",
+   "expression": "happy/grin",
+   "sfx": [
+    {
+     "t": 30.47,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 13,
+   "start_s": 30.73,
+   "dur_s": 3.17,
+   "on_screen": "woman under quilt in bed",
+   "setting": "bedroom night",
+   "light": "dark blue night",
+   "props": [
+    "bunny alarm clock (3:00)",
+    "nightstand"
+   ],
+   "effects": [
+    "clock glow",
+    "sparkles"
+   ],
+   "foreground": "-",
+   "camera": "pull-out 30%, pan right, tilt up",
+   "colours": "#1939d1 #252e71 #294084",
+   "narration": "this point, their daughter swears she hears something sliding across the floor",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 31.85,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 32.91,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    }
+   ]
+  }
+ ],
+ "props_seen": [
+  "alarm clock",
+  "bed",
+  "broom",
+  "bunny alarm clock (3:00)",
+  "chair",
+  "floor lamp",
+  "headboard",
+  "nightstand",
+  "pillows",
+  "sofa"
+ ],
+ "effects_seen": [
+  "blind stripes",
+  "clock glow",
+  "sparkles",
+  "sweat drop",
+  "window-blind light stripes"
+ ],
+ "camera_moves": [
+  "shot 10: near still (slow drift)",
+  "shot 11: push-in 16%, pan right, tilt down",
+  "shot 12: push-in 27%, pan right",
+  "shot 13: pull-out 30%, pan right, tilt up"
+ ],
+ "sounds": [
+  "10@23.94s hit/pop (a video game coin sound)",
+  "10@24.27s low hit/boom (a bubble pop)",
+  "10@24.67s hit/pop (a bubble pop)",
+  "10@25.26s hit/pop (a bubble pop)",
+  "11@27.29s hit/pop (a fast swoosh transition)",
+  "11@28.37s hit/pop (a punch impact)",
+  "11@28.75s hit/pop (a short beep)",
+  "11@29.35s hit/pop (a bubble pop)",
+  "12@30.47s hit/pop (a notification chime)",
+  "13@31.85s hit/pop (a punch impact)",
+  "13@32.91s hit/pop (a notification chime)"
+ ],
+ "music": {
+  "present_pct": 94.7,
+  "style": [
+   "tense suspense music",
+   "phonk"
+  ],
+  "mood": [
+   "tense music",
+   "inspiring music"
+  ],
+  "plays": [
+   [
+    0.0,
+    18.0
+   ],
+   [
+    20.0,
+    58.0
+   ]
+  ],
+  "stops": [
+   [
+    18.0,
+    20.0
+   ]
+  ]
+ }
+}

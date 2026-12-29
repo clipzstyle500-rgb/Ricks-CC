@@ -1,0 +1,136 @@
+{
+ "name": "cart",
+ "videos": [
+  "Cart"
+ ],
+ "n_shots": 4,
+ "uses": [
+  {
+   "shot": 12,
+   "start_s": 20.83,
+   "dur_s": 1.37,
+   "on_screen": "soldier pulling strings",
+   "setting": "courtyard gate",
+   "light": "day",
+   "props": [
+    "cart",
+    "rope"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 52%, pan left, tilt up",
+   "colours": "#393932 #95764d #f2edec",
+   "narration": "twists all the strings into one",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 21.07,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 21.27,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 21.6,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Cart"
+  },
+  {
+   "shot": 17,
+   "start_s": 26.83,
+   "dur_s": 2.17,
+   "on_screen": "soldiers small",
+   "setting": "fort gate wide",
+   "light": "dusk",
+   "props": [
+    "cart"
+   ],
+   "effects": [],
+   "foreground": "grass foreground",
+   "camera": "push-in 29%",
+   "colours": "#32412f #7b7280 #b4a4b1",
+   "narration": "hard the whole fort hears it. That night,",
+   "expression": "",
+   "sfx": [],
+   "video": "Cart"
+  },
+  {
+   "shot": 19,
+   "start_s": 30.23,
+   "dur_s": 3.87,
+   "on_screen": "soldier lying on cart",
+   "setting": "fort night rain",
+   "light": "night + lantern",
+   "props": [
+    "cart",
+    "lantern"
+   ],
+   "effects": [
+    "rain",
+    "lantern glow"
+   ],
+   "foreground": "cart wheel",
+   "camera": "pull-out 11%, pan right",
+   "colours": "#241f32 #282334 #d7c0aa",
+   "narration": "so he throws his coat over the cart and lies on top of it like a human umbrella.",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 30.58,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Cart"
+  },
+  {
+   "shot": 27,
+   "start_s": 48.33,
+   "dur_s": 2.47,
+   "on_screen": "officer and soldier with cart and fuse",
+   "setting": "rampart",
+   "light": "day",
+   "props": [
+    "cart",
+    "fuse rope"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 10%",
+   "colours": "#4883da #d1b38d #5c5344",
+   "narration": "That's when he rips off the coat and lights rope. The spark",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 48.69,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 49.78,
+     "kind": "hit/pop",
+     "sounds_like": "a record scratch",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Cart"
+  }
+ ]
+}

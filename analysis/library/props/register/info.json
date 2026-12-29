@@ -1,0 +1,49 @@
+{
+ "name": "register",
+ "videos": [
+  "Cashiers"
+ ],
+ "n_shots": 2,
+ "uses": [
+  {
+   "shot": 25,
+   "start_s": 55.8,
+   "dur_s": 1.3,
+   "on_screen": "trainee clerk (red polo); customer back",
+   "setting": "lottery shop counter",
+   "light": "warm",
+   "props": [
+    "register",
+    "scanner"
+   ],
+   "effects": [],
+   "foreground": "customer hat foreground",
+   "camera": "pull-out 7%",
+   "colours": "#9c7a2e #dcba8d #d8b68f",
+   "narration": "pretending to be regular customers.",
+   "expression": "happy/grin",
+   "sfx": [],
+   "video": "Cashiers"
+  },
+  {
+   "shot": 26,
+   "start_s": 57.1,
+   "dur_s": 0.63,
+   "on_screen": "trainee smug",
+   "setting": "counter",
+   "light": "warm",
+   "props": [
+    "register",
+    "card reader"
+   ],
+   "effects": [],
+   "foreground": "customer foreground",
+   "camera": "pull-out 7%",
+   "colours": "#482d14 #5e401e #432e17",
+   "narration": "customers.",
+   "expression": "smug/side-eye",
+   "sfx": [],
+   "video": "Cashiers"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "name": "bell rope",
+ "videos": [
+  "Grave Bell"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 2,
+   "start_s": 0.6,
+   "dur_s": 1.7,
+   "on_screen": "dead man in coffin, sly grin",
+   "setting": "coffin close",
+   "light": "warm",
+   "props": [
+    "coffin",
+    "bell rope"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 145%, tilt down",
+   "colours": "#a54a1d #c69bac #e3b8bf",
+   "narration": "buried a man alive with bell tied",
+   "expression": "smug/side-eye",
+   "sfx": [
+    {
+     "t": 0.86,
+     "kind": "hit/pop",
+     "sounds_like": "a kick drum",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Grave Bell"
+  }
+ ]
+}

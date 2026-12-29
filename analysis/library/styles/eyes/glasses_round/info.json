@@ -1,0 +1,12 @@
+{
+ "type": "glasses_round",
+ "category": "eyes",
+ "look": "Round wire glasses over half-lid or wide eyes.",
+ "refs": [
+  "ref_1_Burglar_006.0.jpg",
+  "ref_2_Burglar_029.7.jpg",
+  "ref_3_Grave_025.0.jpg",
+  "ref_4_Instinct_026.7.jpg"
+ ],
+ "study_only": true
+}

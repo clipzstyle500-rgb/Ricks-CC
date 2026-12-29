@@ -1,0 +1,50 @@
+{
+ "name": "ship",
+ "videos": [
+  "Storm Oil"
+ ],
+ "n_shots": 2,
+ "uses": [
+  {
+   "shot": 4,
+   "start_s": 3.4,
+   "dur_s": 2.6,
+   "on_screen": "pirates (captain, bandana kid); shark-mouth figurehead; cat",
+   "setting": "pirate ship",
+   "light": "day",
+   "props": [
+    "ship"
+   ],
+   "effects": [],
+   "foreground": "cat close",
+   "camera": "push-in 206%",
+   "colours": "#321c22 #ce682d #e7e3e2",
+   "narration": "behind them, he could hear the pirates laughing. His captain",
+   "expression": "happy/grin",
+   "sfx": [],
+   "video": "Storm Oil"
+  },
+  {
+   "shot": 22,
+   "start_s": 34.5,
+   "dur_s": 2.2,
+   "on_screen": "-",
+   "setting": "sea storm aerial",
+   "light": "storm",
+   "props": [
+    "ship"
+   ],
+   "effects": [
+    "oil slick smoothing sea",
+    "rain"
+   ],
+   "foreground": "-",
+   "camera": "pull-out 66%, pan right, tilt down",
+   "colours": "#2345cf #502c44 #9598c8",
+   "narration": "Always on the side wind is coming from.",
+   "expression": "neutral/deadpan",
+   "sfx": [],
+   "video": "Storm Oil"
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "name": "sign falling",
+ "videos": [
+  "Instinct"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 20,
+   "start_s": 31.2,
+   "dur_s": 1.2,
+   "on_screen": "sheriff chopping tree; tow guy in background",
+   "setting": "tree",
+   "light": "day",
+   "props": [
+    "axe",
+    "sign falling"
+   ],
+   "effects": [
+    "wood chips",
+    "red flash"
+   ],
+   "foreground": "-",
+   "camera": "pull-out 9%",
+   "colours": "#463525 #392d24 #2c281d",
+   "narration": "tow truck, and chops the thing",
+   "expression": "angry/determined",
+   "sfx": [
+    {
+     "t": 31.8,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 32.37,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Instinct"
+  }
+ ]
+}

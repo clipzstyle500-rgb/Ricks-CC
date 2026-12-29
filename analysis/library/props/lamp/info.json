@@ -1,0 +1,30 @@
+{
+ "name": "lamp",
+ "videos": [
+  "Second Draw"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 23,
+   "start_s": 44.6,
+   "dur_s": 2.83,
+   "on_screen": "telegraph operator (green visor); men seen in round windows",
+   "setting": "telegraph office",
+   "light": "warm",
+   "props": [
+    "telegraph key",
+    "lamp",
+    "kettle"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 47%, pan left, tilt up",
+   "colours": "#382c34 #7d6985 #dec0a4",
+   "narration": "But when you went for your gun, had to decide the exact",
+   "expression": "",
+   "sfx": [],
+   "video": "Second Draw"
+  }
+ ]
+}

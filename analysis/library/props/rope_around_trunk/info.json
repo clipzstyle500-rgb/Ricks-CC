@@ -1,0 +1,37 @@
+{
+ "name": "rope around trunk",
+ "videos": [
+  "Instinct"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 8,
+   "start_s": 12.13,
+   "dur_s": 0.67,
+   "on_screen": "man (orange cap) on ladder",
+   "setting": "tree",
+   "light": "day",
+   "props": [
+    "ladder",
+    "rope around trunk"
+   ],
+   "effects": [],
+   "foreground": "tree trunk close",
+   "camera": "pull-out 20%, pan right",
+   "colours": "#8c894d #3c3c2f #b6bac0",
+   "narration": "the town nails",
+   "expression": "angry/determined",
+   "sfx": [
+    {
+     "t": 12.6,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Instinct"
+  }
+ ]
+}

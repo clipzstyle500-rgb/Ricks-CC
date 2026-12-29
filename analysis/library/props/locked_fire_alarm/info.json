@@ -1,0 +1,38 @@
+{
+ "name": "locked fire alarm",
+ "videos": [
+  "Job Japan"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 33,
+   "start_s": 51.53,
+   "dur_s": 0.57,
+   "on_screen": "boss grinning",
+   "setting": "wall close",
+   "light": "blue + warm",
+   "props": [
+    "locked fire alarm"
+   ],
+   "effects": [
+    "blush"
+   ],
+   "foreground": "boss face close",
+   "camera": "pull-out 46%, tilt down",
+   "colours": "#9080b0 #231b34 #dba383",
+   "narration": "impossible to fire",
+   "expression": "happy/grin",
+   "sfx": [
+    {
+     "t": 52.07,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Job Japan"
+  }
+ ]
+}

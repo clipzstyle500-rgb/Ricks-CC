@@ -1,0 +1,9 @@
+{
+ "type": "visor",
+ "category": "hats",
+ "look": "Green dealer visor.",
+ "refs": [
+  "ref_1_Draw_048.0.jpg"
+ ],
+ "study_only": true
+}

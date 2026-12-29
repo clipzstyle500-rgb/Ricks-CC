@@ -1,0 +1,28 @@
+{
+ "name": "pink P-618 paint truck",
+ "videos": [
+  "Pink Prison"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 18,
+   "start_s": 41.33,
+   "dur_s": 1.67,
+   "on_screen": "-",
+   "setting": "prison yard",
+   "light": "bright day",
+   "props": [
+    "pink P-618 paint truck"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 94%",
+   "colours": "#79726f #e5e5e7 #6aafed",
+   "narration": "their cells by the truckload. Until",
+   "expression": "-",
+   "sfx": [],
+   "video": "Pink Prison"
+  }
+ ]
+}

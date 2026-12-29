@@ -1,0 +1,71 @@
+{
+ "name": "life ring",
+ "videos": [
+  "Storm Oil"
+ ],
+ "n_shots": 3,
+ "uses": [
+  {
+   "shot": 10,
+   "start_s": 18.4,
+   "dur_s": 0.43,
+   "on_screen": "cook",
+   "setting": "ship side",
+   "light": "day",
+   "props": [
+    "pot",
+    "life ring"
+   ],
+   "effects": [
+    "oil stream"
+   ],
+   "foreground": "-",
+   "camera": "pull-out 23%, pan left, tilt up",
+   "colours": "#146be0 #0f67e1 #0c67e2",
+   "narration": "oil. But then,",
+   "expression": "smug/side-eye",
+   "sfx": [],
+   "video": "Storm Oil"
+  },
+  {
+   "shot": 19,
+   "start_s": 30.8,
+   "dur_s": 0.6,
+   "on_screen": "cook calm",
+   "setting": "ship deck storm",
+   "light": "storm blue",
+   "props": [
+    "life ring",
+    "rope coil",
+    "lantern"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "near still (slow drift)",
+   "colours": "#512e35 #3251da #d4978a",
+   "narration": "to anything bolted",
+   "expression": "neutral/deadpan",
+   "sfx": [],
+   "video": "Storm Oil"
+  },
+  {
+   "shot": 20,
+   "start_s": 31.4,
+   "dur_s": 0.9,
+   "on_screen": "cook and sailor (yellow raincoat)",
+   "setting": "ship deck storm",
+   "light": "storm blue",
+   "props": [
+    "life ring"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pan right",
+   "colours": "#5e3129 #2f55d9 #e7e2e1",
+   "narration": "bolted down. But",
+   "expression": "neutral/deadpan",
+   "sfx": [],
+   "video": "Storm Oil"
+  }
+ ]
+}

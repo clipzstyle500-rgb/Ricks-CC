@@ -1,0 +1,135 @@
+{
+ "id": "cash_clerk",
+ "video": "Cashiers",
+ "role": "prize-claim clerk woman",
+ "hair": "ginger curly afro",
+ "head": "standard (tinted blue by glass)",
+ "eyes": "glasses, happy",
+ "brows": "thin",
+ "mouth": "big open smile with teeth",
+ "extras": "round glasses, gold chain",
+ "dress": "teal blouse",
+ "colours": [
+  "#2aa0a0 teal",
+  "#d27a3a ginger"
+ ],
+ "body": "standard behind glass",
+ "expr": [
+  "deadpan",
+  "cheering"
+ ],
+ "actions": [
+  "stamps form",
+  "cheers with raised hand"
+ ],
+ "fx": [
+  "blue glass tint"
+ ],
+ "video_title": "Why Cashiers Keep Winning The Lottery",
+ "head_shared": "white ball head, wider than tall (about 1.1:1), thick dark outline (~3.5% of head width), soft lilac shade on the side away from the light, no nose, no ears",
+ "eyes_shared": "two small solid black ovals, set at mid-head, close together; half-lid (flat top line) for deadpan/smug; big white circles with a black dot for shock; upturned arcs for happy; flat lines for closed",
+ "mouth_shared": "small short line by default; smirk = one-side curve; grin = wide white teeth grid with black lines; shock = small black O; anger = teeth grid with brows down",
+ "body_shared": "soft bean/pill torso (narrow at shoulders, wider at hip), clothes painted on the torso, thin black stick arms with an elbow bend, black ball hands, thin black legs, small black oval shoes",
+ "n_shots": 2,
+ "screen_time_s": 7.0,
+ "shots": [
+  {
+   "shot": 15,
+   "start_s": 25.63,
+   "dur_s": 2.37,
+   "on_screen": "clerk woman (curly hair, glasses) behind glass",
+   "setting": "lottery office",
+   "light": "cool office",
+   "props": [
+    "computer",
+    "form clipboard",
+    "bell",
+    "employee photos"
+   ],
+   "effects": [],
+   "foreground": "Kyle's head (back) foreground",
+   "camera": "push-in 48%",
+   "colours": "#79b6cb #114f7a #7f5b2c",
+   "narration": "office, slides the ticket under glass, and lady at",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 26.59,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 27.81,
+     "kind": "hit/pop",
+     "sounds_like": "a short beep",
+     "sure": false,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 16,
+   "start_s": 28.0,
+   "dur_s": 4.6,
+   "on_screen": "clerk woman cheering",
+   "setting": "lottery office close",
+   "light": "cool",
+   "props": [
+    "form",
+    "computer"
+   ],
+   "effects": [],
+   "foreground": "form foreground",
+   "camera": "push-in 49%",
+   "colours": "#47adc6 #cccdcd #5d5048",
+   "narration": "at the counter smiles and says, wow, just wait right here. So,",
+   "expression": "happy/grin",
+   "sfx": [
+    {
+     "t": 30.22,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ]
+  }
+ ],
+ "props_seen": [
+  "bell",
+  "computer",
+  "employee photos",
+  "form",
+  "form clipboard"
+ ],
+ "effects_seen": [],
+ "camera_moves": [
+  "shot 15: push-in 48%",
+  "shot 16: push-in 49%"
+ ],
+ "sounds": [
+  "15@26.59s hit/pop (a notification chime)",
+  "15@27.81s hit/pop (a short beep)",
+  "16@30.22s hit/pop (a notification chime)"
+ ],
+ "music": {
+  "present_pct": 96.4,
+  "style": [
+   "tense suspense music",
+   "phonk"
+  ],
+  "mood": [
+   "tense music",
+   "aggressive music"
+  ],
+  "plays": [
+   [
+    0.0,
+    57.0
+   ]
+  ],
+  "stops": []
+ }
+}

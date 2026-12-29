@@ -1,0 +1,83 @@
+{
+ "name": "rocking chair",
+ "videos": [
+  "Grave Bell"
+ ],
+ "n_shots": 3,
+ "uses": [
+  {
+   "shot": 16,
+   "start_s": 31.93,
+   "dur_s": 4.57,
+   "on_screen": "woman (bun) deadpan",
+   "setting": "interior close",
+   "light": "blue + window",
+   "props": [
+    "rocking chair"
+   ],
+   "effects": [
+    "light streak across face"
+   ],
+   "foreground": "-",
+   "camera": "push-in 206%, pan left, tilt down",
+   "colours": "#3c2149 #5556b7 #bbb6f3",
+   "narration": "knows that ring. Three short, one long. The exact signal they practiced. Wait,",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 32.12,
+     "kind": "hit/pop",
+     "sounds_like": "a ding bell",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Grave Bell"
+  },
+  {
+   "shot": 24,
+   "start_s": 47.0,
+   "dur_s": 0.9,
+   "on_screen": "woman in rocking chair",
+   "setting": "parlour night",
+   "light": "blue night + window",
+   "props": [
+    "rocking chair",
+    "side table with teapot",
+    "shovel"
+   ],
+   "effects": [
+    "light streak across face"
+   ],
+   "foreground": "-",
+   "camera": "pull-out 17%, pan right",
+   "colours": "#351c41 #41389b #a992c9",
+   "narration": "sits there all night,",
+   "expression": "neutral/deadpan",
+   "sfx": [],
+   "video": "Grave Bell"
+  },
+  {
+   "shot": 25,
+   "start_s": 47.9,
+   "dur_s": 1.1,
+   "on_screen": "woman deadpan",
+   "setting": "parlour close",
+   "light": "blue",
+   "props": [
+    "rocking chair"
+   ],
+   "effects": [
+    "light streak",
+    "depth blur"
+   ],
+   "foreground": "-",
+   "camera": "push-in 13%",
+   "colours": "#371f4f #6858ac #b3aef4",
+   "narration": "night, listening to it ring fast,",
+   "expression": "neutral/deadpan",
+   "sfx": [],
+   "video": "Grave Bell"
+  }
+ ]
+}

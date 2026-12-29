@@ -1,0 +1,58 @@
+{
+ "name": "kettle",
+ "videos": [
+  "Second Draw"
+ ],
+ "n_shots": 2,
+ "uses": [
+  {
+   "shot": 23,
+   "start_s": 44.6,
+   "dur_s": 2.83,
+   "on_screen": "telegraph operator (green visor); men seen in round windows",
+   "setting": "telegraph office",
+   "light": "warm",
+   "props": [
+    "telegraph key",
+    "lamp",
+    "kettle"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 47%, pan left, tilt up",
+   "colours": "#382c34 #7d6985 #dec0a4",
+   "narration": "But when you went for your gun, had to decide the exact",
+   "expression": "",
+   "sfx": [],
+   "video": "Second Draw"
+  },
+  {
+   "shot": 25,
+   "start_s": 48.5,
+   "dur_s": 1.3,
+   "on_screen": "operator",
+   "setting": "telegraph office",
+   "light": "warm",
+   "props": [
+    "telegraph",
+    "kettle"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 8%",
+   "colours": "#443732 #dcbba0 #a4d4f9",
+   "narration": "and that tiny decision slowed",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 49.75,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": true
+    }
+   ],
+   "video": "Second Draw"
+  }
+ ]
+}

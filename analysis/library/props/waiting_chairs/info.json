@@ -1,0 +1,50 @@
+{
+ "name": "waiting chairs",
+ "videos": [
+  "Cashiers"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 17,
+   "start_s": 32.6,
+   "dur_s": 11.13,
+   "on_screen": "Kyle in brown suit cheering in chair; customer in hat at door",
+   "setting": "winners wall",
+   "light": "bright yellow",
+   "props": [
+    "waiting chairs"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 15%, tilt down",
+   "colours": "#d2d3db #deb929 #53555d",
+   "narration": "So, he waits. Five minutes go by, then ten, until finally, a door opens behind him. In walks the guy from store, except now he's wearing suit with badge on his belt, followed by two police officers.",
+   "expression": "happy/grin",
+   "sfx": [
+    {
+     "t": 32.62,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 34.81,
+     "kind": "click/tick",
+     "sounds_like": "a punch impact",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 38.69,
+     "kind": "hit/pop",
+     "sounds_like": "a short beep",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Cashiers"
+  }
+ ]
+}

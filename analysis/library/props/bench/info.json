@@ -1,0 +1,152 @@
+{
+ "name": "bench",
+ "videos": [
+  "Job Japan",
+  "Pink Prison"
+ ],
+ "n_shots": 4,
+ "uses": [
+  {
+   "shot": 31,
+   "start_s": 49.6,
+   "dur_s": 0.8,
+   "on_screen": "-",
+   "setting": "corridor night",
+   "light": "blue night + warm lamp",
+   "props": [
+    "fire alarm",
+    "fuse box",
+    "bench"
+   ],
+   "effects": [
+    "lamp glow"
+   ],
+   "foreground": "-",
+   "camera": "push-in 19%, pan left",
+   "colours": "#0c25a7 #5a5ca3 #b7959e",
+   "narration": "law",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 49.66,
+     "kind": "hit/pop",
+     "sounds_like": "a bass note",
+     "sure": false,
+     "on_cut": true
+    },
+    {
+     "t": 49.88,
+     "kind": "hit/pop",
+     "sounds_like": "a sparkle chime",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Job Japan"
+  },
+  {
+   "shot": 13,
+   "start_s": 23.4,
+   "dur_s": 0.9,
+   "on_screen": "big prisoner sitting in pink cell",
+   "setting": "cell doorway",
+   "light": "pink",
+   "props": [
+    "bench"
+   ],
+   "effects": [],
+   "foreground": "door frame",
+   "camera": "push-in 189%",
+   "colours": "#384159 #2e354d #627c93",
+   "narration": "in is the biggest inmate",
+   "expression": "neutral/deadpan",
+   "sfx": [],
+   "video": "Pink Prison"
+  },
+  {
+   "shot": 21,
+   "start_s": 46.3,
+   "dur_s": 4.1,
+   "on_screen": "prisoner (red curly hair) on bench",
+   "setting": "pink cell",
+   "light": "pink",
+   "props": [
+    "bench"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 60%, pan right, tilt up",
+   "colours": "#d05d8c #dd85d2 #686aa4",
+   "narration": "minutes, he's sitting quietly. At 20, pacing. And by the time they open door,",
+   "expression": "shocked/worried",
+   "sfx": [
+    {
+     "t": 48.64,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 49.96,
+     "kind": "click/tick",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 50.2,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Pink Prison"
+  },
+  {
+   "shot": 22,
+   "start_s": 50.4,
+   "dur_s": 1.1,
+   "on_screen": "prisoner raging, shaking",
+   "setting": "pink cell",
+   "light": "hot pink",
+   "props": [
+    "bench"
+   ],
+   "effects": [
+    "motion lines",
+    "shadow"
+   ],
+   "foreground": "-",
+   "camera": "push-in 7%, tilt down",
+   "colours": "#e354a7 #67254c #e1b9e0",
+   "narration": "he's trying to rip the bench",
+   "expression": "angry/determined",
+   "sfx": [
+    {
+     "t": 50.59,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 51.08,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 51.31,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Pink Prison"
+  }
+ ]
+}

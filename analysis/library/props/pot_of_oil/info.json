@@ -1,0 +1,38 @@
+{
+ "name": "pot of oil",
+ "videos": [
+  "Storm Oil"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 1,
+   "start_s": 0.0,
+   "dur_s": 1.0,
+   "on_screen": "cook (chef hat) pouring oil from pot",
+   "setting": "ship deck",
+   "light": "day",
+   "props": [
+    "pot of oil"
+   ],
+   "effects": [
+    "oil stream"
+   ],
+   "foreground": "pot close",
+   "camera": "pull-out 33%, pan right, tilt up",
+   "colours": "#984d2b #276be9 #dee7ec",
+   "narration": "He poured cooking oil",
+   "expression": "smug/side-eye",
+   "sfx": [
+    {
+     "t": 0.19,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Storm Oil"
+  }
+ ]
+}

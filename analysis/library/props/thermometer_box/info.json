@@ -1,0 +1,39 @@
+{
+ "name": "thermometer box",
+ "videos": [
+  "Railroads"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 22,
+   "start_s": 44.2,
+   "dur_s": 3.8,
+   "on_screen": "engineer sleepy and boss smug",
+   "setting": "railway",
+   "light": "hot orange",
+   "props": [
+    "cane",
+    "thermometer box"
+   ],
+   "effects": [
+    "glowing hot rail"
+   ],
+   "foreground": "rail close",
+   "camera": "pull-out 54%, tilt down",
+   "colours": "#c96231 #d2baaf #ede6e7",
+   "narration": "his boss is thrilled. See? Even your gaps know you were wrong. Meanwhile,",
+   "expression": "eyes closed",
+   "sfx": [
+    {
+     "t": 46.63,
+     "kind": "hit/pop",
+     "sounds_like": "a sparkle chime",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Railroads"
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "name": "hammer",
+ "videos": [
+  "Railroads",
+  "Roller Coasters"
+ ],
+ "n_shots": 2,
+ "uses": [
+  {
+   "shot": 13,
+   "start_s": 21.3,
+   "dur_s": 2.9,
+   "on_screen": "tycoon far; worker hammering",
+   "setting": "trestle",
+   "light": "day",
+   "props": [
+    "hammer"
+   ],
+   "effects": [],
+   "foreground": "rails close",
+   "camera": "push-in 182%, pan right, tilt up",
+   "colours": "#3d2b39 #3e262d #adaac8",
+   "narration": "one. The other company lays their rails end -to -end, perfectly",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 23.65,
+     "kind": "hit/pop",
+     "sounds_like": "a sparkle chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 23.86,
+     "kind": "hit/pop",
+     "sounds_like": "a sparkle chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Railroads"
+  },
+  {
+   "shot": 8,
+   "start_s": 19.6,
+   "dur_s": 1.6,
+   "on_screen": "engineer with hammer",
+   "setting": "platform night",
+   "light": "night blue",
+   "props": [
+    "hammer",
+    "track"
+   ],
+   "effects": [],
+   "foreground": "track close",
+   "camera": "push-in 47%",
+   "colours": "#344e89 #212234 #bcaca3",
+   "narration": "what he's doing? Not really. His rival",
+   "expression": "smug/side-eye",
+   "sfx": [],
+   "video": "Roller Coasters"
+  }
+ ]
+}

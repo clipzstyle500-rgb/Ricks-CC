@@ -1,0 +1,28 @@
+{
+ "name": "car front",
+ "videos": [
+  "Roller Coasters"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 18,
+   "start_s": 36.5,
+   "dur_s": 1.1,
+   "on_screen": "-",
+   "setting": "coaster POV",
+   "light": "day",
+   "props": [
+    "car front"
+   ],
+   "effects": [],
+   "foreground": "car front",
+   "camera": "push-in 27%, pan left, tilt up",
+   "colours": "#c4cee4 #351e1f #341b1c",
+   "narration": "the first hill, he finally",
+   "expression": "-",
+   "sfx": [],
+   "video": "Roller Coasters"
+  }
+ ]
+}

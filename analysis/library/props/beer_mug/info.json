@@ -1,0 +1,43 @@
+{
+ "name": "beer mug",
+ "videos": [
+  "Second Draw"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 12,
+   "start_s": 21.03,
+   "dur_s": 4.67,
+   "on_screen": "cowboy with beer mug walking out",
+   "setting": "saloon front",
+   "light": "day",
+   "props": [
+    "beer mug"
+   ],
+   "effects": [],
+   "foreground": "sign post",
+   "camera": "pull-out 40%, pan left",
+   "colours": "#c49b74 #442c37 #e6caa5",
+   "narration": "Eddie isn't even fast. He'd lose a race to the saloon against guy carrying two beers. But men",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 22.94,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 25.62,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Second Draw"
+  }
+ ]
+}

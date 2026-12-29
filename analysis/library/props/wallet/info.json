@@ -1,0 +1,30 @@
+{
+ "name": "wallet",
+ "videos": [
+  "Cashiers"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 8,
+   "start_s": 14.4,
+   "dur_s": 2.03,
+   "on_screen": "Kyle's hands",
+   "setting": "counter top-down",
+   "light": "warm",
+   "props": [
+    "wallet",
+    "driver license",
+    "ticket"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 14%, tilt down",
+   "colours": "#969398 #bf5021 #2f2031",
+   "narration": "and tucking it into his wallet like it's been all",
+   "expression": "neutral/deadpan",
+   "sfx": [],
+   "video": "Cashiers"
+  }
+ ]
+}

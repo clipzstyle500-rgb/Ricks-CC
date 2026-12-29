@@ -1,0 +1,37 @@
+{
+ "name": "pirate ship",
+ "videos": [
+  "Storm Oil"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 11,
+   "start_s": 18.83,
+   "dur_s": 0.97,
+   "on_screen": "pirate ship with grappling hook line",
+   "setting": "sea",
+   "light": "day",
+   "props": [
+    "grappling hook",
+    "pirate ship"
+   ],
+   "effects": [],
+   "foreground": "hook rope",
+   "camera": "push-in 130%, pan left, tilt up",
+   "colours": "#161839 #1c3c7c #1a7bea",
+   "narration": "then, a grappling hook",
+   "expression": "-",
+   "sfx": [
+    {
+     "t": 19.34,
+     "kind": "click/tick",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Storm Oil"
+  }
+ ]
+}

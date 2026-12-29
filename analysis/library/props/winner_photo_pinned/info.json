@@ -1,0 +1,38 @@
+{
+ "name": "winner photo pinned",
+ "videos": [
+  "Cashiers"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 18,
+   "start_s": 43.73,
+   "dur_s": 1.7,
+   "on_screen": "-",
+   "setting": "cork board close",
+   "light": "blue + warm stripes",
+   "props": [
+    "winner photo pinned"
+   ],
+   "effects": [
+    "blind light stripes"
+   ],
+   "foreground": "-",
+   "camera": "pull-out 75%, pan left, tilt down",
+   "colours": "#6e5c6f #ac8365 #98a6dd",
+   "narration": "You see, in real life, lotteries noticed",
+   "expression": "-",
+   "sfx": [
+    {
+     "t": 44.27,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Cashiers"
+  }
+ ]
+}

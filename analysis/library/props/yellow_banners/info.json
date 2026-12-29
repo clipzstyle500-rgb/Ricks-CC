@@ -1,0 +1,50 @@
+{
+ "name": "yellow banners",
+ "videos": [
+  "Cart"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 24,
+   "start_s": 43.43,
+   "dur_s": 1.67,
+   "on_screen": "enemy army (hundreds); soldier close",
+   "setting": "fort view of army",
+   "light": "day",
+   "props": [
+    "yellow banners"
+   ],
+   "effects": [],
+   "foreground": "soldier head close",
+   "camera": "push-in 14%",
+   "colours": "#718b49 #456748 #b8a177",
+   "narration": "get closer and closer, until they're",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 43.78,
+     "kind": "hit/pop",
+     "sounds_like": "a bubble pop",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 44.31,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 44.84,
+     "kind": "hit/pop",
+     "sounds_like": "a fast swoosh transition",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Cart"
+  }
+ ]
+}

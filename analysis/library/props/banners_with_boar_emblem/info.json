@@ -1,0 +1,78 @@
+{
+ "name": "banners with boar emblem",
+ "videos": [
+  "Cart"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 25,
+   "start_s": 45.1,
+   "dur_s": 1.83,
+   "on_screen": "huge army",
+   "setting": "field",
+   "light": "day",
+   "props": [
+    "banners with boar emblem"
+   ],
+   "effects": [],
+   "foreground": "banner edge",
+   "camera": "pan left",
+   "colours": "#233e27 #8fa0b9 #94a8cb",
+   "narration": "they're packed shoulder to shoulder, close enough",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 45.11,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": true,
+     "on_cut": true
+    },
+    {
+     "t": 45.37,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 45.63,
+     "kind": "hit/pop",
+     "sounds_like": "a bass note",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 45.89,
+     "kind": "hit/pop",
+     "sounds_like": "a bass note",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 46.16,
+     "kind": "hit/pop",
+     "sounds_like": "a cinematic hit",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 46.43,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 46.69,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Cart"
+  }
+ ]
+}

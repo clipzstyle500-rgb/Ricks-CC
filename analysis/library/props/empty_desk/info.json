@@ -1,0 +1,70 @@
+{
+ "name": "empty desk",
+ "videos": [
+  "Job Japan"
+ ],
+ "n_shots": 3,
+ "uses": [
+  {
+   "shot": 8,
+   "start_s": 7.2,
+   "dur_s": 0.8,
+   "on_screen": "-",
+   "setting": "doorway",
+   "light": "bright",
+   "props": [
+    "empty desk"
+   ],
+   "effects": [
+    "window sunlight beam"
+   ],
+   "foreground": "door frame",
+   "camera": "push-in 48%",
+   "colours": "#bcc8dd #77b373 #1f4dc0",
+   "narration": "room with no computer",
+   "expression": "-",
+   "sfx": [],
+   "video": "Job Japan"
+  },
+  {
+   "shot": 27,
+   "start_s": 44.43,
+   "dur_s": 0.8,
+   "on_screen": "-",
+   "setting": "small room",
+   "light": "cool flat",
+   "props": [
+    "empty desk",
+    "chair"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 13%, pan left",
+   "colours": "#4d948b #4974c2 #22365b",
+   "narration": "and he's gone. His",
+   "expression": "-",
+   "sfx": [],
+   "video": "Job Japan"
+  },
+  {
+   "shot": 28,
+   "start_s": 45.23,
+   "dur_s": 2.37,
+   "on_screen": "-",
+   "setting": "small room",
+   "light": "cool",
+   "props": [
+    "empty desk",
+    "shelf with books"
+   ],
+   "effects": [],
+   "foreground": "desk close",
+   "camera": "push-in 79%",
+   "colours": "#4d879f #35436b #a0b5d8",
+   "narration": "His chair is pushed in, his desk cleared, and",
+   "expression": "-",
+   "sfx": [],
+   "video": "Job Japan"
+  }
+ ]
+}

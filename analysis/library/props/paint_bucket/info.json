@@ -1,0 +1,50 @@
+{
+ "name": "paint bucket",
+ "videos": [
+  "Railroads"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 17,
+   "start_s": 29.0,
+   "dur_s": 2.3,
+   "on_screen": "moustached man in bowler at window",
+   "setting": "train window",
+   "light": "warm",
+   "props": [
+    "paint bucket"
+   ],
+   "effects": [],
+   "foreground": "window frame",
+   "camera": "push-in 126%, pan right",
+   "colours": "#562927 #3b282f #c7c9d6",
+   "narration": "his go clickety -clack over every gap.",
+   "expression": "shocked/worried",
+   "sfx": [
+    {
+     "t": 29.29,
+     "kind": "hit/pop",
+     "sounds_like": "a bass note",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 29.59,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 30.92,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Railroads"
+  }
+ ]
+}

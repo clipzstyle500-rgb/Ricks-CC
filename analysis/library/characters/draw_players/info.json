@@ -1,0 +1,127 @@
+{
+ "id": "draw_players",
+ "video": "Second Draw",
+ "role": "card players",
+ "hair": "brown or black cowboy hats",
+ "head": "standard",
+ "eyes": "half-lid, wide shocked",
+ "brows": "thick",
+ "mouth": "line, O",
+ "extras": "cards, chips",
+ "dress": "purple shirt / yellow shirt",
+ "colours": [
+  "#7a4ab0 purple",
+  "#e8c020 yellow"
+ ],
+ "body": "standard sitting at table",
+ "expr": [
+  "deadpan",
+  "shock"
+ ],
+ "actions": [
+  "play cards"
+ ],
+ "fx": [],
+ "video_title": "Why the Second Draw Always Wins",
+ "head_shared": "white ball head, wider than tall (about 1.1:1), thick dark outline (~3.5% of head width), soft lilac shade on the side away from the light, no nose, no ears",
+ "eyes_shared": "two small solid black ovals, set at mid-head, close together; half-lid (flat top line) for deadpan/smug; big white circles with a black dot for shock; upturned arcs for happy; flat lines for closed",
+ "mouth_shared": "small short line by default; smirk = one-side curve; grin = wide white teeth grid with black lines; shock = small black O; anger = teeth grid with brows down",
+ "body_shared": "soft bean/pill torso (narrow at shoulders, wider at hip), clothes painted on the torso, thin black stick arms with an elbow bend, black ball hands, thin black legs, small black oval shoes",
+ "n_shots": 2,
+ "screen_time_s": 4.1,
+ "shots": [
+  {
+   "shot": 18,
+   "start_s": 37.5,
+   "dur_s": 1.63,
+   "on_screen": "two card players (purple, yellow)",
+   "setting": "saloon table",
+   "light": "warm interior",
+   "props": [
+    "phone falling",
+    "poker chips",
+    "cards",
+    "beans",
+    "mug"
+   ],
+   "effects": [],
+   "foreground": "chips close",
+   "camera": "pull-out 20%, pan right",
+   "colours": "#321625 #813c2f #f5d1b8",
+   "narration": "last time your phone slid off a table.",
+   "expression": "",
+   "sfx": []
+  },
+  {
+   "shot": 20,
+   "start_s": 40.3,
+   "dur_s": 2.5,
+   "on_screen": "gunslinger (back) and card players shocked",
+   "setting": "saloon",
+   "light": "warm",
+   "props": [
+    "phone",
+    "cards",
+    "pendant lamp"
+   ],
+   "effects": [],
+   "foreground": "gunslinger head foreground",
+   "camera": "pull-out 7%, pan left, tilt down",
+   "colours": "#36182d #925448 #e5bfb5",
+   "narration": "even realized it was falling, because you never decided",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 40.86,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 41.95,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ]
+  }
+ ],
+ "props_seen": [
+  "beans",
+  "cards",
+  "mug",
+  "pendant lamp",
+  "phone",
+  "phone falling",
+  "poker chips"
+ ],
+ "effects_seen": [],
+ "camera_moves": [
+  "shot 18: pull-out 20%, pan right",
+  "shot 20: pull-out 7%, pan left, tilt down"
+ ],
+ "sounds": [
+  "20@40.86s hit/pop (a notification chime)",
+  "20@41.95s hit/pop (a notification chime)"
+ ],
+ "music": {
+  "present_pct": 100.0,
+  "style": [
+   "tense suspense music",
+   "corporate upbeat background music"
+  ],
+  "mood": [
+   "tense music",
+   "dreamy music"
+  ],
+  "plays": [
+   [
+    0.0,
+    56.0
+   ]
+  ],
+  "stops": []
+ }
+}

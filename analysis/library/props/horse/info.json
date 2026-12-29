@@ -1,0 +1,39 @@
+{
+ "name": "horse",
+ "videos": [
+  "Second Draw"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 13,
+   "start_s": 25.7,
+   "dur_s": 1.0,
+   "on_screen": "cowboy on horse; others",
+   "setting": "street sunset",
+   "light": "sunset",
+   "props": [
+    "horse"
+   ],
+   "effects": [
+    "long shadows",
+    "dust"
+   ],
+   "foreground": "-",
+   "camera": "pull-out 9%, pan right",
+   "colours": "#4c3f59 #697bb1 #d29a6b",
+   "narration": "men ride in from three",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 26.65,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Second Draw"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "type": "bowl_bumpy",
+ "category": "hair",
+ "look": "Brown helmet of hair with bumpy edges.",
+ "refs": [
+  "ref_1_Brain_001.0.jpg",
+  "ref_2_Brain_005.3.jpg",
+  "ref_3_Brain_036.7.jpg"
+ ],
+ "study_only": true
+}

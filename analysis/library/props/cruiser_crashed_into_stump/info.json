@@ -1,0 +1,47 @@
+{
+ "name": "cruiser crashed into stump",
+ "videos": [
+  "Instinct"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 32,
+   "start_s": 58.63,
+   "dur_s": 0.8,
+   "on_screen": "-",
+   "setting": "road at night",
+   "light": "night rain",
+   "props": [
+    "cruiser crashed into stump",
+    "arrow sign"
+   ],
+   "effects": [
+    "rain",
+    "headlight beam"
+   ],
+   "foreground": "-",
+   "camera": "near still (slow drift)",
+   "colours": "#20242e #393e4d #434554",
+   "narration": "a stump.",
+   "expression": "-",
+   "sfx": [
+    {
+     "t": 58.63,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 59.09,
+     "kind": "hit/pop",
+     "sounds_like": "a bubble pop",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Instinct"
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "name": "flying bullet",
+ "videos": [
+  "Second Draw"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 2,
+   "start_s": 0.93,
+   "dur_s": 0.67,
+   "on_screen": "-",
+   "setting": "street macro",
+   "light": "day",
+   "props": [
+    "flying bullet"
+   ],
+   "effects": [
+    "bullet trail",
+    "motion blur"
+   ],
+   "foreground": "bullet close",
+   "camera": "push-in 18%, pan left, tilt down",
+   "colours": "#5a5670 #37395d #3488ee",
+   "narration": "in the west had one",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 0.96,
+     "kind": "whoosh/riser",
+     "sounds_like": "a punch impact",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Second Draw"
+  }
+ ]
+}

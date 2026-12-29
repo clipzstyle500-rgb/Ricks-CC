@@ -1,0 +1,30 @@
+{
+ "name": "FIRE EMPLOYEE button",
+ "videos": [
+  "Job Japan"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 2,
+   "start_s": 0.23,
+   "dur_s": 0.77,
+   "on_screen": "hand",
+   "setting": "button macro",
+   "light": "blue + red glow",
+   "props": [
+    "FIRE EMPLOYEE button"
+   ],
+   "effects": [
+    "button glow"
+   ],
+   "foreground": "hand silhouette",
+   "camera": "push-in 26%, tilt down",
+   "colours": "#2b3c5c #4d5794 #aaa5cf",
+   "narration": "It's impossible to",
+   "expression": "-",
+   "sfx": [],
+   "video": "Job Japan"
+  }
+ ]
+}

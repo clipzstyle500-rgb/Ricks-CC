@@ -1,0 +1,55 @@
+{
+ "name": "coiled rope",
+ "videos": [
+  "Cart"
+ ],
+ "n_shots": 2,
+ "uses": [
+  {
+   "shot": 13,
+   "start_s": 22.2,
+   "dur_s": 1.7,
+   "on_screen": "soldier crouching; soldiers watching",
+   "setting": "courtyard",
+   "light": "day",
+   "props": [
+    "coiled rope"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 33%, pan left, tilt up",
+   "colours": "#6f6a50 #2b3a21 #e2dede",
+   "narration": "one rope nobody's allowed to touch.",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 22.45,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Cart"
+  },
+  {
+   "shot": 14,
+   "start_s": 23.9,
+   "dur_s": 1.2,
+   "on_screen": "soldiers in a row, headband soldier",
+   "setting": "castle field",
+   "light": "dusk pink sky",
+   "props": [
+    "coiled rope"
+   ],
+   "effects": [],
+   "foreground": "tall grass close to lens",
+   "camera": "push-in 9%, pan left",
+   "colours": "#26371e #283621 #766f55",
+   "narration": "touch. One soldier reaches for",
+   "expression": "",
+   "sfx": [],
+   "video": "Cart"
+  }
+ ]
+}

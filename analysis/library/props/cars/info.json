@@ -1,0 +1,29 @@
+{
+ "name": "cars",
+ "videos": [
+  "Roller Coasters"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 15,
+   "start_s": 33.1,
+   "dur_s": 1.0,
+   "on_screen": "rival cheering; engineer annoyed in front car; riders",
+   "setting": "coaster station",
+   "light": "bright day",
+   "props": [
+    "FIRST! sign",
+    "cars"
+   ],
+   "effects": [],
+   "foreground": "engineer close",
+   "camera": "push-in 6%",
+   "colours": "#2863ba #1b5ec0 #dbd6d5",
+   "narration": "to show off. The owner",
+   "expression": "angry/determined",
+   "sfx": [],
+   "video": "Roller Coasters"
+  }
+ ]
+}

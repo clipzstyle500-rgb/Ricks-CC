@@ -1,0 +1,16 @@
+{
+ "type": "wide_pupil",
+ "category": "eyes",
+ "look": "Big white ring with a small dot pupil. Shocked or scared.",
+ "refs": [
+  "ref_1_Brain_018.7.jpg",
+  "ref_2_Brain_034.7.jpg",
+  "ref_3_Brain_035.7.jpg",
+  "ref_4_Draw_014.0.jpg",
+  "ref_5_Draw_017.0.jpg",
+  "ref_6_Rail_014.3.jpg",
+  "ref_7_Rail_054.3.jpg",
+  "ref_8_Rail_064.7.jpg"
+ ],
+ "study_only": true
+}

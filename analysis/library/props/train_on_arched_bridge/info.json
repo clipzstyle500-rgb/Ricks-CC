@@ -1,0 +1,45 @@
+{
+ "name": "train on arched bridge",
+ "videos": [
+  "Railroads"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 30,
+   "start_s": 63.0,
+   "dur_s": 1.53,
+   "on_screen": "-",
+   "setting": "trestle bridge",
+   "light": "golden",
+   "props": [
+    "train on arched bridge"
+   ],
+   "effects": [
+    "smoke"
+   ],
+   "foreground": "-",
+   "camera": "tilt up",
+   "colours": "#e5d9d4 #8c5d74 #7c4e5d",
+   "narration": "snake, right as a train rolls onto",
+   "expression": "-",
+   "sfx": [
+    {
+     "t": 63.59,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 64.38,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Railroads"
+  }
+ ]
+}

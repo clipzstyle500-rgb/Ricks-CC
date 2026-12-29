@@ -1,0 +1,30 @@
+{
+ "name": "SOLD/FOR SALE sign",
+ "videos": [
+  "Burglar"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 27,
+   "start_s": 56.8,
+   "dur_s": 1.57,
+   "on_screen": "burglar and cat on sofa",
+   "setting": "living room",
+   "light": "day",
+   "props": [
+    "sofa",
+    "SOLD/FOR SALE sign",
+    "pumpkin"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 16%, pan left",
+   "colours": "#251b41 #907cb0 #9b5b46",
+   "narration": "buy it back at half the price.",
+   "expression": "neutral/deadpan",
+   "sfx": [],
+   "video": "Burglar"
+  }
+ ]
+}

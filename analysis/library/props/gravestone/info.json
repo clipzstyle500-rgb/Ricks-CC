@@ -1,0 +1,55 @@
+{
+ "name": "gravestone",
+ "videos": [
+  "Grave Bell"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 6,
+   "start_s": 10.73,
+   "dur_s": 2.57,
+   "on_screen": "-",
+   "setting": "snowy graveyard night",
+   "light": "blue night",
+   "props": [
+    "bell on post",
+    "rope",
+    "gravestone"
+   ],
+   "effects": [
+    "snowfall",
+    "frosty breath clouds"
+   ],
+   "foreground": "post close",
+   "camera": "pull-out 40%, pan left, tilt down",
+   "colours": "#102682 #4064e3 #9795b3",
+   "narration": "his bell starts ringing at 2 in the morning, guy next",
+   "expression": "-",
+   "sfx": [
+    {
+     "t": 10.74,
+     "kind": "click/tick",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 11.55,
+     "kind": "click/tick",
+     "sounds_like": "a sparkle chime",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 11.84,
+     "kind": "click/tick",
+     "sounds_like": "a sparkle chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Grave Bell"
+  }
+ ]
+}

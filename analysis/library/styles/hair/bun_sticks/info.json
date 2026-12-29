@@ -1,0 +1,11 @@
+{
+ "type": "bun_sticks",
+ "category": "hair",
+ "look": "Dark bun on top with hair sticks, side parting.",
+ "refs": [
+  "ref_1_Burglar_023.7.jpg",
+  "ref_2_Grave_032.0.jpg",
+  "ref_3_Grave_044.0.jpg"
+ ],
+ "study_only": true
+}

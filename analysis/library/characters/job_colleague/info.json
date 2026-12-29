@@ -1,0 +1,150 @@
+{
+ "id": "job_colleague",
+ "video": "Job Japan",
+ "role": "colleagues at desks",
+ "hair": "black or brown short",
+ "head": "standard",
+ "eyes": "glasses / half-lid",
+ "brows": "thick",
+ "mouth": "line",
+ "extras": "glasses",
+ "dress": "purple, yellow or white shirts",
+ "colours": [
+  "#7a4ab0 purple",
+  "#e8c020 yellow"
+ ],
+ "body": "standard",
+ "expr": [
+  "deadpan"
+ ],
+ "actions": [
+  "type at desks",
+  "stand at door"
+ ],
+ "fx": [],
+ "video_title": "The Job Nobody Wants in Japan",
+ "head_shared": "white ball head, wider than tall (about 1.1:1), thick dark outline (~3.5% of head width), soft lilac shade on the side away from the light, no nose, no ears",
+ "eyes_shared": "two small solid black ovals, set at mid-head, close together; half-lid (flat top line) for deadpan/smug; big white circles with a black dot for shock; upturned arcs for happy; flat lines for closed",
+ "mouth_shared": "small short line by default; smirk = one-side curve; grin = wide white teeth grid with black lines; shock = small black O; anger = teeth grid with brows down",
+ "body_shared": "soft bean/pill torso (narrow at shoulders, wider at hip), clothes painted on the torso, thin black stick arms with an elbow bend, black ball hands, thin black legs, small black oval shoes",
+ "n_shots": 3,
+ "screen_time_s": 7.1,
+ "shots": [
+  {
+   "shot": 17,
+   "start_s": 21.43,
+   "dur_s": 3.07,
+   "on_screen": "workers at desks; colleague (glasses, purple)",
+   "setting": "open office",
+   "light": "bright office",
+   "props": [
+    "coffee mug"
+   ],
+   "effects": [],
+   "foreground": "mug foreground",
+   "camera": "push-in 374%, pan left",
+   "colours": "#dee0e8 #164fdc #1a55e0",
+   "narration": "Then, your co -workers start staring when you walk past.",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 23.16,
+     "kind": "hit/pop",
+     "sounds_like": "a short beep",
+     "sure": true,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 19,
+   "start_s": 25.6,
+   "dur_s": 3.1,
+   "on_screen": "worker standing; colleagues at desks",
+   "setting": "open office",
+   "light": "bright",
+   "props": [
+    "desk",
+    "plant",
+    "tablet"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 86%, pan right, tilt down",
+   "colours": "#e2e4ea #1552df #805c5b",
+   "narration": "your old desk already has someone else's family photos on it. Every",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 26.62,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 29,
+   "start_s": 47.6,
+   "dur_s": 0.93,
+   "on_screen": "worker with boss and colleague at door",
+   "setting": "corridor",
+   "light": "bright",
+   "props": [
+    "door"
+   ],
+   "effects": [],
+   "foreground": "characters close",
+   "camera": "push-in 125%",
+   "colours": "#e3e5ea #134cd5 #38303c",
+   "narration": "and nobody will tell you",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 47.71,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": true,
+     "on_cut": true
+    }
+   ]
+  }
+ ],
+ "props_seen": [
+  "coffee mug",
+  "desk",
+  "door",
+  "plant",
+  "tablet"
+ ],
+ "effects_seen": [],
+ "camera_moves": [
+  "shot 17: push-in 374%, pan left",
+  "shot 19: pull-out 86%, pan right, tilt down",
+  "shot 29: push-in 125%"
+ ],
+ "sounds": [
+  "17@23.16s hit/pop (a short beep)",
+  "19@26.62s hit/pop (a notification chime)",
+  "29@47.71s hit/pop (a punch impact)"
+ ],
+ "music": {
+  "present_pct": 100.0,
+  "style": [
+   "tense suspense music",
+   "corporate upbeat background music"
+  ],
+  "mood": [
+   "tense music",
+   "dreamy music"
+  ],
+  "plays": [
+   [
+    0.0,
+    60.0
+   ]
+  ],
+  "stops": []
+ }
+}

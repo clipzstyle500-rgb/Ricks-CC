@@ -1,0 +1,43 @@
+{
+ "name": "AC unit",
+ "videos": [
+  "Burglar"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 1,
+   "start_s": 0.0,
+   "dur_s": 1.8,
+   "on_screen": "burglar (black mask suit)",
+   "setting": "house exterior at night",
+   "light": "moonlight blue + warm window",
+   "props": [
+    "AC unit"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 14%, pan right",
+   "colours": "#0a1d44 #091d45 #6a9fe2",
+   "narration": "A man snuck into a family's house every",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 0.17,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 1.22,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Burglar"
+  }
+ ]
+}

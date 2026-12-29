@@ -1,0 +1,38 @@
+{
+ "name": "cash register",
+ "videos": [
+  "Cashiers"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 1,
+   "start_s": 0.0,
+   "dur_s": 1.63,
+   "on_screen": "cashier Kyle (red polo) at register",
+   "setting": "lottery shop counter",
+   "light": "warm interior",
+   "props": [
+    "cash register",
+    "scanner",
+    "card reader"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 168%, tilt up",
+   "colours": "#a3864f #5b3d1e #cdb08e",
+   "narration": "He scanned a customer's lottery ticket,",
+   "expression": "smug/side-eye",
+   "sfx": [
+    {
+     "t": 1.21,
+     "kind": "click/tick",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Cashiers"
+  }
+ ]
+}

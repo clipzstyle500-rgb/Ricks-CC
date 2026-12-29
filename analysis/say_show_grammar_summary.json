@@ -1,0 +1,114 @@
+{
+ "shots": 295,
+ "shows_spoken_pct": 42.4,
+ "shots_with_words": 294,
+ "shows_spoken_pct_of_talking": 42.5,
+ "hit_share_of_content_words": 16.4,
+ "hit_offset_median": 0.83,
+ "hit_offset_p25_p75": [
+  0.36,
+  1.31
+ ],
+ "hit_pos_in_shot_median": 0.36,
+ "picture_before_word_pct": 57.8,
+ "on_word_pct": 2.0,
+ "word_before_picture_pct": 40.2,
+ "by_video": {
+  "Brain": 36.0,
+  "Burglar": 41.0,
+  "Cashiers": 42.0,
+  "Grave Bell": 33.0,
+  "Instinct": 56.0,
+  "Job Japan": 27.0,
+  "Pink Prison": 46.0,
+  "Railroads": 45.0,
+  "Roller Coasters": 39.0,
+  "Storm Oil": 45.0,
+  "Window": 69.0
+ },
+ "char_vs_nochar": {
+  "false": 45.0,
+  "true": 42.0
+ },
+ "text_shots_show_spoken": 46.0,
+ "random_shows_spoken_pct": 18.1,
+ "size_matrix": {
+  "wide": {
+   "wide": 50,
+   "medium": 46,
+   "close-up": 7,
+   "insert": 12
+  },
+  "medium": {
+   "wide": 49,
+   "medium": 49,
+   "close-up": 11,
+   "insert": 6
+  },
+  "close-up": {
+   "wide": 7,
+   "medium": 7,
+   "close-up": 3,
+   "insert": 7
+  },
+  "insert": {
+   "wide": 11,
+   "medium": 10,
+   "close-up": 4,
+   "insert": 5
+  }
+ },
+ "size_ratio_vs_random": {
+  "wide": {
+   "wide": 1.06,
+   "medium": 1.01,
+   "close-up": 0.69,
+   "insert": 0.99
+  },
+  "medium": {
+   "wide": 1.03,
+   "medium": 1.08,
+   "close-up": 1.09,
+   "insert": 0.49
+  },
+  "close-up": {
+   "wide": 0.71,
+   "medium": 0.74,
+   "close-up": 1.42,
+   "insert": 2.76
+  },
+  "insert": {
+   "wide": 0.89,
+   "medium": 0.85,
+   "close-up": 1.51,
+   "insert": 1.58
+  }
+ },
+ "same_size_cut_pct": 37.7,
+ "same_angle_cut_pct": 28.9,
+ "same_size_and_angle_pct": 14.4,
+ "subject_change_pct": 63.4,
+ "first_shot_size": {
+  "wide": 6,
+  "medium": 4,
+  "close-up": 1
+ },
+ "last_shot_size": {
+  "medium": 7,
+  "wide": 4
+ },
+ "size_run_max": 7,
+ "size_run_mean": 1.57,
+ "angle_counts": {
+  "high": 83,
+  "low": 80,
+  "eye": 79,
+  "top": 23,
+  "ground": 19,
+  "pov": 5,
+  "ots": 5,
+  "graphic": 1
+ },
+ "angle_flip_high_low": 39,
+ "angle_pairs_total": 284
+}

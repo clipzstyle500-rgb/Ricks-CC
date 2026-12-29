@@ -1,0 +1,233 @@
+{
+ "id": "rail_tophat",
+ "video": "Railroads",
+ "role": "rich tycoon in top hat",
+ "hair": "hidden by black top hat",
+ "head": "standard",
+ "eyes": "happy arcs",
+ "brows": "thick",
+ "mouth": "smile",
+ "extras": "top hat, money bags, tea cup, parasol",
+ "dress": "black suit",
+ "colours": [
+  "#1e1e22 black"
+ ],
+ "body": "standard",
+ "expr": [
+  "happy",
+  "smug"
+ ],
+ "actions": [
+  "sits on money bags",
+  "drinks tea in red armchair"
+ ],
+ "fx": [],
+ "video_title": "Why Perfect Railroads Don't Work",
+ "head_shared": "white ball head, wider than tall (about 1.1:1), thick dark outline (~3.5% of head width), soft lilac shade on the side away from the light, no nose, no ears",
+ "eyes_shared": "two small solid black ovals, set at mid-head, close together; half-lid (flat top line) for deadpan/smug; big white circles with a black dot for shock; upturned arcs for happy; flat lines for closed",
+ "mouth_shared": "small short line by default; smirk = one-side curve; grin = wide white teeth grid with black lines; shock = small black O; anger = teeth grid with brows down",
+ "body_shared": "soft bean/pill torso (narrow at shoulders, wider at hip), clothes painted on the torso, thin black stick arms with an elbow bend, black ball hands, thin black legs, small black oval shoes",
+ "n_shots": 6,
+ "screen_time_s": 14.5,
+ "shots": [
+  {
+   "shot": 6,
+   "start_s": 10.4,
+   "dur_s": 1.3,
+   "on_screen": "tycoon (top hat) with money bags",
+   "setting": "grand station",
+   "light": "warm",
+   "props": [
+    "money bags",
+    "red podium"
+   ],
+   "effects": [],
+   "foreground": "red podium",
+   "camera": "push-in 143%, pan left, tilt up",
+   "colours": "#312139 #77729a #cf292b",
+   "narration": "whole country's business.",
+   "expression": "neutral/deadpan",
+   "sfx": []
+  },
+  {
+   "shot": 13,
+   "start_s": 21.3,
+   "dur_s": 2.9,
+   "on_screen": "tycoon far; worker hammering",
+   "setting": "trestle",
+   "light": "day",
+   "props": [
+    "hammer"
+   ],
+   "effects": [],
+   "foreground": "rails close",
+   "camera": "push-in 182%, pan right, tilt up",
+   "colours": "#3d2b39 #3e262d #adaac8",
+   "narration": "one. The other company lays their rails end -to -end, perfectly",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 23.65,
+     "kind": "hit/pop",
+     "sounds_like": "a sparkle chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 23.86,
+     "kind": "hit/pop",
+     "sounds_like": "a sparkle chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 14,
+   "start_s": 24.2,
+   "dur_s": 2.4,
+   "on_screen": "tycoon; crane; workers",
+   "setting": "trestle",
+   "light": "day",
+   "props": [
+    "crane",
+    "bunting flags"
+   ],
+   "effects": [],
+   "foreground": "rails",
+   "camera": "pull-out 11%, pan left",
+   "colours": "#4581da #684443 #32283f",
+   "narration": "perfectly smooth, and finishes first. Their trains glide",
+   "expression": "neutral/deadpan",
+   "sfx": []
+  },
+  {
+   "shot": 15,
+   "start_s": 26.6,
+   "dur_s": 1.9,
+   "on_screen": "tycoon drinking tea in red armchair",
+   "setting": "train carriage",
+   "light": "warm interior",
+   "props": [
+    "teacup",
+    "table",
+    "lamps"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 166%",
+   "colours": "#ab2f21 #301b33 #ddd8d9",
+   "narration": "glide across the canyon without a sound,",
+   "expression": "happy/grin",
+   "sfx": []
+  },
+  {
+   "shot": 23,
+   "start_s": 48.0,
+   "dur_s": 2.73,
+   "on_screen": "tycoon tiny under parasol",
+   "setting": "trestle",
+   "light": "day",
+   "props": [
+    "parasol",
+    "lamp posts"
+   ],
+   "effects": [],
+   "foreground": "rails",
+   "camera": "push-in 55%, pan right, tilt up",
+   "colours": "#638fda #6692dc #9c6a82",
+   "narration": "Meanwhile, on the perfect railroad, rails have started groaning",
+   "expression": "neutral/deadpan",
+   "sfx": []
+  },
+  {
+   "shot": 25,
+   "start_s": 51.23,
+   "dur_s": 3.27,
+   "on_screen": "tycoon under umbrella",
+   "setting": "trestle",
+   "light": "day",
+   "props": [
+    "umbrella",
+    "deck chair"
+   ],
+   "effects": [],
+   "foreground": "rails",
+   "camera": "push-in 237%, pan left, tilt down",
+   "colours": "#6d3a3c #4a2c3b #b89db4",
+   "narration": "the afternoon sun, pushing against each other like they want to get out. On",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 51.23,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 52.22,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 52.47,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    }
+   ]
+  }
+ ],
+ "props_seen": [
+  "bunting flags",
+  "crane",
+  "deck chair",
+  "hammer",
+  "lamp posts",
+  "lamps",
+  "money bags",
+  "parasol",
+  "red podium",
+  "table",
+  "teacup",
+  "umbrella"
+ ],
+ "effects_seen": [],
+ "camera_moves": [
+  "shot 6: push-in 143%, pan left, tilt up",
+  "shot 13: push-in 182%, pan right, tilt up",
+  "shot 14: pull-out 11%, pan left",
+  "shot 15: push-in 166%",
+  "shot 23: push-in 55%, pan right, tilt up",
+  "shot 25: push-in 237%, pan left, tilt down"
+ ],
+ "sounds": [
+  "13@23.65s hit/pop (a sparkle chime)",
+  "13@23.86s hit/pop (a sparkle chime)",
+  "25@51.23s hit/pop (a notification chime)",
+  "25@52.22s hit/pop (a notification chime)",
+  "25@52.47s hit/pop (a notification chime)"
+ ],
+ "music": {
+  "present_pct": 100.0,
+  "style": [
+   "tense suspense music",
+   "corporate upbeat background music"
+  ],
+  "mood": [
+   "tense music",
+   "dreamy music"
+  ],
+  "plays": [
+   [
+    0.0,
+    65.0
+   ]
+  ],
+  "stops": []
+ }
+}

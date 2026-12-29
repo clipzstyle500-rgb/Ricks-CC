@@ -1,0 +1,52 @@
+{
+ "name": "knitting needles",
+ "videos": [
+  "Pink Prison"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 25,
+   "start_s": 57.3,
+   "dur_s": 7.23,
+   "on_screen": "big prisoner knitting a scarf, happy",
+   "setting": "pink cell",
+   "light": "pink",
+   "props": [
+    "stopwatch",
+    "knitting needles",
+    "pink striped scarf"
+   ],
+   "effects": [],
+   "foreground": "stopwatch",
+   "camera": "push-in 75%, pan left, tilt down",
+   "colours": "#f09dbb #d25e88 #948e97",
+   "narration": "So jails used it to calm their most violent prisoners. But only works for 15 minutes. Leave someone in any longer, and does the exact",
+   "expression": "eyes closed",
+   "sfx": [
+    {
+     "t": 60.38,
+     "kind": "hit/pop",
+     "sounds_like": "a sparkle chime",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 61.2,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 64.33,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Pink Prison"
+  }
+ ]
+}

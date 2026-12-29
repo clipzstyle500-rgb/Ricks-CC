@@ -1,0 +1,28 @@
+{
+ "name": "certificate",
+ "videos": [
+  "Grave Bell"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 20,
+   "start_s": 40.73,
+   "dur_s": 0.47,
+   "on_screen": "mustache man holding death certificate",
+   "setting": "coffin close",
+   "light": "warm",
+   "props": [
+    "certificate"
+   ],
+   "effects": [],
+   "foreground": "coffin frame",
+   "camera": "pull-out 31%, tilt down",
+   "colours": "#ead6b4 #eed8b1 #322226",
+   "narration": "his death.",
+   "expression": "smug/side-eye",
+   "sfx": [],
+   "video": "Grave Bell"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "type": "smirk",
+ "category": "mouths",
+ "look": "One-side curl. Smug.",
+ "refs": [
+  "ref_1_Brain_003.0.jpg",
+  "ref_2_Brain_038.7.jpg",
+  "ref_3_Coaster_063.0.jpg"
+ ],
+ "study_only": true
+}

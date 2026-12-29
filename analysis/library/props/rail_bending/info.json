@@ -1,0 +1,38 @@
+{
+ "name": "rail bending",
+ "videos": [
+  "Railroads"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 24,
+   "start_s": 50.73,
+   "dur_s": 0.5,
+   "on_screen": "-",
+   "setting": "rail macro",
+   "light": "day",
+   "props": [
+    "rail bending"
+   ],
+   "effects": [
+    "glow on rail"
+   ],
+   "foreground": "rail close",
+   "camera": "push-in 6%, pan left, tilt down",
+   "colours": "#412734 #442a35 #3f2834",
+   "narration": "groaning in",
+   "expression": "-",
+   "sfx": [
+    {
+     "t": 50.95,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Railroads"
+  }
+ ]
+}

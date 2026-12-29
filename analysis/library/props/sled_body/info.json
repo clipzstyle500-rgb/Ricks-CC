@@ -1,0 +1,30 @@
+{
+ "name": "sled/body",
+ "videos": [
+  "Grave Bell"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 12,
+   "start_s": 22.0,
+   "dur_s": 1.8,
+   "on_screen": "woman dragging something; man by porch",
+   "setting": "snowy street",
+   "light": "blue night",
+   "props": [
+    "sled/body"
+   ],
+   "effects": [
+    "snow"
+   ],
+   "foreground": "-",
+   "camera": "push-in 30%, pan right",
+   "colours": "#16359f #3256d9 #9595d0",
+   "narration": "drags the doctor out of bed, and he goes,",
+   "expression": "neutral/deadpan",
+   "sfx": [],
+   "video": "Grave Bell"
+  }
+ ]
+}

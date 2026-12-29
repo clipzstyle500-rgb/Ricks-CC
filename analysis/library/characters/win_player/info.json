@@ -1,0 +1,345 @@
+{
+ "id": "win_player",
+ "video": "Window",
+ "role": "pachinko player (lead)",
+ "hair": "brown bowl cut",
+ "head": "standard",
+ "eyes": "half-lid, closed grin",
+ "brows": "thick",
+ "mouth": "teeth grin",
+ "extras": "camera strap, ball box",
+ "dress": "orange t-shirt",
+ "colours": [
+  "#e8883a orange",
+  "#7a5232 brown"
+ ],
+ "body": "standard",
+ "expr": [
+  "deadpan",
+  "grin"
+ ],
+ "actions": [
+  "plays pachinko",
+  "carries prize",
+  "walks out"
+ ],
+ "fx": [
+  "neon glow",
+  "ball stream"
+ ],
+ "video_title": "The Window That Breaks Japan's Gambling Law",
+ "head_shared": "white ball head, wider than tall (about 1.1:1), thick dark outline (~3.5% of head width), soft lilac shade on the side away from the light, no nose, no ears",
+ "eyes_shared": "two small solid black ovals, set at mid-head, close together; half-lid (flat top line) for deadpan/smug; big white circles with a black dot for shock; upturned arcs for happy; flat lines for closed",
+ "mouth_shared": "small short line by default; smirk = one-side curve; grin = wide white teeth grid with black lines; shock = small black O; anger = teeth grid with brows down",
+ "body_shared": "soft bean/pill torso (narrow at shoulders, wider at hip), clothes painted on the torso, thin black stick arms with an elbow bend, black ball hands, thin black legs, small black oval shoes",
+ "n_shots": 10,
+ "screen_time_s": 37.5,
+ "shots": [
+  {
+   "shot": 3,
+   "start_s": 4.7,
+   "dur_s": 3.43,
+   "on_screen": "rows of players on stools",
+   "setting": "pachinko hall",
+   "light": "bright interior",
+   "props": [
+    "pachinko machines",
+    "red stools"
+   ],
+   "effects": [],
+   "foreground": "stool close",
+   "camera": "push-in 779%, tilt down",
+   "colours": "#50221f #916c56 #cbbeb1",
+   "narration": "Inside, thousands of machines are flashing and screaming while people",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 6.5,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 4,
+   "start_s": 8.13,
+   "dur_s": 2.37,
+   "on_screen": "players; tower of ball boxes",
+   "setting": "pachinko hall",
+   "light": "bright",
+   "props": [
+    "ball box tower"
+   ],
+   "effects": [],
+   "foreground": "box tower",
+   "camera": "push-in 152%, pan left, tilt down",
+   "colours": "#916f56 #431b17 #e8c9a7",
+   "narration": "carry out buckets full of steel balls. Police",
+   "expression": "neutral/deadpan",
+   "sfx": []
+  },
+  {
+   "shot": 5,
+   "start_s": 10.5,
+   "dur_s": 3.33,
+   "on_screen": "guard; player with prize",
+   "setting": "prize hall entrance",
+   "light": "neon night",
+   "props": [
+    "door"
+   ],
+   "effects": [
+    "neon"
+   ],
+   "foreground": "-",
+   "camera": "pan right",
+   "colours": "#27192b #483966 #d9ad85",
+   "narration": "Police stroll right past the door, but nobody ever gets arrested. So,",
+   "expression": "neutral/deadpan",
+   "sfx": []
+  },
+  {
+   "shot": 6,
+   "start_s": 13.83,
+   "dur_s": 2.6,
+   "on_screen": "player grinning, balls pouring",
+   "setting": "pachinko hall",
+   "light": "bright",
+   "props": [
+    "pachinko machine 777",
+    "ball tray"
+   ],
+   "effects": [],
+   "foreground": "player close",
+   "camera": "pull-out 15%, pan left, tilt up",
+   "colours": "#2b1614 #85684e #e2d0b1",
+   "narration": "So, you win a bucket yourself and try to cash it in, but",
+   "expression": "happy/grin",
+   "sfx": [
+    {
+     "t": 15.06,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 7,
+   "start_s": 16.43,
+   "dur_s": 7.57,
+   "on_screen": "player (orange) and clerk",
+   "setting": "prize counter",
+   "light": "warm",
+   "props": [
+    "cookies",
+    "chips",
+    "snacks on shelves"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 228%, pan left",
+   "colours": "#dbc0a9 #683724 #ad7f5f",
+   "narration": "but the counter won't give you a single yen. Instead, can pick cookies, chocolate, bottle of shampoo, or few tiny plastic tokens. The",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 16.94,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 19.82,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 20.39,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 21.5,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 23.9,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 8,
+   "start_s": 24.0,
+   "dur_s": 1.63,
+   "on_screen": "player and clerk with mustache",
+   "setting": "prize counter",
+   "light": "warm",
+   "props": [
+    "prize tokens",
+    "snacks"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 19%",
+   "colours": "#e2cbb5 #531e15 #af7f70",
+   "narration": "The guy in front of you takes the tokens and",
+   "expression": "shocked/worried",
+   "sfx": []
+  },
+  {
+   "shot": 9,
+   "start_s": 25.63,
+   "dur_s": 1.3,
+   "on_screen": "two players walking out",
+   "setting": "exit door",
+   "light": "warm + night",
+   "props": [],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 14%",
+   "colours": "#d5b6a7 #905546 #373c7a",
+   "narration": "heads straight outside. You",
+   "expression": "neutral/deadpan",
+   "sfx": []
+  },
+  {
+   "shot": 10,
+   "start_s": 26.93,
+   "dur_s": 10.1,
+   "on_screen": "player at small window",
+   "setting": "alley",
+   "light": "night",
+   "props": [
+    "bike",
+    "window"
+   ],
+   "effects": [
+    "window glow"
+   ],
+   "foreground": "-",
+   "camera": "push-in 501%, pan left",
+   "colours": "#1f2038 #1c192d #c9b49f",
+   "narration": "follow him around the corner to a little window in wall with no sign. see, that isn't part of gambling hall. It's technically separate shop just happens buy those exact tokens. So,",
+   "expression": "neutral/deadpan",
+   "sfx": []
+  },
+  {
+   "shot": 11,
+   "start_s": 37.03,
+   "dur_s": 3.7,
+   "on_screen": "players with prizes; vending machine",
+   "setting": "prize hall exterior",
+   "light": "night",
+   "props": [
+    "vending machine"
+   ],
+   "effects": [
+    "neon",
+    "lanterns"
+   ],
+   "foreground": "-",
+   "camera": "push-in 29%, pan left",
+   "colours": "#1d1e46 #68343d #9b7d8e",
+   "narration": "So, the hall only ever gives out prizes and shop is just buying one.",
+   "expression": "neutral/deadpan",
+   "sfx": []
+  },
+  {
+   "shot": 13,
+   "start_s": 43.53,
+   "dur_s": 1.5,
+   "on_screen": "police officer with patrol log; players queue; old lady sitting",
+   "setting": "alley",
+   "light": "night + purple",
+   "props": [
+    "clipboard patrol log",
+    "bottle"
+   ],
+   "effects": [],
+   "foreground": "clipboard",
+   "camera": "pull-out 6%",
+   "colours": "#1c1d41 #3b356b #6e7ad0",
+   "narration": "and on paper, nobody gambles.",
+   "expression": "neutral/deadpan",
+   "sfx": []
+  }
+ ],
+ "props_seen": [
+  "ball box tower",
+  "ball tray",
+  "bike",
+  "bottle",
+  "chips",
+  "clipboard patrol log",
+  "cookies",
+  "door",
+  "pachinko machine 777",
+  "pachinko machines",
+  "prize tokens",
+  "red stools",
+  "snacks",
+  "snacks on shelves",
+  "vending machine",
+  "window"
+ ],
+ "effects_seen": [
+  "lanterns",
+  "neon",
+  "window glow"
+ ],
+ "camera_moves": [
+  "shot 3: push-in 779%, tilt down",
+  "shot 4: push-in 152%, pan left, tilt down",
+  "shot 5: pan right",
+  "shot 6: pull-out 15%, pan left, tilt up",
+  "shot 7: push-in 228%, pan left",
+  "shot 8: push-in 19%",
+  "shot 9: push-in 14%",
+  "shot 10: push-in 501%, pan left",
+  "shot 11: push-in 29%, pan left",
+  "shot 13: pull-out 6%"
+ ],
+ "sounds": [
+  "3@6.5s hit/pop (a notification chime)",
+  "6@15.06s hit/pop (a notification chime)",
+  "7@16.94s hit/pop (a notification chime)",
+  "7@19.82s hit/pop (a notification chime)",
+  "7@20.39s hit/pop (a notification chime)",
+  "7@21.5s hit/pop (a notification chime)",
+  "7@23.9s hit/pop (a notification chime)"
+ ],
+ "music": {
+  "present_pct": 100.0,
+  "style": [
+   "tense suspense music",
+   "corporate upbeat background music"
+  ],
+  "mood": [
+   "dreamy music",
+   "tense music"
+  ],
+  "plays": [
+   [
+    0.0,
+    45.0
+   ]
+  ],
+  "stops": []
+ }
+}

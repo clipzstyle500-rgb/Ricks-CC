@@ -1,0 +1,44 @@
+{
+ "name": "fish bait tub",
+ "videos": [
+  "Cashiers"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 23,
+   "start_s": 51.3,
+   "dur_s": 3.6,
+   "on_screen": "-",
+   "setting": "shop shelves top-down",
+   "light": "warm",
+   "props": [
+    "racks of REEL BIG CASH tickets",
+    "fish bait tub"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 23%, tilt up",
+   "colours": "#884730 #3f4143 #c0916c",
+   "narration": "So, they started printing winning tickets as bait and sending undercover agents",
+   "expression": "-",
+   "sfx": [
+    {
+     "t": 53.96,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 54.35,
+     "kind": "click/tick",
+     "sounds_like": "a punch impact",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Cashiers"
+  }
+ ]
+}

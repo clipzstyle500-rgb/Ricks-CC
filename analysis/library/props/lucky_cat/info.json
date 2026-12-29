@@ -1,0 +1,82 @@
+{
+ "name": "lucky cat",
+ "videos": [
+  "Job Japan",
+  "Window"
+ ],
+ "n_shots": 2,
+ "uses": [
+  {
+   "shot": 36,
+   "start_s": 55.3,
+   "dur_s": 3.9,
+   "on_screen": "boss",
+   "setting": "corridor",
+   "light": "warm",
+   "props": [
+    "switch panel",
+    "lucky cat"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 85%, pan right, tilt down",
+   "colours": "#112185 #b199a3 #342a3b",
+   "narration": "So, they take away your work, and friends, just wait, because nobody can",
+   "expression": "happy/grin",
+   "sfx": [
+    {
+     "t": 56.35,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 57.06,
+     "kind": "hit/pop",
+     "sounds_like": "a bubble pop",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 57.72,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 58.04,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Job Japan"
+  },
+  {
+   "shot": 12,
+   "start_s": 40.73,
+   "dur_s": 2.8,
+   "on_screen": "man (sunglasses, cap) at tiny prize-exchange window",
+   "setting": "alley window",
+   "light": "night + warm window",
+   "props": [
+    "window counter",
+    "lucky cat",
+    "OPEN sign"
+   ],
+   "effects": [
+    "window glow"
+   ],
+   "foreground": "man close",
+   "camera": "push-in 30%",
+   "colours": "#1d2545 #9c7c73 #dfc3aa",
+   "narration": "He slides the tokens through, a hand over cash, and",
+   "expression": "smug/side-eye",
+   "sfx": [],
+   "video": "Window"
+  }
+ ]
+}

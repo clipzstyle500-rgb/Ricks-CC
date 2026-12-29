@@ -1,0 +1,12 @@
+{
+ "type": "o_small",
+ "category": "mouths",
+ "look": "Small o. Surprise or talking.",
+ "refs": [
+  "ref_1_Brain_024.0.jpg",
+  "ref_2_Coaster_026.7.jpg",
+  "ref_3_Rail_054.3.jpg",
+  "ref_4_Rail_064.7.jpg"
+ ],
+ "study_only": true
+}

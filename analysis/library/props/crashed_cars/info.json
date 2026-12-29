@@ -1,0 +1,94 @@
+{
+ "name": "crashed cars",
+ "videos": [
+  "Instinct"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 13,
+   "start_s": 17.3,
+   "dur_s": 4.7,
+   "on_screen": "tow-truck guy (cap) in lawn chair",
+   "setting": "roadside",
+   "light": "day",
+   "props": [
+    "tow truck",
+    "crashed cars",
+    "arrow sign"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 53%, pan right, tilt up",
+   "colours": "#9b806a #464437 #cac4c8",
+   "narration": "tow truck guy starts parking out there with a lawn chair. And he's never made more money in his life. Eventually,",
+   "expression": "happy/grin",
+   "sfx": [
+    {
+     "t": 18.2,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 19.07,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 19.4,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 19.71,
+     "kind": "hit/pop",
+     "sounds_like": "a kick drum",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 20.44,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 20.77,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 21.07,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 21.24,
+     "kind": "hit/pop",
+     "sounds_like": "a finger tap on a desk",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 21.4,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Instinct"
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "name": "cart blast",
+ "videos": [
+  "Cart"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 33,
+   "start_s": 60.4,
+   "dur_s": 0.8,
+   "on_screen": "-",
+   "setting": "rampart",
+   "light": "day",
+   "props": [
+    "cart blast"
+   ],
+   "effects": [
+    "white smoke blast"
+   ],
+   "foreground": "cart close",
+   "camera": "near still (slow drift)",
+   "colours": "#4e7243 #435f76 #5b8bd3",
+   "narration": "blast off",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 60.79,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 61.0,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Cart"
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "name": "2 metal plates on floor",
+ "videos": [
+  "Brain"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 2,
+   "start_s": 0.53,
+   "dur_s": 3.37,
+   "on_screen": "sleeper sitting, steel balls in hands",
+   "setting": "dark lab room",
+   "light": "bare bulb",
+   "props": [
+    "wooden chair",
+    "2 metal plates on floor",
+    "stools with balls"
+   ],
+   "effects": [
+    "bulb glow"
+   ],
+   "foreground": "-",
+   "camera": "push-in 19%, tilt down",
+   "colours": "#201814 #6e584a #e7c9b3",
+   "narration": "fall asleep holding two steel balls, you might wake up a genius.",
+   "expression": "eyes closed",
+   "sfx": [
+    {
+     "t": 2.4,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 2.61,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 2.8,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Brain"
+  }
+ ]
+}

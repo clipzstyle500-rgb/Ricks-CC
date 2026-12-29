@@ -1,0 +1,11 @@
+{
+ "type": "side_glance",
+ "category": "eyes",
+ "look": "Half-lid with the pupils pushed to one side. Suspicious.",
+ "refs": [
+  "ref_1_Draw_005.7.jpg",
+  "ref_2_Draw_006.7.jpg",
+  "ref_3_Rail_001.0.jpg"
+ ],
+ "study_only": true
+}

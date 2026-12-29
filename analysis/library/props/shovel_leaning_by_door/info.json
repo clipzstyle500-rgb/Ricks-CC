@@ -1,0 +1,30 @@
+{
+ "name": "shovel leaning by door",
+ "videos": [
+  "Grave Bell"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 23,
+   "start_s": 46.3,
+   "dur_s": 0.7,
+   "on_screen": "-",
+   "setting": "interior night",
+   "light": "dark blue",
+   "props": [
+    "shovel leaning by door"
+   ],
+   "effects": [
+    "dark"
+   ],
+   "foreground": "-",
+   "camera": "pull-out 35%, pan right",
+   "colours": "#1e1336 #383764 #3260b2",
+   "narration": "Instead, she just sits",
+   "expression": "neutral/deadpan",
+   "sfx": [],
+   "video": "Grave Bell"
+  }
+ ]
+}

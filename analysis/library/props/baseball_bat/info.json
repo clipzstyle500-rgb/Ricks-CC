@@ -1,0 +1,54 @@
+{
+ "name": "baseball bat",
+ "videos": [
+  "Burglar"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 15,
+   "start_s": 34.7,
+   "dur_s": 4.5,
+   "on_screen": "man with bat and headlamp on sofa",
+   "setting": "living room night",
+   "light": "moonlight + lantern",
+   "props": [
+    "baseball bat",
+    "lantern",
+    "slippers"
+   ],
+   "effects": [
+    "headlamp glow"
+   ],
+   "foreground": "-",
+   "camera": "pull-out 54%, pan right, tilt down",
+   "colours": "#2c2e5e #2d2f5f #d8d1d6",
+   "narration": "So the dad camps out on couch with a baseball bat, ready to catch whoever's doing this. He wakes",
+   "expression": "angry/determined",
+   "sfx": [
+    {
+     "t": 36.28,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 38.07,
+     "kind": "hit/pop",
+     "sounds_like": "a short beep",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 38.77,
+     "kind": "hit/pop",
+     "sounds_like": "a cartoon boing",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Burglar"
+  }
+ ]
+}

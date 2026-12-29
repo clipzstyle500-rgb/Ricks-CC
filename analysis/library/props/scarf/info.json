@@ -1,0 +1,47 @@
+{
+ "name": "scarf",
+ "videos": [
+  "Pink Prison"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 26,
+   "start_s": 64.53,
+   "dur_s": 0.7,
+   "on_screen": "big prisoner raging, red eyes",
+   "setting": "pink cell",
+   "light": "dark pink",
+   "props": [
+    "stopwatch",
+    "scarf"
+   ],
+   "effects": [
+    "red veins/cracks",
+    "red eyes"
+   ],
+   "foreground": "stopwatch",
+   "camera": "pull-out 43%",
+   "colours": "#a95774 #e688a8 #513341",
+   "narration": "exact opposite.",
+   "expression": "angry/determined",
+   "sfx": [
+    {
+     "t": 64.62,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 64.82,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Pink Prison"
+  }
+ ]
+}

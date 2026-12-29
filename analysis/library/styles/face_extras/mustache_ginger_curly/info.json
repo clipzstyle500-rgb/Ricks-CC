@@ -1,0 +1,10 @@
+{
+ "type": "mustache_ginger_curly",
+ "category": "face_extras",
+ "look": "Curly ginger mustache.",
+ "refs": [
+  "ref_1_Grave_001.3.jpg",
+  "ref_2_Grave_045.0.jpg"
+ ],
+ "study_only": true
+}

@@ -1,0 +1,51 @@
+{
+ "name": "swords",
+ "videos": [
+  "Cart"
+ ],
+ "n_shots": 2,
+ "uses": [
+  {
+   "shot": 5,
+   "start_s": 4.8,
+   "dur_s": 1.2,
+   "on_screen": "general on palanquin, soldiers",
+   "setting": "road to fort",
+   "light": "day",
+   "props": [
+    "parasol",
+    "red palanquin",
+    "swords"
+   ],
+   "effects": [
+    "smoke cloud"
+   ],
+   "foreground": "-",
+   "camera": "push-in 6%",
+   "colours": "#696d46 #b8bfc0 #427ed6",
+   "narration": "straight for his fort, and while everyone",
+   "expression": "",
+   "sfx": [],
+   "video": "Cart"
+  },
+  {
+   "shot": 6,
+   "start_s": 6.0,
+   "dur_s": 1.83,
+   "on_screen": "3 soldiers (beard, chainmail hoods)",
+   "setting": "castle gate",
+   "light": "day",
+   "props": [
+    "swords"
+   ],
+   "effects": [],
+   "foreground": "soldier edge",
+   "camera": "push-in 44%, pan right, tilt down",
+   "colours": "#3a3c42 #737375 #dfdce4",
+   "narration": "everyone else sharpens swords, he's",
+   "expression": "",
+   "sfx": [],
+   "video": "Cart"
+  }
+ ]
+}

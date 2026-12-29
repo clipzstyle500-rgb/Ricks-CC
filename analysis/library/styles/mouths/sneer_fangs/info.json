@@ -1,0 +1,10 @@
+{
+ "type": "sneer_fangs",
+ "category": "mouths",
+ "look": "Smirk with pointed teeth. Villain.",
+ "refs": [
+  "ref_1_Coaster_009.0.jpg",
+  "ref_2_Coaster_028.3.jpg"
+ ],
+ "study_only": true
+}

@@ -1,0 +1,119 @@
+{
+ "name": "ticket",
+ "videos": [
+  "Cashiers"
+ ],
+ "n_shots": 5,
+ "uses": [
+  {
+   "shot": 4,
+   "start_s": 4.1,
+   "dur_s": 1.9,
+   "on_screen": "Kyle talking, holding ticket",
+   "setting": "counter",
+   "light": "warm",
+   "props": [
+    "ticket"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 21%, tilt down",
+   "colours": "#958d5e #d3c8c6 #f5f0ee",
+   "narration": "said, sorry man, not a winner. The guy",
+   "expression": "neutral/deadpan",
+   "sfx": [],
+   "video": "Cashiers"
+  },
+  {
+   "shot": 6,
+   "start_s": 10.6,
+   "dur_s": 1.8,
+   "on_screen": "Kyle's arm in trash can",
+   "setting": "shop back",
+   "light": "warm",
+   "props": [
+    "trash can",
+    "ticket"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 44%, tilt up",
+   "colours": "#97793f #292229 #271f27",
+   "narration": "the cashier is elbow deep in",
+   "expression": "-",
+   "sfx": [],
+   "video": "Cashiers"
+  },
+  {
+   "shot": 7,
+   "start_s": 12.4,
+   "dur_s": 2.0,
+   "on_screen": "Kyle grin",
+   "setting": "vignette",
+   "light": "dark spotlight",
+   "props": [
+    "ticket"
+   ],
+   "effects": [
+    "radial dark vignette",
+    "speed lines"
+   ],
+   "foreground": "ticket",
+   "camera": "push-in 57%",
+   "colours": "#161420 #eae2dc #533c4b",
+   "narration": "trash can, fishing the ticket back out and",
+   "expression": "happy/grin",
+   "sfx": [
+    {
+     "t": 14.05,
+     "kind": "click/tick",
+     "sounds_like": "a punch impact",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Cashiers"
+  },
+  {
+   "shot": 8,
+   "start_s": 14.4,
+   "dur_s": 2.03,
+   "on_screen": "Kyle's hands",
+   "setting": "counter top-down",
+   "light": "warm",
+   "props": [
+    "wallet",
+    "driver license",
+    "ticket"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 14%, tilt down",
+   "colours": "#969398 #bf5021 #2f2031",
+   "narration": "and tucking it into his wallet like it's been all",
+   "expression": "neutral/deadpan",
+   "sfx": [],
+   "video": "Cashiers"
+  },
+  {
+   "shot": 9,
+   "start_s": 16.43,
+   "dur_s": 0.67,
+   "on_screen": "Kyle happy eyes closed",
+   "setting": "counter",
+   "light": "warm",
+   "props": [
+    "ticket",
+    "trash bin"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "tilt down",
+   "colours": "#978f50 #5a362f #ead5c3",
+   "narration": "all along.",
+   "expression": "eyes closed",
+   "sfx": [],
+   "video": "Cashiers"
+  }
+ ]
+}

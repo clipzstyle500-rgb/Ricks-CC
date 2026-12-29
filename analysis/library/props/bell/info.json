@@ -1,0 +1,102 @@
+{
+ "name": "bell",
+ "videos": [
+  "Cashiers",
+  "Grave Bell"
+ ],
+ "n_shots": 3,
+ "uses": [
+  {
+   "shot": 15,
+   "start_s": 25.63,
+   "dur_s": 2.37,
+   "on_screen": "clerk woman (curly hair, glasses) behind glass",
+   "setting": "lottery office",
+   "light": "cool office",
+   "props": [
+    "computer",
+    "form clipboard",
+    "bell",
+    "employee photos"
+   ],
+   "effects": [],
+   "foreground": "Kyle's head (back) foreground",
+   "camera": "push-in 48%",
+   "colours": "#79b6cb #114f7a #7f5b2c",
+   "narration": "office, slides the ticket under glass, and lady at",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 26.59,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 27.81,
+     "kind": "hit/pop",
+     "sounds_like": "a short beep",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Cashiers"
+  },
+  {
+   "shot": 18,
+   "start_s": 37.33,
+   "dur_s": 1.57,
+   "on_screen": "man with mustache standing in coffin",
+   "setting": "parlour day",
+   "light": "warm day",
+   "props": [
+    "coffin on stand",
+    "bell"
+   ],
+   "effects": [],
+   "foreground": "coffin close",
+   "camera": "pull-out 32%, pan right",
+   "colours": "#45302b #4b3530 #9eadb4",
+   "narration": "he was never dead. He owed money",
+   "expression": "smug/side-eye",
+   "sfx": [
+    {
+     "t": 38.52,
+     "kind": "click/tick",
+     "sounds_like": "a video game coin sound",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 38.8,
+     "kind": "click/tick",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Grave Bell"
+  },
+  {
+   "shot": 30,
+   "start_s": 58.53,
+   "dur_s": 0.97,
+   "on_screen": "woman smug",
+   "setting": "graveyard",
+   "light": "pink dawn",
+   "props": [
+    "shovel",
+    "bell"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 6%, tilt down",
+   "colours": "#e3afb6 #6c80f1 #7a4449",
+   "narration": "was all hers.",
+   "expression": "smug/side-eye",
+   "sfx": [],
+   "video": "Grave Bell"
+  }
+ ]
+}

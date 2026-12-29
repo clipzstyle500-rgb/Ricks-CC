@@ -1,0 +1,728 @@
+{
+ "gold": {
+  "title": "The Man Who Painted His Gold Grey",
+  "edit_voice": {
+   "duration_s": 63.43,
+   "shots": 41,
+   "avg_shot_s": 1.55,
+   "hook_avg_shot_s": 1.26,
+   "longest_shot_s": 2.9,
+   "travel_pct": 70.0,
+   "dissolve_pct": 30.0,
+   "cut_pct": 0.0,
+   "fades": 0,
+   "camera_moving_pct": 19.34,
+   "push_in_share_pct": 53.33,
+   "longest_still_gap_s": 2.73,
+   "loudness_lufs": -14.0,
+   "voice_pitch_hz": 148.7,
+   "words": 228,
+   "words_per_s": 3.62,
+   "pace_flatness": 1.15,
+   "longest_pause_s": 0.8,
+   "talk_starts_s": 0.0,
+   "end_after_last_word_s": 0.53,
+   "first_sentence_words": 15,
+   "you_count": 0,
+   "so_count": 5,
+   "you_see": 0,
+   "grade_level": 3.75,
+   "dark_shot_pct": 4.88,
+   "first_transition_s": 1.5,
+   "first_camera_move_s": 1.33,
+   "hard_cut_in_first_1s": 0,
+   "frame0_brightness_offset": 15.72,
+   "hook_sentence_end_s": 3.52,
+   "cuts_on_clause_pct": 47.5,
+   "title_the_x_that": 1,
+   "title_why": 0,
+   "title_what_if": 0
+  },
+  "look": {
+   "L": 50.7,
+   "contrast": 21.3,
+   "black_p1": 1.18,
+   "white_p99": 88.24,
+   "sat": 53.74,
+   "warm_b": 19.99,
+   "red_a": 4.19,
+   "hue_groups": 2.64,
+   "pan_med": 0.08,
+   "pan_p95": 3.74,
+   "zoom_med": 0.09,
+   "zoom_p95": 4.07,
+   "fast_pct": 29.53,
+   "act_med": 5.36,
+   "act_still": 1.55,
+   "frozen_pct": 3.05,
+   "blur_dip": 19.84
+  },
+  "main_colours": [
+   [
+    "#c0c3b9",
+    21.8
+   ],
+   [
+    "#d18b56",
+    14.4
+   ],
+   [
+    "#858f9a",
+    12.7
+   ],
+   [
+    "#859621",
+    12.7
+   ],
+   [
+    "#231c15",
+    12.3
+   ],
+   [
+    "#822f13",
+    12.3
+   ],
+   [
+    "#525132",
+    12.2
+   ],
+   [
+    "#352593",
+    1.5
+   ]
+  ],
+  "sound": {
+   "voice_minus_bed_db": 22.8,
+   "bed_silent_pct": 0.3,
+   "effect_hits": 34,
+   "hits_per_10s": 5.4,
+   "hits_near_scene_change_pct": 21,
+   "chance_pct": 25
+  }
+ },
+ "thief": {
+  "title": "The Thief Who Always Brought It Back",
+  "edit_voice": {
+   "duration_s": 63.23,
+   "shots": 38,
+   "avg_shot_s": 1.66,
+   "hook_avg_shot_s": 1.27,
+   "longest_shot_s": 4.0,
+   "travel_pct": 86.49,
+   "dissolve_pct": 2.7,
+   "cut_pct": 10.81,
+   "fades": 0,
+   "camera_moving_pct": 36.64,
+   "push_in_share_pct": 26.67,
+   "longest_still_gap_s": 3.2,
+   "loudness_lufs": -14.2,
+   "voice_pitch_hz": 149.35,
+   "words": 218,
+   "words_per_s": 3.48,
+   "pace_flatness": 1.3,
+   "longest_pause_s": 0.66,
+   "talk_starts_s": 0.0,
+   "end_after_last_word_s": 0.57,
+   "first_sentence_words": 8,
+   "you_count": 0,
+   "so_count": 2,
+   "you_see": 0,
+   "grade_level": 5.62,
+   "dark_shot_pct": 10.53,
+   "first_transition_s": 0.73,
+   "first_camera_move_s": 0.3,
+   "hard_cut_in_first_1s": 0,
+   "frame0_brightness_offset": 10.19,
+   "hook_sentence_end_s": 2.7,
+   "cuts_on_clause_pct": 51.35,
+   "title_the_x_that": 1,
+   "title_why": 0,
+   "title_what_if": 0
+  },
+  "look": {
+   "L": 52.17,
+   "contrast": 21.06,
+   "black_p1": 2.75,
+   "white_p99": 91.37,
+   "sat": 26.45,
+   "warm_b": 1.74,
+   "red_a": 3.02,
+   "hue_groups": 1.27,
+   "pan_med": 0.16,
+   "pan_p95": 4.63,
+   "zoom_med": 0.17,
+   "zoom_p95": 6.99,
+   "fast_pct": 26.04,
+   "act_med": 10.3,
+   "act_still": 3.63,
+   "frozen_pct": 0.32,
+   "blur_dip": 2.53
+  },
+  "main_colours": [
+   [
+    "#aaa8a8",
+    24.4
+   ],
+   [
+    "#877b73",
+    18.0
+   ],
+   [
+    "#d2cac0",
+    14.3
+   ],
+   [
+    "#373332",
+    10.7
+   ],
+   [
+    "#718db5",
+    10.4
+   ],
+   [
+    "#161213",
+    9.7
+   ],
+   [
+    "#5f5951",
+    9.2
+   ],
+   [
+    "#a25437",
+    3.4
+   ]
+  ],
+  "sound": {
+   "voice_minus_bed_db": 27.3,
+   "bed_silent_pct": 1.7,
+   "effect_hits": 85,
+   "hits_per_10s": 13.4,
+   "hits_near_scene_change_pct": 25,
+   "chance_pct": 23
+  }
+ },
+ "rust": {
+  "title": "Why He Painted Rust on His New Car",
+  "edit_voice": {
+   "duration_s": 73.73,
+   "shots": 38,
+   "avg_shot_s": 1.94,
+   "hook_avg_shot_s": 2.16,
+   "longest_shot_s": 4.27,
+   "travel_pct": 32.43,
+   "dissolve_pct": 2.7,
+   "cut_pct": 64.86,
+   "fades": 0,
+   "camera_moving_pct": 49.19,
+   "push_in_share_pct": 72.97,
+   "longest_still_gap_s": 3.97,
+   "loudness_lufs": -14.2,
+   "voice_pitch_hz": 153.73,
+   "words": 263,
+   "words_per_s": 3.59,
+   "pace_flatness": 1.02,
+   "longest_pause_s": 0.44,
+   "talk_starts_s": 0.0,
+   "end_after_last_word_s": 0.57,
+   "first_sentence_words": 13,
+   "you_count": 0,
+   "so_count": 3,
+   "you_see": 0,
+   "grade_level": 2.77,
+   "dark_shot_pct": 0.0,
+   "first_transition_s": 1.03,
+   "first_camera_move_s": 0.77,
+   "hard_cut_in_first_1s": 0,
+   "frame0_brightness_offset": 9.27,
+   "hook_sentence_end_s": 3.68,
+   "cuts_on_clause_pct": 67.57,
+   "title_the_x_that": 0,
+   "title_why": 1,
+   "title_what_if": 0
+  },
+  "look": {
+   "L": 54.66,
+   "contrast": 21.94,
+   "black_p1": 4.71,
+   "white_p99": 95.29,
+   "sat": 40.01,
+   "warm_b": -4.25,
+   "red_a": 8.47,
+   "hue_groups": 2.0,
+   "pan_med": 0.14,
+   "pan_p95": 1.32,
+   "zoom_med": 0.22,
+   "zoom_p95": 2.7,
+   "fast_pct": 9.45,
+   "act_med": 5.75,
+   "act_still": 3.57,
+   "frozen_pct": 0.5,
+   "blur_dip": 7.86
+  },
+  "main_colours": [
+   [
+    "#e9e2cd",
+    17.1
+   ],
+   [
+    "#375098",
+    16.1
+   ],
+   [
+    "#a9b3cc",
+    15.0
+   ],
+   [
+    "#6d82b2",
+    13.4
+   ],
+   [
+    "#6f5341",
+    13.0
+   ],
+   [
+    "#bb9268",
+    11.5
+   ],
+   [
+    "#2b1d22",
+    10.7
+   ],
+   [
+    "#e3463f",
+    3.1
+   ]
+  ],
+  "sound": {
+   "voice_minus_bed_db": 24.3,
+   "bed_silent_pct": 0.2,
+   "effect_hits": 63,
+   "hits_per_10s": 8.5,
+   "hits_near_scene_change_pct": 19,
+   "chance_pct": 20
+  }
+ },
+ "wifi": {
+  "title": "Why He Painted Wi-Fi on His House",
+  "edit_voice": {
+   "duration_s": 74.8,
+   "shots": 40,
+   "avg_shot_s": 1.87,
+   "hook_avg_shot_s": 1.64,
+   "longest_shot_s": 4.3,
+   "travel_pct": 76.92,
+   "dissolve_pct": 0.0,
+   "cut_pct": 23.08,
+   "fades": 0,
+   "camera_moving_pct": 52.14,
+   "push_in_share_pct": 64.86,
+   "longest_still_gap_s": 2.83,
+   "loudness_lufs": -14.6,
+   "voice_pitch_hz": 148.61,
+   "words": 239,
+   "words_per_s": 3.2,
+   "pace_flatness": 1.12,
+   "longest_pause_s": 0.76,
+   "talk_starts_s": 0.0,
+   "end_after_last_word_s": 0.16,
+   "first_sentence_words": 17,
+   "you_count": 0,
+   "so_count": 4,
+   "you_see": 0,
+   "grade_level": 3.32,
+   "dark_shot_pct": 12.5,
+   "first_transition_s": 1.97,
+   "first_camera_move_s": 0.03,
+   "hard_cut_in_first_1s": 0,
+   "frame0_brightness_offset": 9.13,
+   "hook_sentence_end_s": 4.0,
+   "cuts_on_clause_pct": 53.85,
+   "title_the_x_that": 0,
+   "title_why": 1,
+   "title_what_if": 0
+  },
+  "look": {
+   "L": 50.0,
+   "contrast": 20.29,
+   "black_p1": 6.27,
+   "white_p99": 90.2,
+   "sat": 45.37,
+   "warm_b": 7.47,
+   "red_a": 6.87,
+   "hue_groups": 2.5,
+   "pan_med": 0.2,
+   "pan_p95": 3.43,
+   "zoom_med": 0.37,
+   "zoom_p95": 5.97,
+   "fast_pct": 19.96,
+   "act_med": 7.89,
+   "act_still": 2.28,
+   "frozen_pct": 2.36,
+   "blur_dip": 8.69
+  },
+  "main_colours": [
+   [
+    "#9aa6a7",
+    17.7
+   ],
+   [
+    "#dbcbb5",
+    17.0
+   ],
+   [
+    "#58698a",
+    14.2
+   ],
+   [
+    "#394146",
+    13.8
+   ],
+   [
+    "#281b23",
+    12.4
+   ],
+   [
+    "#e15d4a",
+    9.9
+   ],
+   [
+    "#787a33",
+    9.7
+   ],
+   [
+    "#8a3121",
+    5.4
+   ]
+  ],
+  "sound": {
+   "voice_minus_bed_db": 14.0,
+   "bed_silent_pct": 0.8,
+   "effect_hits": 36,
+   "hits_per_10s": 4.8,
+   "hits_near_scene_change_pct": 28,
+   "chance_pct": 21
+  }
+ },
+ "sheriff": {
+  "title": "The Sheriff Tried to Steal the Farm With One Extra Notch",
+  "edit_voice": {
+   "duration_s": 64.8,
+   "shots": 24,
+   "avg_shot_s": 2.7,
+   "hook_avg_shot_s": 2.78,
+   "longest_shot_s": 7.5,
+   "travel_pct": 73.91,
+   "dissolve_pct": 21.74,
+   "cut_pct": 4.35,
+   "fades": 0,
+   "camera_moving_pct": 50.82,
+   "push_in_share_pct": 56.0,
+   "longest_still_gap_s": 4.67,
+   "loudness_lufs": -25.0,
+   "voice_pitch_hz": 148.14,
+   "words": 242,
+   "words_per_s": 3.74,
+   "pace_flatness": 1.11,
+   "longest_pause_s": 0.4,
+   "talk_starts_s": 0.0,
+   "end_after_last_word_s": 0.18,
+   "first_sentence_words": 20,
+   "you_count": 2,
+   "so_count": 5,
+   "you_see": 1,
+   "grade_level": 3.46,
+   "dark_shot_pct": 20.83,
+   "first_transition_s": 1.33,
+   "first_camera_move_s": 0.03,
+   "hard_cut_in_first_1s": 0,
+   "frame0_brightness_offset": 7.3,
+   "hook_sentence_end_s": 4.52,
+   "cuts_on_clause_pct": 73.91,
+   "title_the_x_that": 0,
+   "title_why": 0,
+   "title_what_if": 0
+  },
+  "look": {
+   "L": 42.29,
+   "contrast": 21.23,
+   "black_p1": 7.06,
+   "white_p99": 88.24,
+   "sat": 61.62,
+   "warm_b": 8.29,
+   "red_a": 18.63,
+   "hue_groups": 2.29,
+   "pan_med": 0.24,
+   "pan_p95": 5.23,
+   "zoom_med": 0.32,
+   "zoom_p95": 3.39,
+   "fast_pct": 16.62,
+   "act_med": 8.19,
+   "act_still": 1.94,
+   "frozen_pct": 4.12,
+   "blur_dip": 12.35
+  },
+  "main_colours": [
+   [
+    "#523221",
+    18.1
+   ],
+   [
+    "#883b1a",
+    16.5
+   ],
+   [
+    "#9a6b4c",
+    16.0
+   ],
+   [
+    "#efd9ce",
+    11.6
+   ],
+   [
+    "#d59a6f",
+    10.9
+   ],
+   [
+    "#311423",
+    10.8
+   ],
+   [
+    "#1b2a7e",
+    9.8
+   ],
+   [
+    "#5469d4",
+    6.3
+   ]
+  ],
+  "sound": {
+   "voice_minus_bed_db": 19.4,
+   "bed_silent_pct": 2.9,
+   "effect_hits": 43,
+   "hits_per_10s": 6.6,
+   "hits_near_scene_change_pct": 5,
+   "chance_pct": 14
+  }
+ },
+ "chopsticks": {
+  "title": "Why Emperors Trusted Silver Chopsticks Big Mistake",
+  "edit_voice": {
+   "duration_s": 64.93,
+   "shots": 43,
+   "avg_shot_s": 1.51,
+   "hook_avg_shot_s": 2.04,
+   "longest_shot_s": 5.7,
+   "travel_pct": 92.86,
+   "dissolve_pct": 7.14,
+   "cut_pct": 0.0,
+   "fades": 0,
+   "camera_moving_pct": 55.8,
+   "push_in_share_pct": 93.33,
+   "longest_still_gap_s": 5.3,
+   "loudness_lufs": -14.1,
+   "voice_pitch_hz": 160.02,
+   "words": 240,
+   "words_per_s": 3.72,
+   "pace_flatness": 1.14,
+   "longest_pause_s": 0.48,
+   "talk_starts_s": 0.0,
+   "end_after_last_word_s": 0.35,
+   "first_sentence_words": 14,
+   "you_count": 1,
+   "so_count": 5,
+   "you_see": 1,
+   "grade_level": 3.22,
+   "dark_shot_pct": 9.3,
+   "first_transition_s": 0.67,
+   "first_camera_move_s": 0.03,
+   "hard_cut_in_first_1s": 0,
+   "frame0_brightness_offset": 33.89,
+   "hook_sentence_end_s": 3.14,
+   "cuts_on_clause_pct": 66.67,
+   "title_the_x_that": 0,
+   "title_why": 1,
+   "title_what_if": 0
+  },
+  "look": {
+   "L": 43.75,
+   "contrast": 22.95,
+   "black_p1": 3.53,
+   "white_p99": 90.98,
+   "sat": 61.06,
+   "warm_b": 22.1,
+   "red_a": 18.54,
+   "hue_groups": 2.27,
+   "pan_med": 1.11,
+   "pan_p95": 17.12,
+   "zoom_med": 0.85,
+   "zoom_p95": 4.65,
+   "fast_pct": 39.37,
+   "act_med": 12.27,
+   "act_still": 6.12,
+   "frozen_pct": 0.56,
+   "blur_dip": 12.77
+  },
+  "main_colours": [
+   [
+    "#5d2319",
+    19.5
+   ],
+   [
+    "#291322",
+    16.9
+   ],
+   [
+    "#a37244",
+    13.3
+   ],
+   [
+    "#b02212",
+    10.9
+   ],
+   [
+    "#b9a28d",
+    10.7
+   ],
+   [
+    "#ebdbcb",
+    10.5
+   ],
+   [
+    "#6b5343",
+    9.4
+   ],
+   [
+    "#e4a435",
+    9.0
+   ]
+  ],
+  "sound": {
+   "voice_minus_bed_db": 15.1,
+   "bed_silent_pct": 0.1,
+   "effect_hits": 28,
+   "hits_per_10s": 4.3,
+   "hits_near_scene_change_pct": 14,
+   "chance_pct": 26
+  }
+ },
+ "bridge": {
+  "title": "She Sawed a Slice Out of a Brand-New Bridge",
+  "edit_voice": {
+   "duration_s": 79.27,
+   "shots": 39,
+   "avg_shot_s": 2.03,
+   "hook_avg_shot_s": 2.36,
+   "longest_shot_s": 4.4,
+   "travel_pct": 86.84,
+   "dissolve_pct": 13.16,
+   "cut_pct": 0.0,
+   "fades": 0,
+   "camera_moving_pct": 45.37,
+   "push_in_share_pct": 63.33,
+   "longest_still_gap_s": 3.2,
+   "loudness_lufs": -13.8,
+   "voice_pitch_hz": 160.19,
+   "words": 281,
+   "words_per_s": 3.6,
+   "pace_flatness": 1.14,
+   "longest_pause_s": 0.7,
+   "talk_starts_s": 0.0,
+   "end_after_last_word_s": 1.29,
+   "first_sentence_words": 25,
+   "you_count": 5,
+   "so_count": 8,
+   "you_see": 0,
+   "grade_level": 3.87,
+   "dark_shot_pct": 2.56,
+   "first_transition_s": 2.13,
+   "first_camera_move_s": 0.87,
+   "hard_cut_in_first_1s": 0,
+   "frame0_brightness_offset": 10.42,
+   "hook_sentence_end_s": 5.52,
+   "cuts_on_clause_pct": 47.37,
+   "title_the_x_that": 0,
+   "title_why": 0,
+   "title_what_if": 0
+  },
+  "look": {
+   "L": 50.87,
+   "contrast": 21.47,
+   "black_p1": 3.14,
+   "white_p99": 96.08,
+   "sat": 45.07,
+   "warm_b": 9.09,
+   "red_a": 3.32,
+   "hue_groups": 3.68,
+   "pan_med": 0.18,
+   "pan_p95": 3.89,
+   "zoom_med": 0.2,
+   "zoom_p95": 2.23,
+   "fast_pct": 10.89,
+   "act_med": 15.96,
+   "act_still": 10.4,
+   "frozen_pct": 0.63,
+   "blur_dip": 18.41
+  },
+  "main_colours": [
+   [
+    "#5a726b",
+    21.2
+   ],
+   [
+    "#444561",
+    15.5
+   ],
+   [
+    "#93a17a",
+    12.7
+   ],
+   [
+    "#e9ddcc",
+    11.6
+   ],
+   [
+    "#a24f35",
+    11.4
+   ],
+   [
+    "#2c2223",
+    11.1
+   ],
+   [
+    "#e3a759",
+    10.5
+   ],
+   [
+    "#8ba2c0",
+    5.9
+   ]
+  ],
+  "sound": {
+   "voice_minus_bed_db": 24.2,
+   "bed_silent_pct": 1.5,
+   "effect_hits": 100,
+   "hits_per_10s": 12.6,
+   "hits_near_scene_change_pct": 22,
+   "chance_pct": 19
+  }
+ },
+ "ricks_median_look": {
+  "L": 46.7,
+  "contrast": 19.64,
+  "black_p1": 9.41,
+  "white_p99": 94.9,
+  "sat": 46.62,
+  "warm_b": -2.81,
+  "red_a": 10.15,
+  "hue_groups": 2.29,
+  "pan_med": 0.23,
+  "pan_p95": 2.56,
+  "zoom_med": 0.33,
+  "zoom_p95": 4.03,
+  "fast_pct": 11.04,
+  "act_med": 4.17,
+  "act_still": 1.63,
+  "frozen_pct": 4.2,
+  "blur_dip": 7.44
+ }
+}

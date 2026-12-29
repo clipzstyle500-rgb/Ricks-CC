@@ -1,0 +1,105 @@
+{
+ "name": "steering wheel",
+ "videos": [
+  "Instinct"
+ ],
+ "n_shots": 3,
+ "uses": [
+  {
+   "shot": 17,
+   "start_s": 25.73,
+   "dur_s": 1.27,
+   "on_screen": "sheriff at wheel",
+   "setting": "in car close",
+   "light": "day",
+   "props": [
+    "steering wheel",
+    "dashboard turtle toy"
+   ],
+   "effects": [],
+   "foreground": "car door star close",
+   "camera": "push-in 74%",
+   "colours": "#3e4037 #3e4036 #867a69",
+   "narration": "hour with both hands on the wheel",
+   "expression": "shocked/worried",
+   "sfx": [],
+   "video": "Instinct"
+  },
+  {
+   "shot": 26,
+   "start_s": 43.5,
+   "dur_s": 2.0,
+   "on_screen": "-",
+   "setting": "driver POV night rain",
+   "light": "dark rain night",
+   "props": [
+    "steering wheel",
+    "dashboard"
+   ],
+   "effects": [
+    "rain",
+    "headlights"
+   ],
+   "foreground": "dashboard foreground",
+   "camera": "push-in 31%",
+   "colours": "#1b1a1f #1c1c21 #8e9399",
+   "narration": "Well, it's called target fixation.",
+   "expression": "-",
+   "sfx": [],
+   "video": "Instinct"
+  },
+  {
+   "shot": 28,
+   "start_s": 49.3,
+   "dur_s": 2.6,
+   "on_screen": "-",
+   "setting": "driver POV",
+   "light": "night rain",
+   "props": [
+    "steering wheel",
+    "dashboard",
+    "arrow sign ahead"
+   ],
+   "effects": [
+    "rain",
+    "sign glow"
+   ],
+   "foreground": "dashboard",
+   "camera": "push-in 30%",
+   "colours": "#212125 #616166 #715140",
+   "narration": "Especially with a giant flashing arrow pointing at it. So every",
+   "expression": "-",
+   "sfx": [
+    {
+     "t": 50.1,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 50.44,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 50.9,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 51.17,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Instinct"
+  }
+ ]
+}

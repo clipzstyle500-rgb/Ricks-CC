@@ -1,0 +1,12 @@
+{
+ "type": "wavy",
+ "category": "mouths",
+ "look": "Wavy ~ line. Scared or uneasy.",
+ "refs": [
+  "ref_1_Brain_018.7.jpg",
+  "ref_2_Brain_034.7.jpg",
+  "ref_3_Draw_017.0.jpg",
+  "ref_4_Job_019.3.jpg"
+ ],
+ "study_only": true
+}

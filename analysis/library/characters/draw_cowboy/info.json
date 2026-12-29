@@ -1,0 +1,370 @@
+{
+ "id": "draw_cowboy",
+ "video": "Second Draw",
+ "role": "mustache cowboy",
+ "hair": "hidden by cream cowboy hat",
+ "head": "standard",
+ "eyes": "half-lid",
+ "brows": "thick",
+ "mouth": "black mustache + straw",
+ "extras": "straw in mouth, big belt buckle, holster, beer mug",
+ "dress": "teal shirt, brown long vest",
+ "colours": [
+  "#2aa0a0 teal",
+  "#7a5232 brown vest",
+  "#e8dcc0 hat"
+ ],
+ "body": "standard, tall",
+ "expr": [
+  "deadpan",
+  "calm"
+ ],
+ "actions": [
+  "walks out with beer",
+  "rides horse",
+  "hand near holster"
+ ],
+ "fx": [
+  "sunset grade"
+ ],
+ "video_title": "Why the Second Draw Always Wins",
+ "head_shared": "white ball head, wider than tall (about 1.1:1), thick dark outline (~3.5% of head width), soft lilac shade on the side away from the light, no nose, no ears",
+ "eyes_shared": "two small solid black ovals, set at mid-head, close together; half-lid (flat top line) for deadpan/smug; big white circles with a black dot for shock; upturned arcs for happy; flat lines for closed",
+ "mouth_shared": "small short line by default; smirk = one-side curve; grin = wide white teeth grid with black lines; shock = small black O; anger = teeth grid with brows down",
+ "body_shared": "soft bean/pill torso (narrow at shoulders, wider at hip), clothes painted on the torso, thin black stick arms with an elbow bend, black ball hands, thin black legs, small black oval shoes",
+ "n_shots": 10,
+ "screen_time_s": 26.5,
+ "shots": [
+  {
+   "shot": 3,
+   "start_s": 1.6,
+   "dur_s": 1.1,
+   "on_screen": "cowboy far; bullet",
+   "setting": "street",
+   "light": "day",
+   "props": [
+    "bullet"
+   ],
+   "effects": [
+    "depth blur"
+   ],
+   "foreground": "bullet close",
+   "camera": "push-in 26%, pan left, tilt down",
+   "colours": "#c9ab8f #3b92f6 #4c4c6c",
+   "narration": "one rule. Never",
+   "expression": "",
+   "sfx": []
+  },
+  {
+   "shot": 4,
+   "start_s": 2.7,
+   "dur_s": 1.63,
+   "on_screen": "cowboy holster",
+   "setting": "street",
+   "light": "day",
+   "props": [
+    "bullet",
+    "holster with gun"
+   ],
+   "effects": [
+    "motion"
+   ],
+   "foreground": "holster close",
+   "camera": "push-in 60%, pan right, tilt up",
+   "colours": "#3b5c8f #3d5c90 #43343f",
+   "narration": "draw first. Imagine you're standing",
+   "expression": "",
+   "sfx": []
+  },
+  {
+   "shot": 6,
+   "start_s": 8.43,
+   "dur_s": 1.2,
+   "on_screen": "cowboy waist with holster",
+   "setting": "street close",
+   "light": "day",
+   "props": [
+    "holster",
+    "belt buckle"
+   ],
+   "effects": [],
+   "foreground": "holster close",
+   "camera": "pull-out 24%, tilt down",
+   "colours": "#5f4b54 #c5a990 #3ba4ce",
+   "narration": "His hands are at his sides,",
+   "expression": "",
+   "sfx": []
+  },
+  {
+   "shot": 7,
+   "start_s": 9.63,
+   "dur_s": 4.87,
+   "on_screen": "sheriff-like cowboy (white hat, mustache, straw in mouth)",
+   "setting": "street",
+   "light": "day",
+   "props": [
+    "holster"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 31%, pan left, tilt down",
+   "colours": "#2889f8 #cbaf96 #5f4452",
+   "narration": "he hasn't even looked at his gun, and just nods you says, you. So grab for your gun",
+   "expression": "",
+   "sfx": []
+  },
+  {
+   "shot": 12,
+   "start_s": 21.03,
+   "dur_s": 4.67,
+   "on_screen": "cowboy with beer mug walking out",
+   "setting": "saloon front",
+   "light": "day",
+   "props": [
+    "beer mug"
+   ],
+   "effects": [],
+   "foreground": "sign post",
+   "camera": "pull-out 40%, pan left",
+   "colours": "#c49b74 #442c37 #e6caa5",
+   "narration": "Eddie isn't even fast. He'd lose a race to the saloon against guy carrying two beers. But men",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 22.94,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 25.62,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": false,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 13,
+   "start_s": 25.7,
+   "dur_s": 1.0,
+   "on_screen": "cowboy on horse; others",
+   "setting": "street sunset",
+   "light": "sunset",
+   "props": [
+    "horse"
+   ],
+   "effects": [
+    "long shadows",
+    "dust"
+   ],
+   "foreground": "-",
+   "camera": "pull-out 9%, pan right",
+   "colours": "#4c3f59 #697bb1 #d29a6b",
+   "narration": "men ride in from three",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 26.65,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 14,
+   "start_s": 26.7,
+   "dur_s": 4.5,
+   "on_screen": "cowboys and horses; man lying",
+   "setting": "street sunset",
+   "light": "sunset",
+   "props": [
+    "horses"
+   ],
+   "effects": [
+    "dust",
+    "long shadows"
+   ],
+   "foreground": "-",
+   "camera": "push-in 25%, pan left, tilt up",
+   "colours": "#d7985f #503f55 #362b3e",
+   "narration": "three states away to duel him, and every one of them goes down the exact same way. only",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 26.65,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 26.87,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 27.31,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 29.01,
+     "kind": "click/tick",
+     "sounds_like": "a punch impact",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 29.57,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 30.13,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 15,
+   "start_s": 31.2,
+   "dur_s": 4.3,
+   "on_screen": "young gunslinger (tongue out) and mustache cowboy",
+   "setting": "street",
+   "light": "day",
+   "props": [],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 50%, tilt up",
+   "colours": "#4e3e59 #bb7e55 #7576a0",
+   "narration": "only weird thing anyone ever notices is that Eddie never looks at your face, he just stares",
+   "expression": "",
+   "sfx": []
+  },
+  {
+   "shot": 16,
+   "start_s": 35.5,
+   "dur_s": 1.3,
+   "on_screen": "two cowboys hands near holsters",
+   "setting": "street close",
+   "light": "day",
+   "props": [
+    "holsters",
+    "buckles"
+   ],
+   "effects": [
+    "sweat drop"
+   ],
+   "foreground": "cowboys close",
+   "camera": "push-in 14%, tilt up",
+   "colours": "#362d4b #97514a #e6b98c",
+   "narration": "stares at your hand. see,",
+   "expression": "",
+   "sfx": []
+  },
+  {
+   "shot": 29,
+   "start_s": 54.1,
+   "dur_s": 1.97,
+   "on_screen": "young gunslinger and cowboy smoking",
+   "setting": "street night",
+   "light": "blue night",
+   "props": [
+    "cigarette"
+   ],
+   "effects": [
+    "smoke"
+   ],
+   "foreground": "-",
+   "camera": "pull-out 13%, tilt down",
+   "colours": "#0d1c68 #7f5a71 #f2d2ad",
+   "narration": "and lets his body react on its own.",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 55.07,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": false,
+     "on_cut": true
+    }
+   ]
+  }
+ ],
+ "props_seen": [
+  "beer mug",
+  "belt buckle",
+  "buckles",
+  "bullet",
+  "cigarette",
+  "holster",
+  "holster with gun",
+  "holsters",
+  "horse",
+  "horses"
+ ],
+ "effects_seen": [
+  "depth blur",
+  "dust",
+  "long shadows",
+  "motion",
+  "smoke",
+  "sweat drop"
+ ],
+ "camera_moves": [
+  "shot 3: push-in 26%, pan left, tilt down",
+  "shot 4: push-in 60%, pan right, tilt up",
+  "shot 6: pull-out 24%, tilt down",
+  "shot 7: pull-out 31%, pan left, tilt down",
+  "shot 12: pull-out 40%, pan left",
+  "shot 13: pull-out 9%, pan right",
+  "shot 14: push-in 25%, pan left, tilt up",
+  "shot 15: push-in 50%, tilt up",
+  "shot 16: push-in 14%, tilt up",
+  "shot 29: pull-out 13%, tilt down"
+ ],
+ "sounds": [
+  "12@22.94s hit/pop (a notification chime)",
+  "12@25.62s hit/pop (a punch impact)",
+  "13@26.65s hit/pop (a video game coin sound)",
+  "14@26.65s hit/pop (a video game coin sound)",
+  "14@26.87s hit/pop (a video game coin sound)",
+  "14@27.31s hit/pop (a notification chime)",
+  "14@29.01s click/tick (a punch impact)",
+  "14@29.57s hit/pop (a notification chime)",
+  "14@30.13s hit/pop (a notification chime)",
+  "29@55.07s hit/pop (a punch impact)"
+ ],
+ "music": {
+  "present_pct": 100.0,
+  "style": [
+   "tense suspense music",
+   "corporate upbeat background music"
+  ],
+  "mood": [
+   "tense music",
+   "dreamy music"
+  ],
+  "plays": [
+   [
+    0.0,
+    56.0
+   ]
+  ],
+  "stops": []
+ }
+}

@@ -1,0 +1,112 @@
+{
+ "name": "cruiser",
+ "videos": [
+  "Instinct"
+ ],
+ "n_shots": 3,
+ "uses": [
+  {
+   "shot": 16,
+   "start_s": 24.5,
+   "dur_s": 1.23,
+   "on_screen": "sheriff in cruiser; old lady crossing",
+   "setting": "road",
+   "light": "day",
+   "props": [
+    "cruiser",
+    "YOUR SPEED sign 15"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 170%",
+   "colours": "#7a92ae #c7ced1 #424646",
+   "narration": "goes 15 miles an hour",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 24.76,
+     "kind": "hit/pop",
+     "sounds_like": "a short beep",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Instinct"
+  },
+  {
+   "shot": 18,
+   "start_s": 27.0,
+   "dur_s": 2.9,
+   "on_screen": "-",
+   "setting": "tree",
+   "light": "day",
+   "props": [
+    "cruiser",
+    "arrow sign"
+   ],
+   "effects": [],
+   "foreground": "grass",
+   "camera": "push-in 84%, pan right, tilt up",
+   "colours": "#2d3622 #949c36 #98989a",
+   "narration": "wheel and slams right into it. He climbs out furious,",
+   "expression": "-",
+   "sfx": [
+    {
+     "t": 27.52,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 27.84,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 28.87,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 29.27,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 29.65,
+     "kind": "hit/pop",
+     "sounds_like": "a bass note",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Instinct"
+  },
+  {
+   "shot": 24,
+   "start_s": 37.2,
+   "dur_s": 1.0,
+   "on_screen": "sheriff driving cruiser",
+   "setting": "road",
+   "light": "day",
+   "props": [
+    "cruiser"
+   ],
+   "effects": [],
+   "foreground": "cruiser close",
+   "camera": "pull-out 20%, tilt down",
+   "colours": "#7f6e6a #5b4b47 #e6dad4",
+   "narration": "the sheriff drives back out",
+   "expression": "angry/determined",
+   "sfx": [],
+   "video": "Instinct"
+  }
+ ]
+}

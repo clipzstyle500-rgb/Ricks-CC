@@ -1,0 +1,40 @@
+{
+ "name": "car with red tail lights",
+ "videos": [
+  "Instinct"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 27,
+   "start_s": 45.5,
+   "dur_s": 3.8,
+   "on_screen": "-",
+   "setting": "road at night in rain",
+   "light": "dark rain night",
+   "props": [
+    "car with red tail lights"
+   ],
+   "effects": [
+    "rain",
+    "fog",
+    "headlight glow"
+   ],
+   "foreground": "-",
+   "camera": "pan right, tilt down",
+   "colours": "#4e5466 #363340 #332933",
+   "narration": "After miles of nothing, that tree sticks out like a lighthouse. Especially",
+   "expression": "-",
+   "sfx": [
+    {
+     "t": 45.91,
+     "kind": "whoosh/riser",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Instinct"
+  }
+ ]
+}

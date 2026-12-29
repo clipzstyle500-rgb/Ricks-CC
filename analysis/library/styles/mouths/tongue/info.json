@@ -1,0 +1,10 @@
+{
+ "type": "tongue",
+ "category": "mouths",
+ "look": "Tongue out. Silly or dazed.",
+ "refs": [
+  "ref_1_Cart_014.0.jpg",
+  "ref_2_Draw_031.3.jpg"
+ ],
+ "study_only": true
+}

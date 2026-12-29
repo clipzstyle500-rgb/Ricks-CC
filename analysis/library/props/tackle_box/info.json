@@ -1,0 +1,30 @@
+{
+ "name": "tackle box",
+ "videos": [
+  "Cashiers"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 24,
+   "start_s": 54.9,
+   "dur_s": 0.9,
+   "on_screen": "customer in hat with tackle box",
+   "setting": "shop exterior night",
+   "light": "blue night",
+   "props": [
+    "tackle box"
+   ],
+   "effects": [
+    "neon glow"
+   ],
+   "foreground": "-",
+   "camera": "pull-out 39%, pan left",
+   "colours": "#101e71 #2d5eae #d5ccc2",
+   "narration": "agents into stores",
+   "expression": "neutral/deadpan",
+   "sfx": [],
+   "video": "Cashiers"
+  }
+ ]
+}

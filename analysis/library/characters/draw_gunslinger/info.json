@@ -1,0 +1,413 @@
+{
+ "id": "draw_gunslinger",
+ "video": "Second Draw",
+ "role": "gunslinger Eddie (lead)",
+ "hair": "hidden by black flat-brim hat with band",
+ "head": "standard",
+ "eyes": "half-lid smug, dizzy spirals, wide circles",
+ "brows": "thick",
+ "mouth": "teeth grid, smirk, tongue out (young)",
+ "extras": "black hat, revolver, holster, bandage",
+ "dress": "red shirt with white fringe stitch lines on the chest",
+ "colours": [
+  "#c82a2a red",
+  "#1e1e22 hat"
+ ],
+ "body": "standard",
+ "expr": [
+  "smug",
+  "sweat",
+  "dizzy",
+  "shock",
+  "face-down"
+ ],
+ "actions": [
+  "aims revolver",
+  "draws from holster",
+  "falls face-down in sand",
+  "eats beans",
+  "catches phone"
+ ],
+ "fx": [
+  "golden fire aura",
+  "bullet with motion trail",
+  "face imprint in sand",
+  "bandage + bruise"
+ ],
+ "video_title": "Why the Second Draw Always Wins",
+ "head_shared": "white ball head, wider than tall (about 1.1:1), thick dark outline (~3.5% of head width), soft lilac shade on the side away from the light, no nose, no ears",
+ "eyes_shared": "two small solid black ovals, set at mid-head, close together; half-lid (flat top line) for deadpan/smug; big white circles with a black dot for shock; upturned arcs for happy; flat lines for closed",
+ "mouth_shared": "small short line by default; smirk = one-side curve; grin = wide white teeth grid with black lines; shock = small black O; anger = teeth grid with brows down",
+ "body_shared": "soft bean/pill torso (narrow at shoulders, wider at hip), clothes painted on the torso, thin black stick arms with an elbow bend, black ball hands, thin black legs, small black oval shoes",
+ "n_shots": 12,
+ "screen_time_s": 23.3,
+ "shots": [
+  {
+   "shot": 1,
+   "start_s": 0.0,
+   "dur_s": 0.93,
+   "on_screen": "gunslinger (black hat, red shirt) aiming revolver",
+   "setting": "western street",
+   "light": "bright day",
+   "props": [
+    "revolver"
+   ],
+   "effects": [],
+   "foreground": "gun close",
+   "camera": "push-in 7%",
+   "colours": "#ab9081 #69b2f9 #483a49",
+   "narration": "The fastest gun in",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 0.7,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": false,
+     "on_cut": true
+    }
+   ]
+  },
+  {
+   "shot": 5,
+   "start_s": 4.33,
+   "dur_s": 4.1,
+   "on_screen": "gunslinger sweating; man far",
+   "setting": "street",
+   "light": "day",
+   "props": [
+    "revolver"
+   ],
+   "effects": [
+    "sweat drop"
+   ],
+   "foreground": "-",
+   "camera": "pull-out 65%, pan left",
+   "colours": "#4fa7fb #ccaf96 #5b4957",
+   "narration": "standing in the street at noon, staring down a guy everyone calls slow Eddie. His",
+   "expression": "",
+   "sfx": []
+  },
+  {
+   "shot": 8,
+   "start_s": 14.5,
+   "dur_s": 0.5,
+   "on_screen": "gunslinger's hand drawing",
+   "setting": "street",
+   "light": "day",
+   "props": [
+    "holster",
+    "gun"
+   ],
+   "effects": [
+    "flame streaks"
+   ],
+   "foreground": "hand close",
+   "camera": "near still (slow drift)",
+   "colours": "#bea991 #473740 #e64741",
+   "narration": "gun faster than",
+   "expression": "",
+   "sfx": []
+  },
+  {
+   "shot": 9,
+   "start_s": 15.0,
+   "dur_s": 2.0,
+   "on_screen": "gunslinger dizzy with bandage, hit",
+   "setting": "street",
+   "light": "day",
+   "props": [],
+   "effects": [
+    "flame streaks",
+    "dust"
+   ],
+   "foreground": "-",
+   "camera": "pull-out 57%, pan left",
+   "colours": "#d4af82 #3897f4 #916b4e",
+   "narration": "than you've ever moved in your life, yet",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 16.86,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": false,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 10,
+   "start_s": 17.0,
+   "dur_s": 2.8,
+   "on_screen": "gunslinger face down; hat off",
+   "setting": "street",
+   "light": "day",
+   "props": [
+    "hat",
+    "tumbleweed"
+   ],
+   "effects": [
+    "dust"
+   ],
+   "foreground": "hat close",
+   "camera": "pull-out 26%, pan left, tilt up",
+   "colours": "#99766d #3d99f9 #469ef9",
+   "narration": "yet you're face down in the dirt before it clears holster. How",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 17.39,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": false,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 11,
+   "start_s": 19.8,
+   "dur_s": 1.23,
+   "on_screen": "gunslinger face in sand, face imprint",
+   "setting": "street top-down",
+   "light": "day",
+   "props": [
+    "revolver"
+   ],
+   "effects": [
+    "dust"
+   ],
+   "foreground": "-",
+   "camera": "push-in 9%, pan left, tilt up",
+   "colours": "#c39e7f #593445 #3b2d40",
+   "narration": "How is that possible? Eddie",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 20.38,
+     "kind": "hit/pop",
+     "sounds_like": "a short beep",
+     "sure": true,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 15,
+   "start_s": 31.2,
+   "dur_s": 4.3,
+   "on_screen": "young gunslinger (tongue out) and mustache cowboy",
+   "setting": "street",
+   "light": "day",
+   "props": [],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 50%, tilt up",
+   "colours": "#4e3e59 #bb7e55 #7576a0",
+   "narration": "only weird thing anyone ever notices is that Eddie never looks at your face, he just stares",
+   "expression": "",
+   "sfx": []
+  },
+  {
+   "shot": 17,
+   "start_s": 36.8,
+   "dur_s": 0.7,
+   "on_screen": "gunslinger smug eating beans",
+   "setting": "saloon interior",
+   "light": "warm interior",
+   "props": [
+    "plate of beans",
+    "table"
+   ],
+   "effects": [],
+   "foreground": "table close",
+   "camera": "pull-out 4%, pan left, tilt down",
+   "colours": "#341627 #7c382e #f5cdac",
+   "narration": "think about the last",
+   "expression": "",
+   "sfx": []
+  },
+  {
+   "shot": 19,
+   "start_s": 39.13,
+   "dur_s": 1.17,
+   "on_screen": "gunslinger smug, catches phone",
+   "setting": "saloon",
+   "light": "warm",
+   "props": [
+    "phone",
+    "spoon",
+    "beans"
+   ],
+   "effects": [],
+   "foreground": "table close",
+   "camera": "pull-out 8%, pan right",
+   "colours": "#351525 #7d2722 #f5ceaf",
+   "narration": "table. You caught it before you",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 39.74,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 20,
+   "start_s": 40.3,
+   "dur_s": 2.5,
+   "on_screen": "gunslinger (back) and card players shocked",
+   "setting": "saloon",
+   "light": "warm",
+   "props": [
+    "phone",
+    "cards",
+    "pendant lamp"
+   ],
+   "effects": [],
+   "foreground": "gunslinger head foreground",
+   "camera": "pull-out 7%, pan left, tilt down",
+   "colours": "#36182d #925448 #e5bfb5",
+   "narration": "even realized it was falling, because you never decided",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 40.86,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 41.95,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 21,
+   "start_s": 42.8,
+   "dur_s": 1.1,
+   "on_screen": "gunslinger wide-eyed holding phone",
+   "setting": "saloon",
+   "light": "warm",
+   "props": [
+    "phone"
+   ],
+   "effects": [],
+   "foreground": "phone",
+   "camera": "push-in 86%",
+   "colours": "#301425 #f0ccb9 #f0ccba",
+   "narration": "to catch it, your body just",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 43.1,
+     "kind": "hit/pop",
+     "sounds_like": "a bass note",
+     "sure": false,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 29,
+   "start_s": 54.1,
+   "dur_s": 1.97,
+   "on_screen": "young gunslinger and cowboy smoking",
+   "setting": "street night",
+   "light": "blue night",
+   "props": [
+    "cigarette"
+   ],
+   "effects": [
+    "smoke"
+   ],
+   "foreground": "-",
+   "camera": "pull-out 13%, tilt down",
+   "colours": "#0d1c68 #7f5a71 #f2d2ad",
+   "narration": "and lets his body react on its own.",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 55.07,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": false,
+     "on_cut": true
+    }
+   ]
+  }
+ ],
+ "props_seen": [
+  "beans",
+  "cards",
+  "cigarette",
+  "gun",
+  "hat",
+  "holster",
+  "pendant lamp",
+  "phone",
+  "plate of beans",
+  "revolver",
+  "spoon",
+  "table",
+  "tumbleweed"
+ ],
+ "effects_seen": [
+  "dust",
+  "flame streaks",
+  "smoke",
+  "sweat drop"
+ ],
+ "camera_moves": [
+  "shot 1: push-in 7%",
+  "shot 5: pull-out 65%, pan left",
+  "shot 8: near still (slow drift)",
+  "shot 9: pull-out 57%, pan left",
+  "shot 10: pull-out 26%, pan left, tilt up",
+  "shot 11: push-in 9%, pan left, tilt up",
+  "shot 15: push-in 50%, tilt up",
+  "shot 17: pull-out 4%, pan left, tilt down",
+  "shot 19: pull-out 8%, pan right",
+  "shot 20: pull-out 7%, pan left, tilt down",
+  "shot 21: push-in 86%",
+  "shot 29: pull-out 13%, tilt down"
+ ],
+ "sounds": [
+  "1@0.7s hit/pop (a punch impact)",
+  "9@16.86s hit/pop (a punch impact)",
+  "10@17.39s hit/pop (a punch impact)",
+  "11@20.38s hit/pop (a short beep)",
+  "19@39.74s hit/pop (a notification chime)",
+  "20@40.86s hit/pop (a notification chime)",
+  "20@41.95s hit/pop (a notification chime)",
+  "21@43.1s hit/pop (a bass note)",
+  "29@55.07s hit/pop (a punch impact)"
+ ],
+ "music": {
+  "present_pct": 100.0,
+  "style": [
+   "tense suspense music",
+   "corporate upbeat background music"
+  ],
+  "mood": [
+   "tense music",
+   "dreamy music"
+  ],
+  "plays": [
+   [
+    0.0,
+    56.0
+   ]
+  ],
+  "stops": []
+ }
+}

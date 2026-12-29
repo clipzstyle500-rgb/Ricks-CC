@@ -1,0 +1,124 @@
+{
+ "name": "phone",
+ "videos": [
+  "Job Japan",
+  "Second Draw"
+ ],
+ "n_shots": 4,
+ "uses": [
+  {
+   "shot": 15,
+   "start_s": 19.3,
+   "dur_s": 0.83,
+   "on_screen": "worker grinning holding phone",
+   "setting": "small room close",
+   "light": "flat + beam",
+   "props": [
+    "phone",
+    "printer"
+   ],
+   "effects": [
+    "sunlight beam"
+   ],
+   "foreground": "phone close",
+   "camera": "push-in 11%",
+   "colours": "#7da68b #31303f #e0dfe3",
+   "narration": "for this? At first,",
+   "expression": "happy/grin",
+   "sfx": [],
+   "video": "Job Japan"
+  },
+  {
+   "shot": 19,
+   "start_s": 39.13,
+   "dur_s": 1.17,
+   "on_screen": "gunslinger smug, catches phone",
+   "setting": "saloon",
+   "light": "warm",
+   "props": [
+    "phone",
+    "spoon",
+    "beans"
+   ],
+   "effects": [],
+   "foreground": "table close",
+   "camera": "pull-out 8%, pan right",
+   "colours": "#351525 #7d2722 #f5ceaf",
+   "narration": "table. You caught it before you",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 39.74,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Second Draw"
+  },
+  {
+   "shot": 20,
+   "start_s": 40.3,
+   "dur_s": 2.5,
+   "on_screen": "gunslinger (back) and card players shocked",
+   "setting": "saloon",
+   "light": "warm",
+   "props": [
+    "phone",
+    "cards",
+    "pendant lamp"
+   ],
+   "effects": [],
+   "foreground": "gunslinger head foreground",
+   "camera": "pull-out 7%, pan left, tilt down",
+   "colours": "#36182d #925448 #e5bfb5",
+   "narration": "even realized it was falling, because you never decided",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 40.86,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 41.95,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Second Draw"
+  },
+  {
+   "shot": 21,
+   "start_s": 42.8,
+   "dur_s": 1.1,
+   "on_screen": "gunslinger wide-eyed holding phone",
+   "setting": "saloon",
+   "light": "warm",
+   "props": [
+    "phone"
+   ],
+   "effects": [],
+   "foreground": "phone",
+   "camera": "push-in 86%",
+   "colours": "#301425 #f0ccb9 #f0ccba",
+   "narration": "to catch it, your body just",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 43.1,
+     "kind": "hit/pop",
+     "sounds_like": "a bass note",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Second Draw"
+  }
+ ]
+}

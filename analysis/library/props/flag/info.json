@@ -1,0 +1,53 @@
+{
+ "name": "flag",
+ "videos": [
+  "Railroads"
+ ],
+ "n_shots": 2,
+ "uses": [
+  {
+   "shot": 20,
+   "start_s": 36.6,
+   "dur_s": 1.63,
+   "on_screen": "engineer with coin",
+   "setting": "railway",
+   "light": "hot orange",
+   "props": [
+    "coin",
+    "flag",
+    "sign"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 24%, pan right",
+   "colours": "#b1361b #b19386 #a78f88",
+   "narration": "summer comes, and something weird happens.",
+   "expression": "neutral/deadpan",
+   "sfx": [],
+   "video": "Railroads"
+  },
+  {
+   "shot": 21,
+   "start_s": 38.23,
+   "dur_s": 5.97,
+   "on_screen": "-",
+   "setting": "railway close",
+   "light": "hot orange",
+   "props": [
+    "rail",
+    "flag",
+    "sign"
+   ],
+   "effects": [
+    "heat haze"
+   ],
+   "foreground": "rail close",
+   "camera": "push-in 41%, pan left, tilt down",
+   "colours": "#da7630 #592f30 #5d3d3a",
+   "narration": "happens. His gaps start shrinking. In May, you can fit a coin in them. By July, barely sheet of paper, and his",
+   "expression": "-",
+   "sfx": [],
+   "video": "Railroads"
+  }
+ ]
+}

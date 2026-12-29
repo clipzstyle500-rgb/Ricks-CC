@@ -1,0 +1,36 @@
+{
+ "name": "red car",
+ "videos": [
+  "Roller Coasters"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 16,
+   "start_s": 34.1,
+   "dur_s": 1.2,
+   "on_screen": "engineer sitting in car",
+   "setting": "station",
+   "light": "day",
+   "props": [
+    "red car"
+   ],
+   "effects": [],
+   "foreground": "car close",
+   "camera": "pan left",
+   "colours": "#2b343a #668768 #d23c2f",
+   "narration": "owner climbs into his, and",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 34.84,
+     "kind": "hit/pop",
+     "sounds_like": "a sparkle chime",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Roller Coasters"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "name": "striped sails",
+ "videos": [
+  "Storm Oil"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 13,
+   "start_s": 20.6,
+   "dur_s": 2.13,
+   "on_screen": "captain at wheel",
+   "setting": "ship deck",
+   "light": "stormy",
+   "props": [
+    "ship wheel",
+    "striped sails"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 47%, pan right, tilt down",
+   "colours": "#211e34 #1a1933 #b7d2e4",
+   "narration": "the railing. So captain turns wheel, and pirates",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 21.02,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Storm Oil"
+  }
+ ]
+}

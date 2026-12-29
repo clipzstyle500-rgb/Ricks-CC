@@ -1,0 +1,28 @@
+{
+ "name": "wall clock",
+ "videos": [
+  "Job Japan"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 10,
+   "start_s": 9.5,
+   "dur_s": 0.53,
+   "on_screen": "-",
+   "setting": "wall clock macro",
+   "light": "flat",
+   "props": [
+    "wall clock"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 10%, tilt up",
+   "colours": "#72a87d #e4e3e2 #776352",
+   "narration": "a ticking clock",
+   "expression": "-",
+   "sfx": [],
+   "video": "Job Japan"
+  }
+ ]
+}

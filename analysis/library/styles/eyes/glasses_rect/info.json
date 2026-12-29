@@ -1,0 +1,10 @@
+{
+ "type": "glasses_rect",
+ "category": "eyes",
+ "look": "Rectangle glasses. Office or nerd.",
+ "refs": [
+  "ref_1_Job_022.3.jpg",
+  "ref_2_Job_047.7.jpg"
+ ],
+ "study_only": true
+}

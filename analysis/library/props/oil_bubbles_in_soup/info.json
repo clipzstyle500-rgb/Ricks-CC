@@ -1,0 +1,31 @@
+{
+ "name": "oil bubbles in soup",
+ "videos": [
+  "Storm Oil"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 29,
+   "start_s": 51.7,
+   "dur_s": 0.8,
+   "on_screen": "-",
+   "setting": "soup macro",
+   "light": "golden",
+   "props": [
+    "oil bubbles in soup"
+   ],
+   "effects": [
+    "bubbles",
+    "ripples"
+   ],
+   "foreground": "soup fills frame",
+   "camera": "push-in 26%",
+   "colours": "#fed73d #fdfcc1 #fefab4",
+   "narration": "smooth. Because your",
+   "expression": "-",
+   "sfx": [],
+   "video": "Storm Oil"
+  }
+ ]
+}

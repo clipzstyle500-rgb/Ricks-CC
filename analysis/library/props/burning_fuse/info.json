@@ -1,0 +1,40 @@
+{
+ "name": "burning fuse",
+ "videos": [
+  "Cart"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 28,
+   "start_s": 50.8,
+   "dur_s": 1.13,
+   "on_screen": "-",
+   "setting": "cart macro",
+   "light": "day",
+   "props": [
+    "burning fuse",
+    "cart wheel",
+    "arrows"
+   ],
+   "effects": [
+    "fuse spark"
+   ],
+   "foreground": "cart beam close",
+   "camera": "tilt down",
+   "colours": "#605651 #503f32 #46382f",
+   "narration": "spark races down it",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 51.33,
+     "kind": "hit/pop",
+     "sounds_like": "a cinematic hit",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Cart"
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "name": "tumbleweed",
+ "videos": [
+  "Second Draw"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 10,
+   "start_s": 17.0,
+   "dur_s": 2.8,
+   "on_screen": "gunslinger face down; hat off",
+   "setting": "street",
+   "light": "day",
+   "props": [
+    "hat",
+    "tumbleweed"
+   ],
+   "effects": [
+    "dust"
+   ],
+   "foreground": "hat close",
+   "camera": "pull-out 26%, pan left, tilt up",
+   "colours": "#99766d #3d99f9 #469ef9",
+   "narration": "yet you're face down in the dirt before it clears holster. How",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 17.39,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Second Draw"
+  }
+ ]
+}

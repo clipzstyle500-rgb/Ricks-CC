@@ -1,0 +1,29 @@
+{
+ "name": "plate of beans",
+ "videos": [
+  "Second Draw"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 17,
+   "start_s": 36.8,
+   "dur_s": 0.7,
+   "on_screen": "gunslinger smug eating beans",
+   "setting": "saloon interior",
+   "light": "warm interior",
+   "props": [
+    "plate of beans",
+    "table"
+   ],
+   "effects": [],
+   "foreground": "table close",
+   "camera": "pull-out 4%, pan left, tilt down",
+   "colours": "#341627 #7c382e #f5cdac",
+   "narration": "think about the last",
+   "expression": "",
+   "sfx": [],
+   "video": "Second Draw"
+  }
+ ]
+}

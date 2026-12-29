@@ -1,0 +1,466 @@
+{
+ "id": "inst_planter",
+ "video": "Instinct",
+ "role": "tree planter / tow-truck guy (lead)",
+ "hair": "hidden by red/white trucker cap",
+ "head": "standard",
+ "eyes": "happy arcs, half-lid relaxed",
+ "brows": "thick",
+ "mouth": "smile, smirk",
+ "extras": "trucker cap; lawn chair",
+ "dress": "teal work shirt with pocket",
+ "colours": [
+  "#2aa08a teal",
+  "#d02a2a red cap"
+ ],
+ "body": "standard",
+ "expr": [
+  "happy",
+  "relaxed",
+  "smug"
+ ],
+ "actions": [
+  "plants tree",
+  "sits in lawn chair",
+  "tows wrecked cruiser"
+ ],
+ "fx": [
+  "flying dust from crash"
+ ],
+ "video_title": "The Instinct That Makes You Crash",
+ "head_shared": "white ball head, wider than tall (about 1.1:1), thick dark outline (~3.5% of head width), soft lilac shade on the side away from the light, no nose, no ears",
+ "eyes_shared": "two small solid black ovals, set at mid-head, close together; half-lid (flat top line) for deadpan/smug; big white circles with a black dot for shock; upturned arcs for happy; flat lines for closed",
+ "mouth_shared": "small short line by default; smirk = one-side curve; grin = wide white teeth grid with black lines; shock = small black O; anger = teeth grid with brows down",
+ "body_shared": "soft bean/pill torso (narrow at shoulders, wider at hip), clothes painted on the torso, thin black stick arms with an elbow bend, black ball hands, thin black legs, small black oval shoes",
+ "n_shots": 9,
+ "screen_time_s": 17.4,
+ "shots": [
+  {
+   "shot": 1,
+   "start_s": 0.0,
+   "dur_s": 1.0,
+   "on_screen": "planter (cap) digging",
+   "setting": "roadside field",
+   "light": "overcast day",
+   "props": [],
+   "effects": [],
+   "foreground": "tall grass",
+   "camera": "tilt down",
+   "colours": "#c7c8cd #415e30 #768e5b",
+   "narration": "If you plant a tree",
+   "expression": "happy/grin",
+   "sfx": [
+    {
+     "t": 0.44,
+     "kind": "hit/pop",
+     "sounds_like": "a kick drum",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 0.85,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": true,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 2,
+   "start_s": 1.0,
+   "dur_s": 2.6,
+   "on_screen": "planter small next to tree; car far",
+   "setting": "roadside",
+   "light": "day",
+   "props": [],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 46%, pan left, tilt down",
+   "colours": "#3f4a2c #7e8462 #a2b2c8",
+   "narration": "tree beside an empty road, cars will steer right into",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 1.34,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 3.19,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": false,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 3,
+   "start_s": 3.6,
+   "dur_s": 1.9,
+   "on_screen": "planter sitting; crashed car",
+   "setting": "under tree",
+   "light": "day",
+   "props": [
+    "car",
+    "hubcap"
+   ],
+   "effects": [
+    "smoke"
+   ],
+   "foreground": "grass",
+   "camera": "push-in 9%",
+   "colours": "#67873a #32382b #caccc1",
+   "narration": "into it. You see, the road runs dead",
+   "expression": "happy/grin",
+   "sfx": [
+    {
+     "t": 3.74,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 5,
+   "start_s": 8.3,
+   "dur_s": 1.2,
+   "on_screen": "planter tiny; car",
+   "setting": "road",
+   "light": "day",
+   "props": [
+    "car"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 33%, tilt up",
+   "colours": "#bec5d4 #7b7b72 #404c29",
+   "narration": "this one tree. But somehow,",
+   "expression": "-",
+   "sfx": []
+  },
+  {
+   "shot": 13,
+   "start_s": 17.3,
+   "dur_s": 4.7,
+   "on_screen": "tow-truck guy (cap) in lawn chair",
+   "setting": "roadside",
+   "light": "day",
+   "props": [
+    "tow truck",
+    "crashed cars",
+    "arrow sign"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 53%, pan right, tilt up",
+   "colours": "#9b806a #464437 #cac4c8",
+   "narration": "tow truck guy starts parking out there with a lawn chair. And he's never made more money in his life. Eventually,",
+   "expression": "happy/grin",
+   "sfx": [
+    {
+     "t": 18.2,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 19.07,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 19.4,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 19.71,
+     "kind": "hit/pop",
+     "sounds_like": "a kick drum",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 20.44,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 20.77,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 21.07,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 21.24,
+     "kind": "hit/pop",
+     "sounds_like": "a finger tap on a desk",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 21.4,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 20,
+   "start_s": 31.2,
+   "dur_s": 1.2,
+   "on_screen": "sheriff chopping tree; tow guy in background",
+   "setting": "tree",
+   "light": "day",
+   "props": [
+    "axe",
+    "sign falling"
+   ],
+   "effects": [
+    "wood chips",
+    "red flash"
+   ],
+   "foreground": "-",
+   "camera": "pull-out 9%",
+   "colours": "#463525 #392d24 #2c281d",
+   "narration": "tow truck, and chops the thing",
+   "expression": "angry/determined",
+   "sfx": [
+    {
+     "t": 31.8,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 32.37,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 21,
+   "start_s": 32.4,
+   "dur_s": 1.73,
+   "on_screen": "tow guy small in chair",
+   "setting": "sky",
+   "light": "dramatic sky",
+   "props": [],
+   "effects": [
+    "god rays",
+    "tornado clouds",
+    "debris"
+   ],
+   "foreground": "-",
+   "camera": "push-in 224%, tilt up",
+   "colours": "#83b9ea #3f3932 #413d36",
+   "narration": "down. While the tow truck guy watches his",
+   "expression": "-",
+   "sfx": [
+    {
+     "t": 32.37,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 32.55,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": false,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 22,
+   "start_s": 34.13,
+   "dur_s": 1.3,
+   "on_screen": "tow guy in lawn chair, relaxed",
+   "setting": "field",
+   "light": "stormy",
+   "props": [
+    "lawn chair",
+    "truck"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 88%, tilt up",
+   "colours": "#aac3de #72706f #a8be56",
+   "narration": "his whole business fall over.",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 34.65,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 35.27,
+     "kind": "hit/pop",
+     "sounds_like": "a kick drum",
+     "sure": false,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 23,
+   "start_s": 35.43,
+   "dur_s": 1.77,
+   "on_screen": "tow guy with wrecked cruiser",
+   "setting": "garage",
+   "light": "garage light",
+   "props": [
+    "smashed cruiser",
+    "jack"
+   ],
+   "effects": [
+    "cracked glass"
+   ],
+   "foreground": "-",
+   "camera": "push-in 18%",
+   "colours": "#7f6d67 #393434 #e9d8c8",
+   "narration": "over. The second his cruiser's fixed,",
+   "expression": "smug/side-eye",
+   "sfx": [
+    {
+     "t": 36.77,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 36.94,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    }
+   ]
+  }
+ ],
+ "props_seen": [
+  "arrow sign",
+  "axe",
+  "car",
+  "crashed cars",
+  "hubcap",
+  "jack",
+  "lawn chair",
+  "sign falling",
+  "smashed cruiser",
+  "tow truck",
+  "truck"
+ ],
+ "effects_seen": [
+  "cracked glass",
+  "debris",
+  "god rays",
+  "red flash",
+  "smoke",
+  "tornado clouds",
+  "wood chips"
+ ],
+ "camera_moves": [
+  "shot 1: tilt down",
+  "shot 2: pull-out 46%, pan left, tilt down",
+  "shot 3: push-in 9%",
+  "shot 5: push-in 33%, tilt up",
+  "shot 13: pull-out 53%, pan right, tilt up",
+  "shot 20: pull-out 9%",
+  "shot 21: push-in 224%, tilt up",
+  "shot 22: push-in 88%, tilt up",
+  "shot 23: push-in 18%"
+ ],
+ "sounds": [
+  "1@0.44s hit/pop (a kick drum)",
+  "1@0.85s hit/pop (a punch impact)",
+  "2@1.34s hit/pop (a notification chime)",
+  "2@3.19s hit/pop (a punch impact)",
+  "3@3.74s hit/pop (a notification chime)",
+  "13@18.2s hit/pop (a video game coin sound)",
+  "13@19.07s hit/pop (a punch impact)",
+  "13@19.4s hit/pop (a punch impact)",
+  "13@19.71s hit/pop (a kick drum)",
+  "13@20.44s hit/pop (a video game coin sound)",
+  "13@20.77s hit/pop (a punch impact)",
+  "13@21.07s hit/pop (a punch impact)",
+  "13@21.24s hit/pop (a finger tap on a desk)",
+  "13@21.4s hit/pop (a notification chime)",
+  "20@31.8s hit/pop (a punch impact)",
+  "20@32.37s hit/pop (a video game coin sound)",
+  "21@32.37s hit/pop (a video game coin sound)",
+  "21@32.55s hit/pop (a punch impact)",
+  "22@34.65s hit/pop (a notification chime)",
+  "22@35.27s hit/pop (a kick drum)",
+  "23@36.77s hit/pop (a video game coin sound)",
+  "23@36.94s hit/pop (a video game coin sound)"
+ ],
+ "music": {
+  "present_pct": 93.1,
+  "style": [
+   "phonk",
+   "chillhop"
+  ],
+  "mood": [
+   "tense music",
+   "dreamy music"
+  ],
+  "plays": [
+   [
+    0.0,
+    16.0
+   ],
+   [
+    17.0,
+    31.0
+   ],
+   [
+    32.0,
+    59.0
+   ]
+  ],
+  "stops": [
+   [
+    16.0,
+    17.0
+   ],
+   [
+    31.0,
+    32.0
+   ]
+  ]
+ }
+}

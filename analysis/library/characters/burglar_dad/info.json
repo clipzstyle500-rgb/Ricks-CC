@@ -1,0 +1,489 @@
+{
+ "id": "burglar_dad",
+ "video": "Burglar",
+ "role": "homeowner man",
+ "hair": "brown, small spiky tuft at the top",
+ "head": "standard",
+ "eyes": "round glasses, worried dots",
+ "brows": "raised worried",
+ "mouth": "small wavy line",
+ "extras": "round glasses; headlamp at night; baseball bat",
+ "dress": "teal sweater over shirt; green puffer at night; blue slippers",
+ "colours": [
+  "#2a9a8a teal",
+  "#2f8a4a green puffer",
+  "#3b6fd0 blue slippers"
+ ],
+ "body": "standard",
+ "expr": [
+  "worried",
+  "deadpan",
+  "sweat"
+ ],
+ "actions": [
+  "sits on sofa with bat all night",
+  "carries a moving box"
+ ],
+ "fx": [
+  "headlamp beam",
+  "sweat drop"
+ ],
+ "video_title": "The Burglar Who Only Moved Furniture",
+ "head_shared": "white ball head, wider than tall (about 1.1:1), thick dark outline (~3.5% of head width), soft lilac shade on the side away from the light, no nose, no ears",
+ "eyes_shared": "two small solid black ovals, set at mid-head, close together; half-lid (flat top line) for deadpan/smug; big white circles with a black dot for shock; upturned arcs for happy; flat lines for closed",
+ "mouth_shared": "small short line by default; smirk = one-side curve; grin = wide white teeth grid with black lines; shock = small black O; anger = teeth grid with brows down",
+ "body_shared": "soft bean/pill torso (narrow at shoulders, wider at hip), clothes painted on the torso, thin black stick arms with an elbow bend, black ball hands, thin black legs, small black oval shoes",
+ "n_shots": 9,
+ "screen_time_s": 26.4,
+ "shots": [
+  {
+   "shot": 5,
+   "start_s": 5.7,
+   "dur_s": 3.3,
+   "on_screen": "homeowner man (glasses, teal) on sofa; orange cat",
+   "setting": "living room day",
+   "light": "warm day",
+   "props": [
+    "red sofa",
+    "table lamp",
+    "side table",
+    "framed photo"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 88%, pan right, tilt up",
+   "colours": "#c5b7c1 #613336 #dd902d",
+   "narration": "first night, nobody notices, because who measures their couch? But by the",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 6.33,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": true,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 6,
+   "start_s": 9.0,
+   "dur_s": 6.43,
+   "on_screen": "homeowner man",
+   "setting": "kitchen",
+   "light": "bright day",
+   "props": [
+    "wall phone",
+    "calendar",
+    "counters",
+    "fridge door"
+   ],
+   "effects": [],
+   "foreground": "pendant lamp edge at top",
+   "camera": "push-in 103%, pan right, tilt down",
+   "colours": "#d1d3dc #f5cf67 #ebc765",
+   "narration": "the end of week, fridge is blocking back door, and dad pretty sure he's losing his mind. So they call police. The officer",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 9.4,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 9.91,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 10.45,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 11.14,
+     "kind": "hit/pop",
+     "sounds_like": "a bubble pop",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 14.4,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 11,
+   "start_s": 25.7,
+   "dur_s": 4.03,
+   "on_screen": "man and woman in bed",
+   "setting": "bedroom top-down (bed)",
+   "light": "night blue + stripes",
+   "props": [
+    "bed",
+    "nightstand",
+    "alarm clock"
+   ],
+   "effects": [
+    "window-blind light stripes"
+   ],
+   "foreground": "-",
+   "camera": "push-in 16%, pan right, tilt down",
+   "colours": "#e2d1d2 #444e9b #cf934a",
+   "narration": "every morning, everything has still crept a little further, until the bed is pressed up against",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 27.29,
+     "kind": "hit/pop",
+     "sounds_like": "a fast swoosh transition",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 28.37,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 28.75,
+     "kind": "hit/pop",
+     "sounds_like": "a short beep",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 29.35,
+     "kind": "hit/pop",
+     "sounds_like": "a bubble pop",
+     "sure": true,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 12,
+   "start_s": 29.73,
+   "dur_s": 1.0,
+   "on_screen": "man worried, woman smiling in bed",
+   "setting": "bedroom top-down close",
+   "light": "night",
+   "props": [
+    "headboard",
+    "pillows"
+   ],
+   "effects": [
+    "sweat drop",
+    "blind stripes"
+   ],
+   "foreground": "-",
+   "camera": "push-in 27%, pan right",
+   "colours": "#e3cccd #e3cccd #233175",
+   "narration": "against the wall. At this",
+   "expression": "happy/grin",
+   "sfx": [
+    {
+     "t": 30.47,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 15,
+   "start_s": 34.7,
+   "dur_s": 4.5,
+   "on_screen": "man with bat and headlamp on sofa",
+   "setting": "living room night",
+   "light": "moonlight + lantern",
+   "props": [
+    "baseball bat",
+    "lantern",
+    "slippers"
+   ],
+   "effects": [
+    "headlamp glow"
+   ],
+   "foreground": "-",
+   "camera": "pull-out 54%, pan right, tilt down",
+   "colours": "#2c2e5e #2d2f5f #d8d1d6",
+   "narration": "So the dad camps out on couch with a baseball bat, ready to catch whoever's doing this. He wakes",
+   "expression": "angry/determined",
+   "sfx": [
+    {
+     "t": 36.28,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 38.07,
+     "kind": "hit/pop",
+     "sounds_like": "a short beep",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 38.77,
+     "kind": "hit/pop",
+     "sounds_like": "a cartoon boing",
+     "sure": false,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 16,
+   "start_s": 39.2,
+   "dur_s": 0.9,
+   "on_screen": "man with bat, headlamp",
+   "setting": "living room dawn",
+   "light": "sunrise warm",
+   "props": [
+    "bat",
+    "slippers"
+   ],
+   "effects": [],
+   "foreground": "slippers foreground",
+   "camera": "push-in 6%, pan left, tilt up",
+   "colours": "#c8c8d6 #2c81ab #3884da",
+   "narration": "wakes up the next morning,",
+   "expression": "angry/determined",
+   "sfx": []
+  },
+  {
+   "shot": 18,
+   "start_s": 42.0,
+   "dur_s": 1.8,
+   "on_screen": "man's legs in slippers",
+   "setting": "floor macro",
+   "light": "day",
+   "props": [
+    "blue slippers"
+   ],
+   "effects": [],
+   "foreground": "legs close",
+   "camera": "pull-out 86%, pan right, tilt down",
+   "colours": "#6d252e #0f876d #2379a3",
+   "narration": "with him still on it. By the end of",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 43.58,
+     "kind": "hit/pop",
+     "sounds_like": "a short beep",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 43.77,
+     "kind": "hit/pop",
+     "sounds_like": "a heartbeat",
+     "sure": false,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 19,
+   "start_s": 43.8,
+   "dur_s": 2.13,
+   "on_screen": "man on sofa",
+   "setting": "living room high wide",
+   "light": "day",
+   "props": [
+    "sofa",
+    "boxes",
+    "potted plant"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 47%, tilt down",
+   "colours": "#dcd4ca #836353 #e19e4b",
+   "narration": "month, the couch is halfway across living room,",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 43.77,
+     "kind": "hit/pop",
+     "sounds_like": "a heartbeat",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 44.03,
+     "kind": "hit/pop",
+     "sounds_like": "a bubble pop",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 44.3,
+     "kind": "hit/pop",
+     "sounds_like": "a bubble pop",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 44.5,
+     "kind": "hit/pop",
+     "sounds_like": "a bubble pop",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 44.72,
+     "kind": "low hit/boom",
+     "sounds_like": "a punch impact",
+     "sure": false,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 20,
+   "start_s": 45.93,
+   "dur_s": 2.27,
+   "on_screen": "man holding moving box; woman by boxes",
+   "setting": "living room high",
+   "light": "day",
+   "props": [
+    "moving boxes",
+    "bookshelf",
+    "floor lamp"
+   ],
+   "effects": [],
+   "foreground": "man's head close",
+   "camera": "pan left, tilt down",
+   "colours": "#d6ccd8 #dfa65e #765f59",
+   "narration": "room, and the family can't take it anymore. They sell",
+   "expression": "shocked/worried",
+   "sfx": [
+    {
+     "t": 47.31,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 47.7,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    }
+   ]
+  }
+ ],
+ "props_seen": [
+  "alarm clock",
+  "baseball bat",
+  "bat",
+  "bed",
+  "blue slippers",
+  "bookshelf",
+  "boxes",
+  "calendar",
+  "counters",
+  "floor lamp",
+  "framed photo",
+  "fridge door",
+  "headboard",
+  "lantern",
+  "moving boxes",
+  "nightstand",
+  "pillows",
+  "potted plant",
+  "red sofa",
+  "side table",
+  "slippers",
+  "sofa",
+  "table lamp",
+  "wall phone"
+ ],
+ "effects_seen": [
+  "blind stripes",
+  "headlamp glow",
+  "sweat drop",
+  "window-blind light stripes"
+ ],
+ "camera_moves": [
+  "shot 5: push-in 88%, pan right, tilt up",
+  "shot 6: push-in 103%, pan right, tilt down",
+  "shot 11: push-in 16%, pan right, tilt down",
+  "shot 12: push-in 27%, pan right",
+  "shot 15: pull-out 54%, pan right, tilt down",
+  "shot 16: push-in 6%, pan left, tilt up",
+  "shot 18: pull-out 86%, pan right, tilt down",
+  "shot 19: pull-out 47%, tilt down",
+  "shot 20: pan left, tilt down"
+ ],
+ "sounds": [
+  "5@6.33s hit/pop (a video game coin sound)",
+  "6@9.4s hit/pop (a notification chime)",
+  "6@9.91s hit/pop (a video game coin sound)",
+  "6@10.45s hit/pop (a video game coin sound)",
+  "6@11.14s hit/pop (a bubble pop)",
+  "6@14.4s hit/pop (a video game coin sound)",
+  "11@27.29s hit/pop (a fast swoosh transition)",
+  "11@28.37s hit/pop (a punch impact)",
+  "11@28.75s hit/pop (a short beep)",
+  "11@29.35s hit/pop (a bubble pop)",
+  "12@30.47s hit/pop (a notification chime)",
+  "15@36.28s hit/pop (a notification chime)",
+  "15@38.07s hit/pop (a short beep)",
+  "15@38.77s hit/pop (a cartoon boing)",
+  "18@43.58s hit/pop (a short beep)",
+  "18@43.77s hit/pop (a heartbeat)",
+  "19@43.77s hit/pop (a heartbeat)",
+  "19@44.03s hit/pop (a bubble pop)",
+  "19@44.3s hit/pop (a bubble pop)",
+  "19@44.5s hit/pop (a bubble pop)",
+  "19@44.72s low hit/boom (a punch impact)",
+  "20@47.31s hit/pop (a video game coin sound)",
+  "20@47.7s hit/pop (a video game coin sound)"
+ ],
+ "music": {
+  "present_pct": 94.7,
+  "style": [
+   "tense suspense music",
+   "phonk"
+  ],
+  "mood": [
+   "tense music",
+   "inspiring music"
+  ],
+  "plays": [
+   [
+    0.0,
+    18.0
+   ],
+   [
+    20.0,
+    58.0
+   ]
+  ],
+  "stops": [
+   [
+    18.0,
+    20.0
+   ]
+  ]
+ }
+}

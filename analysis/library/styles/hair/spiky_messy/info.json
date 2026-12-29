@@ -1,0 +1,11 @@
+{
+ "type": "spiky_messy",
+ "category": "hair",
+ "look": "Messy brown spikes sticking out.",
+ "refs": [
+  "ref_1_Burglar_045.0.jpg",
+  "ref_2_Burglar_047.3.jpg",
+  "ref_3_Cart_000.0.jpg"
+ ],
+ "study_only": true
+}

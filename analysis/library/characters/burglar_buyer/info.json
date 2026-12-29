@@ -1,0 +1,195 @@
+{
+ "id": "burglar_buyer",
+ "video": "Burglar",
+ "role": "same burglar in daytime, as house buyer",
+ "hair": "grey knit beanie, rolled band",
+ "head": "standard",
+ "eyes": "half-lid smug",
+ "brows": "one up",
+ "mouth": "smirk",
+ "extras": "none",
+ "dress": "mustard/black striped zip jacket, black belt",
+ "colours": [
+  "#d9a637 mustard",
+  "#2a2a2a black stripes",
+  "#7c7c80 grey beanie"
+ ],
+ "body": "standard, hand holding a big key",
+ "expr": [
+  "smug",
+  "grin"
+ ],
+ "actions": [
+  "holds key up to camera",
+  "poses in front of house with SOLD sign"
+ ],
+ "fx": [
+  "bright daylight"
+ ],
+ "video_title": "The Burglar Who Only Moved Furniture",
+ "head_shared": "white ball head, wider than tall (about 1.1:1), thick dark outline (~3.5% of head width), soft lilac shade on the side away from the light, no nose, no ears",
+ "eyes_shared": "two small solid black ovals, set at mid-head, close together; half-lid (flat top line) for deadpan/smug; big white circles with a black dot for shock; upturned arcs for happy; flat lines for closed",
+ "mouth_shared": "small short line by default; smirk = one-side curve; grin = wide white teeth grid with black lines; shock = small black O; anger = teeth grid with brows down",
+ "body_shared": "soft bean/pill torso (narrow at shoulders, wider at hip), clothes painted on the torso, thin black stick arms with an elbow bend, black ball hands, thin black legs, small black oval shoes",
+ "n_shots": 5,
+ "screen_time_s": 6.9,
+ "shots": [
+  {
+   "shot": 21,
+   "start_s": 48.2,
+   "dur_s": 3.83,
+   "on_screen": "burglar as buyer (beanie, yellow jacket) smirk",
+   "setting": "house front",
+   "light": "day",
+   "props": [],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 110%, pan right",
+   "colours": "#cdcab6 #666343 #ef6e41",
+   "narration": "the house for half what they paid, and buyer is him. You see, he'd sold them",
+   "expression": "smug/side-eye",
+   "sfx": [
+    {
+     "t": 48.74,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 22,
+   "start_s": 52.03,
+   "dur_s": 0.97,
+   "on_screen": "burglar, man, woman with cat",
+   "setting": "front lawn",
+   "light": "day",
+   "props": [
+    "SOLD sign"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 184%, pan right",
+   "colours": "#c0d5da #7eb43a #ebe1e0",
+   "narration": "them that house a year earlier",
+   "expression": "happy/grin",
+   "sfx": []
+  },
+  {
+   "shot": 23,
+   "start_s": 53.0,
+   "dur_s": 1.1,
+   "on_screen": "burglar holding key, grinning",
+   "setting": "front lawn",
+   "light": "day",
+   "props": [
+    "key"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 127%, pan right",
+   "colours": "#a8cfdb #86c1d4 #f1ebe6",
+   "narration": "earlier and kept one key.",
+   "expression": "smug/side-eye",
+   "sfx": [
+    {
+     "t": 53.76,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 24,
+   "start_s": 54.1,
+   "dur_s": 0.6,
+   "on_screen": "burglar hand with key",
+   "setting": "front lawn close",
+   "light": "day",
+   "props": [
+    "key (hero prop, zoomed)"
+   ],
+   "effects": [
+    "depth blur background"
+   ],
+   "foreground": "key held toward lens",
+   "camera": "push-in 11%",
+   "colours": "#617549 #88bece #f2ece6",
+   "narration": "key. So all",
+   "expression": "neutral/deadpan",
+   "sfx": []
+  },
+  {
+   "shot": 25,
+   "start_s": 54.7,
+   "dur_s": 0.43,
+   "on_screen": "burglar with key",
+   "setting": "living room close",
+   "light": "cool night",
+   "props": [
+    "key"
+   ],
+   "effects": [
+    "depth blur",
+    "cool tint"
+   ],
+   "foreground": "key toward lens",
+   "camera": "pull-out 6%",
+   "colours": "#363865 #d3c8f4 #8780ac",
+   "narration": "all it took",
+   "expression": "smug/side-eye",
+   "sfx": []
+  }
+ ],
+ "props_seen": [
+  "SOLD sign",
+  "key",
+  "key (hero prop, zoomed)"
+ ],
+ "effects_seen": [
+  "cool tint",
+  "depth blur",
+  "depth blur background"
+ ],
+ "camera_moves": [
+  "shot 21: push-in 110%, pan right",
+  "shot 22: push-in 184%, pan right",
+  "shot 23: push-in 127%, pan right",
+  "shot 24: push-in 11%",
+  "shot 25: pull-out 6%"
+ ],
+ "sounds": [
+  "21@48.74s hit/pop (a notification chime)",
+  "23@53.76s hit/pop (a notification chime)"
+ ],
+ "music": {
+  "present_pct": 94.7,
+  "style": [
+   "tense suspense music",
+   "phonk"
+  ],
+  "mood": [
+   "tense music",
+   "inspiring music"
+  ],
+  "plays": [
+   [
+    0.0,
+    18.0
+   ],
+   [
+    20.0,
+    58.0
+   ]
+  ],
+  "stops": [
+   [
+    18.0,
+    20.0
+   ]
+  ]
+ }
+}

@@ -1,0 +1,137 @@
+{
+ "id": "rail_reader",
+ "video": "Railroads",
+ "role": "newspaper reader",
+ "hair": "brown, grey bowler",
+ "head": "standard",
+ "eyes": "round glasses, worried",
+ "brows": "raised",
+ "mouth": "line",
+ "extras": "newspaper, glasses",
+ "dress": "brown coat",
+ "colours": [
+  "#6a4a30 brown"
+ ],
+ "body": "standard",
+ "expr": [
+  "worried sweat"
+ ],
+ "actions": [
+  "reads newspaper"
+ ],
+ "fx": [
+  "sweat drop"
+ ],
+ "video_title": "Why Perfect Railroads Don't Work",
+ "head_shared": "white ball head, wider than tall (about 1.1:1), thick dark outline (~3.5% of head width), soft lilac shade on the side away from the light, no nose, no ears",
+ "eyes_shared": "two small solid black ovals, set at mid-head, close together; half-lid (flat top line) for deadpan/smug; big white circles with a black dot for shock; upturned arcs for happy; flat lines for closed",
+ "mouth_shared": "small short line by default; smirk = one-side curve; grin = wide white teeth grid with black lines; shock = small black O; anger = teeth grid with brows down",
+ "body_shared": "soft bean/pill torso (narrow at shoulders, wider at hip), clothes painted on the torso, thin black stick arms with an elbow bend, black ball hands, thin black legs, small black oval shoes",
+ "n_shots": 2,
+ "screen_time_s": 7.1,
+ "shots": [
+  {
+   "shot": 17,
+   "start_s": 29.0,
+   "dur_s": 2.3,
+   "on_screen": "moustached man in bowler at window",
+   "setting": "train window",
+   "light": "warm",
+   "props": [
+    "paint bucket"
+   ],
+   "effects": [],
+   "foreground": "window frame",
+   "camera": "push-in 126%, pan right",
+   "colours": "#562927 #3b282f #c7c9d6",
+   "narration": "his go clickety -clack over every gap.",
+   "expression": "shocked/worried",
+   "sfx": [
+    {
+     "t": 29.29,
+     "kind": "hit/pop",
+     "sounds_like": "a bass note",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 29.59,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 30.92,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ]
+  },
+  {
+   "shot": 18,
+   "start_s": 31.3,
+   "dur_s": 4.8,
+   "on_screen": "man with glasses reading newspaper, sweating",
+   "setting": "station",
+   "light": "warm",
+   "props": [
+    "newspaper"
+   ],
+   "effects": [
+    "sweat drop"
+   ],
+   "foreground": "newspaper",
+   "camera": "pull-out 16%, pan right",
+   "colours": "#6f4738 #52322d #bfb6c4",
+   "narration": "The newspapers start calling it the clickety -clack line, and everyone switches to quiet trains. Then",
+   "expression": "shocked/worried",
+   "sfx": [
+    {
+     "t": 33.65,
+     "kind": "hit/pop",
+     "sounds_like": "a bubble pop",
+     "sure": false,
+     "on_cut": false
+    }
+   ]
+  }
+ ],
+ "props_seen": [
+  "newspaper",
+  "paint bucket"
+ ],
+ "effects_seen": [
+  "sweat drop"
+ ],
+ "camera_moves": [
+  "shot 17: push-in 126%, pan right",
+  "shot 18: pull-out 16%, pan right"
+ ],
+ "sounds": [
+  "17@29.29s hit/pop (a bass note)",
+  "17@29.59s hit/pop (a video game coin sound)",
+  "17@30.92s hit/pop (a notification chime)",
+  "18@33.65s hit/pop (a bubble pop)"
+ ],
+ "music": {
+  "present_pct": 100.0,
+  "style": [
+   "tense suspense music",
+   "corporate upbeat background music"
+  ],
+  "mood": [
+   "tense music",
+   "dreamy music"
+  ],
+  "plays": [
+   [
+    0.0,
+    65.0
+   ]
+  ],
+  "stops": []
+ }
+}

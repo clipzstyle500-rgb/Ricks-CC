@@ -1,0 +1,60 @@
+{
+ "name": "broom",
+ "videos": [
+  "Burglar"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 10,
+   "start_s": 23.4,
+   "dur_s": 2.3,
+   "on_screen": "woman (pink) with broom; man",
+   "setting": "living room",
+   "light": "warm evening",
+   "props": [
+    "broom",
+    "sofa",
+    "floor lamp",
+    "chair"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "near still (slow drift)",
+   "colours": "#e0af8b #232659 #626dbd",
+   "narration": "start locking every door and window at night, but",
+   "expression": "neutral/deadpan",
+   "sfx": [
+    {
+     "t": 23.94,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 24.27,
+     "kind": "low hit/boom",
+     "sounds_like": "a bubble pop",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 24.67,
+     "kind": "hit/pop",
+     "sounds_like": "a bubble pop",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 25.26,
+     "kind": "hit/pop",
+     "sounds_like": "a bubble pop",
+     "sure": true,
+     "on_cut": true
+    }
+   ],
+   "video": "Burglar"
+  }
+ ]
+}

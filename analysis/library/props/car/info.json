@@ -1,0 +1,113 @@
+{
+ "name": "car",
+ "videos": [
+  "Instinct",
+  "Roller Coasters"
+ ],
+ "n_shots": 4,
+ "uses": [
+  {
+   "shot": 3,
+   "start_s": 3.6,
+   "dur_s": 1.9,
+   "on_screen": "planter sitting; crashed car",
+   "setting": "under tree",
+   "light": "day",
+   "props": [
+    "car",
+    "hubcap"
+   ],
+   "effects": [
+    "smoke"
+   ],
+   "foreground": "grass",
+   "camera": "push-in 9%",
+   "colours": "#67873a #32382b #caccc1",
+   "narration": "into it. You see, the road runs dead",
+   "expression": "happy/grin",
+   "sfx": [
+    {
+     "t": 3.74,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Instinct"
+  },
+  {
+   "shot": 5,
+   "start_s": 8.3,
+   "dur_s": 1.2,
+   "on_screen": "planter tiny; car",
+   "setting": "road",
+   "light": "day",
+   "props": [
+    "car"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "push-in 33%, tilt up",
+   "colours": "#bec5d4 #7b7b72 #404c29",
+   "narration": "this one tree. But somehow,",
+   "expression": "-",
+   "sfx": [],
+   "video": "Instinct"
+  },
+  {
+   "shot": 6,
+   "start_s": 9.5,
+   "dur_s": 1.73,
+   "on_screen": "-",
+   "setting": "tree by road",
+   "light": "day",
+   "props": [
+    "car",
+    "DAYS SINCE LAST CRASH sign (7)"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 47%, pan left, tilt down",
+   "colours": "#2b3625 #899f3e #8a98a4",
+   "narration": "somehow, somebody hits it every",
+   "expression": "-",
+   "sfx": [
+    {
+     "t": 10.53,
+     "kind": "hit/pop",
+     "sounds_like": "a cartoon boing",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 10.93,
+     "kind": "hit/pop",
+     "sounds_like": "a video game coin sound",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Instinct"
+  },
+  {
+   "shot": 17,
+   "start_s": 35.3,
+   "dur_s": 1.2,
+   "on_screen": "engineer winking upside-down tilted",
+   "setting": "coaster car",
+   "light": "day",
+   "props": [
+    "car"
+   ],
+   "effects": [],
+   "foreground": "car close",
+   "camera": "pull-out 10%, pan left, tilt down",
+   "colours": "#2d71cc #233931 #2d383d",
+   "narration": "as his cart tips over the",
+   "expression": "eyes closed",
+   "sfx": [],
+   "video": "Roller Coasters"
+  }
+ ]
+}

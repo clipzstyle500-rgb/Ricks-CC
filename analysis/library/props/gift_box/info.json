@@ -1,0 +1,43 @@
+{
+ "name": "gift box",
+ "videos": [
+  "Job Japan"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 12,
+   "start_s": 13.8,
+   "dur_s": 2.4,
+   "on_screen": "boss grinning with gift box",
+   "setting": "doorway",
+   "light": "bright",
+   "props": [
+    "gift box"
+   ],
+   "effects": [],
+   "foreground": "box close",
+   "camera": "push-in 35%, tilt up",
+   "colours": "#c7cddd #ccd3e1 #5d2b34",
+   "narration": "new job, your boss says, is nothing. Just",
+   "expression": "happy/grin",
+   "sfx": [
+    {
+     "t": 13.93,
+     "kind": "hit/pop",
+     "sounds_like": "a short beep",
+     "sure": false,
+     "on_cut": false
+    },
+    {
+     "t": 15.08,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": false,
+     "on_cut": false
+    }
+   ],
+   "video": "Job Japan"
+  }
+ ]
+}

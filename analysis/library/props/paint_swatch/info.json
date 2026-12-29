@@ -1,0 +1,28 @@
+{
+ "name": "paint swatch",
+ "videos": [
+  "Pink Prison"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 6,
+   "start_s": 9.9,
+   "dur_s": 1.43,
+   "on_screen": "man (tie) close-up squinting",
+   "setting": "pink cell",
+   "light": "pink",
+   "props": [
+    "paint swatch"
+   ],
+   "effects": [],
+   "foreground": "swatch",
+   "camera": "push-in 48%",
+   "colours": "#d73b93 #e4c9d6 #41202b",
+   "narration": "coat was the wrong shade. The guards",
+   "expression": "eyes closed",
+   "sfx": [],
+   "video": "Pink Prison"
+  }
+ ]
+}

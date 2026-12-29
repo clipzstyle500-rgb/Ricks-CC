@@ -1,0 +1,959 @@
+[
+ {
+  "video": "gold",
+  "set": "garden_day",
+  "time_s": 6.6,
+  "mean_light": 52.4,
+  "contrast": 18.9,
+  "colours": [
+   {
+    "hex": "#5f504a",
+    "share_pct": 28
+   },
+   {
+    "hex": "#c0a46f",
+    "share_pct": 20
+   },
+   {
+    "hex": "#76ae1b",
+    "share_pct": 19
+   },
+   {
+    "hex": "#7d775b",
+    "share_pct": 13
+   },
+   {
+    "hex": "#532e27",
+    "share_pct": 11
+   },
+   {
+    "hex": "#b4d2c1",
+    "share_pct": 9
+   }
+  ]
+ },
+ {
+  "video": "gold",
+  "set": "pool_day",
+  "time_s": 14.0,
+  "mean_light": 65.7,
+  "contrast": 12.9,
+  "colours": [
+   {
+    "hex": "#758da8",
+    "share_pct": 33
+   },
+   {
+    "hex": "#cba843",
+    "share_pct": 23
+   },
+   {
+    "hex": "#95c3bf",
+    "share_pct": 16
+   },
+   {
+    "hex": "#91ad47",
+    "share_pct": 16
+   },
+   {
+    "hex": "#ddd7c4",
+    "share_pct": 7
+   },
+   {
+    "hex": "#474931",
+    "share_pct": 5
+   }
+  ]
+ },
+ {
+  "video": "gold",
+  "set": "street_sunrise",
+  "time_s": 30.7,
+  "mean_light": 45.2,
+  "contrast": 20.6,
+  "colours": [
+   {
+    "hex": "#c39764",
+    "share_pct": 31
+   },
+   {
+    "hex": "#301e23",
+    "share_pct": 24
+   },
+   {
+    "hex": "#997a3e",
+    "share_pct": 21
+   },
+   {
+    "hex": "#795026",
+    "share_pct": 16
+   },
+   {
+    "hex": "#65a813",
+    "share_pct": 4
+   },
+   {
+    "hex": "#6760a8",
+    "share_pct": 3
+   }
+  ]
+ },
+ {
+  "video": "gold",
+  "set": "roof_sunrise",
+  "time_s": 49.6,
+  "mean_light": 36.1,
+  "contrast": 23.9,
+  "colours": [
+   {
+    "hex": "#cc673a",
+    "share_pct": 32
+   },
+   {
+    "hex": "#341a05",
+    "share_pct": 25
+   },
+   {
+    "hex": "#4c2c12",
+    "share_pct": 16
+   },
+   {
+    "hex": "#d7b285",
+    "share_pct": 12
+   },
+   {
+    "hex": "#220604",
+    "share_pct": 9
+   },
+   {
+    "hex": "#66553b",
+    "share_pct": 6
+   }
+  ]
+ },
+ {
+  "video": "thief",
+  "set": "atm_wall_day",
+  "time_s": 1.4,
+  "mean_light": 61.7,
+  "contrast": 15.6,
+  "colours": [
+   {
+    "hex": "#758fb7",
+    "share_pct": 27
+   },
+   {
+    "hex": "#cac4c0",
+    "share_pct": 25
+   },
+   {
+    "hex": "#847a77",
+    "share_pct": 24
+   },
+   {
+    "hex": "#abaaae",
+    "share_pct": 16
+   },
+   {
+    "hex": "#2a282a",
+    "share_pct": 5
+   },
+   {
+    "hex": "#5e5748",
+    "share_pct": 3
+   }
+  ]
+ },
+ {
+  "video": "thief",
+  "set": "market_day",
+  "time_s": 12.9,
+  "mean_light": 56.8,
+  "contrast": 18.8,
+  "colours": [
+   {
+    "hex": "#96a1a1",
+    "share_pct": 30
+   },
+   {
+    "hex": "#cbbcae",
+    "share_pct": 25
+   },
+   {
+    "hex": "#887269",
+    "share_pct": 15
+   },
+   {
+    "hex": "#535034",
+    "share_pct": 13
+   },
+   {
+    "hex": "#787b41",
+    "share_pct": 11
+   },
+   {
+    "hex": "#2a2824",
+    "share_pct": 8
+   }
+  ]
+ },
+ {
+  "video": "thief",
+  "set": "garage_dark",
+  "time_s": 28.4,
+  "mean_light": 21.2,
+  "contrast": 22.0,
+  "colours": [
+   {
+    "hex": "#0d0907",
+    "share_pct": 45
+   },
+   {
+    "hex": "#737886",
+    "share_pct": 26
+   },
+   {
+    "hex": "#272019",
+    "share_pct": 19
+   },
+   {
+    "hex": "#4d3e2f",
+    "share_pct": 5
+   },
+   {
+    "hex": "#95713f",
+    "share_pct": 2
+   },
+   {
+    "hex": "#c9c7c4",
+    "share_pct": 2
+   }
+  ]
+ },
+ {
+  "video": "thief",
+  "set": "fee_machine_day",
+  "time_s": 47.0,
+  "mean_light": 55.6,
+  "contrast": 20.5,
+  "colours": [
+   {
+    "hex": "#90847c",
+    "share_pct": 33
+   },
+   {
+    "hex": "#d1baa6",
+    "share_pct": 26
+   },
+   {
+    "hex": "#9fa9ba",
+    "share_pct": 13
+   },
+   {
+    "hex": "#89654c",
+    "share_pct": 10
+   },
+   {
+    "hex": "#1e1b0f",
+    "share_pct": 9
+   },
+   {
+    "hex": "#4f442c",
+    "share_pct": 9
+   }
+  ]
+ },
+ {
+  "video": "rust",
+  "set": "two_houses_night",
+  "time_s": 1.9,
+  "mean_light": 53.3,
+  "contrast": 18.1,
+  "colours": [
+   {
+    "hex": "#a2b3d7",
+    "share_pct": 37
+   },
+   {
+    "hex": "#3b5bad",
+    "share_pct": 33
+   },
+   {
+    "hex": "#7083ae",
+    "share_pct": 10
+   },
+   {
+    "hex": "#997e6d",
+    "share_pct": 8
+   },
+   {
+    "hex": "#22223a",
+    "share_pct": 6
+   },
+   {
+    "hex": "#555265",
+    "share_pct": 6
+   }
+  ]
+ },
+ {
+  "video": "rust",
+  "set": "moon_snow_night",
+  "time_s": 24.0,
+  "mean_light": 44.1,
+  "contrast": 16.7,
+  "colours": [
+   {
+    "hex": "#5c6fa6",
+    "share_pct": 38
+   },
+   {
+    "hex": "#3b508d",
+    "share_pct": 27
+   },
+   {
+    "hex": "#5a1617",
+    "share_pct": 16
+   },
+   {
+    "hex": "#c0c2c9",
+    "share_pct": 9
+   },
+   {
+    "hex": "#929bbc",
+    "share_pct": 8
+   },
+   {
+    "hex": "#c35a3c",
+    "share_pct": 2
+   }
+  ]
+ },
+ {
+  "video": "rust",
+  "set": "lift_garage",
+  "time_s": 57.2,
+  "mean_light": 45.5,
+  "contrast": 13.9,
+  "colours": [
+   {
+    "hex": "#7c859d",
+    "share_pct": 42
+   },
+   {
+    "hex": "#5e5f5b",
+    "share_pct": 23
+   },
+   {
+    "hex": "#44342a",
+    "share_pct": 14
+   },
+   {
+    "hex": "#91442d",
+    "share_pct": 12
+   },
+   {
+    "hex": "#2c4f93",
+    "share_pct": 5
+   },
+   {
+    "hex": "#dbb789",
+    "share_pct": 4
+   }
+  ]
+ },
+ {
+  "video": "rust",
+  "set": "snow_morning",
+  "time_s": 72.0,
+  "mean_light": 70.1,
+  "contrast": 21.4,
+  "colours": [
+   {
+    "hex": "#5686c3",
+    "share_pct": 38
+   },
+   {
+    "hex": "#efeedf",
+    "share_pct": 28
+   },
+   {
+    "hex": "#dad2bc",
+    "share_pct": 20
+   },
+   {
+    "hex": "#a69a79",
+    "share_pct": 7
+   },
+   {
+    "hex": "#6a5a49",
+    "share_pct": 5
+   },
+   {
+    "hex": "#30221d",
+    "share_pct": 3
+   }
+  ]
+ },
+ {
+  "video": "wifi",
+  "set": "painted_house_day",
+  "time_s": 2.5,
+  "mean_light": 60.8,
+  "contrast": 16.8,
+  "colours": [
+   {
+    "hex": "#9baeb1",
+    "share_pct": 27
+   },
+   {
+    "hex": "#d2c8b2",
+    "share_pct": 23
+   },
+   {
+    "hex": "#4a67a2",
+    "share_pct": 21
+   },
+   {
+    "hex": "#7d838d",
+    "share_pct": 16
+   },
+   {
+    "hex": "#3b4352",
+    "share_pct": 8
+   },
+   {
+    "hex": "#ee5f61",
+    "share_pct": 6
+   }
+  ]
+ },
+ {
+  "video": "wifi",
+  "set": "rich_yard_day",
+  "time_s": 9.8,
+  "mean_light": 34.1,
+  "contrast": 23.6,
+  "colours": [
+   {
+    "hex": "#1d2f4f",
+    "share_pct": 30
+   },
+   {
+    "hex": "#311212",
+    "share_pct": 21
+   },
+   {
+    "hex": "#484d3c",
+    "share_pct": 16
+   },
+   {
+    "hex": "#d9b09c",
+    "share_pct": 15
+   },
+   {
+    "hex": "#d34b44",
+    "share_pct": 11
+   },
+   {
+    "hex": "#609751",
+    "share_pct": 7
+   }
+  ]
+ },
+ {
+  "video": "wifi",
+  "set": "lawn_night",
+  "time_s": 59.5,
+  "mean_light": 40.2,
+  "contrast": 15.2,
+  "colours": [
+   {
+    "hex": "#607995",
+    "share_pct": 35
+   },
+   {
+    "hex": "#305c97",
+    "share_pct": 22
+   },
+   {
+    "hex": "#142446",
+    "share_pct": 14
+   },
+   {
+    "hex": "#8b3544",
+    "share_pct": 11
+   },
+   {
+    "hex": "#2c4845",
+    "share_pct": 10
+   },
+   {
+    "hex": "#84aeaf",
+    "share_pct": 8
+   }
+  ]
+ },
+ {
+  "video": "wifi",
+  "set": "door_orange",
+  "time_s": 69.0,
+  "mean_light": 50.2,
+  "contrast": 19.2,
+  "colours": [
+   {
+    "hex": "#c4a885",
+    "share_pct": 30
+   },
+   {
+    "hex": "#985822",
+    "share_pct": 21
+   },
+   {
+    "hex": "#c18042",
+    "share_pct": 19
+   },
+   {
+    "hex": "#7d330e",
+    "share_pct": 15
+   },
+   {
+    "hex": "#39130e",
+    "share_pct": 9
+   },
+   {
+    "hex": "#546758",
+    "share_pct": 5
+   }
+  ]
+ },
+ {
+  "video": "sheriff",
+  "set": "campfire_night",
+  "time_s": 4.0,
+  "mean_light": 34.5,
+  "contrast": 17.6,
+  "colours": [
+   {
+    "hex": "#122e84",
+    "share_pct": 28
+   },
+   {
+    "hex": "#324fbb",
+    "share_pct": 22
+   },
+   {
+    "hex": "#6882eb",
+    "share_pct": 21
+   },
+   {
+    "hex": "#29162f",
+    "share_pct": 16
+   },
+   {
+    "hex": "#713e2b",
+    "share_pct": 7
+   },
+   {
+    "hex": "#d77f54",
+    "share_pct": 6
+   }
+  ]
+ },
+ {
+  "video": "sheriff",
+  "set": "orchard_sunset",
+  "time_s": 19.5,
+  "mean_light": 44.5,
+  "contrast": 20.3,
+  "colours": [
+   {
+    "hex": "#723c22",
+    "share_pct": 33
+   },
+   {
+    "hex": "#d89d69",
+    "share_pct": 19
+   },
+   {
+    "hex": "#963713",
+    "share_pct": 18
+   },
+   {
+    "hex": "#9b6d53",
+    "share_pct": 11
+   },
+   {
+    "hex": "#3c1e1e",
+    "share_pct": 10
+   },
+   {
+    "hex": "#eec5a6",
+    "share_pct": 8
+   }
+  ]
+ },
+ {
+  "video": "sheriff",
+  "set": "court",
+  "time_s": 28.0,
+  "mean_light": 39.7,
+  "contrast": 17.4,
+  "colours": [
+   {
+    "hex": "#835b42",
+    "share_pct": 25
+   },
+   {
+    "hex": "#0c4730",
+    "share_pct": 22
+   },
+   {
+    "hex": "#a07f67",
+    "share_pct": 22
+   },
+   {
+    "hex": "#7b2b1b",
+    "share_pct": 13
+   },
+   {
+    "hex": "#45211e",
+    "share_pct": 12
+   },
+   {
+    "hex": "#dac8b3",
+    "share_pct": 6
+   }
+  ]
+ },
+ {
+  "video": "sheriff",
+  "set": "cellar_fire",
+  "time_s": 57.0,
+  "mean_light": 31.8,
+  "contrast": 16.7,
+  "colours": [
+   {
+    "hex": "#592614",
+    "share_pct": 25
+   },
+   {
+    "hex": "#3e1915",
+    "share_pct": 24
+   },
+   {
+    "hex": "#793411",
+    "share_pct": 18
+   },
+   {
+    "hex": "#c06723",
+    "share_pct": 14
+   },
+   {
+    "hex": "#a34010",
+    "share_pct": 13
+   },
+   {
+    "hex": "#e69f6a",
+    "share_pct": 6
+   }
+  ]
+ },
+ {
+  "video": "sheriff",
+  "set": "parliament_fire",
+  "time_s": 62.0,
+  "mean_light": 27.5,
+  "contrast": 14.1,
+  "colours": [
+   {
+    "hex": "#1f47b7",
+    "share_pct": 30
+   },
+   {
+    "hex": "#25213f",
+    "share_pct": 27
+   },
+   {
+    "hex": "#092a86",
+    "share_pct": 25
+   },
+   {
+    "hex": "#5d332a",
+    "share_pct": 10
+   },
+   {
+    "hex": "#ab6746",
+    "share_pct": 5
+   },
+   {
+    "hex": "#e1b199",
+    "share_pct": 4
+   }
+  ]
+ },
+ {
+  "video": "chopsticks",
+  "set": "throne_hall_day",
+  "time_s": 5.2,
+  "mean_light": 55.6,
+  "contrast": 18.7,
+  "colours": [
+   {
+    "hex": "#e1b423",
+    "share_pct": 21
+   },
+   {
+    "hex": "#7b785a",
+    "share_pct": 19
+   },
+   {
+    "hex": "#a7260b",
+    "share_pct": 18
+   },
+   {
+    "hex": "#b9801e",
+    "share_pct": 16
+   },
+   {
+    "hex": "#c4b698",
+    "share_pct": 15
+   },
+   {
+    "hex": "#493338",
+    "share_pct": 10
+   }
+  ]
+ },
+ {
+  "video": "chopsticks",
+  "set": "emperor_room_night",
+  "time_s": 20.5,
+  "mean_light": 40.3,
+  "contrast": 21.1,
+  "colours": [
+   {
+    "hex": "#c17a48",
+    "share_pct": 22
+   },
+   {
+    "hex": "#8c573b",
+    "share_pct": 18
+   },
+   {
+    "hex": "#552922",
+    "share_pct": 17
+   },
+   {
+    "hex": "#902129",
+    "share_pct": 16
+   },
+   {
+    "hex": "#2b122e",
+    "share_pct": 15
+   },
+   {
+    "hex": "#ecaf7a",
+    "share_pct": 12
+   }
+  ]
+ },
+ {
+  "video": "chopsticks",
+  "set": "kitchen_day",
+  "time_s": 26.2,
+  "mean_light": 55.4,
+  "contrast": 23.9,
+  "colours": [
+   {
+    "hex": "#e3d3b5",
+    "share_pct": 25
+   },
+   {
+    "hex": "#8b7459",
+    "share_pct": 19
+   },
+   {
+    "hex": "#684b35",
+    "share_pct": 18
+   },
+   {
+    "hex": "#b8a587",
+    "share_pct": 17
+   },
+   {
+    "hex": "#3f211d",
+    "share_pct": 14
+   },
+   {
+    "hex": "#ba8c21",
+    "share_pct": 7
+   }
+  ]
+ },
+ {
+  "video": "chopsticks",
+  "set": "lab_table",
+  "time_s": 50.3,
+  "mean_light": 34.9,
+  "contrast": 18.1,
+  "colours": [
+   {
+    "hex": "#ad100b",
+    "share_pct": 39
+   },
+   {
+    "hex": "#6f200d",
+    "share_pct": 29
+   },
+   {
+    "hex": "#431c11",
+    "share_pct": 17
+   },
+   {
+    "hex": "#d4cdc5",
+    "share_pct": 7
+   },
+   {
+    "hex": "#cf8e1e",
+    "share_pct": 6
+   },
+   {
+    "hex": "#7b6c86",
+    "share_pct": 3
+   }
+  ]
+ },
+ {
+  "video": "bridge",
+  "set": "town_day",
+  "time_s": 19.0,
+  "mean_light": 51.0,
+  "contrast": 18.2,
+  "colours": [
+   {
+    "hex": "#5f797e",
+    "share_pct": 29
+   },
+   {
+    "hex": "#99a796",
+    "share_pct": 20
+   },
+   {
+    "hex": "#a76343",
+    "share_pct": 14
+   },
+   {
+    "hex": "#434f8d",
+    "share_pct": 14
+   },
+   {
+    "hex": "#433637",
+    "share_pct": 13
+   },
+   {
+    "hex": "#ebcba2",
+    "share_pct": 10
+   }
+  ]
+ },
+ {
+  "video": "bridge",
+  "set": "gap_from_above",
+  "time_s": 6.4,
+  "mean_light": 40.8,
+  "contrast": 20.5,
+  "colours": [
+   {
+    "hex": "#1d3356",
+    "share_pct": 41
+   },
+   {
+    "hex": "#837f87",
+    "share_pct": 26
+   },
+   {
+    "hex": "#3c686f",
+    "share_pct": 15
+   },
+   {
+    "hex": "#cdd8c5",
+    "share_pct": 9
+   },
+   {
+    "hex": "#8c3578",
+    "share_pct": 6
+   },
+   {
+    "hex": "#d37a43",
+    "share_pct": 3
+   }
+  ]
+ },
+ {
+  "video": "bridge",
+  "set": "bridge_night",
+  "time_s": 25.5,
+  "mean_light": 26.2,
+  "contrast": 16.3,
+  "colours": [
+   {
+    "hex": "#1d314d",
+    "share_pct": 41
+   },
+   {
+    "hex": "#454457",
+    "share_pct": 22
+   },
+   {
+    "hex": "#25171f",
+    "share_pct": 21
+   },
+   {
+    "hex": "#717482",
+    "share_pct": 9
+   },
+   {
+    "hex": "#ba632d",
+    "share_pct": 4
+   },
+   {
+    "hex": "#d8c5d8",
+    "share_pct": 3
+   }
+  ]
+ },
+ {
+  "video": "bridge",
+  "set": "sunrise",
+  "time_s": 28.0,
+  "mean_light": 61.2,
+  "contrast": 24.7,
+  "colours": [
+   {
+    "hex": "#edd9cb",
+    "share_pct": 34
+   },
+   {
+    "hex": "#b191b9",
+    "share_pct": 23
+   },
+   {
+    "hex": "#5c5854",
+    "share_pct": 13
+   },
+   {
+    "hex": "#312e38",
+    "share_pct": 12
+   },
+   {
+    "hex": "#b5885a",
+    "share_pct": 10
+   },
+   {
+    "hex": "#903e26",
+    "share_pct": 7
+   }
+  ]
+ }
+]

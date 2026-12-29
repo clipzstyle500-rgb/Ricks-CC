@@ -1,0 +1,45 @@
+{
+ "name": "one arrow tip",
+ "videos": [
+  "Cart"
+ ],
+ "n_shots": 1,
+ "uses": [
+  {
+   "shot": 31,
+   "start_s": 55.8,
+   "dur_s": 2.73,
+   "on_screen": "-",
+   "setting": "single arrow macro",
+   "light": "day",
+   "props": [
+    "one arrow tip"
+   ],
+   "effects": [
+    "glow"
+   ],
+   "foreground": "arrow center close",
+   "camera": "push-in 6%, pan left, tilt up",
+   "colours": "#a1b3d6 #415f69 #c48b3f",
+   "narration": "of gunpowder strapped to an arrow, turning every one",
+   "expression": "",
+   "sfx": [
+    {
+     "t": 55.98,
+     "kind": "hit/pop",
+     "sounds_like": "a punch impact",
+     "sure": true,
+     "on_cut": false
+    },
+    {
+     "t": 56.57,
+     "kind": "hit/pop",
+     "sounds_like": "a notification chime",
+     "sure": true,
+     "on_cut": false
+    }
+   ],
+   "video": "Cart"
+  }
+ ]
+}

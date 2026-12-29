@@ -1,0 +1,52 @@
+{
+ "name": "cabbages",
+ "videos": [
+  "Grave Bell"
+ ],
+ "n_shots": 2,
+ "uses": [
+  {
+   "shot": 21,
+   "start_s": 41.2,
+   "dur_s": 4.2,
+   "on_screen": "woman (bun, purple dress) with shovel; head popping out of dirt",
+   "setting": "garden day",
+   "light": "bright day",
+   "props": [
+    "shovel",
+    "cabbages",
+    "carriage"
+   ],
+   "effects": [],
+   "foreground": "-",
+   "camera": "pull-out 49%, pan right, tilt down",
+   "colours": "#704d3b #b3bbbf #2f92f0",
+   "narration": "And the second that bell rang, she was supposed to grab shovel, dig him up, and skip town",
+   "expression": "neutral/deadpan",
+   "sfx": [],
+   "video": "Grave Bell"
+  },
+  {
+   "shot": 22,
+   "start_s": 45.4,
+   "dur_s": 0.9,
+   "on_screen": "-",
+   "setting": "garden close",
+   "light": "day",
+   "props": [
+    "shovel stuck in dirt",
+    "cabbages"
+   ],
+   "effects": [
+    "dirt clods flying"
+   ],
+   "foreground": "shovel close",
+   "camera": "push-in 11%",
+   "colours": "#4e4d37 #b7bcbc #2a92f2",
+   "narration": "town with him. Instead,",
+   "expression": "neutral/deadpan",
+   "sfx": [],
+   "video": "Grave Bell"
+  }
+ ]
+}
