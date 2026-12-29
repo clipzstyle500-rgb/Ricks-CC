@@ -1,6 +1,6 @@
 # Shot plan: The farmer who painted his cows like zebras
 Voice: `rio_clips/voice/zebra_cows_dialogue.mp3` (63.6 s). 30 fps. Every shot change sits between two words. Picture runs to 64.2 s.
-Status: waiting for the user's OK. No pictures built yet.
+Status: plan approved ("Ok start the farm picture", 2026-12-29). Look picture `rio_clips/stills/zebra_farm.png` (`blender/zebra_farm.py`, painted cow in `blender/farm_cow.py`) sent, waiting for the user's OK.
 
 ## Camera (user, 2026-12-29: "Camara moment and travel need high smoothly and ricks clips style")
 10 takes, 30 shots. Inside a take there is ONE unbroken camera path: shots flow into each other with no cut. Takes join by a live dissolve (both sides moving), or by a match (the camera ends close on a thing and the next take starts close on a similar thing).
@@ -71,8 +71,16 @@ A+B and I+J are filmed as one path each, so there are only 8 joins in the whole 
 - No words, letters, numbers or logos. Zoo truck shows painted animals only. Counting is with taps, never with written numbers.
 - Mouths move only for the lady's 3 lines, laughs and gasps. The farmer never speaks.
 
-## 3D models to use (all CC-BY, from Sketchfab; look at each before use, credit in the description)
-Cow 0e780cb5ab6d457198ded7d4e191a03e (rukh3d, animated) / Zebra 5d6ff2749afc438b9989f91ecb242574 (NoaSeller, rigged, 17 movements) / Frog a3e1dfd0a6134060a0e23d5772edb42f (rukh3d) / Milk churn 19cc737aa275493885465828473a8e25 (Teemu_D) / Hay bales 9a9f28d0e59a43e49d860912c47b8767 (abby) / Windmill 92f751dab03e4a2792348a21b3673ec1 (BlueHour) / Bathtub 77ba5d69fc8f4ab0a6882c217c34faaf (AndreyKislov02). Fan, truck, barn, dog and chickens: still to find or build.
+## 3D models in use (Sketchfab, all CC Attribution: credit every author in the description)
+| Thing | Model | Author | ID |
+|---|---|---|---|
+| Cow (walks, own paint) | Cow | kenchoo | 4fe2c9d43532498081a30f1794758954 |
+| Zebra (7 movements) | Cartoon Zebra with 7 animations | jungle_jim | c77056f81b564805a1001f3933d5d0fc |
+| Zoo truck (repainted) | 1938 Vairogs V8 flatbed truck | robinmikart | 1986239266ee44c788fd6effe4055704 |
+| Barn (recoloured) | Red Barn | volvor | 906b74a1b8d7443eb66545dcc8a1b1c7 |
+| Milk can (repainted, no letters) | Milk churn | Teemu_D | 19cc737aa275493885465828473a8e25 |
+
+Still to pick: frog, dog, chickens, fan, bathtub. No windmill in the look picture (its sails looked strange behind the truck): shot 23 needs a better one.
 
 ## Order of work
 1. One still picture of the farm with the farmer, lady, cows and zebra truck, for the user's OK.

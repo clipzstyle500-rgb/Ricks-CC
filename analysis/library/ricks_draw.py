@@ -266,6 +266,15 @@ def clothes(cv, m, sp, cx, y0, w, h, view):
         dr.line([(cx2 - 0.7 * D, y0 + 0.43 * h), (cx2 + 0.7 * D, y0 + 0.43 * h)], fill=tuple(sec) + (255,), width=int(0.045 * D))
         dr.rounded_rectangle([cx2 - 0.1 * D, y0 + 0.56 * h, cx2 + 0.1 * D, y0 + 0.72 * h], int(0.015 * D), outline=dk(sec, 0.6) + (255,), width=lw)
         dr.arc([cx2 - 0.15 * D, y0 - 0.13 * D, cx2 + 0.15 * D, y0 + 0.13 * D], 0, 180, fill=tuple(sec) + (255,), width=int(0.04 * D))
+    if top == 'gala':                     # rich lady's party dress: dotted hem band, waist sash, two rows of pearls, gold brooch
+        sub(lambda d_: d_.rectangle([0, y0 + 0.84 * h, cv.W, cv.H]), dk(main, 0.80))
+        for c_ in range(-7, 8): x_ = cx2 + c_ * 0.115 * D; y_ = y0 + 0.915 * h; dr.ellipse([x_ - 0.022 * D, y_ - 0.022 * D, x_ + 0.022 * D, y_ + 0.022 * D], fill=tuple(sec) + (255,))
+        sub(lambda d_: d_.rectangle([0, y0 + 0.44 * h, cv.W, y0 + 0.53 * h]), tuple(acc))
+        for x_ in (-0.24, 0.22): seam((cx2 + x_ * 0.9 * D, y0 + 0.56 * h), (cx2 + x_ * 1.35 * D, y0 + 0.82 * h))
+        for rw_, n_ in ((0.20, 9), (0.29, 12)):
+            for i in range(n_ + 1):
+                a_ = math.pi * (0.06 + 0.88 * i / n_); x_ = cx2 + rw_ * 0.95 * D * math.cos(a_); y_ = y0 - 0.02 * D + rw_ * 0.86 * D * math.sin(a_); r_ = 0.029 * D
+                dr.ellipse([x_ - r_, y_ - r_, x_ + r_, y_ + r_], fill=(250, 246, 236, 255), outline=(120, 96, 90, 255), width=max(1, lw // 3))
     if top == 'qipao':                    # silk qipao: flower print, mandarin collar, diagonal opening with gold frog buttons
         flower_print(cv, m, D)
         sub(lambda d_: d_.rounded_rectangle([cx2 - 0.15 * D, y0 - 0.06 * D, cx2 + 0.15 * D, y0 + 0.07 * D], int(0.03 * D)), dk(main, 0.8))
