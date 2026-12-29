@@ -1,0 +1,37 @@
+#!/usr/bin/env python3
+"""Join the zebra cows test (shots 1-6): untouched voice at one fixed gain + separate music and action sounds. After zebra_anim.py.
+python zebra_join.py [--draft] [--sound]   frames from $GTFR"""
+import os, sys, numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__)); A = os.path.dirname(HERE); sys.path.insert(0, os.path.join(A, 'scripts')); sys.path.insert(0, HERE)
+SP = '/tmp/claude-0/s/543218172822/scratchpad'; os.environ.setdefault('GTFR', SP + '/zebra')
+import wifi_join as J
+DR = J.DR; FR = J.FR; SCR = J.SCR; OUT = SCR if DR else os.path.join(A, 'rio_clips/zebra_cows/video'); [os.makedirs(d, exist_ok=True) for d in (OUT, SCR + '/g')]
+N = 372; FC = [0, 61, 111, 177, 245, 322, 372]; NAMES = ['shot01_brush', 'shot02_village_laughs', 'shot03_best_cow', 'shot04_into_the_milk', 'shot05_nice_zebras', 'shot06_zoo_truck']; SR = J.SR
+# loudest point on this frame: (frame, sound, gain, seconds before, seconds after)
+PK = [(142, 'zebra/kiss', 1.2, .12, .35), (221, 'zebra/milk_splash', 1.9, .10, 1.3), (234, 'zebra/cup_drop', 1.0, .05, .9), (362, 'zebra/zebra_snort', .65, .12, .55), (205, 'garden/hands_slip', .55, .05, .4)]
+# start: (frame, sound, gain, start inside the sound, length)
+ST = [(0, 'zebra/wet_brush', .80, .15, 1.35), (40, 'zebra/moo_bell', .42, .45, 1.0), (52, 'zebra/village_laugh', .75, .10, 2.1), (177, 'zebra/lady_laugh', .95, .0, .95), (208, 'gasp', .30, 0, .45), (238, 'zebra/milk_drips', .60, .55, 1.6), (312, 'zebra/old_truck', 1.15, .35, 2.2)]
+def pic(f):
+    import cv2; cv2.setNumThreads(1); a = cv2.imread('%s/A%04d.png' % (FR, f)).astype(np.float32) / 255; l = cv2.cvtColor(a, cv2.COLOR_BGR2LAB); l[..., 2] += np.interp(l[..., 0], [0, 10, 25, 42, 60, 78, 92, 100], [0, -4, -5, -2, 0.5, 2.5, 1.5, 0]).astype(np.float32); o = cv2.cvtColor(l, cv2.COLOR_LAB2BGR)
+    if not DR: o = cv2.resize(o, (1080, 1920), interpolation=cv2.INTER_LANCZOS4); b = cv2.GaussianBlur(o, (0, 0), 1.2); o = o + .35 * (o - b)
+    cv2.imwrite(SCR + '/g/%04d.png' % f, (np.clip(o, 0, 1) * 255 + .5).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 1])
+def sound():
+    import librosa, pilots_video as PV; from scipy.io import wavfile; from scipy.ndimage import uniform_filter1d
+    n = int(N / 30 * SR); v, _ = librosa.load(os.path.join(A, 'rio_clips/voice/zebra_cows_dialogue.mp3'), sr=SR); vr = np.sqrt((v[np.abs(v) > .02] ** 2).mean()); v = v[:n].copy(); k = int(.02 * SR); v[-k:] *= np.linspace(1, 0, k); fx = np.zeros(n)
+    def put(x, t, g, nm):
+        x = x.copy(); k = min(len(x) // 3, int(.08 * SR)); x[-k:] *= np.linspace(1, 0, k); q = min(len(x) // 6, int(.01 * SR)); x[:q] *= np.linspace(0, 1, q); s = max(0, int(t * SR)); x = x[max(0, -int(t * SR)):]; e = min(n, s + len(x)); fx[s:e] += x[:e - s] * g; w = x[:e - s] * g * vr * 2.6; print('  %-22s %5.2f s  %.1f dB (voice %.1f)' % (nm, t, 20 * np.log10(max(np.sqrt((w[i:i + 4800] ** 2).mean()) for i in range(0, max(1, len(w) - 4800), 2400))), 20 * np.log10(vr)))
+    for f, nm, g, b, a in PK: x = J.snd(nm); p = int(np.argmax(np.convolve(np.abs(x), np.ones(960), 'same'))); i = max(0, p - int(b * SR)); put(x[i:p + int(a * SR)], f / 30 - (p - i) / SR, g, nm)
+    for f, nm, g, a, l in ST: x = J.snd(nm); put(x[int(a * SR):int((a + l) * SR)], f / 30, g, nm)
+    fx *= vr * 2.6; bed = PV.music((N / 30 + 3) * SR / PV.SR); bed = np.pad(bed, (0, max(0, n - len(bed))))[:n]; bed *= vr * 10 ** (-20 / 20) / np.sqrt((bed ** 2).mean()); env = np.convolve(np.abs(fx), np.ones(4800) / 4800, 'same'); bed *= 1 - .6 * np.clip(env / (vr * .3), 0, 1)
+    talk_ = np.convolve(np.abs(v), np.ones(4800) / 4800, 'same') > vr * .2; m = v + bed + fx * uniform_filter1d(np.where(talk_, .72, 1.0), 4800); g = 1.; p = SCR + '/mix.wav'
+    for _ in range(4): wavfile.write(p, SR, np.stack([m, m], 1).astype(np.float32) * float(g)); L, pk = J.loud(p); g *= 10 ** ((-14 - L) / 20)
+    J.run('-i', p, '-af', 'alimiter=limit=0.89:attack=2:release=60:level=false', '-ar', SR, SCR + '/final.wav'); print('final LUFS, peak', J.loud(SCR + '/final.wav'))
+def main():
+    sound()
+    if '--sound' in sys.argv: return
+    from concurrent.futures import ProcessPoolExecutor
+    with ProcessPoolExecutor(3) as ex: list(ex.map(pic, range(N), chunksize=8))
+    for i, nm in [(-1, 'zebra_test_12s')] + ([] if DR else list(enumerate(NAMES))):
+        a, b = (0, N) if i < 0 else (FC[i], FC[i + 1]); J.run('-framerate', 30, '-start_number', a, '-i', SCR + '/g/%04d.png', '-ss', a / 30, '-t', (b - a) / 30, '-i', SCR + '/final.wav', '-frames:v', b - a, '-c:v', 'libx264', '-crf', 18, '-preset', 'fast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', f'{OUT}/{nm}.mp4')
+    print('ok', OUT)
+if __name__ == '__main__': main()
