@@ -1,6 +1,6 @@
 # Shot plan: The Penguin Who Became a General
 Voice: `rio_clips/voice/penguin_general_dialogue.mp3` (59.6 s), full voice approved ("Ok start shot plan", 2026-12-30). 30 fps. Every shot change sits between two words. Picture runs to 60.2 s.
-Status: plan approved ("Ok start the look picture", 2026-12-30).
+Status: plan and look picture approved ("Ok", 2026-12-30). Now: test video, shots 1-6 (0.0-11.14 s).
 
 ## Three running jokes (they carry the story without words)
 1. **The empty hook.** Our soldier has a small gold hook on his chest where a medal should hang. It is empty in every shot until 54 s.

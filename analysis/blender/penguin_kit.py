@@ -103,14 +103,14 @@ class General:
         """Bigger simple eyes, so his look can be read: white, black pupil, small light, dark heavy lid."""
         h = s.hd['Head']; wh, bk, sh, ld = mat('ey_w', (.92, .90, .84), .25), mat('ey_b', (.006, .005, .006), .12), mat('ey_s', (1, 1, 1), .3), mat('ey_l', (.018, .018, .024), .6)
         for sd in (1, -1):
-            a = math.radians(54 * sd); d = V((math.sin(a), -math.cos(a), .10)).normalized(); c = V((0, h.y - 1.5, h.z + 1.6)); hit = s.bvh.ray_cast(c + d * .2, d)[0]; p = hit - d * .9; u = V((0, 0, 1)); r = 2.5; f = (d + V((-.22 * sd, -.35, 0))).normalized()
+            a = math.radians(54 * sd); d = V((math.sin(a), -math.cos(a), .10)).normalized(); c = V((0, h.y - 1.5, h.z + 1.6)); hit = s.bvh.ray_cast(c + d * .2, d)[0]; p = hit - d * 1.3; u = V((0, 0, 1)); r = 2.45; f = (d + V((-.22 * sd, -.35, 0))).normalized()
             def ball(n, q, rr, m, cut=None):
                 v, F = [], []; N_, M_ = 20, 12
                 for i in range(M_ + 1):
                     for j in range(N_): t, g = math.pi * i / M_, 6.2832 * j / N_; v.append(q + V((math.sin(t) * math.cos(g), math.sin(t) * math.sin(g), math.cos(t))) * rr)
                 for i in range(M_ if cut is None else cut): F += [(i * N_ + j, (i + 1) * N_ + j, (i + 1) * N_ + (j + 1) % N_, i * N_ + (j + 1) % N_) for j in range(N_)]
                 return s.mesh(n, v, F, m, bone='Head')
-            ball('eye', p, r, wh); ball('pup', p + f * r * .52, r * .62, bk); ball('shi', p + f * r * 1.02 + V((0, 0, .75)) + f.cross(u) * .45, r * .14, sh); ball('lid', p, r * 1.09, ld, cut=5)
+            ball('eye', p, r, wh); ball('pup', p + f * r * .52, r * .62, bk); ball('shi', p + f * r * 1.02 + V((0, 0, .75)) + f.cross(u) * .45, r * .14, sh); ball('lid', p, r * 1.09, ld, cut=5); s.shut = getattr(s, 'shut', []) + [ball('shut', p, r * 1.12, ld)]; s.shut[-1].hide_render = True
     def disc(s, c, nrm, r, m, bone=None, star=0, th=.9):
         nrm = V(nrm).normalized(); a = nrm.cross(V((0, 0, 1))).normalized(); b = a.cross(nrm); n = 40; f_ = lambda i: r * ((1 if i % 8 < 4 else 1) if not star else .5 + .5 * abs(((i / n * star * 2) % 2) - 1)); ring = [a * math.sin(i / n * 6.2832) * f_(i) + b * math.cos(i / n * 6.2832) * f_(i) for i in range(n)]
         v = [c + p for p in ring] + [c + p + nrm * th * .7 for p in ring] + [c + p * .86 + nrm * th for p in ring] + [c + nrm * th * (1.6 if star else .75)]
@@ -138,13 +138,44 @@ class General:
     def bake(s, h, x, y, z, rz, keep=False):
         """Still copy, height h of the bare standing penguin, feet on z, turned rz. Gives back the placing matrix."""
         d = bpy.context.evaluated_depsgraph_get(); k = h / 117.5; M4 = Matrix.Translation((x, y, z)) @ Matrix.Rotation(math.radians(rz), 4, 'Z') @ Matrix.Scale(k, 4); out = []
-        for o in s.parts: e = o.evaluated_get(d); m = bpy.data.meshes.new_from_object(e, depsgraph=d); m.transform(M4 @ e.matrix_world); q = bpy.data.objects.new(o.name + '_b', m); bpy.context.collection.objects.link(q); out.append(q)
+        for o in [o for o in s.parts if o not in getattr(s, 'shut', [])]: e = o.evaluated_get(d); m = bpy.data.meshes.new_from_object(e, depsgraph=d); m.transform(M4 @ e.matrix_world); q = bpy.data.objects.new(o.name + '_b', m); bpy.context.collection.objects.link(q); out.append(q)
         for o in s.new + s.parts: o.hide_render = True
         s.M4 = M4; return out
     def at(s, k, off=(0, 0, 0)): return s.M4 @ (s.bone(k) @ Matrix.Translation(off)).translation
     def follow(s, k, p):
         """World place of a point given in the standing penguin's space, moved with bone k."""
         r = s.arm.matrix_world @ s.arm.data.bones[B[k]].matrix_local; return s.M4 @ s.bone(k) @ r.inverted() @ V(p)
+
+    def live(s, h=1.05):
+        """For video: everything on one empty. Gives a plain dict that can be saved with the set."""
+        e = bpy.data.objects.new('pgE', None); bpy.context.collection.objects.link(e); k = h / 117.5
+        for o in s.new + s.parts:
+            if o.parent is None: o.parent = e; o.matrix_parent_inverse = Matrix()
+        e.scale = (k, k, k); return dict(e=e, arm=s.arm, shut=getattr(s, 'shut', []), parts=list(s.parts), k=k)
+
+
+REST = Matrix.Identity(3)
+_MI = {}
+def lpose(p, A):
+    """Pose a live penguin (see General.pose). Bone places are worked out here, without scene updates: fast."""
+    a = p['arm']
+    if a.name not in _MI:
+        bpy.context.view_layer.update(); L0 = p['e'].matrix_world.inverted() @ a.matrix_world; bs = list(a.pose.bones); _MI[a.name] = (L0.to_3x3().normalized().inverted(), [(b.name, b.parent.name if b.parent else None, (b.parent.bone.matrix_local.inverted() @ b.bone.matrix_local) if b.parent else b.bone.matrix_local.copy()) for b in bs])
+    Mi, L = _MI[a.name]; by = {B[k]: v for k, v in A.items()}; pm = {}
+    for n, pa, rel in L:
+        m = pm[pa] @ rel if pa else rel.copy(); b = a.pose.bones[n]
+        if n in by: h = m.translation.copy(); R_ = Mi @ Euler([math.radians(v) for v in by[n]]).to_matrix() @ Mi.inverted(); q = Matrix.Translation(h) @ R_.to_4x4() @ Matrix.Translation(-h) @ m; b.matrix_basis = m.inverted() @ q; m = q
+        else: b.matrix_basis = Matrix()
+        pm[n] = m
+def lput(p, x, y, z, rz=0., pitch=0., roll=0., sq=1., piv=0.):
+    """Feet on (x, y, z); pitch 90 = on his belly, head forward; piv = height of the turning point in metres."""
+    k = p['k']; p['e'].matrix_world = Matrix.Translation((x, y, z + piv)) @ Matrix.Rotation(math.radians(rz), 4, 'Z') @ Matrix.Rotation(math.radians(pitch), 4, 'X') @ Matrix.Rotation(math.radians(roll), 4, 'Y') @ Matrix.Translation((0, 0, -piv)) @ Matrix.Diagonal((k / sq ** .5, k / sq ** .5, k * sq, 1))
+def lwink(p, on): [setattr(o, 'hide_render', not on) for o in p['shut']]
+def lshow(p, on):
+    for o in p['parts']: o.hide_render = not on or o in p['shut']
+def lbone(p, k, q):
+    """Matrix that carries a thing given in the standing penguin's own units along with bone k."""
+    a = p['arm']; w = a.matrix_world; L0 = p['e'].matrix_world.inverted() @ w; r = L0 @ a.data.bones[B[k]].matrix_local; return w @ a.pose.bones[B[k]].matrix @ r.inverted() @ Matrix.Translation(q)
 
 
 BOW = dict(Sp1=(8, 0, 0), Sp2=(14, 0, 0), Sp3=(16, 0, 0), Chest=(16, 0, 0), N1=(4, 0, 0), N2=(3, 0, 0), N3=(0, 0, 0), LSh=(0, 18, 0), LArm=(14, 14, 0), LEl=(0, 8, 0), RSh=(0, -18, 0), RArm=(14, -14, 0), REl=(0, -8, 0))

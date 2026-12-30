@@ -155,7 +155,7 @@ def draw_rig(sp, ang=0.0, P=None, expr='deadpan', size=(600, 1000), vol=True):
     if sp.get('brow_under'): RD.face(up, dict(spr, _parts=('brows',)), X, Y, D, 'front', expr); spr = dict(spr, _parts=('eyes', 'mouth'))     # the curls lie over the eyebrow
     RD.hair(up, spr, X, Y, D, hv)
     RD.face(up, spr, X, Y, D, 'front', expr)
-    RD.hat(up, dict(sp, hat_tilt=sp.get('hat_tilt', 0) + P.get('hat_tilt', 0)), X, Y, D, hv)
+    RD.hat(up, dict(sp, hat_tilt=sp.get('hat_tilt', 0) + P.get('hat_tilt', 0)), X, Y - P.get('hat_up', 0) * D, D, hv)
     for s in P.get('over', ()): arm(s)                          # this hand goes IN FRONT of the face (wipe the brow, push the glasses)
     # lean the upper body around the hips (forward = toward the facing side)
     lean = P.get('lean', 0) * sa + P.get('lean_side', 0)

@@ -542,6 +542,8 @@ def face(cv, sp, X, Y, D, view, expr):
     elif m == 'grin_open':
         dr.chord([mx - mw * 2.0, my - mw * 1.3, mx + mw * 2.0, my + mw * 1.9], 0, 180, fill=(70, 26, 34, 255), outline=K + (255,), width=int(ol * 0.7))
         dr.rectangle([mx - mw * 1.7, my + mw * 0.3, mx + mw * 1.7, my + mw * 0.75], fill=(255, 255, 255, 255))
+    elif m == 'shout':                          # very big open mouth: teeth above, tongue below
+        a_, b_ = 0.17 * D, 0.12 * D; cy_ = my + 0.03 * D; dr.ellipse([mx - a_, cy_ - b_, mx + a_, cy_ + b_], fill=(70, 22, 30, 255), outline=K + (255,), width=int(ol * 0.8)); dr.chord([mx - a_ * 0.86, cy_ - b_ * 0.86, mx + a_ * 0.86, cy_ + b_ * 0.86], 205, 335, fill=(255, 255, 255, 255)); dr.chord([mx - a_ * 0.72, cy_ + b_ * 0.05, mx + a_ * 0.72, cy_ + b_ * 0.88], 0, 180, fill=(226, 84, 92, 255)); dr.ellipse([mx - a_ * 0.72, cy_ + b_ * 0.22, mx + a_ * 0.72, cy_ + b_ * 0.70], fill=(226, 84, 92, 255))
     elif m == 'sneer':
         w_ = 0.11 * D
         dr.chord([mx - w_, my - w_ * 0.5, mx + w_, my + w_ * 0.7], 0, 180, fill=(255, 255, 255, 255), outline=K + (255,), width=int(ol * 0.7))
