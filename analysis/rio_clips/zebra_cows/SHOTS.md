@@ -101,3 +101,9 @@ Still to pick: dog. No windmill in the look picture (its sails looked strange be
 - `zebra_anim4.py` takes E and F (225 frames, no jumps, no black), `frog_kit.py` (own frog jumps and croak), five new sounds in `sfx/zebra/`.
 - Farmer waves a bunch of flowers (added: his bare hand got lost in front of the zebra stripes).
 - Style check whole clip: 10 PASS, 3 FAIL (clipped 3.45, split tone 1.63, pull out 44 %). Zoom in measures 0.56 %/frame in shots 13-15 (target about 1.0; the far background lowers this number), zoom out 0.97.
+
+## Part 5: shots 16-18 (32.7-38.6 s), `video/zebra_39s.mp4`
+- `zebra_night.py` take G: one unbroken path from the fence, in at the barn door, to the bucket. Seven new sounds in `sfx/zebra/`.
+- Story clues in the picture: the zebra truck with its ramp behind her, zebra-cows in the stalls, a torn piece of her dress on the fence, black paint right beside black stripes.
+- Changed from the plan: no dive to full black. That needed 4.9 % zoom a frame (too fast); the camera now glides to a close bucket at 2.3 %. Join to shot 19 is a dissolve from black paint to black stripes.
+- Night props, all Poly Haven CC0: Lantern_01, rubber_boots, watering_can_metal_01, garden_gnome, plunger, treasure_chest, barrel_03, wooden_barrels_01, wooden_ladder, rusted_spade_01, wooden_broom, wooden_axe, garden_hose_wall_mounted_01, wicker_basket_01, wooden_bucket_01.

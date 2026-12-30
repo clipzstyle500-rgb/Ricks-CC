@@ -10,7 +10,11 @@ def ours(p):
         if not ok: break
         g = cv2.cvtColor(cv2.resize(a, (405, 720), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY)
         if pr is None: out.append((0, 0)); pr = g; continue
-        q = cv2.goodFeaturesToTrack(pr, 500, .01, 7); n, s, _ = cv2.calcOpticalFlowPyrLK(pr, g, q, None, winSize=(25, 25), maxLevel=4); k = s.ravel() == 1; M, i = cv2.estimateAffinePartial2D(q[k], n[k], ransacReprojThreshold=2.0)
+        q = cv2.goodFeaturesToTrack(pr, 500, .01, 7)
+        if q is None or len(q) < 12: out.append((0, 0)); pr = g; continue                      # plain black or white picture: nothing to track, no confidence
+        n, s, _ = cv2.calcOpticalFlowPyrLK(pr, g, q, None, winSize=(25, 25), maxLevel=4); k = s.ravel() == 1
+        if k.sum() < 6: out.append((0, 0)); pr = g; continue
+        M, i = cv2.estimateAffinePartial2D(q[k], n[k], ransacReprojThreshold=2.0)
         z = np.hypot(M[0, 0], M[1, 0]) if M is not None else 1; out.append(((z - 1) * 100, float(i.mean()) if M is not None else 0)); pr = g
     return [np.array(out)]
 def ricks():
