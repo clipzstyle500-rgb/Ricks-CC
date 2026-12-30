@@ -493,7 +493,7 @@ def face(cv, sp, X, Y, D, view, expr):
     if m == 'line': dr.line([(mx - mw, my), (mx + mw, my)], fill=K + (255,), width=int(ol * 0.8))
     elif m == 'smirk': dr.arc([mx - mw * 1.4, my - mw * 1.2, mx + mw * 1.4, my + mw * 0.6], 20, 120, fill=K + (255,), width=int(ol * 0.8))
     elif m == 'smile': dr.arc([mx - mw * 1.5, my - mw * 1.4, mx + mw * 1.5, my + mw * 0.7], 20, 160, fill=K + (255,), width=int(ol * 0.8))
-    elif m == 'o': dr.ellipse([mx - mw * 0.55, my - mw * 0.5, mx + mw * 0.55, my + mw * 0.9], fill=(60, 30, 36, 255))
+    elif m == 'o': ms_ = e.get('mouth_s', 1.0); dr.ellipse([mx - mw * 0.55 * ms_, my - mw * 0.5, mx + mw * 0.55 * ms_, my + mw * (1.4 * ms_ - 0.5)], fill=(60, 30, 36, 255))
     elif m in ('grin', 'teeth'):
         w_, h_ = (0.13 if m == 'grin' else 0.1) * D, 0.075 * D
         if m == 'grin': dr.chord([mx - w_, my - h_ * 0.9, mx + w_, my + h_ * 1.1], 0, 180, fill=(255, 255, 255, 255), outline=K + (255,), width=int(ol * 0.7)); dr.line([(mx - w_ * 0.9, my + 0.012 * D), (mx + w_ * 0.9, my + 0.012 * D)], fill=K + (255,), width=max(2, ol // 3))
