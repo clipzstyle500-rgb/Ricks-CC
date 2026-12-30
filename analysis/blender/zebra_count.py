@@ -115,7 +115,7 @@ def lady(f, cam):
     else: e = blink(f, 1906, 'zsh_l', 'zsh') if f < 1914 else blink(f, 1914, 'zsh', 'zsh_l')
     Pr['halo'] = (250, 246, 230); Pr['halo_arms'] = 1; return k, LP + V((0, 0, hz(LP.x, LP.y) + .035)), ang, Pr, e, 0.
 def driver2(f, cam):
-    k = KD; x = 10.6 + .75 * sin((f - 1880) * .07); y = LY - 1.35; w = f * .2; left = cos((f - 1880) * .07) < 0; ang = 325 if left else 35; Pr = dict(RR.idle(0), breathe=0); mv = abs(cos((f - 1880) * .07)); ph = f * .45; hd = .04 + .03 * mv * abs(sin(ph)); Pr['hip_dy'] = hd; Pr['legs'] = {s: [(s * .1 + .12 * mv * sin(ph + (s > 0) * pi), .46 - .5 * hd, .08), (s * .13 + .2 * mv * sin(ph + (s > 0) * pi), 1 - hd / .84 - .1 * mv * max(0, cos(ph + (s > 0) * pi)), 0)] for s in S1}
+    k = KD; ru = max(0., (1860 - f) / 38); x = 10.6 + .75 * sin((f - 1880) * .07) + 4.2 * ru ** 1.4; y = LY - 1.35; w = f * .2; left = cos((f - 1880) * .07) < 0; ang = 325 if left else 35; Pr = dict(RR.idle(0), breathe=0); mv = max(min(1, ru * 4), abs(cos((f - 1880) * .07))); ph = f * .45; hd = .04 + .03 * mv * abs(sin(ph)); Pr['hip_dy'] = hd; Pr['legs'] = {s: [(s * .1 + .12 * mv * sin(ph + (s > 0) * pi), .46 - .5 * hd, .08), (s * .13 + .2 * mv * sin(ph + (s > 0) * pi), 1 - hd / .84 - .1 * mv * max(0, cos(ph + (s > 0) * pi)), 0)] for s in S1}
     c = (-.70 if left else .70, 1.50 + .10 * sin(f * .4)); G['dc'] = c; s0 = 1 if left else 1; Pr['arms'] = {1: rch(k, Pr, ang, 1, *c, .12, .08), -1: [(.40, .20, .06), (.34, .0, .14)] if False else [(-.42, .24, .06), (-.24, .50, .14)]}; return k, V((x, y, hz(x, y) + .04)), ang, Pr, 'srch' if not left else 'srch2', 0.
 
 
@@ -130,7 +130,7 @@ def apply(sc, f):
     chw = sin(f * .75); hs = 0 if J else E_(f, 1786, 1803); lk2 = 0 if J else E_(f, 1868, 1880); zy = .10 * sin(f * .06) + (0 if J else -.62 * hs + .70 * lk2 - .45 * E_(f, 1905, 1916)); zturn(float(opt('--zs', 1)) * zy, .05 * sin(f * .3) * .6 + .035 * chw)
     tx = 10.4; G['truck'].location = (tx, LY - .1, hz(tx, LY) + .03); bpy.context.view_layer.update(); M4 = G['z2'].matrix_world; me = G['z2'].data; mth = M4 @ V(G['z2p']); G['zb'].outputs[0].default_value = .6
     L = [farmer(f, cam)]
-    if not J: L += [lady(f, cam)] * (f > 1780) + [driver2(f, cam)] * (f > 1850)
+    if not J: L += [lady(f, cam)] * (f > 1780) + [driver2(f, cam)] * (f > 1820)
     people(L, cam); k, P_, ang, *_ = L[0]; D = HT[k] / 2.69
     # sponge, foam, water
     G['pail'].location = HID if J else V((8.75, -.75, hz(8.75, -.75) + .01)); G['grs'].location = HID
@@ -157,7 +157,7 @@ def apply(sc, f):
         for i, (a, b_) in SCR.items():
             t = (f + u * 40) % 13
             if not J and a + 6 < f < b_ + 14: z = .68 - .0060 * t * t * 1.0; o.location = (CXS[i] + dx_ + .15, CY + dy_ - .30, z) if z > .03 and (u * 10) % 3 < 2.2 else HID; o.scale = (.017 * s, .017 * s, .026 * s)
-    if not J and f > 1850: k, P_, ang, *_ = L[2]; h = off_card(P_, HT[k] / 2.69, cam, *G['dc'], .09); G['crt'].location = h + V((0, 0, -.22)); G['crt'].rotation_euler = (0, (-.3 if G['dc'][0] < 0 else .3) + .2 * sin(f * .4), 0); G['crt'].scale = (1.9,) * 3
+    if not J and f > 1820: k, P_, ang, *_ = L[2]; h = off_card(P_, HT[k] / 2.69, cam, *G['dc'], .09); G['crt'].location = h + V((0, 0, -.22)); G['crt'].rotation_euler = (0, (-.3 if G['dc'][0] < 0 else .3) + .2 * sin(f * .4), 0); G['crt'].scale = (1.9,) * 3
     else: G['crt'].location = HID
 
 

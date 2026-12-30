@@ -116,3 +116,4 @@ The striped windmill is only in shots 21-24.
 - 15 new sounds in `sfx/zebra/`: fly_plane, bonk, pen, flies_leave, rooster, dog_shake, valley_paint, tug, moo_bored, cow_pat, sponge, squeaky, sponge_drop, fence_creak, carrot.
 - Changed from the plan: two villagers pull the striped cow (four were too crowded).
 - Fixed in my own check after the first full render: the farmer was half cut at the left edge when his sponge broke; the boy's hat and the baker's shoe touched the edges in the rope shot.
+- Also fixed: the zoo driver popped in at frame 1851 (now he runs in from the right with his carrot); the lady's head flipped sides in one frame at 1434 (now a smooth turn).
