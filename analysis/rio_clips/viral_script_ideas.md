@@ -34,3 +34,14 @@ Views belong to the topic's existing videos. They are not a promise for ours.
    - Proof: cSQQ7E0lDkQ 11M, HBcYoPKCYOY 10M.
    - Hook: "He eats so much that the restaurant pays him to eat next door."
    - All invented: next door pays him to go back. Now eating is his job. Last joke: at home he cooks badly, and nobody pays him.
+
+# Round 2: new ideas (2026-12-30), after the zebra cows video
+User: "New viral video idea give". 24 free YouTube searches. Views belong to other people's videos on the topic (as shown by YouTube, rounded); no promise for ours. True bases are from general knowledge: check a source before the script. Status: waiting for the user to pick a number.
+
+1. **The Elephant Who Opened a Toll Road** (recommended). Proof: 17.9M, 17M (Short), 8.6M, 2.1M. True base: wild elephants in Thailand stop sugarcane trucks and take some. Invented: the sugar boss puts two men in an elephant suit to collect for him. Last joke: the real elephant stops the fake elephant and takes its toll.
+2. **The Beavers Who Built It for Free**. Proof: 1.5M on this story, 19.2M and 7.0M on beaver dams. True base: Czech Republic, 2025, a dam project stuck in paperwork about 7 years; beavers built dams there. Last joke (invented): the office sends the beavers a fine for no permit; they build with the paper.
+3. **The Monkeys Who Sell You Your Own Phone**. Proof: 14.3M, 1.7M, 1.4M. True base: Uluwatu temple, Bali, monkeys steal things and trade them for food. Last joke (invented): he steals a monkey's banana and asks for his phone.
+4. **The Bear Who Came for the Hot Tub**. Proof: 6.7M, 1.5M (Short), 1.4M (Short). True base: bears do climb into hot tubs. Invented: next night he brings his family; last night, a towel for the owner.
+5. **The Penguin Who Became a General**. Proof: 60.3M (one old clip); new Shorts retelling it only about 1-2K. True base: Nils Olav, penguin of the Norwegian King's Guard. Invented: a soldier waits 20 years for a medal, the penguin gets one each visit.
+6. **The Deer You Must Bow To**. Proof: 21M (Short), 2.2M, 2.0M. True base: Nara, Japan. Invented: a proud rich man will not bow; last joke: the whole herd waits at his hotel.
+Checked and weak or used too much: whisky geese (about 2K each), cat mayor, crows, sheep cameras, blue village.
