@@ -102,10 +102,10 @@ def build():
 # ------------------------------------------------------------------ camera
 if TAKE == 'A':
     F0, F1 = 0, 251
-    KEYS = [(-8, (-.36, -1.98, .87), (-.40, -1.62, .855), .8, .38, 1), (0, (-.36, -2.06, .89), (-.395, -1.60, .86), .8, .46, 1), (12, (-.36, -2.72, 1.18), (-.42, -1.30, 1.12), .7, 1.2, 1), (28, (-.36, -3.40, 1.56), (-.44, -1.15, 1.30), .4, 2.3, 1), (50, (-.34, -3.06, 1.64), (-.46, -1.10, 1.38), .0, 2.0, 1), (68, (-.26, -3.22, 1.50), (-.33, -1.10, 1.30), -.3, 2.1, 1), (88, (-.02, -3.88, 1.12), (.00, -1.15, 1.16), -.5, 2.7, 1), (104, (.05, -4.06, .94), (.05, -1.15, 1.10), -.4, 2.8, 1), (118, (.12, -3.90, .95), (.13, -1.2, 1.10), -.2, 2.7, 1), (134, (.50, -3.40, 1.10), (.60, -1.3, 1.18), .1, 2.1, 1), (148, (.66, -3.16, 1.20), (.72, -1.35, 1.22), .3, 1.8, 1), (158, (.64, -3.34, 1.20), (.62, -1.35, 1.20), .3, 1.9, 1), (173, (.36, -4.40, 1.06), (.08, -1.15, 1.10), .2, 3.2, 1), (190, (.24, -3.86, .96), (.06, -1.15, .94), 0, 2.6, 1), (206, (-.08, -3.00, .92), (.04, -1.15, .85), -.2, 1.8, 1), (222, (-.40, -2.24, .99), (.03, -1.18, .94), -.4, 1.1, 1), (238, (-.36, -1.78, 1.04), (.06, -1.22, 1.00), -.5, .62, 1), (254, (-.31, -1.60, 1.05), (.06, -1.24, 1.01), -.5, .46, 1)]
+    KEYS = [(-8, (-.36, -2.56, 1.03), (-.40, -1.62, 1.10), .8, .48, 1), (0, (-.36, -2.64, 1.05), (-.41, -1.55, 1.12), .8, .56, 1), (12, (-.36, -2.98, 1.24), (-.43, -1.30, 1.20), .7, 1.3, 1), (28, (-.36, -3.40, 1.56), (-.44, -1.15, 1.30), .4, 2.3, 1), (50, (-.34, -3.06, 1.64), (-.46, -1.10, 1.38), .0, 2.0, 1), (68, (-.26, -3.22, 1.50), (-.33, -1.10, 1.30), -.3, 2.1, 1), (88, (-.02, -3.88, 1.12), (.00, -1.15, 1.16), -.5, 2.7, 1), (104, (.05, -4.06, .94), (.05, -1.15, 1.10), -.4, 2.8, 1), (118, (.12, -3.90, .95), (.13, -1.2, 1.10), -.2, 2.7, 1), (134, (.42, -3.72, 1.08), (.48, -1.3, 1.16), .1, 2.4, 1), (148, (.58, -3.62, 1.16), (.63, -1.35, 1.20), .3, 2.25, 1), (158, (.54, -3.66, 1.16), (.52, -1.35, 1.18), .3, 2.3, 1), (173, (.36, -4.40, 1.06), (.08, -1.15, 1.10), .2, 3.2, 1), (190, (.24, -3.86, .96), (.06, -1.15, .94), 0, 2.6, 1), (206, (-.08, -3.00, .92), (.04, -1.15, .85), -.2, 1.8, 1), (222, (-.40, -2.24, .99), (.03, -1.18, .94), -.4, 1.1, 1), (238, (-.36, -1.78, 1.04), (.06, -1.22, 1.00), -.5, .62, 1), (254, (-.31, -1.60, 1.05), (.06, -1.24, 1.01), -.5, .46, 1)]
 else:
     F0, F1 = 236, 347
-    KEYS = [(228, (-.60, 6.55, 1.45), (-.10, 9.2, 1.85), 1.0, 2.7, 1), (246, (-.48, 5.10, 1.16), (-.05, 8.3, 1.50), .8, 3.4, 1), (264, (-.28, 3.05, .92), (0, 6.6, .92), .4, 3.7, 1), (280, (-.10, .95, .92), (0, 4.6, .72), .1, 3.7, 1), (296, (.06, -1.05, .98), (.02, 2.7, .84), -.2, 3.6, 1), (312, (.14, -2.35, .98), (.03, 1.7, .92), -.4, 3.8, 1), (330, (.16, -3.05, .97), (.02, .9, .95), -.5, 3.6, 1), (352, (.15, -3.42, .96), (.02, .5, .95), -.5, 3.4, 1)]
+    KEYS = [(228, (-.60, 6.55, 1.45), (-.10, 9.2, 1.85), 1.0, 2.7, 1), (246, (-.48, 5.10, 1.16), (-.05, 8.3, 1.50), .8, 3.4, 1), (264, (-.28, 3.05, .92), (0, 6.6, .92), .4, 3.7, 1), (280, (-.10, .95, .92), (0, 4.6, .84), .1, 3.7, 1), (296, (.06, -1.05, .98), (.02, 2.7, 1.04), -.2, 3.6, 1), (312, (.14, -2.35, .98), (.03, 1.7, 1.16), -.4, 3.8, 1), (330, (.16, -3.05, .97), (.02, .9, 1.18), -.5, 3.6, 1), (352, (.15, -3.42, .96), (.02, .5, 1.17), -.5, 3.4, 1)]
 PT = path(KEYS)
 
 
@@ -114,47 +114,54 @@ E['w_proud'] = dict(E['smug'], eyes='closed', mouth='smile', brow=.05, one_up=Fa
 E['b_cal'] = dict(E['happy'], mouth='smile', brow=.02); E['b_see'] = dict(E['happy'], eyes='wide', mouth='smile', brow=.03, pupil=(.8, .4)); E['b_in'] = dict(E['happy'], eyes='closed', mouth='o', brow=.08)
 for m_, n_ in (('t', 'teeth'), ('o', 'o'), ('g', 'grin_open'), ('l', 'laugh'), ('c', 'smile'), ('s', 'shout')): E['b_' + m_] = dict(E['happy'], eyes='closed', mouth=n_, brow=.04, tilt=.6)
 E['b_wet'] = dict(E['happy'], eyes='pain', mouth='wavy', brow=.0, tilt=.4); E['g_cal'] = dict(E['deadpan'], eyes='wide', mouth='line', brow=.0, tilt=.2); E['g_bit'] = dict(E['shocked'], eyes='wide', mouth='none', cheeks=True, brow=.07, tilt=-.5); E['g_bit2'] = dict(E['g_bit'], eyes='closed', brow=.05, tilt=.2); E['g_ser'] = dict(E['deadpan'], eyes='wide', mouth='line', brow=.0, tilt=.12); E['s_ser'] = dict(E['deadpan'], eyes='half', mouth='wavy', brow=.0, tilt=-.2)
-HOLD = PchipInterpolator([-10, 0, 14, 30, 44, 54, 64, 74, 84, 92, 101, 109, 112, 130], np.array([(-.40, -1.62, 1.03), (-.395, -1.62, 1.03), (-.35, -1.60, 1.08), (-.27, -1.57, 1.17), (-.31, -1.52, 1.12), (-.315, -1.52, 1.115), (-.23, -1.54, 1.18), (-.20, -1.60, 1.12), (-.17, -1.64, .94), (-.09, -1.63, .80), (.045, -1.56, .765), (.06, -1.44, .735), (.06, -1.42, .72), (.06, -1.42, .72)]))
+HOLD = PchipInterpolator([-10, 0, 14, 30, 44, 54, 64, 74, 84, 92, 101, 109, 112, 130], np.array([(-.36, -2.10, 1.00), (-.355, -2.08, 1.00), (-.33, -1.86, 1.06), (-.27, -1.60, 1.17), (-.31, -1.52, 1.12), (-.315, -1.52, 1.115), (-.23, -1.54, 1.18), (-.20, -1.60, 1.12), (-.17, -1.64, .94), (-.09, -1.63, .80), (.045, -1.56, .765), (.06, -1.44, .735), (.06, -1.42, .72), (.06, -1.42, .72)]))
 PIN = 112
 def rmsb():
     if 'rmb' not in G: import librosa; y, sr = librosa.load(VO, sr=24000, offset=138 / 30, duration=1.1); n = sr // 30; v = np.array([np.sqrt((y[i * n:(i + 1) * n] ** 2).mean()) for i in range(len(y) // n)]); G['rmb'] = v / max(1e-6, np.percentile(v, 92))
     return G['rmb']
 def legs(k, hd, w=.12, sp=.0): lk = RS.S[k].get('legs_k', 1); return {s: [(s * (w - .02), .47 - .5 * hd, .07), (s * (w + .03), 1 - hd / lk - sp, 0)] for s in S1}
 def base(k, hd, **a): Pr = dict(RR.idle(0), breathe=0); Pr['hip_dy'] = hd; Pr['legs'] = legs(k, hd); Pr.update(a); return Pr
+def walk(Pr, k, hd, xf, f, step=.42):
+    """legs step when the person moves sideways: xf(frame) = place in x"""
+    v = abs(xf(f + 1) - xf(f - 1)) / 2; mv = min(1, v / .012)
+    if mv < .02: return
+    lk = RS.S[k].get('legs_k', 1); ph = 2 * pi * xf(f) / step; L = Pr['legs']
+    Pr['legs'] = {s: B5.mix(mv, L[s], [(s * .06 + .12 * sin(ph + (s > 0) * pi), .45, .08), (s * .07 + .20 * sin(ph + (s > 0) * pi), 1 - hd / lk - .13 * max(0, cos(ph + (s > 0) * pi)), 0)]) for s in S1}
 def soldier(f, cam):
     k = KS; b = sin(f * .17); pf = E_(f, 6, 22) * (1 - E_(f, 78, 92)); jw = E_(f, 94, 102); wind = E_(f, 165, 170) * (1 - E_(f, 180, 190)); back = E_(f, 187, 210); hu = .42 * max(0, sin(pi * seg(f, 167, 186))) + .10 * bump(f, 190, 4); hd = .05 + .012 * b - .045 * pf + .03 * jw + .03 * bump(f, 188, 6)
     Pr = base(k, hd, lean_side=-7 * pf + 5 * jw * (1 - back) - 9 * wind - 5 * back * bump(f, 200, 26) + 1.2 * b, head_dy=-.03 * pf + .02 * jw - .012 * b + .015 * sin(f * 1.3) * wind)
     if hu > .003: Pr['hat_up'] = round(hu, 3); Pr['hat_tilt'] = round(16 * sin(seg(f, 167, 186) * pi * 2) * (1 - seg(f, 178, 192)), 1)
     a0 = {1: [(.40, .30, .02), (.20, .56, .0)], -1: [(-.44, .26, .02), (-.22, .58, .0)]}; a1 = {1: [(.42, .30, .10), (.52, .62 - .04 * b, .14)], -1: a0[-1]}; a2 = {1: [(.40, .08, .10), (.34, -.20, .22)], -1: [(-.42, .16, .06), (-.30, -.12, .16)]}; dr = E_(f, 84, 98); sh = E_(f, 194, 200) * (1 - E_(f, 214, 224)); Pr['arms'] = {s: B5.mix(sh, B5.mix(dr, a0[s], a1[s]), a2[s]) for s in S1}
     e = 'w_proud' if f < 44 else blink(f, 44, 'w_proud', 'w_see') if f < 62 else blink(f, 62, 'w_see', 'w_hm') if f < 94 else 'w_jaw' if f < 165 else 'w_sq' if f < 182 else 'w_wob' if f < 196 else 'w_sq' if f < 216 else 'w_wob'
-    x = -.68 - .85 * back; return k, V((x, -1.0 + .15 * back, .022)), 24, Pr, e, 0.
+    xf = lambda q: -.68 - .85 * E_(q, 187, 210) - .42 * E_(q, 120, 138) * (1 - E_(q, 154, 170)); x = xf(f); walk(Pr, k, hd, xf, f); return k, V((x, -1.0 + .15 * back, .022)), 24, Pr, e, 0.
 def boss(f, cam):
-    k = KB; D = HT[k] / 2.69; b = sin(f * .16 + 1); ap = E_(f, 6, 40) * (1 - E_(f, 64, 84)); bend = E_(f, 88, 106) * (1 - E_(f, 114, 124)); inh = E_(f, 126, 135) * (1 - E_(f, 138, 141)); sho = E_(f, 138, 142) * (1 - E_(f, 166, 176)); back = E_(f, 189, 212); st = bump(f, 134, 6); x = .76 - .16 * ap + .85 * back; P_ = V((x, -1.42 + .30 * back, .022)); ang = 334
+    k = KB; D = HT[k] / 2.69; b = sin(f * .16 + 1); ap = E_(f, 6, 40) * (1 - E_(f, 64, 84)); bend = E_(f, 88, 106) * (1 - E_(f, 114, 124)); inh = E_(f, 126, 135) * (1 - E_(f, 138, 141)); sho = E_(f, 138, 142) * (1 - E_(f, 166, 176)); back = E_(f, 189, 212); st = bump(f, 134, 6); x = .76 - .16 * ap + 1.25 * back; P_ = V((x, -1.42 + .30 * back, .022)); ang = 334
     hd = .05 + .012 * b + .16 * bend - .02 * inh - .02 * sho + .05 * bump(f, 141, 4); i = f - 138; tk = rmsb()[i] if 0 <= i < len(rmsb()) else 0; Pr = base(k, hd, lean_side=6 * ap + 9 * bend - 8 * inh + 5 * sho + 1.2 * b, head_dy=-.03 * inh + .03 * sho * tk - .01 * b)
     if st > 0: L_ = Pr['legs']; Pr['legs'] = {**L_, 1: [(.16, .30, .16), (.18, L_[1][1][1] - .30 * st, .10)]}
+    walk(Pr, k, hd, lambda q: .76 - .16 * E_(q, 6, 40) * (1 - E_(q, 64, 84)) + 1.25 * E_(q, 189, 212), f)
     h = V(HOLD(min(f, PIN))) + V((0, 0, .02)); a = {}
     if f < 122: a[1] = rch(k, Pr, ang, 1, *on_card(P_, D, cam, h), -.02 + .13 * E_(f, 76, 90), .02)
     r0 = [(.40, .26, .06), (.30, .56, .10)]; up = [(.52, -.06, .06), (.54, -.62, .12)]
     if f >= PIN + 2: t = E_(f, PIN + 2, 124); a[1] = B5.mix(t, a.get(1, r0), r0)
-    if f >= 126: a[1] = B5.mix(E_(f, 134, 141) * (1 - E_(f, 168, 180)), r0, up)
-    a[-1] = B5.mix(E_(f, 126, 134) * (1 - E_(f, 170, 180)), [(-.44, .24, .04), (-.30, .54, .08)], [(-.50, .22, .04), (-.34, .46, .16)])
+    if f >= 126: a[1] = B5.mix(E_(f, 126, 134) * (1 - E_(f, 170, 180)), r0, [(.50, .22, .04), (.34, .46, .16)])
+    a[-1] = B5.mix(E_(f, 134, 141) * (1 - E_(f, 168, 180)), [(-.44, .24, .04), (-.30, .54, .08)], [(-.56, -.06, .06), (-.50 - .03 * tk, -.50 - .06 * tk, .12)])
     sh = E_(f, 194, 200) * (1 - E_(f, 214, 224)); a[1] = B5.mix(sh, a[1], [(.40, .06, .10), (.22, -.16, .24)]); Pr['arms'] = a; Pr['over'] = (1,) if sh > .5 else ()
     if f < 126: e = 'b_cal' if f < 30 else blink(f, 30, 'b_cal', 'b_see') if f < 70 else 'b_see'
     elif f < 138: e = 'b_in'
     elif f < 166: e = 'b_' + ('c' if tk < .10 else ('s', 's', 'o')[(f // 2 * 7) % 3] if tk > .25 else 'o')
     else: e = blink(f, 168, 'b_c', 'b_cal') if f < 194 else 'b_wet' if f < 218 else 'b_cal'
     return k, P_, ang, Pr, e, 0.
-AG = (('pg_g1', -1.25, 1.42, 14), ('pg_g4', -.38, 1.50, 8), ('pg_g2', .28, 1.42, 352), ('pg_g3', 1.45, 1.50, 346))
+AG = (('pg_g1', -1.60, 1.42, 14), ('pg_g4', -.38, 1.50, 8), ('pg_g2', .28, 1.42, 352), ('pg_g3', 1.45, 1.50, 346))
 def guardA(i, f, cam):
     k, x, y, ang = AG[i]; b = sin(f * .15 + i * 1.7); w = E_(f, 166 + 2 * i, 170 + 2 * i) * (1 - E_(f, 180, 190)); bt = E_(f, 204 + 4 * i, 210 + 4 * i); q_ = sin(f * 1.7 + i) * bt; hd = .04 + .012 * b + .012 * q_; Pr = base(k, hd, lean_side=-7 * w * (1 if ang < 180 else -1) + b + 1.2 * q_, head_dy=-.01 * b + .012 * q_); hu = (.30 + .06 * i) * max(0, sin(pi * seg(f, 168 + 2 * i, 184 + 2 * i)))
     if hu > .003: Pr['hat_up'] = round(hu, 3); Pr['hat_tilt'] = round(12 * sin(seg(f, 168, 188) * 6.28 + i) * (hu > .05), 1)
     Pr['arms'] = {s: B5.mix(bt * (s < 0), [(s * .38, .30, .03), (s * .32, .64, .04)], [(s * .42, .20, .06), (s * .10, .30, .22)]) for s in S1}; e = 'g_cal' if f < 167 else 'w_sq' if f < 182 else 'g_cal' if f < 204 + 4 * i else ('g_bit', 'g_bit2')[int(((f + 9 * i) // 11) % 3 == 2)]; return k, V((x, y, .012)), ang, Pr, e, 0.
-BG = (('pg_soldier', -.93, .75, 26, 316), ('pg_g2', .93, .75, 334, 317), ('pg_g4', -.63, 1.88, 22, 299), ('pg_g1', .63, 1.88, 338, 300))
+BG = (('pg_soldier', -.94, .75, 26, 316), ('pg_g2', .95, .75, 334, 317), ('pg_g4', -.52, 1.88, 22, 299), ('pg_g1', .56, 1.88, 338, 300))
 def guardB(i, f, cam):
     """walks in from the side, heels together, salutes"""
     k, x, y, ang, t1 = BG[i]; sd = 1 if x > 0 else -1; go = 1 - seg(f, t1 - 24, t1); x = x + sd * 1.9 * go; mv = min(1, go * 6) * (go < 1); t0 = t1 + 2; u = E_(f, t0, t0 + 6); ov = bump(f, t0 + 7, 4); b = sin(f * .15 + i); cl = bump(f, t1 + 1, 4); ph = 2 * pi * go * 2.1 + i; hd = .04 + .010 * b - .02 * u + .04 * cl + .03 * mv * abs(sin(ph)); Pr = base(k, hd, lean_side=.8 * b - 2 * u + 5 * mv, head_dy=-.008 * b - .02 * u); lk = RS.S[k].get('legs_k', 1)
     if mv > 0: ang = 316 if sd > 0 else 44; Pr['legs'] = {s: [(s * .06 + .17 * sin(ph + (s > 0) * pi) * 1., .45, .08), (s * .07 + .30 * sin(ph + (s > 0) * pi), 1 - hd / lk - .13 * max(0, cos(ph + (s > 0) * pi)), 0)] for s in S1}
-    sw = .16 * mv * sin(ph); Pr['arms'] = {1: B5.mix(u, [(.36, .32, .03), (.28 + sw, .66, .04)], [(.56 + .04 * ov, -.02 - .05 * ov, .04), (.40, -.42 - .04 * ov, .14)]), -1: [(-.36, .32, .03), (-.28 + sw, .66, .04)]}
+    sw = .16 * mv * sin(ph); Pr['arms'] = {1: B5.mix(u, [(.36, .32, .03), (.28 + sw, .66, .04)], [(.52 + .03 * ov, -.14 - .05 * ov, .04), (.37, -.58 - .04 * ov, .14)]), -1: [(-.36, .32, .03), (-.28 + sw, .66, .04)]}; Pr['over'] = (1,) if u > .5 else ()
     return k, V((x, y, .022)), ang, Pr, 's_ser' if k == KS else 'g_ser', 0.
 
 
@@ -163,7 +170,7 @@ FL = lambda l, r=None: dict(LArm=(0, -l, 0), RArm=(0, l if r is None else r, 0),
 def heroA(f):
     p = G['pg']; b = sin(f * .21); up = E_(f, 60, 74) * (1 - E_(f, 96, 106)); dn = E_(f, 112, 118) * (1 - E_(f, 126, 132)); flp = bump(f, 122, 7) * abs(sin(f * 1.1)); sk = E_(f, 188, 191) * (1 - E_(f, 204, 209)); w = sin(f * 2.05) * sk; puff = E_(f, 180, 187) * (1 - E_(f, 188, 191)); lk = E_(f, 142, 150) * (1 - E_(f, 168, 176)); cm = E_(f, 210, 222)
     yaw = 10 * sin(f * .045) * (1 - cm) * (1 - sk) - 30 * up * (f < 90) + 34 * lk + 27 * cm + 30 * sin(f * 2.05 - .9) * sk; nod = 3 * b - 14 * up + 26 * dn + 6 * lk * -1 + 16 * puff - 6 * cm; tl = 9 * sin(f * .06) * (1 - cm) - 8 * cm * bump(f, 224, 10)
-    A = dict(FL(7 + 3 * b + 46 * flp + 40 * abs(w) + 14 * puff * -1), Chest=(3 * puff + 1.2 * b, 0, 10 * w), Sp2=(0, 0, 8 * w), N1=(nod * .25, 0, yaw * .2), N2=(nod * .25, 0, yaw * .25), N3=(nod * .25, tl * .5, yaw * .25), Head=(nod * .25, tl * .5, yaw * .3)); PK.lput(p, PX, PY, .018, 0, 0, 3 * sin(f * 2.05) * sk + .8 * sin(f * .1), 1 + .010 * b - .05 * puff + .03 * bump(f, 113, 4) * -1); PK.lpose(p, A); PK.lwink(p, any(a <= f < a + 4 for a in (20, 58, 108, 143, 182, 212, 230, 246)) or 189 <= f < 205)
+    A = dict(FL(7 + 3 * b + 46 * flp + 40 * abs(w) + 14 * puff * -1), Chest=(3 * puff + 1.2 * b, 0, 10 * w), Sp2=(0, 0, 8 * w), N1=(nod * .25, 0, yaw * .2), N2=(nod * .25, 0, yaw * .25), N3=(nod * .25, tl * .5, yaw * .25), Head=(nod * .25, tl * .5, yaw * .3)); PK.lput(p, PX, PY, .018, 0, 0, 3 * sin(f * 2.05) * sk + .8 * sin(f * .1), 1 + .010 * b - .05 * puff + .03 * bump(f, 113, 4) * -1); PK.lpose(p, A); PK.lwink(p, any(a <= f < a + 4 for a in (20, 58, 108, 143, 182, 212, 230)) or 189 <= f < 205)
 def slide(p, f, x, d=0, last=False):
     """run, hop on the belly, slide, splash; the hero also comes out on the steps"""
     f = f - d; b = sin(f * .9); t = f; pit = 0; z = 0; rl = 0; sq = 1.; pv = .30; A = FL(12); vis = True
@@ -180,13 +187,13 @@ def slide(p, f, x, d=0, last=False):
     PK.lshow(p, vis)
     if vis: PK.lput(p, x, y, z, 0, pit, rl, sq, pv if pit else 0); PK.lpose(p, A); PK.lwink(p, 308 <= t < 312 or 332 <= t < 336)
     return x, y, z, vis
-FRD = ((-.46, 11), (.44, 19), (-.06, 29))
+FRD = ((-.27, 11), (.25, 19), (-.06, 29))
 def bursts():
     if 'bst' in G: return G['bst']
     rr = random.Random(9); L = []
     if TAKE == 'A':
-        for i in range(150): f0 = rr.uniform(189, 204); a = rr.uniform(0, 6.28); v = rr.uniform(.030, .075); L.append((f0, V((PX + .16 * cos(a), PY + .13 * sin(a), rr.uniform(.35, 1.0))), V((v * cos(a), v * .8 * sin(a), rr.uniform(.012, .055))), rr.uniform(.007, .017), .02))
-        for i in range(26): L.append((rr.uniform(120, 188), V((PX + rr.uniform(-.2, .2), PY - rr.uniform(.06, .16), rr.uniform(.12, .5))), V((0, 0, 0)), rr.uniform(.006, .010), .02))
+        for i in range(150): f0 = rr.uniform(189, 204); a = rr.uniform(0, 6.28); v = rr.uniform(.030, .075); L.append((f0, V((PX + .16 * cos(a), PY + .13 * sin(a), rr.uniform(.35, 1.0))), V((v * cos(a), v * .8 * sin(a), rr.uniform(.012, .055))), rr.uniform(.004, .010), .02))
+        for i in range(26): L.append((rr.uniform(120, 188), V((PX + rr.uniform(-.2, .2), PY - rr.uniform(.06, .16), rr.uniform(.12, .5))), V((0, 0, 0)), rr.uniform(.004, .007), .02))
     else:
         for x, d, n in [(0, 0, 175)] + [(x, d, 48) for x, d in FRD]:
             for i in range(n): a = rr.uniform(0, 6.28); v = rr.uniform(.012, .060); L.append((273 + d + rr.uniform(0, 4), V((x + .12 * cos(a), 5.35 + .2 * sin(a), WZ)), V((v * cos(a), v * sin(a) - .015, rr.uniform(.05, .185))), rr.uniform(.012, .034) * (1.5 if i % 4 == 0 else 1), WZ))
@@ -202,7 +209,7 @@ def drops(f):
         if t < 0: continue
         z = p.z + v.z * t - .0055 * t * t
         if z < gz: continue
-        o.location = (p.x + v.x * t, p.y + v.y * t, z); s = r_ * min(1, .4 + t * .3); o.scale = (s * .9, s * .9, s * 1.2)
+        o.location = (p.x + v.x * t, p.y + v.y * t, z); s = r_ * min(1, .4 + t * .3); vz = abs(v.z - .011 * t); o.scale = (s * .62, s * .62, s * (.75 + 9 * vz))
 def rings(f):
     L = [] if TAKE == 'A' else [(273 + 5 * i, 0, 5.3, 1.25) for i in range(3)] + [(273 + d + 5 * i, x, 5.3, .8) for x, d in FRD for i in range(2)] + [(288 + 4 * i, 0, 3.35, .8) for i in range(3)]
     for i, o in enumerate(G['rg']):
