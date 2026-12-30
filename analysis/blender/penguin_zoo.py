@@ -106,14 +106,14 @@ def build_c():
 
 
 # ------------------------------------------------------------------ camera
-ROWS = [(334, -.04, 1.42, 1.62, 2.75, .20, 1.30, .8), (346, -.18, 1.32, 1.90, 2.15, .12, 1.22, .6), (366, -.50, 1.14, 2.42, .95, -.10, 1.08, .2), (380, -.48, 1.14, 2.50, .52, -.16, 1.10, 0), (402, -.02, 1.28, 1.92, .50, -.20, 1.20, -.4), (426, .26, 1.40, 1.42, .50, -.14, 1.32, -.5), (446, .84, 1.21, 1.82, .1, 1.35, 1.28, -.3), (468, 1.80, 1.04, 2.46, -.45, 3.70, 1.26, .3), (482, 1.94, 1.13, 2.10, -.55, 3.62, 1.18, .5), (498, 1.86, 1.25, 1.52, -.55, 3.10, 1.24, .4), (511, 1.42, 1.27, 1.42, -.32, 2.45, 1.26, .1), (526, .62, 1.24, 1.46, .3, 1.20, 1.24, -.2), (540, .70, 1.14, 1.42, -.3, .92, 1.17, -.3), (554, .78, 1.05, 1.30, -.60, .84, 1.12, -.3), (574, .80, 1.02, 1.20, -.62, .82, 1.10, -.3)]
+ROWS = [(334, -.36, 1.40, 1.66, 2.75, -.02, 1.28, .8), (346, -.41, 1.32, 1.88, 2.15, -.08, 1.22, .6), (366, -.45, 1.16, 2.30, .95, -.16, 1.08, .2), (380, -.40, 1.15, 2.40, .52, -.18, 1.10, 0), (402, -.02, 1.28, 1.92, .50, -.20, 1.20, -.4), (426, .26, 1.40, 1.42, .50, -.14, 1.32, -.5), (446, .84, 1.21, 1.82, .1, 1.35, 1.28, -.3), (468, 1.80, 1.04, 2.46, -.45, 3.70, 1.26, .3), (482, 1.94, 1.13, 2.10, -.55, 3.62, 1.18, .5), (498, 1.86, 1.25, 1.52, -.55, 3.10, 1.24, .4), (511, 1.42, 1.27, 1.42, -.32, 2.45, 1.26, .1), (526, .62, 1.24, 1.46, .3, 1.20, 1.24, -.2), (540, .70, 1.14, 1.42, -.3, .92, 1.17, -.3), (554, .72, 1.07, 1.26, -.60, .78, 1.13, -.3), (574, .70, 1.06, 1.08, -.62, .82, 1.10, -.3)]
 PT = path(cam_keys(ROWS, F0, F1))
 
 
 # ------------------------------------------------------------------ people
 E['y_hap'] = dict(E['happy'], mouth='smile', brow=.03); E['y_lau'] = dict(E['happy'], mouth='laugh', brow=.05, tilt=.4); E['y_lic'] = dict(E['happy'], eyes='closed', mouth='tongue', brow=.05); E['y_seed'] = dict(E['happy'], eyes='wide', mouth='smile', brow=.05, pupil=(.7, .3)); E['y_lood'] = dict(E['smug'], eyes='wide', mouth='smirk', one_up=True, brow=.02, pupil=(.85, .35))
 E['o_wowd'] = dict(E['shocked'], mouth='o', brow=.09, tilt=-.9, pupil=(.85, .55)); E['o_wow2d'] = dict(E['o_wowd'], mouth='grin_open', brow=.10); E['o_wowcd'] = dict(E['o_wowd'], eyes='closed'); E['o_dnd'] = dict(E['shocked'], mouth='line', brow=.05, tilt=-.3, pupil=(-.45, .95)); E['o_shd'] = dict(E['shocked'], mouth='wavy', brow=.07, tilt=-1.1, pupil=(-.4, .9)); E['o_lovd'] = dict(E['happy'], eyes='wide', mouth='grin_open', brow=.09, tilt=-1.0, pupil=(.8, .6)); E['o_lvcd'] = dict(E['o_lovd'], eyes='happy')
-CREW = ((KO, 0., .52, 380, 0), (KY, -.94, .62, 383, 1), ('pg_g0', -1.98, .80, 387, 2))             # person, last x, last y, stops at frame, which ice cream
+CREW = ((KO, 0., .52, 380, 0), (KY, -.94, .62, 383, 1))             # person, last x, last y, stops at frame, which ice cream
 def crew(i, f, cam):
     k, x1, y1, t1, ic = CREW[i]; D = HT[k] / 2.69; b = sin(f * .16 + 1.3 * i); t = min(f, t1); v = (f - t1) if f < t1 else 0; go = 1 - seg(f, t1 - 9, t1); d = 1.42 * (t1 - t) / 30; d = d if t1 - t > 9 else 1.42 / 30 * (t1 - t) ** 2 / 18 + 0 if t < t1 else 0
     d = 1.42 / 30 * ((t1 - f) - 4.5) if f < t1 - 9 else 1.42 / 30 * max(0, t1 - f) ** 2 / 18; x = x1 * (1 - .22 * min(1, d / 2.4)) ; P_ = V((x, y1 + d, .012)); lk = RS.S[k].get('legs_k', 1); ph = 2 * pi * d / 1.05 + 1.9 * i; hd = .05 + .012 * b + .035 * go * abs(sin(ph)); lean = 1.2 * b + 3.2 * go * sin(ph); ang = (4, 14, 20, 340)[i]; Pr = base(k, hd, lean_side=lean, head_dy=-.01 * b + .015 * go * abs(cos(ph)))
@@ -128,7 +128,7 @@ def crew(i, f, cam):
         lo = E_(f, (0, 398, 404, 408)[i], (0, 406, 412, 416)[i]); ang = lerp(ang, (0, 34, 38, 326)[i], lo) if i != 3 else lerp(340, 322, lo); lick = bump((f + 23 * i) % 74, 30, 13); hc = (-.50, 1.36 + .22 * lick + .03 * sin(2 * ph) * go); hf = (.50, .92 + .05 * sin(ph) * go + .02 * b); lg_ = E_(f, 418 + 5 * i, 424 + 5 * i) * (1 - E_(f, 452, 462)); Pr['lean_side'] += 5 * lo * (1 if ang < 180 else -1) + 1.5 * lg_ * sin(f * .9); Pr['hip_dy'] += .02 * lg_ * abs(sin(f * .9)); e = 'y_lic' if lick > .5 else 'y_hap' if f < 396 else 'y_lood' if lg_ < .3 else 'y_lau'
     Pr['arms'] = {L: rch(k, Pr, ang % 360, L, *hc, .20, .16), -L: rch(k, Pr, ang % 360, -L, *hf, .10, .05)}
     if i == 0 and f > 530: Pr['over'] = (-L,) if lv > .5 else ()
-    ti = 0 if i else .95 * E_(f, 396, 420); G['cn'][3].location = HID; G['cn'][ic].location = off_card(P_, D, cam, hc[0] + .02 + .17 * sin(ti), hc[1] + .02 + .17 * cos(ti), .07); G['cn'][ic].rotation_euler = (.12, .16 * sin(ph) * go + ti + .04 * b, .4 * i); sc_ = 1.25; G['cn'][ic].scale = (sc_, sc_, sc_ * (1 - (0 if i else .22) * E_(f, 405, 500))); return k, P_, ang % 360, Pr, e, 0.
+    ti = 0 if i else .95 * E_(f, 396, 420); G['cn'][3].location = G['cn'][2].location = HID; G['cn'][ic].location = off_card(P_, D, cam, hc[0] + .02 + .17 * sin(ti), hc[1] + .02 + .17 * cos(ti), .07); G['cn'][ic].rotation_euler = (.12, .16 * sin(ph) * go + ti + .04 * b, .4 * i); sc_ = 1.25; G['cn'][ic].scale = (sc_, sc_, sc_ * (1 - (0 if i else .22) * E_(f, 405, 500))); return k, P_, ang % 360, Pr, e, 0.
 
 
 # ------------------------------------------------------------------ melting ice cream: runs over the glove, drips, stays on his jacket
@@ -183,7 +183,7 @@ def apply_c(sc, f):
         b_ = G['fr'][1]; hd_ = b_['arm'].data.bones[PK.B['Head']]; G['htop'] = (0, -7.5, 117.2)
     cam = set_cam(PT, f); G['fill'].location = (cam.x - 1.0, cam.y - 1.2, 2.6); G['fill'].rotation_euler = (V((cam.x * .4 + .3, .2, 1.0)) - G['fill'].location).to_track_quat('-Z', 'Y').to_euler(); bpy.data.materials['wat'].node_tree.nodes['WMAP'].inputs['Location'].default_value = (.010 * f, .012 * f, .02 * f); bpy.data.materials['wsh'].node_tree.nodes['WMAP'].inputs['Location'].default_value = (0, .10 * f, 0)
     for l in ('dr', 'rg', 'mk'): [setattr(o, 'location', HID) for o in G[l]]
-    G['med'].location = HID; G['web'].hide_render = True; G['spd'].location = HID; line(f); gullpose(f, cam); people([crew(i, f, cam) for i in (2, 1, 0)], cam); melt(f, cam)
+    G['med'].location = HID; G['web'].hide_render = True; G['spd'].location = HID; line(f); gullpose(f, cam); people([crew(i, f, cam) for i in (1, 0)], cam); melt(f, cam)
     u = seg(f, 543, 561); s = .10 * sin(pi * u) ** .7 if 0 < u < 1 else 0; G['sh'].location = V((PNX[0] - .02, PNY - .42, .80)) if s else HID; m_ = cam - G['sh'].location; G['sh'].rotation_mode = 'XYZ'; G['sh'].rotation_euler = (0, .5 * u, math.atan2(m_.y, m_.x) + pi / 2); G['sh'].scale = (max(s, .001),) * 3
 
 
