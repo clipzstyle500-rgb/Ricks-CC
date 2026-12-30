@@ -15,3 +15,10 @@ User: "TikTok analysis what video ideas viral now". Free pages only. TikTok itse
 
 Limits: one sample of 865 US-found videos, short time window, tag counts, not every video. A trend is a hint, not a promise.
 Our use: story first, an animal or a couple, a fight people can take sides in, repeating characters later. Do not copy the fruit people or Natasha and Damien. Skip Christmas: too late.
+
+## Ideas from this (waiting for the user's pick; the penguin script is on hold, user said "Wait")
+1. **The Puppy That Would Not Stop Growing** (recommended). Trend: rescued puppy 70.9M (TikTok); on YouTube "They adopted a wolf" 23M, "My Husky Wasn't A Husky" 10M. True base: Su Yun, Yunnan, bought a "Tibetan mastiff" in 2016, it was an Asiatic black bear (reported May 2018, National Geographic and UPI among others). Last joke (invented): she goes to buy a cat; it has a very big shadow.
+2. **The Couple Who Fought Over the Bill**. Trend: restaurant-bill story, viewers take sides. All invented. Last joke: they argue so long that the restaurant closes and they must wash the dishes.
+3. **The Zombies Who Ran Away From Grandma**. Trend: zombie survival stories. All invented.
+4. **The Elephant Who Opened a Toll Road** (from viral_script_ideas.md round 2). Trend: toddler toll video 55.5M on Shorts.
+5. **The Penguin Who Became a General** (already picked, on hold). Trend: animals.
