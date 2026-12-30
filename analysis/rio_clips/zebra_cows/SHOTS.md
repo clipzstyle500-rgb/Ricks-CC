@@ -90,6 +90,7 @@ A+B and I+J are filmed as one path each, so there are only 8 joins in the whole 
 | Frogs (own movements) | Frog | Micow.Chiang | ebc42901b4d44ef284da6df23c401312 |
 | Bathtub | Classic Bathtub | renderartestudio | 7427e2c0c32c44b89deb058f6583742a |
 | Dog (repainted) | cartoon dog | berti_buchsbaum | 31af844f2b794926bda6336487e81951 |
+| Trophy (gold, one cup only) | Antique Trophy Goblets | Mad_Lobster_Workshop | 07b46238d3d34842af48ad817f38f341 |
 
 The striped windmill is only in shots 21-24.
 
