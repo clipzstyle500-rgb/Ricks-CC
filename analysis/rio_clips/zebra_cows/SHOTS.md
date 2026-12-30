@@ -89,8 +89,9 @@ A+B and I+J are filmed as one path each, so there are only 8 joins in the whole 
 | Chickens (own movements) | Chicken Character | JordanBrayne | 000d148dfb07452eb890dccd2b2552aa |
 | Frogs (own movements) | Frog | Micow.Chiang | ebc42901b4d44ef284da6df23c401312 |
 | Bathtub | Classic Bathtub | renderartestudio | 7427e2c0c32c44b89deb058f6583742a |
+| Dog (repainted) | cartoon dog | berti_buchsbaum | 31af844f2b794926bda6336487e81951 |
 
-Still to pick: dog. No windmill in the look picture (its sails looked strange behind the truck): shot 23 needs a better one.
+The striped windmill is only in shots 21-24.
 
 ## Order of work
 1. One still picture of the farm with the farmer, lady, cows and zebra truck, for the user's OK.
@@ -108,3 +109,10 @@ Still to pick: dog. No windmill in the look picture (its sails looked strange be
 - Changed from the plan: no dive to full black. That needed 4.9 % zoom a frame (too fast); the camera now glides to a close bucket at 2.3 %. Join to shot 19 is a dissolve from black paint to black stripes.
 - Night props, all Poly Haven CC0: Lantern_01, rubber_boots, watering_can_metal_01, garden_gnome, plunger, treasure_chest, barrel_03, wooden_barrels_01, wooden_ladder, rusted_spade_01, wooden_broom, wooden_axe, garden_hose_wall_mounted_01, wicker_basket_01, wooden_bucket_01.
 - Checks: 180 night frames, no jumps, no black; -14.0 LUFS, peak -1.0 dB; 44.8 MB. Style check whole clip: 9 PASS, 4 FAIL (warmth 12.26 with limit 12, clipped 3.20, split tone 2.60, pull out 40 %). Zoom in 0.93, 2.14 (walk into the barn) and 2.26 (bucket) %/frame.
+
+## Part 6: shots 19-30 (38.6-64.2 s, the end), `video/zebra_cows_full.mp4`, sent for an OK
+- Takes: H shots 19-20 (`zebra_fly.py`), I shots 21-23 and L shot 24 (`zebra_valley.py`), J shots 25-26 and K shots 27-30 (`zebra_count.py`). Joined and mixed with `zebra_join.py`.
+- Joins are dissolves: 1146, 1322, 1498, 1540, 1678. Inside each take the camera never cuts.
+- 15 new sounds in `sfx/zebra/`: fly_plane, bonk, pen, flies_leave, rooster, dog_shake, valley_paint, tug, moo_bored, cow_pat, sponge, squeaky, sponge_drop, fence_creak, carrot.
+- Changed from the plan: two villagers pull the striped cow (four were too crowded).
+- Fixed in my own check after the first full render: the farmer was half cut at the left edge when his sponge broke; the boy's hat and the baker's shoe touched the edges in the rope shot.
