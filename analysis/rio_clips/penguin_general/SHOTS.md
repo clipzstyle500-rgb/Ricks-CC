@@ -1,6 +1,6 @@
 # Shot plan: The Penguin Who Became a General
 Voice: `rio_clips/voice/penguin_general_dialogue.mp3` (59.6 s), full voice approved ("Ok start shot plan", 2026-12-30). 30 fps. Every shot change sits between two words. Picture runs to 60.2 s.
-Status: plan sent 2026-12-30, waiting for the user's OK. Next: look picture.
+Status: plan approved ("Ok start the look picture", 2026-12-30).
 
 ## Three running jokes (they carry the story without words)
 1. **The empty hook.** Our soldier has a small gold hook on his chest where a medal should hang. It is empty in every shot until 54 s.
@@ -74,13 +74,19 @@ It stays with a person until the action AND the reaction are finished. Camera lo
 |---|---|---|---|
 | Penguin, first choice (has movement) | King Penguin | kenchoo | 7a4f8d01f0b34c7aaa57c4e68cff7908 |
 | Penguin, second choice (8 movements) | African penguin | Major | 9e59070815fe451d93398e2ebdb9bb92 |
-| Fish | salmon Fish | Mostafa | b8778f50bdc74902b1aff81dc60df10f |
+| Castle | Medieval Pentagon Castle | Sereib | aa352f61de1646209a36f634e6b6dc27 |
+| Seagull | Seagull | Dayvable | dc42ffc81c86480e9e7f7752fa134174 |
+| Fish | our own silver fish (the salmon model was a cut piece on a board: not used) | - | - |
 | Boots | Steel Cap Boot | Adel Belloulhi | a25f2b93c2904282a91e9388527ee998 |
 | Drum | Classic Cartoon Parade Drum | alaaeldeen | d24cf572b6d44619a795ce848f04d0ce |
 
-Castle, tuba, seagull, sword and bed: still to choose. People, hats, capes and medals: our own.
+Tuba, sword and bed: still to choose. People, hats, capes and medals: our own.
 
 ## Order of work
 1. Look picture (the bow, shot 25: penguin general with fish, our soldier, the Commander) for the user's OK.
 2. Test video: takes A and B, shots 1-6 (11.1 s), with sounds.
 3. The other takes one by one, each sent for an OK.
+
+## Look picture files
+- Scene `analysis/blender/penguin_square.py`; penguin with bones, cape, hat, medals `penguin_kit.py`; people `penguin_cast.py`; picture `analysis/rio_clips/stills/penguin_bow.png`.
+- Before the test video: three background penguins and the front one use the same model; the cape follows his bones (no cloth sim).

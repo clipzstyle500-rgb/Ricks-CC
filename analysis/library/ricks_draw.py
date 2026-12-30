@@ -315,6 +315,23 @@ def clothes(cv, m, sp, cx, y0, w, h, view):
         for s_ in (-1, 1): seam((cx2 + s_ * 0.12 * D, y0 + 0.55 * h), (cx2 + s_ * 0.28 * D, y0 + 0.62 * h))
     if top == 'blackops':
         seam((cx2 + 0.1 * D, ch + 0.1 * D), (cx2 + 0.25 * D, ch + 0.12 * D), (90, 90, 100)); belt(y0 + 0.78 * h, (70, 70, 80), (20, 20, 24))
+    if top in ('guardcoat', 'marshal'):   # own parade coats: gold collar, shoulder pads, two rows of buttons; marshal = wide sash, guardcoat = cream cross straps and a small gold medal hook
+        sub(lambda d_: d_.rectangle([0, y0 + 0.9 * h, cv.W, cv.H]), tuple(acc), outline=False)
+        if top == 'marshal':
+            sub(lambda d_: d_.polygon([(cx2 - 0.62 * D, y0 + 0.02 * h), (cx2 - 0.34 * D, y0 - 0.1 * h), (cx2 + 0.62 * D, y0 + 0.66 * h), (cx2 + 0.62 * D, y0 + 0.9 * h)]), tuple(sec))
+            for dx_, dy_, rc in ((0.13, 0.20, (40, 92, 190)), (0.27, 0.24, (244, 240, 226)), (0.41, 0.29, (250, 170, 40))):
+                mx_, my_ = cx2 + dx_ * D, y0 + dy_ * h; dr.rectangle([mx_ - 0.042 * D, my_, mx_ + 0.042 * D, my_ + 0.10 * D], fill=rc + (255,), outline=K + (255,), width=max(2, lw // 2)); r_ = 0.056 * D; dr.ellipse([mx_ - r_, my_ + 0.09 * D, mx_ + r_, my_ + 0.09 * D + 2 * r_], fill=tuple(acc) + (255,), outline=K + (255,), width=max(2, lw // 2))
+            belt(y0 + 0.74 * h, acc, dk(main, 0.55), big=True)
+        else:
+            for s_ in (-1, 1): sub(lambda d_, s_=s_: d_.polygon([(cx2 + s_ * 0.36 * D, y0 - 0.05 * h), (cx2 + s_ * 0.22 * D, y0 - 0.05 * h), (cx2 - s_ * 0.36 * D, y0 + 0.74 * h), (cx2 - s_ * 0.24 * D, y0 + 0.74 * h)]), tuple(sec))
+            sub(lambda d_: d_.rectangle([0, y0 + 0.72 * h, cv.W, y0 + 0.81 * h]), tuple(sec)); dr.rounded_rectangle([cx2 - 0.075 * D, y0 + 0.705 * h, cx2 + 0.075 * D, y0 + 0.825 * h], int(0.015 * D), fill=tuple(acc) + (255,), outline=K + (255,), width=lw)
+            buttons(cx2, [y0 + 0.25 * h, y0 + 0.55 * h], acc, 0.03)
+            if sp.get('hook'):                # the empty place for a medal: two sewing holes and a gold hook
+                hx_, hy_ = cx2 + 0.24 * D, y0 + 0.42 * h; dr.rounded_rectangle([hx_ - 0.075 * D, hy_ - 0.028 * D, hx_ + 0.075 * D, hy_ + 0.012 * D], int(0.01 * D), fill=tuple(acc) + (255,), outline=K + (255,), width=max(2, lw // 2)); dr.arc([hx_ - 0.04 * D, hy_ + 0.02 * D, hx_ + 0.04 * D, hy_ + 0.115 * D], -95, 190, fill=K + (255,), width=int(0.034 * D)); dr.arc([hx_ - 0.034 * D, hy_ + 0.026 * D, hx_ + 0.034 * D, hy_ + 0.109 * D], -95, 185, fill=tuple(acc) + (255,), width=int(0.02 * D))
+            if sp.get('medal1'):
+                hx_, hy_ = cx2 + 0.24 * D, y0 + 0.36 * h; dr.rectangle([hx_ - 0.045 * D, hy_, hx_ + 0.045 * D, hy_ + 0.10 * D], fill=(200, 40, 44, 255), outline=K + (255,), width=max(2, lw // 2)); dr.ellipse([hx_ - 0.06 * D, hy_ + 0.09 * D, hx_ + 0.06 * D, hy_ + 0.21 * D], fill=tuple(acc) + (255,), outline=K + (255,), width=max(2, lw // 2))
+        for s_ in (-1, 1): sub(lambda d_, s_=s_: d_.ellipse([cx2 + s_ * 0.36 * D - 0.15 * D, y0 - 0.03 * h, cx2 + s_ * 0.36 * D + 0.15 * D, y0 + 0.17 * h]), tuple(acc))
+        sub(lambda d_: d_.rounded_rectangle([cx2 - 0.21 * D, y0 - 0.1 * h, cx2 + 0.21 * D, y0 + 0.13 * h], int(0.03 * D)), tuple(acc) if top == 'guardcoat' else tuple(sec))
     if sp.get('belt_plain'): belt(y0 + 0.8 * h, (200, 170, 90))
 
 
@@ -485,6 +502,16 @@ def face(cv, sp, X, Y, D, view, expr):
         dr.ellipse([mx - 0.06 * D, my_ - 0.055 * D, mx + 0.06 * D, my_ + 0.02 * D], fill=mc + (255,))
         if sp.get('mustache') == 'curly':
             for s_ in (-1, 1): dr.arc([mx + s_ * 0.2 * D - 0.05 * D, my_ - 0.08 * D, mx + s_ * 0.2 * D + 0.05 * D, my_ + 0.02 * D], 0 if s_ > 0 else 90, 180 if s_ > 0 else 270, fill=mc + (255,), width=int(0.03 * D))
+        if sp.get('mustache') == 'giant':     # huge swept handlebar, wider than the cheeks
+            for s_ in (-1, 1):
+                q_ = [(mx, my_ - 0.05 * D), (mx + s_ * 0.13 * D, my_ - 0.075 * D), (mx + s_ * 0.27 * D, my_ - 0.02 * D), (mx + s_ * 0.38 * D, my_ - 0.10 * D), (mx + s_ * 0.42 * D, my_ - 0.17 * D), (mx + s_ * 0.45 * D, my_ - 0.07 * D), (mx + s_ * 0.37 * D, my_ + 0.055 * D), (mx + s_ * 0.22 * D, my_ + 0.10 * D), (mx + s_ * 0.08 * D, my_ + 0.055 * D), (mx, my_ + 0.02 * D)]
+                pq = []
+                for i in range(len(q_)):                                # smooth closed curve
+                    p0, p1, p2, p3 = q_[i - 1], q_[i], q_[(i + 1) % len(q_)], q_[(i + 2) % len(q_)]
+                    for u in range(6): u /= 6; pq.append(tuple(0.5 * (2 * p1[j] + (p2[j] - p0[j]) * u + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * u * u + (3 * p1[j] - p0[j] - 3 * p2[j] + p3[j]) * u ** 3) for j in (0, 1)))
+                dr.polygon(pq, fill=mc + (255,)); dr.line(pq + pq[:2], fill=K + (255,), width=max(2, int(ol * 0.75)), joint='curve')
+                for k_ in (0.0, 0.03): dr.line([(mx + s_ * 0.06 * D, my_ - 0.02 * D + k_ * D), (mx + s_ * 0.20 * D, my_ + 0.0 * D + k_ * D), (mx + s_ * 0.33 * D, my_ - 0.02 * D + k_ * D * 0.6)], fill=dk(mc, 0.8) + (255,), width=max(2, ol // 3), joint='curve')
+            my = my + 0.075 * D
         my = my + 0.04 * D
     if sp.get('beard'):
         bc = sp.get('must_col', (40, 30, 26)); dr.chord([X + fx - 0.42 * D, Y - 0.05 * D, X + fx + 0.42 * D, Y + 0.5 * D], 0, 180, fill=bc + (255,), outline=K + (255,), width=ol)
@@ -520,6 +547,12 @@ def face(cv, sp, X, Y, D, view, expr):
         dr.chord([mx - w_, my - w_ * 0.5, mx + w_, my + w_ * 0.7], 0, 180, fill=(255, 255, 255, 255), outline=K + (255,), width=int(ol * 0.7))
         zz = [(mx - w_ * 0.85 + i * w_ * 1.7 / 6, my + (0.0 if i % 2 == 0 else 0.035 * D)) for i in range(7)]
         dr.line(zz, fill=K + (255,), width=max(2, ol // 3))
+    if e.get('cheeks') and 'mouth' in P:       # cheeks full of air
+        for s_ in (-1, 1): r_ = 0.125 * D; cx_ = mx + s_ * 0.20 * D; dr.ellipse([cx_ - r_, my - r_ * 0.95, cx_ + r_, my + r_ * 0.95], fill=(252, 246, 244, 255)); dr.arc([cx_ - r_, my - r_ * 0.95, cx_ + r_, my + r_ * 0.95], *((-75, 95) if s_ > 0 else (85, 255)), fill=K + (255,), width=int(ol * 0.7)); dr.ellipse([cx_ - r_ * .55, my - r_ * .35, cx_ + r_ * .55, my + r_ * .45], fill=(246, 206, 206, 255))
+        dr.ellipse([mx - 0.028 * D, my - 0.02 * D, mx + 0.028 * D, my + 0.026 * D], fill=(60, 30, 36, 255))
+    if e.get('tears') and 'eyes' in P:         # happy tears: a big drop under each eye
+        for s_ in (-1, 1):
+            tx_, ty_ = X + fx * 1.1 + s_ * 0.185 * D, Y + 0.115 * D; r_ = 0.056 * D; dr.polygon([(tx_, ty_ - 0.115 * D), (tx_ - r_ * 0.93, ty_ - r_ * 0.25), (tx_ + r_ * 0.93, ty_ - r_ * 0.25)], fill=(96, 186, 246, 255), outline=K + (255,)); dr.ellipse([tx_ - r_, ty_ - r_, tx_ + r_, ty_ + r_], fill=(96, 186, 246, 255), outline=K + (255,), width=max(2, ol // 2)); dr.polygon([(tx_, ty_ - 0.09 * D), (tx_ - r_ * 0.7, ty_ - r_ * 0.1), (tx_ + r_ * 0.7, ty_ - r_ * 0.1)], fill=(96, 186, 246, 255)); dr.ellipse([tx_ - r_ * 0.5, ty_ - r_ * 0.3, tx_ - r_ * 0.05, ty_ + r_ * 0.3], fill=(236, 248, 255, 255))
     if e.get('sweat') and 'mouth' in P:
         sx, sy = X + fx + 0.36 * D, Y - 0.08 * D; q = 0.06 * D
         real.polygon([(sx, sy - q * 1.9), (sx - q * 0.9, sy + 0.1 * q), (sx + q * 0.9, sy + 0.1 * q)], fill=(120, 190, 240, 255))
@@ -616,6 +649,13 @@ def hat(cv, sp, X, Y, D, view):
         shp(lambda d: d.rectangle([X - 0.44 * D, top + 0.12 * D, X + 0.44 * D, top + 0.22 * D]), sp.get('band', dk(col, 0.7)))
         shp(lambda d: d.chord([X - 0.46 * D, top + 0.1 * D, X + 0.5 * D, top + 0.38 * D], 0, 180), (22, 22, 26), 0.1)
         if sp.get('hat_star', True): star(d2, X, top + 0.02 * D, 0.07 * D, sp.get('accent', (240, 196, 48)), ol)
+    if kind == 'brushhat':        # own guard hat: tall soft black drum, gold chin band and a short bright brush on top
+        shp(lambda d: d.polygon([(X - 0.09 * D, top - 0.30 * D), (X - 0.17 * D, top - 0.62 * D), (X - 0.06 * D, top - 0.70 * D), (X + 0.06 * D, top - 0.70 * D), (X + 0.17 * D, top - 0.62 * D), (X + 0.09 * D, top - 0.30 * D)]), sp.get('brush', (250, 196, 50)), 0.3)
+        for k_ in (-2, -1, 0, 1, 2): d2.line([(X + k_ * 0.025 * D, top - 0.34 * D), (X + k_ * 0.05 * D, top - 0.62 * D)], fill=dk(sp.get('brush', (250, 196, 50)), 0.72) + (255,), width=max(2, ol // 3))
+        shp(lambda d: (d.rounded_rectangle([X - 0.45 * D, top - 0.36 * D, X + 0.45 * D, top + 0.24 * D], int(0.17 * D))), col, 0.35)
+        shp(lambda d: d.rectangle([X - 0.45 * D, top + 0.09 * D, X + 0.45 * D, top + 0.17 * D]), sp.get('accent', (240, 196, 48)))
+        shp(lambda d: d.chord([X - 0.46 * D, top + 0.02 * D, X + 0.46 * D, top + 0.33 * D], 0, 180), (26, 24, 30), 0.1)
+        shp(lambda d: d.ellipse([X - 0.10 * D, top - 0.20 * D, X + 0.10 * D, top + 0.0 * D]), sp.get('accent', (240, 196, 48)), 0.2)
     if kind == 'bowler':
         shp(lambda d: d.chord([X - 0.4 * D, top - 0.3 * D, X + 0.4 * D, top + 0.36 * D], 180, 360), col)
         shp(lambda d: d.ellipse([X - 0.58 * D, top + 0.0 * D, X + 0.58 * D, top + 0.14 * D]), col)
