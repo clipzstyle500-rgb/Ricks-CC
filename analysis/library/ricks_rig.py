@@ -45,8 +45,9 @@ THUMB_ARM = [(0.32, 0.12, 0.1), (0.36, -0.28, 0.14)]                            
 def default_leg(s):  return [(s * 0.01, 0.5, 0.0), (s * 0.02, 1.0, 0.0)]             # knee, foot (from hip)
 
 
+HK = [1.7]
 def _halo(dr, pts, w, col):                          # light edge round a black limb: reads on a dark (night) background
-    w2 = w * 1.7; dr.line(pts, fill=tuple(col) + (255,), width=int(w2), joint='curve')
+    w2 = w * HK[0]; dr.line(pts, fill=tuple(col) + (255,), width=int(w2), joint='curve')
     for p in (pts[0], pts[-1]): dr.ellipse([p[0] - w2 / 2, p[1] - w2 / 2, p[0] + w2 / 2, p[1] + w2 / 2], fill=tuple(col) + (255,))
 
 
@@ -79,7 +80,7 @@ def draw_rig(sp, ang=0.0, P=None, expr='deadpan', size=(600, 1000), vol=True):
         hx, _ = _proj(X, D, ca, sa, hu, 0)
         kx, _ = _proj(X, D, ca, sa, hu + kn[0], kn[2]); fx_, _ = _proj(X, D, ca, sa, hu + ft[0], ft[2])
         pts = [(hx, hipY), (kx, hipY + kn[1] * D * legL), (fx_, hipY + ft[1] * D * legL)]
-        if P.get('halo'): _halo(dr, pts, lw, P['halo'])
+        if P.get('halo') and not P.get('halo_arms'): _halo(dr, pts, lw, P['halo'])
         RD.limb(dr, bendy(pts) if sp.get('bendy') else pts, lw)
         tx, _ = _proj(X, D, ca, sa, hu + ft[0] + s * 0.04 * abs(ca), ft[2] + 0.05)      # shoe points forward (and a little out)
         rx = (0.09 + 0.04 * abs(sa)) * D; fy = pts[-1][1]
