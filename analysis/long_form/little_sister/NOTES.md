@@ -1,5 +1,5 @@
 # Little sister bodyguard: notes for the script (`script.txt`)
-User picked idea 5 on 2026-12-28. First draft, waiting for "ok". About 2,420 words = 11 min at 220 words per minute. English, "you", present tense, median sentence 5 words.
+User picked idea 5 on 2026-12-28. First draft, waiting for "ok". About 2,630 words = 12 min at 220 words per minute. English, "you", present tense, median sentence 5 words.
 
 - **Title:** What If Your Tiny LITTLE SISTER Was Secretly Your BODYGUARD?
 - **Thumbnail:** a boy looks at his phone and smiles; behind him a tiny girl in a yellow raincoat holds back a huge angry dog with one finger. No text needed.
@@ -28,3 +28,5 @@ User picked idea 5 on 2026-12-28. First draft, waiting for "ok". About 2,420 wor
 | Bruno the dog | Last twist |
 
 Our own hero: NOT a white round head with a blue hoodie. No words or numbers on screen (Sam's list and the letter show pictures only).
+
+**2026-12-30, version 2** (user: "One scene give me new one"): the park mushroom is out, the lion "rock" at the zoo is in; it pays off in Sam's video ("The rock has a tail"). Times in the table are from version 1 and moved by 1-3 %. Not approved yet.
