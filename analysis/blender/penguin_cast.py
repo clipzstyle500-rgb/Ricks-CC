@@ -11,3 +11,6 @@ E['pg_stun'] = dict(E['shocked'], brow=.07, tilt=-1.0, pupil=(-.75, .85), mouth=
 E['pg_moved'] = dict(E['happy'], brow=.06, tilt=-1.6, mouth='laugh', tears=True)
 E['pg_puff'] = dict(eyes='wide', brow=.05, tilt=-.6, mouth='none', cheeks=True)
 E['pg_shout'] = dict(E['happy'], brow=.05, tilt=.2, mouth='laugh')
+# ---- "years ago": the officer who loves penguins and our soldier when he was young (brown hair, no moustache, empty hook)
+RS.S['pz_off'] = dict(COAT, shape='tube', build=.78, tall=1.08, legs_k=1.06, hair='tufts', hair_col=(176, 104, 50), glasses=True, blush=True)
+RS.S['pz_sol2'] = dict(COAT, shape='tube', build=.86, tall=1.14, legs_k=1.04, hair='tufts', hair_col=(104, 66, 38), brow_col=(80, 50, 30))
