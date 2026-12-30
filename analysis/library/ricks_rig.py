@@ -45,8 +45,9 @@ THUMB_ARM = [(0.32, 0.12, 0.1), (0.36, -0.28, 0.14)]                            
 def default_leg(s):  return [(s * 0.01, 0.5, 0.0), (s * 0.02, 1.0, 0.0)]             # knee, foot (from hip)
 
 
+HK = [1.7]
 def _halo(dr, pts, w, col):                          # light edge round a black limb: reads on a dark (night) background
-    w2 = w * 1.7; dr.line(pts, fill=tuple(col) + (255,), width=int(w2), joint='curve')
+    w2 = w * HK[0]; dr.line(pts, fill=tuple(col) + (255,), width=int(w2), joint='curve')
     for p in (pts[0], pts[-1]): dr.ellipse([p[0] - w2 / 2, p[1] - w2 / 2, p[0] + w2 / 2, p[1] + w2 / 2], fill=tuple(col) + (255,))
 
 
@@ -79,7 +80,7 @@ def draw_rig(sp, ang=0.0, P=None, expr='deadpan', size=(600, 1000), vol=True):
         hx, _ = _proj(X, D, ca, sa, hu, 0)
         kx, _ = _proj(X, D, ca, sa, hu + kn[0], kn[2]); fx_, _ = _proj(X, D, ca, sa, hu + ft[0], ft[2])
         pts = [(hx, hipY), (kx, hipY + kn[1] * D * legL), (fx_, hipY + ft[1] * D * legL)]
-        if P.get('halo'): _halo(dr, pts, lw, P['halo'])
+        if P.get('halo') and not P.get('halo_arms'): _halo(dr, pts, lw, P['halo'])
         RD.limb(dr, bendy(pts) if sp.get('bendy') else pts, lw)
         tx, _ = _proj(X, D, ca, sa, hu + ft[0] + s * 0.04 * abs(ca), ft[2] + 0.05)      # shoe points forward (and a little out)
         rx = (0.09 + 0.04 * abs(sa)) * D; fy = pts[-1][1]
@@ -90,7 +91,7 @@ def draw_rig(sp, ang=0.0, P=None, expr='deadpan', size=(600, 1000), vol=True):
     up = RD.Canvas(W, H); up.D = D; up.ol = cv.ol; up.round = cv.round; ud = up.d()
 
     def arm(s):
-        el, hd = arms.get(s, default_arm(s)); su = s * tw / D * 0.36
+        el, hd = arms.get(s, default_arm(s)); su = s * tw / D * sp.get('sho_k', 0.36)
         x0, _ = _proj(X, D, ca, sa, su, 0); ex, _ = _proj(X, D, ca, sa, su + el[0], el[2]); hx, _ = _proj(X, D, ca, sa, su + hd[0], hd[2])
         pts = [(x0, sh_y), (ex, sh_y + el[1] * D), (hx, sh_y + hd[1] * D)]
         if P.get('halo'): _halo(up.d(), pts, lw * 0.9, P['halo'])
@@ -104,7 +105,7 @@ def draw_rig(sp, ang=0.0, P=None, expr='deadpan', size=(600, 1000), vol=True):
         return pts
 
     def arm_depth(s):
-        el, hd = arms.get(s, default_arm(s)); su = s * tw / D * 0.36
+        el, hd = arms.get(s, default_arm(s)); su = s * tw / D * sp.get('sho_k', 0.36)
         return _proj(X, D, ca, sa, su + hd[0] * 0.5, hd[2] * 0.7 + el[2] * 0.3)[1]
     back_arms = [s for s in (-1, 1) if arm_depth(s) < -0.06]; front_arms = [s for s in (-1, 1) if s not in back_arms]
     for s in sorted(back_arms, key=arm_depth): arm(s)
@@ -151,6 +152,7 @@ def draw_rig(sp, ang=0.0, P=None, expr='deadpan', size=(600, 1000), vol=True):
     base = np.array(up.im.crop(hb), np.float32); base[..., :3] = base[..., :3] * (1 - t[..., None]) + lil * t[..., None]; up.im.paste(Image.fromarray(base.astype(np.uint8), 'RGBA'), hb)
     if vol: RD.volume(up, hm, X, Y, D * 0.52, D * 0.5, core=0.1, hi=0.0, rim=0.45, keep_light=True)
     up.edge(hm)
+    if sp.get('brow_under'): RD.face(up, dict(spr, _parts=('brows',)), X, Y, D, 'front', expr); spr = dict(spr, _parts=('eyes', 'mouth'))     # the curls lie over the eyebrow
     RD.hair(up, spr, X, Y, D, hv)
     RD.face(up, spr, X, Y, D, 'front', expr)
     RD.hat(up, dict(sp, hat_tilt=sp.get('hat_tilt', 0) + P.get('hat_tilt', 0)), X, Y, D, hv)
