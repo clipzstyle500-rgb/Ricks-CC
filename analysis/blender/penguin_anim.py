@@ -131,7 +131,7 @@ def soldier(f, cam):
     k = KS; b = sin(f * .17); pf = E_(f, 6, 22) * (1 - E_(f, 78, 92)); jw = E_(f, 94, 102); wind = E_(f, 165, 170) * (1 - E_(f, 180, 190)); back = E_(f, 187, 210); hu = .42 * max(0, sin(pi * seg(f, 167, 186))) + .10 * bump(f, 190, 4); hd = .05 + .012 * b - .045 * pf + .03 * jw + .03 * bump(f, 188, 6)
     Pr = base(k, hd, lean_side=-7 * pf + 5 * jw * (1 - back) - 9 * wind - 5 * back * bump(f, 200, 26) + 1.2 * b, head_dy=-.03 * pf + .02 * jw - .012 * b + .015 * sin(f * 1.3) * wind)
     if hu > .003: Pr['hat_up'] = round(hu, 3); Pr['hat_tilt'] = round(16 * sin(seg(f, 167, 186) * pi * 2) * (1 - seg(f, 178, 192)), 1)
-    a0 = {1: [(.40, .30, .02), (.20, .56, .0)], -1: [(-.44, .26, .02), (-.22, .58, .0)]}; a1 = {1: [(.42, .30, .10), (.52, .62 - .04 * b, .14)], -1: a0[-1]}; a2 = {1: [(.40, .08, .10), (.34, -.20, .22)], -1: [(-.42, .16, .06), (-.30, -.12, .16)]}; dr = E_(f, 84, 98); sh = E_(f, 194, 200) * (1 - E_(f, 214, 224)); Pr['arms'] = {s: B5.mix(sh, B5.mix(dr, a0[s], a1[s]), a2[s]) for s in S1}
+    a0 = {1: [(.40, .30, .02), (.20, .56, .0)], -1: [(-.44, .26, .02), (-.22, .58, .0)]}; a1 = {1: [(.42, .30, .10), (.52, .62 - .04 * b, .14)], -1: a0[-1]}; a2 = {1: [(.40, .08, .10), (.34, -.20, .22)], -1: [(-.42, .16, .06), (-.30, -.12, .16)]}; dr = E_(f, 84, 98); sh = E_(f, 194, 200) * (1 - E_(f, 214, 224)); Pr['arms'] = {s: B5.mix(sh, B5.mix(dr, a0[s], a1[s]), a2[s] if s < 0 else a1[s]) for s in S1}   # only the outer hand goes up: the inner one crossed the guard's face
     e = 'w_proud' if f < 44 else blink(f, 44, 'w_proud', 'w_see') if f < 62 else blink(f, 62, 'w_see', 'w_hm') if f < 94 else 'w_jaw' if f < 165 else 'w_sq' if f < 182 else 'w_wob' if f < 196 else 'w_sq' if f < 216 else 'w_wob'
     xf = lambda q: -.68 - .85 * E_(q, 187, 210) - .42 * E_(q, 120, 138) * (1 - E_(q, 154, 170)); x = xf(f); walk(Pr, k, hd, xf, f); return k, V((x, -1.0 + .15 * back, .022)), 24, Pr, e, 0.
 def boss(f, cam):
@@ -196,7 +196,7 @@ def bursts():
         for i in range(26): L.append((rr.uniform(120, 188), V((PX + rr.uniform(-.2, .2), PY - rr.uniform(.06, .16), rr.uniform(.12, .5))), V((0, 0, 0)), rr.uniform(.004, .007), .02))
     else:
         for x, d, n in [(0, 0, 175)] + [(x, d, 48) for x, d in FRD]:
-            for i in range(n): a = rr.uniform(0, 6.28); v = rr.uniform(.012, .060); L.append((273 + d + rr.uniform(0, 4), V((x + .12 * cos(a), 5.35 + .2 * sin(a), WZ)), V((v * cos(a), v * sin(a) - .015, rr.uniform(.05, .185))), rr.uniform(.012, .034) * (1.5 if i % 4 == 0 else 1), WZ))
+            for i in range(n): a = rr.uniform(0, 6.28); v = rr.uniform(.012, .060); L.append((266 + d + rr.uniform(0, 4), V((x + .12 * cos(a), 5.35 + .2 * sin(a), WZ)), V((v * cos(a), v * sin(a) - .015, rr.uniform(.05, .185))), rr.uniform(.012, .034) * (1.5 if i % 4 == 0 else 1), WZ))
         for i in range(60): a = rr.uniform(0, 6.28); v = rr.uniform(.008, .040); L.append((290 + rr.uniform(0, 4), V((.12 * cos(a), 3.3 + .15 * sin(a), WZ)), V((v * cos(a), v * sin(a) - .03, rr.uniform(.05, .13))), rr.uniform(.010, .026), WZ if i % 2 else .02))
         for i in range(30): f0 = rr.uniform(298, 344); L.append((f0, V((rr.uniform(-.2, .2), 2.28 - .046 * (f0 - 299) - rr.uniform(-.05, .15), rr.uniform(.15, .6))), V((0, -.03, 0)), rr.uniform(.007, .012), .025))
     G['bst'] = L; return L
@@ -211,7 +211,7 @@ def drops(f):
         if z < gz: continue
         o.location = (p.x + v.x * t, p.y + v.y * t, z); s = r_ * min(1, .4 + t * .3); vz = abs(v.z - .011 * t); o.scale = (s * .62, s * .62, s * (.75 + 9 * vz))
 def rings(f):
-    L = [] if TAKE == 'A' else [(273 + 5 * i, 0, 5.3, 1.25) for i in range(3)] + [(273 + d + 5 * i, x, 5.3, .8) for x, d in FRD for i in range(2)] + [(288 + 4 * i, 0, 3.35, .8) for i in range(3)]
+    L = [] if TAKE == 'A' else [(266 + 5 * i, 0, 5.3, 1.25) for i in range(3)] + [(266 + d + 5 * i, x, 5.3, .8) for x, d in FRD for i in range(2)] + [(288 + 4 * i, 0, 3.35, .8) for i in range(3)]
     for i, o in enumerate(G['rg']):
         o.location = HID
         if i < len(L) and 0 < f - L[i][0] < 30: t = (f - L[i][0]) / 30; o.location = (L[i][1], L[i][2], WZ + .012 + .001 * i); s = .12 + L[i][3] * t ** .7; o.scale = (s, s, 1)
