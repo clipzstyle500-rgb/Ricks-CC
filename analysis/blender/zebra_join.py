@@ -42,6 +42,6 @@ def main():
     from concurrent.futures import ProcessPoolExecutor
     with ProcessPoolExecutor(3) as ex: list(ex.map(pic, range(N), chunksize=8))
     for i, nm in [(-1, 'zebra_39s')] + ([] if DR else list(enumerate(NAMES))):
-        a, b = (0, N) if i < 0 else (FC[i], FC[i + 1]); J.run('-framerate', 30, '-start_number', a, '-i', SCR + '/g/%04d.png', '-ss', a / 30, '-t', (b - a) / 30, '-i', SCR + '/final.wav', '-frames:v', b - a, '-c:v', 'libx264', "-crf", 27 if i < 0 else 25, '-preset', 'fast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', f'{OUT}/{nm}.mp4')
+        a, b = (0, N) if i < 0 else (FC[i], FC[i + 1]); J.run('-framerate', 30, '-start_number', a, '-i', SCR + '/g/%04d.png', '-ss', a / 30, '-t', (b - a) / 30, '-i', SCR + '/final.wav', '-frames:v', b - a, '-c:v', 'libx264', "-crf", 28 if i < 0 else 25, '-preset', 'fast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', f'{OUT}/{nm}.mp4')
     print('ok', OUT)
 if __name__ == '__main__': main()
