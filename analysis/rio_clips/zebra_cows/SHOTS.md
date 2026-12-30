@@ -97,7 +97,7 @@ Still to pick: dog. No windmill in the look picture (its sails looked strange be
 2. First test video: takes A and B, shots 1-6 (0 to 12.4 s), with sounds.
 3. The other takes one by one, each sent for an OK.
 
-## Part 4: shots 13-15 (26.3-32.7 s), `video/zebra_33s.mp4`, sent 2026-12-30, waiting for the user's OK
+## Part 4: shots 13-15 (26.3-32.7 s), `video/zebra_33s.mp4`, user: "Ok", 2026-12-30
 - `zebra_anim4.py` takes E and F (225 frames, no jumps, no black), `frog_kit.py` (own frog jumps and croak), five new sounds in `sfx/zebra/`.
 - Farmer waves a bunch of flowers (added: his bare hand got lost in front of the zebra stripes).
 - Style check whole clip: 10 PASS, 3 FAIL (clipped 3.45, split tone 1.63, pull out 44 %). Zoom in measures 0.56 %/frame in shots 13-15 (target about 1.0; the far background lowers this number), zoom out 0.97.
