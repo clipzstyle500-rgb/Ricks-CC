@@ -15,4 +15,4 @@ Built with `scripts/penguin_voice_test.py`.
 **Picked (user: "3", 2026-12-30):** Commander 3, theatre voice (Charlie).
 Full voice: `voice/penguin_general_dialogue.mp3` (59.6 s) + `voice/penguin_general_dialogue_words.json`, built by `scripts/penguin_dialogue.py` from `voice/penguin_general_raw.mp3`.
 Narrator take 3 of 3 chosen: 167 Hz raw median (others 160, 160; zebra full raw 177). Commander at 4.65-5.51, 26.12-27.18, 52.12-53.07 s.
-Checked: all script words heard, longest gap 0.37 s, -16.5 LUFS, peak -1.7 dB. Waiting for the user's OK, then shot plan.
+Checked: all script words heard, longest gap 0.37 s, -16.5 LUFS, peak -1.7 dB. User: "Ok start shot plan" (2026-12-30) = full voice and speed approved.
