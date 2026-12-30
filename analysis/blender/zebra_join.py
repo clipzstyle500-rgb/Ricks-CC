@@ -3,7 +3,7 @@
 After zebra_anim.py (A frames) and zebra_anim2.py (C frames), all in one folder $GTFR.   python zebra_join.py [--draft] [--sound]"""
 import os, sys, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); A = os.path.dirname(HERE); sys.path.insert(0, os.path.join(A, 'scripts')); sys.path.insert(0, HERE)
-SP = '/tmp/claude-0/s/543218172822/scratchpad'; os.environ.setdefault('GTFR', SP + '/zebra')
+SP = '/tmp/claude-0/s/543218172822/scratchpad'; os.environ.setdefault('GTFR', SP + '/zebra2')
 import wifi_join as J
 DR = J.DR; FR = J.FR; SCR = J.SCR; OUT = SCR if DR else os.path.join(A, 'rio_clips/zebra_cows/video'); [os.makedirs(d, exist_ok=True) for d in (OUT, SCR + '/g')]
 N = 981; FC = [0, 61, 111, 177, 245, 322, 372, 455, 541, 600, 679, 733, 789, 838, 880, 981]; NAMES = ['shot01_brush', 'shot02_village_laughs', 'shot03_best_cow', 'shot04_into_the_milk', 'shot05_nice_zebras', 'shot06_zoo_truck', 'shot07_flies', 'shot08_cows_run', 'shot09_one_drop', 'shot10_chewing', 'shot11_giant_fan', 'shot12_hat_and_chickens', 'shot13_hundred_frogs', 'shot14_bathtub', 'shot15_nice_zebras_again']; SR = J.SR
@@ -40,6 +40,6 @@ def main():
     from concurrent.futures import ProcessPoolExecutor
     with ProcessPoolExecutor(3) as ex: list(ex.map(pic, range(N), chunksize=8))
     for i, nm in [(-1, 'zebra_33s')] + ([] if DR else list(enumerate(NAMES))):
-        a, b = (0, N) if i < 0 else (FC[i], FC[i + 1]); J.run('-framerate', 30, '-start_number', a, '-i', SCR + '/g/%04d.png', '-ss', a / 30, '-t', (b - a) / 30, '-i', SCR + '/final.wav', '-frames:v', b - a, '-c:v', 'libx264', "-crf", 25, '-preset', 'fast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', f'{OUT}/{nm}.mp4')
+        a, b = (0, N) if i < 0 else (FC[i], FC[i + 1]); J.run('-framerate', 30, '-start_number', a, '-i', SCR + '/g/%04d.png', '-ss', a / 30, '-t', (b - a) / 30, '-i', SCR + '/final.wav', '-frames:v', b - a, '-c:v', 'libx264', "-crf", 27 if i < 0 else 25, '-preset', 'fast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', f'{OUT}/{nm}.mp4')
     print('ok', OUT)
 if __name__ == '__main__': main()
