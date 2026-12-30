@@ -1,5 +1,5 @@
 # The Penguin Who Became a General: script (version 1, 2026-12-30)
-User picked the idea twice (2026-12-30). Status: waiting for the user's OK on the script.
+User picked the idea twice (2026-12-30). Status: script APPROVED ("Ok script good, give me voice test", 2026-12-30).
 Voices: narrator (Rio Narrator) and the Commander (one word, three times: "Promoted!").
 
 ## Script
