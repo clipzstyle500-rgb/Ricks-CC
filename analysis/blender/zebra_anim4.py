@@ -9,7 +9,7 @@ from zebra_anim3 import *
 import frog_kit as FK
 TAKE = opt('--take', 'E'); q = random.Random(33)
 KR = 'zf_lady_robe'; RS.S[KR] = dict(RS.S[KN], top='robe', main=(250, 150, 180), sec=(255, 246, 240)); HT[KR] = HT[KL]; B5.SPEC[KR] = KR; T.DM[KR] = HT[KR] / 2.69; T.H[KR] = HT[KR]
-CR = V((10.0, -.55, 0)); CW, CD, CH = 1.20, .86, .72; LA_ = V((11.0, -.42, 0)); TB = V((6.95, -.10, 0)); TRZ = 28.; LB_ = V((5.72, -.42, 0)); LC_ = V((4.92, -.42, 0)); FC_ = V((3.20, -.25, 0)); SC_ = V((7.35, 1.00, 0))
+CR = V((10.0, -.55, 0)); CW, CD, CH = 1.20, .86, .72; LA_ = V((11.0, -.42, 0)); TB = V((6.95, -.10, 0)); TRZ = 28.; LB_ = V((5.72, -.42, 0)); LC_ = V((4.92, -.42, 0)); FC_ = V((3.22, -.80, 0)); SC_ = V((7.35, 1.00, 0))
 OPEN0, OPEN1 = 795, 808; HF = .30                                                         # words: buys 806, hundred 814, frogs 821, They 841, move 851, bathtub 864, Nice 884-922, again 934, loud 964-972
 
 
@@ -64,7 +64,7 @@ def frogs_():
         if pre: L.append(dict(p=order[i][0], j=[], s=s, c=c, ph=rr.uniform(0, 6.28), slot=1, rz=rr.uniform(-.7, .7))); continue
         end = order[i][0] if i < len(order) else spots[i - len(order)] if ground else V((rr.uniform(5.0, 9.4), rr.uniform(-1.7, 1.9), 0)); t0 = 806 + (i - 12) * .62 + rr.uniform(-1, 1); p = st; k = 0
         if i >= len(order) + len(spots):                                                    # the rest: everywhere on the lawn, some come past the camera
-            w = i % 4; end = V((rr.uniform(8.3, 9.3), rr.uniform(-3.4, -2.6), 0)) if w == 0 else V((rr.uniform(10.6, 11.6), rr.uniform(-2.7, -1.5), 0)) if w == 1 else V((rr.uniform(8.2, 9.3), rr.uniform(.6, 2.2), 0)) if w == 2 else V((rr.uniform(6.9, 8.6), rr.uniform(-2.3, -1.4), 0)); t0 = 806 + (i - len(order) - len(spots)) * .95 + rr.uniform(-1, 1)
+            w = i % 4; end = V((rr.uniform(9.0, 10.5), rr.uniform(-2.5, -1.7), 0)) if w == 0 else V((rr.uniform(10.6, 11.6), rr.uniform(-2.7, -1.5), 0)) if w == 1 else V((rr.uniform(8.2, 9.3), rr.uniform(.6, 2.2), 0)) if w == 2 else V((rr.uniform(6.9, 8.6), rr.uniform(-2.3, -1.4), 0)); t0 = 806 + (i - len(order) - len(spots)) * .95 + rr.uniform(-1, 1)
         intub = i < len(order); last = V((end.x, end.y, 0)) + (V((rr.uniform(.35, .75), -rr.uniform(.62, 1.05), 0)) if intub or end.z > .3 else V((0, 0, 0))); d = V((last.x - p.x, last.y - p.y, 0)); n = max(1, round(d.length / rr.uniform(.78, .98)))
         for h in range(n):
             u = (h + 1) / n; g = V((lerp(st.x, last.x, u), lerp(st.y, last.y, u), 0)) + (V((rr.uniform(-.12, .12), rr.uniform(-.40, .34), 0)) if h < n - 1 else V((0, 0, 0))); g.z = hz(g.x, g.y) + .03; T_ = rr.uniform(9.5, 11.5) + (4 if h == 0 else 0); j.append((t0, t0 + T_, p.copy(), g, .85 + rr.uniform(0, .35) if h == 0 else rr.uniform(.30, .46))); t0 += T_ + rr.uniform(1.5, 3.); p = g
@@ -104,7 +104,7 @@ def build4():
     for o in bpy.data.objects:
         if o.type == 'MESH' and o.data.name.startswith(('gp', 'ball', 'st', 'Sphere')) and max(o.dimensions) < 1.2 and -.05 < o.matrix_world.translation.z < .3:
             r = o.matrix_world.translation - TB; a = D2R(-TRZ); x, y = r.x * cos(a) - r.y * sin(a), r.x * sin(a) + r.y * cos(a)
-            if (x / .95) ** 2 + (y / .52) ** 2 < 1 or (o.matrix_world.translation - V((8.02, -.12, 0))).xy.length < .28 or (o.matrix_world.translation - LB_).xy.length < .58 or (not o.data.name.startswith('gp') and any((o.matrix_world.translation - w).xy.length < .34 for w in GSP)): o.hide_render = True
+            if (x / .95) ** 2 + (y / .52) ** 2 < 1 or (o.matrix_world.translation - V((8.02, -.12, 0))).xy.length < .28 or (o.matrix_world.translation - LB_).xy.length < .74 or (not o.data.name.startswith('gp') and any((o.matrix_world.translation - w).xy.length < .34 for w in GSP)): o.hide_render = True
     G['cr'] = grp('crate', made(crate)); G['cr'].location = CR; G['ld'] = grp('lid', made(lid)); G['tb'] = grp('bath', made(bath)); G['tb'].location = TB; G['tb'].rotation_euler = (0, 0, D2R(TRZ)); G['sc'] = grp('screen', made(screen)); G['sc'].location = SC_; G['sto'] = grp('stool', made(stool)); G['sto'].location = (8.02, -.12, 0); G['mt'] = grp('mat', made(mat_)); G['mt'].location = (LB_.x + .02, LB_.y - .04, 0); G['mt'].scale = (1.15, .9, 1); G['cap'] = grp('cap', made(cap_)); G['bb'] = grp('bbrush', made(brush_))
     G['fb'] = FK.bakes(); G['fr'] = []
     for i in range(108): o = put(G['fb']['sit'][0]); c = FR_[i % 100]['c']; o.color = (*c, 1); o.location = HID; G['fr'].append(o)
@@ -116,12 +116,25 @@ def build4():
     for (x0, y0), (x1, y1) in zip([(4.5, 2.0)] + pts, pts):
         for h in (.30, .66): a, b = V((x0 - .07, y0, h)), V((x1 - .07, y1, h)); o = box((a + b) / 2, ((b - a).length - .004, .035, .12), pw); o.rotation_euler = (b - a).to_track_quat('X', 'Z').to_euler(); G['fence'].append(o)
     if TAKE == 'E': [setattr(o, 'hide_render', True) for o in G['fence']]
+    import wifi_road as WR; gn = flat('fgs', (.10, .32, .04), .7); fc = [flat('fl4%d' % i, c, .55) for i, c in enumerate(((.95, .93, .88), (.97, .62, .05), (.92, .30, .42)))]; rr = random.Random(12)    # flowers in front, so the lawn is never empty
+    pr = [made(lambda i=i: [ball((.045 * cos(a), .045 * sin(a), .17), .031, fc[i], (1, 1, .45), 10) for a in np.arange(0, 6.2, 1.047)] + [ball((0, 0, .178), .024, fc[1 if i != 1 else 2], seg=10), sweep('st', [(0, 0, 0), (.01, 0, .17)], .006, gn, 5)] + [ball((.05 * j, .01, .05), .045, gn, (1, .35, .18), 10) for j in S1]) for i in range(3)]; FL = [[], [], []]
+    for _ in range(260 if TAKE == 'E' else 110):
+        x, y = (rr.uniform(4.9, 11.2), rr.uniform(-3.3, -1.12)) if TAKE == 'E' else (rr.uniform(2.7, 5.5), rr.uniform(-3.1, -.95))
+        if TAKE == 'E' and x > 9.2 and y < -2.35 or any((V((x, y, 0)) - w).xy.length < .30 for w in GSP + [LC_, FC_]) or any(abs(x - a) + abs(y - b) < .17 for l in FL for a, b, *_ in l): continue
+        FL[rr.choice((0, 0, 1, 1, 2))].append((x, y, hz(x, y), rr.uniform(0, 360), rr.uniform(.85, 1.35)))
+    def bunch():                                                                            # the kind farmer waves flowers at her
+        cs = (2, 0, 2, 1, 2, 0, 2); pts = [(0, 0, .40)] + [(.115 * cos(a), .07 * sin(a), .33 + .02 * (i % 2)) for i, a in enumerate(np.arange(0, 6.2, 1.047))]
+        for i, (x, y, z) in zip(cs, pts):
+            [ball((x + .046 * cos(a), y - .01, z + .046 * sin(a)), .034, fc[i], (1, .55, 1), 12) for a in np.arange(0, 6.2, 1.047)]; ball((x, y - .03, z), .026, fc[1 if i != 1 else 2], seg=12); sweep('bst', [(0, 0, -.10), (x * .3, y * .3, z * .45), (x, y, z)], .009, gn, 6)
+        [ball((sx * .07, -.02, .14), .06, gn, (.5, .3, 1.2), 12) for sx in S1]
+    G['bun'] = grp('bun', made(bunch))
+    for p, l in zip(pr, FL): WR.dup_now(p, l); [setattr(o, 'location', HID) for o in p]
     return sc
 
 
 # ------------------------------------------------------------------ camera: one smooth path per take
-KEYS = {'E': [(774, (10.38, -2.78, .78), (10.76, -.5, .98), 1.0, 2.2, 1.08), (790, (10.33, -3.04, .80), (10.70, -.5, 1.02), .8, 2.5, 1.03), (804, (10.14, -3.46, .86), (10.56, -.5, 1.08), .4, 2.9, .97), (818, (9.72, -3.92, .94), (10.12, -.5, 1.10), -.2, 3.4, .94), (832, (8.82, -4.06, 1.02), (9.05, -.45, .98), -.8, 3.6, .94), (846, (7.60, -3.88, 1.10), (7.62, -.35, .92), -.6, 3.6, .96), (860, (6.66, -3.58, 1.18), (6.54, -.2, .92), 0, 3.4, .99), (876, (6.16, -3.26, 1.25), (6.22, -.2, .94), .5, 3.0, 1.03), (892, (5.97, -2.96, 1.30), (6.15, -.2, .97), .8, 2.7, 1.07), (902, (5.90, -2.80, 1.32), (6.13, -.2, .99), .9, 2.5, 1.09)],
-        'F': [(864, (4.54, -2.86, 1.30), (4.86, -.4, 1.30), .8, 2.5, 1.04), (882, (4.60, -2.50, 1.38), (4.86, -.4, 1.38), .6, 2.1, 1.08), (902, (4.66, -2.16, 1.44), (4.88, -.4, 1.45), .3, 1.8, 1.12), (920, (4.63, -2.05, 1.46), (4.84, -.4, 1.46), 0, 1.7, 1.12), (936, (4.44, -2.48, 1.41), (4.58, -.3, 1.39), -.4, 2.3, 1.04), (952, (4.22, -3.22, 1.34), (4.24, -.2, 1.25), -.5, 3.0, .98), (968, (4.06, -3.86, 1.29), (4.08, -.2, 1.17), -.3, 3.4, .96), (984, (3.97, -4.24, 1.27), (4.05, -.2, 1.14), 0, 3.7, .95), (998, (3.92, -4.46, 1.26), (4.04, -.2, 1.13), .1, 3.9, .95)]}
+KEYS = {'E': [(774, (10.38, -2.78, .78), (10.76, -.5, .98), 1.0, 2.2, 1.08), (790, (10.33, -3.04, .80), (10.70, -.5, 1.02), .8, 2.5, 1.03), (804, (10.14, -3.34, .88), (10.56, -.5, 1.14), .4, 2.9, .97), (818, (9.72, -3.92, 1.0), (10.14, -.5, 1.18), -.2, 3.4, .94), (832, (8.82, -4.48, 1.12), (9.05, -.45, 1.04), -.8, 3.6, .94), (846, (7.62, -4.62, 1.20), (7.62, -.35, 1.00), -.6, 3.6, .96), (860, (6.68, -4.08, 1.24), (6.54, -.2, .92), 0, 3.4, .99), (876, (6.16, -3.28, 1.27), (6.22, -.2, .94), .5, 3.0, 1.03), (892, (5.97, -2.84, 1.30), (6.15, -.2, .97), .8, 2.7, 1.07), (902, (5.90, -2.66, 1.32), (6.13, -.2, .99), .9, 2.5, 1.09)],
+        'F': [(864, (4.54, -2.86, 1.30), (4.86, -.4, 1.30), .8, 2.5, 1.04), (882, (4.60, -2.50, 1.38), (4.86, -.4, 1.38), .6, 2.1, 1.08), (902, (4.66, -2.16, 1.44), (4.88, -.4, 1.45), .3, 1.8, 1.12), (920, (4.63, -2.05, 1.46), (4.84, -.4, 1.46), 0, 1.7, 1.12), (936, (4.52, -2.62, 1.41), (4.68, -.3, 1.39), -.4, 2.3, 1.04), (952, (4.30, -3.50, 1.34), (4.34, -.2, 1.25), -.5, 3.0, .98), (968, (4.10, -4.14, 1.29), (4.12, -.2, 1.17), -.3, 3.4, .96), (984, (3.99, -4.46, 1.27), (4.06, -.2, 1.14), 0, 3.7, .95), (998, (3.93, -4.64, 1.26), (4.05, -.2, 1.13), .1, 3.9, .95)]}
 def path(k): t = np.array([x[0] for x in KEYS[k]]); return [CubicSpline(t, np.array([np.atleast_1d(x[i]) for x in KEYS[k]]), bc_type='natural') for i in (1, 2, 3, 4)], PchipInterpolator(t, [x[5] for x in KEYS[k]])
 SP4 = {k: path(k) for k in KEYS}
 def camera4(f): S, _ = SP4[TAKE]; return V(S[0](f)), V(S[1](f)), float(S[2](f)[0]), float(S[3](f)[0])
@@ -147,9 +160,9 @@ def rms4():
 def lady_c(f, cam):
     k = KN; b = sin(f * .2); ang = 330.; Pr = dict(RR.idle(0), breathe=0); i = f - 870; tk = rms4()[i] if 0 <= i < len(rms4()) else 0; nod = sin(pi * seg(f, 884, 896)) + .8 * sin(pi * seg(f, 900, 918)); Pr['hip_dy'] = .03 + .01 * b; Pr['lean_side'] = -5 + 1.2 * b - 3 * nod; Pr['head_dy'] = .03 * nod - .012 * b; Pr['legs'] = {s: [(s * .12, .455, .08), (s * .15, 1 - Pr['hip_dy'] / .84, 0)] for s in S1}
     fold = {-1: [(-.46, .24, .06), (-.22, .48, .14)], 1: rch(k, Pr, ang, 1, -.72, .98 + .02 * b, .10, .06)}; Pr['arms'] = fold; r_ = ('o', 'teeth', 'line') if tk < .55 else ('grin_open', 'teeth', 'o'); sp_ = 884 <= f < 923 and tk > .13
-    ex = 'mean_' + (r_[(f // 2 * 7) % 3] if sp_ else 'teeth') if f < 960 else blink(f, 960, 'mean_teeth', 'rol'); return k, LC_, ang, Pr, ex, 0.
+    ex = 'mean_' + (r_[(f // 2 * 7) % 3] if sp_ else 'teeth') if f < 928 else blink(f, 932, 'mean_teeth', 'rol') if f < 955 else blink(f, 960, 'rol', 'mean_line'); return k, LC_, ang, Pr, ex, 0.
 def farmer_c(f, cam):
-    k = KF; b = sin(f * .17); ang = 28.; Pr = dict(RR.idle(0), breathe=0); Pr['hip_dy'] = .04 + .012 * b; Pr['lean_side'] = 3 + 1.5 * b; Pr['head_dy'] = -.012 * b; Pr['legs'] = {s: [(s * .12, .455, .10), (s * .15, 1 - Pr['hip_dy'] / .82, 0)] for s in S1}; w = sin((f - 930) * .62) * E_(f, 928, 938); Pr['arms'] = {1: rch(k, Pr, ang, 1, .88 + .12 * w, 1.70 - .05 * abs(w), -.12, .10), -1: [(-.46, .24, .06), (-.30, .52, .12)]}; return k, FC_, ang, Pr, 'kind2' if f < 958 else blink(f, 958, 'kind2', 'kind'), 0.
+    k = KF; b = sin(f * .17); ang = 16.; Pr = dict(RR.idle(0), breathe=0); Pr['hip_dy'] = .04 + .012 * b; Pr['lean_side'] = 3 + 1.5 * b; Pr['head_dy'] = -.012 * b; Pr['legs'] = {s: [(s * .12, .455, .10), (s * .15, 1 - Pr['hip_dy'] / .82, 0)] for s in S1}; w = sin((f - 930) * .42) * E_(f, 928, 938); G['wv'] = (.93 + .13 * w, 1.72 - .08 * w, w); Pr['arms'] = {1: rch(k, Pr, ang, 1, *G['wv'][:2], .12, .10), -1: [(-.46, .24, .06), (-.30, .52, .12)]}; return k, FC_, ang, Pr, 'kind2' if f < 958 else blink(f, 958, 'kind2', 'kind'), 0.
 
 
 def apply4(sc, f):
@@ -162,6 +175,8 @@ def apply4(sc, f):
     for k, P_, ang, Pr, e, rot in act:
         o = B5.R(k, tuple(P_), 0, dict(Pr), e, h=HT[k]); o['pose']['rig'].pop('yaw'); o['pose']['rig']['ang'] = round(ang / 2) * 2 % 360; o['h'] = HT[k] * B5.CROP / B5.CHAR_PX; o['P'] = (P_[0], P_[1], P_[2] - .07 * B5.D_OUT / B5.CHAR_PX * HT[k]); o['rot'] = 0.; RA.append(o)
     B5._old_place(RA, tuple(cam))
+    if TAKE == 'F': x, y, w = G['wv']; G['bun'].location = off_card(FC_, HT[KF] / 2.69, cam, x, y, .05); G['bun'].rotation_euler = (0, .10 + .30 * w, 0); G['bun'].scale = (1.25,) * 3
+    else: G['bun'].location = HID
     # crate and lid
     cp, cr = cratepos(f); G['cr'].location = cp; G['cr'].rotation_euler = (0, cr, 0); l = G['ld']; l.location = cp + V((0, CD / 2 + .02, CH + .01)); l.rotation_euler = (-lidang(f), cr, 0)
     # chickens: the one with the hat sits on the screen, three more pick on the lawn
@@ -179,7 +194,7 @@ def apply4(sc, f):
         i = 24; p, ro, s, m = frog(i, f); M_ = Matrix.Translation(p) @ Euler(ro).to_matrix().to_4x4(); G['cap'].matrix_world = M_ @ Matrix.Translation((0, -.10 * s[1], .665 * s[2])) @ Matrix.Rotation(.22, 4, 'X') @ Matrix.Scale(HF * 1.02, 4)
     else:
         L_ = act[1]; tp = head_top(L_, cam, 2.40); k = .55 * bump(f, 896, 6) + 1.0 * (bump(f, 976, 7) + bump(f, 944, 5) * .5); G['cap'].location = HID; ho = .035 * bump(f, 976, 5); yw = .18 * sin(f * .07)
-        L4 = [(tp + V((0, .02, -.02 + ho)), (0, 0, yw), 1.22, min(1, k)), (V((4.05, -.95, 1.00)), (0, 0, 1.0 + .2 * sin(f * .06)), .95, croak(f, .4)), (V((5.55, -.75, .02)), (0, 0, -.5), 1.0, croak(f, 2.)), (V((5.75, .15, .02)), (0, 0, .2), 1.1, croak(f, .8)), (V((4.62, -.95, .02)), (0, 0, .4), .95, croak(f, 1.6)), (V((3.45, -.95, .02)), (0, 0, -.6), 1.0, croak(f, .1)), (V((3.55, -1.75, .02)), (0, 0, .5), 1.05, croak(f, .9)), (V((4.50, -1.60, .02)), (0, 0, -.4), 1.1, croak(f, .3)), (V((4.05, -1.42, .02)), (0, 0, .1), .9, croak(f, 1.3)), (V((5.15, -1.35, .02)), (0, 0, .7), 1.0, croak(f, 1.9))]
+        L4 = [(tp + V((0, .02, -.02 + ho)), (0, 0, yw), 1.22, min(1, k)), (V((4.24, .10, 1.00)), (0, 0, .5 + .2 * sin(f * .06)), .95, croak(f, .4)), (V((5.55, -.75, .02)), (0, 0, -.5), 1.0, croak(f, 2.)), (V((5.75, .15, .02)), (0, 0, .2), 1.1, croak(f, .8)), (V((4.62, -.95, .02)), (0, 0, .4), .95, croak(f, 1.6)), (V((3.45, -.95, .02)), (0, 0, -.6), 1.0, croak(f, .1)), (V((3.55, -1.75, .02)), (0, 0, .5), 1.05, croak(f, .9)), (V((4.50, -1.60, .02)), (0, 0, -.4), 1.1, croak(f, .3)), (V((4.05, -1.42, .02)), (0, 0, .1), .9, croak(f, 1.3)), (V((5.15, -1.35, .02)), (0, 0, .7), 1.0, croak(f, 1.9))]
         for o in G['fr']: o.location = HID
         for o, (p, ro, s, k) in zip(G['fr'], L4): h = HF * s; b = .01 * sin(f * .33 + p.x * 9); set_frog(o, (p, ro, (h * (1 - b), h * (1 - b), h * (1 + b)), G['fb']['sit'][int(round(3 * min(1, k)))]))
     # bubbles over the tub, drops when a frog lands in it, bath brush in her hand
