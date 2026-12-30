@@ -90,3 +90,8 @@ Tuba, sword and bed: still to choose. People, hats, capes and medals: our own.
 ## Look picture files
 - Scene `analysis/blender/penguin_square.py`; penguin with bones, cape, hat, medals `penguin_kit.py`; people `penguin_cast.py`; picture `analysis/rio_clips/stills/penguin_bow.png`.
 - Before the test video: three background penguins and the front one use the same model; the cape follows his bones (no cloth sim).
+
+## Status
+- 2026-12-30: test video, shots 1-6 (11.1 s, 334 frames), made: `video/penguin_test_11s.mp4` + one file per shot. Sent, waiting for the user's OK. Next: shots 7-10.
+- Scene `analysis/blender/penguin_anim.py` (takes A, B), joined with sounds by `penguin_join.py`. Sounds in `analysis/rio_clips/sfx/penguin/`.
+- Checked: no jumps, no dark frames, -14.0 LUFS, voice untouched. Fixed: the splash starts when the beak touches the water (was 7 frames late); the soldier's hand no longer crosses a guard's face.
