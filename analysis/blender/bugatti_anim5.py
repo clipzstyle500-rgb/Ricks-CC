@@ -53,7 +53,7 @@ def sprite_png(kind, **pose):
     r = pose.get('rig')
     if r is None: return _old_png(kind, **pose)
     Pr = dict(r['P'], shadow=False, hold=pose.get('hold'))                     # the 2D phone only on the marker sprite
-    key = hashlib.md5(json.dumps([kind, r['ang'], Pr, r['expr'], E.get(r['expr'])], sort_keys=True, default=str).encode()).hexdigest()[:16]
+    key = hashlib.md5(json.dumps([kind, r['ang'], Pr, r['expr'], E.get(r['expr'])] + (['moustache over cheeks'] if (E.get(r['expr']) or {}).get('cheeks') else []) + ([RS.S[SPEC[kind]].get('must_col')] if kind == 'pg_g3' else []), sort_keys=True, default=str).encode()).hexdigest()[:16]
     path = os.path.join(CARDS, f'{kind}_{key}.png')
     if not os.path.exists(path):
         RR.draw_rig(RS.S[SPEC[kind]], r['ang'], Pr, r['expr'], (RW, RH)).crop((0, 0, RW, CROP)).save(path)

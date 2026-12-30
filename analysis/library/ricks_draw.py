@@ -551,6 +551,10 @@ def face(cv, sp, X, Y, D, view, expr):
         dr.line(zz, fill=K + (255,), width=max(2, ol // 3))
     if e.get('cheeks') and 'mouth' in P:       # cheeks full of air
         for s_ in (-1, 1): r_ = 0.125 * D; cx_ = mx + s_ * 0.20 * D; dr.ellipse([cx_ - r_, my - r_ * 0.95, cx_ + r_, my + r_ * 0.95], fill=(252, 246, 244, 255)); dr.arc([cx_ - r_, my - r_ * 0.95, cx_ + r_, my + r_ * 0.95], *((-75, 95) if s_ > 0 else (85, 255)), fill=K + (255,), width=int(ol * 0.7)); dr.ellipse([cx_ - r_ * .55, my - r_ * .35, cx_ + r_ * .55, my + r_ * .45], fill=(246, 206, 206, 255))
+        if sp.get('mustache') and sp.get('mustache') != 'giant':   # the moustache sits on top of the puffed cheeks, never half hidden
+            mc = sp.get('must_col', (60, 40, 30)); my_ = my - 0.105 * D
+            for s_ in (-1, 1): cxm = mx + s_ * 0.08 * D; dr.ellipse([cxm - 0.1 * D, my_ - 0.05 * D, cxm + 0.1 * D, my_ + 0.05 * D], fill=mc + (255,), outline=K + (255,), width=max(2, ol // 2))
+            dr.ellipse([mx - 0.06 * D, my_ - 0.04 * D, mx + 0.06 * D, my_ + 0.03 * D], fill=mc + (255,))
         dr.ellipse([mx - 0.028 * D, my - 0.02 * D, mx + 0.028 * D, my + 0.026 * D], fill=(60, 30, 36, 255))
     if e.get('tears') and 'eyes' in P:         # happy tears: a big drop under each eye
         for s_ in (-1, 1):

@@ -104,7 +104,7 @@ def cam_keys(rows, F0, F1):
     """rows = (frame, centre x, centre z, WIDTH of the picture at the person in metres, y of the person, camera x, camera z, roll). Zoom = change of WIDTH, half by moving, half by the lens."""
     a = np.array(rows, float); S_ = CubicSpline(a[:, 0], np.column_stack([a[:, 1], a[:, 2], np.log(a[:, 3]), a[:, 4:]]), bc_type='natural'); out = []
     for f in range(F0 - 9, F1 + 9):
-        cx, cz, lw, y, kx, kz, ro = [float(v) for v in S_(f)]; w = math.exp(lw); L = float(np.clip((1.75 / w) ** .55, .70, 1.75)); d = w * L / .723; cy = y - math.sqrt(max(.04, d * d - (kx - cx) ** 2)); out.append((f, (kx, cy, kz), (cx, y, cz), ro, d * .97, L))
+        cx, cz, lw, y, kx, kz, ro = [float(v) for v in S_(f)]; late = min(1., max(0., (f - 205) / 40)); late = late * late * (3 - 2 * late) if F0 == 0 else 0.; w = math.exp(lw) * (1 + .16 * late); cz += .05 * late; L = float(np.clip((1.75 / w) ** .55, .70, 1.75)); d = w * L / .723; cy = y - math.sqrt(max(.04, d * d - (kx - cx) ** 2)); out.append((f, (kx, cy, kz), (cx, y, cz), ro, d * .97, L))
     return out
 if TAKE == 'A':
     F0, F1 = 0, 251
@@ -163,7 +163,10 @@ AG = (('pg_g2', -2.75, 1.42, 14), ('pg_g4', -.64, 1.50, 8), ('pg_g1', .02, 1.42,
 def guardA(i, f, cam):
     k, x, y, ang = AG[i]; b = sin(f * .15 + i * 1.7); w = E_(f, 166 + 2 * i, 170 + 2 * i) * (1 - E_(f, 180, 190)); bt = E_(f, 204 + 4 * i, 210 + 4 * i); q_ = sin(f * 1.7 + i) * bt; hd = .04 + .012 * b + .012 * q_; Pr = base(k, hd, lean_side=-7 * w * (1 if ang < 180 else -1) + b + 1.2 * q_, head_dy=-.01 * b + .012 * q_); hu = (.30 + .06 * i) * max(0, sin(pi * seg(f, 168 + 2 * i, 184 + 2 * i)))
     if hu > .003: Pr['hat_up'] = round(hu, 3); Pr['hat_tilt'] = round(12 * sin(seg(f, 168, 188) * 6.28 + i) * (hu > .05), 1)
-    Pr['arms'] = {s: B5.mix(bt * (s < 0), [(s * .38, .30, .03), (s * .32, .64, .04)], [(s * .42, .20, .06), (s * .10, .30, .22)]) for s in S1}; e = 'g_cal' if f < 167 else 'w_sq' if f < 182 else 'g_cal' if f < 204 + 4 * i else ('g_bit', 'g_bit2')[int(((f + 9 * i) // 11) % 3 == 2)]; return k, V((x, y, .012)), ang, Pr, e, 0.
+    Pr['arms'] = {s: B5.mix(bt * (s < 0), [(s * .38, .30, .03), (s * .32, .64, .04)], [(s * .42, .20, .06), (s * .10, .30, .22)]) for s in S1}; e = 'g_cal' if f < 167 else 'w_sq' if f < 182 else 'g_cal' if f < 204 + 4 * i else ('g_bit', 'g_bit2')[int(((f + 9 * i) // 11) % 3 == 2)]; 
+    if i == 2 and f > 203:                      # the tall guard steps in, so the close shot shows his whole head and hat
+        xf = lambda q: x + .30 * E_(q, 205, 229); walk(Pr, k, hd, xf, f, .30); return k, V((xf(f), y + .40 * E_(f, 205, 229), .012)), ang, Pr, e, 0.
+    return k, V((x, y, .012)), ang, Pr, e, 0.
 BG = (('pg_soldier', -.98, .75, 26, 316), ('pg_g2', .95, .75, 334, 317), ('pg_g4', -.44, 1.88, 22, 299), ('pg_g1', .56, 1.88, 338, 300))
 def guardB(i, f, cam):
     """walks in from the side, heels together, salutes"""

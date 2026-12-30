@@ -95,3 +95,4 @@ Tuba, sword and bed: still to choose. People, hats, capes and medals: our own.
 - 2026-12-30: test video, shots 1-6 (11.1 s, 334 frames), made: `video/penguin_test_11s.mp4` + one file per shot. Sent, waiting for the user's OK. Next: shots 7-10.
 - Scene `analysis/blender/penguin_anim.py` (takes A, B), joined with sounds by `penguin_join.py`. Sounds in `analysis/rio_clips/sfx/penguin/`.
 - Checked: no jumps, no dark frames, -14.0 LUFS, voice untouched. Fixed: the splash starts when the beak touches the water (was 7 frames late); the soldier's hand no longer crosses a guard's face.
+- 2026-12-30, version 2 (user: "Camara slow", "Still mistake"): faster zoom, the Commander's hand and arm hold the medal all the way, whole hats in scene 1, no cobweb. Self-check also fixed the end of shot 4: the tall guard steps in so his whole head stays in the close shot, moustaches stay on top of puffed cheeks. Waiting for the user's OK. Next: shots 7-10.
