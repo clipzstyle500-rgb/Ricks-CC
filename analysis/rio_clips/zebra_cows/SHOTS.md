@@ -87,8 +87,10 @@ A+B and I+J are filmed as one path each, so there are only 8 joins in the whole 
 | Milk can (repainted, no letters) | Milk churn | Teemu_D | 19cc737aa275493885465828473a8e25 |
 | Giant fan | Vintage Fan | donnichols | 75aef1cc5aca4330bc7eaa26754b87fd |
 | Chickens (own movements) | Chicken Character | JordanBrayne | 000d148dfb07452eb890dccd2b2552aa |
+| Frogs (own movements) | Frog | Micow.Chiang | ebc42901b4d44ef284da6df23c401312 |
+| Bathtub | Classic Bathtub | renderartestudio | 7427e2c0c32c44b89deb058f6583742a |
 
-Still to pick: frog, dog, bathtub. No windmill in the look picture (its sails looked strange behind the truck): shot 23 needs a better one.
+Still to pick: dog. No windmill in the look picture (its sails looked strange behind the truck): shot 23 needs a better one.
 
 ## Order of work
 1. One still picture of the farm with the farmer, lady, cows and zebra truck, for the user's OK.
