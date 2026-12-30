@@ -117,3 +117,4 @@ The striped windmill is only in shots 21-24.
 - Changed from the plan: two villagers pull the striped cow (four were too crowded).
 - Fixed in my own check after the first full render: the farmer was half cut at the left edge when his sponge broke; the boy's hat and the baker's shoe touched the edges in the rope shot.
 - Also fixed: the zoo driver popped in at frame 1851 (now he runs in from the right with his carrot); the lady's head flipped sides in one frame at 1434 (now a smooth turn).
+- Checks on the finished file: 1926 frames, 64.2 s, 1080x1920, 48.7 MB, no jumps, no dark frames; -14.0 LUFS, peak -0.9 dB, sound in every second. Style check: 10 PASS, 3 FAIL (contrast 23.7 with limit 23, clipped 3.47 with limit 3, pull out 42 % with limit 34).
