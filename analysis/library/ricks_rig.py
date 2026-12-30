@@ -151,6 +151,7 @@ def draw_rig(sp, ang=0.0, P=None, expr='deadpan', size=(600, 1000), vol=True):
     base = np.array(up.im.crop(hb), np.float32); base[..., :3] = base[..., :3] * (1 - t[..., None]) + lil * t[..., None]; up.im.paste(Image.fromarray(base.astype(np.uint8), 'RGBA'), hb)
     if vol: RD.volume(up, hm, X, Y, D * 0.52, D * 0.5, core=0.1, hi=0.0, rim=0.45, keep_light=True)
     up.edge(hm)
+    if sp.get('brow_under'): RD.face(up, dict(spr, _parts=('brows',)), X, Y, D, 'front', expr); spr = dict(spr, _parts=('eyes', 'mouth'))     # the curls lie over the eyebrow
     RD.hair(up, spr, X, Y, D, hv)
     RD.face(up, spr, X, Y, D, 'front', expr)
     RD.hat(up, dict(sp, hat_tilt=sp.get('hat_tilt', 0) + P.get('hat_tilt', 0)), X, Y, D, hv)
