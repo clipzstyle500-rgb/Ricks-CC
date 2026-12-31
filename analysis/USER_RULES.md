@@ -344,3 +344,4 @@ Read `library/animation/DIRECTION_actions.md` as the example. Write a DIRECTION 
 
 - NEVER move far from the story when the user sends a video and says "recreate, little change": keep the SAME story and order, change only words, people, room and a few small ideas (user: "Not exact copy but same story small improvement or change little", 2026-12-31).
 - KEEP ice road policeman voice 3 "country boy" (user: "3", 2026-12-31): `rio_clips/voice/check/ice_police3_country_boy.mp3`.
+- KEEP ice road full voice (user: "Ok", 2026-12-31): `rio_clips/voice/ice_road_dialogue.mp3`.
