@@ -132,7 +132,7 @@ def hero(f):
     for i, L in enumerate(G['mdl']):
         on = f >= c0 + 5 or (i in (1, 2, 3) and f >= LAND[i])
         for o in L: o.hide_render = not on
-    for L, t0, dz, gr in ((G['cape'], c0, 300, .55), (G['bhat'], h0, 240, .0)):
+    for L, t0, dz, gr in ((G['cape'], c0, 390, .55), (G['bhat'], h0, 330, .0)):
         u = seg(f, t0 - 11, t0); s = 1 + gr * (1 - u ** 3); z_ = dz * (1 - u ** 1.35) - 3 * bump(f, t0 + 2, 3) * (gr == 0)
         for o in L: o.hide_render = f < t0 - 11; o.location = (0, 0, z_); o.scale = (s, s, 1)
     G['th'].scale = (1.12,) * 3
