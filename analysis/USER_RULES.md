@@ -341,3 +341,5 @@ Read `library/animation/DIRECTION_actions.md` as the example. Write a DIRECTION 
 
 - NEVER let a person's raised arm cross or hide behind the face of the person beside him; raise only the arm on the free side (found in own check, penguin shots 26-28).
 - KEEP penguin shots 26-28 (user: "Good", 2026-12-31): `rio_clips/penguin_general/video/penguin_test_53s.mp4`. Camera along the row of round cheeks, penguin rises from his bow, close view of the crying Commander alone with the waterfall behind him, "Promoted!" with one fist up and a hand on his heart, soldiers lift their hats, camera falls back.
+
+- NEVER move far from the story when the user sends a video and says "recreate, little change": keep the SAME story and order, change only words, people, room and a few small ideas (user: "Not exact copy but same story small improvement or change little", 2026-12-31).
