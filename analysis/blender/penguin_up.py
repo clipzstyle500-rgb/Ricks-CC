@@ -65,7 +65,7 @@ def build_d():
 
 
 # ------------------------------------------------------------------ camera
-ROWS = [(562, -1.52, 1.34, 1.72, SY, -1.02, 1.20, .6), (586, -1.58, 1.26, 1.42, SY, -1.14, 1.10, .3), (610, -1.56, 1.22, 1.48, SY, -1.20, 1.04, .0), (636, -1.08, 1.14, 1.90, SY, -.86, 1.02, -.3), (657, -.50, 1.24, 1.96, SY, -.36, 1.08, -.4), (675, .02, 1.46, 1.88, SY, .02, 1.26, -.2), (691, .52, 1.68, 1.86, SY, .40, 1.46, .1), (708, 1.40, 1.80, 2.14, SY, .92, 1.60, .4), (724, 1.78, 1.88, 2.26, SY, 1.38, 1.74, .3), (740, 1.70, 1.90, 2.42, SY, 1.54, 1.86, .1), (754, 1.66, 1.88, 2.72, SY, 1.50, 2.10, -.1), (770, 1.52, 1.76, 3.44, SY, 1.24, 2.45, -.3), (786, 1.66, 1.84, 2.76, SY, 1.22, 2.05, -.2), (800, 1.66, 1.92, 2.36, SY, 1.34, 1.84, .1), (818, 1.62, 1.90, 2.56, SY, 1.42, 1.82, .3), (842, 1.58, 1.88, 2.98, SY, 1.48, 1.84, .3)]
+ROWS = [(562, -1.52, 1.34, 1.72, SY, -1.02, 1.20, .6), (586, -1.58, 1.26, 1.42, SY, -1.14, 1.10, .3), (610, -1.56, 1.22, 1.48, SY, -1.20, 1.04, .0), (636, -1.08, 1.14, 1.90, SY, -.86, 1.02, -.3), (657, -.50, 1.24, 1.96, SY, -.36, 1.08, -.4), (675, .02, 1.46, 1.88, SY, .02, 1.26, -.2), (691, .52, 1.68, 1.86, SY, .40, 1.46, .1), (708, 1.40, 1.80, 2.14, SY, .92, 1.60, .4), (724, 1.78, 1.88, 2.26, SY, 1.38, 1.74, .3), (740, 1.70, 1.90, 2.42, SY, 1.54, 1.86, .1), (754, 1.66, 1.88, 2.72, SY, 1.50, 2.10, -.1), (770, 1.50, 1.76, 3.36, SY, 1.24, 2.40, -.3), (786, 1.60, 1.84, 2.92, SY, 1.24, 2.08, -.2), (800, 1.60, 1.92, 2.66, SY, 1.34, 1.88, .1), (818, 1.54, 1.92, 2.92, SY, 1.42, 1.84, .3), (842, 1.52, 1.90, 3.36, SY, 1.48, 1.86, .3)]
 PT = path(cam_keys(ROWS, F0, F1))
 
 
@@ -85,7 +85,7 @@ def officer(f, cam):
     e = 'd_fit' if f < 592 else blink(f, 592, 'd_fit', 'd_tea') if f < 612 else blink(f, 612, 'd_tea', 'd_tea2') if f < 626 else blink(f, 626, 'd_tea2', 'd_up'); return k, P_, 40, Pr, e, 0.
 def oldie(f, cam):
     """our soldier goes along behind the stair; on every medal he is older"""
-    i = 0 if f < LAND[1] + 3 else 1 if f < LAND[2] + 3 else 2; k = (KY, KM, KS)[i]; b = sin(f * .16 + 2); xf = lambda q: -1.02 - .26 * E_(q, 622, 638) + .44 * E_(q, 648, 664) + .48 * E_(q, 668, 684) + .34 * E_(q, 688, 704); x = xf(f); j = max(bump(f, t + 3, 6) for t in LAND[1:]); hd = .05 + .012 * b - .05 * j + .05 * E_(f, 694, 706); Pr = base(k, hd, lean_side=1.2 * b + 4 * E_(f, 640, 660) - 3 * j, head_dy=-.02 * j + .06 * E_(f, 694, 706)); walk(Pr, k, hd, xf, f, .40)
+    i = 0 if f < LAND[1] + 3 else 1 if f < LAND[2] + 3 else 2; k = (KY, KM, KS)[i]; b = sin(f * .16 + 2); xf = lambda q: -1.02 - .26 * E_(q, 622, 638) + .44 * E_(q, 648, 664) + .48 * E_(q, 668, 684) + .58 * E_(q, 688, 708); x = xf(f); j = max(bump(f, t + 3, 6) for t in LAND[1:]); hd = .05 + .012 * b - .05 * j + .05 * E_(f, 694, 706); Pr = base(k, hd, lean_side=1.2 * b + 4 * E_(f, 640, 660) - 3 * j, head_dy=-.02 * j + .06 * E_(f, 694, 706)); walk(Pr, k, hd, xf, f, .40)
     if j > .02: Pr['hat_up'] = round(.30 * j, 3); Pr['hat_tilt'] = round(10 * j, 1)
     u = E_(f, 755, 763) * (1 - E_(f, 784, 790)); hh = E_(f, 787, 792); a0 = {s: [(s * .36, .32, .03), (s * .28, .64, .04)] for s in S1}; a1 = {1: [(.42, .20, .10), (.34, -.02, .26)], -1: a0[-1]}; p_ = E_(f, 650, 658) * (1 - E_(f, 690, 700)); Pr['arms'] = {s: B5.mix(hh, B5.mix(p_, a0[s], a1[s]), [(s * .52, -.16, .06), (s * .40, -.66, .14)]) for s in S1}; Pr['over'] = (1, -1) if hh > .5 else ()
     e = 'y1' if i == 0 and f < 650 else blink(f, 650, 'y1', 'y2') if i == 0 else 'y2' if f < 668 else 'y3' if f < 696 else blink(f, 696, 'y3', 'y4') if f < 788 else 'c_sq'; return k, V((x, -.02, .012)), 30, Pr, e, 0.
@@ -122,7 +122,7 @@ def place(f):
         else: sq -= .09 * bump(f, t - HOP, 6); break
     return x, z, hp, sq
 def hero(f):
-    p = G['h']; b = sin(f * .2); x, z, hp, sq = place(f); shk = E_(f, 597, 601) * (1 - E_(f, 618, 626)); hatd = bump(f, 584, 6); tr = E_(f, 626, 634); up = E_(f, 696, 706); gen = E_(f, 762, 770); rz = -30 * (1 - tr) + 52 * tr - 22 * up - 14 * gen; look = -34 * E_(f, 645, 652) * (1 - up); md = max(bump(f, t + 5, 7) for t in LAND[1:]); wd = E_(f, 786, 791) * (1 - E_(f, 812, 822)); tap = bump(f, 716, 5) + bump(f, 734, 5); yaw = look + 10 * sin(f * .06) * (1 - up) * (1 - shk) + 14 * bump(f, 780, 14); nod = 3 * b + 9 * hatd + 14 * md * (hp < .1) - 8 * up - 6 * gen + 3 * tap
+    p = G['h']; b = sin(f * .2); x, z, hp, sq = place(f); shk = E_(f, 597, 601) * (1 - E_(f, 618, 626)); hatd = bump(f, 584, 6); tr = E_(f, 619, 636); up = E_(f, 696, 706); gen = E_(f, 762, 770); rz = -30 * (1 - tr) + 52 * tr - 22 * up - 14 * gen; look = -34 * E_(f, 645, 652) * (1 - up); md = max(bump(f, t + 5, 7) for t in LAND[1:]); wd = E_(f, 786, 791) * (1 - E_(f, 812, 822)); tap = bump(f, 716, 5) + bump(f, 734, 5); yaw = look + 10 * sin(f * .06) * (1 - up) * (1 - shk) + 14 * bump(f, 780, 14); nod = 3 * b + 9 * hatd + 14 * md * (hp < .1) - 8 * up - 6 * gen + 3 * tap
     A = dict(FL(8 + 3 * b + 58 * hp), Chest=(-3 * up - 4 * gen + 1.5 * b, 0, 0), N1=(nod * .25, 0, yaw * .2), N2=(nod * .25, 0, yaw * .25), N3=(nod * .25, 0, yaw * .25), Head=(nod * .25, 2 * sin(f * .07), yaw * .3))
     if shk > 0: w = 15 * sin((f - 597) * .62); A['RArm'] = (0, lerp(8, 58 + w, shk), 0); A['REl'] = (0, .3 * w * shk, 0)
     if wd > 0: A['Chest'] = (-3 - 5 * wd, 0, 2 * sin(f * .8) * wd)
@@ -132,9 +132,9 @@ def hero(f):
     for i, L in enumerate(G['mdl']):
         on = f >= c0 + 5 or (i in (1, 2, 3) and f >= LAND[i])
         for o in L: o.hide_render = not on
-    for L, t0, dz, gr in ((G['cape'], c0, 170, .55), (G['bhat'], h0, 240, .0)):
-        u = seg(f, t0 - 9, t0); s = 1 + gr * (1 - u ** 3); z_ = dz * (1 - u ** 1.35) - 3 * bump(f, t0 + 2, 3) * (gr == 0)
-        for o in L: o.hide_render = f < t0 - 9; o.location = (0, 0, z_); o.scale = (s, s, 1)
+    for L, t0, dz, gr in ((G['cape'], c0, 300, .55), (G['bhat'], h0, 240, .0)):
+        u = seg(f, t0 - 11, t0); s = 1 + gr * (1 - u ** 3); z_ = dz * (1 - u ** 1.35) - 3 * bump(f, t0 + 2, 3) * (gr == 0)
+        for o in L: o.hide_render = f < t0 - 11; o.location = (0, 0, z_); o.scale = (s, s, 1)
     G['th'].scale = (1.12,) * 3
     if f < 582: G['th'].location = hat_at(f); G['th'].rotation_mode = 'XYZ'; G['th'].rotation_euler = (0, .18 * (1 - E_(f, 566, 582)), D2R(-30))
     elif f < h0: G['th'].matrix_world = PK.lbone(p, 'Head', V(G['hh'])) @ Matrix.Rotation(D2R(-6), 4, 'X') @ Matrix.Rotation(D2R(5), 4, 'Y') @ Matrix.Scale(1.12 / p['k'], 4) @ Matrix.Translation((0, 0, .02 * hp))
