@@ -53,6 +53,7 @@ PT = path(cam_keys(ROWS, F0, F1))
 
 
 # ------------------------------------------------------------------ people
+E['bk'] = dict(E['happy'], eyes='wide', mouth='smile', brow=.03, pupil=(.8, .4)); E['bk2'] = dict(E['deadpan'], eyes='half', mouth='smile', brow=.03, pupil=(.8, .4))
 E['p_st'] = dict(E['deadpan'], eyes='wide', mouth='line', brow=.04, tilt=-.4); E['p_gu'] = dict(E['shocked'], mouth='wavy', brow=.08, tilt=-1.0, sweat=True, pupil=(.5, .9)); E['p_ok'] = dict(E['happy'], eyes='closed', mouth='o', brow=.06, tilt=-.6)
 E['h_st'] = dict(E['deadpan'], eyes='wide', mouth='line', brow=.02, pupil=(.4, .3)); E['h_l'] = dict(E['deadpan'], eyes='wide', mouth='smirk', brow=.05, tilt=.3, pupil=(-.95, .0)); E['h_r'] = dict(E['h_l'], pupil=(.95, .0)); E['h_dn'] = dict(E['h_l'], brow=.02, pupil=(.2, .95)); E['h_wq'] = dict(E['smug'], eyes='half', mouth='smirk', brow=-.01, tilt=.6, pupil=(.2, .9)); E['h_sl'] = dict(E['smug'], eyes='half', mouth='grin', brow=-.01, tilt=.9, pupil=(.6, .0)); E['h_up'] = dict(E['smug'], eyes='wide', mouth='smile', brow=.05, pupil=(.5, -.9)); E['h_la'] = dict(E['happy'], eyes='closed', mouth='laugh', brow=.04); E['h_la2'] = dict(E['happy'], eyes='closed', mouth='grin_open', brow=.03)
 E['x_scr'] = dict(E['shocked'], mouth='shout', brow=.10, tilt=-1.2); E['x_sq'] = dict(E['shocked'], eyes='pain', mouth='shout', brow=.05, tilt=-.6); E['x_run'] = dict(E['shocked'], mouth='laugh', brow=.09, tilt=-1.0); E['x_o'] = dict(E['shocked'], mouth='o', brow=.09, tilt=-.8, pupil=(.3, .8)); E['k_y'] = dict(E['happy'], mouth='laugh', brow=.06); E['k_w'] = dict(E['happy'], eyes='wide', mouth='grin_open', brow=.06, pupil=(-.7, .2))
@@ -63,11 +64,13 @@ def stepy(Pr, k, hd, yf, f, amp=1., step=.34):
     lk = RS.S[k].get('legs_k', 1); ph = 2 * pi * float(yf(f)) / step; L = Pr['legs']; Pr['legs'] = {s: B5.mix(mv, L[s], [(s * .13, .44, .16 * max(0, cos(ph + (s > 0) * pi))), (s * .15, 1 - hd / lk - .16 * amp * max(0, cos(ph + (s > 0) * pi)), .06)]) for s in S1}; return mv * sin(ph)
 LN = (('pg_g7', -1.16, 1.72, 40), ('pg_g1', -1.32, .94, 38), ('pg_g3', -1.28, .36, 36), ('pg_g2', -1.12, -.22, 34))
 def guardF(i, f, cam):
-    k, x, y, ang = LN[i]; x = lerp(x, -1.06, E_(f, 1088, 1106)); tp = next((q for q in range(960, 1080) if YP(q) < y - .02), 1080); b = sin(f * .16 + 1.7 * i); nr = E_(f, tp - 12, tp - 5) * (1 - E_(f, tp + 14, tp + 22)); ou = E_(f, tp + 16, tp + 21) * (1 - E_(f, tp + 32, tp + 40)); q_ = sin(f * 1.9 + i) * nr; hd = .05 + .012 * b + .015 * abs(q_) + .04 * ou; Pr = base(k, hd, lean_side=-6 * nr + 4 * ou + .8 * b + .8 * q_, head_dy=-.03 * nr + .03 * ou - .01 * b)
-    Pr['legs'] = {s: [(s * .10 + .035 * q_, .47 - .5 * hd, .07), Pr['legs'][s][1]] for s in S1}; Pr['arms'] = {s: B5.mix(ou, [(s * .36, .30, .03), (s * .26, .64, .04)], [(s * .40, .22, .06), (s * .12, .34, .20)]) if s > 0 else [(s * .36, .30, .03), (s * .26, .64, .04)] for s in S1}; e = 'p_st' if nr < .35 and ou < .3 else 'p_gu' if ou < .5 else 'p_ok'; return k, V((x, y, .012)), ang, Pr, e, 0.
+    k, x, y, ang = LN[i]; c_ = cam; x = lerp(x, c_.x + (SP_.x - .03 - c_.x) * (y - c_.y) / (SP_.y - c_.y), E_(f, 1076, 1092)); tp = next((q for q in range(960, 1080) if YP(q) < y - .02), 1080); b = sin(f * .16 + 1.7 * i); nr = E_(f, tp - 12, tp - 5) * (1 - E_(f, tp + 14, tp + 22)); ou = E_(f, tp + 16, tp + 21) * (1 - E_(f, tp + 32, tp + 40)); q_ = sin(f * 1.9 + i) * nr; hd = .05 + .012 * b + .015 * abs(q_) + .04 * ou; Pr = base(k, hd, lean_side=-6 * nr + 4 * ou + .8 * b + .8 * q_, head_dy=-.03 * nr + .03 * ou - .01 * b)
+    Pr['legs'] = {s: [(s * .10 + .035 * q_, .47 - .5 * hd, .07), Pr['legs'][s][1]] for s in S1}; Pr['arms'] = {s: B5.mix(ou, [(s * .36, .30, .03), (s * .26, .64, .04)], [(s * .40, .22, .06), (s * .12, .34, .20)]) if s > 0 else [(s * .36, .30, .03), (s * .26, .64, .04)] for s in S1}; tk = 1 - .75 * E_(f, 1076, 1090); Pr['arms'] = {s: [(q[0] * tk,) + tuple(q[1:]) for q in v] for s, v in Pr['arms'].items()}; e = 'p_st' if nr < .35 and ou < .3 else 'p_gu' if ou < .5 else 'p_ok'; return k, V((x, y, .012)), ang, Pr, e, 0.
 def band(i, f, cam):
     """0 = drummer, 1 = tuba man; both at the back by the pool"""
-    k, x, y, ang = (('pg_g6', -.62, 2.05, 20), ('pg_g5', 1.52, 2.30, 340))[i]; b = sin(f * .2 + i); hd = .05 + .014 * abs(b); Pr = base(k, hd, lean_side=1.4 * b); P_ = V((x, y, .012)); D = HT[k] / 2.69
+    k, x, y, ang = (('pg_g6', -.62, 2.05, 20), ('pg_g5', 1.52, 2.30, 340))[i]; xf = lambda q: x + 2.35 * float(np.clip((q - 1046) / 56, 0, 1)) ** 1.35; b = sin(f * .2 + i); hd = .05 + .014 * abs(b); Pr = base(k, hd, lean_side=1.4 * b)
+    if i == 0 and f > 1044: w = stepy(Pr, k, hd, xf, f); Pr['hip_dy'] = Pr.get('hip_dy', 0) + .03 * abs(w); Pr['lean_side'] += 2 * w; x = xf(f)
+    P_ = V((x, y, .012)); D = HT[k] / 2.69
     if i == 0: G['dm'].location = off_card(P_, D, cam, 0, .84, .24) + V((0, 0, 0)); 
     if i == 0:
         A = {}
