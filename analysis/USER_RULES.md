@@ -345,3 +345,6 @@ Read `library/animation/DIRECTION_actions.md` as the example. Write a DIRECTION 
 - NEVER move far from the story when the user sends a video and says "recreate, little change": keep the SAME story and order, change only words, people, room and a few small ideas (user: "Not exact copy but same story small improvement or change little", 2026-12-31).
 - KEEP ice road policeman voice 3 "country boy" (user: "3", 2026-12-31): `rio_clips/voice/check/ice_police3_country_boy.mp3`.
 - KEEP ice road full voice (user: "Ok", 2026-12-31): `rio_clips/voice/ice_road_dialogue.mp3`.
+- RULE (user, 2026-12-31): the audience is the UK. Use British words (lorry, miles an hour, "put your foot down"), British humour, things people in the UK know.
+- RULE (user, 2026-12-31): the hook must GRAB. The previous video had a weak hook and very low retention. Every script: first sentence is a rule or fact that sounds impossible, with danger and action in frame 1; no calm list of facts in the first 20 s; one open question until the payoff; stop on the payoff.
+- NEVER say Canadian ice road drivers leave the seat belt off: official advice there is to wear it. (Estonia's ice road does ban belts.)

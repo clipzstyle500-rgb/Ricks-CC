@@ -1,4 +1,5 @@
 # The Truck That Must Not Go Fast: script (picked by the user: "1", 2026-12-31, from five_scripts)
+> REPLACED: see SCRIPT_v2_UK.md (UK hook, seat belt fact was wrong for Canada).
 Changed after the fact check: window (not door) open; the policeman says both spoken lines; radar check, not "police" by law.
 
 If you press this pedal, the road under you breaks. And under the road, there is a lake.
