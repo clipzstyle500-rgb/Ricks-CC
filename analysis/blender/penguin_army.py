@@ -27,14 +27,15 @@ def cheer(f, d=0): return E_(f, CHEER + d, CHEER + d + 9)
 
 
 def armyman(i, f, cam):
-    k, x, y, ang = RW[i]; x -= (.45 * (f > 1545), .09 * (f > 1545), -.06 * E_(f, 1535, 1572))[i]; d = 2 * i; b = sin(f * .16 + 1.7 * i); p = puff(f - i) * (1 - cheer(f, d)); c = cheer(f, d); jm = abs(sin((f - CHEER - d) * .30)) * c; q = sin(f * 1.5 + i) * E_(f, 1520, 1560) * (1 - c); hd = .05 + .012 * b * (1 - p) - .03 * p - .07 * jm + .03 * bump(f, CHEER + d, 6)
+    k, x, y, ang = RW[i]; x -= (.45 * (f > 1545), .09 * (f > 1545), 0)[i]; xf = lambda q: x + (i == 2) * (.06 * E_(q, 1535, 1572) - .70 * E_(q, 1510, 1527) * (1 - E_(q, 1571, 1587))); d = 2 * i; b = sin(f * .16 + 1.7 * i); p = puff(f - i) * (1 - cheer(f, d)); c = cheer(f, d); jm = abs(sin((f - CHEER - d) * .30)) * c; q = sin(f * 1.5 + i) * E_(f, 1520, 1560) * (1 - c); hd = .05 + .012 * b * (1 - p) - .03 * p - .07 * jm + .03 * bump(f, CHEER + d, 6)
     Pr = base(k, hd, lean_side=1.0 * b * (1 - .6 * p) + .6 * q + 2.5 * c * sin(f * .30 + i), head_dy=-.035 * p - .01 * b); a0 = {s: [(s * .36, .30, .03), (s * .28, .62, .05)] for s in S1}
     hu = round(c * (.05 + .07 * abs(sin((f - CHEER) * .16 + i))), 2)
     if i == 0: G['tb'].location = off_card(V((x, y, .012)), HT[k] / 2.69, cam, .02, .44 + .01 * b, .22); G['tb'].rotation_euler = (0, .04 * b, 0); G['tb'].scale = (.86,) * 3; Pr['arms'] = {s: [(s * .44, .26, .08), (s * .22, .52, .26)] for s in S1}
     else: Pr['arms'] = {s: B5.mix(c * (i < 2), a0[s], [(s * .24, -.14, .06), (s * .20, -.80 - hu, .16)]) for s in S1}
     if c > .5: Pr['over'] = (1, -1) if i == 1 else ()
     if c > .05: Pr['hat_up'] = hu; Pr['hat_tilt'] = round(4 * sin(f * .22 + 2 * i) * c, 1)
-    e = 'a_cal' if f < INH + i else 'a_in' if f < FULL - 2 + i else ('a_puf' if f < 1500 else 'a_pu2') if f < CHEER + d else ('a_yay', 'a_ya2')[((f + 9 * i) // 12) % 2]; return k, V((x, y, .012)), ang, Pr, e, 0.
+    e = 'a_cal' if f < INH + i else 'a_in' if f < FULL - 2 + i else ('a_puf' if f < 1500 else 'a_pu2') if f < CHEER + d else ('a_yay', 'a_ya2')[((f + 9 * i) // 12) % 2]; walk(Pr, k, hd, xf, f)
+    return k, V((xf(f), y, .012)), ang, Pr, e, 0.
 def soldierH(f, cam):
     k = KG; D = HT[k] / 2.69; b = sin(f * .16); sh_ = sin(f * 1.7) * (1 - E_(f, 1496, 1510)); c = cheer(f, 4); hd = .05 + .012 * b; Pr = base(k, hd, lean_side=1.0 * b + .5 * sh_ + 2 * c, head_dy=-.02 * E_(f, INH, FULL) - .01 * b); Pr['arms'] = {s: [(s * .36, .30 + .01 * b, .03), (s * .28, .62 + .01 * b, .05)] for s in S1}
     n = V((cam.x - SO.x, cam.y - SO.y, 0)).normalized(); ln = D2R(Pr['lean_side']); G['pk'].location = off_card(SO, D, cam, .125 + .27 * sin(ln), PY - hd + .05, .06); G['pk'].rotation_euler = (0, 0, math.atan2(n.x, -n.y)); return k, SO, 22, Pr, 'a_so' if f < 1512 else blink(f, 1512, 'a_so', 'a_sr'), 0.
