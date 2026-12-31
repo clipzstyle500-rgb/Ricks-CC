@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Ice road video (UK), shot 11 (take O): cut through the frozen sea. The happy driver on top with his tea, the big wave under the ice pushes the road up, the fat seal surfs on it.
 python ice_under.py --take O --frames 0 [--scale] [--samples] [--new]   -> $GTFR/O0000.png
-Models (Sketchfab, CC Attribution): car as in ice_hook.py; "Seal/Baikal" by fedalina; "Cup and Saucer" by stealth86; "Snowy Pine Tree" by keatura. Ice, water, wave, weed, fish: own."""
+Models (Sketchfab, CC Attribution): car as in ice_hook.py; "Spotted Harbor Seal" by c4rn4g3; "School of Herring" by radiator; "Cup and Saucer" by stealth86; "Snowy Pine Tree" by keatura. Ice, water, wave: own."""
 import sys
 if '--take' not in sys.argv: sys.argv += ['--take', 'O']
 import ice_hook as IH
@@ -95,5 +95,5 @@ def carW(f): return Matrix.Translation((ICX + .05, -.62, hump(ICX) - .035 + .008
 def apply_o(sc, f):
     cam = set_cam(PT, f); M4 = carW(f); G['car'].matrix_world = M4 @ Matrix.Translation((0, -1.25, 0)); b = sin(f * .3); P_ = M4 @ V((-.36, .16, .30)); Pr = base(KD, .04 + .01 * b, lean_side=-2 + b); Pr['arms'] = {-1: rch(KD, Pr, 18, -1, -.30, .95, .12, .10), 1: rch(KD, Pr, 18, 1, .80, 1.78, .10, .08)}; Pr['hat_up'] = 0; Pr['hat_tilt'] = 0
     people([(KD, P_, 18, Pr, 'u_happy', 0.)], cam); h = off_card(P_, HT[KD] / 2.69, cam, .87, 1.78, .13); g = G['cup']; g.location = h + V((.03, 0, -.02)); g.scale = (1.9,) * 3; g.rotation_euler = (0, 0, D2R(180))
-    s = G['seal']; s.location = (SEAL[0], SEAL[1], s['z'] + .06 * SEAL[2]); s.scale = (SEAL[2],) * 3; s.rotation_euler = (D2R(8), -s['a'] * .62 + D2R(2), D2R(-6))
+    s = G['seal']; s.location = (SEAL[0], SEAL[1], s['z'] + .13 * SEAL[2]); s.scale = (SEAL[2],) * 3; s.rotation_euler = (D2R(8), -s['a'] * .15 + D2R(1), D2R(-6))
 if __name__ == '__main__': run('O', 'io_set', build_o, apply_o, PT, F0, F1)
