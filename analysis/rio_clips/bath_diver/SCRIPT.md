@@ -40,3 +40,8 @@ He looks at the seagull. He looks at the quiet little tank.
 And he goes back in, and locks the door.
 
 Facts: 28 days at most (DMAC); pressure goes down about 15 to 30 m a day (https://en.wikipedia.org/wiki/Decompression_practice), so five days fits work at about 75 to 150 m; food through a supply lock; helium voice. Invented: the bag, the seagull, the ending.
+
+# Version 3: The Door You Must Not Open (working name) - text in `script_v3.txt`
+The user pasted the transcript of the video, so the real story and order are known now. Same order: door > paid to live in a tank > no going out > easy first day > ball goes down > dark > sea floor, tank is on a ship > oil pipe > gas in the blood > squeezed again in the tank > door = bottle cap > loop. Own words (no 5 words in a row shared), own people, own room.
+Small improvements: a cook with a pizza wants to open the door (danger from the first second, funny voice, loop), lost socks, a big fish watches the work. The lid is in the ceiling (real tanks can have it on top).
+Status: waiting for the user's ok. Versions 1 and 2 are not used.
