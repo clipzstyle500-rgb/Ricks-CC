@@ -34,7 +34,7 @@ def soldierG(f, cam):
     Pr = base(k, hd, lean_side=-3 * nr * (1 - up) + 1.0 * b + .5 * sh_ - 2 * pk_ * (1 - lt) + 4 * (p1 + p2) - 3 * lt, head_dy=-.02 * nr + .03 * up - .01 * b); ang = ANG
     ln = D2R(Pr['lean_side']); sh = {s: off_card(SP_, D, cam, s * .29 + .75 * sin(ln), 1.80 - hd, .05) for s in S1}; oc = lambda tx, ty, fr: off_card(SP_, D, cam, tx + (ty - 1.0) * sin(ln), ty - hd + .05, fr); n = V((cam.x - SP_.x, cam.y - SP_.y, 0)).normalized(); fa = math.atan2(n.x, -n.y); G['fa'] = fa
     pk = G['pk']; pk.location = oc(.125, PY, .080); pk.rotation_euler = (0, 0, fa); G['fp'] = oc(.125, PY + .02 + .07 * E_(f, GRAB + 1, GRAB + 6) + .12 * E_(f, GRAB + 7, GRAB + 12), .045); G['nn'] = n
-    gd_ = E_(f, 1346, 1354) * (1 - E_(f, 1376, 1386)); hL = oc(-.36 + .02 * b, 1.06 + .01 * b, .09).lerp(oc(-.52, 1.50, .10), lt); hR = oc(.44 + .01 * sh_, 1.06 + .01 * b, .08).lerp(oc(.62, 1.62, .06), max(E_(f, GO + 18, GRAB - 4), lt))
+    gd_ = E_(f, 1346, 1354) * (1 - E_(f, 1376, 1386)); hL = oc(-.36 + .02 * b, 1.06 + .01 * b, .09).lerp(oc(-.52, 1.50, .10), lt); hR = oc(.44 + .01 * sh_, 1.06 + .01 * b, .08).lerp(oc(.86, 2.28 + .02 * sh_, .06), max(E_(f, GO + 16, GRAB - 6), lt))
     for i, s in enumerate(S1):
         h, q0 = V(hL if s < 0 else hR), sh[s]; G['hb2'][i].location = h; el = (h + q0) / 2 + V((s * .15, -.03, -.07)); [setattr(q_, 'co', (*((1 - u) ** 2 * h + 2 * u * (1 - u) * el + u * u * q0), 1)) for q_, u in ((q_, i_ / 20) for i_, q_ in enumerate(G['arms'][i].data.splines[0].points))]
     Pr['arms'] = {s: [(s * -.08, .20, -.30), (s * -.16, .30, -.34)] for s in S1}
