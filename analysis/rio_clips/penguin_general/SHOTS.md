@@ -106,3 +106,11 @@ Tuba, sword and bed: still to choose. People, hats, capes and medals: our own.
 - 27: slow push to the Commander: lip shakes, tears run to his moustache (1516-1548), sniff in the gap at 51.8 s.
 - 28: "Promoted!" (1565-1587): fist up, other hand on his heart; the row lets the breath out and lifts hats (1572); camera falls back.
 - Learned: angle over 180 mirrors the arms (s = -1 is then on the viewer's right). A hand raised behind a neighbour looks lost: raise only the free outside arm.
+
+### Take I, shots 29-31 (`analysis/blender/penguin_medal.py`, frames 1602-1806), 2026-12-31
+- 29: Commander pins the medal (1640, plain back to us), first smile with happy tears.
+- 30: he gives the bucket of fish (1669, clank), the smile freezes; the penguin walks in, the soldier carries the bucket behind him, the row salutes the penguin.
+- 31: the penguin takes a fish and leaves; the soldier turns the medal (1757-1768): a gold FISH. He holds it to the lens = same picture as frame 0 (loop).
+- Self-check fixes: camera zoom 0.4 -> about 0.6 %/frame plus a half circle, hat away from the edge, Commander steps aside so the penguin does not hide his face.
+- Learned: before deleting old frame folders look for links into them (pen_full8 links to pen_full3-7).
+- Full video: `video/penguin_general_full.mp4`. Waiting for the user's OK, then title and description.
