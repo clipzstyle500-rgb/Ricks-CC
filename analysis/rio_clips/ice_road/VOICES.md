@@ -12,3 +12,4 @@ Checked: every script word heard, -16.4 LUFS, peak -1.5 dB. Approved by the user
 - Narrator take 1 of 3 (`voice/ice_uk_raw.mp3`, middle pitch 171 Hz; the others were 165 and 163). Policeman = the approved "3".
 - Full voice: `voice/ice_uk_dialogue.mp3`, 45.8 s. Policeman speaks at 20.7-22.6 s and 40.6-42.2 s. Waiting for the user to hear it in the hook test.
 - Models in the hook scene (CC Attribution, credit in the description): "Triumph Spitfire MKIII" by Yakpower, "tailors_scissors" by ap-school, "Snowy Pine Tree" by keatura.
+- Models in the under-ice scene (CC Attribution): "Seal/Baikal" by fedalina, "Cup and Saucer" by stealth86. Look picture: `pictures/look_shot11.png`, made by `blender/ice_under.py`.
