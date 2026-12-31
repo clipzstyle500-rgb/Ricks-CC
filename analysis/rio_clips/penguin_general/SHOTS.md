@@ -100,3 +100,9 @@ Tuba, sword and bed: still to choose. People, hats, capes and medals: our own.
 - 2026-12-31: shots 22-25 built (`penguin_stop.py`, take G, frames 1201-1449). First man holds his breath, second man shakes, the penguin stops with one foot in the air, looks up, looks at the pocket, pulls the fish by the tail in two pulls, bows; the soldier throws his arm up, the Commander walks in and sees it. New sounds: knees_shake, nervous_gulp, neck_squeak, fish_pull. Self-check fixes: guards spaced, zoom livelier, no blink on the reaction, clean right edge, whole arm seen at the grab. Next after OK: shots 26-28 (take H).
 - 2026-12-31: shots 22-25 approved ("Good"). Now: shots 26-28 (take H).
 - 2026-12-31: user "Mistake fix" on the 48 s video. Take G corrected (soldier steps into the line, wider bow, Commander whole, feather inside, sweat drop on the forehead, beak below the chin) and rendered again; send it before shots 26-28.
+
+### Take H, shots 26-28 (`analysis/blender/penguin_army.py`, frames 1449-1602)
+- 26: camera goes along the row; everybody breathes in (1458) and holds round cheeks (1468); the penguin comes up from his bow (1484).
+- 27: slow push to the Commander: lip shakes, tears run to his moustache (1516-1548), sniff in the gap at 51.8 s.
+- 28: "Promoted!" (1565-1587): fist up, other hand on his heart; the row lets the breath out and lifts hats (1572); camera falls back.
+- Learned: angle over 180 mirrors the arms (s = -1 is then on the viewer's right). A hand raised behind a neighbour looks lost: raise only the free outside arm.
