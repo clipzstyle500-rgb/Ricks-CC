@@ -32,7 +32,7 @@ def boot(m, sole):
 def refl(vv, ff):
     """His face in the polished toe: a patch laid on the toe, shown like in a round mirror."""
     from PIL import Image; T_ = BVHTree.FromPolygons([V(p) for p in vv], ff); G['rf'] = {}
-    E['m_sad'] = dict(E['shocked'], eyes='wide', mouth='frown', brow=.03, tilt=-1.8, weep=.4, pupil=(0, .55)); E['m_sad2'] = dict(E['m_sad'], eyes='closed'); E['m_sigh'] = dict(E['m_sad'], eyes='closed', mouth='o')
+    E['m_sad'] = dict(E['shocked'], eyes='wide', mouth='frown', brow=.03, tilt=-1.8, weep=.4, pupil=(0, .55)); E['m_dry'] = dict(E['m_sad'], weep=0); E['m_sad2'] = dict(E['m_sad'], eyes='closed'); E['m_sigh'] = dict(E['m_sad'], eyes='closed', mouth='o')
     n = 44; d = V((0, 1, -.42)).normalized(); up = V((0, .42, 1)).normalized(); c = V((0, -.60, .275)); pv, uv = [], []
     for i in range(n + 1):
         for j in range(n + 1):
@@ -45,7 +45,7 @@ def refl(vv, ff):
         me = bpy.data.meshes.new(nm); me.from_pydata([(p[0], p[1] - off, p[2] + off * .4) for p in V_], [], F_); ul = me.uv_layers.new(name='UV'); [setattr(ul.data[l], 'uv', U_[me.loops[l].vertex_index]) for l in range(len(me.loops))]; me.materials.append(mat); me.polygons.foreach_set('use_smooth', [True] * len(F_)); o = bpy.data.objects.new(nm, me); bpy.context.collection.objects.link(o); return o
     def rnode(nt, r0, r1):
         N, L = nt.nodes.new, nt.links.new; tc = N('ShaderNodeTexCoord'); vm = N('ShaderNodeVectorMath'); vm.operation = 'DISTANCE'; vm.inputs[1].default_value = (.5, .5, 0); L(tc.outputs['UV'], vm.inputs[0]); mr = N('ShaderNodeMapRange'); mr.interpolation_type = 'SMOOTHSTEP'; mr.inputs[1].default_value = r0; mr.inputs[2].default_value = r1; mr.inputs[3].default_value = 1; mr.inputs[4].default_value = 0; L(vm.outputs['Value'], mr.inputs[0]); return mr, tc
-    for e in ('m_sad', 'm_sad2', 'm_sigh'):
+    for e in ('m_sad', 'm_dry', 'm_sad2', 'm_sigh'):
         im = RR.draw_rig(RS.S[KS], 0, dict(RR.idle(0), breathe=0), e, (900, 1500)).convert('RGBA'); a = np.array(im); ys = np.where(a[..., 3].max(1) > 60)[0]; D = .42 * 900 * .62; y0 = int(ys[0] + .50 * D); w = int(1.46 * D); bg = Image.new('RGBA', (w, w), (92, 52, 30, 255)); cr = im.crop((450 - w // 2, y0, 450 - w // 2 + w, y0 + w)); bg.alpha_composite(cr); p = os.path.join(os.path.dirname(OUT.rstrip('/')), 'refl_%s.png' % e); bg.convert('RGB').save(p)
         m = bpy.data.materials.new('rf_' + e); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); N, L = nt.nodes.new, nt.links.new; it = N('ShaderNodeTexImage'); it.image = bpy.data.images.load(p); it.image.pack(); it.extension = 'EXTEND'; mr, tc = rnode(nt, .34, .50); L(tc.outputs['UV'], it.inputs[0]); em = N('ShaderNodeEmission'); mu = N('ShaderNodeMix'); mu.data_type = 'RGBA'; mu.blend_type = 'MULTIPLY'; mu.inputs[0].default_value = 1; mu.inputs[7].default_value = (.62, .55, .50, 1); L(it.outputs[0], mu.inputs[6]); L(mu.outputs[2], em.inputs[0]); tr = N('ShaderNodeBsdfTransparent'); mx = N('ShaderNodeMixShader'); ml = N('ShaderNodeMath'); ml.name = 'AMT'; ml.operation = 'MULTIPLY'; L(mr.outputs[0], ml.inputs[0]); ml.inputs[1].default_value = .9; L(ml.outputs[0], mx.inputs[0]); L(tr.outputs[0], mx.inputs[1]); L(em.outputs[0], mx.inputs[2]); ot = N('ShaderNodeOutputMaterial'); L(mx.outputs[0], ot.inputs[0]); G['rf'][e] = patch('rf', .0004, m)
     m = bpy.data.materials.new('fog'); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); N, L = nt.nodes.new, nt.links.new; mr, tc = rnode(nt, .10, .46); mr.name = 'RAD'; ns = N('ShaderNodeTexNoise'); ns.inputs['Scale'].default_value = 7; L(tc.outputs['UV'], ns.inputs['Vector']); m1 = N('ShaderNodeMath'); m1.operation = 'MULTIPLY'; L(mr.outputs[0], m1.inputs[0]); a1 = N('ShaderNodeMapRange'); a1.inputs[1].default_value = .3; a1.inputs[2].default_value = .7; a1.inputs[3].default_value = .72; a1.inputs[4].default_value = 1; L(ns.outputs[0], a1.inputs[0]); L(a1.outputs[0], m1.inputs[1]); m2 = N('ShaderNodeMath'); m2.name = 'AMT'; m2.operation = 'MULTIPLY'; m2.inputs[1].default_value = 0; L(m1.outputs[0], m2.inputs[0]); em = N('ShaderNodeEmission'); em.inputs[0].default_value = (.66, .62, .62, 1); tr = N('ShaderNodeBsdfTransparent'); mx = N('ShaderNodeMixShader'); L(m2.outputs[0], mx.inputs[0]); L(tr.outputs[0], mx.inputs[1]); L(em.outputs[0], mx.inputs[2]); ot = N('ShaderNodeOutputMaterial'); L(mx.outputs[0], ot.inputs[0]); G['fog'] = patch('fogp', .0012, m)
@@ -150,7 +150,7 @@ def build_e():
 
 # ------------------------------------------------------------------ camera
 TOE = (.30, 1.09)
-ROWS = [(820, -.06, 1.16, 1.98, PY_, -.36, 1.26, .5), (840, .02, 1.12, 1.62, PY_, -.18, 1.20, .3), (862, .16, 1.05, 1.19, -.42, .08, 1.13, .1), (884, .28, .995, .82, -.68, .22, 1.09, -.1), (905, .325, .985, .60, -.82, .27, 1.09, -.2), (912, .325, .99, .59, -.82, .27, 1.09, -.2), (922, .31, 1.01, .66, -.74, .26, 1.11, -.2), (934, .28, 1.08, .81, -.54, .26, 1.14, -.1), (946, .24, 1.23, 1.07, -.36, .20, 1.24, .0), (958, .34, 1.36, 1.36, PY_, .20, 1.36, .1), (970, .40, 1.42, 1.56, PY_, .22, 1.44, .1), (986, .37, 1.44, 1.60, PY_, .24, 1.48, .0), (1006, .33, 1.46, 1.48, PY_, .24, 1.50, .0)]
+ROWS = [(820, -.06, 1.16, 1.98, PY_, -.36, 1.26, .5), (840, .02, 1.12, 1.62, PY_, -.18, 1.20, .3), (862, .16, 1.05, 1.19, -.42, .08, 1.13, .1), (884, .28, .995, .82, -.68, .22, 1.09, -.1), (905, .325, .985, .60, -.82, .27, 1.09, -.2), (912, .325, .99, .59, -.82, .27, 1.09, -.2), (922, .31, 1.01, .66, -.74, .26, 1.11, -.2), (934, .28, 1.08, .81, -.54, .26, 1.14, -.1), (946, .24, 1.23, 1.07, -.36, .20, 1.24, .0), (958, .34, 1.36, 1.36, PY_, .20, 1.36, .1), (970, .40, 1.41, 1.60, PY_, .22, 1.44, .1), (986, .40, 1.42, 1.76, PY_, .24, 1.47, .0), (1006, .39, 1.43, 1.86, PY_, .24, 1.49, .0)]
 PT = path(cam_keys(ROWS, F0, F1))
 
 
@@ -194,10 +194,10 @@ def hero_e(f):
 def apply_e(sc, f):
     cam = set_cam(PT, f); G['fill'].location = (cam.x - 1.2, min(-3.0, cam.y - 1), 2.7); bt = G['bt']; bt.location, r_ = bootM(f)[0], bootM(f)[1]; bt.rotation_mode = 'XYZ'; bt.rotation_euler = r_; bpy.context.view_layer.update(); br = G['br']; p, r2 = brushM(f); br.location = p; br.rotation_euler = r2
     hero_e(f); bpy.context.view_layer.update()
-    am = .92 * E_(f, 858, 892) * (1 - E_(f, 944, 954)); cur = 'm_sad2' if f in range(890, 894) else 'm_sigh' if 915 <= f < 930 else 'm_sad'
+    am = .92 * E_(f, 870, 888) * (1 - E_(f, 944, 954)); cur = 'm_sad2' if f in range(890, 894) else 'm_sigh' if 915 <= f < 930 else 'm_dry' if f < 892 else 'm_sad'
     for e, o in G['rf'].items(): o.hide_render = e != cur or am < .01; bpy.data.materials['rf_' + e].node_tree.nodes['AMT'].inputs[1].default_value = am
     fg = E_(f, 917, 928) * (1 - E_(f, 938, 958)); G['fog'].hide_render = fg < .01; nt = bpy.data.materials['fog'].node_tree.nodes; nt['AMT'].inputs[1].default_value = .93 * fg; nt['RAD'].inputs[2].default_value = .20 + .30 * E_(f, 917, 930)
-    people([sleeper(f, cam), keeper(f, cam), soldier_e(f, cam)], cam)
+    people(([sleeper(f, cam)] if f < 905 else []) + [keeper(f, cam), soldier_e(f, cam)], cam)
 
 
 if __name__ == '__main__': run('E', 'pe_set', build_e, apply_e, PT, F0, F1)
