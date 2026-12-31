@@ -1,4 +1,5 @@
 # TOI (@toi-histoire): why it works, and the long-video formula
+**Newer: all 41 videos read one by one, with 30 December views: `TOI_ALL_VIDEOS.md` (2026-12-31).** Numbers below are from 28 December.
 Checked 2026-12-28 with free public data. All 39 videos: titles, views, dates, thumbnails (`toi_videos.csv`). 28 opening and ending texts read. the 6 biggest videos with a transcript read in full (42M, 26M, 13M, 12M, 11M, 10M). Not seen: the moving picture itself (download blocked), watch time, money, traffic sources.
 Tags: **(measured)**, **(read)** = from the script or picture, **(guess)**.
 
