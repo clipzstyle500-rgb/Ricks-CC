@@ -23,9 +23,9 @@ He doesn't give you a ticket. He just runs.
 ## Ricks Clips check (14 hits)
 - Best hooks are a rule that sounds impossible: gambling illegal but everywhere (17M), impossible to get fired (20M). Hook 1 has the same shape, our own words.
 - They finish the hook in about 3.5 s, then "You see" / "Imagine" explains. They stop on the payoff, no slow ending, no loop.
-- What was wrong in v1: the seasons and the food list (8 to 15 s) had no danger; the surprise (the wave) came at 28 s. Now the wave starts at about 23 s and there is a question open all the time: why is twenty so dangerous?
+- What was wrong in v1: the seasons and the food list (8 to 15 s) had no danger; the surprise (the wave) came at 28 s. In v2 the wave is explained at about 28 s too, but the question "why is twenty so dangerous?" is open from second 4, so people have a reason to wait.
 
 ## Facts
 - No seat belts; only 10-25 or 40-70 km/h (6-15 or 25-43 mph), so 20 mph (32 km/h) is forbidden; 17 km (about 11 miles) between Saaremaa and Hiiumaa, opened 8 Feb 2026: https://news.err.ee/1609935932/behind-the-scenes-of-estonia-s-newly-opened-saaremaa-hiiumaa-ice-road (read)
-- The two speed bands are there to avoid vibration that breaks the ice (news reports, search summary). Heavy or fast vehicle makes a wave in the ice: https://manitoba.ca/mti/winter/heavy.html (read). "At twenty the wave keeps up with you" is the known critical-speed effect, still to be read in a source before the voice.
+- The two speed bands are there to avoid vibration that breaks the ice (news reports, search summary). Heavy or fast vehicle makes a wave in the ice: https://manitoba.ca/mti/winter/heavy.html (read). "At twenty the wave keeps up with you" : Oddity Central (read) cites the Estonian Transport Administration: some middle speeds make a resonance that can damage the ice. The wave picture is our simple way to show it.
 - The policeman and the running away are our joke.
