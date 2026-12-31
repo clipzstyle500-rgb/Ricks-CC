@@ -9,7 +9,7 @@ import penguin_parade as PP
 from penguin_parade import *
 F0, F1 = 1201, 1461
 LIFT, STOP, LOOKF, LOOKP, GO, GRAB, OUTF, BOWF = 1287, 1298, 1314, 1340, 1364, 1402, 1417, 1425
-ROWS = [(1201, -.64, .98, 2.44, .55, .98, .74, .6), (1226, -.56, 1.00, 2.46, .15, .96, .78, .4), (1250, -.53, 1.05, 2.48, -.45, .80, .84, .2), (1272, -.56, 1.08, 2.14, -1.05, .52, .92, .0), (1296, -.62, 1.10, 1.76, -1.28, .18, .98, -.2), (1320, -.65, 1.20, 1.50, -1.28, -.06, 1.12, -.3), (1345, -.66, 1.18, 1.46, -1.28, -.16, 1.12, -.2), (1372, -.68, 1.21, 1.45, -1.28, -.24, 1.10, .0), (1404, -.72, 1.23, 1.38, -1.28, -.30, 1.08, .2), (1420, -.66, 1.17, 1.51, -1.28, -.22, 1.04, .2), (1440, -.48, 1.04, 1.90, -1.28, .04, .94, .2), (1470, -.30, 1.03, 2.36, -1.28, .34, .88, .1)]
+ROWS = [(1201, -.62, .97, 2.24, .55, .98, .74, .6), (1226, -.56, 1.01, 2.52, .15, .98, .78, .4), (1250, -.52, 1.07, 2.78, -.45, .84, .84, .2), (1270, -.55, 1.09, 2.46, -1.05, .56, .92, .0), (1292, -.60, 1.12, 1.82, -1.28, .18, .98, -.3), (1314, -.635, 1.18, 1.54, -1.28, -.10, 1.12, -.4), (1330, -.62, 1.17, 1.60, -1.28, .04, 1.08, -.1), (1352, -.585, 1.12, 1.80, -1.28, .20, .98, .2), (1376, -.63, 1.16, 1.63, -1.28, -.06, 1.04, .2), (1404, -.72, 1.23, 1.35, -1.28, -.34, 1.10, .2), (1420, -.66, 1.17, 1.52, -1.28, -.24, 1.04, .1), (1440, -.48, 1.04, 1.94, -1.28, .04, .94, .1), (1470, -.30, 1.04, 2.50, -1.28, .36, .86, .0)]
 PT = path(cam_keys(ROWS, F0, F1))
 KG = 'pg_solG'; RS.S[KG] = dict(RS.S[KS], hook=False); HT[KG] = HT[KS]; B5.SPEC[KG] = KG; T.DM[KG] = HT[KG] / 2.69; T.H[KG] = HT[KG]                          # the hook half behind the coat edge reads as a number: not shown in this take
 LG = (('pg_g7', -1.20, 2.10, 40), ('pg_g1', -1.24, 1.32, 38), ('pg_g3', -1.20, .52, 34), ('pg_g2', -1.12, -.30, 32)); TP = {2: 1236, 3: 1257}
@@ -33,12 +33,12 @@ def soldierG(f, cam):
     k = KG; D = HT[k] / 2.69; b = sin(f * .16); nr = E_(f, 1282, 1296); up = E_(f, LOOKF, LOOKF + 8); pk_ = E_(f, LOOKP + 2, LOOKP + 10); p1, p2 = bump(f, GRAB + 5, 4), bump(f, GRAB + 11, 5); lt = E_(f, OUTF, OUTF + 8); sh_ = sin(f * 1.7) * (nr * (1 - up) + pk_ * (1 - lt) * .7); hd = .05 + .012 * b + .02 * nr * (1 - up) - .01 * up
     Pr = base(k, hd, lean_side=-3 * nr * (1 - up) + 1.0 * b + .5 * sh_ - 2 * pk_ * (1 - lt) + 4 * (p1 + p2) - 3 * lt, head_dy=-.02 * nr + .03 * up - .01 * b); ang = ANG
     ln = D2R(Pr['lean_side']); sh = {s: off_card(SP_, D, cam, s * .29 + .75 * sin(ln), 1.80 - hd, .05) for s in S1}; oc = lambda tx, ty, fr: off_card(SP_, D, cam, tx + (ty - 1.0) * sin(ln), ty - hd + .05, fr); n = V((cam.x - SP_.x, cam.y - SP_.y, 0)).normalized(); fa = math.atan2(n.x, -n.y); G['fa'] = fa
-    pk = G['pk']; pk.location = oc(.125, PY, .080); pk.rotation_euler = (0, 0, fa); G['fp'] = oc(.125, PY + .02 + .07 * E_(f, GRAB + 2, GRAB + 5) + .12 * E_(f, GRAB + 8, GRAB + 11), .045); G['nn'] = n
+    pk = G['pk']; pk.location = oc(.125, PY, .080); pk.rotation_euler = (0, 0, fa); G['fp'] = oc(.125, PY + .02 + .07 * E_(f, GRAB + 1, GRAB + 6) + .12 * E_(f, GRAB + 7, GRAB + 12), .045); G['nn'] = n
     gd_ = E_(f, 1346, 1354) * (1 - E_(f, 1376, 1386)); hL = oc(-.36 + .02 * b, 1.06 + .01 * b, .09).lerp(oc(-.52, 1.50, .10), lt); hR = oc(.44 + .01 * sh_, 1.06 + .01 * b, .08).lerp(oc(.62, 1.62, .06), max(E_(f, GO + 18, GRAB - 4), lt))
     for i, s in enumerate(S1):
         h, q0 = V(hL if s < 0 else hR), sh[s]; G['hb2'][i].location = h; el = (h + q0) / 2 + V((s * .15, -.03, -.07)); [setattr(q_, 'co', (*((1 - u) ** 2 * h + 2 * u * (1 - u) * el + u * u * q0), 1)) for q_, u in ((q_, i_ / 20) for i_, q_ in enumerate(G['arms'][i].data.splines[0].points))]
     Pr['arms'] = {s: [(s * -.08, .20, -.30), (s * -.16, .30, -.34)] for s in S1}
-    e = 's_w' if f < 1288 else blink(f, 1288, 's_w', 's_sw') if f < LOOKF + 6 else blink(f, LOOKF + 6, 's_sw', 's_fk') if f < LOOKP + 4 else blink(f, LOOKP + 4, 's_fk', 's_fd') if f < LOOKP + 18 else blink(f, LOOKP + 18, 's_fd', 's_fk') if f < 1378 else blink(f, 1378, 's_fk', 's_fz') if f < GRAB else 's_o' if f < BOWF else blink(f, BOWF, 's_o', 's_dr'); return k, SP_, ang, Pr, e, 0.
+    e = 's_w' if f < 1288 else blink(f, 1288, 's_w', 's_sw') if f < LOOKF + 6 else blink(f, LOOKF + 6, 's_sw', 's_fk') if f < LOOKP + 4 else blink(f, LOOKP + 4, 's_fk', 's_fd') if f < LOOKP + 18 else blink(f, LOOKP + 18, 's_fd', 's_fk') if f < 1378 else blink(f, 1378, 's_fk', 's_fz') if f < GRAB else 's_o' if f < BOWF else 's_dr'; return k, SP_, ang, Pr, e, 0.
 ANG = 20
 
 
@@ -47,7 +47,7 @@ def heroG(f):
     p = G['h']; x, y = float(XG(f)), float(YG(f)); v = math.hypot(float(XG(f + 1)) - float(XG(f - 1)), float(YG(f + 1)) - float(YG(f - 1))) / 2; mv = min(1, v / .010) * (1 - E_(f, LIFT, STOP - 6)); ph = 13.5 * y; b = sin(f * .2)
     go = E_(f, GO, GRAB - 8); bk_ = E_(f, OUTF - 1, BOWF + 5); wk = sin(pi * seg(f, GO, GRAB - 8)) ** .5 if GO < f < GRAB - 8 else sin(pi * seg(f, OUTF, BOWF + 2)) ** .5 if OUTF < f < BOWF + 2 else 0.; p2_ = 2 * pi * (f - GO) / 14; rl = 8 * sin(ph) * mv + 7 * sin(p2_) * wk; sw = 24 * sin(ph) * mv + 20 * sin(p2_) * wk
     lm = E_(f, 1236 - 14, 1236 - 4) * (1 - E_(f, 1236 + 4, 1236 + 12)) + E_(f, 1257 - 9, 1257 - 2) * (1 - E_(f, 1257 + 6, 1257 + 14)); lk = E_(f, LOOKF - 8, LOOKF); up = E_(f, LOOKF - 2, LOOKF + 8) * (1 - E_(f, LOOKP - 2, LOOKP + 8)); dn = E_(f, LOOKP - 2, LOOKP + 8); rch_ = E_(f, GRAB - 12, GRAB - 2) * (1 - E_(f, OUTF - 2, BOWF)); bw = E_(f, BOWF, BOWF + 13); bs = bump(f, BOWF + 15, 6)
-    pull = bump(f, GRAB + 5, 4) + bump(f, GRAB + 11, 5); lift = E_(f, LIFT, LIFT + 6) * (1 - E_(f, STOP - 3, STOP)); rz = -74 * E_(f, GO, GO + 14) + 16 * E_(f, OUTF, BOWF + 10); yaw = -58 * lm + (-64 + 52 * E_(f, GO, GO + 14)) * lk * (1 - .8 * rch_) * (1 - bw) + 6 * sin(ph) * mv; nod = -16 * min(1, lm) - 34 * up + 6 * dn + 2 * b + 8 * lift
+    pull = .7 * bump(f, GRAB + 5, 5.5) + bump(f, GRAB + 11, 6); lift = E_(f, LIFT, LIFT + 6) * (1 - E_(f, STOP - 3, STOP)); rz = -74 * E_(f, GO, GO + 14) + 16 * E_(f, OUTF, BOWF + 10); yaw = -58 * lm + (-64 + 52 * E_(f, GO, GO + 14)) * lk * (1 - .8 * rch_) * (1 - bw) + 6 * sin(ph) * mv; nod = -16 * min(1, lm) - 34 * up + 6 * dn + 2 * b + 8 * lift
     A = {a: tuple((bw + .06 * bs) * q for q in v_) for a, v_ in PK.BOW.items()}; ad = lambda k, a: A.__setitem__(k, tuple(i + j for i, j in zip(A.get(k, (0, 0, 0)), a)))
     for k, a in PA.FL(16 + 8 * sin(ph) * mv + 3 * b + 8 * wk + 22 * pull).items(): ad(k, tuple(q * (1 - .6 * bw) for q in a))
     ad('Chest', (-5 * (1 - bw) + NK[0] * rch_ - 9 * pull, 0, -10 * min(1, lm + lk) * (1 - rch_) * (1 - bw))); [ad(k, (nod * .25 + NK[1] * rch_ - 4 * pull, 0, yaw * w)) for k, w in (('N1', .2), ('N2', .25), ('N3', .25))]; ad('Head', (nod * .25 + NK[2] * rch_, -.5 * rl, yaw * .3)); A.update(LUp=(-max(0, sw) - 40 * lift, 0, 0), RUp=(-max(0, -sw), 0, 0)); PK.lpose(p, A)
@@ -67,7 +67,7 @@ def apply_g(sc, f):
     for l in ('dr', 'rg', 'mk', 'fe', 'stk'): [setattr(o, 'location', HID) for o in G[l]]
     G['web'].hide_render = True; G['spd'].location = HID; G['med'].location = HID; G['dm'].location = HID; PK.lshow(G['pg'], False)
     for i, p in enumerate(G['fr']): PK.lput(p, (-3.7, 2.95, 4.2)[i], YE + .06, .80, (30, -30, -40)[i] + 10 * sin(f * .04 + 2 * i), 0, 2 * sin(f * .08 + i)); PK.lpose(p, dict(PA.FL(8), N3=(4 * sin(f * .07 + i), 0, 14 * sin(f * .035 + 1.7 * i)))); PK.lwink(p, (f + 37 * i) % 90 < 4)
-    L = [PP.band(1, f, cam)] + [man(i, f, cam) for i in range(4)] + [(lambda q: (q[0], q[1] + V((.55, 0, 0)), *q[2:]))(PP.kid(i, f, cam)) for i in range(3)] + [bossG(f, cam), soldierG(f, cam)]; heroG(f); bpy.context.view_layer.update(); people(L, cam)
+    L = [(lambda q: (q[0], q[1] + V((1.5 * E_(f, 1335, 1400), 0, 0)), *q[2:]))(PP.band(1, f, cam))] + [man(i, f, cam) for i in range(4)] + [(lambda q: (q[0], q[1] + V((.55, 0, 0)), *q[2:]))(PP.kid(i, f, cam)) for i in range(3)] + [bossG(f, cam), soldierG(f, cam)]; heroG(f); bpy.context.view_layer.update(); people(L, cam)
 
 
 if __name__ == '__main__': run('G', 'pf_set', build_f, apply_g, PT, F0, F1)
