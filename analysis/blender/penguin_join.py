@@ -16,7 +16,7 @@ PK = [(3, 'penguin/medal_ring', .75, .04, 1.3), (47, 'penguin/medal_ring', .80, 
       (752, 'penguin/cape_fall', 1.2, .22, .35), (763, 'penguin/drum_hit', 1.3, .03, 1.2), (785, 'penguin/boot_stamp', 1.0, .06, .45), (797, 'penguin/wind_hats', .9, .20, .8),
       (966, 'penguin/beak_snap', 2.0, .05, .5),
       (1097, 'penguin/fish_pocket', 1.1, .30, .45), (1137, 'penguin/beak_snap', 1.8, .05, .4), (1154, 'garden/hat_land', 1.2, .05, .4), (1163, 'garden/hat_land', .8, .05, .35), (1176, 'garden/hat_land', .8, .05, .35),
-      (1304, 'penguin/nervous_gulp', 1.0, .08, .30), (1402, 'penguin/beak_snap', 1.8, .05, .4), (1417, 'penguin/fish_pocket', 1.1, .12, .35), (1430, 'penguin/cape_fall', 1.1, .15, .35), (1299, 'penguin/medal_ring', .7, .02, .6), (1437, 'penguin/medal_ring', .75, .02, .9)]
+      (1250, 'penguin/heels', 1.0, .0, .5), (1304, 'penguin/nervous_gulp', 1.0, .08, .30), (1402, 'penguin/beak_snap', 1.8, .05, .4), (1417, 'penguin/fish_pocket', 1.1, .12, .35), (1430, 'penguin/cape_fall', 1.1, .15, .35), (1299, 'penguin/medal_ring', .7, .02, .6), (1437, 'penguin/medal_ring', .75, .02, .9)]
 # start: (frame, sound, gain, start inside the sound, length)
 ST = [(7, 'wifi/cloth', .55, 1.35, .60), (253, 'penguin/belly_slide', 1.0, .0, .72), (277, 'penguin/splash', 1.6, .52, .5), (285, 'zebra/milk_splash', .8, .35, .6), (295, 'penguin/splash', 1.3, .52, .5),
       (302, 'penguin/wet_steps', 1.6, .46, .16), (309, 'penguin/wet_steps', 2.8, .71, .16), (317, 'penguin/wet_steps', 1.6, .46, .16), (324, 'penguin/wet_steps', 2.6, .71, .16), (331, 'penguin/wet_steps', 1.6, .46, .10),

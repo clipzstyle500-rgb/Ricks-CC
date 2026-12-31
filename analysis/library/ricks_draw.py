@@ -564,7 +564,7 @@ def face(cv, sp, X, Y, D, view, expr):
             ex_ = X + 0.47 * D * math.sin(math.radians(sp['_ang'] + s_ * 19)) if sp.get('_ang') is not None and not sp.get('no_lon') else X + fx + s_ * 0.16 * D
             tx_, ty_ = ex_ + s_ * 0.035 * D, ey + (0.150 + 0.05 * float(e['weep'])) * D; r_ = 0.040 * D; dr = real; dr.polygon([(tx_, ty_ - 0.088 * D), (tx_ - r_ * 0.93, ty_ - r_ * 0.25), (tx_ + r_ * 0.93, ty_ - r_ * 0.25)], fill=(96, 186, 246, 255), outline=K + (255,)); dr.ellipse([tx_ - r_, ty_ - r_, tx_ + r_, ty_ + r_], fill=(96, 186, 246, 255), outline=K + (255,), width=max(2, ol // 3)); dr.polygon([(tx_, ty_ - 0.068 * D), (tx_ - r_ * 0.7, ty_ - r_ * 0.1), (tx_ + r_ * 0.7, ty_ - r_ * 0.1)], fill=(96, 186, 246, 255)); dr.ellipse([tx_ - r_ * 0.5, ty_ - r_ * 0.3, tx_ - r_ * 0.05, ty_ + r_ * 0.3], fill=(236, 248, 255, 255))
     if e.get('sweat') and 'mouth' in P:
-        sx, sy = X + fx + 0.36 * D, Y - 0.08 * D; q = 0.06 * D
+        sx, sy = X + fx + float(e.get('sweat_x', 0.36)) * D, Y - 0.08 * D; q = 0.06 * D
         real.polygon([(sx, sy - q * 1.9), (sx - q * 0.9, sy + 0.1 * q), (sx + q * 0.9, sy + 0.1 * q)], fill=(120, 190, 240, 255))
         real.ellipse([sx - q, sy - q * 0.6, sx + q, sy + q * 1.2], fill=(120, 190, 240, 255))
         real.line([(sx - q * 0.9, sy), (sx, sy - q * 1.9), (sx + q * 0.9, sy)], fill=K + (255,), width=max(2, ol // 2)); real.arc([sx - q, sy - q * 0.6, sx + q, sy + q * 1.2], -10, 190, fill=K + (255,), width=max(2, ol // 2))
