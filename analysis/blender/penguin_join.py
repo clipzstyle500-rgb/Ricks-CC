@@ -14,13 +14,13 @@ PK = [(3, 'penguin/medal_ring', .75, .04, 1.3), (47, 'penguin/medal_ring', .80, 
       (352, 'penguin/lick', 1.6, .15, .4), (485, 'penguin/gull_land', 1.3, 1.0, .5), (546, 'penguin/shine', .62, .03, 1.0),
       (582, 'garden/hat_land', 1.2, .05, .4), (601, 'wifi/blanket_pat', .9, .06, .4)] + [(f, 'penguin/carpet_hop', 1.1, .04, .3) for f in (642, 657, 675, 691)] + [(f + 2, 'penguin/medal_land', 1.25, .04, .6) for f in (657, 675, 691)] + [(715, 'penguin/sword_ring', 1.0, .02, .9), (733, 'penguin/sword_ring', 1.0, .02, 1.1),
       (752, 'penguin/cape_fall', 1.2, .22, .35), (763, 'penguin/drum_hit', 1.3, .03, 1.2), (785, 'penguin/boot_stamp', 1.0, .06, .45), (797, 'penguin/wind_hats', .9, .20, .8),
-      (963, 'penguin/beak_snap', 1.2, .05, .5)]
+      (966, 'penguin/beak_snap', 2.0, .05, .5)]
 # start: (frame, sound, gain, start inside the sound, length)
 ST = [(7, 'wifi/cloth', .55, 1.35, .60), (253, 'penguin/belly_slide', 1.0, .0, .72), (277, 'penguin/splash', 1.6, .52, .5), (285, 'zebra/milk_splash', .8, .35, .6), (295, 'penguin/splash', 1.3, .52, .5),
       (302, 'penguin/wet_steps', 1.6, .46, .16), (309, 'penguin/wet_steps', 2.8, .71, .16), (317, 'penguin/wet_steps', 1.6, .46, .16), (324, 'penguin/wet_steps', 2.6, .71, .16), (331, 'penguin/wet_steps', 1.6, .46, .10),
       (342, 'penguin/stone_steps', 2.0, .03, .30), (353, 'penguin/stone_steps', 1.5, .93, .30), (364, 'penguin/stone_steps', 2.0, .03, .30), (375, 'penguin/stone_steps', 1.5, .93, .35),
       (412, 'penguin/ice_drops', 1.0, .93, .25), (430, 'penguin/ice_drops', 1.3, .93, .25), (441, 'penguin/ice_drops', 1.1, .93, .25), (453, 'penguin/ice_drops', 1.3, .93, .25), (486, 'penguin/ice_drops', .9, .93, .25), (496, 'penguin/gull_call', .6, .0, .7), (766, 'wifi/crowd_whoa', .85, .0, .7), (791, 'wifi/doves', 1.7, .35, .95),
-      (821, 'penguin/boot_brush', 1.0, .48, 1.16), (852, 'penguin/boot_brush', 1.0, .85, .72), (905, 'penguin/sad_sigh', 1.2, .18, .95), (943, 'penguin/wet_steps', 1.8, .46, .16), (957, 'penguin/wet_steps', 2.6, .71, .16), (970, 'penguin/wet_steps', 1.8, .46, .16), (985, 'penguin/wet_steps', 1.8, .71, .05)]
+      (821, 'penguin/boot_brush', 1.0, .48, 1.16), (852, 'penguin/boot_brush', 1.0, .85, .72), (917, 'penguin/sad_sigh', .55, .18, .95), (943, 'penguin/wet_steps', 1.8, .46, .16), (960, 'penguin/wet_steps', 2.6, .71, .16), (973, 'penguin/wet_steps', 1.8, .46, .16)]
 def pic(f):
     import cv2; cv2.setNumThreads(1); rd = lambda S: cv2.imread('%s/%s%04d.png' % (FR, S, f)).astype(np.float32) / 255; k = max(i for i, t in enumerate(TK) if f >= t[1]); S, x0, x1 = TK[k]; a = rd(S)
     if f < x1: t = (f - x0 + 1) / (x1 - x0 + 1); t = t * t * (3 - 2 * t); a = rd(TK[k - 1][0]) * (1 - t) + a * t

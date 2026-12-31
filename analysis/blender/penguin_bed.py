@@ -32,7 +32,7 @@ def boot(m, sole):
 def refl(vv, ff):
     """His face in the polished toe: a patch laid on the toe, shown like in a round mirror."""
     from PIL import Image; T_ = BVHTree.FromPolygons([V(p) for p in vv], ff); G['rf'] = {}
-    E['m_sad'] = dict(E['shocked'], eyes='wide', mouth='frown', brow=.03, tilt=-1.8, tears=True, pupil=(0, .55)); E['m_sad2'] = dict(E['m_sad'], eyes='closed'); E['m_sigh'] = dict(E['m_sad'], eyes='closed', mouth='o')
+    E['m_sad'] = dict(E['shocked'], eyes='wide', mouth='frown', brow=.03, tilt=-1.8, weep=.4, pupil=(0, .55)); E['m_sad2'] = dict(E['m_sad'], eyes='closed'); E['m_sigh'] = dict(E['m_sad'], eyes='closed', mouth='o')
     n = 44; d = V((0, 1, -.42)).normalized(); up = V((0, .42, 1)).normalized(); c = V((0, -.60, .275)); pv, uv = [], []
     for i in range(n + 1):
         for j in range(n + 1):
@@ -150,41 +150,41 @@ def build_e():
 
 # ------------------------------------------------------------------ camera
 TOE = (.30, 1.09)
-ROWS = [(820, -.10, 1.16, 2.16, PY_, -.42, 1.26, .5), (840, .00, 1.12, 1.88, PY_, -.18, 1.20, .3), (862, .22, 1.04, 1.30, -.45, .12, 1.12, .1), (884, .43, .955, .62, -.75, .34, 1.08, -.1), (905, .46, .955, .34, -.84, .42, 1.09, -.2), (922, .46, .958, .30, -.84, .43, 1.09, -.2), (938, .18, 1.12, .80, -.50, .18, 1.16, .0), (952, .28, 1.33, 1.44, PY_, .18, 1.34, .1), (968, .44, 1.42, 1.82, PY_, .22, 1.44, .1), (984, .37, 1.44, 1.66, PY_, .24, 1.48, .0), (1006, .32, 1.46, 1.48, PY_, .24, 1.50, .0)]
+ROWS = [(820, -.06, 1.16, 1.98, PY_, -.36, 1.26, .5), (840, .02, 1.12, 1.62, PY_, -.18, 1.20, .3), (862, .16, 1.05, 1.19, -.42, .08, 1.13, .1), (884, .28, .995, .82, -.68, .22, 1.09, -.1), (905, .325, .985, .60, -.82, .27, 1.09, -.2), (912, .325, .99, .59, -.82, .27, 1.09, -.2), (922, .31, 1.01, .66, -.74, .26, 1.11, -.2), (934, .28, 1.08, .81, -.54, .26, 1.14, -.1), (946, .24, 1.23, 1.07, -.36, .20, 1.24, .0), (958, .34, 1.36, 1.36, PY_, .20, 1.36, .1), (970, .40, 1.42, 1.56, PY_, .22, 1.44, .1), (986, .37, 1.44, 1.60, PY_, .24, 1.48, .0), (1006, .33, 1.46, 1.48, PY_, .24, 1.50, .0)]
 PT = path(cam_keys(ROWS, F0, F1))
 
 
 # ------------------------------------------------------------------ people
-E['q_wk'] = dict(E['happy'], eyes='half', mouth='tongue', brow=-.01, tilt=.5, pupil=(.5, .9)); E['q_wk2'] = dict(E['q_wk'], eyes='closed'); E['q_sad'] = dict(E['shocked'], eyes='wide', mouth='frown', brow=.03, tilt=-1.8, tears=True, pupil=(.2, .95)); E['q_sadb'] = dict(E['q_sad'], tears=False); E['q_see'] = dict(E['shocked'], mouth='o', brow=.09, tilt=-.3, pupil=(.9, -.1)); E['q_up'] = dict(E['deadpan'], eyes='wide', mouth='smirk', brow=.06, tilt=.3, pupil=(.9, -.05)); E['q_evil'] = dict(E['smug'], eyes='half', mouth='grin', brow=-.01, tilt=.9, pupil=(.8, .0))
+E['q_wk'] = dict(E['happy'], eyes='half', mouth='tongue', brow=-.01, tilt=.5, pupil=(.5, .9)); E['q_wk2'] = dict(E['q_wk'], eyes='closed'); E['q_sad'] = dict(E['shocked'], eyes='wide', mouth='frown', brow=.03, tilt=-1.8, weep=.4, pupil=(.2, .95)); E['q_sadb'] = dict(E['q_sad'], weep=0); E['q_sigh'] = dict(E['q_sad'], eyes='closed', mouth='o'); E['q_see'] = dict(E['shocked'], mouth='o', brow=.09, tilt=-.3, pupil=(.9, -.1)); E['q_up'] = dict(E['deadpan'], eyes='wide', mouth='smirk', brow=.06, tilt=.3, pupil=(.9, -.05)); E['q_evil'] = dict(E['smug'], eyes='half', mouth='grin', brow=-.01, tilt=.9, pupil=(.8, .0))
 E['k_h'] = dict(E['happy'], mouth='laugh', brow=.05); E['z_sl'] = dict(E['happy'], eyes='closed', mouth='line', brow=.03); E['z_sl2'] = dict(E['z_sl'], mouth='o')
 def sitl(k, x1=.30, dz=0): return {s: [(s * .10 + x1, .12, .14), (s * .13 + x1 + .04, .70 + dz, .10)] for s in S1}
 def bootM(f):
-    lo = E_(f, 928, 946); wk = 1 - E_(f, 872, 884); w = .006 * sin(f * 1.7) * wk; sg = bump(f, 912, 14); loc = BT + V((w, w * .5, .012 * sin(f * .13) * wk)) + V((.02, .20, -.40)) * lo; return loc, (BR_[0] - D2R(20) * lo + .02 * sin(f * 1.7) * wk, 0, BR_[2] + D2R(26) * lo)
+    lo = E_(f, 932, 952); wk = 1 - E_(f, 872, 884); w = .006 * sin(f * 1.7) * wk; loc = BT + V((w, w * .5, .012 * sin(f * .13) * wk)) + V((.02, .20, -.40)) * lo; return loc, (BR_[0] - D2R(20) * lo + .02 * sin(f * 1.7) * wk, 0, BR_[2] + D2R(26) * lo)
 def soldier_e(f, cam):
-    k = KS; D = HT[k] / 2.69; wk = 1 - E_(f, 872, 884); b = sin(f * .15); jig = sin(f * 1.7) * wk; win = E_(f, 950, 958); ev = E_(f, 970, 980); sg = bump(f, 911, 13); Pr = base(k, .05, lean_side=6 * wk + 2 * (1 - wk) * (1 - win) + 3 * win - 5 * ev + 1.3 * jig + 1.0 * b, head_dy=.012 * jig + .05 * sg + .03 * (1 - wk) * (1 - win) - .02 * win + .02 * ev * abs(sin(f * .55))); Pr['legs'] = sitl(k); lk = RS.S[k]['legs_k']; P_ = V((0, PY_, .03 - (lk - .70 - .05) * D)); ang = int(28 - 22 * E_(f, 912, 930) + 28 * E_(f, 944, 960) - 8 * ev)
+    k = KS; D = HT[k] / 2.69; wk = 1 - E_(f, 872, 884); b = sin(f * .15); jig = sin(f * 1.7) * wk; win = E_(f, 950, 958); ev = E_(f, 970, 980); sg = bump(f, 921, 11); Pr = base(k, .05, lean_side=6 * wk + 2 * (1 - wk) * (1 - win) + 3 * win - 5 * ev + 1.3 * jig + 1.0 * b, head_dy=.012 * jig + .05 * sg + .03 * (1 - wk) * (1 - win) - .02 * win + .02 * ev * abs(sin(f * .55))); Pr['legs'] = sitl(k); lk = RS.S[k]['legs_k']; P_ = V((0, PY_, .03 - (lk - .70 - .05) * D)); ang = int(28 - 22 * E_(f, 908, 930) + 28 * E_(f, 946, 960) - 8 * ev)
     M = G['bt'].matrix_world; hl = M @ V((-.02, .175, .33)); brl = G['br'].matrix_world @ V((0, 0, .045)); hy = 1.80 - Pr['hip_dy']; ln = D2R(Pr['lean_side']); sh = {s: off_card(P_, D, cam, s * .29 + .75 * sin(ln), hy, .05) for s in S1}; ch = off_card(P_, D, cam, .02, 1.60, .16); rest = off_card(P_, D, cam, -.40, .98, .20); r = brl.lerp(ch  , 0 * E_(f, 962, 974)); hands = {-1: r, 1: hl}
     for i, s in enumerate(S1):
         h, q0 = V(hands[s]), sh[s]; G['hb2'][i].location = h; el = (h + q0) / 2 + V((s * .13, -.05, -.14)); [setattr(q_, 'co', (*((1 - u) ** 2 * h + 2 * u * (1 - u) * el + u * u * q0), 1)) for q_, u in ((q_, i_ / 20) for i_, q_ in enumerate(G['arms'][i].data.splines[0].points))]
     Pr['arms'] = {s: [(s * -.08, .20, -.30), (s * -.16, .30, -.34)] for s in S1}
-    e = blink(f, 846, 'q_wk', 'q_wk') if f < 872 else 'q_sadb' if f < 892 else 'q_sad' if f < 948 else blink(f, 948, 'q_sad', 'q_see') if f < 966 else blink(f, 966, 'q_see', 'q_up') if f < 974 else 'q_evil'; return k, P_, ang // 2 * 2, Pr, e, 0.
+    e = blink(f, 846, 'q_wk', 'q_wk') if f < 872 else 'q_sadb' if f < 892 else 'q_sigh' if 915 <= f < 930 else 'q_sad' if f < 948 else blink(f, 948, 'q_sad', 'q_see') if f < 966 else blink(f, 966, 'q_see', 'q_up') if f < 974 else 'q_evil'; return k, P_, ang // 2 * 2, Pr, e, 0.
 def brushM(f):
     """fast strokes over the toe, then down on his knee"""
     M = G['bt'].matrix_world; a = E_(f, 868, 882); s = sin(f * 1.7); p = M @ V((.055 * s, -.165 + .035 * cos(f * .85), .205)); rest = V((-.20, PY_ - .22, .70)); return p.lerp(rest, a) + V((0, -.10, .02)) * sin(pi * a), (lerp(D2R(24), 0, a), 0, lerp(.25 * s, -.5, a))
 def sleeper(f, cam):
     b = sin(f * .10); Pr = base('pg_g0', .05 + .015 * b, lean_side=-7 + 1.5 * b, head_dy=.03 + .015 * b); Pr['arms'] = {s: [(s * .36, .30, .08), (s * -.02, .50, .12)] for s in S1}; return 'pg_g0', V((-1.00, 1.24, .10)), 18, Pr, 'z_sl2' if b > .3 else 'z_sl', 0.
 def keeper(f, cam):
-    th = E_(f, 944, 950) * (1 - E_(f, 958, 968)); wu = E_(f, 934, 943) * (1 - E_(f, 944, 950)); b = abs(sin(f * .3)); Pr = base(KEEP, .05 + .02 * b, lean_side=-5 * wu + 6 * th); Pr['arms'] = {1: [(.40, -.10, .05), (.30 + .55 * th, -.50 + .1 * th, .10)] if wu + th > .1 else [(.38, .25, .06), (.46, .50, .12)], -1: [(-.34, .30, .05), (-.30, .60, .06)]}; return KEEP, V((2.46, 3.62, .55)), 320, Pr, 'k_h', 0.
+    th = E_(f, 947, 953) * (1 - E_(f, 961, 971)); wu = E_(f, 937, 946) * (1 - E_(f, 947, 953)); b = abs(sin(f * .3)); Pr = base(KEEP, .05 + .02 * b, lean_side=-5 * wu + 6 * th); Pr['arms'] = {1: [(.40, -.10, .05), (.30 + .55 * th, -.50 + .1 * th, .10)] if wu + th > .1 else [(.38, .25, .06), (.46, .50, .12)], -1: [(-.34, .30, .05), (-.30, .60, .06)]}; return KEEP, V((2.46, 3.62, .55)), 320, Pr, 'k_h', 0.
 
 
 # ------------------------------------------------------------------ penguin and fish outside
-CATCH = 963
+CATCH = 966
 def hero_e(f):
     p = G['h']; hop = lambda t0, h: h * 4 * max(0, (u := (f - t0) / 13)) * (1 - u) if 0 < f - t0 < 13 else 0
-    z = max(hop(930, .12), hop(944, .16), hop(957, .40), hop(972, .10), hop(986, .10)); fl_ = abs(sin(f * 1.25)); rz = 40 * (1 - E_(f, 966, 974)) + 10; up = E_(f, 940, 948) * (1 - E_(f, 966, 974)); A = dict(PA.FL(18 + 70 * fl_), Chest=(-5 * up, 0, 6 * sin(f * .7)), N1=(-6 * up, 0, 0), N2=(-8 * up, 0, 0), N3=(-10 * up, 0, 5 * sin(f * .5)), Head=(-10 * up, 0, 0)); PK.lput(p, PGX + .03 * sin(f * .33), PGY, PGZ + z, rz, -4 * (z > .02), 5 * sin(f * .62), 1 - .08 * bump(f, 957, 4) - .06 * bump(f, 971, 4) + .05 * (z > .05)); PK.lpose(p, A); PK.lwink(p, f in range(976, 980)); bpy.context.view_layer.update()
+    z = max(hop(930, .12), hop(944, .16), hop(960, .40), hop(974, .10), hop(988, .10)); fl_ = abs(sin(f * 1.25)); rz = 40 * (1 - E_(f, 969, 977)) + 10; up = E_(f, 940, 948) * (1 - E_(f, 969, 977)); A = dict(PA.FL(18 + 70 * fl_), Chest=(-5 * up, 0, 6 * sin(f * .7)), N1=(-6 * up, 0, 0), N2=(-8 * up, 0, 0), N3=(-10 * up, 0, 5 * sin(f * .5)), Head=(-10 * up, 0, 0)); PK.lput(p, PGX + .03 * sin(f * .33), PGY, PGZ + z, rz, -4 * (z > .02), 5 * sin(f * .62), 1 - .08 * bump(f, 959, 4) - .06 * bump(f, 973, 4) + .05 * (z > .05)); PK.lpose(p, A); PK.lwink(p, f in range(979, 983)); bpy.context.view_layer.update()
     bk = PK.lbone(p, 'Head', V(G['bk0'])).translation if 'bk0' in G else V((PGX, PGY, PGZ + 1)); h = G['fi']; a = V((2.18, 3.40, 2.05))
-    if f < 948 or f > 985: h.location = HID if f > 985 else HID
-    elif f < CATCH: u = (f - 948) / (CATCH - 948); q_ = a.lerp(bk, u); h.location = q_ + V((0, 0, 1.1 * u * (1 - u))); h.rotation_euler = (0, 5.5 * u, .4)
-    else: u = E_(f, 972, 984); h.location = bk + V((-.03, -.03, .02 + .02 * sin(f * 1.4))); h.rotation_euler = (0, .5 + .25 * sin(f * 1.3), .4 + (1 - u) * .2); h.scale = (1 - .75 * u,) * 3
+    if f < 951 or f > 987: h.location = HID
+    elif f < CATCH: u = (f - 951) / (CATCH - 951); q_ = a.lerp(bk, u); h.location = q_ + V((0, 0, 1.1 * u * (1 - u))); h.rotation_euler = (0, 5.5 * u, .4)
+    else: u = E_(f, 974, 986); h.location = bk + V((-.03, -.03, .02 + .02 * sin(f * 1.4))); h.rotation_euler = (0, .5 + .25 * sin(f * 1.3), .4 + (1 - u) * .2); h.scale = (1 - .75 * u,) * 3
     if f < CATCH: h.scale = (1, 1, 1)
     rr = random.Random(3)
     for o in G['dr']:
@@ -194,9 +194,9 @@ def hero_e(f):
 def apply_e(sc, f):
     cam = set_cam(PT, f); G['fill'].location = (cam.x - 1.2, min(-3.0, cam.y - 1), 2.7); bt = G['bt']; bt.location, r_ = bootM(f)[0], bootM(f)[1]; bt.rotation_mode = 'XYZ'; bt.rotation_euler = r_; bpy.context.view_layer.update(); br = G['br']; p, r2 = brushM(f); br.location = p; br.rotation_euler = r2
     hero_e(f); bpy.context.view_layer.update()
-    am = .92 * E_(f, 858, 892) * (1 - E_(f, 934, 944)); cur = 'm_sad2' if f in range(890, 894) else 'm_sigh' if 903 <= f < 921 else 'm_sad'
+    am = .92 * E_(f, 858, 892) * (1 - E_(f, 944, 954)); cur = 'm_sad2' if f in range(890, 894) else 'm_sigh' if 915 <= f < 930 else 'm_sad'
     for e, o in G['rf'].items(): o.hide_render = e != cur or am < .01; bpy.data.materials['rf_' + e].node_tree.nodes['AMT'].inputs[1].default_value = am
-    fg = E_(f, 907, 920) * (1 - E_(f, 928, 952)); G['fog'].hide_render = fg < .01; nt = bpy.data.materials['fog'].node_tree.nodes; nt['AMT'].inputs[1].default_value = .93 * fg; nt['RAD'].inputs[2].default_value = .20 + .30 * E_(f, 906, 922)
+    fg = E_(f, 917, 928) * (1 - E_(f, 938, 958)); G['fog'].hide_render = fg < .01; nt = bpy.data.materials['fog'].node_tree.nodes; nt['AMT'].inputs[1].default_value = .93 * fg; nt['RAD'].inputs[2].default_value = .20 + .30 * E_(f, 917, 930)
     people([sleeper(f, cam), keeper(f, cam), soldier_e(f, cam)], cam)
 
 
