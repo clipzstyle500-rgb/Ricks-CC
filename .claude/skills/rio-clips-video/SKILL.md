@@ -3,6 +3,8 @@ name: rio-clips-video
 description: Make a Rio Clips animated story Short (vertical, about 60 s, Ricks Clips style) from idea to finished video - script, voice, shot plan, 3D look picture, moving test parts, sounds, checks, title and description. Use when the user asks for a new video idea, script, voice test, scene picture, shot plan, test video, next shots, sound effects, a fix to a scene, or a title and description for Rio Clips.
 ---
 
+**Hook rules: read `analysis/rio_clips/HOOK_FIX.md` before writing any script or first shot.**
+
 # Rio Clips video: the whole way of working
 
 Paths below are from the project folder; short `scripts/...` means `analysis/scripts/...`. In the packaged copy of this skill the same files are in `references/`, `scripts/` and `library/` beside this file; the scene scripts, models and voices are only in the project.
