@@ -8,7 +8,7 @@
 @tags #animation #story #funny
 @voice BOY=The boy (12)
 @voice OLLIE=Ollie (6), his little brother
-@voice GRUMBLE=Grumble, a giant furry monster
+@voice GRUMBLE=Grumble, the Whistler, a very tall thin monster
 @voice CLAW=Miss Claw, the king's very correct secretary
 @voice NIBS=Nibs, the tiny sock eater
 @voice MUM=Mum
@@ -18,20 +18,21 @@
 @voice GUIDE=The ghost house man
 
 # Boss, you'll miss the bus
-## His bedroom, dawn | A huge dark shape bends over the bed. Three rows of teeth. The boy sleeps in yellow striped pyjamas. | Slow zoom from the sleeping face up into the open mouth | floor creak, deep breath, one drip
+## His bedroom, dawn | A very tall, thin monster in a huge straw hat is folded under the ceiling. His long face hangs over the bed. A big sack on his back. The boy sleeps in yellow striped pyjamas. | Slow zoom from the sleeping face up under the hat | very quiet whistle, seven notes going up, sack clacks
 What if you were the king of monsters, but you pretended to be a normal kid?
-It's seven in the morning. You're asleep. Something as big as a car leans over your bed. It has two horns and three rows of teeth. It opens its mouth.
+It's seven in the morning. You're asleep. Something is standing over your bed. It's as thin as a ladder and as tall as a house. It has to fold itself twice to fit into your room. It has a big hat, and a sack full of lost toys that goes clack, clack, clack. It bends down. It whistles, very quietly, right next to your ear.
 GRUMBLE: Boss. You'll miss the bus.
 ## His bedroom, dawn | The boy does not even open his eyes. Tall thin Miss Claw holds up a tiny shirt with two long claws. Nibs offers one sock. | Zoom out until the whole room is full of monsters | clothes, tiny steps
 BOY: Five minutes, Grumble.
 GRUMBLE: That's what you said five minutes ago.
+In the old stories, people run when they hear that whistle. They call him the Whistler. You call him Grumble, because of his stomach.
 Miss Claw has ironed your shirt. Nibs has brought your socks. Well, your sock. He ate the other one.
 NIBS: It was a left one. I only eat left ones.
 ## Quick pictures of the job | Monsters under beds all over the world turn pillows, close windows, put teddies back into arms. | Fly from bedroom to bedroom, one zoom in each | cloth, small window click, snore
 Every monster under every bed in the world works for you. And since you became king, they don't scare anybody. They close windows. They pick up teddies. And when one side of your pillow is too warm, who do you think turns it round?
 
 # The rule
-## His bedroom, two years ago | A sock falls under the bed. A huge furry hand gives it back. The smaller boy points at it, very strict. | Zoom down to the dark gap, then fast out as the hand comes | soft drop, fur on wood
+## His bedroom, two years ago | A sock falls under the bed. A huge thin hand with very long fingers gives it back. The smaller boy points at it, very strict. | Zoom down to the dark gap, then fast out as the hand comes | soft drop, long fingers on wood
 It began two years ago. You dropped a sock under your bed. A hand gave it back.
 Any other child screams. But you'd had a very bad day.
 BOY: Hey! That's my sock! Put it down!
@@ -43,7 +44,11 @@ CLAW: Never give an order when a human is watching. If you do, the crown breaks.
 ## Under the bed | An empty little chair in the corner, with a cushion. The monsters look at it and go quiet. | Slow zoom to the empty chair | breath, silence
 BOY: Has that ever happened?
 CLAW: Once. To the king before you.
-Nobody said a word. There was a small empty chair in the corner. Grumble dusted it with his tail.
+Nobody said a word. There was a small empty chair in the corner. Grumble dusted it with his hat.
+## Garden, night | Grumble whistles next to the boy's ear, then from a far hill, a tiny thin line against the moon. | Fly from his ear to the far hill and back | quiet whistle, then a very loud one
+And he taught you something that nobody else knows. When the Whistler sounds loud, he's far away. When he sounds very quiet, he's right beside you.
+BOY: That's the wrong way round.
+GRUMBLE: That's what makes it a secret.
 
 # Can you check under my bed?
 ## Ollie's room, evening | Ollie, tiny, in a red dinosaur sleep suit, holds his blanket up to his nose. | Slow zoom to his big eyes above the blanket | blanket, clock
@@ -67,7 +72,7 @@ You turn off the light. You don't see the space. You're tired. You're a king.
 Your monsters are afraid of only two things. The first one is your mum's vacuum cleaner.
 MUM: Good morning, darling!
 GRUMBLE: It's her! It's her! Run!
-He's two metres wide. He tries to hide in the bread box.
+He's as tall as a house. He tries to hide in the bread box.
 ## Kitchen chair | Mum knits one single striped sock and drops it into the basket. Nibs looks at it like a birthday cake. | Zoom on the needles, then on the lonely sock | needles, soft drop
 Your mum doesn't see any of it. She knits. She always knits just one sock. Never two.
 BOY: Mum, where's the other one?
@@ -123,13 +128,13 @@ Everyone's laughing. And it isn't the nice laugh.
 # Everybody out
 ## His bedroom, Saturday evening | The boy throws the crown on the bed. The monsters stand in a row and look at their feet. | Slow zoom on him, then along the row of sad faces | spoons rattle, silence
 On Saturday, you close your bedroom door. You take off the crown.
-BOY: I want one normal night! One! No teeth! No claws! No cows!
+BOY: I want one normal night! One! No whistling! No claws! No cows!
 GRUMBLE: But boss, who'll turn your pillow?
 BOY: Out. All of you. That's an order!
 An order is an order. They can't say no.
-## Garden, dusk | A long line of monsters with little suitcases walks into the forest. Nibs carries one sock. Grumble turns round and waves. | Travel beside the line, end on Grumble's wave | suitcases on grass, wind
-They pack their little suitcases. They go out through the garden, one behind the other, into the forest. Grumble looks back once. He waves.
-You don't wave. You're looking for your pizza money.
+## Garden, dusk | A long line of monsters with little suitcases walks into the forest. Nibs carries one sock. Grumble goes last, turns round and waves his hat. | Travel beside the line, end on Grumble's wave | suitcases on grass, wind
+They pack their little suitcases. They go out through the garden, one behind the other, into the forest. Grumble goes last. He looks back once. He waves his hat.
+You don't wave. You're looking for your pizza money. Far away, a whistle gets louder, and louder.
 ## Ollie's room | Ollie in bed, blanket up to his nose, the space next to him. The boy stands in the door with his jacket on. | Slow zoom closer to Ollie with each line | zip, clock
 OLLIE: Can you check under my bed?
 BOY: Not now. I'm late.
@@ -146,15 +151,15 @@ At Zara's house, everything's wonderful. The pizza's hot. The chairs stand still
 It's the most normal evening of your life.
 ## Zara's living room, night | Everyone sleeps on mattresses. He is awake. He turns his pillow, and turns it again. | Slow zoom from above to his open eyes | cloth, rain begins
 Then the lights go out. Your pillow's warm. You turn it round. It's warm on that side too.
-You look at the dark corner. You listen. Nobody's breathing. Nobody's playing cards.
+You look at the dark corner. You listen. Nobody's whistling. Nobody's playing cards.
 You never thought that a room could be so empty.
 ## Zara's hall, night | Mum stands in the door in a wet raincoat. | Fast zoom to her face | bell, heavy rain
 Then the doorbell rings. It's your mum. She's wet, and she's got only one shoe on.
 MUM: Is Ollie with you?
-## Ollie's room, night | Open window. Under the bed lies a drawing: all the monsters, with exactly the right horns and teeth, and a small boy holding Grumble's finger. | Zoom slowly over the drawing, tooth by tooth | rain on the floor, paper
+## Ollie's room, night | Open window. Under the bed lies a drawing: all the monsters, with exactly the right hats and claws, and a small boy holding Grumble's finger. | Zoom slowly over the drawing, from hat to hat | rain on the floor, paper
 His bed's cold. The window's open. The sock basket's gone.
 And under his bed, there's a drawing. You pick it up.
-There's Grumble, with two horns and three rows of teeth. There's Miss Claw, with her hat. There's Nibs, with a sock. Everything's right. Every tooth. And in the middle, there's a very small boy, and he's holding Grumble's finger.
+There's Grumble, folded twice, with his hat and his sack. There's Miss Claw, with an iron. There's Nibs, with a sock. Everything's right. Every finger. And in the middle, there's a very small boy, and he's holding Grumble's finger.
 He knew.
 You said there was nobody there. He looked. There was nobody. So he's gone to bring them home.
 
@@ -188,14 +193,14 @@ You take the crown out of your jacket. You put it on.
 BOY: Grumble! Be a bridge!
 The crown cracks.
 ## River | The whole town suddenly sees them. Torches fall. Grumble throws himself across the water. | Fast travel along Grumble's body from one side to the other | gasps, giant splash, claws in mud
-And now everybody can see them. The torches fall into the mud. Someone says, oh. Someone says, teeth.
-Grumble throws his suitcase away, and he jumps. He lies down across the river, with his hands on your side and his feet on theirs. The water hits him like a train.
+And now everybody can see them. The torches fall into the mud. Someone says, oh. Someone very old says, the Whistler.
+Grumble puts down his sack, and he jumps. For the first time in his life, he unfolds completely. He's long. He's so long. He lies down across the river, with his hands on your side and his feet on theirs. The water hits him like a train.
 GRUMBLE: Come on, boss! I'm a bridge!
-## On Grumble's back | The boy runs over wet blue fur, from horn to horn. Miss Claw holds a tree with one arm and Grumble with the other. Nibs holds one single hair. | Run close behind him, one clear zoom on Nibs | wet fur, water, strained breath
-You run. Over his nose. Between his horns. Along his back. Miss Claw's holding his foot. The four card players are holding Miss Claw. And right at the end, Nibs is holding on to one hair.
+## On Grumble's back | The boy runs along a very long thin back, from patch to patch. Miss Claw holds a tree with one arm and Grumble's foot with the other. Nibs holds one shoelace. | Run close behind him, one clear zoom on Nibs | wet cloth, water, strained breath
+You run. Over his hat. Between his shoulders. Along his endless back. Miss Claw's holding his foot. The four card players are holding Miss Claw. And right at the end, Nibs is holding on to one shoelace.
 NIBS: I've got him! I've got all of him!
 ## The rock | Two hands reach for each other. Ollie holds out the basket first. | Slow zoom to the two hands | water, small sniff
-You reach down. The water's already at his knees.
+You run as far as his knees. You reach down. The water's already at his knees.
 BOY: Give me your hand!
 He gives you the basket.
 OLLIE: Socks first. They're hungry.
@@ -215,16 +220,17 @@ CLAW: Your Majesty. Your shirt.
 She puts your collar straight. She's always done that.
 CLAW: That was a very good order. It had no mistakes.
 And there's nobody there.
-## River bank | Grumble is only a face and one hand now. The boy holds one furry finger with both arms. | Very slow zoom on the finger in his arms, then it is empty | breath, mist, silence
+## River bank | Grumble is only a hat, a face and one hand now. The boy holds one long finger with both arms. | Very slow zoom on the finger in his arms, then it is empty | breath, mist, silence
 GRUMBLE: You'll miss the bus tomorrow, boss.
 BOY: Who'll wake me up?
 Grumble has to think. It's a terrible word for him.
 GRUMBLE: An alarm clock.
 You laugh. You hold his finger, as tightly as you can. And then you're only holding air.
+Very far away, or maybe very near, somebody whistles. Then it stops.
 BOY: I didn't wave. When you left. I didn't wave.
-In the wet grass, there's a very big, very warm shape.
+In the wet grass, there's a very long, very warm shape.
 ## Forest, morning light | The grown-ups scratch their heads around an old log. Zara holds a tiny suitcase behind her back and winks. | Travel past the grown-ups to Zara | birds, wet boots
-By the morning, the grown-ups are sure that it was a tree. Grown-ups are very good at that.
+By the morning, the grown-ups are sure that it was a long, thin tree. Grown-ups are very good at that.
 ZARA: I've never seen a tree with a suitcase.
 
 # You always stayed
@@ -253,18 +259,20 @@ OLLIE: Can I tell you a secret? He's waving.
 BOY: Who?
 Ollie reaches under his pillow. He takes out some spoons, some buttons and a lot of sticky tape. He puts it on his head. It falls down to his nose.
 OLLIE: I picked it all up. It wants someone who isn't afraid.
-## Ollie's room, night | We see the empty floor as the boy sees it. Ollie looks up high, at something huge, and listens. | Move from Ollie's eyes up to the empty air | one floor board creaks
+## Ollie's room, night | We see the empty floor as the boy sees it. Ollie looks up high, at something huge, and listens. | Move from Ollie's eyes up to the empty air | one floor board creaks, then the whistle, almost nothing
 BOY: They're here? Now?
 OLLIE: Grumble's on your foot. He says sorry.
-You look at your foot. You can't see anything. But it's very warm.
+You look at your foot. You can't see anything. But you listen. You hold your breath.
+And there it is. Seven notes. So quiet that you can hardly hear them.
+When he sounds loud, he's far away. When he sounds very quiet, he's right beside you.
 BOY: You mustn't give them orders, Ollie. If somebody's watching, it breaks.
 OLLIE: I don't give orders. I say please.
 You want to answer. Then you stop.
 The rule says orders. Hundreds of years, and so many kings. They all gave orders. Nobody ever tried please.
-## Ollie's room, night | Ollie folds his hands. One by one, warm and round, the monsters appear all around the bed. | Slow turn round the bed as each one appears, end on Grumble | one soft breath, then fur, claws, tiny steps
+## Ollie's room, night | Ollie folds his hands. One by one, warm and round, the monsters appear all around the bed. | Slow turn round the bed as each one appears, end on Grumble | one soft breath, then the whistle, claws, tiny steps
 OLLIE: Grumble? Could everyone in this house see you again? Please?
 It's silent. The crown shakes. One spoon. Two spoons. It holds.
-First, you see two horns. Then three rows of teeth. And it's the most beautiful smile you've ever seen.
+First, you see a big hat. Then a very long face, folded twice. And it's the most beautiful smile you've ever seen.
 GRUMBLE: Boss. You've missed the bus.
 You wave. You wave with both arms.
 
@@ -282,15 +290,15 @@ Every week. One sock. For thirty years.
 ## Ollie's room, night | Nibs walks up to her, very shy, and takes the sock with both hands. Grumble brings the small chair with the cushion. | Go down to Nibs, then slowly out to the whole room | tiny steps, a sniff, chair on wood
 Nibs goes to her. For the first time in his life, he doesn't eat it. He hugs it.
 Grumble has fetched the small chair. He's dusted it.
-MUM: You've got fat, Grumble.
-GRUMBLE: It's all left socks, ma'am.
+MUM: You've grown, Grumble.
+GRUMBLE: Only at both ends, ma'am.
 ## Ollie's room, Sunday morning | Mum, very strict, holds the hose of the red vacuum cleaner. Forty monsters dive under one tiny bed. The bed lifts up. | Quick zoom to the button, then out as the bed rises | click, vacuum, wild claws
-MUM: Good. Now, who left all this fur on my carpet?
+MUM: Good. Now, who left all this mud on my carpet?
 She turns on the vacuum cleaner.
 Forty monsters disappear under one small bed.
 
 # Who checks for monsters?
-## Monster cave, night | Grumble lies in a giant bed, his blanket up to his horns. Ollie, with the taped crown, holds a small lamp. | Slow zoom to Grumble's worried eyes | cave drip, giant blanket
+## Monster cave, night | Grumble lies in a giant bed, his blanket up to his hat. His feet stick out of the cave. Ollie, with the taped crown, holds a small lamp. | Slow zoom to Grumble's worried eyes | cave drip, giant blanket
 So now there's no king any more. There's only Ollie, who says please. And you go with him every evening.
 Because somebody else can't sleep.
 GRUMBLE: Ollie? Can you check under my bed?
