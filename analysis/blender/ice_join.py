@@ -2,7 +2,7 @@
 """Join the ice road hook test (0-4.7 s): frames K from ice_hook.py, untouched voice at one fixed gain + separate music and action sounds.   python ice_join.py [--sound]"""
 import os, sys, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); A = os.path.dirname(HERE); sys.path.insert(0, os.path.join(A, 'scripts')); sys.path.insert(0, HERE)
-SP = '/tmp/claude-0/s/543218172822/scratchpad'; os.environ.setdefault('GTFR', SP + '/ice_full')
+SP = '/tmp/claude-0/s/543218172822/scratchpad'; os.environ.setdefault('GTFR', SP + '/ice_full2')
 import wifi_join as J
 SR, FR = J.SR, J.FR; SCR = SP + '/ice_join'; OUT = os.path.join(A, 'rio_clips/ice_road/video'); [os.makedirs(d, exist_ok=True) for d in (OUT, SCR + '/g')]
 N = 141

@@ -350,3 +350,4 @@ Read `library/animation/DIRECTION_actions.md` as the example. Write a DIRECTION 
 - NEVER say Canadian ice road drivers leave the seat belt off: official advice there is to wear it. (Estonia's ice road does ban belts.)
 - RULE (user's numbers, 2026-12-31: 63 % hook loss from 1 to 3 s): follow `rio_clips/HOOK_FIX.md` for every hook. Strange dangerous thing already happening in frame 1, new event every 0.6-0.8 s, big emotion, no closed eyes, no half person, no calm start. Test the 3-second hook alone with the user first.
 - KEEP ice road script v2 UK with hook 1 "On this road, wearing a seat belt is illegal" (user: "Ok start the 3 second hook test", 2026-12-31): `rio_clips/ice_road/SCRIPT_v2_UK.md`.
+- NEVER (self-check, ice hook): a flag, pole or lamp directly behind a hat, so it looks like it grows out of it. Pure white flashes on wet things (ice, car): turn the sun's shine off (`visible_glossy = False`). Letters sewn on a 3D model's seats or badges: remove them.
