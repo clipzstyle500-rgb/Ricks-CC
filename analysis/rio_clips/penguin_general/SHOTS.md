@@ -113,4 +113,4 @@ Tuba, sword and bed: still to choose. People, hats, capes and medals: our own.
 - 31: the penguin takes a fish and leaves; the soldier turns the medal (1757-1768): a gold FISH. He holds it to the lens = same picture as frame 0 (loop).
 - Self-check fixes: camera zoom 0.4 -> about 0.6 %/frame plus a half circle, hat away from the edge, Commander steps aside so the penguin does not hide his face.
 - Learned: before deleting old frame folders look for links into them (pen_full8 links to pen_full3-7).
-- Full video: `video/penguin_general_full.mp4`. Waiting for the user's OK, then title and description.
+- Full video: `video/penguin_general_full.mp4` sent; the user went on to the title ("Title", 2026-12-31). Three titles sent, waiting for the pick (`TITLE_DESCRIPTION.md`).
