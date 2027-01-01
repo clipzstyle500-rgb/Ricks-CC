@@ -15,7 +15,7 @@ def pic(f):
     cv2.imwrite(SCR + '/g/%04d.png' % f, (np.clip(o, 0, 1) * 255 + .5).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 1])
 def sound():
     import librosa, pilots_video as PV; from scipy.io import wavfile; from scipy.ndimage import uniform_filter1d
-    n = int(N / 30 * SR); v, _ = librosa.load(os.path.join(A, 'rio_clips/voice/ice_uk_dialogue.mp3'), sr=SR); vr = np.sqrt((v[np.abs(v) > .02] ** 2).mean()); v = v[:n].copy(); fx = np.zeros(n)
+    n = int(N / 30 * SR); v, _ = librosa.load(os.path.join(A, 'rio_clips/voice/ice_uk_dialogue.mp3'), sr=SR); vr = np.sqrt((v[np.abs(v) > .02] ** 2).mean()); v = np.pad(v[:n], (0, max(0, n - len(v)))); fx = np.zeros(n)
     def put(x, t, g, nm):
         x = x.copy(); k = min(len(x) // 3, int(.08 * SR)); x[-k:] *= np.linspace(1, 0, k); q = min(len(x) // 6, int(.01 * SR)); x[:q] *= np.linspace(0, 1, q); s = max(0, int(t * SR)); x = x[max(0, -int(t * SR)):]; e = min(n, s + len(x)); fx[s:e] += x[:e - s] * g; w = x[:e - s] * g * vr * 2.6; print('  %-16s %5.2f s  %.1f dB (voice %.1f)' % (nm, t, 20 * np.log10(max(np.sqrt((w[i:i + 4800] ** 2).mean()) for i in range(0, max(1, len(w) - 4800), 2400))), 20 * np.log10(vr)))
     for f, nm, g, b, a in PK: x = J.snd(nm); p = int(np.argmax(np.convolve(np.abs(x), np.ones(960), 'same'))); i = max(0, p - int(b * SR)); put(x[i:p + int(a * SR)], f / 30 - (p - i) / SR, g, nm)
