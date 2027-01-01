@@ -8,7 +8,7 @@ import sys
 if '--take' not in sys.argv: sys.argv += ['--take', 'L']
 import ice_hook as IH
 from ice_hook import *
-import ice_under as IU, water_real as WR_
+import ice_under as IU, water_real as WR_, bugatti_anim as BA_
 F0, F1 = 133, 342; YS = -5.15; SX, SY = -.62, 7.0; PX, PY = .62, 7.05; SEA = (-2.42, -5.85)
 ROWS = [(122, .04, 1.52, 2.22, -1.9, -.30, 1.80, .1), (141, .06, 1.60, 1.62, -4.3, .10, 1.50, -.2), (156, .17, 1.50, 2.12, -4.9, .05, 1.72, 0), (176, -.22, 1.16, 3.35, -5.2, -.40, 2.40, .3), (196, -.60, .90, 4.10, -5.2, -.80, 2.90, .3), (214, -.50, .84, 4.45, -5.0, -.60, 3.40, .1), (230, -.10, .80, 5.00, -3.4, -.20, 3.90, -.1), (248, .05, .90, 5.10, 1.2, .0, 3.70, 0), (266, .06, 1.10, 4.30, 5.4, .05, 3.00, .2), (288, .05, 1.30, 3.80, 7.0, .10, 2.30, .2), (312, .11, 1.38, 3.32, 7.0, .25, 2.00, 0), (342, .11, 1.44, 2.90, 7.0, .40, 1.85, -.2)]
 PT = path(cam_keys(ROWS, F0, F1))
@@ -160,6 +160,12 @@ def cars(f, cam):
         x = x0 + s * v * (f - 290) / 30; M4 = Matrix.Translation((x, y, .012 * sin(f * 1.3 + i))) @ Matrix.Rotation(D2R(90 * s), 4, 'Z'); G['cr'][i].matrix_world = M4 if f > 244 else Matrix.Translation(HID)
         if f > 244: Pr = base(CD[i], .05 + .01 * sin(f * .4 + i)); R_.append((CD[i], M4 @ V((-.36, 1.41, .20)), 60 if s > 0 else 300, Pr, 'happy', 0.))
     return R_
+def lean_cards(f, cam, L, n0):
+    """The camera flies over the two men: lay their cards back to it, or their heads look squashed flat."""
+    from mathutils import Matrix as Mx
+    t = E_(f, 220, 237)
+    for i, q in enumerate(L):
+        o = BA_.card(n0 + i); hp = .62 * HT[q[0]]; c = V(q[1]) + V((0, 0, hp)); d = V(cam) - c; a = .85 * t * math.atan2(d.z, math.hypot(d.x, d.y)); o.rotation_euler.x = a; o.location = o.location + Mx.Rotation(o.rotation_euler.z, 3, 'Z') @ V((0, math.sin(a) * hp, hp * (1 - math.cos(a))))
 def apply_l(sc, f):
     G['hc'] = {1: (1.4, 0, .3), -1: (1.4, 0, -.3)}
     cam = set_cam(PT, f); bpy.data.materials['sea'].node_tree.nodes['WMAP'].inputs['Location'].default_value = (.010 * f, .018 * f, .02 * f); G['fill'].location = (cam.x - 1.4, cam.y - 2, 4.4); bpy.data.materials['icn'].node_tree.nodes['FRONT'].outputs[0].default_value = front(f); fr = front(f); [setattr(o, 'hide_render', f < FZ[0]) for o in bpy.data.objects if o.name.startswith('icn')]
@@ -173,5 +179,6 @@ def apply_l(sc, f):
     if f < 252: d, p = driverL(f, cam), policeL(f, cam); belt(f, cam, d); L_ += [p, d]
     if f >= 250: p, (tx, ty, an, z) = policeS(f, cam); L_.append(p); h = off_card(p[1], HT[KP] / 2.69, cam, tx, ty, .12); G['mal'].matrix_world = Matrix.Translation(h) @ Matrix.Rotation(-D2R(an), 4, 'Y')
     else: G['mal'].matrix_world = Matrix.Translation(HID)
-    people(cars(f, cam) + L_, cam)
+    C_ = cars(f, cam); people(C_ + L_, cam); [setattr(BA_.card(i).rotation_euler, 'x', 0) for i in range(len(C_ + L_))]
+    if 220 < f < 250: lean_cards(f, cam, L_, len(C_))
 if __name__ == '__main__': run('L', 'il_set', build_l, apply_l, PT, F0, F1)
