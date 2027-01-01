@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """King of Monsters (long video, 16:9), look picture: dawn, the Whistler is folded under the bedroom ceiling and wakes his boss for the school bus.
-python whistler_room.py OUT.png [--scale 50] [--samples 24] [--box x0,y0,x1,y1]        (first: scripts/fetch_textures.py ...)
-All shapes are built here (no downloaded models). Textures: Poly Haven (CC0). The Whistler is our own version of the folk legend El Silbon.
+python whistler_room.py OUT.png [--scale 50] [--samples 24] [--box x0,y0,x1,y1]        (first: scripts/fetch_models.py with the uids in M_, scripts/fetch_textures.py wood_planks plastered_wall_02 wood_floor_worn beige_wall_001)
+Models (Sketchfab, CC Attribution): "Wooden Bed" by AspectStudios, "Table Lamp" by rajatnidaria, "Nightstand" by Michael Belo, "Japanese School Backpack" by AFX/CGMotion 3DModel Maker, "Teddy Bear" by theacidrose, "Rocking Horse" by mervemacit,
+"Persian Qashqai Rug" by mfb64, "Wooden double hung window" by Marsy, "3 English Oak Set" by Yag1z, "Free Pillow" by VelesArt, "Messy Blanket - Old" by PolyDavid.
+Characters and sack are built here. Textures: Poly Haven (CC0). The Whistler is our own version of the folk legend El Silbon."""
 from zebra_farm import *
 from mathutils import noise
 q = random.Random(11); D2 = math.radians
@@ -9,6 +11,28 @@ RS.S['wr_boy'] = dict(B_, main=(250, 200, 64), sec=(255, 246, 224), accent=(255,
 E['doze'] = dict(E['closed'], mouth='smile')
 CAM = V((-.15, -6.3, 1.45)); TGT = V((.02, .8, 1.40)); X0, X1, Y1, HC = -3.05, 3.15, 2.35, 2.95
 BX, BY, BZ = .72, .35, .56                                                          # middle of the bed, mattress top
+
+
+M_ = dict(bed='4c4142075bda495986f2638decdcc50e', lamp='b0b170038cb24c94a443fbbb9205209e', stand='9ea0d9f8b64b438b9550e50aa5c59594', bag='608a48391a534d9aa67bbe82e2a96748', teddy='dae9249342744328ad6da4182e6010f7', horse='cef5f4c0aece4e8f8d670c0f27114d69', rug='fa968bf5d57a4265bedb233293870dc2', window='572f866f92664f6cb9ba8ebffa4ca803', oak='750fac732a8c453e9dd748f1396275fa', pillow='deefc95b9f5d49e8b4bc797a1573cd0b', blanket='bd98e1e96f9e4072bc03dcb6e529e09d')
+def real(key, size, M4, pick=None, rz=0., mat=None, warp=None):
+    """Real model: turned rz degrees, fitted to size (None = keep the proportion), stood with its bottom centre on the origin, then moved by M4."""
+    ms = [(n, m) for i, (n, m) in enumerate(load(M_[key])) if pick is None or pick(i, n)]; [m.transform(Matrix.Rotation(D2(rz), 4, 'Z')) for _, m in ms]; lo, hi = bbox([m for _, m in ms]); d = hi - lo; k0 = next(z / d[i] for i, z in enumerate(size) if z); k = [z / d[i] if z else k0 for i, z in enumerate(size)]; c = V(((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, lo.z)); r = []
+    for n, m in ms:
+        for v in m.vertices:
+            p = v.co - c; p = V((p.x * k[0], p.y * k[1], p.z * k[2])); v.co = warp(p) if warp else p
+        if mat: m.materials.clear(); m.materials.append(mat)
+        r.append(put(m, M4))
+    return r
+def tint(obs, c, sat=1.):
+    """Multiply the colour texture of real models."""
+    for t in {t for o in obs for t in o.data.materials if t}:
+        nt = t.node_tree; b = next((n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'), None)
+        if not b: continue
+        i = b.inputs['Base Color']; h = nt.nodes.new('ShaderNodeHueSaturation'); h.inputs['Saturation'].default_value = sat; m = nt.nodes.new('ShaderNodeMix'); m.data_type = 'RGBA'; m.blend_type = 'MULTIPLY'; m.inputs[0].default_value = 1; m.inputs[7].default_value = (*c, 1); m.clamp_result = False
+        if i.links: nt.links.new(i.links[0].from_socket, h.inputs['Color'])
+        else: h.inputs['Color'].default_value = i.default_value
+        nt.links.new(h.outputs[0], m.inputs[6]); nt.links.new(m.outputs[2], i)
+T_ = lambda x, y, z, rz=0., rx=0., ry=0.: Matrix.Translation((x, y, z)) @ Matrix.Rotation(D2(rz), 4, 'Z') @ Matrix.Rotation(D2(ry), 4, 'Y') @ Matrix.Rotation(D2(rx), 4, 'X')
 
 
 def cr(pts, n=14):
@@ -48,8 +72,8 @@ def torn(pts, r0, r1, m, fold=.1, a=0., b=.10, n=14):
 
 def scene(sc):
     BS.sky(sc, [(.49, (.95, .42, .30)), (.506, (.55, .24, .46)), (.53, (.16, .17, .52)), (.62, (.05, .09, .32))], .9)
-    wall = P('wl', 'beige_wall_001', 1.6, (.22, .40, .86), .5); wood = P('wd', 'wood_planks', .8, (.88, .58, .36), .8); dwd = P('dw', 'wood_planks', .6, (.50, .27, .16), .8); wht = P('wp', 'wood_planks', .9, (1.25, 1.15, 1.0), .3)
-    flr = P('fl', 'wood_planks', 1.3, (.78, .48, .30), .8); cel = P('ce', 'beige_wall_001', 1.8, (.92, .80, .64), .4)
+    wall = P('wl', 'plastered_wall_02', 2.2, (.155, .285, .66), 1.); wood = P('wd', 'wood_planks', .8, (.88, .58, .36), .8); dwd = P('dw', 'wood_planks', .6, (.50, .27, .16), .8); wht = P('wp', 'wood_planks', .9, (1.25, 1.15, 1.0), .3)
+    flr = P('fl', 'wood_floor_worn', 2.0, (1.0, .74, .56), 1.); cel = P('ce', 'beige_wall_001', 1.8, (.92, .80, .64), .4)
     # ---- room: back wall with a window right, left wall with a window that lets the low sun in
     box((0, -1.6, -.05), (9, 8.4, .1), flr); box((0, -1.6, HC + .05), (9, 8.4, .1), cel)
     wx, wz, ww, wh = 2.35, 1.62, .98, 1.16
@@ -59,20 +83,10 @@ def scene(sc):
     box((X1 + .06, -1.6, HC / 2), (.12, 8.4, HC), wall)
     for z, h, d in ((.09, .18, .035), (HC - .05, .10, .05)): box((0, Y1 - d / 2, z), (X1 - X0, d, h), wht); box((X0 + d / 2, -1.6, z), (d, 8, h), wht); box((X1 - d / 2, -1.6, z), (d, 8, h), wht)
     for x in (-2.0, 0, 2.0): box((x, -1.6, HC - .07), (.17, 8, .14), dwd)
-    def win(M4, w, h):
-        def f():
-            for x in (-w / 2, w / 2): box((x, 0, 0), (.08, .12, h + .08), wht)
-            for z in (-h / 2, h / 2): box((0, 0, z), (w + .164, .128, .084), wht)
-            box((0, .02, 0), (.045, .05, h), wht); box((0, .02, .08), (w, .056, .045), wht); box((0, -.07, -h / 2 - .05), (w + .30, .22, .045), wht)
-        grp(f, M4)
-    win(Matrix.Translation((wx, Y1, wz)), ww, wh); win(Matrix.Translation((X0, (lw[0] + lw[1]) / 2, (lw[2] + lw[3]) / 2)) @ Matrix.Rotation(D2(90), 4, 'Z'), lw[1] - lw[0], lw[3] - lw[2])
+    real('window', (ww + .20, .26, wh + .22), T_(wx, Y1, wz - wh / 2 - .11), lambda i, n: 'Object_2' in n); real('window', (lw[1] - lw[0] + .2, .26, lw[3] - lw[2] + .22), T_(X0, (lw[0] + lw[1]) / 2, lw[2] - .11, -90), lambda i, n: 'Object_2' in n)
     # outside: garden, dark forest edge, first sun
     box((3, 30, -1.2), (90, 54, .1), BS.tex_mat('gd', 'noise', (.04, .03, .07), (.08, .05, .11), scale=1.5))
-    bark = flat('brk', (.030, .016, .035), .9)
-    def tree(p, d, l, r, k, rr):
-        e = p + d * l; sweep('br', cr([p, p + d * l * .5 + V((rr.uniform(-.06, .06), 0, rr.uniform(-.04, .06))) * l, e], 4), lambda t: r * (1 - .38 * t), bark, 7)
-        if k: [tree(p + d * l * f, (d + V((a + rr.uniform(-.2, .2), rr.uniform(-.2, .2), rr.uniform(-.05, .35)))).normalized(), l * rr.uniform(.62, .80), r * .60, k - 1, rr) for f, a in ((1, -.55), (1, .50), (.68, rr.choice((-.8, .8))))]
-    for x, y, h, r, sd in ((4.15, 8.5, 1.35, .15, 2), (5.6, 12, 1.7, .19, 5), (3.3, 15, 1.2, .13, 8)): tree(V((x, y, -1.2)), V((.04, 0, 1)), h, r, 3, random.Random(sd))
+    tint(real('oak', (None, None, 3.6), T_(5.3, 10.5, -1.25, 15)), (.30, .24, .42), .5); tint(real('oak', (None, None, 4.2), T_(3.5, 17, -1.25, 200)), (.24, .20, .42), .4)
     # curtain (warm red accent repeats his scarf)
     cu = weave('cu', (.58, .10, .07), (.70, .16, .09), 70)
     for sx, w in ((-1, .24), (1, .22)):
@@ -81,10 +95,7 @@ def scene(sc):
     sweep('rod', [(wx - .85, Y1 - .13, wz + wh / 2 + .18), (min(wx + .74, X1 - .05), Y1 - .13, wz + wh / 2 + .18)], .018, dwd, 12); ball((wx - .86, Y1 - .13, wz + wh / 2 + .18), .038, dwd, seg=16)
     # ---- bed, long side to us, head on the right
     L_, W_ = 2.10, 1.05; xa, xb = BX - L_ / 2, BX + L_ / 2; ya, yb = BY - W_ / 2, BY + W_ / 2
-    for x, h in ((xa - .03, .78), (xb + .03, 1.12)):
-        for y in (ya, yb): sweep('bp', [(x, y, 0), (x, y, h)], .045, dwd, 16); ball((x, y, h + .03), .065, dwd, seg=20)
-        for k, z in enumerate((h - .10, h - .30)): box((x, BY, z), (.05, W_, .12), dwd)
-    box((BX, ya, .33), (L_, .05, .16), dwd); box((BX, yb, .33), (L_, .05, .16), dwd); box((BX, BY, .28), (L_, W_, .04), dwd)
+    BSZ = .745; real('bed', (L_ + .16, W_ + .10, None), T_(BX, BY, 0), lambda i, n: 'Object_4' in n, 180, warp=lambda p: V((p.x, p.y, p.z * BSZ)))
     sheet = weave('sh', (.86, .80, .68), (.94, .89, .78), 60, .2)
     def slab(name, x0, x1, y0, y1, z0, z1, m, r=.07, amp=.012, n=60):
         """Soft block: rounded box with small dents."""
@@ -92,25 +103,20 @@ def scene(sc):
         for v in o.data.vertices: p = V([v.co[i] * 2 * s[i] for i in range(3)]); k = V([max(-s[i] + r, min(s[i] - r, p[i])) for i in range(3)]); d = p - k; p = k + (d.normalized() * r if d.length > 1e-6 else d); v.co = p + c + V((0, 0, amp * noise.noise((p + c) * 5)))
         o.data.materials.append(m); bpy.ops.object.shade_smooth(); return o
     slab('mat', xa + .02, xb - .02, ya + .03, yb - .03, .32, BZ, sheet, .07)
-    # pillow
-    pil = weave('pi', (.90, .84, .72), (.97, .92, .82), 60, .2); bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24); o = bpy.context.object
-    for v in o.data.vertices: p = v.co.copy(); s = lambda a: math.copysign(abs(a) ** .55, a); v.co = V((s(p.x) * .30, s(p.y) * .42, p.z * .13 * (1 - .25 * (p.x ** 2) * (p.y ** 2)) + .012 * noise.noise(p * 3)))
-    o.data.materials.append(pil); bpy.ops.object.shade_smooth(); o.location = (xb - .34, BY + .20, BZ + .13); o.rotation_euler.y = D2(-20)
-    # quilt kicked to the foot end: squares in warm colours, hangs over the side
-    qc = [weave('q%d' % i, c, tuple(v * 1.18 for v in c), 80, .3) for i, c in enumerate(((.62, .15, .09), (.86, .52, .13), (.80, .70, .50), (.09, .26, .32)))]; nx, ny = 36, 96; x0, x1 = xa + .06, xa + .50; v = []
-    for j in range(ny + 1):
-        s = j / ny * 1.62; over = max(0, s - (W_ - .10)); y = yb - .06 - min(s, W_ - .10) - .16 * math.sin(min(1.57, over * 9)); z = BZ + .055 - max(0, over - .03)
-        for i in range(nx + 1): u = i / nx; w_ = noise.noise(V((u * 3.2, s * 2.6, 3))); v.append((x0 + (x1 - x0) * u + .03 * math.sin(s * 5) + .04 * w_ * (1 if over == 0 else .6), y - (.03 * w_ + .018 * math.sin(u * 17)) * (over > 0), z + (.05 * abs(w_) + .03 * math.sin(u * 9 + s * 3) ** 2) * (over == 0) + .015))
-    qo = mesh('quilt', v, [(j * (nx + 1) + i, j * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i) for j in range(ny) for i in range(nx)], qc[0], True); [qo.data.materials.append(m) for m in qc[1:]]
-    for k, p in enumerate(qo.data.polygons): i, j = k % nx, k // nx; p.material_index = ((i // 9) * 3 + (j // 13) * 5 + (i // 9) * (j // 13)) % 4
-    so = qo.modifiers.new('s', 'SOLIDIFY'); so.thickness = .035; so.offset = 1
+    # pillow and blanket (real scans); the blanket lies at the foot end and falls over the side
+    pil = weave('pi', (.90, .84, .72), (.97, .92, .82), 60, .2); real('pillow', (.60, .74, .27), T_(xb - .33, BY + .17, BZ - .015, 0, 0, -14), lambda i, n: 'Object_2' in n, 0, pil)
+    def fall(p):
+        y, h, r_ = p.y + yb - .57, p.z * 1., .07; o_ = ya + .05 - y
+        if o_ <= 0: return V((p.x, y, BZ - .01 + h))
+        a = min(o_ / r_, math.pi / 2); z0 = BZ - .01 - r_; rr_ = r_ + h * .55; return V((p.x, ya + .05 - rr_ * math.sin(a), z0 + rr_ * math.cos(a) - max(0, o_ - r_ * math.pi / 2)))
+    tint(real('blanket', (.50, 1.22, .15), T_(xa + .25, 0, 0), lambda i, n: True, 90, warp=fall), (2.1, 1.75, 1.45), 1.35)
     # eyes and a sock under the bed (Nibs)
     ew, ek = flat('ew', (.95, .93, .86), .3, emit=.25), flat('ek', (.01, .01, .012), .25); nb = weave('nb', (.10, .17, .13), (.16, .25, .18), 50); NX, NY = .62, ya + .18; ball((NX, NY + .12, .13), .13, nb, (1.05, 1, .95))
     for s in (-1, 1): ball((NX + s * .052, NY + .008, .16), .044, ew, seg=24); ball((NX + s * .052 + .012, NY - .030, .168), .018, ek, seg=16); sweep('er', cr([(NX + s * .08, NY + .10, .22), (NX + s * .12, NY + .10, .25), (NX + s * .10, NY + .10, .285)]), lambda t: .034 * (1 - t) + .006, nb, 12)
     sk = [flat('sk0', (.70, .12, .10), .8), flat('sk1', (.90, .84, .70), .8)]; sp = cr([(NX + .02, NY - .10, .045), (NX + .13, NY - .13, .045), (NX + .24, NY - .10, .045), (NX + .30, NY - .02, .045)], 10)
     for i in range(0, len(sp) - 3, 3): sweep('sok', sp[i:i + 4], .040, sk[i // 3 % 2], 18)
-    # round rug, school shoes, ball
-    for i, c in enumerate(((.62, .15, .09), (.86, .56, .16), (.80, .68, .48), (.08, .26, .32), (.80, .68, .48), (.86, .52, .13))): o = lathe('rug', [(1.18 - i * .2, .0), (1.17 - i * .2, .014 + .002 * i), (max(0, .96 - i * .2), .016 + .002 * i)], weave('rg%d' % i, c, tuple(a * 1.2 for a in c), 45, .8), 72); o.location = (-.55, -1.15, .002)
+    # rug, rocking horse
+    real('rug', (2.9, 1.75, .012), T_(-.25, -1.25, .002, 5)); real('horse', (None, None, .52), T_(-1.98, 1.72, 0, 8))
     # wall: drawing of the monsters (picture clue), one shelf on the left
     pa = flat('pap', (.93, .87, .72), .9); ink = flat('ink', (.10, .08, .10), .9); PX, PZ = -2.07, 1.46
     for dx, dz, w, h, a, nr in ((0, 0, .40, .52, 4, 0), (.09, -.50, .30, .36, -5, 1)):
@@ -125,9 +131,15 @@ def scene(sc):
     sd = V((1, .66, -.20)); bpy.ops.object.light_add(type='SUN', rotation=sd.to_track_quat('-Z', 'Y').to_euler()); s = bpy.context.object.data; s.energy = 5.5; s.color = (.50, .68, 1); s.angle = D2(.8)
     def area(loc, to, e, size, col): a = bpy.data.lights.new('a', 'AREA'); a.energy = e; a.size = size; a.color = col; o = bpy.data.objects.new('a', a); bpy.context.collection.objects.link(o); o.location = loc; o.rotation_euler = (V(to) - V(loc)).to_track_quat('-Z', 'Y').to_euler()
     area((-.6, -4.6, 2.5), (.4, .6, 1.1), 62, 2.6, (.62, .72, 1)); area((-2.6, -1.0, 1.7), (.2, .8, 1.7), 34, 1.0, (.42, .60, 1)); area((-2.75, 1.9, 1.5), (-1.8, .9, 1.5), 7, .5, (.40, .60, 1)); area((-.3, 2.1, 1.0), (-.3, 1.2, 2.5), 4, .5, (.45, .62, 1))
-    lx, ly = 2.33, .34; o = lathe('stl', [(0, .60), (.23, .60), (.24, .58), (.23, .555), (0, .555)], dwd, 40); o.location = (lx, ly, 0); [sweep('sl', [(lx + .13 * math.cos(a), ly + .13 * math.sin(a), .57), (lx + .20 * math.cos(a), ly + .20 * math.sin(a), 0)], .022, dwd, 12) for a in (.5, 2.6, 4.7)]
-    o = lathe('lb', [(0, 0), (.075, 0), (.080, .015), (.03, .03), (.022, .06), (.055, .11), (.050, .16), (.014, .19), (.012, .26)], flat('lbm', (.09, .30, .34), .25), 36); o.location = (lx, ly, .60); sh_ = bpy.data.materials.new('shd'); sh_.use_nodes = True; b_ = sh_.node_tree.nodes['Principled BSDF']; b_.inputs['Base Color'].default_value = (.9, .52, .20, 1); b_.inputs['Emission Color'].default_value = (1, .50, .16, 1); b_.inputs['Emission Strength'].default_value = 1.5; o = lathe('shd', [(.155, .21), (.090, .40)], sh_, 40); o.location = (lx, ly, .60); o.visible_shadow = False
-    a = bpy.data.lights.new('lp', 'POINT'); a.energy = 34; a.color = (1, .55, .22); a.shadow_soft_size = .08; o = bpy.data.objects.new('lp', a); bpy.context.collection.objects.link(o); o.location = (lx, ly, .92); area((1.85, -1.5, 1.25), (.90, 0, 1.75), 42, .4, (1, .62, .32))
+    lx, ly = 2.40, .42; real('stand', (.56, .56, .60), T_(lx, ly, 0, 20)); lm = real('lamp', (None, None, .50), T_(lx, ly, .60, 30))
+    for o in lm:
+        for t in o.data.materials:
+            if t.name.split('.')[0] in ('blinn4', 'blinn5', 'blinn6', 'blinn7', 'blinn8'):
+                b_ = next(n for n in t.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'); o.visible_shadow = False; l_ = b_.inputs['Base Color'].links
+                if l_: mm = t.node_tree.nodes.new('ShaderNodeMix'); mm.data_type = 'RGBA'; mm.blend_type = 'MULTIPLY'; mm.inputs[0].default_value = 1; mm.inputs[7].default_value = (1, .66, .34, 1); t.node_tree.links.new(l_[0].from_socket, mm.inputs[6]); t.node_tree.links.new(mm.outputs[2], b_.inputs['Emission Color'])
+                else: b_.inputs['Emission Color'].default_value = (1, .66, .34, 1)
+                b_.inputs['Emission Strength'].default_value = .85
+    a = bpy.data.lights.new('lp', 'POINT'); a.energy = 34; a.color = (1, .55, .22); a.shadow_soft_size = .08; o = bpy.data.objects.new('lp', a); bpy.context.collection.objects.link(o); o.location = (lx, ly, .97); area((1.85, -1.5, 1.25), (.90, 0, 1.75), 42, .4, (1, .62, .32))
     mo = bpy.data.materials.new('moon'); mo.use_nodes = True; nt = mo.node_tree; em = nt.nodes.new('ShaderNodeEmission'); n = nt.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = 1.6; r = nt.nodes.new('ShaderNodeValToRGB'); r.color_ramp.elements[0].position = .38; r.color_ramp.elements[1].position = .58; r.color_ramp.elements[0].color = (.62, .70, .82, 1); r.color_ramp.elements[1].color = (1, .97, .88, 1); tc = nt.nodes.new('ShaderNodeTexCoord'); nt.links.new(tc.outputs['Object'], n.inputs['Vector']); nt.links.new(n.outputs['Fac'], r.inputs[0]); nt.links.new(r.outputs[0], em.inputs['Color']); em.inputs['Strength'].default_value = 1.1; nt.links.new(em.outputs[0], nt.nodes['Material Output'].inputs['Surface'])
     dm = 60; mp = CAM + (V((2.50, Y1, 1.86)) - CAM) * (dm / (Y1 - CAM.y)); ball(mp, 1.45, mo, seg=48)
     bpy.context.view_layer.update(); shoot()
@@ -161,8 +173,8 @@ def whistler():
             t = (k + .5) / 6 - .5
             for a_, b_ in (((t, -.62), (t, -.40)), ((t, .40), (t, .62)), ((-.62, t), (-.40, t)), ((.40, t), (.62, t))): sweep('stc', [at(*a_, .020), at(*b_, .022)], .0065, thr, 6)
     patch(SX + .17, SZ - .20, .24, .22, .12, (.20, .13, .16)); patch(SX - .22, SZ + .02, .17, .20, -.15, (.30, .20, .12)); ln = [srf(SX - .02 + .04 * math.sin(t * 5), SZ + .26 - .34 * t, .016) for t in np.linspace(0, 1, 14)]; sweep('sm', ln, .006, dark, 6); [sweep('stc', [p + V((-.035, -.006, .010)), p + V((.035, -.006, -.010))], .0065, thr, 6) for p in ln[1::2]]
-    fur = BS.tex_mat('ted', 'noise', (.42, .22, .09), (.60, .34, .15), scale=60, bump=1.); tx, ty, tz = SX + .50, SY - .26, SZ + .27; ball((tx, ty, tz), .115, fur); [ball((tx + s * .085, ty, tz + .085), .042, fur, seg=20) for s in (-1, 1)]; ball((tx, ty - .095, tz - .03), .045, flat('mz', (.80, .62, .40), .8), (1, .8, .8), 20); ball((tx, ty - .135, tz - .015), .014, pup, seg=12); [ball((tx + s * .042, ty - .104, tz + .025), .013, pup, seg=12) for s in (-1, 1)]
-    ball((SX - .25, SY - .24, SZ + .31), .085, flat('bal', (.86, .56, .12), .3)); [sweep('rp', [(SX - .10 + dx, 1.075 +   .176 * math.cos(a), 2.57 +   .176 * math.sin(a)) for a in np.linspace(0, 6.283, 40)], .015, rope, 10) for dx in (0, .035)]; tube([(SX - .08, SY - .12, SZ + .36), (SX - .09, SY - .15, 2.40), (SX - .09, 1.26, 2.52)], .017, .017, rope)
+    tint(real('teddy', (None, None, .50), T_(SX - .22, SY - .20, SZ + .11, -6, 0, -20)), (1.7, 1.6, 1.5))
+    [sweep('rp', [(SX - .10 + dx, 1.075 +   .176 * math.cos(a), 2.57 +   .176 * math.sin(a)) for a in np.linspace(0, 6.283, 40)], .015, rope, 10) for dx in (0, .035)]; tube([(SX - .08, SY - .12, SZ + .36), (SX - .09, SY - .15, 2.40), (SX - .09, 1.26, 2.52)], .017, .017, rope)
     bone = BS.tex_mat('bon', 'noise', (.50, .42, .30), (.80, .72, .56), scale=14, bump=.4)
     for (x0, z0), (x1, z1) in (((-.42, .20), (-.70, .40)), ((-.50, -.05), (-.80, -.10)), ((.52, -.16), (.80, -.05)), ((.40, -.36), (.62, -.55))):
         a, b = V((SX + x0, SY - .12, SZ + z0)), V((SX + x1, SY - .22, SZ + z1)); d = (b - a).normalized(); n_ = V((-d.z, 0, d.x)); sweep('bon', [a.lerp(b, t) for t in np.linspace(0, 1, 14)], lambda t: .022 + .010 * (2 * t - 1) ** 4, bone, 16); [ball(b + d * .012 + n_ * k * .026, .034, bone, seg=20) for k in (-1, 1)]
@@ -230,10 +242,9 @@ def whistler():
     shl = V((.36, .98, 2.50)); wr1 = V((1.87, -.09, 1.31)); el = V((1.76, .66, 1.96)); torn([shl, (.98, .92, 2.36), (1.42, .82, 2.20)], .078, .066, shirt, .14, 0, .16); tube([(1.2, .88, 2.29), el], .036, .032, skin); ball(el, .054, skin); tube([el, (1.90, .28, 1.62), wr1], .034, .026, skin); ball(wr1, .038, skin, seg=20); rest(wr1, V((1.80, -.175, 1.15)))
     wr2 = V((-.66, -.10, 1.40)); el = V((-.58, .14, 2.02)); torn([V((.10, 1.0, 2.52)), (-.08, .62, 2.36), (-.30, .36, 2.20)], .078, .064, shirt, .14, 0, .15); tube([(-.14, .52, 2.30), el], .036, .032, skin); ball(el, .054, skin); tube([el, (-.70, -.02, 1.72), wr2], .034, .026, skin); ball(wr2, .038, skin, seg=20); grip(wr2)
     # school bag in his left hand
-    bx, by, bz = wr2.x, wr2.y - .02, wr2.z - .42; bg, bg2 = weave('bg', (.06, .30, .34), (.09, .38, .42), 90, .4), weave('bg2', (.86, .54, .12), (.94, .64, .18), 90, .4); so = lambda n, c, s, m, e: rb(n, c, s, m, e)
-    rb('bag', (bx, by, bz), (.36, .19, .42), bg, .08); rb('bgp', (bx, by - .10, bz - .08), (.27, .08, .20), bg2, .04); rb('bgf', (bx, by - .03, bz + .13), (.375, .20, .17), bg2, .07); sweep('bgh', cr([(bx - .092, by, bz + .19), (bx - .088, by, bz + .27), (bx - .06, by, bz + .30), (bx + .06, by, bz + .30), (bx + .088, by, bz + .27), (bx + .092, by, bz + .19)]), .015, bg2, 10)
-    for s in (-1, 1): sweep('bgs', cr([(bx + s * .13, by + .09, bz + .17), (bx + s * .20, by + .13, bz - .02), (bx + s * .14, by + .09, bz - .19)]), .017, bg2, 8)
-    ball((bx, by - .14, bz + .055), .018, flat('bk', (.85, .72, .40), .25, metal=1), seg=14)
+    BGH = .60; ob = real('bag', (None, None, BGH), T_(0, 0, 0)); bpy.context.view_layer.update(); tp = [o.matrix_world @ v.co for o in ob for v in o.data.vertices]; tp = [p for p in tp if p.z > BGH * .965]; c = sum(tp, V()) / len(tp)
+    for o in ob: o.matrix_world = Matrix.Translation(V((wr2.x, wr2.y - .02, wr2.z - .215)) - V((c.x, c.y, BGH))) @ o.matrix_world
+    hx, hy, hz_ = wr2.x, wr2.y - .02, wr2.z - .12; rl = flat('rlh', (.30, .022, .028), .38); sweep('bgh', cr([(hx - .105, hy, hz_ - .125), (hx - .100, hy, hz_ - .045), (hx - .066, hy, hz_), (hx + .066, hy, hz_), (hx + .100, hy, hz_ - .045), (hx + .105, hy, hz_ - .125)]), .0135, rl, 14); [ball((hx + k * .105, hy, hz_ - .118), .024, flat('brs2', (.80, .62, .30), .25, metal=1), (1, 1, .55), 18) for k in (-1, 1)]
 def qp(n, c): return weave(n, c, tuple(a * 1.2 for a in c), 70)
 def rb(name, c, s, m, r):
     box(c, s, m); o = bpy.context.object if bpy.context.object and tuple(round(a, 3) for a in bpy.context.object.location) == tuple(round(a, 3) for a in c) else [o for o in bpy.data.objects if o.type == 'MESH'][-1]

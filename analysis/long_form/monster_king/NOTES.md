@@ -19,3 +19,5 @@ Rules kept: no Rio character, hero not a white round head with a blue hoodie, no
 
 **2026-12-31, version 2** (user: "Monster like El Silbón ok"): Grumble is now the Whistler, our own friendly version of the old South American folk legend El Silbón (very tall and thin, big hat, sack on his back, whistles seven notes). Used from the legend: a loud whistle = far, a quiet one = near. New plant: the boy cannot see him, hears the whistle almost not at all, and knows he is right beside him.
 Kept away from the legend: no father story, no killing. The user's pictures (same day) show bones, so the sack has bones; joke: they are for the neighbour's dog. Name on purpose not "El Silbón".
+
+**Credits for the description** (Sketchfab, CC Attribution): "Wooden Bed" by AspectStudios, "Table Lamp" by rajatnidaria, "Nightstand" by Michael Belo, "Japanese School Backpack" by AFX/CGMotion 3DModel Maker, "Teddy Bear" by theacidrose, "Rocking Horse" by mervemacit, "Persian Qashqai Rug" by mfb64, "Wooden double hung window" by Marsy, "3 English Oak Set" by Yag1z, "Free Pillow" by VelesArt, "Messy Blanket - Old" by PolyDavid.
