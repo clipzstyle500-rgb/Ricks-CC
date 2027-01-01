@@ -1,6 +1,6 @@
 # The Road Where Seat Belts Are Illegal (UK): shot plan
 Voice: `voice/ice_uk_dialogue.mp3`, 45.76 s, 30 fps = 1373 frames. No pause in it is longer than 0.3 s (measured).
-Status: hook (shot 1) approved ("Ok start the shot plan", 2026-12-31). Shots 2-17 wait for the user's ok. Next: look picture of shot 11 (car on top, water and wave under the ice).
+Status: shots 1-7 approved ("Good", 2027-01-01). Now building takes N + O (shots 8-14).
 
 ## People
 - **Driver ("you"):** same as the hook: teal beanie, ginger tufts, yellow jumper, small red open-top car, wheel on the right side.

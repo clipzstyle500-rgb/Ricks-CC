@@ -358,3 +358,4 @@ Read `library/animation/DIRECTION_actions.md` as the example. Write a DIRECTION 
 - NEVER let a driver's arm run across his chest: it looks like a seat belt (near elbow on the door, hand up beside the head, in front of something light).
 - NEVER let a head look squashed flat when the camera looks down on a person: lay the person's card back to the camera (`lean_cards` in `blender/ice_sea.py`).
 - KEEP ice road look picture v2 (user: "Ok", 2027-01-01): `rio_clips/ice_road/pictures/look_shot11.png`. Real water, real foam, real seal with a grumpy face, real herring; drawn driver with tea cup on top.
+- KEEP ice road shots 1-7 (user: "Good", 2027-01-01): `rio_clips/ice_road/video/ice_part1_20s.mp4`. Calm gold and blue morning drive, far pull-back to a tiny red car, tea cup on the dashboard, real seal under clear ice, crack, hat hop, own real sound for each action.
