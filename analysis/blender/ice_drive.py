@@ -85,7 +85,9 @@ def build_m():
     # ---- the ice road: low snow bank behind, poles with flags, ice blocks
     R_ = Matrix((( HD.x, NB.x, 0, 0), (HD.y, NB.y, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1))); bk = lambda u, v: -.10 + .52 * math.exp(-((v - 3.35 - .22 * sin(u * .9) - .12 * sin(u * 2.3 + 1)) / (.42 + .12 * sin(u * 1.7))) ** 2) * (.72 + .26 * sin(u * 1.3) + .20 * sin(u * 3.1 + 2 * v) + .10 * sin(u * 7 + 5 * v)); o = Z.grid('bnk', -22, 62, 2.0, 4.8, 520, 26, bk, snow); o.data.transform(R_)
     pw, of = flat('pw', (.28, .16, .08), .8), flat('ofl', (.96, .24, .02), .6, emit=.10)
-    for i, u in enumerate(FLG): p = HD * float(u) + NB * 3.1; box((p.x, p.y, .85), (.055, .055, 1.9), pw); mesh('flg', [(p.x + .03, p.y, 1.78), (p.x + .62, p.y - .05, 1.70 + .05 * sin(i)), (p.x + .60, p.y + .04, 1.32), (p.x + .03, p.y, 1.38)], [(0, 1, 2, 3)], of)
+    for i, u in enumerate(FLG):
+        if i == 5: continue                                                                # this flag stood right behind his hat (frames 500-515)
+        p = HD * float(u) + NB * 3.1; box((p.x, p.y, .85), (.055, .055, 1.9), pw); mesh('flg', [(p.x + .03, p.y, 1.78), (p.x + .62, p.y - .05, 1.70 + .05 * sin(i)), (p.x + .60, p.y + .04, 1.32), (p.x + .03, p.y, 1.38)], [(0, 1, 2, 3)], of)
     for _ in range(90): p = HD * rr.uniform(-20, 60) + NB * rr.choice((rr.uniform(4.2, 16), rr.uniform(4.2, 9))); r = rr.uniform(.08, .34); chunk(p, r, rr, sd if rr.random() < .6 else snow)
     IH.car(); G['cup'] = grp('cup', made(lambda: [AH.put(m) for n, m in AH.load(AH.S_['cup'])])); tm = flat('tea', (.40, .14, .03), .10); nr, na = 14, 40; vs = [(0, 0, 0)] + [(.056 * (i + 1) / nr * cos(a), .056 * (i + 1) / nr * sin(a), 0) for i in range(nr) for a in np.linspace(0, 6.2832, na, endpoint=False)]; fs = [(0, 1 + j, 1 + (j + 1) % na) for j in range(na)] + [(1 + i * na + j, 1 + (i + 1) * na + j, 1 + (i + 1) * na + (j + 1) % na, 1 + i * na + (j + 1) % na) for i in range(nr - 1) for j in range(na)]; t = mesh('teas', vs, fs, tm, True); t.parent = G['cup']; t.location = (0, 0, .098); G['tea'] = t
     G['seal'] = grp('seal', made(IU.seal))
