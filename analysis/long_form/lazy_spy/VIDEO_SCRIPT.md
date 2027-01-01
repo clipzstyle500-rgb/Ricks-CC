@@ -1,5 +1,5 @@
 # You're the World's BEST SPY, but Your Family Thinks You're LAZY
-Rio Clips, YouTube long video, 16:9. About 9:45, 2144 words, 57 scenes, 17 chapters. Times are a plan; the real voice sets the final times.
+Rio Clips, YouTube long video, 16:9. About 9:45, 2145 words, 57 scenes, 17 chapters. Times are a plan; the real voice sets the final times.
 ## Titles
 1. You're the World's BEST SPY, but Your Family Thinks You're LAZY
 2. He Saves the WORLD Every Night. His Dad Calls Him LAZY.
@@ -20,10 +20,10 @@ CHAPTERS
 2:46 The lazy prize
 3:13 Nora's notebook
 3:45 Doctor Hurry
-4:22 Everywhere except here
+4:23 Everywhere except here
 5:17 The blanket
 5:56 The lake
-6:26 Don't be seen
+6:27 Don't be seen
 6:52 The big one
 7:44 So that's why you're tired
 8:13 Later
@@ -48,11 +48,11 @@ The narrator (Rio voice) reads everything that is not a spoken line.
 ## 0:00 Chapter 1: Good morning, lazy
 
 ### Scene 1 (0:00–0:16) Living room, morning
-- **Picture:** A boy of fourteen with messy ginger hair, in a green hoodie and one sock, sleeps upside down on an old orange sofa. An old checked blanket covers him. A fat grey cat sleeps on his feet. Mum, Dad and Nora stand in a row and look at him.
-- **Camera:** Slow zoom from the three angry faces down to his open mouth
+- **Picture:** A boy of fourteen with messy ginger hair and a green jacket sleeps across an old orange sofa, head hanging down, one hand on the floor. A fat grey cat sleeps by his feet. Dad, Nora and Mum stand in a row and look at him, hands on hips. Behind him, where nobody looks: a penguin, a golden case, and a black helicopter in the window.
+- **Camera:** Slow zoom out from his open mouth, past the angry faces, to the helicopter
 - **Sounds:** snore, clock, cat purr
 
-> **NARRATOR:** What if you were the best spy in the world, but your whole family thought you were lazy? It's noon. You're asleep on the sofa. Your head is on the floor and your feet are on the cat.  
+> **NARRATOR:** What if you were the best spy in the world, but your whole family thought you were lazy? It's noon. You're asleep on the sofa. Your head's nearly on the floor and your feet are nearly on the cat.  
 > **DAD:** He was there last night. He's there now. He hasn't moved once.  
 > **MUM:** Maybe he's growing.  
 > **NORA:** Into what? A cushion?  
@@ -135,7 +135,7 @@ The narrator (Rio voice) reads everything that is not a spoken line.
 
 ## 1:35 Chapter 3: The rule
 
-### Scene 11 (1:35–1:49) Control room
+### Scene 11 (1:35–1:50) Control room
 - **Picture:** A dark screen with only two shining points, far apart and half closed. The boy stands very straight in front of it.
 - **Camera:** Very slow zoom to the two points
 - **Sounds:** deep quiet hum, one small scratch
@@ -145,7 +145,7 @@ The narrator (Rio voice) reads everything that is not a spoken line.
 > **BOY:** I had a penguin, sir.  
 > **ONE:** I don't like birds that can't be caught. Now, remind me of the rule.  
 
-### Scene 12 (1:49–2:02) Control room
+### Scene 12 (1:50–2:02) Control room
 - **Picture:** The boy looks up at the ceiling. Through it we hear the family's steps and laughter.
 - **Camera:** Slow zoom to his face as he looks up
 - **Sounds:** steps above, a laugh, plates
@@ -166,7 +166,7 @@ The narrator (Rio voice) reads everything that is not a spoken line.
 > **NARRATOR:** And every Saturday, you say the same thing.  
 > **BOY:** Later, Dad.  
 
-### Scene 14 (2:16–2:24) Garden, dusk
+### Scene 14 (2:16–2:25) Garden, dusk
 - **Picture:** Dad practises alone. He throws the line at a red bucket and hits the garden gnome, the washing, his own hat. Behind the window, one of the boy's eyes is a little open.
 - **Camera:** Follow the hook through the air, end on the half open eye
 - **Sounds:** line, gnome, cloth, a small ouch
@@ -175,7 +175,7 @@ The narrator (Rio voice) reads everything that is not a spoken line.
 > **DAD:** Wrist. Wait. Let go.  
 > **NARRATOR:** He's caught the gnome, though. Twice.  
 
-### Scene 15 (2:24–2:32) Front door, Sunday
+### Scene 15 (2:25–2:32) Front door, Sunday
 - **Picture:** The short rod leans beside the door in the morning sun. Then in evening light, in the same place, untouched. Dad's hand takes it away.
 - **Camera:** Hold close on the rod while the light travels over it, slow zoom in
 - **Sounds:** birds, then crickets, one soft step
@@ -214,7 +214,7 @@ The narrator (Rio voice) reads everything that is not a spoken line.
 
 ## 3:13 Chapter 6: Nora's notebook
 
-### Scene 19 (3:13–3:22) Behind the sofa
+### Scene 19 (3:13–3:23) Behind the sofa
 - **Picture:** Nora lies on the floor with a magnifying glass and a notebook full of little drawings of her sleeping brother, all exactly the same.
 - **Camera:** Zoom over the same drawing again and again, then to her narrow eyes
 - **Sounds:** pencil, snore, page turning
@@ -222,7 +222,7 @@ The narrator (Rio voice) reads everything that is not a spoken line.
 > **NARRATOR:** There's one person in the house who thinks something's wrong. She's eleven, and she's got a notebook.  
 > **NORA:** Nobody can be that tired from doing nothing. He's either ill, or he's very, very good at it.  
 
-### Scene 20 (3:22–3:31) School toilet and desert
+### Scene 20 (3:23–3:32) School toilet and desert
 - **Picture:** He goes into the toilet in a winter coat. One second later he comes out with a sunburnt nose, sand in his hair and a parrot on his shoulder. Nora waits outside the door.
 - **Camera:** Fast zoom in on the closing door, hard stop, zoom out as it opens
 - **Sounds:** toilet door, a far explosion, parrot, sand falling
@@ -232,7 +232,7 @@ The narrator (Rio voice) reads everything that is not a spoken line.
 > **BOY:** It was a long queue.  
 > **NARRATOR:** She writes it down.  
 
-### Scene 21 (3:31–3:45) The sofa
+### Scene 21 (3:32–3:45) The sofa
 - **Picture:** Nora's hand feels between the cushions, closer and closer to the third one. The boy, pretending to sleep, sweats. The cat puts one fat paw on her hand.
 - **Camera:** Very slow zoom on the hand, stop on the paw
 - **Sounds:** springs, heart, one short hiss
@@ -251,14 +251,14 @@ The narrator (Rio voice) reads everything that is not a spoken line.
 > **NARRATOR:** On Tuesday night, the red telephone rings. It's a president. One of the big ones.  
 > **PRESIDENT:** Cushion, help us! Nobody here has slept for three days!  
 
-### Scene 23 (3:52–4:00) Map room under the sofa
+### Scene 23 (3:52–4:01) Map room under the sofa
 - **Picture:** Small lights on a map of the world go from blue to red, one after the other.
 - **Camera:** Zoom from one light out to the whole map
 - **Sounds:** small beeps, closer and closer
 
 > **NARRATOR:** It's the same in nine cities. Every time people close their eyes, a bell rings. So loud that the cows fall over. And there's only one man who hates sleep that much.  
 
-### Scene 24 (4:00–4:15) Inside a flying ship
+### Scene 24 (4:01–4:15) Inside a flying ship
 - **Picture:** A very thin man with huge red eyes and four coffee cups runs on the spot. His hair stands up. Behind him, a bell as big as a house.
 - **Camera:** Fast zoom past the cups to his red eyes, then up the giant bell
 - **Sounds:** running feet, cups, a low metal hum
@@ -267,7 +267,7 @@ The narrator (Rio voice) reads everything that is not a spoken line.
 > **NARRATOR:** Doctor Hurry. He hasn't slept for twenty years. He hasn't sat down since spring. And now he's built the biggest alarm clock in the world.  
 > **HURRY:** On Sunday, I ring it once. Once! And nobody will ever fall asleep again!  
 
-### Scene 25 (4:15–4:22) Control room
+### Scene 25 (4:15–4:23) Control room
 - **Picture:** The two shining points open wide for the first time.
 - **Camera:** Quick zoom to the two points
 - **Sounds:** hum stops, a sharp hiss
@@ -276,16 +276,16 @@ The narrator (Rio voice) reads everything that is not a spoken line.
 > **NARRATOR:** You've never heard Number One sound frightened before.  
 > **ONE:** Cushion. This is the most important mission in the history of the world. Find that bell.  
 
-## 4:22 Chapter 8: Everywhere except here
+## 4:23 Chapter 8: Everywhere except here
 
-### Scene 26 (4:22–4:27) Around the world
+### Scene 26 (4:23–4:28) Around the world
 - **Picture:** The boy searches a volcano with a torch, a pyramid with a ladder, an iceberg with a hair dryer. The penguin helps.
 - **Camera:** One long flight from place to place, a zoom in at each
 - **Sounds:** lava, sand, ice, penguin steps
 
 > **NARRATOR:** You look for it for four days. Inside a volcano. Under a pyramid. You even ask the penguin.  
 
-### Scene 27 (4:27–4:41) Mountain top, night
+### Scene 27 (4:28–4:41) Mountain top, night
 - **Picture:** Twenty helicopters, searchlights and soldiers on ropes. In the middle of all the lights stands one small goat with one small bell.
 - **Camera:** Fast zoom from the helicopters down to the goat's bell
 - **Sounds:** helicopters, boots, one tiny ting
@@ -305,7 +305,7 @@ The narrator (Rio voice) reads everything that is not a spoken line.
 > **NORA:** You didn't catch one before Monday either.  
 > **NARRATOR:** Everybody laughs. You don't hear any of it. You're asleep, standing up, with your head in the fridge.  
 
-### Scene 29 (4:57–5:03) Kitchen
+### Scene 29 (4:57–5:04) Kitchen
 - **Picture:** Dad holds out the short rod. The boy wakes up and his wrist shakes with a tiny red light under the sleeve.
 - **Camera:** Zoom from the rod to the blinking sleeve
 - **Sounds:** fridge hum, tiny buzz
@@ -314,7 +314,7 @@ The narrator (Rio voice) reads everything that is not a spoken line.
 > **NARRATOR:** And under your sleeve, your watch starts to shake. Number One's calling.  
 > **BOY:** Later, Dad. I'm tired.  
 
-### Scene 30 (5:03–5:17) Kitchen
+### Scene 30 (5:04–5:17) Kitchen
 - **Picture:** Dad's smile goes away. He puts the short rod on the table, very carefully.
 - **Camera:** Slow zoom to his hand letting go of the rod
 - **Sounds:** rod on wood, clock
@@ -353,7 +353,7 @@ The narrator (Rio voice) reads everything that is not a spoken line.
 
 ## 5:56 Chapter 10: The lake
 
-### Scene 34 (5:56–6:04) Lake, early morning
+### Scene 34 (5:56–6:05) Lake, early morning
 - **Picture:** A flat grey lake. One small red boat with Dad, his hat and a second checked blanket folded on the empty seat. A wall of white fog behind him.
 - **Camera:** Fly low over the water to the small boat, then up the wall of fog
 - **Sounds:** oars, water, a hum below everything
@@ -361,7 +361,7 @@ The narrator (Rio voice) reads everything that is not a spoken line.
 > **DAD:** Good morning, fish. It's only me again.  
 > **NARRATOR:** There's a second blanket, just like yours. It's on the empty seat. He takes it along every Sunday. In case you come, and you're cold.  
 
-### Scene 35 (6:04–6:18) Lake
+### Scene 35 (6:05–6:19) Lake
 - **Picture:** The fog opens. A huge dark flying ship hangs over the water, with the giant bell under it. Its anchor swings down and catches the little boat.
 - **Camera:** Fast zoom out from the tiny boat to the whole ship above it
 - **Sounds:** chains, engine, wood creaking, wind
@@ -371,16 +371,16 @@ The narrator (Rio voice) reads everything that is not a spoken line.
 > **NARRATOR:** He looks down. The lake's getting smaller.  
 > **DAD:** I think a big one's got me!  
 
-### Scene 36 (6:18–6:26) Lake shore
+### Scene 36 (6:19–6:27) Lake shore
 - **Picture:** The sofa shoots out of the bushes on a rocket flame, with the boy standing on it, rod in his hand, the cat still asleep on the arm. It brakes in the sand.
 - **Camera:** Travel beside the flying sofa, zoom to the boy's face as he sees the boat
 - **Sounds:** rocket, sand, a purr
 
 > **NARRATOR:** You didn't have time to get off the sofa. So you brought the sofa. You look up. And for the first time in your life, you aren't tired at all.  
 
-## 6:26 Chapter 11: Don't be seen
+## 6:27 Chapter 11: Don't be seen
 
-### Scene 37 (6:26–6:37) Shore
+### Scene 37 (6:27–6:37) Shore
 - **Picture:** The boy lifts his wrist. Behind him, a small car stops: Mum and Nora with a picnic basket. They look up at the boat in the air.
 - **Camera:** Turn round him from the watch to the car behind
 - **Sounds:** car door, basket, wind
@@ -421,7 +421,7 @@ The narrator (Rio voice) reads everything that is not a spoken line.
 
 > **NARRATOR:** Nobody ever taught you how to fish. But you've seen him practise in the garden a thousand times, through half closed eyes. Wrist. Wait. Dad's fingers slip. Let go.  
 
-### Scene 42 (7:00–7:10) In the air
+### Scene 42 (7:00–7:11) In the air
 - **Picture:** The hook catches Dad's belt. The rod bends like a bow. The boy's feet leave the ground.
 - **Camera:** Stop close on the hook at the belt, then a fast zoom out as the boy flies up
 - **Sounds:** line snapping tight, cloth, a shout
@@ -432,7 +432,7 @@ The narrator (Rio voice) reads everything that is not a spoken line.
 > **DAD:** You're awake!  
 > **BOY:** I know! It's awful!  
 
-### Scene 43 (7:10–7:21) On the anchor chain
+### Scene 43 (7:11–7:22) On the anchor chain
 - **Picture:** The hammer swings towards the bell. The boy climbs with one hand and looks for something soft. Below, Dad pulls the checked blanket out of the falling boat.
 - **Camera:** Quick zooms: hammer, bell, blanket
 - **Sounds:** hammer wind, chain, cloth in the wind
@@ -442,14 +442,14 @@ The narrator (Rio voice) reads everything that is not a spoken line.
 > **NARRATOR:** And your dad, hanging from a fishing line over a lake, holds up a blanket.  
 > **DAD:** I always bring it!  
 
-### Scene 44 (7:21–7:27) Between hammer and bell
+### Scene 44 (7:22–7:28) Between hammer and bell
 - **Picture:** The boy flies into the gap and stretches the blanket over the bell. The hammer hits it. Dust. Nothing else.
 - **Camera:** Zoom into the closing gap, full stop on the blanket
 - **Sounds:** huge wind, then one tiny soft pff
 
 > **NARRATOR:** You jump. You spread it out. You close your eyes. And the loudest bell in the history of the world goes: pff.  
 
-### Scene 45 (7:27–7:44) Inside the flying ship
+### Scene 45 (7:28–7:44) Inside the flying ship
 - **Picture:** Doctor Hurry pulls the lever again and again. The hammer is stuck in the blanket. His legs fold, and he sits down on the floor, very surprised.
 - **Camera:** Zoom from the stuck hammer down to Hurry as he sits
 - **Sounds:** lever, lever, a long breath, floor
@@ -473,7 +473,7 @@ The narrator (Rio voice) reads everything that is not a spoken line.
 > **DAD:** Sleep well, lazy.  
 > **NARRATOR:** It's been twenty years. It takes two seconds.  
 
-### Scene 47 (7:56–8:03) Shore
+### Scene 47 (7:56–8:04) Shore
 - **Picture:** Mum and Nora stand with open mouths. Nora's sandwich falls. She looks from the mask in the sand to her brother's one bare foot.
 - **Camera:** Zoom from the mask to the foot, up to Nora's huge eyes
 - **Sounds:** sandwich in sand, silence
@@ -482,7 +482,7 @@ The narrator (Rio voice) reads everything that is not a spoken line.
 > **NORA:** One sock. He yawns. He's always tired.  
 > **NORA:** The shirts. The parrot. Oh no. I've got my brother on my wall. Eleven times!  
 
-### Scene 48 (8:03–8:13) Shore
+### Scene 48 (8:04–8:13) Shore
 - **Picture:** Dad looks at his son for a long time: soot, scratches, rings under the eyes. His chin trembles.
 - **Camera:** Very slow zoom on Dad's wet eyes
 - **Sounds:** small waves, breath
@@ -565,7 +565,7 @@ The narrator (Rio voice) reads everything that is not a spoken line.
 
 ## 9:31 Chapter 17: Good work, Cushion
 
-### Scene 56 (9:31–9:42) Living room, evening
+### Scene 56 (9:31–9:43) Living room, evening
 - **Picture:** The sofa is empty except for the fat grey cat. A plate with one small fish stands in front of it. The boy comes in with wet boots.
 - **Camera:** Slow zoom from the plate to the cat's two half closed eyes
 - **Sounds:** purr, plate, boots
@@ -573,7 +573,7 @@ The narrator (Rio voice) reads everything that is not a spoken line.
 > **NARRATOR:** That evening, you give the cat his fish. He gets one every Sunday. He's been asleep on that sofa for eight years. Twenty-two hours a day. He makes you look busy. And then you see his eyes. Two shining points. Half closed.  
 > **BOY:** No.  
 
-### Scene 57 (9:42–9:45) Living room
+### Scene 57 (9:43–9:45) Living room
 - **Picture:** The cat eats the fish, licks one paw and looks straight at us.
 - **Camera:** Fast zoom to the cat's bored face, hard stop
 - **Sounds:** licking, purr stops

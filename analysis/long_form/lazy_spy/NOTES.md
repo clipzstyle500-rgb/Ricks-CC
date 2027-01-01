@@ -17,4 +17,8 @@ One source: `story.txt`. Build from `analysis/long_form`: `python make_script.py
 | "You were four seconds late" | Last line |
 
 Heart: he could find anything in the world, but he did not listen to his dad. Different from `monster_king` (no earlier king, no "the other one always knew").
-Look: boy 14, ginger hair, green hoodie, one sock; orange sofa; checked blanket; red boat; fat grey cat. No Rio character, no words or numbers in the picture.
+Look (`stills/hook.png`, scene code `blender/lazy_spy_hook.py`): boy 14, ginger spiky hair, green jacket, red socks; Dad yellow jumper, green fishing hat, moustache; Mum pink, hair bun; Nora purple stripes, glasses; orange sofa; checked blanket; red boat; fat grey cat. No Rio character, no words or numbers in the picture.
+
+**Hook picture** (user: "Give me hook image", 2027-01-01): lazy side in front (asleep on the sofa, angry family), spy side behind them (helicopter, penguin, golden case). Nobody in the picture sees it, only the viewer does.
+
+**Credits for the description** (Sketchfab, CC Attribution): "Sofa" by meipal, "African penguin (Spheniscus demersus) Low poly" by Major, "US Army UH-60M Black Hawk low poly model" by Yi Tsung Lee, "Briefcase (low poly, game ready)" by TampaJoey, "Monstera Deliciosa Potted Mid-Century plant" by Giora, "Sleepy Comfy Cat" by Léonard_Doye / Leoskateman, "Cafe Wall Pictures" by Guy in a Poncho, "Persian Qashqai Rug" by mfb64.

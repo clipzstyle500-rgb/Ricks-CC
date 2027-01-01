@@ -16,9 +16,9 @@
 @voice UNCLE=Uncle Ray
 
 # Good morning, lazy
-## Living room, morning | A boy of fourteen with messy ginger hair, in a green hoodie and one sock, sleeps upside down on an old orange sofa. An old checked blanket covers him. A fat grey cat sleeps on his feet. Mum, Dad and Nora stand in a row and look at him. | Slow zoom from the three angry faces down to his open mouth | snore, clock, cat purr
+## Living room, morning | A boy of fourteen with messy ginger hair and a green jacket sleeps across an old orange sofa, head hanging down, one hand on the floor. A fat grey cat sleeps by his feet. Dad, Nora and Mum stand in a row and look at him, hands on hips. Behind him, where nobody looks: a penguin, a golden case, and a black helicopter in the window. | Slow zoom out from his open mouth, past the angry faces, to the helicopter | snore, clock, cat purr
 What if you were the best spy in the world, but your whole family thought you were lazy?
-It's noon. You're asleep on the sofa. Your head is on the floor and your feet are on the cat.
+It's noon. You're asleep on the sofa. Your head's nearly on the floor and your feet are nearly on the cat.
 DAD: He was there last night. He's there now. He hasn't moved once.
 MUM: Maybe he's growing.
 NORA: Into what? A cushion?
