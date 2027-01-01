@@ -1,1 +1,1 @@
-{"name":"wider-shoulders","private":true,"scripts":{"build":"python3 audio.py && node render.js"},"dependencies":{"@fontsource/anton":"^6.0.3","three":"^0.160.1"}}
+{"name":"wider-shoulders","private":true,"scripts":{"build":"python3 audio.py && node render.js"},"dependencies":{"@fontsource/anton":"^5.0.0","three":"0.160"}}

@@ -9,5 +9,5 @@ const types={'.html':'text/html','.js':'text/javascript','.woff2':'font/woff2'};
  const t0=Date.now();
  if(stills.length){const p=await open();for(let i=0;i<stills.length;i++)await shot(p,stills[i],i);console.log('ms/frame',(Date.now()-t0)/stills.length);}
  else{const dur=await(await open()).evaluate('DUR'),n=Math.round(dur*FPS);let k=0;await Promise.all([...Array(N)].map(async()=>{const p=await open();while(k<n){const i=k++;await shot(p,i/FPS,i);}}));console.log(n,'frames',(Date.now()-t0)/1e3,'s');
-  execFileSync('ffmpeg',['-v','error','-y','-framerate',FPS,'-i','frames/%05d.jpg','-i','audio.wav','-c:v','libx264','-crf','17','-preset','medium','-pix_fmt','yuv420p','-c:a','aac','-b:a','256k','-shortest','-movflags','+faststart','wider-shoulders-sample.mp4'],{cwd:__dirname});}
+  execFileSync('ffmpeg',['-v','error','-y','-framerate',FPS,'-i','frames/%05d.jpg','-i','audio.wav','-c:v','libx264','-crf','17','-preset','medium','-pix_fmt','yuv420p','-c:a','aac','-b:a','256k','-shortest','-movflags','+faststart','wider-shoulders-v2.mp4'],{cwd:__dirname});}
  await b.close();srv.close();})();
