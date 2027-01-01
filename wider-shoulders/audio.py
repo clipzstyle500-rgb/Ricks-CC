@@ -1,6 +1,6 @@
-# Sound effects only: no music, no transition sounds. All synthesised here; times are beats of the shot list in scene.js.
+# Sound effects only: no music, no transition sounds. All synthesised here; 128 BPM grid; times are beats of the shot list in scene.js.
 import numpy as np, wave
-SR=44100;B=60/129.2;N=int(44*B*SR)+1;fx=np.zeros(N);rg=np.random.default_rng(3)
+SR=44100;B=60/128;N=int(44*B*SR)+1;fx=np.zeros(N);rg=np.random.default_rng(3)
 T=lambda d:np.arange(int(d*SR))/SR
 def add(s,b,g=1.,sec=0.):
     i=int((b*B+sec)*SR);s=s[:max(0,N-i)];fx[i:i+len(s)]+=s*g
@@ -36,46 +36,43 @@ def pop(f=950):t=T(.05);return np.sin(2*np.pi*(f*t+1200*t*t))*np.exp(-t*70)
 def stroke(d=.12):return filt(noise(d),1800,10000)*np.sin(np.pi*T(d)/d)**.6*(.6+.4*np.sign(np.sin(2*np.pi*70*T(d))))
 def bonk(f):t=T(.18);return (np.sin(2*np.pi*f*t)+.5*np.sin(2*np.pi*f*2.3*t))*np.exp(-t*30)+.25*filt(noise(.18),500,5000)*np.exp(-t*60)
 def zap(d=.09):t=T(d);return filt(np.sign(np.sin(2*np.pi*110*t))*noise(d),1500,9000)*np.exp(-t*22)
-# 1 hook: rep tops at beats .3 and 1.8
-add(hit(),.45,.75);add(ding(0),.5,.34);add(groan(.55),1.0,.30);add(ding(1),1.9,.34)
-# 2 reps: tops at 3+1.5*(.42-.06)
-for k in(0,1):add(groan(.52,430+60*k),3.05+1.5*k,.32);add(ding(2+k),3.58+1.5*k,.34)
+# 1 hook: top of the rep on beat 1, then 3 and 5
+add(groan(.42),.1,.30);add(hit(),1,.75);add(ding(0),1,.34);add(groan(.45),2,.28)
+# 2 reps
+add(ding(1),3,.34);add(groan(.45,460),4,.32);add(ding(2),5,.34);add(groan(.4,500),5.1,.24)
 # 3 burn
-add(sizzle(B*2.45),6,.34);add(groan(1.0,540),6.1,.30);add(ding(4),6.6,.30)
-# 4 x-ray: label pops, low hum pulse
-t=T(B*2.4);add(np.sin(2*np.pi*88*t)*(.6+.4*np.sin(13*t))*np.minimum(1,t/.1)*np.minimum(1,(B*2.4-t)/.15),8.5,.20);add(pop(),8.5,.5,.32);add(ding(0),9.45,.30)
-# 5-6 muscle then tears
-add(groan(.6,500),11.05,.26);add(ding(1),11.9,.28);add(crackle(B*1.2),12.52,.70)
+add(sizzle(B*1.95),6,.36);add(ding(3),6,.30);add(groan(.85,540),6.1,.30)
+# 4 x-ray
+t=T(B*2.9);add(np.sin(2*np.pi*88*t)*(.6+.4*np.sin(13*t))*np.minimum(1,t/.1)*np.minimum(1,(B*2.9-t)/.15),8,.20);add(pop(),8,.5,.32);add(ding(0),8.75,.28);add(pop(1100),9.5,.35);add(ding(1),10.75,.28)
+# 5-6 muscle, tear
+add(groan(.42,500),11,.28);add(crackle(B*.98),12,.72)
 # 7 last one
-add(groan(1.0,484),13.8,.36);add(groan(.95,560),13.8,.0);add(filt(noise(B*2.1),300,1800)*np.linspace(.1,1,int(B*2.1*SR)),13.85,.10)
-# 8 done
+add(groan(1.3,560),13.05,.36);add(filt(noise(B*2.9),300,1800)*np.linspace(.1,1,len(noise(B*2.9))),13.05,.10)
+# 8 done = the drop
 add(hit(),16,.95);add(ding(2),16,.28);add(chime(),16,.50)
 # 9 collapse: bottles land, panting
-for s,f,g in((.53,215,.6),(.57,250,.5),(.86,270,.28),(.90,300,.24)):add(bonk(f),17.75,g,s)
-add(boing(420,130,.3),17.75,.24)
-for k in range(2):add(breath(.20),17.75,.42,.50+k*.515-.13);add(breath(.18,350,1500),17.75,.30,.50+k*.515+.13)
+for s,f,g in((.53,215,.6),(.57,250,.5),(.86,270,.28),(.90,300,.24)):add(bonk(f),18,g,s)
+add(boing(420,130,.3),18,.24)
+for k in range(2):add(breath(.20),18,.42,.50+k*.469-.05);add(breath(.18,350,1500),18,.30,.50+k*.469+.18)
 # 10 marker
-add(stroke(),20.5,.42,.16);add(stroke(),20.5,.46,.30);add(ding(0),20.5,.24,.44)
-# 11 noodle arms: comic wobbles with the swing + tingles
-for k,(a,b) in enumerate(((180,530),(300,1330),(180,610),(300,1500),(160,680))):add(boing(a,b),22,.30,.07+k*.275)
-for k,f in enumerate((1979,2250,2520)):add(np.sin(2*np.pi*f*T(.3))*np.exp(-(T(.3)/.13)**2),22,.20,.25+k*.36)
-for s in np.arange(.1,1.35,.11):add(zap(),22,.15,s+.03*rg.random())
+add(stroke(),21,.42,.16);add(stroke(),21,.46,.30)
+# 11 noodle arms: one comic wobble per swing + tingles
+for k,(p,q) in enumerate(((180,560),(300,1330),(200,680))):add(boing(p,q,.40),22+k,.34);add(np.sin(2*np.pi*(1979+270*k)*T(.3))*np.exp(-(T(.3)/.13)**2),22.5+k,.18)
+for s in np.arange(.1,1.32,.117):add(zap(),22,.15,s)
 # 12 heal, 13 sleep
-add(chime(941,.10,.4),25.1,.30)
-for k in range(1):add(breath(.45,200,900),26.3,.34,.02);add(breath(.42,300,1500),26.3,.26,.55)
-add(glide(500,300,.42),26.3,.13,.5)
-for i in range(3):add(pop(700+130*i),26.25,.30,.06+.28*i)
-# 14-17 montage: same chime, a step higher each time
-for k,b in enumerate((28.5,29.75,31,32.25)):add(chime(941*(1+.1*k)/1.0,.07,.26),b+.38,.34);add(hit(),b+.38,.18)
+add(chime(941,.07,.3),25,.32);add(breath(.42,200,900),26,.36,.02);add(breath(.40,300,1500),27,.28)
+add(glide(500,300,.38),27,.13);add(pop(700),26,.30,.06);add(pop(830),26,.30,.34);add(pop(960),27,.30,.15)
+# 14-17 one day per beat, same chime a step higher each time
+for k in range(4):add(chime(941*(1+.1*k),.055,.20),28+k,.36)
 # 18 growth
-add(chime(1046.5,.09,.5),33.55,.40);add(glide(220,440,.6),33.5,.16)
+add(chime(1046.5,.09,.45),32,.42);add(glide(220,440,.8),32,.16)
 # 19 bottle grabbed, water sloshes
-add(bonk(180),35,.55,.17);add(filt(noise(.3),500,3000)*np.sin(2*np.pi*9*T(.3))**2*np.exp(-T(.3)*7),35,.25,.24)
-# 20 breathe, nothing else
-add(breath(.36),36.3,.50);add(breath(.40,350,1700),37.12,.50)
+add(bonk(180),34,.55,.17);add(filt(noise(.3),500,3000)*np.sin(2*np.pi*9*T(.3))**2*np.exp(-T(.3)*7),34,.25,.22)
+# 20 breathe
+add(breath(.38),35.05,.52);add(breath(.42,350,1700),36.02,.52)
 # 21 freeze
-add(hit(),38,1.1);add(ding(2),38,.26);add(chime(),38,.44);add(glide(1550,2310,.62),39.05,.20);add(chime(1151,.07,.3),40.35-.55,.16)
-# 22 before/after: flex squeeze, giggle-like boings
-add(boing(150,330,.34),41.1,.34);add(chime(1046.5,.07,.4),41.35,.36)
+add(hit(),37,1.1);add(ding(2),37,.26);add(chime(),37,.44);add(glide(1550,2310,.75),38,.18)
+# 22 before/after
+add(boing(150,330,.30),40,.34);add(chime(1046.5,.07,.35),40.3,.34);add(boing(330,170,.34),41,.28);add(chime(1318,.06,.4),42,.30)
 m=np.tanh(fx*1.25);f=int(.12*SR);m[-f:]*=np.linspace(1,0,f);m*=.89/abs(m).max()
 w=wave.open('audio.wav','wb');w.setparams((1,2,SR,0,'NONE',''));w.writeframes((m*32767).astype('<i2').tobytes());w.close()
