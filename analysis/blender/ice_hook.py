@@ -71,7 +71,7 @@ def unlogo(b):
         if max(max(q.co[i] for q in c) - min(q.co[i] for q in c) for i in range(3)) < .15: kill += c
     bmesh.ops.delete(b, geom=kill, context='VERTS')
 def tri(p, a, b): return a + (b - a) * p
-def coast(rr, snow):
+def coast(rr, snow, lhx=5.5):
     # ---- the coast: snow hills, firs, small warm houses, lighthouse
     hill = lambda x, y: -.3 + (2.0 + 1.0 * sin(x * .11 + 1) + .8 * sin(x * .27)) * PQ.ss(50, 66, y + .10 * abs(x)) + 9 * PQ.ss(70, 110, y) * (.6 + .4 * sin(x * .05 + 2)); Z.grid('cst', -100, 100, 44, 125, 160, 60, hill, snow)
     AH.LIB['fir'] = AH.load(AH.S_['fir'])
@@ -79,7 +79,7 @@ def coast(rr, snow):
     for x, y, h_ in ((-7.6, 13, 3.4), (-9.4, 17, 4.2), (-6.7, 20, 3.0), (8.0, 14, 3.6), (9.8, 18, 4.4), (7.0, 23, 3.2), (-11.5, 25, 4.6), (12.5, 27, 4.6)): AH.place('fir', h_, x, y, -.05, rr.uniform(0, 360)); ball((x, y, -.1), 1.2, snow, (1.3, 1.1, .35), 20)
     lit, wood = flat('lit', (1, .72, .28), .5, emit=2.2), flat('hwd', (.20, .09, .05), .8); cl = [flat('hc%d' % i, c, .75) for i, c in enumerate(((.62, .05, .04), (.88, .50, .06), (.06, .22, .42), (.55, .10, .12)))]
     for i, (x, y, s, a) in enumerate(((-15, 54, 1.7, 14), (-9.5, 57, 1.5, -8), (-3.0, 55, 1.6, 10), (13, 58, 1.8, -14), (20, 55, 1.6, -20), (-24, 57, 1.8, 20))): hut(x, y, hill(x, y) - .15, s, a, cl[i % 4], snow, lit, wood)
-    lx, ly = 5.5, 62.; lz = hill(lx, ly); wh, rd = flat('lhw', (.86, .84, .82), .6), flat('lhr', (.72, .04, .03), .6)
+    lx, ly = lhx, 62.; lz = hill(lx, ly); wh, rd = flat('lhw', (.86, .84, .82), .6), flat('lhr', (.72, .04, .03), .6)
     for i in range(6): sweep('lhs', [(lx, ly, lz + 1.9 * i), (lx, ly, lz + 1.9 * (i + 1))], 1.25 - .09 * i, (rd, wh)[i % 2], 24)
     sweep('lhs', [(lx, ly, lz + 11.4), (lx, ly, lz + 11.7)], 1.15, wood, 24); sweep('lhs', [(lx, ly, lz + 11.7), (lx, ly, lz + 13.0)], .62, lit, 20); ball((lx, ly, lz + 13.1), .85, rd, (1, 1, .8), 20)
 def car():
@@ -92,6 +92,18 @@ def car():
         if nm.startswith('leather'): m.materials.clear(); m.materials.append(BS.tex_mat('lth', 'noise', (.30, .15, .07), (.42, .23, .11), scale=40, bump=.25))
         if nm.startswith('carbody'):
             bs = next(q for q in mt.node_tree.nodes if q.type == 'BSDF_PRINCIPLED'); [mt.node_tree.links.remove(l) for l in list(bs.inputs['Base Color'].links)]; bs.inputs['Base Color'].default_value = (.70, .012, .012, 1); bs.inputs['Roughness'].default_value = .30; bs.inputs['Metallic'].default_value = 0; bs.inputs['Coat Weight'].default_value = .25
+def sign():
+    # ---- sign: no seat belts (picture only)
+    _sb = set(bpy.data.objects); sx, sy, sz_ = 0., 0., 3.55; dsc = lambda n, r, y, m: mesh(n, [(sx + r * cos(a), sy + y, sz_ + r * sin(a)) for a in np.linspace(0, 6.2832, 56, endpoint=False)], [tuple(range(56))], m); sr, sw, sk = flat('sgr', (.80, .02, .02), .45, emit=.10), flat('sgw', (.92, .92, .90), .5, emit=.10), flat('sgk', (.02, .02, .03), .5)
+    box((sx, sy + .06, 1.75), (.08, .08, 3.6), flat('sgp', (.42, .44, .48), .4, metal=.6)); dsc('sg', .52, .0, sr); dsc('sg', .405, -.012, sw); ball((sx, sy - .02, sz_ + .17), .10, sk, (1, .12, 1), 24)
+    mesh('sgb', [(sx + a, sy - .022, sz_ + b) for a, b in ((-.12, .055), (.12, .055), (.19, -.02), (.17, -.27), (-.17, -.27), (-.19, -.02))], [(0, 1, 2, 3, 4, 5)], sk); st_ = lambda a, b, w, m, y: (lambda d: mesh('sgl', [(sx + p[0] + k_ * d[1] * w, sy + y, sz_ + p[1] - k_ * d[0] * w) for p, k_ in ((a, 1), (b, 1), (b, -1), (a, -1))], [(0, 1, 2, 3)], m))(((b[0] - a[0]) / math.hypot(b[0] - a[0], b[1] - a[1]), (b[1] - a[1]) / math.hypot(b[0] - a[0], b[1] - a[1]))); st_((-.11, .05), (.15, -.24), .026, sw, -.03); st_((-.30, .30), (.30, -.30), .040, sr, -.04)
+    bpy.context.view_layer.update(); G['sgn'] = grp('sgn', [o for o in bpy.data.objects if o not in _sb])
+def lights(sc):
+    # ---- light: low orange sun behind, soft warm light from the camera side
+    s = bpy.data.lights.new('sun', 'SUN'); s.energy = 3.6; s.angle = .03; s.color = (1, .60, .30); o = bpy.data.objects.new('sun', s); o.visible_glossy = False; bpy.context.collection.objects.link(o); o.rotation_euler = V((.42, -1, -.34)).to_track_quat('-Z', 'Y').to_euler(); s = bpy.data.lights.new('key', 'SUN'); s.energy = 1.5; s.angle = .4; s.color = (1, .84, .74); o = bpy.data.objects.new('key', s); bpy.context.collection.objects.link(o); o.rotation_euler = V((.5, 1, -.9)).to_track_quat('-Z', 'Y').to_euler()
+    ar = bpy.data.lights.new('fill', 'AREA'); ar.energy = 90; ar.size = 5; ar.color = (1, .86, .72); G['fill'] = o = bpy.data.objects.new('fill', ar); bpy.context.collection.objects.link(o); o.location = (-1.5, -5.5, 4.4); o.rotation_euler = (V((0, 1.2, .8)) - o.location).to_track_quat('-Z', 'Y').to_euler()
+    bpy.context.view_layer.update(); Q.finish(sc); cd = bpy.data.cameras.new('cam'); c = G['cam'] = bpy.data.objects.new('cam', cd); bpy.context.collection.objects.link(c); sc.camera = c; cd.sensor_fit = 'VERTICAL'; cd.sensor_height = 36; cd.clip_start = .05; cd.clip_end = 900; cd.lens = 28; cd.dof.use_dof = True; cd.dof.aperture_fstop = 9
+    r = sc.render; k = float(opt('--scale', 66.6667)) / 100; r.resolution_x, r.resolution_y = int(round(1080 * k)), int(round(1920 * k)); r.engine = 'CYCLES'; y = sc.cycles; y.device = 'CPU'; y.samples = int(opt('--samples', 8)); y.use_denoising = True; y.max_bounces = 3; y.diffuse_bounces = 1; y.glossy_bounces = 2; y.transparent_max_bounces = 12; y.caustics_reflective = y.caustics_refractive = False; y.sample_clamp_indirect = 4.0; y.use_adaptive_sampling = True; y.adaptive_threshold = .06; r.use_persistent_data = True; sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'; return sc
 def build_k():
     sc, I_M = BS.new_scene(); BM.mats_med(I_M); rr = random.Random(5); K['sky'](sc, None); W.sun(0, 0, 0, 0); K['mats'](); [bpy.data.objects.remove(o) for o in list(bpy.data.objects) if o.type == 'LIGHT']; skyworld(sc)
     ice = icemat('ice'); sd = icemat('icesd', True); snow = BS.tex_mat('snw', 'noise', (.70, .74, .86), (.92, .92, .96), scale=5, bump=.3)
@@ -124,11 +136,7 @@ def build_k():
             x = s * (3.15 + .1 * sin(i * 2.)); box((x, y, .85), (.055, .055, 1.9), pw); mesh('flg', [(x + s * .03, y, 1.78), (x + s * .62, y - .05, 1.70 + .05 * sin(i)), (x + s * .60, y + .04, 1.32), (x + s * .03, y, 1.38)], [(0, 1, 2, 3)], of)
     for _ in range(60): x, y, r = rr.choice(S1) * rr.uniform(3.4, 9), rr.uniform(-4, 40), rr.uniform(.10, .38); o = box((x, y, r * .35), (r * 2, r * 1.5, r * 1.2), sd if rr.random() < .5 else snow); o.rotation_euler = (rr.uniform(-.4, .4), rr.uniform(-.4, .4), rr.uniform(0, 3))
     coast(rr, snow)
-    # ---- sign: no seat belts (picture only)
-    _sb = set(bpy.data.objects); sx, sy, sz_ = 0., 0., 3.55; dsc = lambda n, r, y, m: mesh(n, [(sx + r * cos(a), sy + y, sz_ + r * sin(a)) for a in np.linspace(0, 6.2832, 56, endpoint=False)], [tuple(range(56))], m); sr, sw, sk = flat('sgr', (.80, .02, .02), .45, emit=.10), flat('sgw', (.92, .92, .90), .5, emit=.10), flat('sgk', (.02, .02, .03), .5)
-    box((sx, sy + .06, 1.75), (.08, .08, 3.6), flat('sgp', (.42, .44, .48), .4, metal=.6)); dsc('sg', .52, .0, sr); dsc('sg', .405, -.012, sw); ball((sx, sy - .02, sz_ + .17), .10, sk, (1, .12, 1), 24)
-    mesh('sgb', [(sx + a, sy - .022, sz_ + b) for a, b in ((-.12, .055), (.12, .055), (.19, -.02), (.17, -.27), (-.17, -.27), (-.19, -.02))], [(0, 1, 2, 3, 4, 5)], sk); st_ = lambda a, b, w, m, y: (lambda d: mesh('sgl', [(sx + p[0] + k_ * d[1] * w, sy + y, sz_ + p[1] - k_ * d[0] * w) for p, k_ in ((a, 1), (b, 1), (b, -1), (a, -1))], [(0, 1, 2, 3)], m))(((b[0] - a[0]) / math.hypot(b[0] - a[0], b[1] - a[1]), (b[1] - a[1]) / math.hypot(b[0] - a[0], b[1] - a[1]))); st_((-.11, .05), (.15, -.24), .026, sw, -.03); st_((-.30, .30), (.30, -.30), .040, sr, -.04)
-    bpy.context.view_layer.update(); G['sgn'] = grp('sgn', [o for o in bpy.data.objects if o not in _sb])
+    sign()
     car()
     # ---- scissors: two blades turning round the screw, golden handles
     SC, SX = .285, V((.28, 0, .24)); G['sci'] = bpy.data.objects.new('sci', None); bpy.context.collection.objects.link(G['sci']); G['bl'] = []; L_ = AH.load(AH.S_['scis']); stl = bpy.data.materials.new('stl'); stl.use_nodes = True; b = stl.node_tree.nodes['Principled BSDF']; b.inputs['Base Color'].default_value = (.80, .84, .90, 1); b.inputs['Metallic'].default_value = .85; b.inputs['Roughness'].default_value = .22; hnd = flat('hnd', (.95, .42, .03), .35)
@@ -146,11 +154,7 @@ def build_k():
         for mat_, k_, z_ in ((pl_, 2.1, .006), (dk_, 1., .010)): G['crk'].append(mesh('crk', [(0, 0, 0)] * (2 * n), [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(n - 1)], mat_)); G['cdat'].append((pt, k_, z_, c0[4:]))
     dm = bpy.data.materials.new('drpw'); dm.use_nodes = True; b = dm.node_tree.nodes['Principled BSDF']; b.inputs['Base Color'].default_value = (.46, .78, .88, 1); b.inputs['Roughness'].default_value = .06; b.inputs['Emission Color'].default_value = (.7, .88, .95, 1); b.inputs['Emission Strength'].default_value = .30
     G['dr'] = [ball(HID[:], .03, dm, seg=10) for _ in range(900)]; G['bit'] = [box(HID[:], (.1, .1, .1), sd) for _ in range(70)]
-    # ---- light: low orange sun behind, soft warm light from the camera side
-    s = bpy.data.lights.new('sun', 'SUN'); s.energy = 3.6; s.angle = .03; s.color = (1, .60, .30); o = bpy.data.objects.new('sun', s); o.visible_glossy = False; bpy.context.collection.objects.link(o); o.rotation_euler = V((.42, -1, -.34)).to_track_quat('-Z', 'Y').to_euler(); s = bpy.data.lights.new('key', 'SUN'); s.energy = 1.5; s.angle = .4; s.color = (1, .84, .74); o = bpy.data.objects.new('key', s); bpy.context.collection.objects.link(o); o.rotation_euler = V((.5, 1, -.9)).to_track_quat('-Z', 'Y').to_euler()
-    ar = bpy.data.lights.new('fill', 'AREA'); ar.energy = 90; ar.size = 5; ar.color = (1, .86, .72); G['fill'] = o = bpy.data.objects.new('fill', ar); bpy.context.collection.objects.link(o); o.location = (-1.5, -5.5, 4.4); o.rotation_euler = (V((0, 1.2, .8)) - o.location).to_track_quat('-Z', 'Y').to_euler()
-    bpy.context.view_layer.update(); Q.finish(sc); cd = bpy.data.cameras.new('cam'); c = G['cam'] = bpy.data.objects.new('cam', cd); bpy.context.collection.objects.link(c); sc.camera = c; cd.sensor_fit = 'VERTICAL'; cd.sensor_height = 36; cd.clip_start = .05; cd.clip_end = 900; cd.lens = 28; cd.dof.use_dof = True; cd.dof.aperture_fstop = 9
-    r = sc.render; k = float(opt('--scale', 66.6667)) / 100; r.resolution_x, r.resolution_y = int(round(1080 * k)), int(round(1920 * k)); r.engine = 'CYCLES'; y = sc.cycles; y.device = 'CPU'; y.samples = int(opt('--samples', 8)); y.use_denoising = True; y.max_bounces = 3; y.diffuse_bounces = 1; y.glossy_bounces = 2; y.transparent_max_bounces = 12; y.caustics_reflective = y.caustics_refractive = False; y.sample_clamp_indirect = 4.0; y.use_adaptive_sampling = True; y.adaptive_threshold = .06; r.use_persistent_data = True; sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'; return sc
+    return lights(sc)
 
 
 # ---------------------------------------------------------------- slabs: when each one breaks
