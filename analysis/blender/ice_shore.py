@@ -12,7 +12,7 @@ F0, F1 = 1131, 1380
 LAND, SL, STOP, ASK, SMI, TW_, TOSS, CR_, RUN, HATL, SINK = 1143, 1156, 1160, 1218, 1275, 1296, 1314, 1322, 1339, 1361, 1364
 def along(f): return 0.
 def spot(f, a=0., b=0., z=0.): return HD * a + NB * b + V((0, 0, z))
-ROWS = [(1131, -.22, 1.30, 4.90, 0, .05, 2.10, .2), (1143, .08, 1.00, 4.50, 0, .12, 2.05, -.3), (1160, .34, 1.05, 3.72, 0, .25, 2.05, .2), (1184, .40, 1.30, 3.00, 0, .32, 2.05, 0), (1210, .32, 1.42, 2.66, .1, .25, 2.00, -.1), (1242, .24, 1.48, 2.42, .1, .18, 1.95, .1), (1266, .21, 1.47, 2.32, .1, .12, 1.90, 0), (1284, .17, 1.45, 2.18, .1, .05, 1.88, -.1), (1300, .22, 1.45, 2.34, .1, .10, 1.90, 0), (1318, .38, 1.36, 2.75, .1, .22, 2.00, .2), (1334, .46, 1.18, 3.25, 0, .30, 2.10, 0), (1350, .52, 1.14, 3.70, 0, .35, 2.15, -.2), (1364, .46, 1.14, 3.10, 0, .30, 2.05, 0), (1380, .40, 1.20, 2.55, 0, .20, 1.95, .1)]
+ROWS = [(1131, -.22, 1.30, 4.90, 0, .05, 2.10, .2), (1143, .08, 1.00, 4.50, 0, .12, 2.05, -.3), (1160, .34, 1.05, 3.72, 0, .25, 2.05, .2), (1184, .36, 1.28, 3.05, 0, .38, 2.05, 0), (1204, .27, 1.42, 2.55, .1, .10, 2.00, -.1), (1222, .35, 1.38, 2.98, .1, .0, 2.08, .1), (1246, .24, 1.48, 2.42, .1, .25, 1.92, -.1), (1264, .26, 1.45, 2.66, .1, .35, 1.95, .1), (1284, .17, 1.45, 2.16, .1, -.05, 1.86, -.1), (1300, .25, 1.43, 2.52, .1, -.10, 1.92, .1), (1318, .37, 1.34, 2.86, .1, .15, 2.00, .2), (1334, .46, 1.18, 3.25, 0, .30, 2.10, 0), (1350, .52, 1.14, 3.70, 0, .35, 2.15, -.2), (1364, .46, 1.14, 3.10, 0, .30, 2.05, 0), (1380, .40, 1.20, 2.55, 0, .20, 1.95, .1)]
 PT = path(cam_keys(ROWS, F0, F1))
 def carM(f):
     t = (f - LAND) / 30; z = -4.9 * t * t - 2.2 * t * 1. if t < 0 else 0; z = max(z, 0) if t >= 0 else 4.9 * (t * t) * .0 - 7.0 * t + 0 * t; u = -.75 * (1 - ease(seg(f, LAND - 12, STOP))); bo = .10 * bump(f, LAND + 6, 5) - .05 * bump(f, LAND + 1, 3) - .045 * bump(f, SL + 2, 5); snk = .085 * E_(f, SINK, SINK + 3)
@@ -96,12 +96,12 @@ def bon(sc):
 SS = 1.12
 def sealP(f):
     """falls from the sky flat on the bonnet, stays there like a mascot"""
-    b = G['bon'][-1.25]; rest = (.02, -1.86, G['bon'][-1.6] + .165 * SS); t = (f - SL) / 30; fall = 9.5 * -t if t < 0 else .13 * bump(f, SL + 5, 5); lk = E_(f, 1226, 1236) * (1 - E_(f, 1272, 1282)); up = bump(f, SL + 9, 8) * 5 + 6 * lk + 2 * sin(f * .17) * (f > SL); dn = E_(f, CR_ + 3, CR_ + 10) * (1 - E_(f, HATL - 6, HATL)) * 7
+    b = G['bon'][-1.25]; rest = (.02, -1.86, G['bon'][-1.6] + .165 * SS); t = (f - SL) / 30; fall = 9.5 * -t if t < 0 else .13 * bump(f, SL + 5, 5); lk = E_(f, 1226, 1236) * (1 - E_(f, 1272, 1282)); up = bump(f, SL + 9, 8) * 5 + 1.5 * lk + 2 * sin(f * .17) * (f > SL); dn = E_(f, CR_ + 3, CR_ + 10) * (1 - E_(f, HATL - 6, HATL)) * 7
     M4 = carM(max(f, SL)) @ Matrix.Translation(V(rest) + V((0, 1.25, 0))) @ Matrix.Rotation(D2R(-90), 4, 'Z') @ Matrix.Rotation(D2R(-10), 4, 'Z')          # car points to -y, the seal's head is +x
     if f < SL: M4 = Matrix.Translation((-.9 * -t, 0, fall)) @ M4 @ Matrix.Rotation(-t * 2.2, 4, 'Y')
     else: M4 = Matrix.Translation((0, 0, fall)) @ M4
     return M4 @ Matrix.Rotation(D2R(up - dn - 4 * bump(f, HATL + 1, 5) + 1), 4, 'Y') @ Matrix.Diagonal((-SS, SS, SS, 1))
-HEADS = V((.60, -.12, .335))                                                                # top of the seal's head, in its own size
+HEADS = V((.61, -.11, .365))                                                                # top of the seal's head, in its own size
 def capM(f, h0):
     """leaves his head when he starts to run, hangs, then falls on the seal"""
     e = sealP(f) @ HEADS; t = f - RUN
@@ -126,7 +126,7 @@ def fishP(f):
 def pages(f, h):
     r = random.Random(12)
     for i, o in enumerate(G['pg']):
-        s = (f - TOSS - r.uniform(0, 1.5)) / 30; vx, vy, vz, p1, p2, w = r.uniform(-4.2, .9), r.uniform(-.6, 1.2), r.uniform(2.8, 5.6), r.uniform(0, 6), r.uniform(0, 6), r.uniform(4, 8)
+        s = (f - TOSS - r.uniform(0, 1.5)) / 30; vx, vy, vz, p1, p2, w = r.uniform(-4.6, -.9), r.uniform(-.3, 1.2), r.uniform(2.8, 5.6), r.uniform(0, 6), r.uniform(0, 6), r.uniform(4, 8)
         if s <= 0: o.location = HID; continue
         tp = vz / 9.8; z = vz * s - 4.9 * s * s if s < tp else vz * tp / 2 - .95 * (s - tp); k = (1 - math.exp(-2.2 * s)) / 2.2; p = V(h) + V((vx * k + .14 * sin(w * s + p1) * min(1, s * 2), vy * k, z)); g = .012
         if p.z < g: o.location = (p.x, p.y, g + .004 * i); o.rotation_euler = (pi / 2, 0, p1); continue
@@ -158,8 +158,8 @@ def dist(f):
     if DIST is None: P_ = [runP(g) for g in range(1100, 1420)]; DIST = np.concatenate([[0], np.cumsum([(b - a).length for a, b in zip(P_, P_[1:])])])
     return float(np.interp(f, range(1100, 1420), DIST))
 def cop(f, cam):
-    b = sin(f * .27 + 1); D_ = HT[KP] / 2.69; wk = E_(f, IN[0] - 2, IN[0]) * (1 - E_(f, IN[1] - 3, IN[1] + 1)); ru = E_(f, RUN, RUN + 4); hop = .16 * bump(f, RUN - 1, 5); g = runP(f); P_ = V((g.x, g.y, gz(g) + hop + .05 * abs(sin(f * .8)) * ru)); stp = E_(f, 1170, 1178) * (1 - E_(f, 1200, 1210)); ask = E_(f, 1208, 1220) * (1 - E_(f, 1286, 1298)); nod = sum(bump(f, t, 4) for t in (1224, 1236, 1248, 1260)); sh = E_(f, TW_ + 3, TW_ + 7); cr = bump(f, RUN - 7, 5); hit = bump(f, TW_ + 5, 5); hd = .05 + .012 * b + .05 * cr + .02 * nod + .03 * wk
-    S_ = KP if f < RUN else KP0; Pr = base(KP, hd, lean_side=-11 * ask - 1.5 * nod * ask + 3 * wk + 7 * hit + 1.0 * b * (1 - ru) + 12 * ru, head_dy=-.02 * hit)
+    b = sin(f * .27 + 1); D_ = HT[KP] / 2.69; wk = E_(f, IN[0] - 2, IN[0]) * (1 - E_(f, IN[1] - 3, IN[1] + 1)); ru = E_(f, RUN, RUN + 4); hop = .16 * bump(f, RUN - 1, 5); g = runP(f); P_ = V((g.x, g.y, gz(g) + .07 * E_(f, 1208, 1220) * (1 - E_(f, 1286, 1298)) + hop + .05 * abs(sin(f * .8)) * ru)); stp = E_(f, 1170, 1178) * (1 - E_(f, 1200, 1210)); ask = E_(f, 1208, 1220) * (1 - E_(f, 1286, 1298)); nod = sum(bump(f, t, 4) for t in (1224, 1236, 1248, 1260)); sh = E_(f, TW_ + 3, TW_ + 7); cr = bump(f, RUN - 7, 5); hit = bump(f, TW_ + 5, 5); hd = .05 + .012 * b + .05 * cr + .02 * nod + .03 * wk
+    S_ = KP if f < RUN else KP0; Pr = base(KP, hd, lean_side=-7 * ask - 1.5 * nod * ask + 3 * wk + 7 * hit + 1.0 * b * (1 - ru) + 12 * ru, head_dy=-.02 * hit)
     an = 334 if f < RUN - 2 else (334 + 76 * ease(seg(f, RUN - 2, RUN + 3))) % 360
     if wk > .02 or f >= RUN: PA.walk(Pr, KP, hd, dist, f)
     ts = E_(f, TOSS - 7, TOSS - 2) * (1 - E_(f, TOSS - 1, TOSS + 3)); th = E_(f, TOSS - 1, TOSS + 3) * (1 - E_(f, TOSS + 12, TOSS + 20)); pd = E_(f, 1204, 1214)
@@ -179,7 +179,7 @@ def apply_p(sc, f):
     if 'tos' not in G: G['tos'] = tuple(cop(TOSS, V(cam_at(PT, TOSS)[0]))[1])
     pages(f, G['tos'])
     if f >= RUN:
-        if 'hat0' not in G: q = runP(RUN); G['hat0'] = (q.x - .03, q.y - .02, gz(q) + 1.98 * .965)
+        if 'hat0' not in G: q = runP(RUN); G['hat0'] = (q.x - .03, q.y - .02, gz(q) + 1.98 * .965 + .17)
         G['cap'].matrix_world = capM(f, G['hat0'])
     else: G['cap'].matrix_world = Matrix.Translation(HID)
     people(L_, cam)
