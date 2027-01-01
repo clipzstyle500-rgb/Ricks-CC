@@ -5,7 +5,7 @@ import os, sys, numpy as np
 import ice_join as I
 from ice_join import *
 SP = I.SP; small = '--small' in sys.argv; i = sys.argv.index('--small') if small else 0
-DIRS = {'K': SP + '/ice_full2', 'L': sys.argv[i + 1] if small else SP + '/ice_full_L', 'M': sys.argv[i + 2] if small else SP + '/ice_full_M'}
+DIRS = {'K': SP + '/ice_full2', 'L': sys.argv[i + 1] if small else SP + '/ice_full_L', 'M': sys.argv[i + 2] if small else SP + '/ice_M_keep'}
 TK = [('K', 0, 141), ('L', 133, 342), ('M', 328, 621)]                    # overlap = live dissolve
 I.N = N = 621; I.SCR = SCR = SP + ('/ice_join2s' if small else '/ice_join2'); [os.makedirs(SCR + '/g', exist_ok=True)]
 I.PK = I.PK + [(214, 'ice/slap', 1.3, .05, .25), (272, 'ice/mallet', 1.1, .02, .45), (283, 'ice/mallet', 1.15, .02, .45), (294, 'ice/mallet', 1.25, .02, .6), (318, 'ice/icebreak', .45, .02, .5), (475, 'ice/seat', .7, .05, .3), (480, 'splash', .5, .03, .35), (487, 'ice/seat', .4, .05, .25), (532, 'ice/seat', .55, .05, .3), (541, 'clink', .8, .02, .4), (573, 'ice/big_crack', 3.6, .06, 1.5), (572, 'ice/crack', 1.7, .01, .4), (606, 'step', 1.0, .04, .3)]

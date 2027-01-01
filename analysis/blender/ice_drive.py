@@ -3,7 +3,7 @@
 "So imagine it's you, in your tiny car, eleven miles from one island to the next. No seat belt, because if the ice opens, you need to get out fast. Then you hear it. Crack. So you put your foot down."
 tea on the dashboard > camera rises: tiny red car between two islands > he jumps on the seat with his tea > the seal under the clear ice nods > rings in the tea > CRACK > boot, the car leaps, hat stays in the air
 python ice_drive.py --take M --frames 334,420 | --range a b [--scale] [--samples] [--new] | --cam   -> $GTFR/M0334.png"""
-import sys
+import os, sys
 if '--take' not in sys.argv: sys.argv += ['--take', 'M']
 import ice_hook as IH
 from ice_hook import *
@@ -141,8 +141,9 @@ def person(f, cam):
     Pr = base(KD, hd, lean_side=lean, head_dy=-.02 * jl); kn = 1 - up; Pr['legs'] = {s: B5.mix(E_(up, 0, 1), [(s * .44, -.16 + .03 * sin(f * .5 + s), .26), (s * .36, .50, .30)], legs(KD, hd)[s]) for s in S1}
     if rai + stp > .01: Pr['legs'][1] = [(.52, tri(rai, -.16, -.52), .30), (.86, tri(rai, .40, -.64), .36)]
     # hands: wheel, cup on the dashboard, cup high in the air
-    dsp = dash(f); n = V((cam.x - P_.x, cam.y - P_.y, 0)).normalized(); rt = V((-n.y, n.x, 0)); w = dsp - P_; cx, cz = w.dot(rt) / D, w.z / D; g = E_(f, GRAB - 7, GRAB); rel = E_(f, PUT - 6, PUT); hi = E_(f, JMP, JMP + 11) * (1 - E_(f, SIT, SIT + 8)); hx, hz_ = tri(hi, cx, .98), tri(hi, cz + .05 + .10 * bump(f, GRAB + 5, 7), 1.98 + .03 * b); WH = {-1: (.16, .74), 1: (.84, .80)}; in_ = g * (1 - E_(f, PUT, PUT + 8)); tx = tri(in_, WH[1][0], hx - .02); ty = tri(in_, WH[1][1], hz_)
-    l = {k: tri(up, WH[-1][k], (-.72, 1.66)[k]) for k in (0, 1)}; Pr['arms'] = {-1: rch(KD, Pr, AN, -1, l[0], l[1] + .02 * b * up, .10, .10), 1: rch(KD, Pr, AN, 1, tx, ty, .10, .08)}
+    dsp = dash(f); n = V((cam.x - P_.x, cam.y - P_.y, 0)).normalized(); rt = V((-n.y, n.x, 0)); w = dsp - P_; cx, cz = w.dot(rt) / D, w.z / D; g = E_(f, GRAB - 7, GRAB); rel = E_(f, PUT - 6, PUT); hi = E_(f, JMP, JMP + 11) * (1 - E_(f, SIT, SIT + 8)); hx, hz_ = tri(hi, cx, .98), tri(hi, cz + .05 + .10 * bump(f, GRAB + 5, 7), 1.98 + .03 * b); WH = {-1: (-.72, 1.68), 1: (.62, 1.02)}                 # near elbow on the door, hand up: never across the chest (it looked like a seat belt)
+    in_ = g * (1 - E_(f, PUT, PUT + 8)); tx = tri(in_, WH[1][0], hx - .02); ty = tri(in_, WH[1][1], hz_)
+    l = {k: tri(up, WH[-1][k], (-.72, 1.66)[k]) for k in (0, 1)}; Pr['arms'] = {-1: rch(KD, Pr, AN, -1, l[0], l[1] + .02 * b * up + .03 * (1 - up) * (1 - st) * abs(sin(f * .33)), tri(up, .30, .10), .10), 1: rch(KD, Pr, AN, 1, tx, ty, .10, .08)}
     Pr['hat_up'] = round(.10 * jl + .12 * bump(f, JMP + 9, 6) + .42 * bump(f, LEAP + 7, 9), 3); Pr['hat_tilt'] = round(2 * b * (1 - st) - 14 * bump(f, LEAP + 7, 9) + 4 * arc, 1)
     e = 'm_cup' if f < 342 else 'm_brave' if f < 384 else 'm_b' if f < 386 else 'm_brave' if f < 455 else 'm_cup' if f < JMP else 'm_up' if f < JMP + 10 else 'm_hero' if f < 510 else 'm_seal' if f < 531 else 'm_b2' if f < 533 else 'm_still' if f < 551 else 'm_eyl' if f < 560 else 'm_eyr' if f < CRK - 1 else 'm_big' if f < 582 else 'm_back' if f < 594 else 'm_tee' if f < LEAP + 2 else 'm_go'
     return (KD, P_, AN, Pr, e, 0.), off_card(P_, D, cam, hx, hz_, .13)
