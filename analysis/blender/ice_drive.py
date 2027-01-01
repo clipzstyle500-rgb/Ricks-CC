@@ -78,7 +78,7 @@ def build_m():
         cx, cy, w, k = ISL[n % 2]; x, y = cx + rr.uniform(-1, 1) * w, cy + rr.uniform(-.9, 1) * 12; h = hill(x, y)
         if h > .5: AH.place('fir', rr.uniform(2.8, 5.6), x, y, h - .2, rr.uniform(0, 360)); n += 1
     lit, wood = flat('lit', (1, .72, .28), .5, emit=2.0), flat('hwd', (.20, .09, .05), .8); cl = [flat('hc%d' % i, c, .75) for i, c in enumerate(((.66, .05, .04), (.92, .54, .08), (.07, .26, .50), (.10, .36, .26)))]
-    for i, (x, y, s, a) in enumerate(((-26, 52.5, 1.5, 16), (-20, 50.4, 1.7, 8), (-13.5, 50., 1.5, -4), (-7, 51.3, 1.6, -12), (34, 48.5, 1.6, 14), (41, 46.2, 1.8, 6), (48.5, 46., 1.6, -6), (56, 47.5, 1.7, -14))): hut(x, y, max(.0, hill(x, y)) - .15, s, a, cl[i % 4], snow, lit, wood)
+    for i, (x, y, s, a) in enumerate(((-26, 52.5, 1.5, 16), (-20, 50.4, 1.7, 8), (-13.5, 50., 1.5, -4), (-7, 51.3, 1.6, -12), (34, 48.5, 1.6, 14), (41, 46.2, 1.8, 6), (48.5, 46., 1.6, -6), (56, 47.5, 1.7, -14))): hut(x, y, max(.0, min(hill(x + q * s, y - r * s) for q in (-1, 0, 1) for r in (0, 1.1))) - .12, s, a, cl[i % 4], snow, lit, wood)
     lx, ly = 51.5, 55.; lz = hill(lx, ly) - .2; wh, rd = flat('lhw', (.90, .88, .86), .6), flat('lhr', (.76, .04, .03), .6)
     for i in range(6): sweep('lhs', [(lx, ly, lz + 1.9 * i), (lx, ly, lz + 1.9 * (i + 1))], 1.25 - .09 * i, (rd, wh)[i % 2], 24)
     sweep('lhs', [(lx, ly, lz + 11.4), (lx, ly, lz + 11.7)], 1.15, wood, 24); sweep('lhs', [(lx, ly, lz + 11.7), (lx, ly, lz + 13.0)], .62, lit, 20); ball((lx, ly, lz + 13.1), .85, rd, (1, 1, .8), 20)
