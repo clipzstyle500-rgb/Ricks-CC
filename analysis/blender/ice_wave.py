@@ -9,7 +9,7 @@ import ice_under as IU
 from ice_under import *
 import ice_slow as IS
 F0, F1 = 807, 1148; SNP = 1113; NF = 1200
-ROWS = [(807, .28, .55, 3.35, -1.0, .05, 2.05, 0), (820, .28, .25, 3.55, -1.1, .05, 1.70, 0), (838, .20, -.35, 4.05, -1.3, .0, .80, .1), (856, .10, -.55, 4.15, -1.4, -.15, .45, 0), (872, .22, -.72, 3.85, -1.4, .0, .30, -.1), (893, .15, .0, 3.60, -1.4, .15, .80, .1), (922, .25, .22, 3.35, -1.4, .20, 1.00, 0), (940, .05, .0, 4.10, -1.4, .0, .80, -.1), (962, -.50, -.28, 5.70, -1.4, -.30, .60, 0), (984, -.25, -.36, 5.10, -1.4, -.1, .50, .1), (1010, .10, -.36, 4.05, -1.4, .1, .45, 0), (1030, .12, -.30, 3.70, -1.4, .15, .50, -.1), (1060, .10, -.25, 4.05, -1.4, .0, .55, .1), (1086, .08, -.02, 3.75, -1.4, -.10, .60, 0), (1108, .05, .12, 3.60, -1.4, -.05, .60, -.1), (1124, .0, .48, 4.85, -1.4, .0, .70, .1), (1148, .0, .62, 5.40, -1.4, .05, .80, 0)]
+ROWS = [(807, .28, .55, 3.35, -1.0, .05, 2.05, 0), (820, .28, .25, 3.55, -1.1, .05, 1.70, 0), (838, .20, -.35, 4.05, -1.3, .0, .80, .1), (856, .10, -.55, 4.15, -1.4, -.15, .45, 0), (872, .22, -.72, 3.85, -1.4, .0, .30, -.1), (893, .15, .0, 3.60, -1.4, .15, .80, .1), (922, .25, .22, 3.35, -1.4, .20, 1.00, 0), (940, .05, .10, 4.10, -1.4, .0, .80, -.1), (962, -.22, .22, 4.95, -1.4, -.25, .60, 0), (984, -.10, .04, 4.60, -1.4, -.1, .50, .1), (1010, .10, -.20, 4.05, -1.4, .1, .45, 0), (1030, .12, -.30, 3.70, -1.4, .15, .50, -.1), (1060, .10, -.25, 4.05, -1.4, .0, .55, .1), (1086, .08, -.02, 3.75, -1.4, -.10, .60, 0), (1108, .05, .12, 3.60, -1.4, -.05, .60, -.1), (1124, .0, .48, 4.85, -1.4, .0, .70, .1), (1148, .0, .62, 5.40, -1.4, .05, .80, 0)]
 PT = path(cam_keys(ROWS, F0, F1))
 ip = lambda k: (lambda f: float(PchipInterpolator([a for a, _ in k], [b for _, b in k])(f)))
 KV = ip([(780, .110), (884, .110), (893, .030), (934, .030), (944, .34), (972, .34), (986, .13), (1113, .13), (1122, .03), (1200, .02)])      # ice running past, metres a frame
@@ -58,8 +58,9 @@ def build_w():
     G['cst'] = made(lambda: IH.coast(rr, snow))
     # ---- under water
     o = Z.grid('dp', -30, 30, 0, 1, 2, 2, z0, deepmat()); o = [q for q in bpy.data.objects if q.name.startswith('dp')][-1]; o.data.transform(Matrix(((1, 0, 0, 0), (0, 0, 0, 9), (0, -14, 0, .0), (0, 0, 0, 1)))); o.visible_shadow = False
+    G['dp2'] = mesh('dp2', [(float(x), 6.5, z) for x in np.linspace(-5, 5, 120) for z in (-3, 0)], [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(119)], bpy.data.materials[o.data.materials[0].name]); G['dp2'].visible_shadow = False
     sand = P('snd', 'coast_sand_rocks_02', 1.6, (1.0, 1.25, 1.15), 1.0); G['snd'] = Z.grid('snd', -9, 9, YC, 8, 180, 90, z0, sand); rk = P('rck', 'seaside_rock', 1.1, (1.25, 1.35, 1.25), 1.0); caust(sand, .055); caust(rk, .05); scroll(sand); scroll(rk); G['rk'] = []
-    for i, (x, y, r) in enumerate(((-1.35, -1.75, .40), (-1.9, -.9, .70), (.05, -.9, .42), (1.25, -1.8, .34), (1.75, -.9, .62), (.7, .3, .6), (-.35, -1.95, .20), (.62, -2.0, .17), (-.75, -2.05, .11), (3.1, -1.1, .60), (4.2, -1.8, .36), (5.0, -.7, .66), (3.7, .2, .5), (2.6, -1.9, .22), (5.7, -1.85, .28), (6.4, -.9, .55), (-3.0, -1.0, .6), (-3.9, -1.8, .3))): b_ = made(lambda: rock(x, y, -4.32 + r * .25, r, rk)); G['rk'].append((b_[0], x, b_[0].location.copy()))
+    for i, (x, y, r) in enumerate(((-1.35, -1.75, .40), (-1.9, -.9, .70), (.05, -.9, .42), (1.25, -1.8, .34), (1.75, -.9, .62), (.7, .3, .6), (-.35, -1.95, .20), (.62, -2.0, .17), (-.75, -2.05, .11), (3.1, -1.1, .60), (4.2, -1.8, .36), (5.0, -.7, .66), (3.7, .2, .5), (2.6, -1.9, .22), (5.7, -1.85, .28), (6.4, -.9, .55), (-3.0, -1.0, .6), (-3.9, -1.8, .3))): b_ = made(lambda: rock(x, y, -4.32 + r * .25, r, rk)); G['rk'].append((b_[0], x, tuple(b_[0].location)))
     hs = made(lambda: herring(rr)); gr = {}
     for o in hs: gr.setdefault(tuple(round(v, 3) for v in o.matrix_world.translation), []).append(o)
     G['fs'] = []; cn = lambda os_: sum((o.matrix_world @ (sum((V(b) for b in o.bound_box), V()) / 8) for o in os_), V()) / len(os_); i = 0
@@ -67,7 +68,7 @@ def build_w():
         c = cn(os_)
         for dx, dz in ((0, 0), (4.6, -.22)):
             e = []
-            for o in os_: n = o if dx == 0 else o.copy(); (bpy.context.collection.objects.link(n) if dx else None); e.append((n, Matrix.Translation(-c) @ o.matrix_world.copy()))
+            for o in os_: n = o if dx == 0 else o.copy(); (bpy.context.collection.objects.link(n) if dx else None); e.append((n, [tuple(w) for w in Matrix.Translation(-c) @ o.matrix_world]))
             G['fs'].append((e, (c.x + dx, c.y + .05 * (dx > 0), c.z + dz), i * 1.7)); i += 1
     M_ = Matrix.Translation((.10, .30, TZ)) @ Matrix.Rotation(D2R(-40), 4, 'Z'); ob = WR_.wave_real(H=2.08, L_=11, curl=(-.7, 2.5), peak=.2, M=M_, cut=YC, drops=9000); wo = ob[0]
     tp = lambda x: np.clip((x + 4.6) / 2.2, 0, 1) ** 2 * (3 - 2 * np.clip((x + 4.6) / 2.2, 0, 1)) * (1 - np.clip((x - 2.3) / 2.2, 0, 1) ** 2 * (3 - 2 * np.clip((x - 2.3) / 2.2, 0, 1)))                       # the wave ends softly on both sides
@@ -124,6 +125,7 @@ def icy(f):
         if o.name.startswith('cutf'): a[1::2, 2] += .055 * np.interp(a[1::2, 0] + s, np.linspace(-30, 120, 4001), G['wn'])
         a[:, 2] += h; setco(o, a)
         if o.name + 'wp' in C0: setwp(o, s)
+    a = rest(G['dp2']).copy(); a[1::2, 2] = hz_(f, a[1::2, 0], 6.5) - .05; setco(G['dp2'], a)
     for n in G['scr']: [setattr(q.inputs[1], 'default_value', (s, 0, 0)) for q in bpy.data.materials[n].node_tree.nodes if q.name.startswith('SCR')]
     b = G['bub']; a = rest(b).reshape(-1, 42, 3); c = a.mean(1); x = wrap(c[:, 0] - s, -7, 7); d = np.stack([x - c[:, 0], 0 * x, hz_(f, x, YC) - 9 * (br & (np.abs(x) < 3.6))], 1); setco(b, a + d[:, None])
     for o, pt, x0 in G['ck']:
@@ -138,7 +140,7 @@ def cst(f):
     if 'cs0' not in G: G['cs0'] = [o.location.copy() for o in G['cst']]
     for o, l in zip(G['cst'], G['cs0']):
         if o.name.startswith('cst'): o.location.x = l.x - .55 * s; continue
-        o.location.x = float(wrap(l.x - s, -24, 24)) if 5 < l.y < 32 else l.x - .55 * s
+        lh = (l.xy - V((5.5, 62.))).length < .1 or o.name.startswith('lhs'); o.location.x = float(wrap(l.x - s, -24, 24)) if 5 < l.y < 32 else l.x - .55 * s + lh * 18 * (E_(f, 846, 940) - E_(f, 1060, 1110))
 def sea_(f):
     s = SC(f); k, b, dx = KK(f), basez(f), KD_(f); M_ = waveM(f); G['wave'].matrix_world = M_; G['fwt'].location = (0, 0, b - .03); [setattr(q.inputs[1], 'default_value', (-.022 * f, .0, 0)) for q in G['wave'].data.materials[0].node_tree.nodes if q.name.startswith('FLOW')]
     for o, u, c, ph, vel in G['clo']:
@@ -146,27 +148,27 @@ def sea_(f):
     gx = G['gx']; w = np.interp((gx - ICX - dx) / wkx(k) + ICX, G['xs'], G['zs']); z = b + (w - TZ) * k + .012 * np.sin(gx * 5 + f * .21) + .008 * np.sin(gx * 11 - f * .3); setco(G['glw'], np.stack([np.stack([gx, 0 * gx + YC, z], 1), np.stack([gx, 0 * gx + YC, 0 * gx - 5.6], 1)], 1).reshape(-1, 3)); setco(G['men'], np.stack([np.stack([gx, 0 * gx + YC - .006, z + .004], 1), np.stack([gx, 0 * gx + YC - .006, z - .010], 1)], 1).reshape(-1, 3))
     d = bpy.data.materials['glw'].node_tree.nodes['DEP']; d.inputs['From Min'].default_value = b - .1; d.inputs['From Max'].default_value = b - 1.5
     a = rest(G['snd']).copy(); X = a[:, 0] + s; a[:, 2] = -4.32 + .10 * np.sin(X * 1.1 + a[:, 1] * .5) + .06 * np.sin(X * 2.7 - a[:, 1]) + .05 * a[:, 1]; setco(G['snd'], a)
-    for o, x, l in G['rk']: o.location = (float(wrap(x - s, -4.8, 7.6)) - 1.0, l.y, l.z)
+    for o, x, l in G['rk']: o.location = (float(wrap(x - s, -4.8, 7.6)) - 1.0, l[1], l[2])
     for e, (x, y, z), ph in G['fs']:
         x = float(wrap(x - s * .8 + .010 * (f - 815), -4.6, 4.6)); q = Matrix.Translation((x, y, z + .06 * sin(f * .07 + ph))) @ Matrix.Rotation(D2R(9 * sin(f * .55 + ph)), 4, 'Z') @ Matrix.Rotation(D2R(4 * sin(f * .09 + ph)), 4, 'Y')
-        for o, m in e: o.matrix_world = q @ m
+        for o, m in e: o.matrix_world = q @ Matrix(m)
 def snap(f):
     t = (f - SNP) / 30.; hk = KA(SNP - 1)
     for o, x, y, u in G['pc']:
         rest(o)
         if t < 0: o.hide_render = True; continue
         if o.name + 's' not in C0: C0[o.name + 's'] = 1; C0[o.name + 'wp'] = C0[o.name] + np.array((x, y, 0))
-        setwp(o, SC(SNP)); o.hide_render = False; near = y < -1.1; c = math.exp(-((x - ICX) / 1.7) ** 2); vz = (1.0 + .5 * u[0]) if near else (2.0 + 3.2 * c + 1.4 * u[0]); vx = (x - ICX) * (.9 if near else .8) + .5 * u[1]; vy = (.25 if near else .7) * (1 + u[2]); tt = t + .02; h = hk * float(hshape(x - ICX, y)); z = h + vz * tt - 4.9 * tt * tt
+        setwp(o, SC(SNP)); o.hide_render = False; near = y < .15; hd_ = abs(x + .45) < 1.2; c = math.exp(-((x - ICX) / 1.7) ** 2); vz = (1.0 + .5 * u[0]) if near else (1.6 + (.8 if hd_ else 3.0) * c + 1.2 * u[0]); vx = (x - ICX) * (.9 if near else .8) + .5 * u[1]; vy = (.25 if near else .7) * (1 + u[2]); tt = t + .02; h = hk * float(hshape(x - ICX, y)); z = h + vz * tt - 4.9 * tt * tt
         if z < -.55: z = -.55 - .25 * (1 - math.exp(-(-.55 - z) * 1.2)) + .04 * sin(f * .3 + x)
         o.location = (x + vx * tt, y + vy * tt, z); o.rotation_mode = 'AXIS_ANGLE'; o.rotation_axis_angle = ((1.5 + 1.6 * abs(u[3])) * (1 - math.exp(-tt * 2.2)) * (1 if u[3] > 0 else -1) * (.6 if near else 1), u[4], .6 + .4 * u[5], .1)
     b, R_, ic = G['bst']; b.hide_render = t <= 0
     if t > 0:
-        x = ICX + (R_[:, 0] - .5) * 4.2; y = -1.0 + R_[:, 1] * 3.2; c = np.exp(-((x - ICX) / 1.7) ** 2); vz = (1.4 + 6.2 * R_[:, 2] ** 1.5) * (.35 + .75 * c); tt = np.maximum(0, t - .10 * R_[:, 3]); z = -.45 + vz * tt - 4.9 * tt ** 2; p = np.stack([x + ((x - ICX) * .7 + (R_[:, 4] - .5) * 1.4) * tt, y + (R_[:, 5] - .2) * .8 * tt, z], 1); r = (.004 + .020 * R_[:, 6] ** 3) * (z > -.5) * (tt > 0); setco(b, p[:, None] + ic[None] * r[:, None, None])
+        x = ICX + (R_[:, 0] - .5) * 4.2; y = -1.0 + R_[:, 1] * 3.2; c = np.exp(-((x - ICX) / 1.7) ** 2); vz = (1.4 + 6.2 * R_[:, 2] ** 1.5) * (.35 + .75 * c); tt = np.maximum(0, t - .10 * R_[:, 3]); z = -.45 + vz * tt - 4.9 * tt ** 2; p = np.stack([x + ((x - ICX) * .7 + (R_[:, 4] - .5) * 1.4) * tt, y + (R_[:, 5] - .2) * .8 * tt, z], 1); r = (.006 + .030 * R_[:, 6] ** 3) * (z > -.5) * (tt > 0); setco(b, p[:, None] + ic[None] * r[:, None, None])
 
 
 # ---------------------------------------------------------------- people
-GR = spec('iw_gran', 1.50, **dict(RS.S['gt_granny'], main=(46, 120, 122), sec=(250, 236, 210), accent=(232, 96, 70), shoe_col=(120, 50, 44)))
-ex('o_bor', 'deadpan', eyes='half', mouth='line', brow=.0, tilt=-.2); ex('o_gr', 'shocked', mouth='line', brow=.07, tilt=-.3, pupil=(-.85, -.1)); ex('o_gr2', 'shocked', mouth='o', brow=.10, tilt=-.8, pupil=(.85, -.2)); ex('o_eh', 'shocked', mouth='wavy', brow=.07, tilt=-.6, pupil=(.8, .0)); ex('o_go', 'angry', mouth='teeth', brow=.0, tilt=.6, pupil=(.6, 0)); ex('o_yes', 'shocked', mouth='shout', brow=.08, tilt=.2, pupil=(.5, 0)); ex('o_cal', 'happy', eyes='closed', mouth='smile', brow=.05, tilt=.2); ex('o_l', 'shocked', mouth='line', brow=.07, tilt=-.6, pupil=(-.9, .1)); ex('o_r', 'shocked', mouth='line', brow=.07, tilt=-.6, pupil=(.9, .1)); ex('o_d', 'shocked', mouth='wavy', brow=.10, tilt=-1.1, pupil=(.35, .95)); ex('o_d2', 'shocked', mouth='o', brow=.12, tilt=-1.2, pupil=(.35, .95)); ex('o_t', 'shocked', mouth='teeth', brow=.12, tilt=-1.2, pupil=(.1, .6)); ex('o_scr', 'shocked', mouth='shout', brow=.14, tilt=-1.3, pupil=(0, 0)); ex('o_bl', 'shocked', eyes='closed', mouth='line', brow=.05); ex('o_bs', 'happy', eyes='closed', mouth='smile', brow=.05)
+GR = spec('iw_gran2', .96, **dict(RS.S['gt_granny'], main=(46, 120, 122), sec=(250, 236, 210), accent=(232, 96, 70), shoe_col=(120, 50, 44)))
+ex('o_bor', 'deadpan', eyes='half', mouth='line', brow=.0, tilt=-.2); ex('o_gr', 'shocked', mouth='line', brow=.07, tilt=-.3, pupil=(-.4, .9)); ex('o_gr2', 'shocked', mouth='o', brow=.10, tilt=-.8, pupil=(.7, .7)); ex('o_eh', 'shocked', mouth='wavy', brow=.07, tilt=-.6, pupil=(.8, .0)); ex('o_go', 'angry', mouth='teeth', brow=.0, tilt=.6, pupil=(.6, 0)); ex('o_yes', 'shocked', mouth='shout', brow=.08, tilt=.2, pupil=(.5, 0)); ex('o_cal', 'happy', eyes='closed', mouth='smile', brow=.05, tilt=.2); ex('o_l', 'shocked', mouth='line', brow=.07, tilt=-.6, pupil=(-.9, .1)); ex('o_r', 'shocked', mouth='line', brow=.07, tilt=-.6, pupil=(.9, .1)); ex('o_d', 'shocked', mouth='wavy', brow=.10, tilt=-1.1, pupil=(.35, .95)); ex('o_d2', 'shocked', mouth='o', brow=.12, tilt=-1.2, pupil=(.35, .95)); ex('o_t', 'shocked', mouth='teeth', brow=.12, tilt=-1.2, pupil=(.1, .6)); ex('o_scr', 'shocked', mouth='shout', brow=.14, tilt=-1.3, pupil=(0, 0)); ex('o_bl', 'shocked', eyes='closed', mouth='line', brow=.05); ex('o_bs', 'happy', eyes='closed', mouth='smile', brow=.05)
 ex('g_wk', 'happy', mouth='smile', brow=.04, pupil=(.5, .0)); ex('g_lk', 'shocked', mouth='smile', brow=.07, tilt=.3, pupil=(-.8, .5))
 def rz(f): return 58 + 16 * E_(f, 815, 846)
 def carO(f):
@@ -175,19 +177,19 @@ def carO(f):
 def driverO(f, cam):
     b = sin(f * .28); D_ = HT[KD] / 2.69; M4 = carO(f); fa = E_(f, 939, 947) * (1 - E_(f, 976, 990)); fe = E_(f, 1040, 1105); t = max(0, f - SNP); fl = E_(f, SNP, SNP + 6); jl = bump(f, 1046, 6) + bump(f, 1065, 6) * 1.1; br = bump(f, 888, 8); P_ = M4 @ V((-.36, .16, .22)) + V((0, 0, .05 * jl + .24 * bump(f, SNP + 11, 13))); hd = .05 + .010 * b + .02 * br
     Pr = base(KD, hd, lean_side=1.5 * b + 5 * br - 9 * fa - 5 * bump(f, 941, 6) + 2.2 * sin(f * .8) * fe * (t == 0) + 8 * fl, head_dy=-.02 * jl); tx, ty = 1.0 + .02 * b - .06 * fa, 1.86 + .03 * b + .09 * jl + .10 * fl + .05 * fe * sin(f * .6)
-    l = V((-.72, 1.68)).lerp(V((-.74, 1.98)), max(fe * .6, fl)); Pr['arms'] = {-1: rch(KD, Pr, 30, -1, l.x, l.y + .03 * b, .22, .10), 1: rch(KD, Pr, 30, 1, tx, ty, .10, .08)}; Pr['hat_up'] = round(.05 * fa * abs(sin(f * .9)) + .11 * jl + .40 * bump(f, SNP + 12, 13), 3); Pr['hat_tilt'] = round(2 * b + 5 * br - 11 * fa + 3 * sin(f * 1.3) * fa - 10 * bump(f, SNP + 12, 13), 1)
+    l = V((-.72, 1.68)).lerp(V((-.74, 1.98)), max(fe * .6, fl)); Pr['arms'] = {-1: rch(KD, Pr, 30, -1, l.x, l.y + .03 * b, .22, .10), 1: rch(KD, Pr, 30, 1, tx, ty, .10, .08)}; Pr['hat_up'] = round(.05 * fa * abs(sin(f * .9)) + .11 * jl + .40 * bump(f, SNP + 12, 13), 3); Pr['hat_tilt'] = round(2 * b + 5 * br - 11 * fa + 3 * sin(f * 1.3) * fa + 9 * bump(f, SNP + 12, 13), 1)
     e = 'u_happy' if f < 847 else 'o_bs' if f < 850 else 'u_happy' if f < 885 else 'o_eh' if f < 894 else 'o_bor' if f < 903 else 'o_gr' if f < 908 else 'o_gr2' if f < 926 else 'o_eh' if f < 935 else 'o_go' if f < 947 else 'o_yes' if f < 974 else 'o_cal' if f < 991 else 'o_l' if f < 1002 else 'o_r' if f < 1012 else 'o_bl' if f < 1014 else 'o_d' if f < 1043 else 'o_d2' if f < 1060 else 'o_t' if f < 1080 else 'o_d2' if f < 1096 else 'o_t' if f < SNP - 1 else 'o_scr'
     return (KD, P_, 30, Pr, e, 0.), off_card(P_, D_, cam, tx, ty, .13)
-def granX(f): return -3.3 + .112 * (f - 878)
+def granX(f): return -2.7 + .105 * (f - 880)
 def granny(f, cam):
-    x = granX(f); y = 1.15; b = sin(f * .45); D_ = HT[GR] / 2.69; wv = E_(f, 908, 915); P_ = V((x, y, float(hz_(f, x, y)) + .025 * abs(b))); hd = .04 + .015 * abs(b); Pr = base(GR, hd, lean_side=5 + 1.5 * b); PA.walk(Pr, GR, hd, lambda q: granX(q) + SC(q) - SC(f), f); tx, ty = .62 + .05 * b * (1 - wv), 1.02 + (.95 + .06 * sin(f * .8)) * wv; Pr['arms'] = {1: rch(GR, Pr, 40, 1, tx, ty, .10, .08), -1: rch(GR, Pr, 40, -1, -.52, .98 + .05 * b, .10, .12)}; Pr['hat_up'] = 0; Pr['hat_tilt'] = 0
-    h = off_card(P_, D_, cam, tx, ty, .06); G['stk'].matrix_world = Matrix.Translation(h) @ Matrix.Rotation(D2R(8 + 12 * b * (1 - wv) + (118 + 14 * sin(f * .8)) * wv), 4, 'Y'); return GR, P_, 40, Pr, 'g_wk' if f < 901 or f > 922 else 'g_lk', 0.
+    x = granX(f); y = -1.90; b = sin(f * .45); D_ = HT[GR] / 2.69; wv = E_(f, 908, 915); P_ = V((x, y, float(hz_(f, x, y)) + .025 * abs(b))); hd = .04 + .015 * abs(b); Pr = base(GR, hd, lean_side=5 + 1.5 * b); PA.walk(Pr, GR, hd, lambda q: granX(q) + SC(q) - SC(f), f); tx, ty = .62 + .05 * b * (1 - wv) + .42 * wv, 1.02 + (.50 + .10 * sin(f * .9)) * wv; Pr['arms'] = {1: rch(GR, Pr, 40, 1, tx, ty, .10, .08), -1: rch(GR, Pr, 40, -1, -.52, .98 + .05 * b, .10, .12)}; Pr['hat_up'] = 0; Pr['hat_tilt'] = 0
+    h = off_card(P_, D_, cam, tx, ty, .06); G['stk'].matrix_world = Matrix.Translation(h) @ Matrix.Rotation(D2R(8 + 12 * b * (1 - wv) + (6 + 15 * sin(f * .9)) * wv), 4, 'Y') @ Matrix.Translation((0, 0, .22 * wv)); return GR, P_, 40, Pr, 'g_wk' if f < 901 or f > 922 else 'g_lk', 0.
 def sealO(f):
-    s = G['seal']; k, b, dx = KK(f), basez(f), KD_(f); sz = SEAL[2]; fall_ = bump(f, 956, 18); x = ICX + dx + (SEAL[0] - ICX) * wkx(k) + .05 * sin(f * .09); z = b + (s['z'] - TZ) * k + .13 * sz * (.4 + .6 * min(1, k)) - .42 * (1 - min(1, k / .8)) + .025 * sin(f * .21) - .10 * fall_ + max(0, f - SNP) * .0; lk = E_(f, 1010, 1018) * (1 - E_(f, 1036, 1046)); t = max(0, f - SNP) / 30; z += 2.2 * t - 3.2 * t * t; M4 = Matrix.Translation((x, SEAL[1], z)) @ Matrix.Rotation(-s['a'] * .15 * k + D2R(1 + 2.5 * sin(f * .17) - 11 * lk - 7 * E_(f, 1040, 1100) + 38 * fall_ - 30 * min(1, t * 2)), 4, 'Y') @ Matrix.Rotation(D2R(-6), 4, 'Z') @ Matrix.Rotation(D2R(8 + 3 * sin(f * .13)), 4, 'X') @ Matrix.Scale(sz, 4)
-    s.matrix_world = M4; G['ring'].matrix_world = M4 @ Matrix.Translation((.16, 0, 0))
+    s = G['seal']; k, b, dx = KK(f), basez(f), KD_(f); sz = SEAL[2]; fall_ = bump(f, 956, 18); x = ICX + dx + (SEAL[0] - ICX) * wkx(k) + .05 * sin(f * .09); z = b + (s['z'] - TZ) * k + .13 * sz * (.4 + .6 * min(1, k)) - 1.30 * (1 - PQ.ss(.48, .74, k)) + .025 * sin(f * .21) - .10 * fall_ + max(0, f - SNP) * .0; lk = E_(f, 1010, 1018) * (1 - E_(f, 1036, 1046)); t = max(0, f - SNP) / 30; z += .40 * bump(f, SNP + 13, 14); M4 = Matrix.Translation((x, SEAL[1], z)) @ Matrix.Rotation(-s['a'] * .15 * k + D2R(1 + 2.5 * sin(f * .17) - 11 * lk - 7 * E_(f, 1040, 1100) + 38 * fall_ - 30 * min(1, t * 2)), 4, 'Y') @ Matrix.Rotation(D2R(-6), 4, 'Z') @ Matrix.Rotation(D2R(8 + 3 * sin(f * .13)), 4, 'X') @ Matrix.Scale(sz, 4)
+    s.matrix_world = M4; G['ring'].matrix_world = M4 @ Matrix.Translation((.16, 0, 0)) @ Matrix.Rotation(D2R(-34), 4, 'Z')
 def apply_w(sc, f):
     cam = set_cam(PT, f); icy(f); cst(f); sea_(f); snap(f); sealO(f); G['car'].matrix_world = carO(f) @ Matrix.Translation((0, -1.25, 0)); p, h = driverO(f, cam); g = G['cup']; g.location = h + V((.03, 0, -.02)); g.scale = (1.9,) * 3; g.rotation_euler = (0, D2R(10 * bump(f, 1046, 7) - 12 * bump(f, 1065, 8) + 5 * sin(f * .9) * E_(f, 1040, 1105) * (f < SNP) + 18 * bump(f, SNP + 10, 12)), D2R(180)); L_ = [p]
-    if 878 <= f <= 940: L_ = [granny(f, cam), p]
+    if 874 <= f <= 940: L_ = [granny(f, cam), p]
     else: G['stk'].matrix_world = Matrix.Translation(HID)
     people(L_, cam)
 if __name__ == '__main__': run('O', 'iw_set', build_w, apply_w, PT, F0, F1)

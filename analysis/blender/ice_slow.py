@@ -27,7 +27,7 @@ def carM(f):
 D.carM = IH.carM = carM
 def inc(f, p): return carM(f) @ (V(p) + V((0, 1.25, 0)))
 D.inc = inc
-FL_N = [u for i, u in enumerate(D.FLG[:8]) if i not in (5, 7)] + [48.0, 56.0]
+FL_N = [u for i, u in enumerate(D.FLG[:8]) if i not in (5, 7)] + [56.0]
 
 
 # ---------------------------------------------------------------- set
@@ -118,7 +118,7 @@ def apply_n(sc, f):
     if 'dsh' not in G: D.find_dash(sc)
     sky(sc, f); G['car'].matrix_world = carM(f); ringsN(f); D.crack(f); D.drops(f, {}); snow(f); p, h = driverN(f, cam); G['cup'].matrix_world = cupN(f, h)
     if 'lh' not in G: G['lh'] = [(o, o.location.copy()) for o in bpy.data.objects if o.name.startswith('lhs') or (o.type == 'MESH' and (o.location.xy - V((51.5, 55.))).length < .1)]
-    sh = 1.2 * E_(f, 622, 664) - 5.4 * E_(f, 686, 760)                                        # far away behind the trees: keep the lighthouse out from behind his hat
+    sh = 1.2 * E_(f, 622, 664) - 10.5 * E_(f, 686, 772)                                        # far away behind the trees: keep the lighthouse out from behind his hat
     for o, l in G['lh']: o.location = l + V((sh, 0, 0))
     m = dialM(f, cam); on = f >= POP; G['dia'].matrix_world = m if on else Matrix.Translation(HID); G['ndl'].matrix_world = m @ ndl(f) if on else Matrix.Translation(HID); s = sealN(f); G['seal'].matrix_world = s; G['ring'].matrix_world = s @ Matrix.Translation((.22, 0, .0))
     people([cop(f, cam), p], cam)
