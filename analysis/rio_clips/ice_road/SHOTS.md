@@ -1,6 +1,6 @@
 # The Road Where Seat Belts Are Illegal (UK): shot plan
 Voice: `voice/ice_uk_dialogue.mp3`, 45.76 s, 30 fps = 1373 frames. No pause in it is longer than 0.3 s (measured).
-Status: shots 1-7 approved ("Good", 2027-01-01). User 2027-01-01: "If you all done make other all shots" = make shots 8-17 and the full video without a stop. Shots 8-14 rendered, 15-17 rendering. Changes in take P: the seal lands on the bonnet (not on the seat, so we see it), the ticket pages are thrown away, the policeman's hat lands on the seal.
+Status: shots 1-7 approved ("Good", 2027-01-01). User 2027-01-01: "If you all done make other all shots" = make shots 8-17 and the full video without a stop. All 17 shots done: `video/ice_full_46s.mp4` (45.97 s), sent 2027-01-01, waiting for the answer and the title pick. Changes in take P: the seal lands on the bonnet (not on the seat, so we see it), the ticket pages are thrown away, the policeman's hat lands on the seal.
 
 ## People
 - **Driver ("you"):** same as the hook: teal beanie, ginger tufts, yellow jumper, small red open-top car, wheel on the right side.

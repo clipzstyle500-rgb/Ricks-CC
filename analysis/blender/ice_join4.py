@@ -27,7 +27,7 @@ def main():
     # frames go straight into the encoder: no big temporary pictures on the disk
     import subprocess; from multiprocessing import Pool
     out = SCR + '/small.mp4' if small else OUT + '/ice_full_46s.mp4'; sz = '360x640' if small else '1080x1920'
-    p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', sz, '-r', '30', '-i', '-', '-i', SCR + '/final.wav', '-frames:v', str(N), '-c:v', 'libx264', '-crf', '18', '-preset', 'fast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
+    p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', sz, '-r', '30', '-i', '-', '-i', SCR + '/final.wav', '-frames:v', str(N), '-c:v', 'libx264', '-crf', '21', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
     with Pool(2) as po:
         for b in po.imap(pic, range(N), chunksize=4): p.stdin.write(b)
     p.stdin.close(); p.wait(); print('ok', out, p.returncode)
