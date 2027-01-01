@@ -9,6 +9,7 @@ def filt(n,lo,hi):
 noise=lambda d:rg.normal(size=int(d*SR))
 def ding(n=0):                                            # one per rep, a step higher each time
     t=T(.42);f=1568*(1.05+.05*n);return (np.sin(2*np.pi*f*t)+.38*np.sin(2*np.pi*1.5*f*t))*np.minimum(1,t/.008)*np.exp(-(t/.17)**2)
+TIN=.40
 def chime(root=1046.5,gap=.08,hold=.55):                  # do-mi-so-do
     o=np.zeros(int((gap*3+hold*2.2)*SR))
     for i,k in enumerate((1,1.26,1.498,2)):
@@ -37,19 +38,19 @@ def stroke(d=.12):return filt(noise(d),1800,10000)*np.sin(np.pi*T(d)/d)**.6*(.6+
 def bonk(f):t=T(.18);return (np.sin(2*np.pi*f*t)+.5*np.sin(2*np.pi*f*2.3*t))*np.exp(-t*30)+.25*filt(noise(.18),500,5000)*np.exp(-t*60)
 def zap(d=.09):t=T(d);return filt(np.sign(np.sin(2*np.pi*110*t))*noise(d),1500,9000)*np.exp(-t*22)
 # 1 hook: top of the rep on beat 1, then 3 and 5
-add(groan(.42),.1,.30);add(hit(),1,.75);add(ding(0),1,.34);add(groan(.45),2,.28)
+add(groan(.42),.1,.30);add(hit(),1,.75);add(groan(.45),2,.28)
 # 2 reps
-add(ding(1),3,.34);add(groan(.45,460),4,.32);add(ding(2),5,.34);add(groan(.4,500),5.1,.24)
+add(groan(.45,460),4,.32);add(groan(.4,500),5.1,.24)
 # 3 burn
-add(sizzle(B*1.95),6,.36);add(ding(3),6,.30);add(groan(.85,540),6.1,.30)
+add(sizzle(B*1.95),6,.36);add(groan(.85,540),6.1,.30)
 # 4 x-ray
-t=T(B*2.9);add(np.sin(2*np.pi*88*t)*(.6+.4*np.sin(13*t))*np.minimum(1,t/.1)*np.minimum(1,(B*2.9-t)/.15),8,.20);add(pop(),8,.5,.32);add(ding(0),8.75,.28);add(pop(1100),9.5,.35);add(ding(1),10.75,.28)
+t=T(B*2.9);add(np.sin(2*np.pi*88*t)*(.6+.4*np.sin(13*t))*np.minimum(1,t/.1)*np.minimum(1,(B*2.9-t)/.15),8,.20);add(pop(),8,.5,.32);add(pop(1100),9.5,.35)
 # 5-6 muscle, tear
 add(groan(.42,500),11,.28);add(crackle(B*.98),12,.72)
 # 7 last one
 add(groan(1.3,560),13.05,.36);add(filt(noise(B*2.9),300,1800)*np.linspace(.1,1,len(noise(B*2.9))),13.05,.10)
 # 8 done = the drop
-add(hit(),16,.95);add(ding(2),16,.28);add(chime(),16,.50)
+add(hit(),16,.95);add(chime(),16,.50)
 # 9 collapse: bottles land, panting
 for s,f,g in((.53,215,.6),(.57,250,.5),(.86,270,.28),(.90,300,.24)):add(bonk(f),18,g,s)
 add(boing(420,130,.3),18,.24)
@@ -68,11 +69,18 @@ for k in range(4):add(chime(941*(1+.1*k),.055,.20),28+k,.36)
 add(chime(1046.5,.09,.45),32,.42);add(glide(220,440,.8),32,.16)
 # 19 bottle grabbed, water sloshes
 add(bonk(180),34,.55,.17);add(filt(noise(.3),500,3000)*np.sin(2*np.pi*9*T(.3))**2*np.exp(-T(.3)*7),34,.25,.22)
-# 20 breathe
-add(breath(.38),35.05,.52);add(breath(.42,350,1700),36.02,.52)
+# 20 final set: strain climbs, one thump per rep
+add(groan(.44,520),35,.32);add(hit(),35,.45);add(groan(.45,640),36,.38);add(hit(),36,.6)
 # 21 freeze
-add(hit(),37,1.1);add(ding(2),37,.26);add(chime(),37,.44);add(glide(1550,2310,.75),38,.18)
+add(hit(),37,1.1);add(chime(),37,.44);add(glide(1550,2310,.75),38,.18)
 # 22 before/after
 add(boing(150,330,.30),40,.34);add(chime(1046.5,.07,.35),40.3,.34);add(boing(330,170,.34),41,.28);add(chime(1318,.06,.4),42,.30)
+# the 'tin': on every beat, a step higher with each beat of a scene, back to the bottom at the next scene
+for s0,s1 in((0,3),(3,6),(6,8),(8,11),(11,13),(13,16),(16,18),(18,21),(21,22),(22,25),(25,26),(26,28),(28,32),(32,34),(34,37),(37,40),(40,44)):
+    for n,b in enumerate(range(s0,s1)):add(ding(n),b,TIN*(1.15 if n==0 else 1))
+# extra tins on the action: muscle lights up, fibres snap, bottles land, red X, one per half beat while the days and the last reps race by
+for b,n in((1.5,3),(8.68,3),(12.25,2),(12.5,3),(12.75,4),(18+.53/B,3),(18+.86/B,4),(21+.30/B,3),(32.5,2),(33.5,3)):add(ding(n),b,TIN*.7)
+for b in range(28,32):add(ding(b-28+2),b+.5,TIN*.7)
+for n,b in enumerate((35.5,36.25,36.5,36.75)):add(ding(3+n),b,TIN*.75)
 m=np.tanh(fx*1.25);f=int(.12*SR);m[-f:]*=np.linspace(1,0,f);m*=.89/abs(m).max()
 w=wave.open('audio.wav','wb');w.setparams((1,2,SR,0,'NONE',''));w.writeframes((m*32767).astype('<i2').tobytes());w.close()
