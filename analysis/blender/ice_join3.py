@@ -18,12 +18,15 @@ def pic(f):
     import cv2; h = [t for t in TK if t[1] <= f < t[2]]; o = rd(h[0][0], f)
     if len(h) == 2: k = (f - h[1][1] + 1) / (h[0][2] - h[1][1] + 1); k = k * k * (3 - 2 * k); o = o * (1 - k) + rd(h[1][0], f) * k
     if not small: o = o + .35 * (o - cv2.GaussianBlur(o, (0, 0), 1.2))
-    cv2.imwrite(SCR + '/g/%04d.png' % f, (np.clip(o, 0, 1) * 255 + .5).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 1])
+    return (np.clip(o, 0, 1) * 255 + .5).astype(np.uint8).tobytes()
 def main():
     I.sound()
     if '--sound' in sys.argv: return
-    from concurrent.futures import ProcessPoolExecutor
-    with ProcessPoolExecutor(3) as ex: list(ex.map(pic, range(N), chunksize=8))
-    out = SCR + '/small.mp4' if small else OUT + '/ice_part2_38s.mp4'
-    I.J.run('-framerate', 30, '-i', SCR + '/g/%04d.png', '-i', SCR + '/final.wav', '-frames:v', N, '-c:v', 'libx264', '-crf', 18, '-preset', 'fast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', out); print('ok', out)
+    # frames go straight into the encoder: no big temporary pictures on the disk
+    import subprocess; from multiprocessing import Pool
+    out = SCR + '/small.mp4' if small else OUT + '/ice_part2_38s.mp4'; sz = '360x640' if small else '1080x1920'
+    p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', sz, '-r', '30', '-i', '-', '-i', SCR + '/final.wav', '-frames:v', str(N), '-c:v', 'libx264', '-crf', '18', '-preset', 'fast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
+    with Pool(2) as po:
+        for b in po.imap(pic, range(N), chunksize=4): p.stdin.write(b)
+    p.stdin.close(); p.wait(); print('ok', out, p.returncode)
 if __name__ == '__main__': main()
