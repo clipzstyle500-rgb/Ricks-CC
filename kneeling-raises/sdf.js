@@ -1,0 +1,14 @@
+// Smooth-blended shapes -> mesh (naive surface nets, vertices snapped onto the surface).
+import * as T from 'three';
+// prim: [ax,ay,az, bx,by,bz, ra, rb, k]  tapered capsule, k = blend softness, k<0 = subtract
+export function field(pr,zs=1){const n=pr.length,A=pr.map(q=>{const[a,b,c,d,e,f]=q,x=d-a,y=e-b,z=(f-c)/zs;return[a,b,c/zs,x,y,z,1/Math.max(1e-9,x*x+y*y+z*z),q[6],q[7]-q[6],q[8]??.02];});
+ return(x,y,z)=>{z/=zs;let r=1e3;for(let i=0;i<n;i++){const a=A[i],px=x-a[0],py=y-a[1],pz=z-a[2];let h=(px*a[3]+py*a[4]+pz*a[5])*a[6];h=h<0?0:h>1?1:h;const u=px-a[3]*h,v=py-a[4]*h,w=pz-a[5]*h,d=Math.sqrt(u*u+v*v+w*w)-a[7]-a[8]*h,k=a[9];
+  if(k<0){r=Math.max(r,-d);}else{const e=Math.max(k-Math.abs(r-d),0)/(k||1);r=Math.min(r,d)-e*e*k*.25;}}return r*(zs<1?zs+.1:1);};}
+export function mesh(pr,h,zs=1,geo){const f=field(pr,zs);let lo=[9,9,9],hi=[-9,-9,-9];for(const q of pr)if((q[8]??0)>=0)for(let i=0;i<3;i++){const R=Math.max(q[6],q[7])+h*2;lo[i]=Math.min(lo[i],q[i]-R,q[i+3]-R);hi[i]=Math.max(hi[i],q[i]+R,q[i+3]+R);}
+ const N=[0,1,2].map(i=>Math.ceil((hi[i]-lo[i])/h)+1),[X,Y,Z]=N,g=new Float32Array(X*Y*Z);let p=0;for(let k=0;k<Z;k++)for(let j=0;j<Y;j++)for(let i=0;i<X;i++)g[p++]=f(lo[0]+i*h,lo[1]+j*h,lo[2]+k*h);
+ const id=new Int32Array(X*Y*Z).fill(-1),P=[],I=[],at=(i,j,k)=>i+X*(j+Y*k),off=[0,1,X,X+1,X*Y,X*Y+1,X*Y+X,X*Y+X+1],E=[[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]];
+ for(let k=0;k<Z-1;k++)for(let j=0;j<Y-1;j++)for(let i=0;i<X-1;i++){const o=at(i,j,k);let m=0;for(let c=0;c<8;c++)if(g[o+off[c]]<0)m|=1<<c;if(m===0||m===255)continue;let sx=0,sy=0,sz=0,c=0;for(const[a,b]of E){const u=g[o+off[a]],v=g[o+off[b]];if((u<0)===(v<0))continue;const t=u/(u-v);sx+=(a&1)+((b&1)-(a&1))*t;sy+=(a>>1&1)+((b>>1&1)-(a>>1&1))*t;sz+=(a>>2)+((b>>2)-(a>>2))*t;c++;}id[o]=P.length/3;P.push(lo[0]+(i+sx/c)*h,lo[1]+(j+sy/c)*h,lo[2]+(k+sz/c)*h);}
+ const quad=(a,b,c,d,fl)=>fl?I.push(a,c,b,a,d,c):I.push(a,b,c,a,c,d);
+ for(let k=1;k<Z-1;k++)for(let j=1;j<Y-1;j++)for(let i=1;i<X-1;i++){const o=at(i,j,k),s=g[o]<0;if(s!==(g[o+1]<0))quad(id[o-X-X*Y],id[o-X*Y],id[o],id[o-X],!s);if(s!==(g[o+X]<0))quad(id[o-1-X*Y],id[o-1],id[o],id[o-X*Y],!s);if(s!==(g[o+X*Y]<0))quad(id[o-1-X],id[o-X],id[o],id[o-1],!s);}
+ const Nn=new Float32Array(P.length),e=h*.35;for(let v=0;v<P.length;v+=3){let gx,gy,gz;for(let it=0;it<2;it++){const x=P[v],y=P[v+1],z=P[v+2],d=f(x,y,z);gx=f(x+e,y,z)-f(x-e,y,z);gy=f(x,y+e,z)-f(x,y-e,z);gz=f(x,y,z+e)-f(x,y,z-e);const l=Math.hypot(gx,gy,gz)||1;gx/=l;gy/=l;gz/=l;const c=Math.max(-h,Math.min(h,d));P[v]-=gx*c;P[v+1]-=gy*c;P[v+2]-=gz*c;}Nn[v]=gx;Nn[v+1]=gy;Nn[v+2]=gz;}
+ geo=geo||new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(new Float32Array(P),3));geo.setAttribute('normal',new T.BufferAttribute(Nn,3));geo.setIndex(I);geo.computeBoundingSphere();return geo;}
