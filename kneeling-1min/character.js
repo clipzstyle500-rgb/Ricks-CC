@@ -11,7 +11,7 @@ const mk=(base,shade,body='vec3 c=toon(base,shade);',un={},ex='')=>new T.ShaderM
 const LOOKS={
  ember:{skin:['#e9a877','#9a5573'],hair:['#d8342c','#6a1038'],tip:'#ffc23a',style:'flame',iris:'#ff9a1e',shorts:['#20222f','#10101c'],stripe:['#ff7a1e','#a03a1c'],band:['#1d1d2b','#0e0d18'],wraps:1,brow:'#5a1424'},
  volt:{skin:['#f3d2b0','#a1789a'],hair:['#2a7cf0','#16246e'],tip:'#a8f6ff',style:'sweep',iris:'#19d3ff',shorts:['#f5c51e','#9a5c18'],stripe:['#1c2c6e','#10183c'],bolt:1,wraps:0,brow:'#152a78'},
- oni:{skin:['#62e6de','#2f78cc'],hair:['#fbf8ff','#9d90e0'],tip:'#ff5a1e',style:'mane',iris:'#ffc400',shorts:['#26263e','#12121f'],stripe:['#ffc83a','#b06a1c'],tail:1,horns:1,fang:1,marks:1,brow:'#5c5796'},
+ oni:{skin:['#62e6de','#2f78cc'],hair:['#fbf8ff','#9d90e0'],tip:'#ff5a1e',style:'mane',iris:'#ffc400',shorts:['#26263e','#12121f'],stripe:['#ffc83a','#b06a1c'],horns:1,fang:1,marks:1,brow:'#5c5796'},
  ronin:{skin:['#a9683f','#532c4a'],hair:['#23202e','#0d0b16'],tip:'#4a4468',style:'knot',iris:'#3cf07a',shorts:['#f0ece4','#9a90ac'],stripe:['#1fae5c','#0e5440'],band:['#1fae5c','#0c5440'],wraps:1,plaster:1,brow:'#16131e'}};
 export const LOOK=LOOKS[new URLSearchParams(location.search).get('look')]||LOOKS[globalThis.LOOKNAME||'oni'];
 const SK=LOOK.skin;
