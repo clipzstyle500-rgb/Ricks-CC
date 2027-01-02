@@ -1,9 +1,10 @@
 # Sound effects only: no music, no transition sounds. All synthesised here; 128 BPM grid; times are beats of the shot list in scene.js.
 import numpy as np, wave
-SR=44100;B=60/128;N=int(68*B*SR)+1;fx=np.zeros(N);rg=np.random.default_rng(3)
+SR=44100;B=60/128;N=int(67*B*SR)+1;fx=np.zeros(N);rg=np.random.default_rng(3)
 T=lambda d:np.arange(int(d*SR))/SR
+OFF=0
 def add(s,b,g=1.,sec=0.):
-    i=int((b*B+sec)*SR);s=s[:max(0,N-i)];fx[i:i+len(s)]+=s*g
+    i=int(((b+OFF)*B+sec)*SR);s=s[:max(0,N-i)];fx[i:i+len(s)]+=s*g
 def filt(n,lo,hi):
     F=np.fft.rfft(n);f=np.fft.rfftfreq(len(n),1/SR);F*=1/(1+(lo/np.maximum(f,1))**6)*1/(1+(f/hi)**6);return np.fft.irfft(F,len(n))
 noise=lambda d:rg.normal(size=int(d*SR))
@@ -40,18 +41,19 @@ def slosh(g=.25):return filt(noise(.3),500,3000)*np.sin(2*np.pi*9*T(.3))**2*np.e
 def jumpfx(b0,air,land):                                  # crouch creak, spring up, hang, landing punch
     add(boing(180,110,.34),b0,.30);add(boing(220,760,.42),b0+1,.40);add(glide(620,1180,air*B),b0+1.4,.13)
     add(hit(),land,1.05);add(bonk(120),land,.5);add(ding(4),land,.34);add(chime(1046.5,.07,.5),land,.46)
-# 1 hook: top of the rep on beat 1
-add(groan(.42),.1,.30);add(hit(),1,.75);add(ding(0),1,.34);add(groan(.45),2,.28)
-# 2 every day
-add(ding(1),3,.34);add(groan(.45,460),4,.32);add(ding(2),5,.34)
+# 1 hook: full volume from the first frame; thump and ding on the top of each rep
+add(hit(),0,1.0);add(groan(.42,470),0,.42)
+for b,n in((1,0),(3,1),(5,2)):add(hit(),b,1.05);add(ding(n),b,.40)
+add(chime(1046.5,.05,.25),1,.22);add(groan(.45,520),2,.42);add(groan(.45,560),4,.44);add(hit(),2,.5);add(hit(),4,.5)
 # 3 knees burn
-add(sizzle(B*1.95),5,.36);add(groan(.85,540),5.1,.30)
-# 4 x-ray hum, quads light up
-t=T(B*2.9);add(np.sin(2*np.pi*88*t)*(.6+.4*np.sin(13*t))*np.minimum(1,t/.1)*np.minimum(1,(B*2.9-t)/.15),7,.20);add(pop(),7,.5,.28);add(ding(0),7.75,.28);add(pop(1100),8.5,.35);add(ding(1),9.75,.28)
+add(sizzle(B*1.95),6,.50);add(groan(.85,580),6.05,.40);add(hit(),6,.6);add(ding(3),7,.32);add(hit(),7,.5)
+# 4 scan, x-ray
+add(glide(420,1500,B*.9),8,.20);add(np.sin(2*np.pi*88*T(B*1.9))*(.6+.4*np.sin(13*T(B*1.9)))*np.minimum(1,(B*1.9-T(B*1.9))/.15),8,.20);add(hit(),9,.7);add(chime(941,.05,.25),9,.28);add(pop(),9,.45,.05);add(pop(1100),9,.35,.14)
 # 5-6 muscle, tear
-add(groan(.42,500),10,.28);add(crackle(B*.98),11,.72);add(groan(.44,560),12,.34)
+add(groan(.42,520),10,.34);add(hit(),11,.6);add(crackle(B*.98),11,.80)
 # 7 last one
-add(groan(1.3,560),13.05,.36);add(filt(noise(B*2.9),300,1800)*np.linspace(.1,1,len(noise(B*2.9))),13.05,.10)
+add(groan(1.3,600),12.03,.44);add(filt(noise(B*2.9),300,1800)*np.linspace(.1,1,len(noise(B*2.9))),12.05,.12);add(hit(),12,.45);add(hit(),13,.5);add(hit(),14,.55)
+OFF=-1   # from here on the numbers are one beat later than in scene.js
 # 8 done = the drop
 add(hit(),16,.95);add(ding(2),16,.28);add(chime(),16,.50)
 # 9 pins and needles, wobble, falls on his backside
