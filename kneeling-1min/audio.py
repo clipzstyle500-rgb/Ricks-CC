@@ -121,7 +121,7 @@ def quack():
 def reps(id,n,k0=0,g=.34):
     for k in range(n):add(ding((k0+k)%6),BT[id]+k,g);add(hit(),BT[id]+k,.32)
 def what(b):add(boing(300,760,.30),b,.34)
-add(boing(150,90,.6),BT['mystery'],.34);add(hit(),BT['mystery'],.7);add(hit(),BT['mystery']+1,.7);add(groan(.4,380),BT['mystery']+1,.24)
+add(hit(),BT['fromto'],.7);add(hit(),BT['fromto']+1,1.0)
 for k in range(3):add(pop(700+150*k),BT['pain']+k,.5);add(hit(),BT['pain']+k,.4)
 add(groan(.4,560),BT['pain'],.3);add(chime(1046.5,.05,.3),BT['pain']+1,.34);what(BT['pain']+2)
 add(bonk(300),BT['pillow'],.4);add(breath(.3,300,1500),BT['pillow'],.3);add(ding(1),BT['pillow']+1,.3)
@@ -143,7 +143,6 @@ for k in range(4):add(hit(),BT['rank']+k,.5+.1*k);add(ding(k+1),BT['rank']+k,.40
 add(chime(),BT['rank']+3,.4);add(ding(2),BT['rank']+4,.34);what(BT['rank']+5)
 for k in range(7):add(hit(),BT['count']+k,.7);add(ding(k),BT['count']+k,.46)
 add(quack(),BT['count']+7,.4);add(quack(),BT['count']+7.5,.4)
-for id in('hook2',):add(quack(),BT[id]+1.5,.07)
 # ---------------- music: ours. A minor, four-on-the-floor, cowbell lead ----------------
 mu=np.zeros(N);dr=np.zeros(N);E=BT['end']
 def put(a,s,b,g):

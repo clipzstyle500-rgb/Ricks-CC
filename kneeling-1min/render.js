@@ -9,5 +9,5 @@ const types={'.html':'text/html','.js':'text/javascript','.woff2':'font/woff2'};
  const t0=Date.now();
  if(stills.length){const p=await open();for(let i=0;i<stills.length;i++)await shot(p,stills[i],i);console.log('ms/frame',(Date.now()-t0)/stills.length);}
  else{const dur=await(await open()).evaluate('DUR'),R=(process.env.RANGE||'').split(',').map(Number),n=R[1]||Math.round(dur*FPS);let k=R[0]||0;await Promise.all([...Array(N)].map(async()=>{const p=await open();while(k<n){const i=k++;await shot(p,i/FPS,i);}}));console.log(n,'frames',(Date.now()-t0)/1e3,'s');if(!process.env.RANGE)
-  execFileSync('ffmpeg',['-v','error','-y','-framerate',FPS,'-i',FR+'/%05d.jpg','-i','audio.wav','-vf',"curves=all='0/0 0.07/0.06 0.3/0.36 0.65/0.72 1/1',eq=saturation=1.12",'-c:v','libx264','-crf','21','-preset','medium','-pix_fmt','yuv420p','-c:a','aac','-b:a','256k','-shortest','-movflags','+faststart','kneeling-1min-v1.mp4'],{cwd:__dirname});}
+  execFileSync('ffmpeg',['-v','error','-y','-framerate',FPS,'-i',FR+'/%05d.jpg','-i','audio.wav','-vf',"curves=all='0/0 0.07/0.06 0.3/0.36 0.65/0.72 1/1',eq=saturation=1.12",'-c:v','libx264','-crf','21','-preset','medium','-pix_fmt','yuv420p','-c:a','aac','-b:a','256k','-shortest','-movflags','+faststart','kneeling-1min-v2.mp4'],{cwd:__dirname});}
  await b.close();srv.close();})();
