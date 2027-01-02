@@ -1,0 +1,4 @@
+node_modules
+frames*
+*.wav
+*with-song*.mp4
